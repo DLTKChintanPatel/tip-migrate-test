@@ -9,7 +9,7 @@ import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/doma
 import { ChEvaluationDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model";
 import { ChLetterListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model";
 import { StandardDispDTO } from "src/sm_client/app/common/dataservice/dto/standardDispDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
@@ -318,8 +318,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             "bindValue":  "standardDispoModalValue"
         };
 
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         })
 
@@ -351,10 +351,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     initGridHelpers(): void {
-        this.serialAssignGridHelper = new GridHelper(this.tipSharedService.dataService, this.serialAssignGridContainer, this.serialAssignGridGenericName, this.serialAssignDataGrid.getGridInstance());
-        this.loginIdGridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
-        this.standardDispGridHelper = new GridHelper(this.tipSharedService.dataService, this.standardDispoGridContainer, this.standardDispGridGenericName, this.standardDispDataGrid.getGridInstance());
-        this.letterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.letterListGridContainer, this.letterListGridGenericName, this.letterListDataGrid.getGridInstance());
+        this.serialAssignGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.serialAssignGridContainer, this.serialAssignGridGenericName, this.serialAssignDataGrid.getGridInstance());
+        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
+        this.standardDispGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.standardDispoGridContainer, this.standardDispGridGenericName, this.standardDispDataGrid.getGridInstance());
+        this.letterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.letterListGridContainer, this.letterListGridGenericName, this.letterListDataGrid.getGridInstance());
     }
 
 

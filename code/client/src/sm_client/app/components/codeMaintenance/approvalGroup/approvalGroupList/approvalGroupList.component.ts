@@ -44,7 +44,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
         })
     }
     ngAfterViewInit(): void {
-        this.approvalGroupGridHelper = new GridHelper(this.tipSharedService.dataService, this.approvalGroupListGridContainer, this.approvalGroupListGenericName, this.gridComponent.getGridInstance());
+        this.approvalGroupGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.approvalGroupListGridContainer, this.approvalGroupListGenericName, this.gridComponent.getGridInstance());
         this.loadData();
     }
     ngOnDestroy(): void {
@@ -61,7 +61,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY',  ( event ) => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY',  ( event ) => {
             this.vari = this.dataService.returnLanguage();
             this.approvalGroupListGridConfig = this.listGetGridConfig();
         });

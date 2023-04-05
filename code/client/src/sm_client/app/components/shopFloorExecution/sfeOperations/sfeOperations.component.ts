@@ -56,12 +56,12 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
         if ( this.vari ) {
             // this.sfeOperationsGridConfig = this.listGetGridConfig(this);
         } else {
-            this.tipSharedService.rootScope.$on.$on( 'LANGUAGE_READY', function ( event, arg ) {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
                 this.vari = this.dataService.returnLanguage();
                 // self.sfeOperationsGridConfig = self.listGetGridConfig(self);
             } );
         }
-        this.domain.sfeOperationsGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.opGridController, this.domain.sfeOperationsGenericName, 
+        this.domain.sfeOperationsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.opGridController, this.domain.sfeOperationsGenericName, 
             this.sfeOperationsDataGrid.getGridInstance());
         this.domain.sfeOperationsDataGrid = this.sfeOperationsDataGrid;
         if (!this.domain.opGridConfig) {

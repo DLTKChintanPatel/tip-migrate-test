@@ -18,7 +18,6 @@ import './serializedTestInspection/snGeneral/serialNumAssignments/serialNumAssig
 // import './serializedTestInspection/snModuleSetup/snNotificationTemplate1/snNotificationTemplate';
 // import './nonconformance/ncAdministration/ncTypeSetup/ncTypeSetup';
 // import './complaintHandling/complaintHandling';
-import './transfer/transfer';
 import './dashboard/dashboard';
 // import './auditProcess/auditProcess';
 import './codeMaintenance/codeMaintenance';
@@ -172,7 +171,7 @@ export default angular.module('app.components', [
     // 'app.auditscheduling',
     //'app.operationcode',
     'dashboard',
-    'transfer',
+    // 'transfer',
     'app.codemaintenance',
     'app.auditadministration',
     // 'app.correctiveaction',

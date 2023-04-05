@@ -20,12 +20,12 @@ import { SupplierFindFormEvent } from '../common/findFormAngular/supplierFindFor
 import { map } from 'rxjs/operators';
 import { CharManagementService } from './charManagement.service';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
 import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
 
 export class CharManagementCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     charManagementService: CharManagementService;
     domain: CharManagementDomain;
     gridListContainer: string;
@@ -39,7 +39,7 @@ export class CharManagementCommonController extends BaseComponentController {
     constructor(name: string,charManagementService: CharManagementService, uiRouter : UIRouter, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.dataService, uiRouter, null, tipSharedService);
         this.charManagementService = charManagementService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = charManagementDomain;
     }
 

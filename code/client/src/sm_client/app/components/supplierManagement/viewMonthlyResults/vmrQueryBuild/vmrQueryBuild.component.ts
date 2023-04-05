@@ -14,7 +14,7 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/
 import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
 import { SurveyApprovalFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.component";
 import { ViewMonthlyResults } from "../viewMonthlyResults.component";
-import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 
 @Component({
     selector: 'vmr-query-build',
@@ -24,7 +24,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     vmrQueryBuildService: VmrQueryBuildService;
     dataService: DataService;
     domain: ViewMonthlyResultsDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     partNumber: any;
@@ -45,13 +45,13 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     }
 
     constructor(vmrQueryBuildService: VmrQueryBuildService, dataService: DataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService, 
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, 
                 viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super(viewMonthlyResultsService, dataService, viewMonthlyResultsDomain, messageDialogBoxAngularService, uiRouter, tipSharedService)
+        super(viewMonthlyResultsService, dataService, viewMonthlyResultsDomain, messageDialogBoxService, uiRouter, tipSharedService)
         this.vmrQueryBuildService = vmrQueryBuildService;
         this.dataService = dataService;
         this.domain = viewMonthlyResultsDomain;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;

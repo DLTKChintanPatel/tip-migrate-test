@@ -17,7 +17,6 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
   })
   export class TmPersonnelClassFormView extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassFormViewService: TmPersonnelClassFormViewService;
-    dataService: DataService;
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -27,12 +26,12 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     segmentRecord: any;
     viewOnly: boolean;
     dataChanged: boolean;
-    constructor(tmPersonnelClassFormViewService: TmPersonnelClassFormViewService, dataService: DataService,
+    constructor(tmPersonnelClassFormViewService: TmPersonnelClassFormViewService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, dataService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, tipSharedService);
+        super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, tipSharedService);
         this.tmPersonnelClassFormViewService = tmPersonnelClassFormViewService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = tmPersonnelClassDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
@@ -60,7 +59,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     }
     ngOnInit(): void {
         super.onInit();
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

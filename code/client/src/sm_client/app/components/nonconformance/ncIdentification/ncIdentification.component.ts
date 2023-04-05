@@ -4,7 +4,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import $log from 'hlog';
 import NonconformanceDomain from "../nonconformance.domain";
 import { ExtendedNonconform, NonconformanceCommonController } from "../nonconformanceCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import NonconformanceService from "../nonconformance.service";
 import { NcIdentificationService } from "./ncIdentification.service";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
@@ -456,8 +456,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.setLanguageFromUiConfiguration();
         });
 
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
         
 
@@ -478,8 +478,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
     
     ngAfterViewInit(): void {
-        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
-        this.ncSerialListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncSerialListGridContainer, this.ncSerialListGenericName, this.ncSerialListGrid.getGridInstance());
+        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTypeUpdateListGridContainer, this.ncTypeListGenericName, this.ncTypeUpdateListGrid.getGridInstance());
+        this.ncSerialListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncSerialListGridContainer, this.ncSerialListGenericName, this.ncSerialListGrid.getGridInstance());
         this.activate();
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCIdentificationParentId", false);

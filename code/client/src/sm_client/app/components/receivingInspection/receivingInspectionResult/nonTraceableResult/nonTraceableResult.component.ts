@@ -7,7 +7,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, Vie
 import { RIResultController } from '../RIResultController';
 import { NonTraceableResultService } from './nonTraceableResult.service';
 import { ExtendedLinkedNcDTO, ReceivingInspectionDomain } from '../../receivingInspection.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiParametersDomain } from '../../../riAdministration/riParameters/riParameters.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -143,7 +143,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, 
         public notificationService: NotificationService, public tipSharedService: TipSharedService) {
         super(receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService);
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
     }
 

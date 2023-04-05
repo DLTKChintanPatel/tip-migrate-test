@@ -26,7 +26,7 @@ import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { GtProcessItemDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessItemDTO.model';
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import DataSource from 'devextreme/data/data_source';
 import { GtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessRequestDTO.model';
 

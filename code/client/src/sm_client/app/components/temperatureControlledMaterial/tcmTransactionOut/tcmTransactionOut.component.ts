@@ -132,7 +132,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         public tipSharedService: TipSharedService) {
         super('tcmTransactionOut', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.dataService = this.tipSharedService.dataService;
+        this.dataService = this.tipSharedService.angularDataService;
         this.uiRouter = this.tipSharedService.uiRouter;
         this.hideWorkOrderRefresh = true;
         this.islocateMaterialDisabled = true;
@@ -143,7 +143,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
             this.initLanguage();
         }
         this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', function () {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
 

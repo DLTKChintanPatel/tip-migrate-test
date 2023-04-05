@@ -73,7 +73,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
         this.domain.setCurrentGridResults(this.domain.originalGridData);
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', (event) => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         })
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("gagerr")) {

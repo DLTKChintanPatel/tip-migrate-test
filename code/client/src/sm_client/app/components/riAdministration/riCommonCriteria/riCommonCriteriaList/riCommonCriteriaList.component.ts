@@ -1,12 +1,11 @@
 import $log from 'hlog';
-import { gridDoubleClick } from '../../../grid/grid.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaListService } from './riCommonCriteriaList.service';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
@@ -47,7 +46,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
         this.qyeryButton = false;
         this.repaintGrid = false;
 		if(!this.vari) {
-			this.tipSharedService.rootScope.$on('LANGUAGE_READY',() =>{
+			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
 				this.vari = this.dataService.returnLanguage();
 				this.riCommonCriteriaListGridConfig = this.listGetGridConfig();
 			} );

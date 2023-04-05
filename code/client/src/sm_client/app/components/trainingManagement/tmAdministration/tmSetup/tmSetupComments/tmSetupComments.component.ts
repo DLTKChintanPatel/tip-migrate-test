@@ -28,6 +28,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     
         this.tmSetupCommentsService = tmSetupCommentsService;
         this.domain = tmSetupDomain;
+        this.dataService = tipSharedService.angularDataService;
     }
     ngOnInit(): void {
         super.onInit();

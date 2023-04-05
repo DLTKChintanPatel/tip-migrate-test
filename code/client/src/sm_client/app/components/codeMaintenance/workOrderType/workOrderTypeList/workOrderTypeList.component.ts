@@ -1,7 +1,6 @@
 // LINT_TAG EB92D218902E33D2D37CC0D0C258D5D68ABD6B33C6D343A2C4AE58CA5FCB695F
 'use strict';
 import $log from 'hlog';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from "../../../../common/dataservice/dataService";
 import {UIRouter} from "@uirouter/angular";
@@ -11,7 +10,7 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
 import {WorkOrderTypeListService} from "./workOrderTypeList.service";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";

@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconform, ExtendedNonconformanceDTO, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -419,11 +419,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.setLanguageFromUiConfiguration();
         });
 
-		this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
-		this.tipSharedService.rootScope.$on('ESCAPE_PRESSED_MODAL_CLOSED', () => {
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'ESCAPE_PRESSED_MODAL_CLOSED', () => {
             if (this.taskTemplateModalOpened) {
                 this.taskTemplateModalOpened = false;
                 this.moveToTaskPlan();
@@ -441,9 +441,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	}
 
 	ngAfterViewInit(): void {
-		this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeListGrid.getGridInstance());
-		this.llBomListGridHelper = new GridHelper(this.tipSharedService.dataService, this.llBomListGridContainer, this.llBomListGenericName, this.llBomListGrid.getGridInstance());
-		this.ncTraceableHistoryGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTraceableHistoryGridContainer, this.ncTraceableHistoryGenericName, this.ncTraceableHistoryGrid.getGridInstance());
+		this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeListGrid.getGridInstance());
+		this.llBomListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.llBomListGridContainer, this.llBomListGenericName, this.llBomListGrid.getGridInstance());
+		this.ncTraceableHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTraceableHistoryGridContainer, this.ncTraceableHistoryGenericName, this.ncTraceableHistoryGrid.getGridInstance());
         this.setEditorConfigForTemplateSelect();
         this.setEditorConfigForStandardDisp();
         this.setEditorConfigForAddLetterNcDescription();

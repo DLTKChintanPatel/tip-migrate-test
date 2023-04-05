@@ -28,7 +28,7 @@ import { AssetNumberFindFormComponent } from "../common/findFormAngular/assetNum
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
-import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
 import { GSerialAssign } from "../../common/dataservice/domain/gSerialAssign.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
@@ -94,7 +94,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     allowAlternateGrpInTheList: boolean;
     currentOperationInfo: ShopFloorOperationInfo;
     selectedWorkOrderData: ShopFloorWorkOrderItem;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     currentTestInspection: any;
     failedOpSerialNumbers: any;
     openNcSerialNumbers: any;

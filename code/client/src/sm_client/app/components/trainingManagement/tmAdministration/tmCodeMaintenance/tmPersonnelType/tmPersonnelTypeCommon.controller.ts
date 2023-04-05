@@ -9,8 +9,8 @@ export class TmPersonnelTypeCommonController extends BaseComponentController {
 
     domain: TmPersonnelTypeDomain;
 
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, tmPersonnelTypeDomain: TmPersonnelTypeDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
+    constructor(name: string, uiRouter: UIRouter, tmPersonnelTypeDomain: TmPersonnelTypeDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
         this.domain = tmPersonnelTypeDomain;
     }
 

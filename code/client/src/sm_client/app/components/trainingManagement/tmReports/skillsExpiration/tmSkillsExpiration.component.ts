@@ -16,6 +16,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import moment from 'moment';
 import { TmReportsCommonController } from '../tmReportsCommon.controller';
 import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillsReportRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'tm-skills-expiration',
@@ -23,7 +24,7 @@ import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/d
 })
 export class TmSkillsExpiration extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillsExpirationService: TmSkillsExpirationService;
-    dataService: DataService;
+    dataService: AngularDataService;
     domain: TmReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -39,14 +40,13 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
     screenIsViewOnly: boolean;
     isSupervisorFindForm: boolean;
 
-    constructor(tmSkillsExpirationService: TmSkillsExpirationService, dataService: DataService,
+    constructor(tmSkillsExpirationService: TmSkillsExpirationService,
         tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tmSkillsExpiration',tmSkillsExpirationService, dataService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
-
+        super('tmSkillsExpiration',tmSkillsExpirationService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
         this.tmSkillsExpirationService = tmSkillsExpirationService;
         this.domain = tmReportsDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

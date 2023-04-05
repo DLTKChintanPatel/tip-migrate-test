@@ -2,7 +2,7 @@ import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog'
 import DataService from "../../common/dataservice/dataService";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
@@ -28,12 +28,11 @@ import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.
 import { Correct } from "../../common/dataservice/domain/correct.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { GridComponent, getGridInstance } from "../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { CaType } from "../../common/dataservice/domain/caType.model";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
-import { gridDoubleClick } from "../grid/grid.controller";
 import { tfToBoolean } from "../../utils/tipUtils";
 import { listNullOrEmpty } from "../../utils/listUtils";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";

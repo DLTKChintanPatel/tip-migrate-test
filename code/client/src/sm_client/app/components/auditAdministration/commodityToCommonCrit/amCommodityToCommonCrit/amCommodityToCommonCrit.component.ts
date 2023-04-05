@@ -14,7 +14,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { CommonCriteriaFindFormComponent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -42,7 +42,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
     isScreenReadOnly: boolean;
     locationGridKey: AmCommToCrit;
     mapSource: DataSource;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     multiSelectCommonCritFindForm: boolean;
     oldData: AmCommToCrit;
     originalGridData: AmCommToCrit[];
@@ -66,7 +66,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
 
         this.amCommodityToCommonCritService = amCommodityToCommonCritService;
         this.domain = domain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {
         super.onInit();

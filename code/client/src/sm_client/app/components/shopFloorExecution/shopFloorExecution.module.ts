@@ -37,6 +37,7 @@ import { SfeTraceableElementTransactionsModule } from "./sfeTransactions/sfeTrac
 import { SpecInstComponentModule } from "../tipCommonComponents/specInstComponent/specInstComponent.module";
 import { SfeIpInspectModule } from "./sfeIPInspect/sfeIpInspect.module";
 import { SfeTraceableConfigurationModule } from "./sfeTraceableConfiguration/sfeTraceableConfiguration.module";
+import { TipZoomZoomImageModule } from "../common/tipZoomZoomImage/tipZoomZoomImage.module";
 
 @NgModule({
     imports: [
@@ -75,6 +76,7 @@ import { SfeTraceableConfigurationModule } from "./sfeTraceableConfiguration/sfe
         SpecInstComponentModule,
         SfeIpInspectModule,
         SfeTraceableConfigurationModule,
+        TipZoomZoomImageModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState

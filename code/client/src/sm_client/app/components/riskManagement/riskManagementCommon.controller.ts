@@ -8,7 +8,7 @@ import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { RskCustomDataGetRequestDTO } from "../../common/dataservice/dto/rskCustomDataGetRequestDTO.model";
 import { RskCustomDataSaveRequestDTO } from "../../common/dataservice/dto/rskCustomDataSaveRequestDTO.model";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
@@ -19,7 +19,7 @@ import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ExtendedRskRecord, RiskManagementDomain, RskData, RskDomainEvents } from "./riskManagement.domian";
 import { RiskManagementService } from "./riskManagement.svc";
@@ -39,7 +39,7 @@ import { RskCustomData } from "../../common/dataservice/domain/rskCustomData.mod
 
 export class RiskManagementCommonController extends BaseComponentController {
     rsksn: number;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
     focusId: string;
     isFromUIConfig: boolean;
@@ -66,7 +66,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.dataService = tipSharedService.dataService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.RSKfrmRskProcess1114.accessType') == 'E';

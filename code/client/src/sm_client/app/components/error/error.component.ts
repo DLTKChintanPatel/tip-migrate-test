@@ -16,7 +16,7 @@ export class ErrorComponent extends BaseComponentController implements OnInit, O
     constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super('error', dataService, uiRouter, null, tipSharedService);
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

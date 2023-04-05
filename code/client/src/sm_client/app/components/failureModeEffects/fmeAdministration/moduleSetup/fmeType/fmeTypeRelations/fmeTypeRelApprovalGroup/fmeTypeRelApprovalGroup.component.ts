@@ -73,7 +73,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -113,7 +113,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.fmeTypeApprGroupRelList != null) {
                         this.gridData = data.fmeTypeApprGroupRelList;
@@ -234,7 +234,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
         if (params.fmeTypeApprGroupRelRecord.groupId) {
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
                     if (index != -1) {
@@ -245,12 +245,12 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
                 }
             });
         } else {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     openDeleteRelationConfirmation() {
-        this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
@@ -264,7 +264,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
@@ -311,7 +311,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
             if (selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.gridData.some(item2 => item2.groupId == item.apprGrp));
                 if (exist) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("DUPLICATE"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     selectedRows.forEach((element) => {
                         if (element.apprGrp) {
@@ -326,7 +326,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
                             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                                 if (data.message) {
                                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     this.gridData.push(data.fmeTypeApprGroupRelRecord);
                                 }

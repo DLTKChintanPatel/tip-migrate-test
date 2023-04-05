@@ -19,16 +19,16 @@ import { GPlanningTypeUpdateRequestDTO } from '../../../../common/dataservice/dt
 
 export class PlanningType extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeService: PlanningTypeService;
-    dataService: DataService;
     vari: any[];
     domain: PlanningTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
-    constructor(planningTypeService: PlanningTypeService, dataService: DataService,
+    constructor(planningTypeService: PlanningTypeService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("planningType", planningTypeService,dataService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
+        super("planningType", planningTypeService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
+        this.dataService = tipSharedService.angularDataService;
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -36,7 +36,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

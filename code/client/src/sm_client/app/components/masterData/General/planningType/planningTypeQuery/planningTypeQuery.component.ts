@@ -20,16 +20,16 @@ import $log from 'hlog';
 
 export class PlanningTypeQuery extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeQueryService: PlanningTypeQueryService;
-    dataService: DataService;
+
     vari: any[];
     domain: PlanningTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    constructor(planningTypeQueryService: PlanningTypeQueryService, dataService: DataService, 
+    constructor(planningTypeQueryService: PlanningTypeQueryService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("planningTypeQuery",planningTypeQueryService, dataService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
+        super("planningTypeQuery",planningTypeQueryService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
         this.planningTypeQueryService = planningTypeQueryService;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = planningTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

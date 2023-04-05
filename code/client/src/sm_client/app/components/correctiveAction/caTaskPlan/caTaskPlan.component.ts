@@ -5,7 +5,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -139,7 +139,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-		this.userData = this.tipSharedService.dataService.getUser().getUserData();
+		this.dataService = tipSharedService.angularDataService;
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem = {};
 		this.thisContext = this;
@@ -191,12 +192,12 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	ngAfterViewInit(): void {
-		this.caTaskPlanGridHelper = new GridHelper(this.tipSharedService.dataService, this.caCodesGridContainer, this.caTaskPlanGridGenericName, this.caTaskPlanGrid.getGridInstance());	
+		this.caTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caCodesGridContainer, this.caTaskPlanGridGenericName, this.caTaskPlanGrid.getGridInstance());	
 		if (this.vari) {
             this.activate();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.activate();
             });
         }
@@ -857,8 +858,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
                 let promise = self.dataService.copyAttachments( copyAttachmentsDTO )
-                    .then( result => {
-                        rowData.attachGrpTaskPlan = result.data;
+                    .subscribe( result => {
+                        rowData.attachGrpTaskPlan = result;
                     } );
                 promiseList.push(promise);
             }

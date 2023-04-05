@@ -21,7 +21,6 @@ import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.m
 export class ProjectToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService;
     domain: ProjectToPlanApprovalRelationDomain;
-    dataService: DataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GProject> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -38,7 +37,7 @@ export class ProjectToPlanApprovalRelationList extends BaseComponentController i
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_TO_PLAN_APPROVAL_RELATION_GRID_GENERIC_NAME;
 
         this.domain = projectToPlanApprovalRelationDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
 
         this.vari = this.dataService.languageObject;
     }

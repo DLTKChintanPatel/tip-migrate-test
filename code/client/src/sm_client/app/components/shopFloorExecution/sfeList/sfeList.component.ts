@@ -6,8 +6,6 @@ import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.
 import { SfeListService } from "./sfeList.service";
 import $log from 'hlog';
 import lodash from 'lodash';
-import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import { MessageDialogBoxAngular } from "../../messageDialogBoxAngular/messageDialogBoxAngular.component";
 import { StateParams } from "@uirouter/core";
 import { ConditionFormatColumn, ConditionFormatEvent, ConditionalFormatItem } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.types";
 import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
@@ -155,7 +153,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
             this.domain.setQueryType(origQueryType);
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 let origQueryType = this.domain.getQueryType();
                 this.domain.setQueryType("SFE_WO");
@@ -171,11 +169,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     initializeGridHelper(): void {
-        this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName, 
+        this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName, 
                 this.infoWoDataGrid.getGridInstance());
-        this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName, 
+        this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName, 
                 this.infoTiDataGrid.getGridInstance());
-        this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName, 
+        this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName, 
                 this.infoWoRouteGrid.getGridInstance());
         
     }

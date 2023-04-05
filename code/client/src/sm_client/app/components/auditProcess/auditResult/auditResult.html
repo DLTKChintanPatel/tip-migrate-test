@@ -11,7 +11,7 @@
             </div>
             <div [hidden]="domain.isFromUIConfiguration" class="row">
                 <div class="col-sm-12">
-                    <tip-grid-angular #auditCriteriaGrid
+                    <tip-grid #auditCriteriaGrid
                         [gridContainer]="gridContainer"
                         [gridConfig]="gridConfig"
                         [results]="auditCriteriaGridData"
@@ -23,7 +23,7 @@
                             {templateName: 'passFailViewTemplate', template: passFailViewTemplate},
                             {templateName: 'caNumberViewTemplate', template: caNumberViewTemplate}
                         ]">
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
             </div>
             <tip-admin-ui-drawer 
@@ -222,14 +222,14 @@
                 </div>
                 <div [hidden]="domain.isFromUIConfiguration" class="row" style="margin-bottom: 72px">
                     <div class="col-sm-12">
-                        <tip-grid-angular #auditToCaListGrid
+                        <tip-grid #auditToCaListGrid
                             [gridContainer]="auditToCaListGridContainer"
                             [gridConfig]="gridConfigForAuditToCaList"
                             [results]="auditToCaListGridData"
                             [stateGenericName]="auditToCaListGeneraicName"
                             [gridHelper]="auditToCaListGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>            
@@ -287,12 +287,12 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular #generatingCaSelectListGrid
+                                <tip-grid #generatingCaSelectListGrid
                                     [gridContainer]="generatingCaSelectListGridContainer"
                                     [gridConfig]="generatingCaSelectListGridConfig"
                                     [results]="generatingCaSelectListGridData"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -318,14 +318,14 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular #caTypeListGrid
+                                <tip-grid #caTypeListGrid
                                     [gridContainer]="caTypeListGridContainer"
                                     [gridConfig]="caTypeListGridConfig"
                                     [results]="caTypeListGridData"
                                     [stateGenericName]="caTypeListGridGenericName"
                                     [gridHelper]="caTypeListGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>

@@ -17,7 +17,6 @@ import {GenericCodeMaintenanceHeaderButtonRowComponent} from "../../../codeMaint
   })
 export class ProjectToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     projectToPlanApprovalRelationService: ProjectToPlanApprovalRelationService;
-    dataService: DataService;
     vari: any[];
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -30,7 +29,7 @@ export class ProjectToPlanApprovalRelation extends BaseComponentController imple
         super("projectToPlanApprovalRelation", dataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.domain = projectToPlanApprovalRelationDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.projectToPlanApprovalRelationService = projectToPlanApprovalRelationService;

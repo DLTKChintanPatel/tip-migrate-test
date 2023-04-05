@@ -23,7 +23,7 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
 	ngOnInit(): void {
 		super.onInit();
 		
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
         } );
         this.subscribeToEventQueueService(this.domain, 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {

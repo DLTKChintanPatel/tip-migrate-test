@@ -14,7 +14,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
 import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { SnSpecInstructionsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/snSpecInstructionsResponseDTO.model';
 import { GUiCustomRecords } from 'src/sm_client/app/common/dataservice/domain/gUiCustomRecords.model';
 import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
@@ -62,7 +62,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;
     dataService: DataService;
     domain: TraceableElementTransactionsDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     readOnly: boolean;
@@ -225,7 +225,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
         this.domain = traceableElementTransactionsDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
         this.toolNumEntry = this.getToolNumEntry();
         this.sfeDomain = sfeDomain;
@@ -419,7 +419,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxAngularService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
@@ -545,7 +545,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             this.traceableElementTransactionsFormViewService.getSnSpecInstructionsForSnTransHist(params).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let specInsData = data ? data : null;
                     this.loadSnSpecInstructionsData(specInsData);
@@ -580,7 +580,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             this.traceableElementTransactionsFormViewService.getTraceElementTransactionsAuditTrail(params).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     showModal("#traceElementTransAuditModal");
                     this.commentsHistAttachSettings.attachmentGrp = 0;
@@ -1044,7 +1044,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     this.traceableElementTransactionsFormViewService.getGUiAssetSpecData(getAssetSpecParam).subscribe(data => {
                         if (data.message) {
                             let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            this.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.groupNoToAssetVal = [];
                             this.groupToRequiredAssetValMap = {};
@@ -1275,7 +1275,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             <div class="row" style="padding-top: 5px;">
                 <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                     <!--+ element.id-->
-                    <tip-grid-angular #sfeTimeLapseInfoDataGrid
+                    <tip-grid #sfeTimeLapseInfoDataGrid
                         [gridContainer]="sfeTimeLapseInfoGridContainer + element.id"
                         [gridConfig]="timeLapseInfoGridConfig"
                         [results]="timeLapseInfoGridDataCollection[element.id]" 
@@ -1283,7 +1283,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                         [lang]="vari[0]"
                         [gridHelper]="sfeTimeLapseInfoGridHelper"
                     >
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
             </div>
         </div>`;
@@ -1420,7 +1420,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     return data.stepSn;
                 }
@@ -1712,7 +1712,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     $log.info('get shopTools Data: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
-                        this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         showModal("#assetUsageModal");
                         if (data.sfeToolUsage) {
@@ -1764,7 +1764,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     this.modalYesEvent = this.saveToolNumEntered;
                     showModal('#warningMessYesNo');
                 } else {
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     this.toolNumEntry.toolNum = "";
                     this.toolNumEntry.toolNumDesc = "";
                 }

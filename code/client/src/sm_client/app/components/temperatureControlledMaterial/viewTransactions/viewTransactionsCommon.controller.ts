@@ -7,10 +7,10 @@ import { ViewTransactionsService } from "./viewTransactions.service";
 import { ViewTransactionDTO } from "src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model";
 
 export class ViewTransactionsCommonController extends BaseComponentController {
-    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public name: string, public uiRouter: UIRouter,
         public domain: ViewTransactionsDomain, public tipSharedService: TipSharedService,
         public viewTransactionsService: ViewTransactionsService) {
-        super(name, dataService, uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.dataService, uiRouter, domain, tipSharedService);
     }
 
     prevRecord() {

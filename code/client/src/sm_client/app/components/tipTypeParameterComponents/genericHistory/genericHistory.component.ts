@@ -54,7 +54,7 @@ export class GenericHistory implements AfterViewInit {
     ngAfterViewInit(): void {
         this.setEditorConfig();
         this.initAttachmentBars();
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainer, 
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, 
         this.stateGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.gridConfig ? this.gridConfig : this.getHistoryGridConfig();
         this.onContentReady.emit();

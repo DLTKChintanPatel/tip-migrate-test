@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="form-horizontal" style="width: 600px;">
     <div class="form-group">
         <div class="col-sm-12">
@@ -10,28 +11,28 @@
     <div class="modal-dialog" role="document" style="margin-top: 165px;">
         <div class="modal-content" style="height:300px;width:400px;">
             <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD_REQ}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].CHANGE_PASSWORD_REQ}}</div>
+                <h5 class="modal-title " attr.title="{{vari[0].CHANGE_PASSWORD_REQ}}">
+                    <div class="fixed-length" style="width: 270px;">{{vari[0].CHANGE_PASSWORD_REQ}}</div>
                 </h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <div class="col-sm-5" align="right"><label for="loginId">{{vm.vari[0].USERNAME}}</label></div>
+                        <div class="col-sm-5" align="right"><label for="loginId">{{vari[0].USERNAME}}</label></div>
                         <div class="col-sm-7">
-                            <input type="text" id="loginId" ng-model="vm.loginId" readonly  name="loginId" name="loginId" autocomplete="off"/>
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.loginId, vm.vari[0].USERNAME, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                            <input type="text" id="loginId" [(ngModel)]="loginId" readonly  name="loginId" name="loginId" autocomplete="off"/>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(loginId, vari[0].USERNAME, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                         </div>
-                        <div class="col-sm-5" align="right"><label for="passWord">{{vm.vari[0].OLD_PASSWORD}}</label></div>
-                        <div class="col-sm-7"><input type="password" id="passWord" ng-model="vm.password" /></div>
-                        <div class="col-sm-5" align="right"><label for="newPassword">{{vm.vari[0].NEW_PASSWORD}}</label></div>
-                        <div class="col-sm-7"><input type="password" id="newPassword" ng-model="vm.newpassword" /></div>
-                        <div class="col-sm-5" align="right"><label for="confirmPassword">{{vm.vari[0].CONFIRM_PASSWORD}}</label></div>
-                        <div class="col-sm-7"><input type="password" id="confirmPassword" ng-model="vm.confirmpassword" /></div>
+                        <div class="col-sm-5" align="right"><label for="passWord">{{vari[0].OLD_PASSWORD}}</label></div>
+                        <div class="col-sm-7"><input type="password" id="passWord" [(ngModel)]="password" /></div>
+                        <div class="col-sm-5" align="right"><label for="newPassword">{{vari[0].NEW_PASSWORD}}</label></div>
+                        <div class="col-sm-7"><input type="password" id="newPassword" [(ngModel)]="newpassword" /></div>
+                        <div class="col-sm-5" align="right"><label for="confirmPassword">{{vari[0].CONFIRM_PASSWORD}}</label></div>
+                        <div class="col-sm-7"><input type="password" id="confirmPassword" [(ngModel)]="confirmpassword" /></div>
                         
                     </div>
                     <div style="margin-top:10px" align="center">
-                        <button class="btn btn-primary changePWDModal" type="button" ng-click="vm.forceChangePSW()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT}} </div></button>
+                        <button class="btn btn-primary changePWDModal" type="button" (click)="forceChangePSW()" attr.title="{{vari[0].SUBMIT}}"><div class="fixed-length" style="width: 60px;">{{vari[0].SUBMIT}} </div></button>
                     </div>
                 </div>
             </div>
@@ -44,12 +45,12 @@
     <div class="modal-dialog" style="margin-top: 165px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;">
-                {{vm.vari[0].PW_CHANGE_SUCCESS}}
+                {{vari[0].PW_CHANGE_SUCCESS}}
                 <br/>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.donePassword()" ng-attr-title="{{vm.vari[0].OK}}" >
-                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
+                <button type="button" class="btn btn-primary" (click)="donePassword()" attr.title="{{vari[0].OK}}" >
+                    <div class="fixed-length" style="width:30px;">{{vari[0].OK}}</div>
                 </button>
             </div>
         </div>
@@ -61,28 +62,28 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].PW_CHANGE_FAILED}}<br/>
-                {{vm.error}}
+                {{vari[0].PW_CHANGE_FAILED}}<br/>
+                {{error}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.openForcePassword()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" (click)="openForcePassword()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipinfodrilldownform lang='vari[0]' pagescope='vm'></tipinfodrilldownform>
 
 <div class="modal" id="markAsApproval" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.markAsApprovalMsg}}
+                    {{markAsApprovalMsg}}
                 <label></label>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.markAsApprove()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal"  ng-click="vm.unlockRecord()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="markAsApprove()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal"  (click)="unlockRecord()" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
             </div>
         </div>
     </div>
@@ -92,10 +93,10 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.successMessage}}
+                {{successMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk();vm.unlockRecord()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="warningClickOk();unlockRecord()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -106,10 +107,10 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk();vm.unlockRecord()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="warningClickOk();unlockRecord()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -119,11 +120,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.reAuthAttemptYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal"  ng-click="vm.reAuthAttemptNo()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="reAuthAttemptYes()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal"  (click)="reAuthAttemptNo()" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
             </div>
         </div>
     </div>
@@ -133,11 +134,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                    <div class="fixed-length" ng-click="vm.reAuthAttemptNo()" style="width: 30px;">{{vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                    <div class="fixed-length" (click)="reAuthAttemptNo()" style="width: 30px;">{{vari[0].OK }}</div>
                 </button>
             </div>
         </div>
@@ -148,11 +149,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                    <div class="fixed-length" ng-click="vm.reAuthAttemptNo()" style="width: 30px;">{{vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                    <div class="fixed-length" (click)="reAuthAttemptNo()" style="width: 30px;">{{vari[0].OK }}</div>
                 </button>
             </div>
         </div>
@@ -164,10 +165,10 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk();vm.unlockRecord()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="warningClickOk();unlockRecord()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -177,10 +178,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.unlockRecord()" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="unlockRecord()" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
@@ -191,33 +192,10 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickOkWarnModal()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<!-- loginIdModal model -->
-<div class="modal" id="loginIdModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SELECT_LOGINID}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <tipgrid gridcontainer="vm.loginIdContainer" gridconfig="vm.loginIdGridConfig" results="vm.loginIdGridData"></tipgrid>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" ng-click="vm.loginIdModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickOkWarnModal()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -227,12 +205,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].PW_CHANGE_FAILED}}
-                <br /> {{vm.error}}
+                {{vari[0].PW_CHANGE_FAILED}}
+                <br /> {{error}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
-                    <div class="fixed-length" ng-click="vm.reAuthAttemptNo()" style="width: 30px;">{{vm.vari[0].OK }}</div>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                    <div class="fixed-length" (click)="reAuthAttemptNo()" style="width: 30px;">{{vari[0].OK }}</div>
                 </button>
             </div>
         </div>
@@ -245,10 +223,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
             </div>
         </div>
     </div>
@@ -259,23 +237,27 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 ng-if="vm.expirationWarningFromMaterialAllocationLoad" class="modal-title">{{vm.vari[0].EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE}}</h5>
-                <h5 ng-if="!vm.expirationWarningFromMaterialAllocationLoad && !vm.overConsumptionAuthorizationFromTransactionModal"class="modal-title">{{vm.vari[0].SUPERVISOR_SKILL_LEVEL_OVERRIDE}}</h5>
-                <h5 ng-if="vm.overConsumptionAuthorizationFromTransactionModal" class="modal-title">{{vm.vari[0].OVER_CONSUMPTION_AUTHORIZATION_REQUIRED}}</h5>
+                <h5 *ngIf="expirationWarningFromMaterialAllocationLoad" class="modal-title">{{vari[0].EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE}}</h5>
+                <h5 *ngIf="!expirationWarningFromMaterialAllocationLoad && !overConsumptionAuthorizationFromTransactionModal"class="modal-title">{{vari[0].SUPERVISOR_SKILL_LEVEL_OVERRIDE}}</h5>
+                <h5 *ngIf="overConsumptionAuthorizationFromTransactionModal" class="modal-title">{{vari[0].OVER_CONSUMPTION_AUTHORIZATION_REQUIRED}}</h5>
             </div>
             <div class="modal-body">
-                <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.authenticateWarningMessage }}</span></div>
+                <div *ngIf="errorMessageShow" style="color: red"><span>{{ authenticateWarningMessage }}</span></div>
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
-                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].OVERRIDE_COMMENTS}}">{{vm.vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                        <textarea  class="form-control" rows="6" ng-model="vm.overrideComments" ng-change="vm.updateResultText()" ng-class="{'required-field': vm.drawRedBorder}"></textarea>
-                        <attachmentbar class="dropdown" settings="vm.skillLevelResultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
+                        <label class="wrap-lablel" style="width:80px;" attr.title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
+                        <textarea  class="form-control" rows="6" [(ngModel)]="overrideComments" [ngClass]="{'required-field': drawRedBorder}"></textarea>
+                        <tip-attachment-bar #skillLevelResultsAttachment
+                        [vari]="vari"
+                        [(settings)]="skillLevelResultsAttachSettings"
+                        (saveAttachmentGrp)="saveResultAttachments($event)"
+                       ></tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-mousedown="vm.cancelClickedFromSkillLevelWarnModal()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.supervisorAuthenticateSuccess" ng-click="vm.performOverride()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelClickedFromSkillLevelWarnModal()">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

@@ -62,7 +62,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
         this.qyeryButton = false;
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.ipTypeParamsListGridConfig = this.listGetGridConfig();
         });
 

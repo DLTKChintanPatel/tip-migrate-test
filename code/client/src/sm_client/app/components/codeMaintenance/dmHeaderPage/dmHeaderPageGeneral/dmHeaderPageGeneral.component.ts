@@ -8,7 +8,7 @@ import {TipZoomMemoFormComponent, ZoomElementDataType} from "../../../common/tip
 import { DmHeaderPageGeneralService } from './dmHeaderPageGeneral.service';
 import DataService from '../../../../common/dataservice/dataService';
 import { DmHeaderPageDomain } from '../dmHeaderPage.domain';
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
@@ -22,7 +22,7 @@ export class DmHeaderPageGeneral extends BaseComponentController implements OnIn
     dmHeaderPageGeneralService: DmHeaderPageGeneralService;
     dataService: DataService;
     domain: DmHeaderPageDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     headerLoading: boolean;
@@ -30,7 +30,7 @@ export class DmHeaderPageGeneral extends BaseComponentController implements OnIn
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(dmHeaderPageGeneralService: DmHeaderPageGeneralService, dataService: DataService,
-                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxAngularService,
+                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("dmHeaderPageGeneral", dataService, uiRouter, dmHeaderPageDomain, tipSharedService);
 

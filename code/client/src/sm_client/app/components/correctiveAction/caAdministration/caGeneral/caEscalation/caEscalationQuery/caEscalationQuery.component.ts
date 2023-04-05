@@ -20,18 +20,17 @@ import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/
 	templateUrl: './caEscalationQuery.html'
   })
 export class CaEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
     vari: any[];
     domain: CaEscalationDomain;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindFormComponent: CorrectiveActionFindFormComponent;
     caNumberMRUValues: any;
 
-    constructor(private caEscalationQueryService: CaEscalationQueryService, dataService: DataService, 
+    constructor(private caEscalationQueryService: CaEscalationQueryService, 
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalationQuery", dataService, uiRouter, caEscalationDomain, tipSharedService);
+        super("caEscalationQuery",  tipSharedService.dataService, uiRouter, caEscalationDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = caEscalationDomain;
         this.vari = this.dataService.languageObject;
         this.domain.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];

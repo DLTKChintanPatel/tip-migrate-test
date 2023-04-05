@@ -28,7 +28,6 @@ import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/d
 })
 export class ProjectToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService;
-    dataService: DataService;
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -60,7 +59,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
 
         this.projectToPlanApprovalRelationFormViewService = projectToPlanApprovalRelationFormViewService;
         this.domain = projectToPlanApprovalRelationDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
         this.loginIdApprovalRelationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_APPROVAL_GRID_CONTAINER;

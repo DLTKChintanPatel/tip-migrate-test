@@ -64,7 +64,7 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     showMessage(message: string, decision: string): Promise<string> {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), decision);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), decision);
     }
 
     setAccess(): void {

@@ -38,7 +38,7 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
         this.assetRepairService = assetRepairService;
         this.vari = this.dataService.returnLanguage();
         this.uiRouter = uiRouter;
-        if (!tipSharedService.rootScope.previousState.includes("app.assetrepair")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.assetrepair")) {
             this.domain.clear();
         }
         super.activate();

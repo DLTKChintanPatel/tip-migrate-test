@@ -16,7 +16,7 @@ import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({
     selector: 'audit-list',
@@ -104,19 +104,19 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     ngAfterViewInit(): void {
-        this.auditListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent.getGridInstance());
+        this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent.getGridInstance());
         this.setPwadmin().then(() => {
             if (this.vari) {
                 this.activate();
             } else {
-                this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
+                this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                     this.vari = this.dataService.returnLanguage();
                     this.activate();
                 });
             }
         });
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         if (this.passedQuery) {
             this.mapSource = null;
             this.loadAuditList(this.passedQuery);

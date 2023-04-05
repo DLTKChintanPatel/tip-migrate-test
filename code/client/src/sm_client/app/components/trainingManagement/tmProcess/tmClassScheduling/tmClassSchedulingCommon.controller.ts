@@ -35,7 +35,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     }
 
     showMessageBox(msg: string, decision: string): Promise<string> {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), decision);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
     navToListTab(): void {

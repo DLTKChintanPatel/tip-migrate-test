@@ -66,7 +66,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         };
         this.riAuditTrailService.getRiRecordAuditList(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.riIdentAuditGridData = data.auditList;
                ($(this.riAuditTrailModal.nativeElement) as any).modal('show');
@@ -84,7 +84,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
                 };
                 this.riAuditTrailService.getRiTransactHistList(params1).subscribe(data1 => {
                     if (data1.message) {
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.riTransactAuditGridData = data1.histList;
                     }

@@ -18,7 +18,6 @@ import { ViewTransactionsListService } from "./viewTransactionsList.service";
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipAttachmentSettings } from './../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ViewTransactionsService } from "../viewTransactions.service";
-import GridController from './../../../grid/grid.controller';
 import moment from 'moment';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
@@ -53,8 +52,8 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     
     constructor(private viewTransactionsListService: ViewTransactionsListService, public domain: ViewTransactionsDomain, 
         public tipSharedService: TipSharedService, public viewTransactionsService: ViewTransactionsService) {
-        super("viewTransactionsList", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService, viewTransactionsService);
-
+        super("viewTransactionsList", tipSharedService.uiRouter, domain, tipSharedService, viewTransactionsService);
+        this.dataService = tipSharedService.angularDataService;
         this.domain.clear();
         this.gridListContainer = this.enums.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;
         this.gridListGenericName = this.enums.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME;
@@ -117,11 +116,11 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     }
 
     getCurrentDate() {
-        this.dataService.getCurrentDBTime().then(data => {
+        this.dataService.getCurrentDBTime().subscribe(data => {
             if (data.message) {
                 this.currentDate = new Date();
             } else {
-                this.currentDate = moment(data.data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
+                this.currentDate = moment(data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
             }
         });
     }
@@ -274,7 +273,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     }
 
     getMaterialExpirViewOverrideGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.viewTransactionsListService.getMaterialExpirViewOverrideGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

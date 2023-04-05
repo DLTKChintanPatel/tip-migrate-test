@@ -8,7 +8,7 @@ import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaActionHistoryService } from "./caActionHistory.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
 import { GenericHistory } from "../../tipTypeParameterComponents/genericHistory/genericHistory.component";
-import { NotificationService } from "../../../common/notification/notification.svc";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { CaAging } from "src/sm_client/app/common/dataservice/domain/caAging.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -121,8 +121,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		if (this.vari) {
 			this.caActionHistoryGridConfig = this.getActionHistoryGridConfig();
 		} else {
-			this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-				this.vari = this.tipSharedService.dataService.returnLanguage();
+			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+				this.vari = this.tipSharedService.angularDataService.returnLanguage();
 				this.caActionHistoryGridConfig = this.getActionHistoryGridConfig();
 			});
 		}

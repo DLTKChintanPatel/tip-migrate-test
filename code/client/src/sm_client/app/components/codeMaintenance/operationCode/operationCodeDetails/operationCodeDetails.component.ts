@@ -725,15 +725,15 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         if ( this.operationRecord && this.operationRecord.operationCode ) {
             if ( ( this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S" ) && this.operationRecord.opControlInspection != "T" ) {
                 this.warningMessage = this.vari[0].OPERATION_CODE_OPERATION_TYPE_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHOD;
-                this.messageDialogBoxService.show(this.warningMessage);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
               //  angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else if (this.operationRecord.opControlInspection === 'T' && !(this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S")) {
                 this.warningMessage = this.vari[0].OPERATION_CODE_WITH_OPERATION_CONTROL_SET_TO_INSPECTION_MUST_HAVE_DEFAULT_OPERATION_METHOD_I_OR_S;
-                this.messageDialogBoxService.show(this.warningMessage);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else if (this.operationRecord.opControlManufacturing === 'F' && this.operationRecord.launchExternalType == "N") {
                 this.warningMessage = this.vari[0].OPERATION_CODE_WITH_OPERATION_METHOD_SET_TO_MANUFACT_MUST_HAVE_DEFAULT_OPERATION_TYPE_MANU;
-                this.messageDialogBoxService.show(this.warningMessage);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else {
                 if ( this.isDataModified ) {
@@ -754,7 +754,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                             this.isDataModified = false;
                         } else if ( data.message ) {
                             this.warningMessage = this.getWarnMessage(data.message);
-                            this.messageDialogBoxService.show(this.warningMessage);
+                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                            // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
                         } else {
                             this.operationRecord = data.operationRecord;
@@ -780,7 +780,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         } else {
             if ( !this.operationRecord || !this.operationRecord.operationCode ) {
                 this.warningMessage = this.vari[0].ENTER_OPERATION_CODE;
-                this.messageDialogBoxService.show(this.warningMessage);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             }
         }

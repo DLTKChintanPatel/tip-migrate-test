@@ -3,7 +3,7 @@ import $log from 'hlog';
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { UIRouter } from '@uirouter/core';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
@@ -53,7 +53,7 @@ export class PurchasingDetailService {
     riPwAdmin: RiPwadmin;
     warningMessage: string;
     vari: any[];
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     riSetupData : RiSetup;
     canEditAndIsActivePO: boolean;
@@ -81,11 +81,11 @@ export class PurchasingDetailService {
     newRouteCode: any;
     newPlanningStatus: any; 
   
-    constructor(angularDataService: AngularDataService, dataService: DataService, messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter) {
+    constructor(angularDataService: AngularDataService, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
         this.angularDataService = angularDataService;
         this.dataService = dataService;
         this.vari = this.dataService.languageObject;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.purchaseData = {};
         this.origPoLine = {};
@@ -267,11 +267,11 @@ export class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
                 this.poLineList = data;
                 this.listLoaded = true;
@@ -295,7 +295,7 @@ export class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.poLineList = data;
                 $log.info('poLineList-' + this.poLineList.length);
@@ -315,7 +315,7 @@ export class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.clauseList = data;
                 $log.info('getPurchaseLineClauseList-' + this.clauseList.length);
@@ -345,7 +345,7 @@ export class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.currentPOLine = lodash.extend(rowData, data);
 
@@ -553,7 +553,7 @@ export class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.massUpdateData = data;
                 this.poLineList = this.massUpdateData.purchasingDetailList;
@@ -561,7 +561,7 @@ export class PurchasingDetailService {
                 if (preventedRecordsMessage) {
                     //TODO: The message variable is populating ok, but the message does not display.
                     this.warningMessage = preventedRecordsMessage;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
             }
         }));
@@ -576,7 +576,7 @@ export class PurchasingDetailService {
                 } else {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 }
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.routeCodeList = data;
             }
@@ -595,7 +595,7 @@ export class PurchasingDetailService {
             let message = data.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxAngularService.show(message, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                 return null;
             } else {
                 return data;
@@ -615,7 +615,7 @@ export class PurchasingDetailService {
             let message = data.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 return null;
             } else {
                 return data;
@@ -640,7 +640,7 @@ export class PurchasingDetailService {
                     } else {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     }
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.UpdatePDData = data;
                     this.currentPOLine.purchaseNotesMtsn = this.UpdatePDData.riPoLineItem.purchNotesMtsn;

@@ -21,7 +21,7 @@ import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stat
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpInspectService } from '../ipInspect.service';
 import { ipInspectListService } from './ipInspectList.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { ItemMasterControlFindFormComponent } from '../../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
@@ -182,7 +182,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
         setTimeout(() => {
             this.loadPivotGrid = true;
-            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
             this.updatePivotDataSource();
             this.setPivotGridConfig();
         }, 100);

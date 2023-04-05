@@ -63,7 +63,7 @@
                                             </button>
                                     </div>
                                 </div>
-                                <tip-grid-angular #partGroupListGrid
+                                <tip-grid #partGroupListGrid
                                     [gridContainer]="gridContainerForPartGroupList"
                                     [gridConfig]="gridConfigForPartGroupList"
                                     [results]="partGroupListData"
@@ -74,7 +74,7 @@
                                         templateName: 'revisedByViewTemplate',
                                         template: revisedByViewTemplate
                                     }]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -100,7 +100,7 @@
                                             </button>
                                     </div>
                                 </div>
-                                <tip-grid-angular #processCodeListGrid
+                                <tip-grid #processCodeListGrid
                                     [gridContainer]="gridContainerForProcessCodeList"
                                     [gridConfig]="gridConfigForProcessCodeList"
                                     [results]="processCodeListData"
@@ -111,7 +111,7 @@
                                         templateName: 'revisedByViewTemplate',
                                         template: revisedByViewTemplate
                                     }]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -137,7 +137,7 @@
                                             </button>
                                     </div>
                                 </div>
-                                <tip-grid-angular #commodityCodeListGrid
+                                <tip-grid #commodityCodeListGrid
                                     [gridContainer]="gridContainerForCommodityCodeList"
                                     [gridConfig]="gridConfigForCommodityCodeList"
                                     [results]="commodityCodeListData"
@@ -148,7 +148,7 @@
                                         templateName: 'revisedByViewTemplate',
                                         template: revisedByViewTemplate
                                     }]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -174,7 +174,7 @@
                                             </button>
                                     </div>
                                 </div>
-                                <tip-grid-angular #partNumberListGrid
+                                <tip-grid #partNumberListGrid
                                     [gridContainer]="gridContainerForPartNumberList"
                                     [gridConfig]="gridConfigForPartNumberList"
                                     [results]="partNumberListData"
@@ -185,7 +185,7 @@
                                         templateName: 'revisedByViewTemplate',
                                         template: revisedByViewTemplate
                                     }]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -313,12 +313,12 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
-                        <tip-grid-angular #previewCritGrid
+                        <tip-grid #previewCritGrid
                             [gridContainer]="previewCritGridContainer" 
                             [gridConfig]="previewCritGridConfig" 
                             [results]="domain.previewCritDataList" 
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

@@ -2,8 +2,6 @@
 'use strict';
 import $log from 'hlog';
 
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridClearFilter, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MassEntryDataService } from './tcMassDataEntry.service';
@@ -332,7 +330,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
 
     defaultAllSelected() {
-        let rows = gridGetSelectedRowsDataAll( this.tcLowerLevelGridContainer );
+        let rows = []; // gridGetSelectedRowsDataAll( this.tcLowerLevelGridContainer );
         for (let row of rows) {
             if (row.isConfigComplete !== 'T') {
                 let changed = false;
@@ -491,7 +489,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
 
     getLowerLevelGridConfig ( lang ) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.tcMassDataEntryService.getLowerLevelGridColumns( lang, this.userCanEditLower, this.tcdomain );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
@@ -519,7 +517,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         };
         gridConfig.onRowPrepared = (e) => {
             if (e.rowType === 'data' && e.data.isConfigComplete === 'T') {
-                e.rowElement.addClass('disabled-row');
+                e.rowElement.classList.add('disabled-row');
             }
         };
         gridConfig.onEditingStart = (e) => {
@@ -573,13 +571,13 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         gridConfig.onEditorPrepared = ( e ) => {
             if ( e.parentType === 'dataRow' ) {
                 if ( e.dataField == 'softwareCscName' ) {
-                    let fld = e.editorElement[e.editorElement.data().dxComponents[0]]( 'instance' );
+                    let fld = e.editorElement[e.editorElement.dataset.dxComponents[0]]( 'instance' );
                     if ( fld !== undefined ) {
                         fld.option( "disabled", !( e.row.data.softwareRequired == 'T' ) );
                     }
                 }
                 if ( e.dataField == 'softwareVersion' ) {
-                    let fld = e.editorElement[e.editorElement.data().dxComponents[0]]( 'instance' );
+                    let fld = e.editorElement[e.editorElement.dataset.dxComponents[0]]( 'instance' );
                     if ( fld !== undefined ) {
                         fld.option( "disabled", !( e.row.data.softwareRequired == 'T' ) );
                     }
@@ -597,7 +595,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                     if ( message ) {
                         self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                        
-                       this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                       this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let dataGrid = this.dataGrid.getGridInstance();
                         let i = dataGrid.getRowIndexByKey( e.key );
@@ -617,10 +615,10 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 "allowRevisionDifference": self.tcdomain.snSetup.defaultAllowRevDiffValue
             };
         };
-        gridConfig.stateStoring = initGridStateStoring( this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.gridConfigList, this.vari[0] );
-        };
+        // gridConfig.stateStoring = initGridStateStoring( this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName );
+        // gridConfig.onToolbarPreparing = ( e ) => {
+        //     getToolBarConfig( e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.gridConfigList, this.vari[0] );
+        // };
         return gridConfig;
     }
 
@@ -653,7 +651,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 //.element('#warningMessageTcMassDataEntry').modal('show');
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 while (this.domain.massEntryLowerLevelList.length > 0) {
                     this.domain.massEntryLowerLevelList.pop();
@@ -708,7 +706,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.tcdomain.manageIndenturedList = data;
                     if ( this.tcdomain.isShopFloorTc ) {
@@ -723,8 +721,8 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
 
     getSelectedRow () {
-        let rows = gridGetSelectedRowsDataAll( this.tcLowerLevelGridContainer );
-        return rows[0];
+        // let rows = gridGetSelectedRowsDataAll( this.tcLowerLevelGridContainer );
+        return null; // rows[0];
     }
 
     toggleView ( toggleFullView ) {
@@ -943,7 +941,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         if (upperLevels.length > 0) {
             this.tcMassDataEntryService.updateTcLowerLevel(upperLevels[0]).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     upperLevels.splice(0, 1);
                     this.actuallyUpdateRows(upperLevels);

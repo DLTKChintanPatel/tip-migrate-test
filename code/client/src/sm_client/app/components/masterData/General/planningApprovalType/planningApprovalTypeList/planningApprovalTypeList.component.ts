@@ -25,11 +25,12 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
 	planningApprovalTypeGridConfig: TipGridConfig<GPlanningApprovalType>;
 
     constructor(private planningApprovalTypeListService: PlanningApprovalTypeListService,
-        dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
+        planningApprovalTypeDomain: PlanningApprovalTypeDomain,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("planningApprovalTypeList", dataService, uiRouter, planningApprovalTypeDomain, tipSharedService);
+        super("planningApprovalTypeList", uiRouter, planningApprovalTypeDomain, tipSharedService);
         this.planningApprovalTypeGridContainer =  this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER;
         this.planningApprovalTypeGridGenericName = this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME;
+        this.dataService = tipSharedService.angularDataService;
     }
 
 	ngOnInit(): void {

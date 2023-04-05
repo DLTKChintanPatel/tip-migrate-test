@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
@@ -13,7 +13,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { ReceivingInspectionService } from '../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -43,7 +43,7 @@ import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistor
     template: ''
 })
 export class RIResultController extends ReceivingInspectionCommonController implements OnInit, OnDestroy {
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     isInspectionComplete: boolean;
     findFormLoaded: any= {};
     resultAcceptedWarnings: string[];
@@ -116,7 +116,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         notificationService: NotificationService, public tipSharedService: TipSharedService) {
         super('resultRi', receivingInspectionService, domain, notificationService, tipSharedService, true);
         this.receivingInspectionService = receivingInspectionService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.riFirstArticle = {};
     }
     ngOnInit(): void {

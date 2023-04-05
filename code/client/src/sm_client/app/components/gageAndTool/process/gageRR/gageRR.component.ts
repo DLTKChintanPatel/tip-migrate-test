@@ -80,7 +80,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU"); 
         this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
 
-        if (!tipSharedService.rootScope.previousState.includes("app.gagerr")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.gagerr")) {
             this.domain.clear();
         }
 
@@ -97,7 +97,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         })
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', (event) => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         })
 
         this.subscribeToEventQueueService(this.domain,'tip:logout', ( ) => {

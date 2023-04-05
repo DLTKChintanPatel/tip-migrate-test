@@ -85,7 +85,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         }
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.getOperationStatusList();

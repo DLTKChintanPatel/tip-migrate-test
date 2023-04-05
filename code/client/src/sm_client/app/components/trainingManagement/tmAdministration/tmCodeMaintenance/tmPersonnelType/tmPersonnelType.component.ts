@@ -22,10 +22,10 @@ import lodash from 'lodash';
     tmPersonnelTypeService: TmPersonnelTypeService;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(tmPersonnelTypeService: TmPersonnelTypeService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tmPersonnelType', dataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
+    constructor(tmPersonnelTypeService: TmPersonnelTypeService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('tmPersonnelType', uiRouter, tmPersonnelTypeDomain, tipSharedService);
         this.domain = tmPersonnelTypeDomain;
-        this.dataService = dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.tmPersonnelTypeService = tmPersonnelTypeService;
         this.vari = this.dataService.returnLanguage();
@@ -35,7 +35,7 @@ import lodash from 'lodash';
         super.activate();
         super.setAccess();
        
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
         });
     }

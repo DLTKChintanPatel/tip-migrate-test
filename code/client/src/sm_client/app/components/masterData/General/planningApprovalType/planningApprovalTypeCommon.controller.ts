@@ -6,8 +6,8 @@ import { PlanningApprovalTypeDomain } from "./planningApprovalType.domain";
 
 export class PlanningApprovalTypeCommonController extends BaseComponentController {
     domain: PlanningApprovalTypeDomain;
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, planningApprovalTypeDomain: PlanningApprovalTypeDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, planningApprovalTypeDomain, tipSharedService)
+    constructor(name: string, uiRouter: UIRouter, planningApprovalTypeDomain: PlanningApprovalTypeDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, uiRouter, planningApprovalTypeDomain, tipSharedService)
         this.domain = planningApprovalTypeDomain;
         this.validateUnAuthorizedAccess("MDfrmPlanningApprovalType953", "NOT_AUTHORIZED");
         if ( this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType == "V" ) {

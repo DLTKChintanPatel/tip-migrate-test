@@ -1,6 +1,4 @@
 import $log from 'hlog';
-
-import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
@@ -11,7 +9,7 @@ import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -187,7 +185,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             "save":   true,
             "cancel": true
         };
-		this.tipSharedService.rootScope.$on('LANGUAGE_READY',() =>{
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
 			this.vari = this.dataService.returnLanguage();
 		} );
 		this.subscribeToEventQueueService(this.domain, 'CREATE_NEW_CRIT', () =>{

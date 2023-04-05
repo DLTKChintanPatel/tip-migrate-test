@@ -1,6 +1,5 @@
 
 import $log from 'hlog';
-import { gridDoubleClick } from '../../../grid/grid.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain, ExtendedDmType } from '../dmType.domain';
@@ -11,7 +10,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import lodash from 'lodash';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { DmTypeService } from '../dmType.service';
 
 @Component({
@@ -65,7 +64,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 	}
 
     getDMTypeList(): void {
-        if (!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.tipSharedService.rootScope.previousState.includes("app.dmtype")) {
+        if (!this.domain.dmTypeListGridData || this.domain.dmTypeListGridData.length == 0 || !this.tipSharedService.stateInfoService.getPreviousState().includes("app.dmtype")) {
 			let params = {
 				"businessUnit": this.userData.businessUnit
 			};

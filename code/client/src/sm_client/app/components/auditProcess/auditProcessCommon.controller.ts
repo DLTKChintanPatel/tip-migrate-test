@@ -17,7 +17,7 @@ import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpec
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { AmTypeDomain } from '../auditAdministration/amType/amType.domain';
 import { LocationCodeRequestDTO } from '../../common/dataservice/dto/locationCodeRequestDTO.model';
 import { FactoryCodeListRequestDTO } from '../../common/dataservice/dto/factoryCodeListRequestDTO.model';

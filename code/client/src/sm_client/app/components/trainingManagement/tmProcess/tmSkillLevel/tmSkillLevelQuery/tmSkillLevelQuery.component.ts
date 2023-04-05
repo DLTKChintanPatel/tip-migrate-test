@@ -17,6 +17,7 @@ import { getStringValueForTriStateCheckbox } from 'src/sm_client/app/utils/tipUt
 import { TmSkillLevelService } from '../tmSkillLevel.service';
 import { InspectionSkillLevelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionSkillLevelResponseDTO.model';
 import lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
 	selector: 'tm-skill-level-query',
@@ -24,7 +25,7 @@ import lodash from 'lodash';
   })
 export class TmSkillLevelQuery extends TmSkillLevelCommonController implements OnInit, OnDestroy {
     tmSkillLevelQueryService: TmSkillLevelQueryService;
-    dataService: DataService;
+    dataService: AngularDataService;
     vari: any[];
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -39,7 +40,7 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
         super("tmSkillLevelQuery", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
         
         this.tmSkillLevelQueryService = tmSkillLevelQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.dataService = tipSharedService.angularDataService;
         this.domain = tmSkillLevelDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;

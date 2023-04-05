@@ -59,13 +59,13 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	@ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
 	constructor(private planningApprovalTypeFormViewService: PlanningApprovalTypeFormViewService,
-		dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
+		planningApprovalTypeDomain: PlanningApprovalTypeDomain,
 		uiRouter: UIRouter, tipSharedService: TipSharedService, private messageDialogBoxService: MessageDialogBoxService) {
 
-		super("planningApprovalTypeFormView", dataService, uiRouter, planningApprovalTypeDomain, tipSharedService);
+		super("planningApprovalTypeFormView", uiRouter, planningApprovalTypeDomain, tipSharedService);
 
 		this.readOnly = this.domain.screenIsViewOnly;
-
+        this.dataService = tipSharedService.angularDataService;
 		this.setDefaultPlanApproval();
 
 		this.disabledState = {

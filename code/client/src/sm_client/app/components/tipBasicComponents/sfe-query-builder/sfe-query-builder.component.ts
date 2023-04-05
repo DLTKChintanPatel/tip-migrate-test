@@ -55,7 +55,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 	@ViewChild('saveQueryModal', { static: false }) saveQueryModal: ElementRef;
     
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    dataService: DataService;
     messageDialogBoxService: MessageDialogBoxService;
     isStatusActive: string;
     setupWO: QuerySetupDTO;
@@ -108,11 +107,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     selectedLoginIds: string[];
     isQueryViewOnly: boolean = false;
 	
-    constructor(dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService, 
+    constructor(uiRouter : UIRouter, tipSharedService: TipSharedService, 
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        super("sfeQueryBuilder", dataService, uiRouter, null, tipSharedService);
+        super("sfeQueryBuilder", tipSharedService.dataService, uiRouter, null, tipSharedService);
         
-		this.dataService = dataService;
+		this.dataService = tipSharedService.angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -133,13 +132,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (this.vari) {
             this.initData();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
                 this.initData();
             });
         }
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.dataService.returnLanguage();
             this.lang = this.vari[0];
             this.initData();

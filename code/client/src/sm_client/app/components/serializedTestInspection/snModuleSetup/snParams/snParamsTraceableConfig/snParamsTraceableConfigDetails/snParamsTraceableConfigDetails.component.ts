@@ -120,7 +120,7 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
                         ||  transitionInfo.goingToState.includes("snparamsuiconfig")) {
                         doLogout = false;
                         let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
-                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
                 break;

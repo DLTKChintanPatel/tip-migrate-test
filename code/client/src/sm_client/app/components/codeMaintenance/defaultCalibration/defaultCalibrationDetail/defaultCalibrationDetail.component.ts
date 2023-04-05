@@ -214,7 +214,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         this.defaultCalibrationDetailService.getDefaultCalibrationList(params).subscribe(data=>{
             if (data.message) {
                 this.specificCalibrationQueryWarningMessage = this.vari[0][data.message] || data.message;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.specificCalibrationQueryWarningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.specificCalibrationQueryWarningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.critRecord = this.getCurrentBURelatedCriteria(data.gtCalCriteriaList);
 
@@ -331,7 +331,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         return firstValueFrom(this.defaultCalibrationDetailService.getDescriptionListsData(params)).then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.warnClickOK();
                 });
                 return Promise.reject();
@@ -630,7 +630,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
             this.defaultCalibrationDetailService.getSpecificCalibrationHist(params).subscribe( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.warnClickOK();
                     });
                 } else {
@@ -694,7 +694,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                 $log.info( "goingtostate=", transitionInfo.goingToState );
                 if ( this.checkGoingToStateToSaveModifiedData(transitionInfo) && ( this.isDataModified || this.domain.modifiedCritRecord ) ) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.warnClickOK();
                     });
                     doLogout = false;

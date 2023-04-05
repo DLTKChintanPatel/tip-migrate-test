@@ -21,7 +21,7 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
     constructor(private tipSharedService: TipSharedService) {}
     
     ngOnInit(): void {
-        this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.transactionInAndOutWarningListGridContainer = 'transactionInAndOutWarningListGridContainer';
         this.transactionInAndOutWarningListGridData = [];
         this.allowContinue = false;

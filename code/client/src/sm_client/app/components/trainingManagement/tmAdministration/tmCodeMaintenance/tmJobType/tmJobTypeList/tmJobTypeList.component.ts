@@ -35,21 +35,20 @@ import lodash from 'lodash';
     domain: TmJobTypeDomain;
     tmJobTypeListGridConfig: TipGridConfig<any>;
     tmJobTypeGridHelper: GridHelper;
-    dataService: DataService;
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(tmJobTypeListService: TmJobTypeListService, dataService: DataService,
+    constructor(tmJobTypeListService: TmJobTypeListService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-            super("tmJobTypeList", tmJobTypeListService,dataService, messageDialogBoxService,uiRouter, tmJobTypeDomain, tipSharedService);
+            super("tmJobTypeList", tmJobTypeListService, messageDialogBoxService,uiRouter, tmJobTypeDomain, tipSharedService);
             this.tmJobTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_CONTAINER;
             this.tmJobTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_GENERIC_NAME;
             this.tmJobTypeListService = tmJobTypeListService;
             this.originalGridData = [];
             this.domain = tmJobTypeDomain;
             this.uiRouter = uiRouter;
-            this.dataService = dataService;
+            this.dataService = tipSharedService.angularDataService;
             this.vari = this.dataService.languageObject;
             this.setAccess();
     }
@@ -59,7 +58,7 @@ import lodash from 'lodash';
     }
     ngOnInit(): void {
         super.onInit();
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.dataService.returnLanguage();
             this.tmJobTypeListGridConfig = this.listGetGridConfig();
         });
