@@ -12,7 +12,7 @@ import {
     GetEventSegmentRelListRequestDTO
 } from "../../../../common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
 import {EventSegmentRelDTO} from "../../../../common/dataservice/dto/eventSegmentRelDTO.model";
-import {MessageDialogBoxService} from "../../../messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     GetEventSegmentRelPartsRequestDTO
 } from "../../../../common/dataservice/dto/getEventSegmentRelPartsRequestDTO.model";

@@ -34,7 +34,7 @@ import { LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindFo
 import { DmCreateAttachmentWithoutContentDTO } from "src/sm_client/app/common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';

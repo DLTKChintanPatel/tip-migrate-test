@@ -7,7 +7,7 @@ import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterIdentificationService } from "./gtMasterIdentification.service";
 import { GtMasterDomain, StroageType } from "../gtMaster.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';

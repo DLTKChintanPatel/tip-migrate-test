@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {NotificationService} from "../../../common/notification/notification.svc";
+import {NotificationService} from "../../../common/notification/notification.service";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {ipInspectCreateUiService} from "./ipInspectCreateUi.service";
 import {IpInspectDomain} from "../ipInspect.domain";

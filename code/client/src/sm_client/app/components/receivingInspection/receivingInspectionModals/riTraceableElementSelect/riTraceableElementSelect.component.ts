@@ -8,7 +8,7 @@ import { ReceivingInspectionCommonController } from '../../receivingInspectionCo
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';

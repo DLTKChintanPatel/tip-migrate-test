@@ -5,7 +5,7 @@ import moment from 'moment';
 import lodash from 'lodash';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {NotificationService} from "../../../common/notification/notification.svc";
+import {NotificationService} from "../../../common/notification/notification.service";
 import {GridComponent, getGridInstance} from "../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
@@ -29,7 +29,7 @@ import {
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
-import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUpAngular/critRecMeasurementsPopUp.component';
+import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import { ReceivingInspectionCriteriaService } from './receivingInspectionCriteria.service';

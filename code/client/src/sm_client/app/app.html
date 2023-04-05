@@ -734,20 +734,19 @@
 
  <!-- TO DO ANGULAR -->
 <!--Change language Modal-->
-<div ng-include="'./app/common/html/admin/userpref/changeLanguage.html'"></div>
-<change-language [scope]="context">
+<change-language [scope]="context"></change-language>
 <!--Enable language Modal-->
-<div ng-include="'./app/common/html/admin/userpref/enableLanguage.html'"></div>
+<enable-language [scope]="context"></enable-language>
 <!--Change BU, New default BU Success, BU change faile Modal -->
-<div ng-include="'./app/common/html/admin/businessUnit.html'"></div>
+<business-unit [scope]="context"></business-unit>
 <!-- Change password, Password Change Success, pw change failed Modal -->
-<div ng-include="'./app/common/html/admin/passwordMgmt.html'"></div>
+<password-mgmt [scope]="context"></password-mgmt>
 <!-- Session timeout / logout message and redirect to home.html -->
-<div ng-include="'./app/common/html/admin/sessionTimeoutAndLogout.html'"></div>
+<session-timeout-and-logout [scope]="context"></session-timeout-and-logout>
 <!--About Modal-->
-<div ng-include="'./app/common/html/admin/about.html'"></div>
+<about [scope]="context"></about>
 <!--User Preference Modal-->
-<div ng-include="'./app/common/html/admin/userpref/userPreference.html'"></div>
+<user-preference [scope]="context"></user-preference>
 <!-- New session with different login id is detected / relogin message and redirect to home.html -->
 <new-user-detect-and-logout [scope]="context"></new-user-detect-and-logout>
 <!-- General warning modal -->

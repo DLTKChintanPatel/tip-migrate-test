@@ -2,7 +2,7 @@ import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog'
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";

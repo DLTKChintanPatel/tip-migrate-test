@@ -1,7 +1,7 @@
 import lodash from "lodash";
 import { FmeApprovalsService } from './fmeApprovals.service';
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";

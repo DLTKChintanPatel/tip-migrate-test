@@ -10,8 +10,8 @@ import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachment
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaTypeService } from './caType.service';
 import { CaTypeDomain } from './caType.domain';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import CaTypeCommonController from './caTypeCommonController';
 
 

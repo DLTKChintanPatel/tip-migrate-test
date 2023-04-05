@@ -1,8 +1,5 @@
-import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
 
-//import PartGroupDomain from '../components/codeMaintenance/partGroup/partGroup.domain';
-import { NotificationService } from './notification/notification.svc';
-import tcDetailService from '../components/traceableConfiguration/tcDetail/tcDetail.svc';
+import { NotificationService } from './notification/notification.service';
 export const rootScopeProvider = {
   provide: '$rootScope',
   useFactory: ($injector: any) => $injector.get('$rootScope'),
@@ -17,14 +14,11 @@ export function getService <T> (serviceName: string, service: T) {
   }
 }
 
-export const messageDialogBoxServiceProvider = getService('messageDialogBoxService', MessageDialogBoxService);
 export const notificationServiceProvider = getService('notificationService', NotificationService);
-
-export const tcDetailServiceProvider = getService('tcDetailService', tcDetailService);
 
 // this list will contain all the angular js services that are not screen-specific but used by all as global service
 // Please remove once migration done.
-export const commonAJSProviders = []
+export const commonAJSProviders = [notificationServiceProvider]
 
 // this list will contain the angular services that are screen-specific
 // but used by several other components outside the scope of the screen-specific module.

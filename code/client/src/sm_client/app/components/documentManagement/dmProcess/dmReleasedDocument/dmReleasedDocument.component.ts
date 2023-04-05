@@ -6,7 +6,7 @@ import { DmProcessService } from '../dmProcess.service';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { DocumentFamilyTreeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyTreeView.model';
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipTreeListComponent } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListConfig } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import $log from 'hlog';

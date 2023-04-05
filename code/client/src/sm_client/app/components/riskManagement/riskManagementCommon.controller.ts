@@ -8,7 +8,7 @@ import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { RskCustomDataGetRequestDTO } from "../../common/dataservice/dto/rskCustomDataGetRequestDTO.model";
 import { RskCustomDataSaveRequestDTO } from "../../common/dataservice/dto/rskCustomDataSaveRequestDTO.model";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";

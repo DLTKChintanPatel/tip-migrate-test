@@ -1,12 +1,13 @@
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active">
-        <div id="" class="white-bk">
-            <tipgrid 
-                gridcontainer= "vm.tcDmListGridContainer" 
-                gridconfig= "vm.tcDmListGridConfig" 
-                results= "vm.traceableConfigDmList" 
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tcDmListGridContainer]" 
-                lang= "vm.vari[0]"
-                pagescope= "vm">
-            </tipgrid>
-        </div>
+    <div id="" class="white-bk">
+        <tip-grid-angular
+                [gridContainer]="gridContainer"
+                [gridConfig]="gridConfig"
+                [results]="traceableConfigDmList"
+                [stateGenericName]="gridGenericName"
+                [gridHelper]="gridHelper"
+                [lang]="vari[0]">
+        </tip-grid-angular>
     </div>
+</div>

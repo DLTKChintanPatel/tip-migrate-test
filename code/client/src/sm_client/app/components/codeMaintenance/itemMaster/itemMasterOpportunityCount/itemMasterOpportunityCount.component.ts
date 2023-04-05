@@ -15,7 +15,7 @@ import {
     OperationFindFormComponent
 } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
 import {LoginIdFindFormComponent} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import {MessageDialogBoxService} from "../../../messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     GetPnToOpeationRelListRequestDTO
 } from "../../../../common/dataservice/dto/getPnToOpeationRelListRequestDTO.model";

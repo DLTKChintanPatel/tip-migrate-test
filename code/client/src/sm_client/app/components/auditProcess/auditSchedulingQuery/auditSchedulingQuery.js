@@ -16,7 +16,7 @@ import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let auditSchedulingQuery = angular.module('auditSchedulingQuery', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform', 'infodrilldownform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform', infoDrilldownForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

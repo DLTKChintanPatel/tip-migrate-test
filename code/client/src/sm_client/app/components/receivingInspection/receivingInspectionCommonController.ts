@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { openEmailReport } from './../common/emailReport/emailReport.controller';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';

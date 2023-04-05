@@ -13,7 +13,7 @@ import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-fil
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 
 @Component({
 	selector: 'gt-process',

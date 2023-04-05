@@ -4,7 +4,7 @@ import { ReceivingInspectionCommonController } from '../../receivingInspectionCo
 import { OnInit, OnDestroy, AfterViewInit, Input, Output, EventEmitter, ViewChild, ElementRef, Component } from '@angular/core';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiSelectSIService } from './riSelectSI.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';

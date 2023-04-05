@@ -15,7 +15,7 @@ import { ReceivingInspectionCommonController } from '../receivingInspectionCommo
 import { ReceivingInspectionService } from '../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import { ReceivingInspectionIdentificationService } from './receivingInspectionIdentification.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';

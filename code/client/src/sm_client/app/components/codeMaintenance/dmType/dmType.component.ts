@@ -14,8 +14,8 @@ import { DmTypeHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import $log from 'hlog';
 import { DmTypePageHeaderRequestDTO } from "src/sm_client/app/common/dataservice/domain/dmTypePageHeaderRequestDTO.model";
-import { LocalizationServiceType } from "src/sm_client/app/common/localizationServiceAngular/localizationService.type";
-import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
+import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
+import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { DmTypeHist } from "src/sm_client/app/common/dataservice/domain/dmTypeHist.model";
 import { DmTypeExt } from "src/sm_client/app/common/dataservice/domain/dmTypeExt.model";
