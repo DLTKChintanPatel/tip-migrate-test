@@ -18,7 +18,6 @@ import { ViewTransactionsListService } from "./viewTransactionsList.service";
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipAttachmentSettings } from './../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ViewTransactionsService } from "../viewTransactions.service";
-import GridController from './../../../grid/grid.controller';
 import moment from 'moment';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
@@ -274,7 +273,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     }
 
     getMaterialExpirViewOverrideGridConfig() {
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.viewTransactionsListService.getMaterialExpirViewOverrideGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

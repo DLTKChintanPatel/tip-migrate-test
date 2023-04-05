@@ -1,7 +1,6 @@
 // LINT_TAG CDC3F6CCFDFE917A8F85CAF61EB1878701E5B6A72F669BEB213CEA2CC07BBA18
 'use strict';
 import $log from 'hlog';
-import { getGridInstance } from '../../../grid/grid.controller';
 import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
@@ -296,7 +295,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
                     this.ipSkipLotAuditTrailListGridData = data.ipSkipLotAuditTrailList;
                 }
 
-                let ipSkipLotGridComponent = getGridInstance(this.ipSkipLotAuditTrailListGridContainer);
+                let ipSkipLotGridComponent = this.ipSkipLotGridComponent.getGridInstance();
                 ipSkipLotGridComponent.refresh();
             }
         });

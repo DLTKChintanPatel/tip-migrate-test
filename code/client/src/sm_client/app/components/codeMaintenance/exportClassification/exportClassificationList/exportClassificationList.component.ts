@@ -1,7 +1,6 @@
 // LINT_TAG A7CF50B98C5B10E6E46FAA4FA725D644D466DF1D4AE54FCBDE7BA01331EC7189
 'use strict';
 import $log from 'hlog';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -11,7 +10,7 @@ import {ExportClassificationDomain} from "../exportClassification.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ExportClassificationListService} from "./exportClassificationList.service";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";

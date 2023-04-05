@@ -6,7 +6,6 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import angular from 'angular';
-import { getGridInstance } from './grid/grid.controller';
 import { getTreeListInstance } from './treeList/treeList.controller';
 import Enums from './common/enums';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -454,37 +453,6 @@ class BaseComponentController {
     saveUILayout(params: SaveLayoutRequestDTO) {
         return firstValueFrom(this.tipSharedService.angularDataService.saveUILayout(params)).then(result => result.body);
     }
-
-    //Grid stuff
-    onGridConfigDeleteClick(gridContainer, confirm, pageScope, gridColumns) {
-        let self = pageScope;
-        hideModal('#' + gridContainer + 'DeletePrompt');
-        if (!confirm &&  self.gridConfigList[gridContainer].length > 0 && self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
-            this.warningMessage = this.vari[0].DELETE_CONFIG_WARN;
-            showModal('#' + gridContainer + 'DeletePrompt');
-            this.selectedGridColumnsWithOriginalOrder = gridColumns;
-            return;
-        }
-        if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk && !self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
-            $log.warn('You can not delete this public config.');
-            this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
-            showModal('#' + gridContainer + 'Warn');
-            return;
-        }
-        if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
-            self.dataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig[gridContainer].configPk).then(result => {
-                if (!result.data.message) {
-                    self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function (el) {
-                        return el.value !== self.selectedGridLayoutConfig[gridContainer].configPk;
-                    });
-                    self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
-                    delete self.configListMap[gridContainer][self.selectedGridLayoutConfig[gridContainer].configPk];
-                    self.mapSecurityGroupAndSelectGridLayoutConfig(gridContainer);
-                    self.restoreOriginalGridConfig(gridContainer);
-                }
-            });
-        }
-    }
 /**
  * @deprecated
  *
@@ -492,218 +460,6 @@ class BaseComponentController {
  */
     isNullOrEmptyZeroAsNotNull(field) {
         return field == undefined || field == null || field === "";
-    }
-
-    restoreOriginalGridConfig(gridContainer) {
-        let dataGrid = getGridInstance(gridContainer);
-        if (!dataGrid) {
-            return;
-        }
-
-        let columns = [];
-        if (this.selectedGridColumnsWithOriginalOrder && this.selectedGridColumnsWithOriginalOrder.length > 0) {
-            columns = this.selectedGridColumnsWithOriginalOrder;
-        } else {
-            columns = dataGrid.option("columns");
-        }
-
-        dataGrid.beginUpdate();
-        dataGrid.clearGrouping();
-        dataGrid.clearSorting();
-        dataGrid.clearFilter();
-
-        let columnSize = columns.length;
-        for (let columnIndex = 0; columnIndex < columnSize; columnIndex++) {
-            dataGrid.columnOption(columns[columnIndex].dataField, "visibleIndex", columnIndex);
-            dataGrid.columnOption(columns[columnIndex].dataField, "visible", true);
-        }
-        let visibleColumns = dataGrid.getVisibleColumns();
-        dataGrid.option().customizeColumns(visibleColumns);
-        dataGrid.option("columns", visibleColumns);
-
-        dataGrid.endUpdate();
-        dataGrid.refresh();
-    }
-
-    onInitializedGridConfigList(gridContainer, genericConfigName, configList, instance) {
-        this.gridConfigList[gridContainer] = configList;
-        this.configListMap[gridContainer] = {};
-        this.dataService.getGridLayoutConfigList(this.getUser(), genericConfigName).then(data => {
-            if (data) {
-                this.userData = this.dataService.getUser().getUserData();
-                //Create a configuration list to display in dropdown list
-                for (var i = 0; i < data.length; i++) {
-                    this.gridConfigList[gridContainer].push({ "value": data[i].gUserSettingsPk, "text": data[i].configName });
-                }
-                //Create map of grid config list where id is primary key of gUserSettings and value is grid config object
-                this.tempLayoutArray = data;
-                for (let j = 0; j < this.tempLayoutArray.length; j++) {
-                    this.tempLayoutArray[j].ldata = JSON.parse(this.tempLayoutArray[j].ldata);
-                    let canEdit = true;
-                    let secGroupCount = 0;
-                    for (var securityGroup in this.tempLayoutArray[j].securityGroups) {
-                        for (let k = 0; k < this.userData.secGrpToGridConfig.length; k++) {
-                            if (this.tempLayoutArray[j].securityGroups[securityGroup] === this.userData.secGrpToGridConfig[k].securityGroup && this.userData.secGrpToGridConfig[k].alllowMaintainPublicGrid) {
-                                secGroupCount++;
-                            }
-                        }
-                    }
-                    if (this.tempLayoutArray[j].securityGroups && secGroupCount !== this.tempLayoutArray[j].securityGroups.length) {
-                        canEdit = false;
-                    }
-                    this.tempLayoutArray[j].canEdit = canEdit;
-                    this.configListMap[gridContainer][this.tempLayoutArray[j].gUserSettingsPk] = this.tempLayoutArray[j];
-                }
-            }
-        });
-
-        this.selectBoxInstance[gridContainer] = instance;
-        this.mapSecurityGroupAndSelectGridLayoutConfig(gridContainer);
-    }
-
-    mapSecurityGroupAndSelectGridLayoutConfig(gridContainer) {
-        //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
-        this.securityGroups[gridContainer] = {};
-        this.selectedGridLayoutConfig[gridContainer] = {};
-        if (this.userData) {
-            for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
-                if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
-                    let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
-                    let isEnabled = (index < 0) ? false : true;
-                    let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
-                    this.securityGroups[gridContainer][securityGroup] = isEnabled;
-
-                    //Allow user to select grid config as public if permitted
-                    this.selectedGridLayoutConfig[gridContainer].canEdit = true;
-                }
-            }
-        }
-        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
-    }
-
-    onValueChangedGridConfig(gridContainer, gridInstance, selectedValue) {
-        this.selectedGridLayoutConfig[gridContainer].configPk = this.configListMap[gridContainer][selectedValue].gUserSettingsPk;
-        this.selectedGridLayoutConfig[gridContainer].configName = this.configListMap[gridContainer][selectedValue].configName;
-        this.selectedGridLayoutConfig[gridContainer].isPublic = this.configListMap[gridContainer][selectedValue].isPublic;
-        this.selectedGridLayoutConfig[gridContainer].securityGroups = this.configListMap[gridContainer][selectedValue].securityGroups;
-        this.selectedGridLayoutConfig[gridContainer].canEdit = this.configListMap[gridContainer][selectedValue].canEdit;
-        //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
-        this.securityGroups[gridContainer] = {};
-        for (var i = 0; i < this.userData.securityGroups.length; i++) {
-            if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
-                let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
-                let isEnabled = (index < 0) ? false : true;
-                let securityGroup = this.userData.secGrpToGridConfig[i].securityGroup;
-                this.securityGroups[gridContainer][securityGroup] = isEnabled;
-            }
-        }
-        this.selectedGridLayoutConfig[gridContainer].hasSecGroups = !angular.equals(this.securityGroups[gridContainer], {});
-        //Get the grid config from map
-        gridInstance.state(this.configListMap[gridContainer][selectedValue].ldata);
-    }
-
-    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope, pivot) {
-        hideModal('#' + gridContainer + 'Config');
-        hideModal('#' + gridContainer + 'SavePrompt');
-        let self = pageScope;
-        let overWriteConfigPk = null;
-        for (let config in self.configListMap[gridContainer]) {
-            if (self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName) {
-                if (!confirm) {
-                    this.warningMessage = this.lang.CONFIG_OVERWRITE_WARN;
-                    showModal('#' + gridContainer + 'SavePrompt');
-                    return;
-                } else {
-                    if (!self.configListMap[gridContainer][config].canEdit) {
-                        this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
-                        showModal('#' + gridContainer + 'Warn');
-                        return;
-                    } else {
-                        overWriteConfigPk = config;
-                    }
-                }
-            }
-        }
-        let gridSetting = {};
-        if (pivot) {
-            gridSetting = pivot.pivotgridfieldchooser.dataSource.state();
-        } else {
-            gridSetting = getGridInstance(gridContainer).state();
-        }
-        //Create list of security group in which grid config is set as public
-        let securityGroups = [];
-        for (var element in self.securityGroups[gridContainer]) {
-            if (self.securityGroups[gridContainer][element]) {
-                securityGroups.push(element);
-            }
-        }
-        if (self.selectedGridLayoutConfig[gridContainer].isPublic && securityGroups.length == 0) {
-            this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
-            showModal('#' + gridContainer + 'Warn');
-            return;
-        }
-        let configPk = self.selectedGridLayoutConfig[gridContainer].configPk || overWriteConfigPk;
-        //Save the settings in database
-        self.dataService.updateGridLayoutCofig(self.getUser(), genericConfigName, configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
-            if (!result.data.message && result.data.success) {
-                let newConfig = {
-                    "configName":      self.selectedGridLayoutConfig[gridContainer].configName,
-                    "gUserSettingsPk": result.data.gUserSettingsPk,
-                    "isPublic":        self.selectedGridLayoutConfig[gridContainer].isPublic,
-                    "ldata":           gridSetting,
-                    "canEdit":         self.selectedGridLayoutConfig[gridContainer].canEdit,
-                    "securityGroups":  securityGroups
-                };
-                //Update the map with changed configuration
-                delete self.configListMap[gridContainer][result.data.gUserSettingsPk];
-                self.configListMap[gridContainer][result.data.gUserSettingsPk] = newConfig;
-                self.selectedGridLayoutConfig[gridContainer].configPk = result.data.gUserSettingsPk;
-
-                //If created config is new then add it in dropdown selection list
-                let found = false;
-                for (var elem in self.gridConfigList[gridContainer]) {
-                    if (self.gridConfigList[gridContainer][elem].value === self.selectedGridLayoutConfig[gridContainer].configPk) {
-                        found = true;
-                    }
-                }
-                if (!found) {
-                    self.gridConfigList[gridContainer].push({
-                        "value": self.selectedGridLayoutConfig[gridContainer].configPk,
-                        "text":  self.selectedGridLayoutConfig[gridContainer].configName
-                    });
-                }
-                if (!found || confirm) {
-                    //Update the selectbox datasource
-                    self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
-                    //Set current config as active in select box
-                    self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
-                }
-            }
-        });
-    }
-
-    flashSelectedGridConfig(gridContainer, pageScope) {
-        let self = pageScope;
-        let newConfig = {
-            "configName":   "",
-            "configPk":     0,
-            "canEdit":      true,
-            "hasSecGroups": true
-        };
-        //Update the map with changed configuration
-        delete self.configListMap[gridContainer][newConfig.configPk];
-        self.configListMap[gridContainer][newConfig.configPk] = newConfig;
-        self.selectedGridLayoutConfig[gridContainer] = angular.copy(newConfig);
-
-        self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function(x) {
-            if (x.value !== newConfig.configPk) {
-                return x;
-            }
-        });
-        //Update the selectbox datasource
-        self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
-        //Set current config as active in select box
-        self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
     }
 
     saveTreeListConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
@@ -864,11 +620,6 @@ class BaseComponentController {
 
     cleanHelpTimer(timer) {
         clearTimeout(timer);
-    }
-
-    setVisibility(gridContainer, dataField, shouldDisplay) {
-        let dataGrid = getGridInstance( gridContainer );
-        dataGrid.columnOption(dataField, 'visible', shouldDisplay);
     }
 
     performActionFromBarcode(id, isClickable) {

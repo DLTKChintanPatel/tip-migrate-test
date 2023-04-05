@@ -8,10 +8,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {ProcessCodeDomain} from '../processCode.domain';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import { ProcessCodeCommonController } from '../processCodeCommon.controller';
 import { ProcessCodeListService } from './processCodeList.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';

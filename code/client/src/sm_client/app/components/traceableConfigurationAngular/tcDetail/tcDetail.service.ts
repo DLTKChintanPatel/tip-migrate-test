@@ -1,7 +1,6 @@
 // LINT_TAG 23E5790D469ABE7CC591ADB27F7C4B769B7AF11A0C0B9E6664FCDECA41B60311
 'use strict';
 import $log from 'hlog';
-import { getGridInstance } from '../../grid/grid.controller';
 import lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Injectable } from '@angular/core';

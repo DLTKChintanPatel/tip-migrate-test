@@ -1,5 +1,4 @@
 import $log from 'hlog';
-import { getGridInstance } from '../../../grid/grid.controller';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -162,7 +161,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
 
             if (this.dmActionHistoryData.length > 0 && this.firstLoad) {
                 this.firstLoad = false;
-                var dataGrid = getGridInstance(this.dmActionHistoryGridContainer);
+                var dataGrid = this.dataGrid.getGridInstance();
                 var lastSelectedRow = this.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {

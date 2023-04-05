@@ -3,8 +3,6 @@
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { AssetRepairListService } from './assetRepairList.service';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from '../../../grid/grid.controller';
 import DataService from '../../../../common/dataservice/dataService';
 import {AssetRepairDomain, AssetRepairDomainEventTypes} from '../assetRepair.domain';
 import {UIRouter} from '@uirouter/angular';

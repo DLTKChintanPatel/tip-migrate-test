@@ -14,7 +14,7 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/ApqRecord.model';
-import { gridDoubleClick } from '../../../grid/grid.controller';
+import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 
 @Component({
 	selector: 'apq-escalation-list',
