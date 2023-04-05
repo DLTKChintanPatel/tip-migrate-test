@@ -8,6 +8,12 @@ import {TipTreeListModule} from "../../../tipBasicComponents/tip-tree-list/tip-t
 import {TipConditionFormatModule} from "../../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
 import {TipDownloadFileModule} from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import {TipNodeViewModule} from "../../../tipBasicComponents/tip-node-view/tip-node-view.module";
+import {SfeTcManageIndentureConfigModule} from "./sfeTcManageIndentureConfig/sfeTcManageIndentureConfig.module";
+import {SfeTcManageIndentureIpModule} from "./sfeTcManageIndentureIp/sfeTcManageIndentureIp.module";
+import {SfeTcManageIndentureNcModule} from "./sfeTcManageIndentureNc/sfeTcManageIndentureNc.module";
+import {SfeTcManageIndentureRiModule} from "./sfeTcManageIndentureRi/sfeTcManageIndentureRi.module";
+import {SfeTcManageIndentureRoutingModule} from "./sfeTcManageIndentureRouting/sfeTcManageIndentureRouting.module";
+import {SfeTcManageIndentureTiModule} from "./sfeTcManageIndentureTi/sfeTcManageIndentureTi.module";
 
 @NgModule({
     imports: [
@@ -18,6 +24,12 @@ import {TipNodeViewModule} from "../../../tipBasicComponents/tip-node-view/tip-n
         TipConditionFormatModule,
         TipDownloadFileModule,
         TipNodeViewModule,
+        SfeTcManageIndentureConfigModule,
+        SfeTcManageIndentureIpModule,
+        SfeTcManageIndentureNcModule,
+        SfeTcManageIndentureRiModule,
+        SfeTcManageIndentureRoutingModule,
+        SfeTcManageIndentureTiModule,
         UIRouterModule.forChild({
           states: [
               sfeTcManageIndentureState
