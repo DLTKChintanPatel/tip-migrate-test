@@ -58,8 +58,8 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         this.stateName = this.uiRouter.globals.current.name;
         this.warningMessage = "";
         this.domain.sName = this.stateName;
-        this.dmActionHistoryGridContainer = this.enums.DM_ACTION_HISTORY_GRID_CONTAINER;
-        this.dmActionHistoryGenericName = this.enums.DM_ACTION_HISTORY_GENERIC_NAME;
+        this.dmActionHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_ACTION_HISTORY_GRID_CONTAINER;
+        this.dmActionHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_ACTION_HISTORY_GENERIC_NAME;
         this.dmActionHistoryData = [];
 
         this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {

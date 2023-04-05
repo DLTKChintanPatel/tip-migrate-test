@@ -65,8 +65,8 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
         super.onInit();
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;

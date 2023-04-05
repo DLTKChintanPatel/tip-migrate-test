@@ -18,7 +18,7 @@ import {
 } from "../../../../common/dataservice/dto/getEventSegmentRelPartsRequestDTO.model";
 import {showModal} from "../../../../utils/htmlComponentUtils";
 import {GItemMaster} from "../../../../common/dataservice/domain/gItemMaster.model";
-import {DOMAIN_EVENT_TYPES} from "../../../common/enums-angular";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 
 @Component({
     selector: 'events-segment-relation',
@@ -64,12 +64,12 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
 
     ngOnInit(): void {
         super.onInit();
-        this.eventSegmentRelListGridContainer = this.enums.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
-        this.eventSegmentRelListGenericName = this.enums.ALTERNATE_PARTS_LIST_GENERIC_NAME;
+        this.eventSegmentRelListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
+        this.eventSegmentRelListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.eventSegmentRelList = [];
 
-        this.eventSegmentRelPartsListGridContainer = this.enums.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
-        this.eventSegmentRelPartsListGenericName = this.enums.ALTERNATE_PARTS_LIST_GENERIC_NAME;
+        this.eventSegmentRelPartsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
+        this.eventSegmentRelPartsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.eventSegmentRelPartsList = [];
 
         if (!this.userData.licenseInfo.fleetManagement) {

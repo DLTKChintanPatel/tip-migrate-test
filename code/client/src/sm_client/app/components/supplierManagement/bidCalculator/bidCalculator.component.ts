@@ -115,7 +115,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         this.supplierBidsAndData = [];
         this.gridContainer = 'gridContainer';
         this.gridContainerGenericName = 'gridListGeneric';
-        this.supplierBidsGenericName = this.enums.SUPPLIER_BID_CALCULATOR_GENERIC_NAME;
+        this.supplierBidsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_BID_CALCULATOR_GENERIC_NAME;
         this.isSiteCodeFindFormActivate = false;
         this.gridcanedit = true;
         this.query = '';

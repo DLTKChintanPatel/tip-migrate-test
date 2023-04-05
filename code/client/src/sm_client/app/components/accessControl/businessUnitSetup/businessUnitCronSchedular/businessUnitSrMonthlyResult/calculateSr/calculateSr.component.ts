@@ -9,7 +9,6 @@ import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/datase
 import { CommodityFindFormComponent, CommodityFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { openPartNumberFindForm } from "src/sm_client/app/components/common/partNumberFindForm/partNumberFindForm.controller";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -43,7 +42,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     srCategoryList: SrCategoryDTO[];
     interfaceDBType: string[];
     recordIsEdited: boolean;
-    interfaceProfiles: any[];
+
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
@@ -70,7 +69,6 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
         this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceDBType = [ "Oracle", "MSSQL" ];
         this.recordIsEdited = false;
-        this.interfaceProfiles = [] ;
         this.TSrMonthlyResultOptions = {};
        
         this.subscribeToEventQueueService(this.domain, 'CANCEL_SR_MONTHLY_RESULT_CHANGES', () => {
@@ -96,7 +94,6 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
         this.queryData = this.domain.agentData;
         this.TSrMonthlyResultOptions = !isObjectNullOrEmpty(this.domain.agentData) ?
         lodash.get(this.domain.agentData.agentOptions, "TSRMnthRsltOptions.Data", {}) : {}; 
-        // this.TSrMonthlyResultOptions = lodash.cloneDeep(this.domain.agentData.agentOptions['TSRMnthRsltOptions.Data']);
         this.TSrMonthlyResultOptions.SupplierNum = this.TSrMonthlyResultOptions.SupplierNum === "" || !this.TSrMonthlyResultOptions.SupplierNum ?  '<ALL>' : this.TSrMonthlyResultOptions.SupplierNum;
         this.TSrMonthlyResultOptions.PartNum = this.TSrMonthlyResultOptions.PartNum === "" || !this.TSrMonthlyResultOptions.PartNum ?  '<ALL>' : this.TSrMonthlyResultOptions.PartNum;
         this.TSrMonthlyResultOptions.CommCode = this.TSrMonthlyResultOptions.CommCode === "" || !this.TSrMonthlyResultOptions.CommCode ?  '<ALL>' : this.TSrMonthlyResultOptions.CommCode;

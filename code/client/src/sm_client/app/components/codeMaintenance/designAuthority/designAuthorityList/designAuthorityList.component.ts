@@ -46,8 +46,8 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
     
-        this.gridListGenericName = this.enums.MD_DESIGN_AUTHORITY_LIST_GENERIC_NAME;
-        this.gridListContainer = this.enums.MD_DESIGN_AUTHORITY_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_DESIGN_AUTHORITY_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_DESIGN_AUTHORITY_LIST_GRID_CONTAINER;
         this.designAuthorityGridData = [];
         this.activate();
     }

@@ -33,8 +33,8 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
     }
     ngOnInit(): void {
         super.onInit();
-        this.riHistoryListGridContainer = this.enums.RI_HISTORY_LIST_GRID_CONTAINER;
-        this.riNcHistoryListGridContainer = this.enums.RI_NC_HISTORY_LIST_GRID_CONTAINER;
+        this.riHistoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_HISTORY_LIST_GRID_CONTAINER;
+        this.riNcHistoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_NC_HISTORY_LIST_GRID_CONTAINER;
         this.showLimitedRecord = true;
     }
     ngOnDestroy(): void {

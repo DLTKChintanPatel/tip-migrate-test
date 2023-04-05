@@ -32,6 +32,7 @@ import { MassRecordLockRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { CaListService } from './caList.service';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { CaPwadmin } from 'src/sm_client/app/common/dataservice/domain/caPwadmin.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
@@ -91,7 +92,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
         this.caListService = caListService;
         this.caListGridContainer = 'caListGridContainer';
-        this.caListConfigGenericName = this.enums.CORRECTIVE_ACTION_LIST_GENERIC_NAME;
+        this.caListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.CORRECTIVE_ACTION_LIST_GENERIC_NAME;
         this.firstLoad = true;
         this.caListGridData = [];
         this.mapSource = null;
@@ -101,8 +102,8 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         $log.info("internalUser: ", this.internalUser, this.userData.suppliers.length);
         this.domain.sName = this.uiRouter.globals.current.name;
-        this.pivotGridContainer = this.enums.CA_LIST_PIVOT_CONTAINER;
-        this.pivotGridGenericName = this.enums.CA_LIST_PIVOT_GENERIC_NAME;
+        this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_LIST_PIVOT_GENERIC_NAME;
 
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.domain.setIsStateFromCaUIConfig(false);

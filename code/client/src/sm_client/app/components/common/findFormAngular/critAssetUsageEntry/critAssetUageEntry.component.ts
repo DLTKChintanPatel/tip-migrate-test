@@ -14,6 +14,7 @@ import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../enums-angular';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
 
@@ -100,14 +101,14 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.newAssetRecordedData = [];
         this.deletedAssetRecordedData = [];
         this.requiredAssetListingData = [];
-        this.inspectionCriteriaGridContainer = this.enums.INSPECTION_CRITERIA_LIST_GRID_CONTAINER;
-        this.inspectionCriteriaGenericName = this.enums.INSPECTION_CRITERIA_LIST_GENERIC_NAME;
-        this.assetsListingGridContainer = this.enums.ASSETS_LISTING_LIST_GRID_CONTAINER;
-        this.assetsListingGenericName = this.enums.ASSETS_LISTING_LIST_GENERIC_NAME;
-        this.assetsRecordedGridContainer = this.enums.ASSETS_RECORDED_LIST_GRID_CONTAINER;
-        this.assetsRecordedGenericName = this.enums.ASSETS_RECORDED_LIST_GENERIC_NAME;
-        this.assetsRecordedHistoryGridContainer = this.enums.ASSETS_RECORDED_HISTORY_LIST_GRID_CONTAINER;
-        this.assetsRecordedHistoryGenericName = this.enums.ASSETS_RECORDED_HISTORY_LIST_GENERIC_NAME;
+        this.inspectionCriteriaGridContainer = GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_CRITERIA_LIST_GRID_CONTAINER;
+        this.inspectionCriteriaGenericName = GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_CRITERIA_LIST_GENERIC_NAME;
+        this.assetsListingGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_LISTING_LIST_GRID_CONTAINER;
+        this.assetsListingGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_LISTING_LIST_GENERIC_NAME;
+        this.assetsRecordedGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_RECORDED_LIST_GRID_CONTAINER;
+        this.assetsRecordedGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_RECORDED_LIST_GENERIC_NAME;
+        this.assetsRecordedHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_RECORDED_HISTORY_LIST_GRID_CONTAINER;
+        this.assetsRecordedHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_RECORDED_HISTORY_LIST_GENERIC_NAME;
     }
 
     ngAfterViewInit(): void {

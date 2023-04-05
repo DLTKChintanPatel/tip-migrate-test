@@ -16,6 +16,7 @@ import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservic
 import { Ncline } from "src/sm_client/app/common/dataservice/domain/ncline.model";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 import { DefectDTO } from "src/sm_client/app/common/dataservice/dto/defectDTO.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 
 @Component({
@@ -98,7 +99,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         this.selectedCriteria = [];
         this.hasSelected = false;
         this.sourceNcgridCanEdit = true;
-        this.sourceNCGenericName = this.enums.SOURCE_NC_GENERIC_NAME;
+        this.sourceNCGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_NC_GENERIC_NAME;
         this.isSerialized = this.siRecordData.isSerialized; //view is not shown if isSerialized is false.
 
         this.gridConfiguration = this.getGridConfiguration();
@@ -340,7 +341,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;
             this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
-            this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
+            this.sourceNcCriteriaSelectService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
         }
         let serials = [];
         this.selectedCriteria.forEach(row =>{
@@ -651,7 +652,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                                 this.warningMessage = ncData.message;
                                 this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
-                                this.dataService.setNcData(ncData);
+                                this.sourceNcCriteriaSelectService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
                                 this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncdiscrepancy');
                             }

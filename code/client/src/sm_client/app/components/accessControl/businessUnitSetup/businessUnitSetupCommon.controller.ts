@@ -38,7 +38,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
         this.loadAllTimeZoneList();
         this.getServerInfo();
         this.interfaceTabEnabled = this.userData.menuAccessMap.ACtsAcBumInterface487 && this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'N';
-        this.domain.sfeActionItemEmailTemplate = this.enums.SFE_ACTION_ITEM_EMAIL_TEMPLATE;
+        this.domain.sfeActionItemEmailTemplate = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_ACTION_ITEM_EMAIL_TEMPLATE;
     }
 
     

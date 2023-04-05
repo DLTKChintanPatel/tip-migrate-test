@@ -74,8 +74,8 @@ export class CmListComponent extends ChangemanagementCommonController implements
         this.cmMapSource = null;
         this.filter = null;
         this.sortOptions = null;
-        this.pivotGridContainer = this.enums.CM_LIST_PIVOT_CONTAINER;
-        this.pivotGridGenericName = this.enums.CM_LIST_PIVOT_GENERIC_NAME;
+        this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CM_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_LIST_PIVOT_GENERIC_NAME;
         this.cmListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CHANGE_MANAGEMENT_LIST_GRID_CONTAINER;
         this.cmListGenericName = GRID_CONTAINERS_GENERIC_NAMES.CHANGE_MANAGEMENT_LIST_GRID_GENERIC_NAME;
         

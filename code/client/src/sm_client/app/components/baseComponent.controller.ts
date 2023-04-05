@@ -8,7 +8,7 @@ import lodash from 'lodash';
 import angular from 'angular';
 import { getGridInstance } from './grid/grid.controller';
 import { getTreeListInstance } from './treeList/treeList.controller';
-import Enums from './common/enums';
+// import Enums from './common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataService from '../common/dataservice/dataService';
 import { Transition, UIRouter } from '@uirouter/core';
@@ -30,6 +30,7 @@ import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceP
 import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
 import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
+import { Enums } from './common/enums-angular';
 
 
 export type StateTransitionInfo = {
@@ -1271,7 +1272,7 @@ class BaseComponentController {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let ldata = JSON.parse(data.ldata);
-                if (ldata && ldata.panelState == this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED) {
+                if (ldata && ldata.panelState == COLLAPSIBLE_PANEL_STATExxx.EXPANDED) {
                     ($(collapsibleDivId) as any).collapse('show');
                 } else {
                     ($(collapsibleDivId) as any).collapse('hide');
@@ -1283,9 +1284,9 @@ class BaseComponentController {
     collapsiblePanelStateChanged(collapsibleDivId: string, genericName: string) {
         let panelLastStateWasExpanded = ($(collapsibleDivId) as any).is(":visible");
         if ( panelLastStateWasExpanded ) {
-            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.COLLAPSED });
+            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": COLLAPSIBLE_PANEL_STATExxx.COLLAPSED });
         } else {
-            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": this.enums.COLLAPSIBLE_PANEL_STATE.EXPANDED });
+            this.tipSharedService.angularDataService.setCollapsiblePanelStateSettings(this.userData.loginId, genericName, { "panelState": COLLAPSIBLE_PANEL_STATExxx.EXPANDED });
         }
     }
 

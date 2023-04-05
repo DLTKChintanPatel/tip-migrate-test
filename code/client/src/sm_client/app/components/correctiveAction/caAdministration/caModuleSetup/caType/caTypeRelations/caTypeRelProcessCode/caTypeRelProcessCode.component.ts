@@ -17,6 +17,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelProcessCodeService } from './caTypeRelProcessCode.service';
 import { ProcessFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
 import { CaTypeProcessCdRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeProcessCdRelDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'ca-type-rel-process-code',
@@ -58,7 +59,7 @@ export class CaTypeRelProcessCode extends CaTypeCommonController implements OnIn
         this.gridData = [];
         this.selectedRelation = {};
         this.gridContainer = "caTypeRelProcessCode";
-        this.gridContainerGenericName = this.enums.CA_TYPE_REL_PROC_CODE_GENERIC_NAME;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_PROC_CODE_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;

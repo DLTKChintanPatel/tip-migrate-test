@@ -34,8 +34,8 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
     }
     ngOnInit(): void {
         super.onInit();
-        this.motdListGridContainer = this.enums.MOTD_LIST_GRID_CONTAINER;
-        this.motdListGridGenericName = this.enums.MOTD_LIST_GRID_GENERIC_NAME;
+        this.motdListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MOTD_LIST_GRID_CONTAINER;
+        this.motdListGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MOTD_LIST_GRID_GENERIC_NAME;
         this.motdListGridData = [];
         
         this.subscribeToEventQueueService(this.domain, "MOTD_RECORD_CHANGED", (event) => {

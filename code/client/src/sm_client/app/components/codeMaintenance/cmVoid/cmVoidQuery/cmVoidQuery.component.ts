@@ -8,7 +8,7 @@ import {UIRouter} from '@uirouter/angular';
 import { CmVoidQueryService } from './cmVoidQuery.service';
 import {CmVoidDomain} from '../cmVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS, Enums, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -18,7 +18,6 @@ import $log from 'hlog';
 import { ChangeManagementFindFormComponent } from '../../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component';
 import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { PoNumberFindFormComponent } from '../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import Enums from '../../../common/enums';
 
 @Component({
 	selector: 'cm-void-query',

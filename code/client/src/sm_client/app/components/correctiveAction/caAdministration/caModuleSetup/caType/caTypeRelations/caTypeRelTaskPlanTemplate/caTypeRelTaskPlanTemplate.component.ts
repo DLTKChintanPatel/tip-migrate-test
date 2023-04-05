@@ -17,6 +17,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelTaskPlanTemplateService } from './caTypeRelTaskPlanTemplate.service';
 import { CaTaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.component';
 import { CaTypeTaskPlanTempRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeTaskPlanTempRelDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'ca-type-rel-task-plan-template',
@@ -59,7 +60,7 @@ export class CaTypeRelTaskPlanTemplate extends CaTypeCommonController implements
         this.gridData = [];
         this.selectedRelation = {};
         this.gridContainer = "caTypeRelTaskPlanTemplate";
-        this.gridContainerGenericName = this.enums.CA_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;

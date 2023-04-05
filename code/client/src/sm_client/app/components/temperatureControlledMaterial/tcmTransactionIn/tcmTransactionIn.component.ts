@@ -158,8 +158,8 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         this.storageLocMRUValues = this.tipSharedService.dataService.getMRUList("storageLocMRU");
         this.nextId = 1;
         this.transactionGridData = [];
-        this.gridListContainer = this.enums.TCM_TRANSACTION_IN_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.TCM_TRANSACTION_IN_GRID_GENERIC_NAME;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TCM_TRANSACTION_IN_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TCM_TRANSACTION_IN_GRID_GENERIC_NAME;
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionIn998') == 'V';
         this.getInventoryStatusByStatusType();
         this.getInventoryOutStatusByStatusType();
@@ -276,7 +276,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     getInventoryStatusByStatusType() {
         let params: TcmInventoryStatusByStatusTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "statusType":   this.enums.INVENTORY_STATUS_TYPES.IN
+            "statusType":   this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_TYPES.IN
         };
         this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params).subscribe(data => {
             if (data.message) {
@@ -295,7 +295,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     getInventoryOutStatusByStatusType() {
         let params: TcmInventoryStatusByStatusTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "statusType":   this.enums.INVENTORY_STATUS_TYPES.OUT
+            "statusType":   this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_TYPES.OUT
         };
         this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params).subscribe(data => {
             if (data.message) {

@@ -19,6 +19,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'defect-code-form-view',
@@ -59,8 +60,8 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         }
-        this.criteriaStatusAuditTrailGridContainer = this.enums.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER;
-        this.criteriaStatusAuditTrailGridGenericName = this.enums.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME;
+        this.criteriaStatusAuditTrailGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER;
+        this.criteriaStatusAuditTrailGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME;
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewCriteriaStatusRecord());

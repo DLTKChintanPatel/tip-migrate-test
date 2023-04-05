@@ -38,7 +38,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     }
 
     ngOnInit(): void {
-        this.riTraceListGridContainer = this.enums.RI_TRACE_SELECT_GRID_CONTAINER;
+        this.riTraceListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TRACE_SELECT_GRID_CONTAINER;
     }
 
     ngAfterViewInit(): void {

@@ -18,6 +18,7 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
 import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 
 export interface ApqProcessQueryParams extends QueryRequestDTO{
     previewQuery?: boolean;
@@ -56,8 +57,8 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         }
 
         this.apqListService = apqListService;
-        this.apqListGridContainer = this.enums.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
-        this.apqListGenericName = this.enums.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME;
+        this.apqListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
+        this.apqListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME;
         this.firstLoad = true;
         this.apqListGridData = [];
         this.apqMapSource = null;

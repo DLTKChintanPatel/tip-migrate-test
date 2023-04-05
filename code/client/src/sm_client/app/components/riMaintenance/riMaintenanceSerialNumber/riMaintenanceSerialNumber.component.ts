@@ -52,7 +52,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
        let self = this;
        this.serialNumberParams = {};
        this.currentSelectedSNRecord = {};
-       this.RISerialGridContainer = this.enums.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
+       this.RISerialGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
        childScope = this;
       
        this.loadSerialGrid();

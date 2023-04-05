@@ -21,6 +21,7 @@ import { QueryBuilderConfig, QueryParamsType } from "../../tipBasicComponents/qu
 import { RiRecordListDTO } from "src/sm_client/app/common/dataservice/dto/riRecordListDTO.model";
 import { SiIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationResponseDTO.model";
 import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 
 
@@ -112,7 +113,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         this.currentPageNumber = 0;
         this.samePage = true;
         this.queryButton = false;
-        this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
+        this.sourceListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.mapSource = new DataSource({
             "store":    this.siListGridData,
             "paginate": false

@@ -28,8 +28,8 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
         dataService: DataService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("planningApprovalTypeList", dataService, uiRouter, planningApprovalTypeDomain, tipSharedService);
-        this.planningApprovalTypeGridContainer =  this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER;
-        this.planningApprovalTypeGridGenericName = this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME;
+        this.planningApprovalTypeGridContainer =  this.enums.GRID_CONTAINERS_GENERIC_NAMES.PLANNING_APPROVAL_TYPE_GRID_CONTAINER;
+        this.planningApprovalTypeGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME;
     }
 
 	ngOnInit(): void {
@@ -80,7 +80,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
         this.domain.setBrowseModeBtnState();
-        this.domain.formMode = this.enums.FROM_MODE_BROWSE;
+        this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
     }
 
     getListGridConfig() {

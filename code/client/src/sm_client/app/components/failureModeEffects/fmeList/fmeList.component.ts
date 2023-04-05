@@ -56,8 +56,8 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             $log.info("passedQuery: ", this.passedQuery);
         }
 
-        this.fmeListGridContainer = this.enums.FAILURE_MODE_EFFECTS_LIST_GRID_CONTAINER;
-        this.fmeListGenericName = this.enums.FAILURE_MODE_EFFECTS_LIST_GRID_GENERIC_NAME;
+        this.fmeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILURE_MODE_EFFECTS_LIST_GRID_CONTAINER;
+        this.fmeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILURE_MODE_EFFECTS_LIST_GRID_GENERIC_NAME;
         this.fmeListgridCanEdit = false;
         this.firstLoad = true;
         this.fmeListGridData = [];

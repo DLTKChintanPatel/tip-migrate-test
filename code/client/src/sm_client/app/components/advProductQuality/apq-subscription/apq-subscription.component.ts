@@ -6,6 +6,7 @@ import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
 import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadmin.model";
 import { ExtendedApqRecord } from "../advProductQuality.domain";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 @Component({
     templateUrl: './apq-subscription.component.html',
     selector: "tip-apq-subscription"
@@ -20,8 +21,8 @@ export class ApqSubscriptionComponent {
     apqProcessSubscriptionDataSource: ApqSubscriptionDataSource;
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;
     constructor(private angularDataService: AngularDataService) {
-        this.apqSubscriptionGridContainer = this.enums.APQ_SUBSCRIPTION_GRID_CONTAINER;
-        this.apqSubscriptionGridGenericName = this.enums.APQ_SUBSCRIPTION_GRID_GENERIC_NAME;
+        this.apqSubscriptionGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_SUBSCRIPTION_GRID_CONTAINER;
+        this.apqSubscriptionGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_SUBSCRIPTION_GRID_GENERIC_NAME;
         this.apqProcessSubscriptionDataSource = new ApqSubscriptionDataSource(this.angularDataService);
     }
     

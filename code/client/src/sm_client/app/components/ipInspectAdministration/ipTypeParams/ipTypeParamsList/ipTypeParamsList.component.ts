@@ -55,8 +55,8 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
         super.onInit();
         this.userData = this.dataService.getUser().getUserData();
 
-        this.ipTypeParamsListGridContainer = this.enums.IP_SETUP_TYPE_LIST_GRID_CONTAINER;
-        this.ipTypeParamsListGenericName = this.enums.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME;
+        this.ipTypeParamsListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_SETUP_TYPE_LIST_GRID_CONTAINER;
+        this.ipTypeParamsListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_SETUP_TYPE_LIST_GRID_GENERIC_NAME;
         this.domain.currentGridResults = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;

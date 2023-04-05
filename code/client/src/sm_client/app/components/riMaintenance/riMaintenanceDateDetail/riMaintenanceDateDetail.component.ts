@@ -77,8 +77,8 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
     }
 
     ngOnInit(): void {
-        this.riMaintenanceDateDetailListGridContainer = this.enums.RI_MAINTENANCE_DATE_DETAIL_LIST_GRID_CONTAINER;
-        this.riMaintenanceDateDetailListGenericName = this.enums.RI_MAINTENANCE_DATE_DETAIL_LIST_GENERIC_NAME;
+        this.riMaintenanceDateDetailListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_DATE_DETAIL_LIST_GRID_CONTAINER;
+        this.riMaintenanceDateDetailListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_DATE_DETAIL_LIST_GENERIC_NAME;
         this.riMaintenanceDateDetailListGridConfig = {};
         this.riMaintenanceDateDetailListData = [];
         this.currentDateDetailGridResults = [];

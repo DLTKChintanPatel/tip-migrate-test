@@ -40,8 +40,8 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
 		super('ncActionHistory', domain, tipSharedService, notificationService, nonconformanceService);
 
         
-        this.ncActionHistoryGridContainer = this.enums.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER;
-        this.ncActionHistoryGenericName = this.enums.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME;
+        this.ncActionHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER;
+        this.ncActionHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME;
         this.ncActionHistoryData = [];
 	}
 

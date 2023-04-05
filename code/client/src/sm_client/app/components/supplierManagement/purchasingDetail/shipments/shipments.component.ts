@@ -43,7 +43,7 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
         this.vari = this.dataService.languageObject;
         this.shipmentsList = this. purchasingDetailService.currentPOLine ? this. purchasingDetailService.currentPOLine.shipments : [];
         this.gridContainer = 'gridContainer';
-        this.shipmentsGenericName = this.enums.SUPPLIER_PURCHASE_SHIPMENTS_GENERIC_NAME;
+        this.shipmentsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_SHIPMENTS_GENERIC_NAME;
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.dataService.returnLanguage();

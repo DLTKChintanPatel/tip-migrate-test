@@ -168,15 +168,15 @@ ngOnInit(): void {
 super.onInit();
     this.findFormLoaded = {};
     this.thisContext = this;
-    this.RIPurchasingDetailsGridContainer = this.enums.RI_PURCHASING_DETAILS_GRID_CONTAINER;
+    this.RIPurchasingDetailsGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_PURCHASING_DETAILS_GRID_CONTAINER;
     this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
-    this.keyDataGridContainer = this.enums.RI_MODIFY_KEY_DATA_GRID_CONTAINER;
+    this.keyDataGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MODIFY_KEY_DATA_GRID_CONTAINER;
 
     this.domain.currentKeyDataResults = [];
     this.domain.currentSelectedKeyDataIndex = 0;
     this.domain.currentSelectedKeyData = {};
     this.resolveInventoryPromise;
-    this.invalidInventoryListGridContainer = this.enums.INVALID_INVENTORY_LIST_GRID_CONTAINER;
+    this.invalidInventoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVALID_INVENTORY_LIST_GRID_CONTAINER;
     this.riSubTierAssociationsToSave = [];
     this.riSelectSIModalHasClosed = false;
     this.isModifyKeyDataOkClicked = false;

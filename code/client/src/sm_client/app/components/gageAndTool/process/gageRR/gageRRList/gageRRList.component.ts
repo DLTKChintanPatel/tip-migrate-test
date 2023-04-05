@@ -38,8 +38,8 @@ export class GageRRList extends GageRRCommonController implements OnInit, OnDest
         this.uiRouter = uiRouter;
         this.vari = this.dataService.languageObject;
 
-        this.gridInfo.gridContainer = this.enums.GAGE_R_R_LIST_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = this.enums.GAGE_R_R_LIST_GENERIC_NAME;
+        this.gridInfo.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.GAGE_R_R_LIST_GRID_CONTAINER;
+        this.gridInfo.gridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.GAGE_R_R_LIST_GENERIC_NAME;
     }
 
     ngAfterViewInit(): void {
