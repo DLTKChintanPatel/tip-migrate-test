@@ -8,7 +8,6 @@ import {UIRouter} from '@uirouter/angular';
 import { CmVoidQueryService } from './cmVoidQuery.service';
 import {CmVoidDomain} from '../cmVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, Enums, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -155,7 +154,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     runQuery() {
         if (this.query.cmStatus.length <= 0) {
             let warningMessage = this.vari[0].MUST_SELECT_STATUS;
-            this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         let params = {

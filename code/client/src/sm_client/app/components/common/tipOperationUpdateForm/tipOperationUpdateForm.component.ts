@@ -4,13 +4,13 @@ import { OpenWOWaitingOperationRoutingRecordResponseDTO } from 'src/sm_client/ap
 import { RouteCodeTemplateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateResponseDTO.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import Enums from '../enums';
 import { TipOperationUpdateFormService } from './tipOperationUpdateForm.service';
 import $log from 'hlog';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { RouteCodeTemplateListUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
+import {Enums} from '../enums-angular';
 
 @Component({
   selector: 'tip-operation-update-form',

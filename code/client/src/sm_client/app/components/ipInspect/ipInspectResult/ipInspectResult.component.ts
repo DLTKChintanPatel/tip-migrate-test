@@ -40,7 +40,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpTraceableHistoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipTraceableHistoryResponseDTO.model';
 import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import Enums from '../../common/enums-angular';
+import { Enums } from '../../common/enums-angular';
 import { INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';

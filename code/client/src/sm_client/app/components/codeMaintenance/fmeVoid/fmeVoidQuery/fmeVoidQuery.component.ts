@@ -8,7 +8,6 @@ import {UIRouter} from '@uirouter/angular';
 import { FmeVoidQueryService } from './fmeVoidQuery.service';
 import {FmeVoidDomain} from '../fmeVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, Enums, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils';
@@ -161,7 +160,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
         let params = Object.assign({}, this.query, { "statusList": undefined });
         if (this.query.fmeStatus.length <= 0) {
             let warningMessage = this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING;
-            this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
@@ -170,7 +169,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
             $log.info("runQuery", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.list;
                 this.domain.currentRecordIndex = 0;

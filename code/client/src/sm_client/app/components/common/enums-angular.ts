@@ -5,7 +5,7 @@ import { BasicDropdownElement } from "../../types/tipBasicTypes";
 
 
 
-export default class Enums {
+export class Enums {
 
   GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES;
   gtPmType = gtPmType;
