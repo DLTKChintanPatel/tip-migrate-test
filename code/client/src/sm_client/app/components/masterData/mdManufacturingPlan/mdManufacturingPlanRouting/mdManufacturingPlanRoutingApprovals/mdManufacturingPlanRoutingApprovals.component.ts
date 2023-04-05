@@ -21,7 +21,6 @@ import { MdManufacturingPlanRoutingApprovalsService } from './mdManufacturingPla
 export class MdManufacturingPlanRoutingApprovalsComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     isScreenReadOnly: boolean;
     continueWithoutSaving: any;
     mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent;

@@ -7,7 +7,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PartNumberFindFormComponent } from "../partNumberFindForm/partNumberFindForm.component";
 import { PoNumberFindFormComponent } from "../poNumberFindForm/poNumberFindForm.component";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../workOrderFindForm/workOrderFindForm.component";
@@ -28,7 +27,6 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<TCMInventoryListFindFormRecordDTO> = {};
@@ -42,7 +40,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     inventoryStatusList: string[];
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

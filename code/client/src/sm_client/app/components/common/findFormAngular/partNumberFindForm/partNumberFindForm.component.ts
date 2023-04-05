@@ -7,7 +7,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GItemMaster } from '../../../../common/dataservice/domain/gItemMaster.model';
 
@@ -29,7 +28,6 @@ export class PartNumberFindFormComponent implements OnInit {
     disableAvailableForMtbf: boolean;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GItemMaster> = {};
@@ -37,7 +35,7 @@ export class PartNumberFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     auxillaryDataLoaded = false;
     
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;

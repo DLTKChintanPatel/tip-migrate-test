@@ -2874,6 +2874,7 @@ export class AngularDataService {
     lastUserActivityUpdated: number;
     vari: any;
     listDelimiters: any;
+    caReturning: boolean;
 
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
@@ -2934,6 +2935,14 @@ export class AngularDataService {
 
     setDefinedDownloadDirectoryHandle(directoryHandle) {
         return this.directoryHandle = directoryHandle;
+    }
+
+    getCaReturning() {
+        return this.caReturning;
+    }
+
+    setCaReturning(caReturning) {
+        this.caReturning = caReturning;
     }
 
     deleteFilesFromDirectory() {

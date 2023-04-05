@@ -7,7 +7,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { dateToFrmtDate } from "../../../../utils/dateUtils";
 import { GAltItem } from "../../../../common/dataservice/domain/gAltItem.model";
 import { FindFormAltItemRequestDTO } from "../../../../common/dataservice/dto/findFormAltItemRequestDTO.model";
@@ -26,7 +25,6 @@ export class AlternatePartFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<AlternatePartFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -50,7 +48,7 @@ export class AlternatePartFindFormComponent implements OnInit {
         mfgPartNumber: string
     };
     auxillaryDataLoaded: boolean = false;
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

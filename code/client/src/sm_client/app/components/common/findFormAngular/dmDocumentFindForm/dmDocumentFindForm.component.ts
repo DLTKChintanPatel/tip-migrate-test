@@ -7,7 +7,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { KeywordRequestDTO } from '../../../../common/dataservice/dto/keywordRequestDTO.model';
 import { DMCategoryRequestDTO } from '../../../../common/dataservice/dto/dmCategoryRequestDTO.model';
 
@@ -35,7 +34,6 @@ export class DmDocumentFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -92,7 +90,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     findDmDocumentQueryResult: boolean;
     additionalInfo?: { useCase?: any };
     auxillaryDataLoaded: boolean = false;
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

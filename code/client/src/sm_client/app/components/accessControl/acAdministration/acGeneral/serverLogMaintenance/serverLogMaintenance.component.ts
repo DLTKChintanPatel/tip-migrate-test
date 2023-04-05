@@ -3,6 +3,7 @@ import { UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import $log from 'hlog';
 import lodash from "lodash";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
 import { ServerLogRequestDTO } from "src/sm_client/app/common/dataservice/dto/serverLogRequestDTO.model";
@@ -51,12 +52,12 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     @ViewChild(DxHtmlEditorComponent) emailHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild('commentsAttachment') emailAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('viewLogModal', { static: false }) viewLogModal: ElementRef;
-    constructor(serverLogMaintenanceService: ServerLogMaintenanceService,
+    constructor(serverLogMaintenanceService: ServerLogMaintenanceService, angularDataService: AngularDataService,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("serverLogMaintenance", tipSharedService.dataService, uiRouter, null, tipSharedService);
+        super("serverLogMaintenance", angularDataService, uiRouter, null, tipSharedService);
         
         this.serverLogMaintenanceService = serverLogMaintenanceService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
     }

@@ -8,7 +8,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import Enums from '../../enums';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetCategoryFindFormComponent } from '../assetCategoryFindForm/assetCategoryFindForm.component';
 import { SupplierFindFormComponent } from '../supplierFindForm/supplierFindForm.component';
 import { CustomerFindFormComponent } from '../customerFindForm/customerFindForm.component';
@@ -37,7 +36,6 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     @Output() onOkClicked= new EventEmitter<AssetNumberFindFormResponseType>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -71,7 +69,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
     
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

@@ -6,7 +6,6 @@ import { DxChartComponent } from 'devextreme-angular';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../../../utils/observableUtils';
@@ -115,7 +114,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     adaptiveLayoutRunDataExpanded: any;
     zoomAndPanRunChart: any;
 
-    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
         let name;
         if (spcPastResultsDomain.standalone) {
             name = "spcPastResultsDetailsStandalone";

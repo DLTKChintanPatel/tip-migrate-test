@@ -9,7 +9,6 @@ import moment from 'moment';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 import { LocationFindFormComponent } from '../locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent } from '../factoryFindForm/factoryFindForm.component';
@@ -35,7 +34,6 @@ export class AuditFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<AuditFindFormDTO> = {};
@@ -52,7 +50,7 @@ export class AuditFindFormComponent implements OnInit {
     @ViewChild(PartNumberFindFormComponent) partNumberFindForm : PartNumberFindFormComponent;
     @ViewChild(CommodityFindFormComponent) commodityFindForm : CommodityFindFormComponent;
     
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

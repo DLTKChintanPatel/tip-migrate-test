@@ -6,7 +6,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { map } from 'rxjs/operators';
 import { GDefectCodes } from '../../../../common/dataservice/domain/gDefectCodes.model';
@@ -22,7 +21,6 @@ export class DefectCodeFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     appliesToNcDisabled: boolean;
@@ -33,7 +31,7 @@ export class DefectCodeFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

@@ -76,7 +76,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
     }
 
     ngAfterViewInit(): void {
-        this.eventTypeListGridHelper = new GridHelper(this.dataService, this.eventTypeListGridContainer, this.eventTypeListGenericName, this.eventTypeListGrid.getGridInstance());
+        this.eventTypeListGridHelper = new GridHelper(this.angularDataService, this.eventTypeListGridContainer, this.eventTypeListGenericName, this.eventTypeListGrid.getGridInstance());
         this.eventTypeListGridConfig = this.getEventTypeListGridConfig();
         this.reloadGrid();
     }

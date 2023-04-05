@@ -7,8 +7,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { ReceiverFindFormComponent } from '../receiverFindForm/receiverFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../workOrderFindForm/workOrderFindForm.component';
@@ -34,7 +32,6 @@ export class CorrectiveActionFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<CorrectiveActionFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -64,7 +61,7 @@ export class CorrectiveActionFindFormComponent implements OnInit {
     supplierMRUValues?: string[];
     commodityCodeMRUValues?: string[];
     customerMRUValues?: string[];
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

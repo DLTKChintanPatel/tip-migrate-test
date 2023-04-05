@@ -99,7 +99,6 @@ import { UserSettingsRequestDTO } from "../../common/dataservice/dto/userSetting
 import { TcmInventory } from "../../common/dataservice/domain/tcmInventory.model";
 import { TCMInventoryListFindFormRecordDTO } from "../../common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { openMultiOpClockWarningModal } from "../common/sfeMultiOpClock/sfeMultiOpClock.controller";
 import { DataSegmentSupOverride } from "../../common/dataservice/domain/dataSegmentSupOverride.model";
 import { MaterialExpirSupOverride } from "../../common/dataservice/domain/materialExpirSupOverride.model";
 import DataSource from "devextreme/data/data_source";

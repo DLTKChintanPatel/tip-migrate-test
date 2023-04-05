@@ -57,7 +57,7 @@ export class TcManageIndentureNcComponent extends TcManageIndentureCommmonContro
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getIpListGridConfig();
     }
 

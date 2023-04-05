@@ -6,7 +6,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { StandardTextListRequestDTO } from "../../../../common/dataservice/dto/standardTextListRequestDTO.model";
 import { GStandardText } from "../../../../common/dataservice/domain/gStandardText.model";
 import { TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -25,7 +24,6 @@ export class CaStdTextsFindFormComponent implements OnInit{
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
@@ -37,7 +35,7 @@ export class CaStdTextsFindFormComponent implements OnInit{
     currentStdTextCode: string;
     caStdTextCommentsModel: string;
     caStdTextAttachmentSettings: TipAttachmentSettings;
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

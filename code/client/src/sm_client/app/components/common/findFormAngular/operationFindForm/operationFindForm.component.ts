@@ -7,7 +7,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { MfgPlanFindFormComponent } from '../mfgPlanFindForm/mfgPlanFindForm.component';
 import { FindFormSaveQueryComponent } from '../../../tipBasicComponents/findFormSaveQuery/findFormSaveQuery.component';
@@ -28,7 +27,6 @@ export class OperationFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findForm: FindFormDataType;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GOperation> = {};
@@ -45,7 +43,7 @@ export class OperationFindFormComponent implements OnInit {
     fixedAppliesTo?: boolean;
     @ViewChild(MfgPlanFindFormComponent ) mfgPlanFindFormComponent  : MfgPlanFindFormComponent ;
     
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findForm = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

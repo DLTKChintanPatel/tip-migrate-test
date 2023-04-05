@@ -79,7 +79,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @Output() onCancelClicked = new EventEmitter<any[]>();
     name: string;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
     vari: any;

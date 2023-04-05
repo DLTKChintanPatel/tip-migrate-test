@@ -7,7 +7,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GRepairOrders } from "../../../../common/dataservice/domain/gRepairOrders.model";
 import { FindFormRepairOrderRequestDTO } from "../../../../common/dataservice/dto/findFormRepairOrderRequestDTO.model";
 import {dateToFrmtDate} from "../../../../utils/dateUtils";
@@ -23,7 +22,6 @@ export class RepairOrderFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
@@ -32,7 +30,7 @@ export class RepairOrderFindFormComponent implements OnInit {
 
     partNumberMRUValues: string[];
     customerNumberMRUValues: string[];
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

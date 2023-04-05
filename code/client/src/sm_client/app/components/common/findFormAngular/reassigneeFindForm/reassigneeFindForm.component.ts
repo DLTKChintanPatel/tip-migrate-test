@@ -8,7 +8,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { ApprovalIdsComponent } from '../approvalIds/approvalIds.component';
@@ -39,7 +38,6 @@ export class ReassigneeFindFormComponent implements OnInit {
     @Output() onReassign= new EventEmitter<ReassignParams>();
     multiSelect: boolean = false;
     assigneeFindForm: PersonApprGrpFindFormDataType;
-    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -87,7 +85,7 @@ export class ReassigneeFindFormComponent implements OnInit {
     personAndApprovalOnlyFindForm: boolean;
     vari: any;
     
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.assigneeFindForm = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

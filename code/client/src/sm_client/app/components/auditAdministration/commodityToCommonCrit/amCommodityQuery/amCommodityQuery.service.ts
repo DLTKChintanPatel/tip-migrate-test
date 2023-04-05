@@ -10,7 +10,6 @@ import { GetCommodityCodesRequestDTO } from "src/sm_client/app/common/dataservic
 })
 export class AmCommodityQueryService {
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
 
     constructor(angularDataService: AngularDataService, angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;

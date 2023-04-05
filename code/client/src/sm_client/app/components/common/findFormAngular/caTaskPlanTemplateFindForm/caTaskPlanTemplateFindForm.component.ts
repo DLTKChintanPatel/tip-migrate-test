@@ -7,7 +7,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CaTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateUpperDTO.model';
 import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateLowerDTO.model';
 

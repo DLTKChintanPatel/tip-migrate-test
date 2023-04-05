@@ -7,7 +7,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormCauseCodeRequestDTO } from '../../../../common/dataservice/dto/findFormCauseCodeRequestDTO.model';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 
@@ -22,7 +21,6 @@ export class CauseCodeFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData: CauseCodeFindFormDataType;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GCauseCodes> = {};
@@ -31,7 +29,7 @@ export class CauseCodeFindFormComponent implements OnInit {
     
     moduleType: string;
     causeCodeMRUValues: string[];
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;

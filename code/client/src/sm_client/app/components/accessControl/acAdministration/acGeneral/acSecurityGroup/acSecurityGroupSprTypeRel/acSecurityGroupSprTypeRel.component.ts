@@ -26,7 +26,6 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
     domain: AcSecurityGroupDomain;
     acSecurityGroupSprTypeRelService: AcSecurityGroupSprTypeRelService;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     secGrpToSprTypeRelationGridData: any[];
     gridDataCopyBeforeInserting: any[];
     oldRecord: any;

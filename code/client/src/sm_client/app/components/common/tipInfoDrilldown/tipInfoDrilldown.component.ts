@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty, isNullOrEmpty } from '../../../utils/objectUtils';
 import Enums from '../enums';
@@ -23,14 +22,13 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
 	@Input() ignoreResize: boolean = false;
 	@ViewChild('infoDrilldownModal', { static: false }) infoDrilldownModal: ElementRef;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
     infoDrilldownData: (KeyValueDTO)[] = [];
     formCaption: string;
     warningMessage: string;
 
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;

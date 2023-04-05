@@ -7,7 +7,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RiCommonCritQueryRequestDTO } from "../../../../common/dataservice/dto/riCommonCritQueryRequestDTO.model";
 import { FindFormCommonCriteriaRequestDTO } from "../../../../common/dataservice/dto/findFormCommonCriteriaRequestDTO.model";
 import { FindFormIpCommonCriteriaRequestDTO } from "../../../../common/dataservice/dto/findFormIpCommonCriteriaRequestDTO.model";
@@ -28,7 +27,6 @@ export class CommonCriteriaFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
@@ -38,7 +36,7 @@ export class CommonCriteriaFindFormComponent implements OnInit {
     commonCriteriaMRUValues?: string[];
     moduleType?: string;
     addedColumns?: boolean;
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

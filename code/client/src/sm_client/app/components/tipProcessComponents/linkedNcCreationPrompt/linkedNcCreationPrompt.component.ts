@@ -1,6 +1,5 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {TipGridColumn, TipGridConfig} from '../../tipBasicComponents/grid/grid.types';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { Enums } from '../../common/enums-angular';
 import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
 import {GridComponent, gridDoubleClick} from "../../tipBasicComponents/grid/grid.component";

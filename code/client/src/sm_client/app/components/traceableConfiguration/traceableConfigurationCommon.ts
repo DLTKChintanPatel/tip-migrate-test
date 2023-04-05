@@ -8,7 +8,6 @@ import { showModal } from '../../utils/htmlComponentUtils';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
 import BaseComponentController from '../baseComponent.controller';
-import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';

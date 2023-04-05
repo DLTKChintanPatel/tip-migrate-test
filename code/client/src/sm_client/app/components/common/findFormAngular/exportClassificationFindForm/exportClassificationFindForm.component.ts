@@ -7,7 +7,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ExportClassificationFindFormService } from './exportClassificationFindForm.service';
 import { AcExportClassification } from 'src/sm_client/app/common/dataservice/domain/acExportClassification.model';
 
@@ -22,7 +21,6 @@ export class ExportClassificationFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData: ExportClassificationFindFormDataType;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     exportClassificationFindFormService: ExportClassificationFindFormService;
@@ -30,7 +28,7 @@ export class ExportClassificationFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
-	constructor(exportClassificationFindFormService: ExportClassificationFindFormService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(exportClassificationFindFormService: ExportClassificationFindFormService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

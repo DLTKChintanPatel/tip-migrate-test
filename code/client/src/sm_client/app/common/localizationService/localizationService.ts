@@ -22,7 +22,6 @@ export class LocalizationService {
     initialized: boolean;
     edited: boolean;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
 
     constructor(private tipShareService: TipSharedService, private options: LocalizationServiceType = {}) {
        

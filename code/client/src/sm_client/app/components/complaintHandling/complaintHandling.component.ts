@@ -61,7 +61,6 @@ import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/link
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
 

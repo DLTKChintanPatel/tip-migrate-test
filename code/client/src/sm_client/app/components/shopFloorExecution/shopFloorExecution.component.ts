@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
-import { NotificationService } from '../../common/notification/notification.svc';
 import {TcDetailService} from '../traceableConfiguration/tcDetail/tcDetail.service';
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -153,6 +152,7 @@ import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from '../../common/datase
 import { LoginIdQueryRequestDTO } from '../../common/dataservice/dto/loginIdQueryRequestDTO.model';
 import { TcmInventory } from '../../common/dataservice/domain/tcmInventory.model';
 import { SpecInstComponent } from '../tipCommonComponents/specInstComponent/specInstComponent.component';
+import { NotificationService } from '../../common/notification/notification.service';
 
 
 @Component({
@@ -1165,7 +1165,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (!objectIsEmpty(this.domain.currentSelectedBatch)) {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
                     if (this.notificationService) {
-                        this.notificationService.unsubscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit));
+                        this.notificationService.unsubscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit), this);
                     }
                 }
                 super.cleanup();
@@ -1179,7 +1179,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 super.cleanup("unloadHandler");
                 if (!objectIsEmpty(this.domain.currentSelectedBatch)) {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
-                    this.notificationService.unsubscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit));
+                    this.notificationService.unsubscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit), this);
                 }
                 break;
             }

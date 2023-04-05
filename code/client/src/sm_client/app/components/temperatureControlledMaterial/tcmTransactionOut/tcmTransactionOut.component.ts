@@ -35,7 +35,7 @@ import { GetInventoryRecordForTransactionOutResponseDTO } from 'src/sm_client/ap
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
 import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, INVENTORY_STATUS_TYPES } from '../../common/enums-angular';
 
 interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecordDTO {
     id?: number;
@@ -205,7 +205,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     }
 
     showLocateMaterialModal() {
-        let workOrderPromise = new Promise<any>(() => {});
+        let workOrderPromise: any = new Promise<any>(() => {});
         if (this.objectIsEmpty(this.currentRecord)) {
             workOrderPromise = Promise.resolve({ "message": 'INVALID_WO' });
         } else {
@@ -440,7 +440,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     getInventoryStatusByStatusType() {
         let params: TcmInventoryStatusByStatusTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "statusType":   this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_TYPES.OUT
+            "statusType":   INVENTORY_STATUS_TYPES.OUT
         };
         this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params).subscribe(data => {
             if (data.message) {

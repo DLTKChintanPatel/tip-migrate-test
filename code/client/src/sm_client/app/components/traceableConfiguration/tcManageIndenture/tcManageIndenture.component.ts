@@ -115,7 +115,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     ngAfterViewInit(): void {
-        this.tcManageIndentureGridHelper = new TipTreeListHelper(this.dataService, this.tcManageIndentureContainer, this.tcManageIndentureGenericName, this.treeListComponent.getTreeListInstance());
+        this.tcManageIndentureGridHelper = new TipTreeListHelper(this.angularDataService, this.tcManageIndentureContainer, this.tcManageIndentureGenericName, this.treeListComponent.getTreeListInstance());
         this.treeListOptions = this.getTreeListGridConfig();
         this.conditionFormatComponent.setupConditionFormat();
         this.showEventIntervalSegmentsChanged();

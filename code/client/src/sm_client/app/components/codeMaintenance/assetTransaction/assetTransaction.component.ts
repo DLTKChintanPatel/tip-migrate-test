@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { frmtDateToDate } from '../../../utils/dateUtils';
 import { showModal } from '../../../utils/htmlComponentUtils';
@@ -19,7 +18,6 @@ import { AssetTransactionService } from './assetTransaction.service';
 })
 export class AssetTransactionComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AssetTransactionDomain;
-    angularDataService: AngularDataService;
     angularDataService: AngularDataService;
     assetTransactionService: AssetTransactionService;
     uiRouter: UIRouter;

@@ -3,7 +3,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -32,7 +31,6 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     @ViewChild("supervisorOverride") supervisorOverrideComponent: ElementRef;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     skillValidationGridContainer: string;
     skillValidationGenericName: string;
@@ -54,7 +52,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     authenticateWarningMessage: string;
     skillLevelOverrideListData: GSkillLevelOverride[];
 
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
         this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;

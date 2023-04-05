@@ -6,7 +6,6 @@ import { UIRouter } from '@uirouter/core';
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { getAllSortOptions, GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -36,12 +35,11 @@ export class MdRoutingListComponent extends BaseComponentController implements O
     gridListHelper: GridHelper;
     @ViewChild('gridListComponent') gridListComponent: GridComponent;
 
-    constructor(mdRoutingListService : MdRoutingListService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
+    constructor(mdRoutingListService : MdRoutingListService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdRoutingComponent: MdRoutingComponent){
         super("mdRoutingList", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         this.angularDataService = angularDataService;
         this.mdRoutingComponent = mdRoutingComponent;
-        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingListService = mdRoutingListService;
         this.vari = this.angularDataService.returnLanguage();

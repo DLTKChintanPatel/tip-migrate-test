@@ -9,7 +9,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AcGtAccess } from '../../../../common/dataservice/domain/acGtAccess.model';
 import { makeModalResizableAndDraggable } from '../../../../utils/htmlComponentUtils';
 
@@ -26,7 +25,6 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent: FindFormGridComponent;
     multiSelect: boolean = false;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     vari: any[];
     uiRouter: UIRouter;
@@ -37,7 +35,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     selectedRow: any;
     isOKDisabled: boolean;
 
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, uiRouter: UIRouter) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter) {
         this.selectedRow = {};
         this.angularDataService = angularDataService;
         this.uiRouter = uiRouter;

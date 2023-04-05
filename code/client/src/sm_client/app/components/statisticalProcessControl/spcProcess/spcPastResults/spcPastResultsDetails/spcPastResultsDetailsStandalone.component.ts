@@ -19,7 +19,7 @@ export class SpcPastResultsDetailsStandaloneComponent extends SpcPastResultsDeta
     showWorkCenter: boolean;
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
         spcPastResultsDomain.standalone = true;
-        super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, uiRouter,  tipSharedService, angularDataService);
+        super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, uiRouter,  tipSharedService);
 
     }
 

@@ -15,7 +15,6 @@ const NUMBER_OF_LINES = 3;
   })
 export class TipHelpModalService {
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     name: string;
     map: any;
     id: any;

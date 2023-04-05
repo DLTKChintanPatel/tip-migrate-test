@@ -220,7 +220,7 @@ export class TipAttachmentBarService {
         message = vari[0].DM_DOCUMENT_NOT_RELEASED_WARN.replace('%1%', `${attachment.dmsn}`);
     }
     
-    let action = this.enums.MESSAGE_DIALOG_BOX.YES;
+    let action: any = this.enums.MESSAGE_DIALOG_BOX.YES;
     if(message) {
       action = await this.messageDialogBoxService.show(message, messageAction, header);
     }

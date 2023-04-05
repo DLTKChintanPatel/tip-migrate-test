@@ -32,6 +32,7 @@ export class Enums {
   FIND_FORM_USE_CASES = FIND_FORM_USE_CASES;
   frequencyTypeList = frequencyTypeList;
   COLLAPSIBLE_PANEL_STATE = COLLAPSIBLE_PANEL_STATE;
+  INVENTORY_STATUS_TYPES = INVENTORY_STATUS_TYPES;
 
   constructor() {};
 }

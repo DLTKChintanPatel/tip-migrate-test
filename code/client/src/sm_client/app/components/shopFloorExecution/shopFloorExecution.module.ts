@@ -38,6 +38,7 @@ import { SpecInstComponentModule } from "../tipCommonComponents/specInstComponen
 import { SfeIpInspectModule } from "./sfeIPInspect/sfeIpInspect.module";
 import { SfeTraceableConfigurationModule } from "./sfeTraceableConfiguration/sfeTraceableConfiguration.module";
 import { TipZoomZoomImageModule } from "../common/tipZoomZoomImage/tipZoomZoomImage.module";
+import { TipSfeMultiOpClockModule } from "../common/tipSfeMultiOpClock/tipSfeMultiOpClock.module";
 
 @NgModule({
     imports: [
@@ -77,6 +78,7 @@ import { TipZoomZoomImageModule } from "../common/tipZoomZoomImage/tipZoomZoomIm
         SfeIpInspectModule,
         SfeTraceableConfigurationModule,
         TipZoomZoomImageModule,
+        TipSfeMultiOpClockModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState

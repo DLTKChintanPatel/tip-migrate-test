@@ -2,9 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-
-import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { runClockOn } from '../../common/sfeClock/sfeClock.controller';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
 import { DocumentViewerQueryService } from './tcList.service';
@@ -25,6 +22,7 @@ import DataSource from 'devextreme/data/data_source';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
 
 @Component({
 	selector: 'tc-list',
@@ -48,10 +46,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     sortOptions: any;
     customElementIds: any;
     tcCompletionApprovalGridConfig: TipGridConfig<any>;
-  
     goingToStateParam: any;
     goingToStateWithoutSaving: string;
     alreadyWarnedForClockOn: any;
+    tipSfeClockComponent: TipSfeClockComponent;
 
     @ViewChild('tcCompletionApprovalModal', { static: false }) tcCompletionApprovalModal: ElementRef;
     @ViewChild('shelfLifeUpdateModal', { static: false }) shelfLifeUpdateModal: ElementRef;
@@ -85,7 +83,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        this.tcListConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
        this.tcCompletionApprovalGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
        this.tcCompletionApprovalGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
-       this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+       this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
        let stateParams = this.tipSharedService.uiRouter.globals.params;
        if (stateParams && stateParams.accessType) {
            this.domain.accessType = stateParams.accessType;
@@ -785,7 +783,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
                     if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
-                        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+                        this.tipSfeClockComponent.runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
                             if (result.lessSerialValidationFailed) {
                                 return;
                             }

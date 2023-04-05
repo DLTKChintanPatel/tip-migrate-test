@@ -8,7 +8,6 @@ import Enums from '../../enums';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {FindFormLoginIdRequestDTO} from "../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import BaseComponentController from "../../../baseComponent.controller";
 import {UIRouter} from "@uirouter/angular";
@@ -27,7 +26,6 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<FindFormLoginIdDTO> = {};
@@ -38,7 +36,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     additionalParams: any;
     supervisorFixed: boolean;
     forceCloseOperationWhenNoData: boolean;
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService,
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
 	    super("loginIdFindForm", angularDataService, uiRouter, null, tipSharedService);
 		this.findFormData = {}

@@ -32,12 +32,12 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
     tmCourseTemplateRowData: TmCourseTemplates;
     @ViewChild(GridComponent) tmCourseTemplateListGrid: GridComponent;
 
-    constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce, public dataService: DataService, 
+    constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce, public angularDataService: AngularDataService, 
         public uiRouter: UIRouter, public domain: TmCourseTemplateDomain, 
         public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplateList", dataService, uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        super("tmCourseTemplateList", uiRouter, domain, tipSharedService, tmCourseTemplateService);
         
-         this.angularDataService = tipSharedService.angularDataService;
+         this.angularDataService = angularDataService;
         this.tmCourseTemplateGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER;
         this.tmCourseTemplateGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME;
         this.mapSource = null;
@@ -76,7 +76,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
             this.tmCourseTemplateGridConfig = this.getListGridConfig();
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.tmCourseTemplateGridConfig = this.getListGridConfig();
             } );
         }

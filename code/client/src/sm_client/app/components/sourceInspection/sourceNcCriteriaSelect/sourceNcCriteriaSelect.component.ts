@@ -17,6 +17,7 @@ import { Ncline } from "src/sm_client/app/common/dataservice/domain/ncline.model
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 import { DefectDTO } from "src/sm_client/app/common/dataservice/dto/defectDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 
 @Component({
@@ -58,10 +59,10 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     @ViewChild('ncTypeList') ncTypeListGridComponent: GridComponent;
    
 
-    constructor(public sourceNcCriteriaSelectService: SourceNcCriteriaSelectService, domain: SourceInspectionDomain,
+    constructor(public sourceNcCriteriaSelectService: SourceNcCriteriaSelectService, domain: SourceInspectionDomain, angularDataService: AngularDataService,
          tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
         super("sourceNcCriteriaSelect", sourceInspectionService, domain, tipSharedService);
-
+        this.angularDataService = angularDataService;
     }
 
 
@@ -341,7 +342,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;
             this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
-            this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
+            this.angularDataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
         }
         let serials = [];
         this.selectedCriteria.forEach(row =>{

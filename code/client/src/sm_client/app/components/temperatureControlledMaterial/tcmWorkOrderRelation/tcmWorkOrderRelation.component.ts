@@ -10,7 +10,6 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 import { TCMWORelationDTO } from './../../../common/dataservice/dto/tCMWORelationDTO.model';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { KeyDownEvent } from 'devextreme/ui/text_box';
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from './../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { TCMWOValidateRequestDTO } from './../../../common/dataservice/dto/tCMWOValidateRequestDTO.model';
@@ -246,7 +245,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                         };
                         that.domain.currentBuffer.push(updateObject);
                     }
-                    that.domain.mode = that.enums.FROM_MODE_BROWSE;
+                    that.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 
                     that.domain.setBrowseModeButtonState();
                     this.domain.dispatchEvent("TCM_WORK_ORDER_RECORD_CHANGED");
@@ -286,7 +285,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
 
                     that.domain.currentBuffer.push(createObject);
                     this.domain.dispatchEvent("NEW_QUERY");
-                    that.domain.mode = that.enums.FROM_MODE_BROWSE;
+                    that.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
                     that.isCreatingNew = false;
                     that.domain.setBrowseModeButtonState();
                     that.domain.currentInputField.childWorkOrder = "";

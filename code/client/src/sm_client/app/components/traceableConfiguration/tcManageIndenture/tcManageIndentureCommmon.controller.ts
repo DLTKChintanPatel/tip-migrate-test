@@ -8,7 +8,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
     uiRouter: UIRouter;
 
     constructor(name: string, traceableConfigurationDomain: TraceableConfigurationDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, traceableConfigurationDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, traceableConfigurationDomain, tipSharedService);
         this.domain = traceableConfigurationDomain;
         this.uiRouter = tipSharedService.uiRouter;
 

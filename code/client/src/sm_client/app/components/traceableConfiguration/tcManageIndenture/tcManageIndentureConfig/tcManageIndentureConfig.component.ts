@@ -47,7 +47,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
 
         this.tcManageIndentureConfigService = tcManageIndentureConfigService;
         this.domain = traceableConfigurationDomain;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

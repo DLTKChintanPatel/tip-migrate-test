@@ -20,7 +20,6 @@ import { AngularDataService } from '../../common/dataservice/angularDataService.
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
     documentViewerService: DocumentViewerService;
     angularDataService: AngularDataService;
-    angularDataService: AngularDataService;
     vari: any[];
     domain: DocumentViewerDomain;
     messageDialogBoxService: MessageDialogBoxService;

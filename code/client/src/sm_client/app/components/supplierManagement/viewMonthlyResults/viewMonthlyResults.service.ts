@@ -9,6 +9,7 @@ import { SupplierRating } from 'src/sm_client/app/common/dataservice/domain/supp
 import $log from 'hlog'
 import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/srVendorType.model';
 import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',

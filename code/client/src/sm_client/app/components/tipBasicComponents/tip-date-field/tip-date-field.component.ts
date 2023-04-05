@@ -3,7 +3,7 @@ import { ValueChangedEvent } from 'devextreme/ui/date_box';
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import Enums from '../../common/enums-angular';
+import {MESSAGE_DIALOG_BOX} from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 type AllowedTypes = 'date' | 'datetime'
 
@@ -79,7 +79,6 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
     private messageDialogBoxService: MessageDialogBoxService,
     private tipSharedService: TipSharedService) {
     this.vari = this.angularDataService.returnLanguage();
-    this.enums = new Enums();
   }
 
   ngOnInit(): void {
@@ -116,7 +115,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   showWarning(message, focusElement) {
     if (!this.showingWarning) {
       this.showingWarning = true;
-      this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+      this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK).then(() => {
         let validDate = this.isNullOrEmpty(this.min) ? (this.isNullOrEmpty(this.max) ? new Date() : new Date(this.max + 'T00:00:00')) : new Date(this.min + 'T00:00:00');
         this.value = validDate;
         this.valueChange.emit(validDate);
