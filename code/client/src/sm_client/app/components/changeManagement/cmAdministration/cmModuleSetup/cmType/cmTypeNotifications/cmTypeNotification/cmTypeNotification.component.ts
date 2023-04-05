@@ -8,7 +8,8 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { CmTypeDomain } from "../../cmType.domain";
 import { CmTypeService } from "../../cmType.svc";
 import { CmTypeCommonController } from "../../cmTypeCommon.controller";
-import { CmTypeNotificationService } from "./cmTypenotification.service";
+import { CmTypeNotificationService } from "./cmTypeNotification.svc";
+
 
 @Component({
     selector: 'cm-type-notifications-notification',

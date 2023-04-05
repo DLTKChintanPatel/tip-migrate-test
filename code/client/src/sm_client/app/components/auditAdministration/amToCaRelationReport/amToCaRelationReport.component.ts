@@ -11,7 +11,6 @@ import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { AmTypeToCommCritAuditListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToCommCritAuditListRequestDTO.model";
 import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
 import moment from "moment";
-import { downloadFileFromServer } from "../../common/downloadFile/downloadFile.controller";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
@@ -22,6 +21,7 @@ import { ProcessFindFormComponent } from "../../common/findFormAngular/processFi
 import { ProgramFindFormComponent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
 import { ProjectFindFormComponent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 
 @Component({
     selector: 'am-to-ca-relation-report',
@@ -51,6 +51,7 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
     @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
     @ViewChild(ProcessFindFormComponent) processFindForm: ProcessFindFormComponent;
     @ViewChild(ProgramFindFormComponent) programFindForm: ProgramFindFormComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(amToCaRelationReportService: AmToCaRelationReportService, angularDataService: AngularDataService, amToCaRelationReportDomain: AmToCaRelationReportDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -128,7 +129,7 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
     }
 
     downloadReport () {
-        downloadFileFromServer('PUT', 'audit/amToCaRelationReport', this.prepParamsForReport());
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'audit/amToCaRelationReport', fields: this.prepParamsForReport()});
     }
 
     prepParamsForReport () {

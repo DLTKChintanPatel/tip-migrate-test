@@ -11,13 +11,11 @@ import {DefectCodeDomain} from './defectCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
 import { DefectCodeCommonController } from './defectCodeCommon.controller';
-import {dataServiceProvider} from '../../../common/ajs-upgraded-providers';
 import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectCodeUpdateRequestDTO.model';
 
 @Component({
 	selector: 'defect-code',
-    templateUrl: './defectCode.html',
-    providers: [dataServiceProvider]
+    templateUrl: './defectCode.html'
   })
 export class DefectCode extends DefectCodeCommonController implements OnInit, OnDestroy{
     domain : DefectCodeDomain;

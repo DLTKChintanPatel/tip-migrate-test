@@ -6,7 +6,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { NcTypeRequestDTO } from '../../../../../../common/dataservice/dto/ncTypeRequestDTO.model';
 import { SecGrpToNcTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToNcTypeRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -48,9 +47,8 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
     
-    constructor(acSecurityGroupNcTypeRelService : AcSecurityGroupNcTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+    constructor(acSecurityGroupNcTypeRelService : AcSecurityGroupNcTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupNcTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
-        this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupNcTypeRelService = acSecurityGroupNcTypeRelService;
         this.angularDataService = angularDataService;

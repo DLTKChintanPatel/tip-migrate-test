@@ -494,7 +494,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     hideLoadPanel() : void {
-        this.angularDataService.updateReponses(null);
+        this.angularDataService.updateResponses(null);
     }
 
     convertBubbleAdditionalPropertiesToObj() : void{

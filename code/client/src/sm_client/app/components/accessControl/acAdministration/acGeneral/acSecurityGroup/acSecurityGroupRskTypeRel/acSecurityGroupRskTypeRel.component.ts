@@ -5,7 +5,6 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { SecGrpToRskTypeRelSaveRequestDTO } from "../../../../../../common/dataservice/dto/secGrpToRskTypeRelSaveRequestDTO.model";
 import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { firstValueFrom } from "../../../../../../utils/observableUtils";
@@ -42,7 +41,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+    constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupRskTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.acSecurityGroupRskTypeRelService = acSecurityGroupRskTypeRelService;
         this.secGrpToRskTypeRelationGridData = [];

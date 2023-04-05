@@ -11,7 +11,6 @@ import BaseComponentController from '../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 @Component({
 	selector: 'document-viewer',

@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
@@ -23,7 +22,7 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
     providedIn: "root"
 })
 export class RiskManagementService {
-    constructor ( private angularDataService: AngularDataService, private angularDataService: AngularDataService ) {
+    constructor ( private angularDataService: AngularDataService ) {
         
     }
     getRskData ( params: RiskManagementRequestDTO ) {

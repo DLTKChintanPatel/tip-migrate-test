@@ -16,6 +16,7 @@ import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipI
 import { DmDocument } from '../../../../common/dataservice/domain/dmDocument.model';
 import { TipAttachmentSettings, TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
+import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'dm-void-document-form-view',
@@ -130,7 +131,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     doVoid() {
-        let params = {
+        let params: any = {
             dmDocument: {
                 ...this.record
             },
@@ -138,21 +139,21 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
             commentText:   this.commentText,
             attachmentGrp: this.attachmentGrp
         };
-        this.angularDataService.voidDocument(params).then(result => {
-            let data = result.data;
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                this.warningMessage = this.warningMessage.replace('%1%', this.record.dmStatus);
-                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeCurrentRecord();
-                if (this.domain.currentRecordIndex > -1) {
-                    this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+        this.angularDataService.voidDocument(params).pipe(map(response => response.body))
+            .subscribe(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.warningMessage = this.warningMessage.replace('%1%', this.record.dmStatus);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.QUERY);
+                    this.removeCurrentRecord();
+                    if (this.domain.currentRecordIndex > -1) {
+                        this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    } else {
+                        this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.QUERY);
+                    }
                 }
-            }
-        });
+            });
     }
 
     removeCurrentRecord() {

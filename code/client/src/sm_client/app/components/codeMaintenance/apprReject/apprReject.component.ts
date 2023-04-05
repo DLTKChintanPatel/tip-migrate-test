@@ -10,6 +10,7 @@ import {UIRouter} from '@uirouter/angular';
 import  { ApprRejectService } from './apprReject.service'
 import  { ApprRejectDomain } from './apprReject.domain'
 import lodash from "lodash"
+import { map } from 'rxjs/operators';
 
 @Component({
 	selector: 'appr-reject',
@@ -100,11 +101,11 @@ import lodash from "lodash"
         };
         params.apprReject.rStatus = rStatus;
 
-        this.angularDataService.updateSaveApprReject( params )
-            .then( data => {
+        this.angularDataService.updateSaveApprReject( params ).pipe(map(response => response.body))
+            .subscribe( data => {
                 $log.info( 'apprReject: ', data );
-                if ( data.data.message ) {
-                    let warningMessage = this.getVariMessage(data.data.message);
+                if ( data.message ) {
+                    let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

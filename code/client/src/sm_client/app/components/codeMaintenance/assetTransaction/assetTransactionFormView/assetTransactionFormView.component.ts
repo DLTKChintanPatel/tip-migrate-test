@@ -7,7 +7,6 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { AssetTransactionDomain } from '../assetTransaction.domain';
 import { StateParams, UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetTransactionService } from '../assetTransaction.service';
 import lodash from 'lodash';
 import { showModal } from '../../../../utils/htmlComponentUtils';
@@ -54,13 +53,12 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
     fromInComments: any;
     updateComments: string;
 
-    constructor(assetTransactionFormViewService: AssetTransactionFormViewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
+    constructor(assetTransactionFormViewService: AssetTransactionFormViewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
         super("assetTransactionformview", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
         this.fromState = this.uiRouter.globals.params.fromState;
         this.assetTransactionFormViewService = assetTransactionFormViewService;
         this.assetTransactionService = assetTransactionService;
         this.domain = assetTransactionDomain;
-        this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
         this.uiRouter = uiRouter;

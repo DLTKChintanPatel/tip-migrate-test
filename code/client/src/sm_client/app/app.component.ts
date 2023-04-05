@@ -20,7 +20,6 @@ import { LazyLoadedChildHelper } from './sharedTools/LazyLoadedChildHelper';
 import { OperationFindFormComponent, OperationFindFormEvent } from './components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { TipDownloadFileComponent } from './components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { MotdPopUp } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.component';
-import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpClockAngular/tipSfeMultiOpClock.component';
 import { firstValueFrom } from './utils/observableUtils';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from './utils/dxUtils/dxHtmlUtils';
@@ -28,8 +27,8 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { AppEvent } from './appEvent/event.class';
 import { RestService } from './common/dataservice/restService.service';
 import { environment } from 'src/environments/environment';
-import { AngularDataService } from './common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
+import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
 
 let context: AppComponent;
 @Component({

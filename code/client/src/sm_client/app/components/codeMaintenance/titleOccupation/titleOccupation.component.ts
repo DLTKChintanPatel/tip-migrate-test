@@ -10,13 +10,11 @@ import {TitleOccupationService} from './titleOccupation.service';
 import {TitleOccupationDomain} from './titleOccupation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { TitleOccupationCommonController } from './titleOccupationCommon.controller';
-import {dataServiceProvider} from '../../../common/ajs-upgraded-providers';
 import { SaveOrUpdateTitleOccupationRequestDTO } from '../../../common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
 
 @Component({
 	selector: 'title-occupation',
-    templateUrl: './titleOccupation.html',
-    providers: [dataServiceProvider]
+    templateUrl: './titleOccupation.html'
   })
 export class TitleOccupation extends TitleOccupationCommonController implements OnInit, OnDestroy{
     domain : TitleOccupationDomain;

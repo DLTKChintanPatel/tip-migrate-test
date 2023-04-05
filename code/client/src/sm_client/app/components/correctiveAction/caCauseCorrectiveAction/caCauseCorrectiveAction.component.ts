@@ -2273,7 +2273,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.causeAttachSettings.attachmentGrp;
 
             this.angularDataService.copyAttachments( copyAttachmentsDTO )
-                .then( result => {
+                .subscribe( result => {
                     this.caLineItem.attachGrpCause = this.causeAttachSettings.attachmentGrp = result.data;
                     this.caLineItem.isCauseAttachmentRevised = 'T';
                 } );

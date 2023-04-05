@@ -33,8 +33,7 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
         super("mdRoutingRoute", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
-        this.angularDataService = angularDataService;
-        this.angularDataService = angularDataService;
+           this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingRouteService = mdRoutingRouteService;
         this.vari = this.angularDataService.returnLanguage();

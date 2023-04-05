@@ -11,7 +11,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 @Component({
@@ -25,12 +24,11 @@ export class ProcedureCodeQuery extends BaseComponentController implements OnIni
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    angularDataService: AngularDataService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(procedureCodeQueryService: ProcedureCodeQueryService, angularDataService: AngularDataService, 
-        procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService,angularDataService: AngularDataService) {
+        procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("procedureCodeQuery", angularDataService, uiRouter, procedureCodeDomain, tipSharedService);
         
         this.procedureCodeQueryService = procedureCodeQueryService;

@@ -5,7 +5,6 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ValueChangedEvent } from "devextreme/ui/filter_builder";
 import lodash from "lodash";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { ChType } from "../../common/dataservice/domain/ChType.model";
 import { GSubscriptionIdent } from "../../common/dataservice/domain/gSubscriptionIdent.model";
 import { ChProcessReportRequestDTO } from "../../common/dataservice/dto/chProcessReportRequestDTO.model";
@@ -158,7 +157,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
 
         super("complainthandling", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
-        this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.stateInfoService = tipSharedService.stateInfoService;

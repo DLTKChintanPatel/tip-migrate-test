@@ -37,8 +37,7 @@ export class ViewMonthlyResultsService {
     multipleSelection: boolean;
     
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
-        this.angularDataService = angularDataService;
-        this.angularDataService = angularDataService;
+           this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
         this.resultsFilters = {};

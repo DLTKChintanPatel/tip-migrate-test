@@ -5,7 +5,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
 @Injectable({

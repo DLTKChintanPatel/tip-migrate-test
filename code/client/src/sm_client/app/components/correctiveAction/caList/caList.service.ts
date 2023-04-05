@@ -9,7 +9,7 @@ import { CorrectiveActionRequestDTO } from "../../../common/dataservice/dto/corr
     providedIn: "root"
 })
 export class CaListService {
-    constructor(private angularDataService: AngularDataService, private angularDataService: AngularDataService) {
+    constructor(private angularDataService: AngularDataService) {
     }
 
     getCaData(data, hideLoadPanel) {

@@ -11,12 +11,10 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
-import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
 import { DefectCodeFindFormRequestDTO } from '../../../../common/dataservice/dto/defectCodeFindFormRequestDTO.model';
 @Component({
 	selector: 'defect-code-query',
-	templateUrl: './defectCodeQuery.html',
-    providers: [dataServiceProvider]
+	templateUrl: './defectCodeQuery.html'
   })
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeQueryService: DefectCodeQueryService;

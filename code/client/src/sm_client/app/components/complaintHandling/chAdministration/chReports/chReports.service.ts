@@ -5,14 +5,13 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ChRecordGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',
 })  
 export class ChReportsService {
 
-    constructor(private angularDataService: AngularDataService, private angularDataService: AngularDataService) {}
+    constructor(private angularDataService: AngularDataService) {}
 
     getCaTypesForReport(params: BaseRequestDTO) {
         return this.angularDataService.getCaTypesForReport(params).pipe(

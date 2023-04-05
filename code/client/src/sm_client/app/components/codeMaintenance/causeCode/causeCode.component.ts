@@ -11,14 +11,12 @@ import {CauseCodeDomain} from './causeCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { CauseCodeCommonController } from './causeCodeCommon.controller';
-import {dataServiceProvider} from '../../../common/ajs-upgraded-providers';
 import { CauseCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/causeCodeUpdateRequestDTO.model';
 import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model';
 
 @Component({
 	selector: 'cause-code',
-    templateUrl: './causeCode.html',
-    providers: [dataServiceProvider]
+    templateUrl: './causeCode.html'
   })
 export class CauseCode extends CauseCodeCommonController implements OnInit, OnDestroy{
     domain : CauseCodeDomain;

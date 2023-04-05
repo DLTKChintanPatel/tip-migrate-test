@@ -16,7 +16,6 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
 import { AssetFamilyFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 @Component({
     selector: 'gage-rr-query',
@@ -32,7 +31,6 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     vari: any[];
     customerNumberMRUValues: any[];
     partNumberMRUValues: any[];
-    angularDataService: AngularDataService;
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -58,10 +56,9 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     }
 
     constructor(gageRRQueryService: GageRRQueryService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("gageRRQuery", angularDataService, uiRouter, gageRRDomain, tipSharedService);
         this.gageRRQueryService = gageRRQueryService;
-        this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;
         this.domain = gageRRDomain;
         this.dialogBoxService = messageDialogBoxService;

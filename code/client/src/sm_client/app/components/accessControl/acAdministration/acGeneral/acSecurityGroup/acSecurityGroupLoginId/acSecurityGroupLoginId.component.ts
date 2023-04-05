@@ -8,11 +8,11 @@ import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupLoginIdService } from './acSecurityGroupLoginId.service';
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'ac-security-group-login-id',
@@ -31,12 +31,11 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
     acSecurityGroupComponent: AcSecurityGroupComponent;
     @ViewChild('secGrpToLoginIdComponent') secGrpToLoginIdComponent:GridComponent;
 
-    constructor(acSecurityGroupLoginIdService : AcSecurityGroupLoginIdService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+    constructor(acSecurityGroupLoginIdService : AcSecurityGroupLoginIdService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupLoginId", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupLoginIdService = acSecurityGroupLoginIdService;
-        this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.acSecurityGroupComponent = acSecurityGroupComponent;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -89,15 +88,14 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedRecord.securityGroup,
         };
-        this.angularDataService.getSecGrpToLoginIdList(params)
-            .then(data => {
+        this.angularDataService.getSecGrpToLoginIdList(params).pipe(map(response => response.body)).subscribe(data => {
                 $log.info('getSecGrpToLoginIdList: ', data);
-                if (data.data.message) {
-                    let warningMessage = data.data.message;
+                if (data.message) {
+                    let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (data.data.loginIdList) {
-                        this.secGrpToLoginIdGridData = data.data.loginIdList;
+                    if (data.loginIdList) {
+                        this.secGrpToLoginIdGridData = data.loginIdList;
                     } else {
                         this.secGrpToLoginIdGridData = [];
                     }

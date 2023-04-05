@@ -35,7 +35,7 @@ export class ItemMasterControlFindFormComponent implements OnInit {
 	@ViewChild('showControlMessage', { static: false }) controlMessageElement: ElementRef;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     
-	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.itemMasterHoldData = {}
 		this.itemMasterHoldTmpData = {}
         this.userData = angularDataService.getUser().getUserData();

@@ -70,6 +70,7 @@ import { firstValueFrom } from "../../../utils/observableUtils";
 import { ComplaintHandlingDomain } from "../../complaintHandling/complaintHandling.domain";
 import { ChangeManagementDomain } from "../../changeManagement/changeManagement.domain";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { map } from "rxjs/operators";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -4030,18 +4031,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	updateDataBasedOnCaType(caType: CaType, caLineDList: CalineD[]) {
         let defer = $.Deferred();
-        this.tipSharedService.angularDataService.getCurrentDBTime().then(data => {
-            data = data.data;
+        this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(data => {
             if (data.currentDate) {
                 if (caType.defaultContainDays) {
-                    let params = {
+                    let params: any = {
                         "businessUnit": this.userData.businessUnit,
                         "indexDate":    data.currentDate,
                         "offset":       caType.defaultContainDays
                     };
-                    this.tipSharedService.angularDataService.getNextDateInRange( params )
-                        .then( data => {
-                            data = data.data;
+                    this.tipSharedService.angularDataService.getNextDateInRange( params ).pipe(map(response => response.body))
+                        .subscribe( data => {
                             this.updateContainementDate(data.nextDateInRange, caLineDList);
                             defer.resolve();
                         } );

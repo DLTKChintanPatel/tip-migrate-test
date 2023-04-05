@@ -8,12 +8,10 @@ import { TitleOccupationQueryService } from './titleOccupationQuery.service';
 import { TitleOccupationDomain } from '../titleOccupation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TitleOccupationCommonController } from '../titleOccupationCommon.controller';
-import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
 import { TitleOccupationQueryRequestDTO } from '../../../../common/dataservice/dto/titleOccupationQueryRequestDTO.model';
 @Component({
 	selector: 'title-occupation-query',
 	templateUrl: './titleOccupationQuery.html',
-    providers: [dataServiceProvider]
   })
 export class TitleOccupationQuery extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationQueryService: TitleOccupationQueryService;

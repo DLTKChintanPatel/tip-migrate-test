@@ -5,7 +5,6 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChEscalationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chEscalationListRequestDTO.model';
 import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({
   providedIn: 'root',

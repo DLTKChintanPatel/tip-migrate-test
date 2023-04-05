@@ -31,7 +31,7 @@ export class TipHelpModalService {
     helpEventListener: any;
     helpEventListenerKeyup: any;
 
-    constructor(angularDataService: AngularDataService, angularDataService: AngularDataService, 
+    constructor(angularDataService: AngularDataService, 
         private bsModalService: BsModalService) {
 		this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;

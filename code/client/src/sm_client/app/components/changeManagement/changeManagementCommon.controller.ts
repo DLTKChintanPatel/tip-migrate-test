@@ -36,6 +36,7 @@ import { CmType } from "../../common/dataservice/domain/cmType.model";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { CmListResultDTO } from "../../common/dataservice/dto/cmListResultDTO.model";
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "../common/enums-angular";
+import { map } from "rxjs/operators";
 
 type CmValidationError = {
     [key: string]: string
@@ -780,9 +781,9 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "CM"
         };
-        return this.angularDataService.recordLockStatus(params)
-            .then( result => result.data)
-            .then(data => {
+        return this.angularDataService.recordLockStatus(params).pipe(
+            map(response => response.body))
+            .subscribe(data => {
                 this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
             });
     }

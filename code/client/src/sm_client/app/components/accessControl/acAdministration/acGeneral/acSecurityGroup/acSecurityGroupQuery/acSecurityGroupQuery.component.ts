@@ -8,7 +8,6 @@ import { AcSecurityGroupQueryService } from './acSecurityGroupQuery.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import DataSource from 'devextreme/data/data_source';
 import { triStateCheckBoxToggled } from '../../../../../../utils/dxUtils/dxCheckboxUtils';
 
@@ -22,9 +21,8 @@ export class AcSecurityGroupQueryComponent extends BaseComponentController imple
     angularDataService: AngularDataService;
     mapSource: DataSource<any, any>;
 
-    constructor(acSecurityGroupQueryService : AcSecurityGroupQueryService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(acSecurityGroupQueryService : AcSecurityGroupQueryService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
         super("acSecurityGroupQuery", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
-        this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupQueryService = acSecurityGroupQueryService;
         this.angularDataService = angularDataService;

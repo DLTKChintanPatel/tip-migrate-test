@@ -31,7 +31,7 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    partNumberMRUValues: Map<string, string>;
+    partNumberMRUValues: string[];
     customerNumberMRUValues: Map<string, string>;
     customTabSettings: CustomTabInfoListSettings;
     workOrderGridState: any;

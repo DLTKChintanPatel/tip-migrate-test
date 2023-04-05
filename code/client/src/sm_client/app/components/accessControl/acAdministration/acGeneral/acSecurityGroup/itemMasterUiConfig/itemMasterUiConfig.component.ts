@@ -6,7 +6,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -26,14 +25,13 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     domain: AcSecurityGroupDomain;
     languageOptionClassName: string;
 
-    constructor(acSecurityGroupService : AcSecurityGroupService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain){
+    constructor(acSecurityGroupService : AcSecurityGroupService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain){
         super("acSecurityGroupItemMaster", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupDomain = acSecurityGroupDomain;
         this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
         this.angularDataService = angularDataService;
         // this.itemmasteruiconfigservice = itemmasteruiconfigservice;
-        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

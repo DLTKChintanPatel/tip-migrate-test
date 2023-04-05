@@ -18,7 +18,6 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
 import { InspectionSkillLevelFindFormComponent } from "../../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component";
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { OperationSkillRelationDTO } from '../../../../common/dataservice/dto/operationSkillRelationDTO.model';
 import { ParentChileBuListResponseDTO } from '../../../../common/dataservice/dto/parentChileBuListResponseDTO.model';
 import { FindFormComponent } from '../../../common/findFormAngular/genericFindForm/findForm.component';
@@ -51,9 +50,8 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     @ViewChild('skillRelationGrid') skillRelationGrid: GridComponent;
     @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
-    angularDataService : AngularDataService;
 
-    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService : AngularDataService ) {
+    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService) {
         super("operationCodeSkillLevelRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeSkillLevelRelationService = operationCodeSkillLevelRelationService;

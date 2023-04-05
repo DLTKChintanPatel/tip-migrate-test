@@ -10,7 +10,6 @@ import { AuditScheduleCalendarReportService } from "./auditScheduleCalendarRepor
 import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { AmTypeToCommCritAuditListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToCommCritAuditListRequestDTO.model";
-import { downloadFileFromServer } from "../../common/downloadFile/downloadFile.controller";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 
@@ -22,6 +21,7 @@ import { ProgramFindFormComponent } from "../../common/findFormAngular/programFi
 import { ProjectFindFormComponent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 
 @Component({
     selector: 'audit-schedule-calendar-report',
@@ -51,6 +51,7 @@ export class AuditScheduleCalendarReport extends AuditScheduleCalendarReportComm
     @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
     @ViewChild(ProcessFindFormComponent) processFindForm: ProcessFindFormComponent;
     @ViewChild(ProgramFindFormComponent) programFindForm: ProgramFindFormComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(auditScheduleCalendarReportService: AuditScheduleCalendarReportService, angularDataService: AngularDataService, auditScheduleCalendarReportDomain: AuditScheduleCalendarReportDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -187,7 +188,7 @@ export class AuditScheduleCalendarReport extends AuditScheduleCalendarReportComm
     }
 
     downloadReport () {
-        downloadFileFromServer('PUT', 'audit/auditScheduleCalendarReport', this.prepParamsForReport());
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'audit/auditScheduleCalendarReport', fields: this.prepParamsForReport()});
     }
 
     clearFields() {

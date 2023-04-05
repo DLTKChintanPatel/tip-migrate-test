@@ -10,14 +10,12 @@ import { CriteriaStatusDomain } from '../criteriaStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controller';
-import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
 import { CriteriaStatusListRequestDTO } from '../../../../common/dataservice/dto/criteriaStatusListRequestDTO.model';
 import { GOperationStatus } from '../../../../common/dataservice/domain/gOperationStatus.model';
 
 @Component({
 	selector: 'criteria-status-query',
-	templateUrl: './criteriaStatusQuery.html',
-    providers: [dataServiceProvider]
+	templateUrl: './criteriaStatusQuery.html'
   })
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusQueryService: CriteriaStatusQueryService;

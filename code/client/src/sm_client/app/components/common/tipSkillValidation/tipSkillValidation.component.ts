@@ -53,8 +53,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     skillLevelOverrideListData: GSkillLevelOverride[];
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
-        this.angularDataService = angularDataService;
-        this.angularDataService = angularDataService;
+           this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         USER.set(this, angularDataService.getUser());
 

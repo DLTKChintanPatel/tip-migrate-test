@@ -4342,7 +4342,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         if (this.domain.isNcCreating || this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating) {
             this.ncRecord.ncInspector = this.userData.loginId;
-            this.tipSharedService.angularDataService.getCurrentDBTime().then(result => {
+            this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
                 this.ncRecord.ncDateCreat = result.data.currentDate;
             });
             if (this.userData.restrictCustomer) {
@@ -4716,8 +4716,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     setCheckedOutStatus(): void {
         this.currentPhysAccountability.checkedStatus = "O";
-        this.tipSharedService.angularDataService.getCurrentDBTime().then(result => {
-            this.currentPhysAccountability.dateCheckedOut = dateToFrmtDateDetailed(result.data.currentDate);
+        this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
+            this.currentPhysAccountability.dateCheckedOut = dateToFrmtDateDetailed(result.currentDate);
         });
         this.currentPhysAccountability.checkedOutBy = this.userData.loginId;
         if (this.userData.businessUnitObj.clearDatesOnChkinoutModify == "T") {
@@ -4731,8 +4731,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     setCheckedInStatus(): void {
         this.currentPhysAccountability.checkedStatus = "I";
-        this.tipSharedService.angularDataService.getCurrentDBTime().then(result => {
-            this.currentPhysAccountability.dateCheckedIn = dateToFrmtDateDetailed(result.data.currentDate);
+        this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
+            this.currentPhysAccountability.dateCheckedIn = dateToFrmtDateDetailed(result.currentDate);
         });
         this.currentPhysAccountability.checkedInBy = this.userData.loginId;
         if (this.userData.businessUnitObj.clearDatesOnChkinoutModify == "T") {
@@ -4744,7 +4744,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
     setReleasedStatus(): void {
         this.currentPhysAccountability.checkedStatus = "R";
-        this.tipSharedService.angularDataService.getCurrentDBTime().then(result => {
+        this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
             this.currentPhysAccountability.dateReleased = dateToFrmtDateDetailed(result.data.currentDate);
         });
         this.currentPhysAccountability.releasedBy = this.userData.loginId;

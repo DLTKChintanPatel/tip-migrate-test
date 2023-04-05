@@ -31,7 +31,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
     domain: ViewDpmResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    partNumberMRUValues: Map<string, string>;
+    partNumberMRUValues: string[];
     lookupParams: any;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

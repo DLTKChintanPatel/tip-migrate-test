@@ -821,11 +821,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "project":      project,
                 "businessUnit": this.userData.businessUnit
             };
-            this.angularDataService.getProjectList(params).then(data =>{
-                if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.data.projectList && data.data.projectList.length > 0) {
-                    this.populateProjectRelatedFields(data.data.projectList[0]);
+            this.angularDataService.getProjectList(params).subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.projectList && data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.projectList[0]);
                 } else {
                     this.populateProjectRelatedFields({});
                 }

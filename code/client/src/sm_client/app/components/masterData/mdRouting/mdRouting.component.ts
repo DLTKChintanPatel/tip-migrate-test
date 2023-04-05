@@ -9,7 +9,6 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 import { MdRoutingDomain } from './mdRouting.domain';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
@@ -51,7 +50,7 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
     historyGridRouteHelper: GridHelper;
     historyGridOpStepHelper: GridHelper;
 
-    constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
         super("mdRouting", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
    
         this.domain = mdRoutingDomain;

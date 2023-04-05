@@ -4,7 +4,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { AdvProductQualityRequestDTO } from "../../common/dataservice/dto/advProductQualityRequestDTO.model";
 import { ApqCustomDataGetRequestDTO } from "../../common/dataservice/dto/apqCustomDataGetRequestDTO.model";
 import { ApqCustomDataSaveRequestDTO } from "../../common/dataservice/dto/apqCustomDataSaveRequestDTO.model";
@@ -25,7 +24,7 @@ import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.
     providedIn: "root"
 })
 export class AdvProductQualityService {
-    constructor ( private angularDataService: AngularDataService, private angularDataService: AngularDataService ) {
+    constructor ( private angularDataService: AngularDataService) {
     }
 
     getApqData ( params: AdvProductQualityRequestDTO ) {

@@ -4,7 +4,6 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +11,7 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 
 export class GtAssetsCurrentlyInUseService {
 
-  constructor(private angularDataService: AngularDataService, private angularDataService: AngularDataService) {}
+  constructor(private angularDataService: AngularDataService) {}
 
   getMRUList(mapName: string) {
     return this.angularDataService.getMRUList(mapName);

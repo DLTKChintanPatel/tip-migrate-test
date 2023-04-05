@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -59,7 +58,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
     additionalCondition: boolean;
     name: string;
 
-    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
+    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
         super("MdManufacturingPlanRoutingOpStep", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.mdManufacturingPlanRoutingOpStepService = mdManufacturingPlanRoutingOpStepService;
         this.domain = mdManufacturingPlanDomain;

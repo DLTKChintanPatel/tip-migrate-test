@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
@@ -25,7 +24,7 @@ export class SpecificInstructionApprovalsComponent extends BaseComponentControll
     screenIsViewOnly: boolean;
     isFromMfgPlan: any;
    
-    constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, angularDataService: AngularDataService, specificInstructionComponent: SpecificInstructionComponent) {
+    constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, specificInstructionComponent: SpecificInstructionComponent) {
         super("specificInstructionApprovals", angularDataService, uiRouter, specificInstructionDomain,  tipSharedService);
         super.activate();
         this.specificInstructionApprovalsService = specificInstructionApprovalsService;

@@ -8,7 +8,6 @@ import { AcSecurityGroupDomain } from "../acSecurityGroup.domain";
 import { AcSecurityGroupSecurityViewService } from "./acSecurityGroupSecurityView.service";
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AcSecurityGroupComponent } from "../acSecurityGroup.component";
 import { GSetupDTO } from "../../../../../../common/dataservice/dto/gSetupDTO.model";
@@ -24,19 +23,17 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
      angularDataService : AngularDataService;
      domain: AcSecurityGroupDomain;
     acSecurityGroupSecurityViewService: AcSecurityGroupSecurityViewService;
-    angularDataService: AngularDataService;
     gSetup: GSetupDTO;
     messageDialogBoxService: MessageDialogBoxService;
     acSecurityGroupComponent: AcSecurityGroupComponent;
     uiRouter: UIRouter
 
-    constructor(acSecurityGroupSecurityViewService : AcSecurityGroupSecurityViewService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+    constructor(acSecurityGroupSecurityViewService : AcSecurityGroupSecurityViewService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService,  acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupSecurityView", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
   
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupSecurityViewService = acSecurityGroupSecurityViewService;
-        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.gSetup = this.angularDataService.getGSetup();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

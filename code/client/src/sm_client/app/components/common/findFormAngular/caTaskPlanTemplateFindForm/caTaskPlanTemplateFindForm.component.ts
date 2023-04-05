@@ -28,7 +28,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
     caTaskPlanTemplateMRUValues: string[];
     caTaskPlanTemplateLowerData: CaTaskPlanTemplateLowerDTO[][];
     
-	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.userData = angularDataService.getUser().getUserData();
         this.caTaskPlanTemplateMRUValues = this.angularDataService.getMRUList("caTaskPlanTemplateMRU");

@@ -7,7 +7,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeService } from './apqType.service';
@@ -29,14 +28,12 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null;
-    domain: ApqTypeDomain;
-    angularDataService: AngularDataService;
+    domain: ApqTypeDomain
 
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
             uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("apqType", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
         this.domain = apqTypeDomain;
-        this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.apqTypeService = apqTypeService;

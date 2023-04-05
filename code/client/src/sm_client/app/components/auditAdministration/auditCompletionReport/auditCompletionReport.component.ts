@@ -19,8 +19,8 @@ import { ProcessFindFormComponent } from "../../common/findFormAngular/processFi
 import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import moment from "moment";
-import { downloadFileFromServer } from "../../common/downloadFile/downloadFile.controller";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 
 @Component({
     selector: 'audit-completion-report',
@@ -50,6 +50,7 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
     @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
     @ViewChild(ProcessFindFormComponent) processFindForm: ProcessFindFormComponent;
     @ViewChild(ProgramFindFormComponent) programFindForm: ProgramFindFormComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(auditCompletionReportService: AuditCompletionReportService, angularDataService: AngularDataService, auditScheduleReportDomain: AuditCompletionReportDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -157,7 +158,7 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
     }
     
     downloadReport () {
-        downloadFileFromServer('PUT', 'audit/auditCompletionReport', this.prepParamsForReport());
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'audit/auditCompletionReport', fields: this.prepParamsForReport()});
     }
 
     prepParamsForReport () {

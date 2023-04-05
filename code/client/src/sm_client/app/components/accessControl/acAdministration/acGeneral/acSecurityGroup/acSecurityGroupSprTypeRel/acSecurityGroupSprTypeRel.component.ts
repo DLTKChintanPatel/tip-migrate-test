@@ -8,7 +8,6 @@ import { AcSecurityGroupSprTypeRelService } from './acSecurityGroupSprTypeRel.se
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -46,12 +45,11 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
     selectedRelationCopy: any;
     selectedRow: any;
 
-    constructor(acSecurityGroupSprTypeRelService : AcSecurityGroupSprTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+    constructor(acSecurityGroupSprTypeRelService : AcSecurityGroupSprTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupSprTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupSprTypeRelService = acSecurityGroupSprTypeRelService;
-        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.secGrpToSprTypeRelationGridData = [];

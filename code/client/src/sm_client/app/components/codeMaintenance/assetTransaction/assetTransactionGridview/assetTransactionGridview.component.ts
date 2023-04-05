@@ -7,7 +7,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { frmtDateToDate } from '../../../../utils/dateUtils';
 import { showModal, hideModal } from '../../../../utils/htmlComponentUtils';
@@ -41,7 +40,7 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
     routingListGridHelper: GridHelper;
     @ViewChild('routingListGridComponent') routingListGridComponent: GridComponent;
    
-    constructor(assetTransactionGridviewService: AssetTransactionGridviewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
+    constructor(assetTransactionGridviewService: AssetTransactionGridviewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
         super("assetTransactiongridview", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
         this.fromState = this.uiRouter.globals.params.fromState;
         this.assetTransactionGridViewService = assetTransactionGridviewService;

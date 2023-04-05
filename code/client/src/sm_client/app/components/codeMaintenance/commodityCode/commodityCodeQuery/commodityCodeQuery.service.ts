@@ -4,7 +4,6 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ListCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/listCommCodeRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({
   providedIn: 'root',
@@ -12,10 +11,8 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 export class CommodityCodeQueryService {
   angularDataService: AngularDataService;
-  angularDataService: AngularDataService;
 
-  constructor(angularDataService: AngularDataService, angularDataService: AngularDataService) {
-    this.angularDataService = angularDataService;
+  constructor(angularDataService: AngularDataService) {
     this.angularDataService = angularDataService;
   }
 

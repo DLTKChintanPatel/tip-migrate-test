@@ -24,7 +24,7 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     lookUpParams: any;
     
-	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.userData = angularDataService.getUser().getUserData();
 	}

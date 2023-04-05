@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { getUserDecisionOnFromHostValue, MdManufacturingPlanRoutingService, getDefaultCopySetpsAsHostObj} from './mdManufacturingPlanRouting.service';

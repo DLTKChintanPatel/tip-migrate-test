@@ -1,12 +1,11 @@
 // LINT_TAG C8B14A4BB3818817DEF41B9B9D2E7C6D1FEDEC16A8FF05264A3F3332BADBCAA2
 'use strict';
 import lodash from 'lodash';
-import { AngularDataService } from 'src/sm_client/app/common/angularDataService/angularDataService';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LocalizationServiceType } from './localizationService.type';
+import { AngularDataService } from '../dataservice/angularDataService.service';
 
 const DEFAULT_LANGUAGE = 'en_US';
 
@@ -25,7 +24,6 @@ export class LocalizationService {
 
     constructor(private tipShareService: TipSharedService, private options: LocalizationServiceType = {}) {
        
-        this.angularDataService = this.tipShareService.angularDataService;
         this.angularDataService = this.tipShareService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.languageList = [];

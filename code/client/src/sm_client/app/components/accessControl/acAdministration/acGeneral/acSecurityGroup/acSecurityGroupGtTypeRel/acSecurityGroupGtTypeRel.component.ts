@@ -7,7 +7,6 @@ import { AngularDataService } from '../../../../../../common/dataservice/angular
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
@@ -51,12 +50,11 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     selectedRow: any;
     stockRoomList: any;
 
-    constructor(acSecurityGroupGtTypeRelService : AcSecurityGroupGtTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+    constructor(acSecurityGroupGtTypeRelService : AcSecurityGroupGtTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupGtTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupGtTypeRelService = acSecurityGroupGtTypeRelService;
-        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.acSecurityGroupComponent = acSecurityGroupComponent;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

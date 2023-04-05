@@ -3,7 +3,6 @@
 
 import { UIRouter } from "@uirouter/core";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { MdManufacturingPlanComponent } from "../mdManufacturingPlan.component";
 import { MdManufacturingPlanDomain } from "../mdManufacturingPlan.domain";
 import { MdManufacturingPlanFormViewService } from "./mdManufacturingPlanFormView.service";
@@ -32,7 +31,6 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
     angularDataService: AngularDataService;
     domain: MdManufacturingPlanDomain;
     mdManufacturingPlanFormViewService: MdManufacturingPlanFormViewService;
-    angularDataService: AngularDataService;
     userData: any;
     vari: any;
     partNumberMRUValues: any;
@@ -73,13 +71,12 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
     @ViewChild('planCommentsContainer') planCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('checkBoxTemplate') checkBoxTemplate: ElementRef;
 
-    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
+    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
         super("mdManufacturingPlanFormView", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
    
         this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanFormViewService = mdManufacturingPlanFormViewService;
-        this.angularDataService = angularDataService;
        
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();

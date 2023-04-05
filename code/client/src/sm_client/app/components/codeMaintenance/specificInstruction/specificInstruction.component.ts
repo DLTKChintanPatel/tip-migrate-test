@@ -6,7 +6,6 @@ import lodash from 'lodash';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../common/enums-angular';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
@@ -37,7 +36,6 @@ export class SpecificInstructionComponent extends BaseComponentController implem
   messageDialogBoxService: any;
   tipSharedService: TipSharedService;
   angularDataService: AngularDataService;
-  angularDataService: AngularDataService;
   domain: SpecificInstructionDomain;
   specificInstructionService: SpecificInstructionService;
   displayDetail: boolean;
@@ -62,13 +60,12 @@ export class SpecificInstructionComponent extends BaseComponentController implem
   @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent: WorkOrderFindFormComponent;
   @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
   
-  constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufactruingPlanDomain : MdManufacturingPlanDomain ){
+  constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain ){
     super("specificinstruction", angularDataService, uiRouter, specificInstructionDomain,  tipSharedService);
         this.domain = specificInstructionDomain;    
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
         this.tipSharedService = tipSharedService;
-        this.angularDataService = angularDataService;
-        this.angularDataService = angularDataService;
+           this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.specificInstructionService = specificInstructionService;
         this.userData = this.angularDataService.getUser().getUserData();

@@ -1303,29 +1303,37 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     updateMemoText (row: ApqTaskPlanDTO) {
         this.taskDescText = '';
         this.taskResultsText = '';
-        this.getMemoText(row.taskPlanMtsn, false);
-        this.getMemoText(row.resultMtsn, true);
+        if (row) {
+            let taskDescReqDto = {
+                "moduleType": "APQ",
+                "rStatus": "A",
+                "mtsn": row.taskPlanMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            if (taskDescReqDto.mtsn != null && taskDescReqDto.mtsn != 0) {
+                return firstValueFrom(this.apqTaskPlanService.getMemoText(taskDescReqDto))
+                    .then(data => {
+                        this.taskDescText = data.text;
+                    });
+            }
+
+            let resultTextReqDto = {
+                "moduleType": "APQ",
+                "rStatus": "A",
+                "mtsn": row.resultMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
+                return firstValueFrom(this.apqTaskPlanService.getMemoText(resultTextReqDto))
+                    .then(data => {
+                        this.taskResultsText = data.text;
+
+                    });
+            }
+
+        }
         row.isTaskPlanTextRevised = 'F';
         row.isResultTextRevised = 'F';
-    }
-
-    getMemoText(mtsn, isResult) {
-        let resultTextReqDto = {
-            "moduleType":   "APQ",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
-            "businessUnit": this.userData.businessUnit
-        };
-        if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
-            return firstValueFrom(this.apqTaskPlanService.getMemoText( resultTextReqDto ))
-                .then( data => {
-                    if (isResult) {
-                        this.taskResultsText = data.text;
-                    } else {
-                        this.taskDescText = data.text;
-                    }
-                });
-        }
     }
 
     openDmTaskCodeFindForm(rowIndex) {

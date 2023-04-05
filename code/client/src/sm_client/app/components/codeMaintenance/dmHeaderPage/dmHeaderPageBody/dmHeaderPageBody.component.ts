@@ -30,7 +30,7 @@ export class DmHeaderPageBody extends BaseComponentController implements OnInit,
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(dmHeaderPageBodyService: DmHeaderPageBodyService, angularDataService: AngularDataService,
-                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxAngularService,
+                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("dmHeaderPageBody", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
 

@@ -7,7 +7,6 @@ import { MdManufacturingPlanApprovalService } from './mdManufacturingPlanApprova
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
@@ -79,7 +78,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
    
     fromfromModuleScreen: string;
     
-    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
+    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("mdManufacturingPlanApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         let self = this;
         // this.stateName = $state.current.name;

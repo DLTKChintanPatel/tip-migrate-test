@@ -11,7 +11,6 @@ import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPl
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SpecificInstructionComponent } from '../specificInstruction.component';
 import { StateOrName, UIRouter } from '@uirouter/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmpty } from '../../../../utils/objectUtils';
@@ -39,7 +38,6 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     angularDataService: AngularDataService;
     domain: SpecificInstructionDomain;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
-    angularDataService: AngularDataService;
     customDataCaptureView: any[];
     customElementData: any;
     buildElementsList: any;
@@ -116,7 +114,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     
     
 
-    constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, angularDataService: AngularDataService, specificInstructionComponent: SpecificInstructionComponent, renderer : Renderer2) {
+    constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, specificInstructionComponent: SpecificInstructionComponent, renderer : Renderer2) {
         super("specificinstructiondetails", angularDataService, uiRouter, specificInstructionDomain,  tipSharedService);
     
         super.activate();

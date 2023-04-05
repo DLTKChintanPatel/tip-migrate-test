@@ -17,7 +17,6 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { OpCritRequiredTools } from '../../../../common/dataservice/domain/opCritRequiredTools.model';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { GOperation } from '../../../../common/dataservice/domain/gOperation.model';
@@ -106,7 +105,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     parentScope: OperationCodeDetailsComponent;
     moduleType: string;
 
-    constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService : AngularDataService, mdManufacturingPlanDomain : MdManufacturingPlanDomain ) {
+    constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain ) {
         super("operationCodeDetails", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
    
         super.activate();

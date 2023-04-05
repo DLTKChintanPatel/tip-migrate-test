@@ -23,6 +23,7 @@ import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import moment from "moment";
 import { downloadFileFromServer } from "../../common/downloadFile/downloadFile.controller";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 
 @Component({
     selector: 'audit-schedule-report',
@@ -52,6 +53,7 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
     @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
     @ViewChild(ProcessFindFormComponent) processFindForm: ProcessFindFormComponent;
     @ViewChild(ProgramFindFormComponent) programFindForm: ProgramFindFormComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     constructor(auditScheduleReportService: AuditScheduleReportService, angularDataService: AngularDataService, auditScheduleReportDomain: AuditScheduleReportDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
@@ -280,7 +282,7 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
     }
 
     downloadReport () {
-        downloadFileFromServer('PUT', 'audit/auditScheduleReport', this.prepParamsForReport());
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'audit/auditScheduleReport', fields: this.prepParamsForReport()});
     }
 
     isValid(record) {

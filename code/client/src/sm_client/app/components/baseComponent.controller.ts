@@ -30,7 +30,6 @@ import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLocking
 import { Enums } from './common/enums-angular';
 import { AppDomain } from '../app.domain';
 import { AngularDataService } from '../common/dataservice/angularDataService.service';
-import { AngularDataService } from '../common/dataservice/angularDataService.service';
 
 
 export type StateTransitionInfo = {

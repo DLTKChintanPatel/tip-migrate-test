@@ -5,7 +5,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaTypeService } from './caType.service';
@@ -27,7 +26,6 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
     messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null;
     domain: CaTypeDomain;
-    angularDataService: AngularDataService;
 
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
             uiRouter: UIRouter, tipSharedService: TipSharedService) {

@@ -648,8 +648,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             this.apqRecord.dateRiskCompleted = null;
         } else {
             this.angularDataService.getCurrentDBTime()
-                .then(result => result.data)
-                .then(data => {
+                .subscribe(data => {
                     if (data.currentDate) {
                         this.apqRecord.dateRiskCompleted = frmtDateToDate(data.currentDate);
                     }

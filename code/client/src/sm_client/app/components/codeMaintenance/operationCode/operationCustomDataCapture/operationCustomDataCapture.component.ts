@@ -25,7 +25,6 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { Subject } from 'rxjs';
 import { CreateOperationTimeLapseResponseDTO } from '../../../../common/dataservice/dto/createOperationTimeLapseResponseDTO.model';
 import { OperationTimeLapseData } from '../../../../common/dataservice/domain/operationTimeLapseData.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import { GOperation } from '../../../../common/dataservice/domain/gOperation.model';
 import { CustomElementDTO } from '../../../../common/dataservice/dto/customElementDTO.model';
@@ -123,7 +122,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
    // @ViewChild('testGrid') customDataCalcDataGrid: GridComponent;
 
 
-    constructor(operationCustomDataCaptureService : OperationCustomDataCaptureService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService : AngularDataService ) {
+    constructor(operationCustomDataCaptureService : OperationCustomDataCaptureService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("operationCustomDataCapture", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
     
         super.activate();

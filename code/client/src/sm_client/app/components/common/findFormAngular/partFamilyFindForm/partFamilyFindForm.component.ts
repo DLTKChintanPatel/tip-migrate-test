@@ -25,7 +25,7 @@ export class PartFamilyFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     partFamilyMRUValues: string[];
     
-	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.userData = angularDataService.getUser().getUserData();
 	}

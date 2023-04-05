@@ -3,8 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { UIRouter } from '@uirouter/core';;
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
@@ -40,11 +39,10 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
     findFormParams: any;
 
-    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionComponent: SpecificInstructionComponent){
+    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionComponent: SpecificInstructionComponent){
         super("specificinstructionquery", angularDataService, uiRouter, specificInstructionDomain,  tipSharedService);
             super.activate();
             this.specificInstructionQueryService = specificInstructionQueryService;
-            this.angularDataService = angularDataService;
             this.angularDataService = angularDataService;
             this.uiRouter = uiRouter;
             this.tipSharedService = tipSharedService;

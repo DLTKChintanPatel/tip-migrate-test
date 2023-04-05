@@ -18,7 +18,6 @@ import { getGridInstance, GridComponent, gridDoubleClick } from '../../../tipBas
 import BaseComponentController from '../../../baseComponent.controller';
 import DevExpress from "devextreme/bundles/dx.all";
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import DataSource from 'devextreme/data/data_source';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
@@ -45,11 +44,10 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     operationCodeListGridConfig: TipGridConfig<any>;
     tipSharedService : TipSharedService;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
-    angularDataService: AngularDataService;
     gridHelper: GridHelper;
     @ViewChild('operationCodeListGrid') operationCodeListGrid: GridComponent;
     
-    constructor(operationCodeListService : OperationCodeListService,operationCodeQueryService:OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, angularDataService : AngularDataService) {
+    constructor(operationCodeListService : OperationCodeListService,operationCodeQueryService:OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanDomain: MdManufacturingPlanDomain) {
         super("operationCodeList", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
         super.activate();
         this.operationCodeListService = operationCodeListService;

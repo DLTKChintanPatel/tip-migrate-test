@@ -71,7 +71,7 @@ export class CharManagement extends CharManagementCommonController implements On
 
         this.domain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.charManagementService = charManagementService;
         this.vari = this.angularDataService.returnLanguage();

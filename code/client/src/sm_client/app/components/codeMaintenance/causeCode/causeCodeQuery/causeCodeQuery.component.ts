@@ -11,12 +11,10 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { CauseCodeCommonController } from '../causeCodeCommon.controller';
-import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
 import { CauseCodeListRequestDTO } from '../../../../common/dataservice/dto/causeCodeListRequestDTO.model';
 @Component({
 	selector: 'cause-code-query',
-	templateUrl: './causeCodeQuery.html',
-    providers: [dataServiceProvider]
+	templateUrl: './causeCodeQuery.html'
   })
 export class CauseCodeQuery extends CauseCodeCommonController implements OnInit, OnDestroy {
     causeCodeQueryService: CauseCodeQueryService;

@@ -12,7 +12,6 @@ import { TipSharedService } from '../../../../../../sharedTools/tipSharedService
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import MessageDialogBoxController from '../../../../../messageDialogBox/messageDialogBox.controller';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';

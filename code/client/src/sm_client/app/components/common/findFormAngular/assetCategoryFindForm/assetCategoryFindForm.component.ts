@@ -29,8 +29,7 @@ export class AssetCategoryFindFormComponent implements OnInit {
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.angularDataService = angularDataService;
-        this.angularDataService = angularDataService;
+           this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.assetCategoryMRUValues = this.angularDataService.getMRUList("caCategoryMRU");

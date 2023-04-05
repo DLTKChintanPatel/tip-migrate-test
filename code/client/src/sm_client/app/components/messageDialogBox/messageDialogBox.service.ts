@@ -4,7 +4,6 @@ import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { MessageDialogBox } from './messageDialogBox.component';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',
@@ -14,7 +13,7 @@ export default class MessageDialogBoxService {
     
     bsModalRef?: BsModalRef;
     vari: any[];
-    constructor(public modalService: BsModalService, public angularDataService: AngularDataService, public angularDataService: AngularDataService) {
+    constructor(public modalService: BsModalService, public angularDataService: AngularDataService) {
     }
 
     show(key, modalMode, modalHeader?, { isHtmlMessage, onModalReady } = { "isHtmlMessage": false,"onModalReady": null }) : Promise<string> {

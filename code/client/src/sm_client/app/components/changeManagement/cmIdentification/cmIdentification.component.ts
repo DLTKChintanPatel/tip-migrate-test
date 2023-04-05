@@ -36,6 +36,7 @@ import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.do
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
+import { map } from "rxjs/operators";
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
@@ -509,8 +510,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     setDefaultValues(): void {
         if (this.domain.isCmCreating) {
             this.angularDataService.getCurrentDBTime()
-                .then(result => result.data)
-                .then(data => {
+                .subscribe(data => {
                     if (data.currentDate) {
                         this.cmRecord.cmDateCreat = frmtDateToDate(data.currentDate);
                     }

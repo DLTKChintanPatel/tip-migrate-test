@@ -12,7 +12,6 @@ import { OperationCodeDomain } from './operationCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './../../common/enums-angular';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils'
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -40,7 +39,6 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     approvalStateUrl: string;
     operationCodeAuditTrailListGridContainer: string;
     operationCodeAuditTrailListGenericName: string;
-    angularDataService: AngularDataService;
     newOperationCode: string;
     newOperationCodeDesc: string;
     newPlanNumber: any;
@@ -58,7 +56,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     gridHelper: GridHelper;
     stateParams: StateParams;
   
-    constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService ) {
+    constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
        super("operationCode", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
         this.domain = operationcodedomain;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;

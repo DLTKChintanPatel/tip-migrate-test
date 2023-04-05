@@ -2,7 +2,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { IpFirstPassYieldReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFirstPassYieldReportRequestDTO.model';
 
 @Injectable({
@@ -10,7 +9,7 @@ import { IpFirstPassYieldReportRequestDTO } from 'src/sm_client/app/common/datas
 })
 
 export class FirstPassYieldService {
-  constructor(private angularDataService: AngularDataService, private angularDataService: AngularDataService) {}
+  constructor(private angularDataService: AngularDataService) {}
   
   getMRUList(fieldName: string) {
     return this.angularDataService.getMRUList(fieldName);

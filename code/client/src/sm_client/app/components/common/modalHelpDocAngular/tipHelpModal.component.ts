@@ -21,7 +21,7 @@ export class TipHelpModalComponent implements OnInit, OnDestroy {
     modalName: string; // used in the modal template and service
     disableMoreInfoButton: boolean; // used in the modal template and service
 
-	constructor(angularDataService: AngularDataService, angularDataService: AngularDataService, tipHelpModalService: TipHelpModalService) {
+	constructor(angularDataService: AngularDataService, tipHelpModalService: TipHelpModalService) {
 		this.angularDataService = angularDataService;
         this.angularDataService = angularDataService;
         this.tipHelpModalService = tipHelpModalService;

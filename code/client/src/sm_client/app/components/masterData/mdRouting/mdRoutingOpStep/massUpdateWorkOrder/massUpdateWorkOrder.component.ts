@@ -55,8 +55,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
 
 
     constructor(uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        this.angularDataService = angularDataService;
-        this.angularDataService = angularDataService;
+           this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
     

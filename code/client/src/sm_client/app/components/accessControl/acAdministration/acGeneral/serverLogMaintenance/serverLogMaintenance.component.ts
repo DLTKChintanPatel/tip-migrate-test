@@ -4,12 +4,11 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import $log from 'hlog';
 import lodash from "lodash";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
 import { ServerLogRequestDTO } from "src/sm_client/app/common/dataservice/dto/serverLogRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES, LOGGING_LEVEL, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { MessageDialogBoxService } from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -26,7 +25,6 @@ import { ServerLogMaintenanceService } from "./serverLogMaintenance.service";
 
 export class ServerLogMaintenance extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     serverLogMaintenanceService: ServerLogMaintenanceService;
-    dataService: DataService;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];

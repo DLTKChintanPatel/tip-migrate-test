@@ -13,7 +13,6 @@ import { TipTreeListConfig } from '../../tipBasicComponents/tip-tree-list/tip-tr
 import { Ca6MPopupDTO } from 'src/sm_client/app/common/dataservice/dto/ca6MPopupDTO.model';
 import { Ca6MPopup } from 'src/sm_client/app/common/dataservice/domain/ca6MPopup.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'tip-ca6m-popup',

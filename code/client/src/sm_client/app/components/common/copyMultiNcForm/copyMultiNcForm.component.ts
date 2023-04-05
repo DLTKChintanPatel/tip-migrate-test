@@ -67,7 +67,7 @@ import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import {Enums} from '../enums-angular';
+import {Enums, GRID_CONTAINERS_GENERIC_NAMES} from '../enums-angular';
 
 @Component({
     selector: 'tip-copy-multi-nc-form',
@@ -1855,8 +1855,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     loadPurchasingDetailGrid() {
-        this.purchasingDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_CONTAINER_2;
-        this.purchasingDetailGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2;
+        this.purchasingDetailGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_CONTAINER_2;
+        this.purchasingDetailGenericName = GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2;
         this.purchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
     }
 

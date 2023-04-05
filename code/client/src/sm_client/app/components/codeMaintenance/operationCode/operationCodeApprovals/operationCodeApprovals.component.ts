@@ -17,7 +17,6 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Component({
 	selector: 'operation-code-approvals',
@@ -29,7 +28,7 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     angularDataService: AngularDataService;
     screenIsViewOnly: boolean;
 
-    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService: AngularDataService ) {
+    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService) {
         super("operationCodeApprovals", angularDataService, uiRouter, operationcodedomain, tipSharedService);  
         super.activate();
         //this.parentScope = $scope.$parent.$parent.vm;

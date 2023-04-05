@@ -236,7 +236,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
 
     supplierFindFormGridClickOK(rows: SupplierFindFormEvent) {
         let data = rows[0]
-        this.angularDataService.getCurrentDBTime().then(result => {
+        this.angularDataService.getCurrentDBTime().subscribe(result => {
             let isDuplicate = this.approvalGroupSupplierAccessGridData &&
                 this.approvalGroupSupplierAccessGridData.some(row => (row.supplierNumber === data.supplierNumber && row.siteCode === data.siteCode));
 
@@ -248,7 +248,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                     "supplierNumber": data.supplierNumber,
                     "supplierName":   data.vName,
                     "whoModified":    this.angularDataService.getUser().getUserData().loginId,
-                    "dateModified":   result.data.currentDate,
+                    "dateModified":   result.currentDate,
                     "siteCode":       this.activateBySiteCode ? data.siteCode : null,
                     "deleted":        false,
                     "approvalGroup":  this.domain.currentSelectedRecord.approvalGroup,

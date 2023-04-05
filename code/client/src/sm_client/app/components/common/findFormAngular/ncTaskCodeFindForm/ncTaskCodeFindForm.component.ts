@@ -30,7 +30,7 @@ export class NcTaskCodeFindFormComponent implements OnInit {
     editorConfig: Properties;
     memoText: String;
     
-	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.userData = angularDataService.getUser().getUserData();
 	}

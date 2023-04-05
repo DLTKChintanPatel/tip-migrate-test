@@ -26,7 +26,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     vari: any[];
     
     constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService,
-                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxAngularService,
+                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("dmHeaderPage", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
 

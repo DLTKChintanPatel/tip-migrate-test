@@ -249,7 +249,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.charManagementFormViewService = charManagementFormViewService;
         this.domain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         $log.info("CharManagementFormViewController");
         this.charManagementFormViewService = charManagementFormViewService;
         this.charManagementDomain = charManagementDomain;

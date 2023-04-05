@@ -3054,7 +3054,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
-                this.tipSharedService.angularDataService.getCurrentDBTime().then(result => {
+                this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
                     element.dataSource[element.bindValue] = frmtDateToDate(result.data.currentDate, true);
                     this.domain.dispatchEvent('CUSTOM_DATE_TIME_MODIFIED');
                 });

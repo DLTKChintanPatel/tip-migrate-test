@@ -7,7 +7,6 @@ import { TipGridDataSource } from "../../tipBasicComponents/grid/gridDataSource.
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 export class GenericCodeMaintenanceUtils {
     constructor() {

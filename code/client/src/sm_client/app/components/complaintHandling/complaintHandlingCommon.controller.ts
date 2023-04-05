@@ -1258,8 +1258,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
-                this.angularDataService.getCurrentDBTime().then(result => {
-                    element.dataSource[element.bindValue] = frmtDateToDate(result.data.currentDate, true);
+                this.angularDataService.getCurrentDBTime().subscribe(result => {
+                    element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
                     this.domain.dispatchEvent("CUSTOM_DATE_TIME_MODIFIED");
                 });
             } else {

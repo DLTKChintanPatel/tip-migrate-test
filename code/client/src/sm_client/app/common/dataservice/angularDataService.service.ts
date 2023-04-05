@@ -2833,6 +2833,7 @@ import { UserChangePasswordResponseDTO } from './dto/userChangePasswordResponseD
 import { OtherUserChangePasswordRequestDTO } from './dto/otherUserChangePasswordRequestDTO.model';
 import { User } from '../user/user';
 import { SetGridLayoutResponseDTO } from './dto/setGridLayoutResponseDTO.model';
+import { DMVoidDocumentRequestDTO } from './dto/dMVoidDocumentRequestDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -2862,10 +2863,10 @@ export class AngularDataService {
     languageObject: any;
 
     loadingVisible: boolean;
-    pollForLoggedInUsersTimeout: number;
+    pollForLoggedInUsersTimeout: any;
     lastUserActivity: number;
     API_BASE_URL: string;
-    sessionTimeout: number;
+    sessionTimeout: any;
     dateCalibration: number;
     user: User; 
     directoryHandle: any;
@@ -2875,6 +2876,7 @@ export class AngularDataService {
     vari: any;
     listDelimiters: any;
     caReturning: boolean;
+    nonconformSavedData: any;
 
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
@@ -2882,6 +2884,13 @@ export class AngularDataService {
         this.systemDelimiter = '';
         this.deleteOnUnload = true;
         this.API_BASE_URL = restService.getUrl();
+        this.nonconformSavedData = {
+            "childNcCreating": false,
+            "tempNcData":      {},
+            "previousState":   null,
+            "tempNcType":      null
+
+        };
     }
 
     getBaseApiUrl() {
@@ -2906,6 +2915,17 @@ export class AngularDataService {
         };
         let requestObj = { "loginId": this.getUser().getUserData().loginId, "language": JSON.stringify(lang) };
         return this.doPut<UpdateLanguagePreferanceResponseDTO>('updateLanguagePreferance', requestObj);
+    }
+
+    updateLanguage(changes) {
+        let langProperties = this.languageObject[0];
+        if (changes && langProperties) {
+            changes.forEach(({ key, label }) => {
+                if (key && label) {
+                    langProperties[key] = label;
+                }
+            });
+        }
     }
 
     setLanguage(lang) {
@@ -3199,7 +3219,7 @@ export class AngularDataService {
         }
     }
 
-    updateResponses(hideLoadPanel: boolean) {
+    updateResponses(hideLoadPanel?: boolean) {
         if (this.isUndefinedOrNull(hideLoadPanel) || hideLoadPanel == false) {
             this.xhr--;
             if (this.xhr < 0) {
@@ -5922,6 +5942,10 @@ export class AngularDataService {
 
     saveDmCategoryData(params: DMCategoryUpdateRequestDTO) {
         return this.doPut<DmCategoryUpdateResponseDTO>('dm/updateDMCategory', params);
+    }
+
+    voidDocument(params: BaseDTO) {
+        return this.doPut<DMVoidDocumentRequestDTO>('dm/voidDocument', params);
     }
 
     saveOrUpdateApqType(params: ApqTypeSaveOrUpdateRequestDTO) {

@@ -79,6 +79,7 @@ import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { map } from "rxjs/operators";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -3934,9 +3935,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "isDeleting":             true
         };
         params.ncTracePopupDetailInfo.push(this.selectedRelation);
-        this.tipSharedService.angularDataService.saveUpdateNcPopup75DetailData(params).then(data => {
-            if (data.data.message) {
-                let warningMessage = data.data.message;
+        this.tipSharedService.angularDataService.saveUpdateNcPopup75DetailData(params).pipe(map(response => response.body)).subscribe(data => {
+            if (data.message) {
+                let warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.popUp75PnList.splice(this.selectedRelationIndex, 1);
@@ -3951,7 +3952,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     let dataGrid = this.popUp75PnGrid.getGridInstance();
                     dataGrid.selectRows([this.selectedRelation], false);
                 }
-                this.popUp75PnList = data.data.popUp75PnList;
+                this.popUp75PnList = data.popUp75PnList;
                 this.popUp75PnGrid.getGridInstance().refresh();
             }
         });
@@ -3971,22 +3972,22 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "businessUnit":           this.popup75ObjHeader.businessUnit,
                 "isDeleting":             false
             };
-            this.tipSharedService.angularDataService.saveUpdateNcPopup75DetailData(params).then(result => {
-                if (result.data.message) {
-                    if (result.data.message == "PLEASE_ENTER_VALID_PART_NUMBER") {
+            this.tipSharedService.angularDataService.saveUpdateNcPopup75DetailData(params).pipe(map(response => response.body)).subscribe(result => {
+                if (result.message) {
+                    if (result.message == "PLEASE_ENTER_VALID_PART_NUMBER") {
                         let warningMessage = this.vari[0].PLEASE_ENTER_VALID_PART_NUMBER;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.ncTracePopupDetailPk != 0) {
                             this.loadPopup75PnData();
                         }
                     } else {
-                        let warningMessage = result.data.message;
+                        let warningMessage = result.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
-                    this.popUp75PnList = result.data.popUp75PnList;
+                    this.popUp75PnList = result.popUp75PnList;
                     this.popUp75PnGrid.getGridInstance().refresh();
                 }
             });
