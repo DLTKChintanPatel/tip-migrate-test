@@ -7,7 +7,7 @@ import { TraceableResultService } from "./traceableResult.service";
 import { ReceivingInspectionService } from "../../receivingInspection.service";
 import { ReceivingInspectionDomain, ReceivingInspectionDomainEventTypes } from "../../receivingInspection.domain";
 import { RiParametersDomain } from "../../../riAdministration/riParameters/riParameters.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { AppEvent } from "src/sm_client/app/appEvent/event.class";

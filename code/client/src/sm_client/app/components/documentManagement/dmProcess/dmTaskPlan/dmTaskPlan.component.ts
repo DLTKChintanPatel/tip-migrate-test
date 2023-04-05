@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { DmProcessCommonController, ExtendedDmData } from '../dmProcessCommon.controller';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
 import { DmProcessService } from '../dmProcess.service';

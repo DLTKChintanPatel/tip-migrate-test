@@ -7,7 +7,7 @@ import { CorrectiveActionCommonController } from '../correctiveActionCommon.cont
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
 import { CorrectiveActionService } from '../correctiveAction.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import { NotificationService } from '../../../common/notification/notification.svc';
+import { NotificationService } from '../../../common/notification/notification.service';
 import { UIRouter } from '@uirouter/core';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';

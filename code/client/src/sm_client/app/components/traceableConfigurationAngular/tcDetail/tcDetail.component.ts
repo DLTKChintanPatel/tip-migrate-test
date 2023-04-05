@@ -15,7 +15,7 @@ import moment from 'moment';
 import { TcDetailService } from './tcDetail.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
 import { LowerLevelResponseDTOExtended, TraceableConfigurationDomain } from '../traceableConfiguration.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 

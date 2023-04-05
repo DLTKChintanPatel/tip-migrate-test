@@ -1,10 +1,18 @@
 // LINT_TAG 9DACD0575726E0B3C2FDD1EE324524CA4210437FB49631799C0F648282926C7D
 export var protocol = 'ws';
+import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
 
+@Injectable({
+    providedIn: 'root',
+})
 export class NotificationService {
+    ws: any;
+    connected: boolean;
+    TopicSubscibers: any;
+
     constructor() {
         let host = window.location.host;
         host = environment.production ? host: 'localhost:8080';
@@ -97,9 +105,5 @@ export class NotificationService {
                 }
             }
         }
-    }
-
-    static factory() {
-        return new NotificationService();
     }
 }

@@ -68,7 +68,7 @@ import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/ti
 import { AuditFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/auditFindForm/auditFindForm.component";
 import { ReceiverFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component";
 import { PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { TipChartNode, TipNodeViewComponent } from "src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.component";

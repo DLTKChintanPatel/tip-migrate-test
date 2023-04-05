@@ -1,5 +1,5 @@
 import $log from "hlog";
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { FaiDomain } from './fai.domain';
 import { FaiService } from './fai.service';

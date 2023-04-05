@@ -21,6 +21,7 @@ import { OperationFindFormModule } from './components/common/findFormAngular/ope
 import { TipDownloadFileModule } from './components/tipBasicComponents/tip-download-file/tip-download-file.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { appState } from './app.state';
+import { commonAJSProviders } from './common/ajs-upgraded-providers';
 
 @NgModule({
   imports: [

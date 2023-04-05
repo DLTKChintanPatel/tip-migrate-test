@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { GtMasterDomain } from "./gtMaster.domain";
 import { GtMasterService } from "./gtMaster.service";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';

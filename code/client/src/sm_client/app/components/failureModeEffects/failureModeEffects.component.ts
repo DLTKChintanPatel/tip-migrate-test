@@ -4,7 +4,7 @@ import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { FailureModeEffectsCommonController } from "./failureModeEffectsCommon.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { FailureModeEffectsService } from "./failureModeEffects.service";
 import { FailureModeEffectsDomain } from "./failureModeEffects.domain";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
