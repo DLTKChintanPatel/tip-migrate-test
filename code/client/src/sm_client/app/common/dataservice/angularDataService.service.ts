@@ -2820,6 +2820,16 @@ import { TestInspectDefectCodeListRequestDTO } from './dto/testInspectDefectCode
 import { TestInspectDefectCodeResponseDTO } from './dto/testInspectDefectCodeResponseDTO.model';
 import { TestInspectSerialResponseDTO } from './dto/testInspectSerialResponseDTO.model';
 import { TestInspectSerialRequestDTO } from './dto/testInspectSerialRequestDTO.model';
+import { CustomElementCreateResponseDTO } from './dto/customElementCreateResponseDTO.model';
+import { CustomElementDeleteReactivateRequestDTO } from './dto/customElementDeleteReactivateRequestDTO.model';
+import { CustomElementDeleteReactivateResponseDTO } from './dto/customElementDeleteReactivateResponseDTO.model';
+import { CustomElementGetByPkDTO } from './dto/customElementGetByPkDTO.model';
+import { CustomElementResponseDTO } from './dto/customElementResponseDTO.model';
+import { CustomElementAuditTrailRequestDTO } from './dto/customElementAuditTrailRequestDTO.model';
+import { DataSegmentAuditTrailDTO } from './dto/dataSegmentAuditTrailDTO.model';
+import { SfeSpcDataEntryUpdateRequestDTO } from './dto/sfeSpcDataEntryUpdateRequestDTO.model';
+import { SfeSpcDataEntryUpdateResponseDTO } from './dto/sfeSpcDataEntryUpdateResponseDTO.model';
+
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -4178,6 +4188,28 @@ export class AngularDataService {
     findCustomElement(params: FindCustomElementsRequestDTO) {
         return this.doPut<FindCustomElementsResponseDTO>('dataCapture/findElements', params).pipe(map(response => response.body));
 
+    }
+
+    getCustomElementByPk(params: CustomElementGetByPkDTO) {
+        return this.doPut<CustomElementResponseDTO>('dataCapture/getElementByPk', params);
+    }
+    createOrUpdateCustomElement(params: CustomElementCreateRequestDTO) {
+        return this.doPut<CustomElementCreateResponseDTO>('dataCapture/createOrUpdateCustomElement', params);
+    }
+    deleteCustomElement(params: CustomElementDeleteReactivateRequestDTO) {
+        return this.doPut<CustomElementDeleteReactivateResponseDTO>('dataCapture/deleteCustomElement', params);
+    }
+    reactivateCustomElement(params: CustomElementDeleteReactivateRequestDTO) {
+        return this.doPut<CustomElementDeleteReactivateResponseDTO>('dataCapture/reactivateCustomElement', params);
+    }
+    customElementAuditTrail(params: CustomElementAuditTrailRequestDTO) {
+        return this.doPut<DataSegmentAuditTrailDTO>('dataCapture/dataSegment/auditTrail', params);
+    }
+    updateSaveSfeSpcDataEntry(params: SfeSpcDataEntryUpdateRequestDTO) {
+        return this.doPut<SfeSpcDataEntryUpdateResponseDTO>('dataCapture/updateSaveSfeSpcDataEntry', params);
+    }
+    getInventoryItemNumberRecords(params: GetInventoryRecordForTransactionOutRequestDTO) {
+        return this.doPut<TCMInventoryListResponseDTO>('tcm/getInventoryItemNumberRecords', params);
     }
 
     getInspectionSkillLevelList(params: FindFormInspectionSkillLevelRequestDTO) {
