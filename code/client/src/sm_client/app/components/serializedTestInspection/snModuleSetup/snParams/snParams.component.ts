@@ -1,0 +1,216 @@
+'use strict';
+import { Component, OnInit, OnDestroy } from "@angular/core";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { SnParamsDomain } from "./snParams.domain";
+import { SnParamsService } from "./snParams.service";
+import lodash from "lodash";
+import { SnParamsCommonController } from "./snParamsCommon.controller";
+import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { UpdateSnSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateSnSetupRequestDTO.model";
+import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
+import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
+
+@Component({
+	selector: 'sn-params',
+    templateUrl: './snParams.html'
+  })
+export class SnParams extends SnParamsCommonController implements OnInit, OnDestroy {
+
+    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, snParamsService: SnParamsService) {
+        super("snParams", domain, tipSharedService, snParamsService);
+
+        this.dataService = tipSharedService.dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.activate();
+        this.validateUnAuthorizedAccess('SNfrmSnSetup482');
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+    
+    activate() {
+        super.activate();
+        if (!this.uiRouter.globals.current.name.includes('app.snparams.snparamsuiconfig')) {
+            this.domain.localizationService = this.createLocalizationService();
+            this.domain.localizationService.initialize(true);
+        }
+    }
+
+    createLocalizationService() {
+        let options: LocalizationServiceType = {
+            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "exceptionOccurred":    (message) => this.showWarningMessage(message),
+            "selectingNewLanguage": () => {
+                return this.isSelectingNewLanguageAllowed();
+            },
+            "onNewLangSelected": () => {
+                this.domain.dispatchEvent('UI_CONFIG_LANGUAGE_CHANGED');
+            }
+        }
+        return new LocalizationService(this.tipSharedService, options);
+    }
+
+	isSelectingNewLanguageAllowed() {
+        if (!this.domain.saveDataDisable || this.isLanguageEdited()) {
+            this.showWarningMessage("SAVE_DATA_WARNING");
+            return false;
+        }
+        return true;
+    }
+
+	isUiLabelEditEnabled() {
+        return this.userData.isWebAdmin;
+    }
+
+    cancelEdit() {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            this.resetFlags();
+            this.domain.localizationService.cancelChanges();
+            this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
+            this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
+        });
+    }
+
+    checkSaveDataFlag () {
+        return this.domain.saveDataDisable && !this.isLanguageEdited();
+    }
+
+    allowPrev() {
+        return this.domain.currentGridResults && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentSnParamsRecordIndex > 0;
+    }
+
+    allowNext() {
+        return this.domain.currentGridResults && this.domain.saveDataDisable && !this.isLanguageEdited() && this.domain.currentSnParamsRecordIndex < (this.domain.currentGridResults.length - 1);
+    }
+
+    createNewRevision() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.snsetupSn > 0) {
+            if (this.domain.selectedListRow.isActive == 'F') {
+                let warningMessage = this.vari[0].DO_YOU_WISH_TO_REVERT;
+                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.dataChanged();
+                    }
+                });
+            } else {
+                this.dataChanged();
+                if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
+                    this.tipSharedService.uiRouter.stateService.go( "app.snparams.snparamsvalidation");
+                }
+            }
+        } else {
+            this.domain.selectedListRow = this.domain.getDefaults();
+            this.dataChanged();
+            if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
+                this.tipSharedService.uiRouter.stateService.go( "app.snparams.snparamsvalidation");
+            }
+        }
+    }
+
+    saveAllChanges() {
+        let languageUpdatePromise = Promise.resolve(!this.domain.saveDataDisable);
+        if (this.isLanguageEdited()) {
+            languageUpdatePromise = this.domain.localizationService.saveChanges();
+        }
+        if (!this.domain.saveDataDisable) {
+            languageUpdatePromise.then(moveForward => moveForward && this.saveWarningPrompt());
+        }
+    }
+
+    saveWarningPrompt() {
+        if (this.domain.selectedListRow ) {
+            if (this.domain.selectedListRow.snsetupSn > 0) {
+                let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_SNSETUP;
+                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.saveDataToDb();
+                    }
+                });
+            } else if (this.domain.selectedListRow.snsetupSn == 0) {
+                this.saveDataToDb();
+            }
+        } else {
+            let warningMessage = this.vari[0].PLEASER_SELECT_A_RECORD_BEFORE_SAVING;
+            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+    }
+
+    saveDataToDb() {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            if (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit) {
+                let params: UpdateSnSetupRequestDTO = {
+                    "snSetupRecord":   this.domain.selectedListRow,
+                    "uiConfigChanges": this.domain.isFromUIConfig ? "T" : "F",
+                    "businessUnit":    this.domain.selectedListRow.businessUnit
+                };
+                this.snParamsService.updateSnSetup(params).subscribe(data =>{
+                    if (data.message) {
+                        let warningMessage = this.getVariMessage(data.message);
+                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.snSetupRecord) {
+                            this.resetFlags();
+                            this.domain.selectedListRow.isActive = "F";
+                            if (this.domain.snParamsGridData.length > 0) {
+                                let snList = this.domain.snParamsGridData.map(ele => ele.snsetupSn);
+                                let index = snList.indexOf(Math.max(...snList));
+                                if (index > -1) {
+                                    this.domain.snParamsGridData[index].isActive = "F";
+                                }
+                            }
+                        }
+                        this.domain.currentSnParamsRecordIndex = 0;
+                        this.domain.selectedListRow = data.snSetupRecord;
+                        this.domain.selectedListRow.isActive = "T";
+                        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED', true)
+                        this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
+                        this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
+                        this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
+                        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('snparamsuiconfig')) {
+                            this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {},  { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    isLanguageEdited() {
+        return this.domain.localizationService?.edited;
+    }
+
+    prevRecord () {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSnParamsRecordIndex > 0 ) {
+            this.domain.currentSnParamsRecordIndex--;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentSnParamsRecordIndex] );
+        }
+    }
+
+    nextRecord () {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSnParamsRecordIndex < this.domain.currentGridResults.length - 1 ) {
+            this.domain.currentSnParamsRecordIndex++;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentSnParamsRecordIndex] );
+        }
+    }
+
+    firstRecord () {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            this.domain.currentSnParamsRecordIndex = 0;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentSnParamsRecordIndex] );
+        }
+    }
+
+    lastRecord () {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            this.domain.currentSnParamsRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord( this.domain.currentGridResults[this.domain.currentSnParamsRecordIndex] );
+        }
+    }
+    
+}
