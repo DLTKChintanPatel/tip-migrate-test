@@ -156,6 +156,7 @@ import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess
 import { TransferModule } from "./transfer/transfer.module";
 
 import { GtProcessModule } from "./gtProcess/gtProcess.module";
+import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -318,6 +319,7 @@ import { GtProcessModule } from "./gtProcess/gtProcess.module";
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,
     GtProcessModule,
+    TestInspectModule
   ],
   entryComponents: []
 })
