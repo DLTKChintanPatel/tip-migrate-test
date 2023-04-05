@@ -39,7 +39,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
     }
 
     showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     getGSetup() : void {
@@ -72,7 +72,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
                 let shouldPreventStateChange = !transitionInfo.goingToState.includes('globalproductparameters') && this.domain.recordEdited;
                 if (shouldPreventStateChange) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     if (!this.hasSavedAttachmentBars) {

@@ -11,7 +11,7 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
@@ -34,7 +34,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     dataService: DataService;
     vari: any[];
     domain: TraceElementStatusDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -97,7 +97,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         this.traceElementStatusQueryService = traceElementStatusQueryService;
         this.dataService = tipSharedService.dataService;
         this.domain = traceElementStatusDomain;
-        this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.vari = this.dataService.languageObject;
     }
@@ -183,7 +183,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         this.traceElementStatusQueryService.getTraceElementStatusQueryResult(params).subscribe(data =>{
             if (data.message) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.clear();
                 this.domain.originalGridData = data.traceElementStatusList || [];

@@ -86,7 +86,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
             this.snParamsHistListService.getSnParamsHistList().subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.snParamsGridData = data.snSetupList ?? [];
                     this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
@@ -161,7 +161,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
                 if (this.domain.selectedListRow) {
                     if (this.domain.dataChanged && (!transitionInfo.goingToState.includes("snparams") || transitionInfo.goingToState.includes("snparamsuiconfig"))) {
                         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     }
                 }

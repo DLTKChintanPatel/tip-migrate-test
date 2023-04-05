@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { MessageDialogBoxAngular } from "./messageDialogBoxAngular.component";
+import { MessageDialogBox } from "./messageDialogBox.component";
 import { FormsModule } from "@angular/forms";
 
 
@@ -9,7 +9,7 @@ import { FormsModule } from "@angular/forms";
         CommonModule,
         FormsModule,
     ],
-    declarations: [ MessageDialogBoxAngular ]
+    declarations: [ MessageDialogBox ]
 })
 
-export class MessageDialogBoxAngularModule {};
+export class MessageDialogBoxModule {};

@@ -293,7 +293,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             let decimalPercision = 0;
             for (let rowIndex = 0; rowIndex < this.riTraceGridData.length; rowIndex++) {
                 if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     qtySum += this.riTraceGridData[rowIndex].qtySn;
@@ -310,7 +310,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             }
             qtySum = qtySum.toFixed(decimalPercision);
             if (qtySum > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS.replace('%1%', qtySum).replace('%2%', this.domain.modifiedRiIdentRec.riRecord.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS.replace('%1%', qtySum).replace('%2%', this.domain.modifiedRiIdentRec.riRecord.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
         }
@@ -324,7 +324,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             let row = dataGrid.getSelectedRowsData();
             if (row[0].inventoryItemNumber != this.inventoryItemNumber) {
                 this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
         }
@@ -411,7 +411,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                     e.newData.inventoryItemNumber = null;
                     // Going to need to create a custom warning modal for this.
                     this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         };

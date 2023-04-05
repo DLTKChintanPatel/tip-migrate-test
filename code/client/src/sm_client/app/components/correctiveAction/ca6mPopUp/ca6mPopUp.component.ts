@@ -144,7 +144,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     }
 
     showWarningMessage(msg: string) {        
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][msg] ? this.vari[0][msg] : msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.vari[0][msg] ? this.vari[0][msg] : msg, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     getPopupData() {

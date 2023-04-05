@@ -5,7 +5,7 @@ import { TmPersonnelToSkillRelationCommonController } from "./tmPersonnelToSkill
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ExtendedPersonnelToSkillRelationObject, TmPersonnelToSkillRelationDomain } from "./tmPersonnelToSkillRelation.domain";
 import { TmPersonnelToSkillRelationService } from "./tmPersonnelToSkillRelation.service";
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 
@@ -14,7 +14,7 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
     templateUrl: './tmPersonnelToSkillRelation.html'
 })
 export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     warningYesNoMessage: string;
     softWarningMessageClickYes: Function;
 
@@ -30,7 +30,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
             this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
 

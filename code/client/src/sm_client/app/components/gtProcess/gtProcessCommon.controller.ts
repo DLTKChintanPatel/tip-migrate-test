@@ -25,7 +25,7 @@ import { DownloadAttachmentHttpParams } from '../tipBasicComponents/tip-download
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { NotificationService } from '../../common/notification/notification.svc';
 import { GtPreventMaintenance } from '../../common/dataservice/domain/gtPreventMaintenance.model';
-import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { Subscription } from 'rxjs';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -47,7 +47,7 @@ export class GtProcessCommonController extends BaseComponentController {
     allPreventMaintenanceData: GtPreventMaintenance[];
     procedureCodeList: GtPreventMaintenance[];
     pmTypeList: PmType[];
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     isInit: boolean;
     assetNumber: string;
     dynamicPrefixType: { id: string; name: string; };

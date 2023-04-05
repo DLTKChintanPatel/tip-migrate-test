@@ -333,7 +333,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                             }
                         });
                 } else {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("ADMIN_LOGIN_HAS_NO_EMAIL"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("ADMIN_LOGIN_HAS_NO_EMAIL"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                        this.doFocus("#AdminLoginId");
                     });
                 }
@@ -421,7 +421,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
             };
             return firstValueFrom(this.scheduleService.getLoginIdList(params)).then(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return Promise.resolve(false);
                 } else {
                     if (!data.loginIdList || data.loginIdList.length == 0) {

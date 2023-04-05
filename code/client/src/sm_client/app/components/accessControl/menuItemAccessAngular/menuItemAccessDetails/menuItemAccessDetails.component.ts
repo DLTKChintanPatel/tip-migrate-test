@@ -197,7 +197,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
     confirmCancelChanges() {
         let confirmMessage = this.vari[0].CANCEL_CURRENT_CHANGES;
-        this.tipSharedService.messageDialogBoxAngularService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.cancelAccessTypeChanges();
@@ -303,7 +303,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.menuItemAccessDetailsService.saveMenuItemAccessList(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.moduleAccessChanges) {
                     this.updateModuleAccessKey(data.moduleAccessChanges);
@@ -325,7 +325,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     loadMenuItemAccessList() {
         if (this.domain.currentSelectedModule == 'GT' && !this.domain.gtTool.menuGtAccessRecord) {
             this.warningNoStockroom = this.vari[0].WARNING_STOCKROOM_TOOLTYPE_RELATION;
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningNoStockroom, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningNoStockroom, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.menuItemAccessListGridConfig = this.listGetGridConfig();
             this.unChangedMenuItemAccessData = [];
             this.currentGridResults = [];
@@ -343,7 +343,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.menuItemAccessDetailsService.getMenuItemAccessList(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.menuItemAccessList) {
                     //TODO Archive maintenance and  Purge maintenance

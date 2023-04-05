@@ -89,7 +89,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
         this.securityGroupListService.getSecurityGroupList(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.securityGroupList) {
                     this.domain.securityGroupGridData = data.securityGroupList.map(row => {
@@ -173,14 +173,14 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
 
     copyWizardCheck() {
         if (this.copySource == this.copyTarget) {
-            this.tipSharedService.messageDialogBoxAngularService.show("COPY_WIZARD_VALIDATION_ERROR", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show("COPY_WIZARD_VALIDATION_ERROR", this.enums.MESSAGE_DIALOG_BOX.OK);
             this.copyTarget = null;
         }
     }
 
     confirmCopyWizard() {
         if (this.copySource && this.copyTarget && this.copySource != this.copyTarget) {
-            this.tipSharedService.messageDialogBoxAngularService.show("COPY_WIZARD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+            this.tipSharedService.messageDialogBoxService.show("COPY_WIZARD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     this.runCopyWizard();
                 }
@@ -188,7 +188,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
             });
         } else {
             // should never get here
-            this.tipSharedService.messageDialogBoxAngularService.show("COPY_WIZARD_VALIDATION_ERROR", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show("COPY_WIZARD_VALIDATION_ERROR", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -203,13 +203,13 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
         this.securityGroupListService.copyMenuItemAccess(params).subscribe(data => {
             $log.info("copyMenuItemAccess data: ", data);
             if (data.message && data.messageType == "ERROR") {
-                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.message && data.messageType == "INFO") {
-                    this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 if (!data.success) {
-                    this.tipSharedService.messageDialogBoxAngularService.show("COPY_WIZARD_FAILURE", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show("COPY_WIZARD_FAILURE", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });

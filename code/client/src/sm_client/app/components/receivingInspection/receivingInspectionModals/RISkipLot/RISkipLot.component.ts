@@ -7,7 +7,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ReceivingInspection } from '../../receivingInspection.component';
@@ -29,7 +29,7 @@ import { RITraceability } from '../RITraceability/RITraceability.component';
 export class RISkipLot extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() fieldReadOnly: boolean;
     @Input() parentScope: ReceivingInspection;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     inspectorsRemarksSettings: TipAttachmentSettings;
     misc: any;
     @ViewChild('riSkipLotModal') riSkipLotModal: ElementRef;
@@ -52,7 +52,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
 		super('RISkipLot', receivingInspectionService, domain, notificationService, tipSharedService, false);
         
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {

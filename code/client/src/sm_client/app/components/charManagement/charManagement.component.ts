@@ -19,7 +19,7 @@ import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { CharManagementCommonController } from './charManagementCommon.controller';
 import * as Tesseract from 'tesseract.js'
 import { isNullOrEmptyString } from '../../utils/objectUtils';
-import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 
 @Component({
 	selector: 'char-management',
@@ -31,7 +31,7 @@ export class CharManagement extends CharManagementCommonController implements On
     dataService: DataService;
     vari: any[];
     domain: CharManagementDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     fromModule: string;
@@ -71,7 +71,7 @@ export class CharManagement extends CharManagementCommonController implements On
 
         this.domain = charManagementDomain;
         this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.charManagementService = charManagementService;
         this.vari = this.dataService.returnLanguage();

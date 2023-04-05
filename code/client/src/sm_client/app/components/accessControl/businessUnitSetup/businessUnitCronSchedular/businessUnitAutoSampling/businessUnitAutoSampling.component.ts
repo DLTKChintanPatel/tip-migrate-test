@@ -102,7 +102,7 @@ export class BusinessUnitAutoSamplingComponent extends BaseComponentController i
     }
 
     showWarningMessage(message: string): Promise<string> {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     changeAgentStatus(): void {
@@ -141,7 +141,7 @@ export class BusinessUnitAutoSamplingComponent extends BaseComponentController i
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && this.name != 'businessUnitAutoSamplingController') {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

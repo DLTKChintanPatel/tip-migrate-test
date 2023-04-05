@@ -89,7 +89,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
                 };
                 this.fmeTypeListService.getFmeTypeList(params).subscribe(data => {
                     if (data.message) {
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.fmeTypeList) {
                             let dateModifiedData = data.fmeTypeList.map(row => {

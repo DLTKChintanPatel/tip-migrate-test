@@ -7,11 +7,11 @@ import { Subject } from "rxjs";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 
 @Component({
-    selector: 'message-dialog-box-angular',
-    templateUrl: './messageDialogBoxAngular.html',
+    selector: 'message-dialog-box',
+    templateUrl: './messageDialogBox.html',
 })
 
-export class MessageDialogBoxAngular implements OnInit {
+export class MessageDialogBox implements OnInit {
     vari: any[];
     modalMode: String;
     showOk: boolean;

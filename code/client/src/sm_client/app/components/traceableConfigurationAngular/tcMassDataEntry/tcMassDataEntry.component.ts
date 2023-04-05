@@ -595,7 +595,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                     if ( message ) {
                         self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                        
-                       this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                       this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let dataGrid = this.dataGrid.getGridInstance();
                         let i = dataGrid.getRowIndexByKey( e.key );
@@ -651,7 +651,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 //.element('#warningMessageTcMassDataEntry').modal('show');
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 while (this.domain.massEntryLowerLevelList.length > 0) {
                     this.domain.massEntryLowerLevelList.pop();
@@ -706,7 +706,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.tcdomain.manageIndenturedList = data;
                     if ( this.tcdomain.isShopFloorTc ) {
@@ -941,7 +941,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         if (upperLevels.length > 0) {
             this.tcMassDataEntryService.updateTcLowerLevel(upperLevels[0]).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     upperLevels.splice(0, 1);
                     this.actuallyUpdateRows(upperLevels);

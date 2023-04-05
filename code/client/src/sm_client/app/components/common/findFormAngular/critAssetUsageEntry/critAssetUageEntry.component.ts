@@ -10,7 +10,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import BaseComponentController from '../../../baseComponent.controller';
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -27,7 +27,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     @Input() riToolUsageData: any;
     @Input() selectedCriteria: any;
     dataService: DataService;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     tipSharedService: TipSharedService;
     critAssetUsageEntryService: CritAssetUsageEntryService
@@ -77,13 +77,13 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.assetNumberFindForm.componentSetter(e);
     }
 
-    constructor(dataService: DataService, messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter,
+    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter,
         tipSharedService: TipSharedService, critAssetUsageEntryService: CritAssetUsageEntryService) { 
         super('assetUsageEntry', dataService, uiRouter, null, tipSharedService);
         this.dataService = dataService;
         this.uiRouter = uiRouter;
         this.tipSharedService = tipSharedService;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.critAssetUsageEntryService = critAssetUsageEntryService;
         this.name = 'assetUsageEntry';
         this.userData = this.dataService.getUser().getUserData();
@@ -150,7 +150,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         return this.critAssetUsageEntryService.getRiMultiCriteriaReqToolList(params).pipe(map(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.requiredAssetListingAllData = data.riCritRequiredToolsList ? data.riCritRequiredToolsList : [];
             }
@@ -244,7 +244,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     clickApply() { //Validate entered Tool Number and save.
         if (this.isNullOrEmpty(this.toolNumEntry.toolNum) || this.selectedCriteriaList.length == 0) {
-            this.messageDialogBoxAngularService.show(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.validateAndSaveToolNumberEntry();
             this.reqToolSatisfied();
@@ -262,13 +262,13 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 this.toolNumEntry.toolBeingValidated = false;
                 this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
-                    this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                         if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.saveToolNumEntered(defaultAll);
                         }
                     });
                 } else {
-                    this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.toolNumEntry.toolNum = "";
                     this.toolNumEntry.toolNumDesc = "";
                 }
@@ -357,7 +357,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             this.saveDataForModulesInBD().subscribe((data: any) => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.newAssetRecordedData = [];
                 }
@@ -384,7 +384,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         let rows = this.assetsRecordedDataGrid.getGridInstance().getSelectedRowsData();
         let assetRow = rows[0];
         if (assetRow) {
-            this.messageDialogBoxAngularService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                 if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteToolUsage(assetRow);
                     this.reqToolSatisfied();
@@ -429,7 +429,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             this.deleteDataForModulesInBD().subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.deletedAssetRecordedData = [];
                 }
@@ -534,7 +534,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         params[this.inspectionSnKey] = this.inspectionSnValue;
         this.auditTrialForModulesInBD( params ).subscribe( (data: any) =>{
             if ( data.message ) {
-                this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.assetsRecordedAuditTrailListGridConfig = this.listAuditTrailGetGridConfig();
                 this.assetsRecordedAuditTrailListGridData = this.getAuditDataForModule(data);

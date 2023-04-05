@@ -29,8 +29,8 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/skillRelationRecord.model';
 import { SkillToEmpTestRecord } from 'src/sm_client/app/common/dataservice/dto/skillToEmpTestRecord.model';
 import { GSkillsToEmpHist } from 'src/sm_client/app/common/dataservice/domain/gSkillsToEmpHist.model';
-import { MessageDialogBoxAngular } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.component';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 
 @Component({
     selector: 'tm-skill-relation-list',
@@ -57,7 +57,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     selectedSkillRowData: SkillRelationRecord = {};
     tmSkillRelationListGridConfig: TipGridConfig<SkillRelationRecord>;
     tmTestResultListGridConfig: TipGridConfig<SkillToEmpTestRecord>;
-    messageDialogBoxService: MessageDialogBoxAngular;
+    messageDialogBoxService: MessageDialogBoxService;
     mapSource: DataSource;
     commentAttachmentSetting: TipAttachmentSettings;
     commentAttachmentAuditSetting: TipAttachmentSettings;
@@ -128,7 +128,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
         this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
             if ( this.domain.dataChanged ) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
         });
@@ -502,7 +502,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRowFromGrid();
                 }
@@ -1000,7 +1000,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     showWarningMessage(message: string) {
-        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
     }
 
     objectIsEmpty(obj: any) {

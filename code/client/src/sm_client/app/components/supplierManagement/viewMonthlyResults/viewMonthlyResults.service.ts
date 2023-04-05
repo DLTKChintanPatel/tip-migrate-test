@@ -3,7 +3,7 @@ import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import lodash from 'lodash';
 import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SupplierMonthlyResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierMonthlyResultRequestDTO.model';
 import { SupplierMonthlyResult } from 'src/sm_client/app/common/dataservice/domain/supplierMonthlyResult.model';
@@ -18,7 +18,7 @@ import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCatego
 export class ViewMonthlyResultsService {
     angularDataService: AngularDataService;
     dataService: DataService
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     resultsFilters: any;
     supplierType: SrVendorType;
     supplierCategory: SrCategoryDTO;
@@ -38,10 +38,10 @@ export class ViewMonthlyResultsService {
     listLoaded: boolean;
     multipleSelection: boolean;
     
-    constructor(angularDataService: AngularDataService, dataService: DataService, messageDialogBoxAngularService: MessageDialogBoxAngularService) {
+    constructor(angularDataService: AngularDataService, dataService: DataService, messageDialogBoxService: MessageDialogBoxService) {
         this.angularDataService = angularDataService;
         this.dataService = dataService;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.dataService.languageObject;
         this.resultsFilters = {};
         this.supplier = "";
@@ -85,7 +85,7 @@ export class ViewMonthlyResultsService {
             let message = data.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.monthlyResultBySupplier = data.monthlyResultBySupplier;
                 this.monthlyResultByPart = data.monthlyResultByPart;
@@ -140,11 +140,11 @@ export class ViewMonthlyResultsService {
                 let message = data.message;
                 if (message && data.messageType != "INFO") {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     }
                     this.monthlyResultList = data.monthlyResultList;
                     this.monthlyResultBySupplier = data.monthlyResultBySupplier;

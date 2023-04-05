@@ -932,7 +932,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     showWarningDialogOk(message: string) {
-        this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.warningClickOk();
             return;
         })

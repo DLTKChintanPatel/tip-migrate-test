@@ -6,8 +6,6 @@ import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.
 import { SfeListService } from "./sfeList.service";
 import $log from 'hlog';
 import lodash from 'lodash';
-import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import { MessageDialogBoxAngular } from "../../messageDialogBoxAngular/messageDialogBoxAngular.component";
 import { StateParams } from "@uirouter/core";
 import { ConditionFormatColumn, ConditionFormatEvent, ConditionalFormatItem } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.types";
 import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";

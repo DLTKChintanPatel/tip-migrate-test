@@ -203,7 +203,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
         this.tipSharedService.angularDataService.findSupplierList(params).subscribe(data =>{
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.allValidSupplier = data.gVendorDataList ? data.gVendorDataList : [];
             }
@@ -249,7 +249,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                 this.setSupplierNumberOrName(riSubTierList);
                 if (!data.data.isValid && data.data.message == "THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE") {
                     let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
-                    return this.tipSharedService.messageDialogBoxAngularService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    return this.tipSharedService.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         if (res === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             return true;
                         } else {
@@ -257,7 +257,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                         }
                     });
                 } else if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else if (data.data.isValid) {
                     return true;
@@ -297,7 +297,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
         return new Promise((resolve, reject) => {
             if (valid === false) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK)
                     .then(() => {
                         resolve(false);
                     });
