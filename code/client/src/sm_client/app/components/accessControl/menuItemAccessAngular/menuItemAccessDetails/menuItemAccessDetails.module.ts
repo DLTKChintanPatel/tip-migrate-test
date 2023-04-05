@@ -20,6 +20,12 @@ import { SupplierRatingModuleModule } from "../../../common/moduleSetupAngular/s
 import { TemperatureControlledInventoryModuleModule } from "../../../common/moduleSetupAngular/temperatureControlledInventoryModule/temperatureControlledInventoryModule.module";
 import { RiskManagementModuleModule } from "../../../common/moduleSetupAngular/riskManagementModule/riskManagementModule.module";
 import { GageAndToolModuleModule } from "../../../common/moduleSetupAngular/gageAndToolModule/gageAndToolModule.module";
+import { InProcessInspectionModuleModule } from "../../../common/moduleSetupAngular/inProcessInspectionModule/inProcessInspectionModule.module";
+import { MasterDataModuleModule } from "../../../common/moduleSetupAngular/masterDataModule/masterDataModule.module";
+import { NonConformanceModuleModule } from "../../../common/moduleSetupAngular/nonConformanceModule/nonConformanceModule.module";
+import { SerialNumberModuleModule } from "../../../common/moduleSetupAngular/serialNumberModule/serialNumberModule.module";
+import { ReceivingInspectionModuleModule } from "../../../common/moduleSetupAngular/receivingInspectionModule/receivingInspectionModule.module";
+import { ShopFloorExecutionModuleModule } from "../../../common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.module";
 
 @NgModule({
   imports: [
@@ -41,6 +47,12 @@ import { GageAndToolModuleModule } from "../../../common/moduleSetupAngular/gage
     StatisticalProcessControlModuleModule,
     RiskManagementModuleModule,
     GageAndToolModuleModule,
+    InProcessInspectionModuleModule,
+    MasterDataModuleModule,
+    NonConformanceModuleModule,
+    SerialNumberModuleModule,
+    ReceivingInspectionModuleModule,
+    ShopFloorExecutionModuleModule,
     UIRouterModule.forChild({
       states: [
         menuItemAccessDetailsState

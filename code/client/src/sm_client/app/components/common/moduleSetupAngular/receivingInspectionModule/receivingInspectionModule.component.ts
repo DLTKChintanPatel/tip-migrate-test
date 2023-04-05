@@ -41,22 +41,7 @@ export class ReceivingInspectionModuleComponent {
         }
     }
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'receivingInspectionModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-    }
-    */
+    
 
     editClosedInspChanged() {
         let that = this;
@@ -150,18 +135,7 @@ export class ReceivingInspectionModuleComponent {
             }
         });
 
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data) {
-                data.riPwadmin = data.riPwadmin;
-                data = this.processDataFromResponse(data);
-                self.receivingInspection = data.riPwadmin;
-                angular.element("#receivingInspectionModule").modal("show");
-            }
-        });
-        */
+        
     }
 
     performUpdate() {

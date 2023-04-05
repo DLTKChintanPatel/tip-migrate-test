@@ -93,64 +93,17 @@ export class AdvProductQualityModuleComponent {
         ];
     }
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'advProductQualityModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-
-        this.dataToConvert = [
-            "modSpecificMotd",
-            "allowDocumentCreation",
-            "alwApprGroupAdd",
-            "apprOverride",
-            "alwReassign",
-            "alwRvrsRvsOther",
-            "alwRvrsRvsCls",
-            "allowProcNew",
-            "allowProcWp",
-            "allowProcWcl",
-            "allowSubscribeOwnLogin",
-            "allowSubscribeAllLogin",
-            "allowReassignEmailCc",
-            "allowPerformTaskApproval"
-        ];
-    }
-    */
+    
 
     processDataFromResponse(data) {
         this.dataToConvert.forEach(x => data.apqPwadmin[x] = data.apqPwadmin[x] == "T");
-        /*
-        for(var element of this.dataToConvert){
-            if(data.apqPwadmin[element] == "T") {
-                data.apqPwadmin[element] = true;
-            }else{
-                data.apqPwadmin[element] = false;
-            }
-        }
-        */
         return data;
     }
 
     processRequestForSave(advProductQuality) {
         this.dataToConvert.forEach(x => advProductQuality[x] = advProductQuality[x] ? "T" : "F");
-        /*
-        for(var element of this.dataToConvert){
-            advProductQuality[element] = advProductQuality[element] == "T" ;
-        }
-        */
+        
         if (!advProductQuality.securityGroup) {
-            // todo: check this.domain 
-            // advProductQuality.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
             this.advProductQuality.securityGroup = this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
         }
         if (!advProductQuality.businessUnit) {
@@ -164,25 +117,15 @@ export class AdvProductQualityModuleComponent {
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
-            //"moduleType": this.parentScope.domain.currentSelectedModule
-            "moduleType": "APQ"
+            "moduleType": this.parentScope.domain.currentSelectedModule
+            //"moduleType": "APQ"
         };
 
-        /*
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data) {
-                data = this.processDataFromResponse(data);
-                this.advProductQuality = data.apqPwadmin;
-                angular.element("#advProductQualityModule").modal("show");
-            }
-        });
-        */
+        
 
         this.advProductQualityModuleService.getModuleSetupData(params).subscribe(data => {
             if (data) {
                 data = this.processDataFromResponse(data);
-                //this.advProductQuality = data["apqPwadmin"];
                 this.advProductQuality = data.apqPwadmin;
                 showModal('#advProductQualityModule');
             }
@@ -194,14 +137,7 @@ export class AdvProductQualityModuleComponent {
             "apqPwadmin": this.processRequestForSave(lodash.cloneDeep(this.advProductQuality))
         };
 
-        /*
-        this.dataService.saveOrUpdateAdvProductQualityModule(params).then(result => {
-            let data = result.data;
-            if (data && data.apqPwadmin) {
-                angular.element('#advProductQualityModule').modal('hide');
-            }
-        });
-        */
+        
 
         this.advProductQualityModuleService.saveOrUpdateAdvProductQualityModule(params)
             .subscribe(data => {

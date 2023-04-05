@@ -1,193 +1,194 @@
-<div class="modal" id="receivingInspectionModule" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div #receivingInspectionModule class="modal" id="receivingInspectionModule" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{ vari[0].RECEIVING_INSPECTION_SETUP }}</h5>
             </div>
-            <div class="modal-body">
-                <!--
+            <div class="modal-body" *ngIf = 'receivingInspection'>
+                
                 <fieldset style="padding: 16px;">
-                    <legend>{{ vm.vari[0].GENERAL_RI_SETUP }}</legend>
+                    <legend>{{ vari[0].GENERAL_RI_SETUP }}</legend>
                     <div style="padding: 16px;">
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.modSpecificMotd"></div>
-                                {{vm.vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.modSpecificMotd'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].MAINTAIN_MODULE_SPECIFIC_MESSAGE_OF_THE_DAY}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.recordSourceInsp"></div>
-                                {{vm.vari[0].ALLOW_TO_RECORD_SOURCE_INSPECTION}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.recordSourceInsp'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_TO_RECORD_SOURCE_INSPECTION}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowUserToEditSrcInsp"></div>
-                                {{vm.vari[0].ALLOW_USER_TO_EDIT_SOURCE_INSPECTION}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowUserToEditSrcInsp'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_EDIT_SOURCE_INSPECTION}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowRiCriteriaImport"></div>
-                                {{vm.vari[0].ALLOW_USERS_TO_IMPORT_SPECIFIC_CRITERIA}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowRiCriteriaImport'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USERS_TO_IMPORT_SPECIFIC_CRITERIA}}
                             </label>
                         </div>
                     </div>
                 </fieldset>
 
+                
+
                 <fieldset style="padding: 16px;">
-                    <legend>{{ vm.vari[0].RECEIVING_INSPECTION_SCREEN }}</legend>
+                    <legend>{{ vari[0].RECEIVING_INSPECTION_SCREEN }}</legend>
 
                     <div style="padding: 16px;">
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-change="vm.editClosedInspChanged()" ng-model="vm.receivingInspection.editClosedInsp"></div>
-                                {{vm.vari[0].ALLOW_EDIT_OF_CLOSED_INSPECTIONS_WITH_THE_EXCEPTION_OF_QUANTITIES_ON_THE_LOT_RESULTS_TAB}}
+                                <dx-check-box (value) = 'true' (change) = 'editClosedInspChanged()'  [(ngModel)] = 'receivingInspection.editClosedInsp'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_CLOSED_INSPECTIONS_WITH_THE_EXCEPTION_OF_QUANTITIES_ON_THE_LOT_RESULTS_TAB}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions : {disabled:'!vm.receivingInspection.editClosedInsp || vm.viewOnlyUser'}}"
-                                    ng-model="vm.receivingInspection.editClosedQty"></div>
-                                {{vm.vari[0].ALLOW_EDIT_OF_QUANTITIES_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
+                                
+                                    <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.editClosedQty'  [disabled]="viewOnlyUser || receivingInspection.editClosedInsp" ></dx-check-box>
+                                    {{vari[0].ALLOW_EDIT_OF_QUANTITIES_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true,  bindingOptions : {disabled:'!vm.receivingInspection.editClosedInsp || vm.viewOnlyUser'}}"
-                                    ng-model="vm.receivingInspection.editClosedSerial"></div>
-                                {{vm.vari[0].ALLOW_EDIT_OF_SERIAL_NUMBERS_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
+                                
+                                    <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.editClosedSerial'  [disabled]="viewOnlyUser || receivingInspection.editClosedInsp" ></dx-check-box>
+                                    {{vari[0].ALLOW_EDIT_OF_SERIAL_NUMBERS_FOR_CLOSED_INSPECTIONS_ON_THE_LOT_RESULTS_TAB}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.alwInspReverse"></div>
-                                {{vm.vari[0].ALLOW_REVERSE_OF_INSPECTIONS_FROM_THE_RECEIVING_INSPECTION_SCREEN }}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.alwInspReverse'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_REVERSE_OF_INSPECTIONS_FROM_THE_RECEIVING_INSPECTION_SCREEN }}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowRtv"></div>
-                                {{vm.vari[0].ALLOW_EDIT_OF_RTV}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowRtv'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_RTV}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowScrap"></div>
-                                {{vm.vari[0].ALLOW_EDIT_OF_SCRAP}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowScrap'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_SCRAP}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowDestroy"></div>
-                                {{vm.vari[0].ALLOW_EDIT_OF_DESTROYED_IN_TEST}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowDestroy'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_DESTROYED_IN_TEST}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowNcr"></div>
-                                {{vm.vari[0].ALLOW_EDIT_OF_NCR}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowNcr'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_EDIT_OF_NCR}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.editQtysOnMaint"></div>
-                                {{vm.vari[0].ALLOW_UPDATE_OF_QUANTITIES_FROM_THE_RECEIVING_INSPECTION_MAINTENANCE_SCREEN}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.editQtysOnMaint'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_UPDATE_OF_QUANTITIES_FROM_THE_RECEIVING_INSPECTION_MAINTENANCE_SCREEN}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowEditKeyData"></div>
-                                {{vm.vari[0].ALLOW_EDITING_OF_KEY_DATA}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowEditKeyData'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_EDITING_OF_KEY_DATA}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.insertCriteria"></div>
-                                {{vm.vari[0].ALLOW_INSERT_EDIT_DELETE_OF_CRITERIA_STEPS_FROM_EXISTING_STARTED_OR_COMPLETED_INSPECTIONS}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.insertCriteria'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_INSERT_EDIT_DELETE_OF_CRITERIA_STEPS_FROM_EXISTING_STARTED_OR_COMPLETED_INSPECTIONS}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowMassUpdateMaster"></div>
-                                {{vm.vari[0].ALLOW_MASS_UPDATE_OF_MASTER_RELATION_RECORD}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowMassUpdateMaster'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_MASS_UPDATE_OF_MASTER_RELATION_RECORD}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowAddRemoveClause"></div>
-                                {{vm.vari[0].ALLOW_ABILITY_TO_ADD_REMOVE_A_QUALITY_CLAUSE_FROM_A_PO_LINE_ITEM}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowAddRemoveClause'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_ABILITY_TO_ADD_REMOVE_A_QUALITY_CLAUSE_FROM_A_PO_LINE_ITEM}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.useTemplates"></div>
-                                {{vm.vari[0].ALLOW_USE_OF_TEMPLATES_ON_THE_SET_INSPECTION_PARAMETERS_SCREEN}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.useTemplates'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USE_OF_TEMPLATES_ON_THE_SET_INSPECTION_PARAMETERS_SCREEN}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowReprocessAutomation"></div>
-                                {{vm.vari[0].ALLOW_RE_PROCESS_FOR_AUTOMATION_FOR_SELECTED_RECEIVERS}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowReprocessAutomation'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_RE_PROCESS_FOR_AUTOMATION_FOR_SELECTED_RECEIVERS}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowViewEditInspections"></div>
-                                {{vm.vari[0].ALLOW_VIEW_EDIT_OF_STARTED_COMPLETED_INSPECTIONS_PERFORMED_BY_OTHER_THAN_THE_CURRENTLY_LOGGED_IN_USER}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowViewEditInspections'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_VIEW_EDIT_OF_STARTED_COMPLETED_INSPECTIONS_PERFORMED_BY_OTHER_THAN_THE_CURRENTLY_LOGGED_IN_USER}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowConfigCreate"></div>
-                                {{vm.vari[0].ALLOW_USER_TO_CREATE_A_CONFIGURATION_FROM_AN_INSPECTION_TRANSACTION}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowConfigCreate'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_CREATE_A_CONFIGURATION_FROM_AN_INSPECTION_TRANSACTION}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowConfigUpdate"></div>
-                                {{vm.vari[0].ALLOW_USER_TO_UPDATE_A_CONFIGURATION_FROM_AN_INSPECTION_TRANSACTION}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowConfigUpdate'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_UPDATE_A_CONFIGURATION_FROM_AN_INSPECTION_TRANSACTION}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowRiResultsImport"></div>
-                                {{vm.vari[0].ALLOW_USERS_TO_IMPORT_CRITERIA_RESULTS}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowRiResultsImport'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USERS_TO_IMPORT_CRITERIA_RESULTS}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowMassUpdateRi"></div>
-                                {{vm.vari[0].ALLOW_MASS_UPDATE_RI}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowMassUpdateRi'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_MASS_UPDATE_RI}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.alwApproveInsp"></div>
-                                {{vm.vari[0].ALLOW_USER_TO_APPROVE_AN_INSPECTION}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.alwApproveInsp'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_APPROVE_AN_INSPECTION}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.alwUnapproveInsp"></div>
-                                {{vm.vari[0].ALLOW_USER_TO_UNAPPROVE_AN_INSPECTION}}
+                                <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.alwUnapproveInsp'  [disabled]="viewOnlyUser" ></dx-check-box>
+                                {{vari[0].ALLOW_USER_TO_UNAPPROVE_AN_INSPECTION}}
                             </label>
                         </div>
                     </div>
                 </fieldset>
 
                 <fieldset>
-                    <legend>{{ vm.vari[0].FAI_DETAIL_ADMINISTRATION }}</legend>
+                    <legend>{{ vari[0].FAI_DETAIL_ADMINISTRATION }}</legend>
 
                     <div class="row" style="padding: 16px;">
                         <label>
-                            <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.receivingInspection.allowCheckFaiRecComplete"></div>
-                            {{vm.vari[0].ALLOW_USER_TO_CHECK_FIRST_ARTICLE_INSPECTION_COMPLETE}}
+                            <dx-check-box (value) = 'true'  [(ngModel)] = 'receivingInspection.allowCheckFaiRecComplete'  [disabled]="viewOnlyUser" ></dx-check-box>
+                            {{vari[0].ALLOW_USER_TO_CHECK_FIRST_ARTICLE_INSPECTION_COMPLETE}}
                         </label>
                     </div>
                 </fieldset>
-                -->
 
                 <div class="row">
                     <div class="col-sm-6 text-right">
@@ -202,19 +203,7 @@
                     </div>
                 </div>
 
-                <!--
-                <div class="row">
-                    <div class="col-sm-6 text-right">
-                        <button id="okButton" type="button" class="btn btn-primary" ng-disabled="vm.viewOnlyUser" ng-click="vm.performUpdate()"
-                            ng-attr-title="{{vm.vari[0].OK}}">{{
-                            vm.vari[0].OK }}</button>
-                    </div>
-                    <div class="col-sm-6">
-                        <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL
-                            }}</button>
-                    </div>
-                </div>
-                -->
+                
             </div>
         </div>
     </div>

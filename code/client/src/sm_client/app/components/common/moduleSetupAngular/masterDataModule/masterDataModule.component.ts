@@ -42,42 +42,19 @@ export class MasterDataModuleComponent {
         this.dataService = angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.masterDataModuleService = masterDataModuleService;
     }
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'masterDataModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-    }
-    */
+    
 
     initializeData() {
         let params = {
             "securityGroup":this. parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
-            "moduleType": this.parentScope.domain.currentSelectedModule
+            "moduleType": 'MD'
         };
 
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data) {
-                // data.mdPwadmin.alwEditMfgPlan = data.mdPwadmin.alwEditMfgPlan == 'T' ? true : false;
-                // data.mdPwadmin.alwPriorRlsPlan = data.mdPwadmin.alwPriorRlsPlan == 'T' ? true : false;
-                // data.mdPwadmin.alwRmvHold = data.mdPwadmin.alwRmvHold == 'T' ? true : false;
-                // data.mdPwadmin.alwAssocMfgPlan = data.mdPwadmin.alwAssocMfgPlan == 'T' ? true : false;
-                data.mdPwadmin.alwAddRequirement = data.mdPwadmin.alwAddRequirement == 'T' ? true : false;
-                data.mdPwadmin.allowApprovalOverride = data.mdPwadmin.allowApprovalOverride == 'T' ? true : false;
-                data.mdPwadmin.alwEditWorkOrder = data.mdPwadmin.alwEditWorkOrder == 'T' ? true : false;
-                self.accessControl = data.mdPwadmin;
-            }
-        });
-        */
+        
 
         this.masterDataModuleService.getModuleSetupDataForMD(params).subscribe(data => {
             if (data) {
@@ -92,7 +69,7 @@ export class MasterDataModuleComponent {
     }
 
     performUpdate() {
-        let request: mdPwadminExtended;
+        let request: mdPwadminExtended = {};
         // request.alwEditMfgPlan = this.accessControl.alwEditMfgPlan == true ? 'T' : 'F';
         // request.alwPriorRlsPlan = this.accessControl.alwPriorRlsPlan == true ? 'T' : 'F';
         // request.alwRmvHold = this.accessControl.alwRmvHold == true ? 'T' : 'F';
@@ -108,14 +85,7 @@ export class MasterDataModuleComponent {
             "businessUnit": this.userData.businessUnit
         };
 
-        /*
-        this.dataService.saveOrUpdatemasterDataModule(params).then(result => {
-            let data = result.data;
-            if (data && data.mdPwadmin) {
-                angular.element('#masterDataModule').modal('hide');
-            }
-        });
-        */
+        
         
         this.masterDataModuleService.saveOrUpdatemasterDataModule(params)
             .subscribe(data => {
@@ -127,7 +97,6 @@ export class MasterDataModuleComponent {
 
     openMasterDataModule(param) {
         this.parentScope = param;
-        //angular.element("#masterDataModule").modal("show");
         showModal("#masterDataModule");
         this.initializeData();
     }

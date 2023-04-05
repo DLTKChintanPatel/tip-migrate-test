@@ -9,13 +9,6 @@ import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.m
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { AccessControlModuleService } from "./accessControlModule.service";
 
-export type acPwadminBooleanKeys = 'alwApprScheduleRecPurge';
-
-export interface acPwadminExtended extends Omit<AcPwadmin, acPwadminBooleanKeys> {
-   alwApprScheduleRecPurge?: boolean | string;
-}
-
-
 @Component({
     selector: 'access-control-module',
     templateUrl: './accessControlModule.html'
@@ -33,13 +26,14 @@ export class AccessControlModuleComponent {
     parantScope: any;
     accessControlModuleService: AccessControlModuleService;
     dataService: AngularDataService;
+    securityGroup: string;
+    selectedModule: string;
 
     constructor(accessControlModuleService: AccessControlModuleService, 
         angularDataService: AngularDataService) {
         
         this.name = 'accessControlModule';
         this.accessControlModuleService = accessControlModuleService;
-        //this.scope = $scope;
         this.dataService = angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -55,27 +49,14 @@ export class AccessControlModuleComponent {
 
     initializeData(): void {
         let params = {
-            "securityGroup": this.parantScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "securityGroup": this.securityGroup,
             "businessUnit": this.userData.businessUnit,
-            //"moduleType": this.parantScope.currentSelectedModule
-            "moduleType": "AC"
+             "moduleType":this.selectedModule
         };
-
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).subscribe(result => {
-            let data = result.data;
-            if (data) {
-                data.acPwadmin.alwApprScheduleRecPurge = data.acPwadmin.alwApprScheduleRecPurge == 'T' ? true : false;
-                self.accessControl = data.acPwadmin;
-            }
-        });
-        */
 
         this.accessControlModuleService.getModuleSetupData(params).subscribe(data =>{
             if(!data.message){
-                //data.acPwadmin.alwApprScheduleRecPurge = data.acPwadmin.alwApprScheduleRecPurge == 'T' ? true : false;
-                this.accessControl = data["acPwadmin"];
+                this.accessControl = data.acPwadmin;
                 this.accessControl.alwApprScheduleRecPurge = data.acPwadmin.alwApprScheduleRecPurge == 'T' ? true : false;
             }
         });
@@ -87,16 +68,6 @@ export class AccessControlModuleComponent {
             "acPwadmin": this.accessControl
         };
 
-        /*
-        this.dataService.saveOrUpdateAccessControlModule(params).subscribe(result => {
-            let data = result["data"];
-            if (data && data.acPwadmin) {
-                //angular.element('#accessControlModule').modal('hide');
-                showModal("#accessControlModule");
-            }
-        });
-        */
-
         this.accessControlModuleService.saveOrUpdateAccessControlModule(params)
         .subscribe(data=>{
             if(data){
@@ -105,15 +76,25 @@ export class AccessControlModuleComponent {
         });
     }
 
+
+
     configureSchemaChanged(): void {
         this.accessControl.alwApplyView = 'F';
         this.accessControl.alwPreviewViewResults = 'F';
     }
 
-    openAccessControlModule(param): void {
-        //angular.element("#accessControlModule").modal("show");
-        this.parantScope = param;
+    openAccessControlModule(securityGroup: string, selectedModule: string): void {
+        this.securityGroup = securityGroup;
+        this.selectedModule = selectedModule;
         showModal("#accessControlModule");
         this.initializeData();
     }
 }
+
+export type acPwadminBooleanKeys = 'alwApprScheduleRecPurge' | 'alwFullOrLimitedLoginEdit' ;
+
+export interface acPwadminExtended extends Omit<AcPwadmin, acPwadminBooleanKeys> {
+   alwApprScheduleRecPurge?: boolean | string;
+   alwFullOrLimitedLoginEdit?: number;
+}
+

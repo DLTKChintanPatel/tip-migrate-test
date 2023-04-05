@@ -95,40 +95,7 @@ export class FailureModeEffectsModuleComponent {
         ];
     }
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'failureModeEffectsModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-
-        this.dataToConvert = [
-            "modSpecificMotd",
-            "allowDocumentCreation",
-            "allowCaDocumentCreation",
-            "alwApprGroupAdd",
-            "apprOverride",
-            "alwReassign",
-            "alwRvrsRvsOther",
-            "alwRvrsRvsCls",
-            "allowProcNew",
-            "allowProcWp",
-            "allowProcWcl",
-            "allowSubscribeOwnLogin",
-            "allowSubscribeAllLogin",
-            "allowReassignEmailCc",
-            "alwOverrideCaReq"
-        ];
-    }
-    */
+    
 
     processDataFromResponse(data) {
         this.dataToConvert.forEach(x => {
@@ -157,23 +124,13 @@ export class FailureModeEffectsModuleComponent {
             "businessUnit": this.userData.businessUnit,
             "moduleType": this.parentScope.domain.currentSelectedModule
         };
-        /*
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data && data.fmePwadmin) {
-                data = this.processDataFromResponse(data);
-                this.failureModeEffects = data.fmePwadmin;
-            }
-            angular.element("#failureModeEffectsModule").modal("show");
-        });
-        */
+        
         this.failureModeEffectsModuleService.getModuleSetupDataForFME(params).subscribe(data => {
             if (data) {
                 if (data) {
                     data = this.processDataFromResponse(data);
                     this.failureModeEffects = data.fmePwadmin;
                 }
-                //angular.element("#failureModeEffectsModule").modal("show");
                 showModal("#failureModeEffectsModule");
             }
         });
@@ -183,14 +140,7 @@ export class FailureModeEffectsModuleComponent {
         let params = {
             "fmePwadmin": this.processRequestForSave(lodash.cloneDeep(this.failureModeEffects))
         };
-        /*
-        this.dataService.saveOrUpdateFailureModeEffectsModule(params).then(result => {
-            let data = result.data;
-            if (data && data.fmePwadmin) {
-                angular.element('#failureModeEffectsModule').modal('hide');
-            }
-        });
-        */
+        
 
         this.failureModeEffectsModuleService.saveOrUpdateFailureModeEffectsModule(params)
             .subscribe(data => {

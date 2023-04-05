@@ -9,27 +9,27 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { InProcessInspectionModuleService } from "./inProcessInspectionModule.service";
 
 export type ipPwadminBooleanKeys = 'allowCheckFaiRecComplete' |
-'allowCompleteInspection' |
-'allowConfigCreate' |
-'allowConfigUpdate' |
-'allowEditClsInspCrit' |
-'allowEditInspectBy' |
-'allowEditKeyData' |
-'allowInspDelete' |
-'allowInspectReverse' |
-'allowIpCriteriaImport' |
-'allowIpResultsImport' |
-'allowOffline' |
-'allowUncheckFaiComplete' |
-'allowUnlockOffline' |
-'allowViewEditInspections' |
-'editClosedInsp' |
-'editClosedQty' |
-'editClosedSerial' |
-'insertCriteria' |
-'modSpecificHlp' |
-'modSpecificMotd' |
-'useTemplates';
+    'allowCompleteInspection' |
+    'allowConfigCreate' |
+    'allowConfigUpdate' |
+    'allowEditClsInspCrit' |
+    'allowEditInspectBy' |
+    'allowEditKeyData' |
+    'allowInspDelete' |
+    'allowInspectReverse' |
+    'allowIpCriteriaImport' |
+    'allowIpResultsImport' |
+    'allowOffline' |
+    'allowUncheckFaiComplete' |
+    'allowUnlockOffline' |
+    'allowViewEditInspections' |
+    'editClosedInsp' |
+    'editClosedQty' |
+    'editClosedSerial' |
+    'insertCriteria' |
+    'modSpecificHlp' |
+    'modSpecificMotd' |
+    'useTemplates';
 
 export interface ipPwadminExtended extends Omit<IpPwadmin, ipPwadminBooleanKeys> {
     allowCheckFaiRecComplete?: boolean | string;
@@ -74,8 +74,8 @@ export class InProcessInspectionModuleComponent {
     inProcessInspection: ipPwadminExtended;
 
     constructor(angularDataService: AngularDataService,
-        inProcessInspectionModuleService: InProcessInspectionModuleService){
-            this.name = 'inProcessInspectionModule';
+        inProcessInspectionModuleService: InProcessInspectionModuleService) {
+        this.name = 'inProcessInspectionModule';
         this.dataService = angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -86,24 +86,9 @@ export class InProcessInspectionModuleComponent {
         } else {
             this.viewOnlyUser = true;
         }
-        }
-
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'inProcessInspectionModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
     }
-    */
+
+
 
     processDataFromResponse(data) {
         data.ipPwadmin.modSpecificHlp = data.ipPwadmin.modSpecificHlp == 'T' ? true : false;
@@ -164,28 +149,16 @@ export class InProcessInspectionModuleComponent {
 
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            "businessUnit":  this.userData.businessUnit,
-            "moduleType":    this.parentScope.domain.currentSelectedModule
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": this.parentScope.domain.currentSelectedModule
         };
 
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data) {
-                data.ipPwadmin = data.ipPwadmin;
-                data = this.processDataFromResponse(data);
-                self.inProcessInspection = data.ipPwadmin;
-                angular.element("#inProcessInspectionModule").modal("show");
-            }
-        });
-        */
+
         this.inProcessInspectionModuleService.getModuleSetupDataForIP(params).subscribe(data => {
             if (data) {
                 data.ipPwadmin = data.ipPwadmin;
                 data = this.processDataFromResponse(data);
                 this.inProcessInspection = data.ipPwadmin;
-                //angular.element("#inProcessInspectionModule").modal("show");
                 showModal("#inProcessInspectionModule");
             }
         });
@@ -197,14 +170,7 @@ export class InProcessInspectionModuleComponent {
             "ipPwadmin": requestinProcessInspection
         };
 
-        /*
-        this.dataService.saveOrUpdateInProcessInspectionModule(params).then(result => {
-            let data = result.data;
-            if (data && data.ipPwadmin) {
-                angular.element('#inProcessInspectionModule').modal('hide');
-            }
-        });
-        */
+
 
         this.inProcessInspectionModuleService.saveOrUpdateInProcessInspectionModule(params)
             .subscribe(data => {

@@ -90,22 +90,7 @@ export class GageAndToolModuleComponent {
         }
     }
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'gageAndToolModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-    }
-    */
+    
 
     processDataFromResponse(data) {
         data.gtPwadmin.allowCalibrationInspection = data.gtPwadmin.allowCalibrationInspection == 'T' ? true : false;
@@ -169,25 +154,13 @@ export class GageAndToolModuleComponent {
             "acGtsn": this.parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
         };
 
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data) {
-                data.gtPwadmin = data.gtPwadmin;
-                data = this.processDataFromResponse(data);
-                self.gageAndTool = data.gtPwadmin;
-                angular.element("#gageAndToolModule").modal("show");
-            }
-        });
-        */
+        
 
         this.gageAndToolModuleService.getModuleSetupDataForGT(params).subscribe(data => {
             if (data) {
                 data.gtPwadmin = data.gtPwadmin;
                 data = this.processDataFromResponse(data);
                 this.gageAndTool = data.gtPwadmin;
-                //angular.element("#gageAndToolModule").modal("show");
                 showModal("#gageAndToolModule");
             }
         });
@@ -201,14 +174,7 @@ export class GageAndToolModuleComponent {
             "acGtsn": this.parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
         };
 
-        /*
-        this.dataService.saveOrUpdateGageAndToolModule(params).then(result => {
-            let data = result.data;
-            if (data && data.gtPwadmin) {
-                angular.element('#gageAndToolModule').modal('hide');
-            }
-        });
-        */
+        
         this.gageAndToolModuleService.saveOrUpdateGageAndToolModule(params)
             .subscribe(data => {
                 if (data) {

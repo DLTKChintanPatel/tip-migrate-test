@@ -56,6 +56,11 @@ import { ShopFloorExecutionModuleComponent } from '../../../common/moduleSetupAn
 import { element } from 'angular';
 import { RiskManagementModuleComponent } from '../../../common/moduleSetupAngular/riskManagementModule/riskManagementModule.component';
 import { GageAndToolModuleComponent } from '../../../common/moduleSetupAngular/gageAndToolModule/gageAndToolModule.component';
+import { InProcessInspectionModuleComponent } from '../../../common/moduleSetupAngular/inProcessInspectionModule/inProcessInspectionModule.component';
+import { MasterDataModuleComponent } from '../../../common/moduleSetupAngular/masterDataModule/masterDataModule.component';
+import { NonConformanceModuleComponent } from '../../../common/moduleSetupAngular/nonConformanceModule/nonConformanceModule.component';
+import { SerialNumberModuleComponent } from '../../../common/moduleSetupAngular/serialNumberModule/serialNumberModule.component';
+import { ReceivingInspectionModuleComponent } from '../../../common/moduleSetupAngular/receivingInspectionModule/receivingInspectionModule.component';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -160,6 +165,38 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     @ViewChild(GageAndToolModuleComponent) set gageAndToolModuleInit(element: GageAndToolModuleComponent) {
         this.gageAndToolModule.componentSetter(element);
     }
+
+    inProcessInspectionModule = new LazyLoadedChildHelper<InProcessInspectionModuleComponent>();
+    @ViewChild(InProcessInspectionModuleComponent) set inProcessInspectionModuleInit(element: InProcessInspectionModuleComponent) {
+        this.inProcessInspectionModule.componentSetter(element);
+    }
+
+    masterDataModule = new LazyLoadedChildHelper<MasterDataModuleComponent>();
+    @ViewChild(MasterDataModuleComponent) set masterDataModuleInit(element: MasterDataModuleComponent) {
+        this.masterDataModule.componentSetter(element);
+    }
+
+    nonConformanceModule = new LazyLoadedChildHelper<NonConformanceModuleComponent>();
+    @ViewChild(NonConformanceModuleComponent) set nonConformanceModuleInit(element: NonConformanceModuleComponent) {
+        this.nonConformanceModule.componentSetter(element);
+    }
+
+    serialNumberModule = new LazyLoadedChildHelper<SerialNumberModuleComponent>();
+    @ViewChild(SerialNumberModuleComponent) set serialNumberModuleInit(element: SerialNumberModuleComponent) {
+        this.serialNumberModule.componentSetter(element);
+    }
+
+    receivingInspectionModule = new LazyLoadedChildHelper<ReceivingInspectionModuleComponent>();
+    @ViewChild(ReceivingInspectionModuleComponent) set receivingInspectionModuleInit(element: ReceivingInspectionModuleComponent) {
+        this.receivingInspectionModule.componentSetter(element);
+    }
+
+    shopFloorExecutionModule = new LazyLoadedChildHelper<ShopFloorExecutionModuleComponent>();
+    @ViewChild(ShopFloorExecutionModuleComponent) set shopFloorExecutionModuleInit(element: ShopFloorExecutionModuleComponent) {
+        this.shopFloorExecutionModule.componentSetter(element);
+    }
+
+
 
 
 
@@ -657,7 +694,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
     loadAcessControlModule (){
         this.accessControlModule.loadComponent().then(element => {
-            element.openAccessControlModule(this);
+            element.openAccessControlModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'AC');
         });
     }
 
@@ -738,6 +775,42 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             element.openGageAndToolModule(this);
         });
     }
+
+    loadInProcessInspectionModule(){
+        this.inProcessInspectionModule.loadComponent().then(element => {
+            element.openInProcessInspectionModule(this);
+        });
+    }
+
+    loadMasterDataModule(){
+        this.masterDataModule.loadComponent().then(element => {
+            element.openMasterDataModule(this);
+        });
+    }
+
+    loadNonConformanceModule(){
+        this.nonConformanceModule.loadComponent().then(element => {
+            element.openNonConformanceModule(this);
+        });
+    } 
+
+    loadSerialNumberModule(){
+        this.serialNumberModule.loadComponent().then(element => {
+            element.openSerialNumberModule(this);
+        });
+    }
+
+    loadReceivingInspectionModule(){
+        this.receivingInspectionModule.loadComponent().then(element => {
+            element.openReceivingInspectionModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'RI');        });
+    }
+
+    loadShopFloorExecutionModul(){
+        this.shopFloorExecutionModule.loadComponent().then( element => {
+            element.openShopFloorExecutionModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'SFE');
+        });
+    }
+
     
     
 
@@ -749,12 +822,12 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
              case "AC":
                 this.loadAcessControlModule();
                  break;
-        //     case "NC":
-        //         openNonConformanceModule(this);
-        //         break;
-        //     case "RI":
-        //         openReceivingInspectionModule(this);
-        //         break;
+             case "NC":
+                this.loadNonConformanceModule();
+                break;
+            case "RI":
+                this.loadReceivingInspectionModule();
+                break;
             case "CA":
                 this.loadCorrectiveActionModule();
                 break;
@@ -766,34 +839,23 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                 break;
             case "DM":
                 this.loadDocumentManagementModule();
-        //         break;
-        //     case "SR":
-        //         openSupplierRatingModule(this);
-        //         break;
-        //     case "TM":
-        //         openTrainingManagementModule(this);
-        //         break;
-        //     case "IP":
-        //         openInProcessInspectionModule(this);
-        //         break;
-        //     case "SN":
-        //         openSerialNumberModule(this);
-        //         break;
-        //     case "SPC":
-        //         openStatisticalProcessControlModule(this);
-        //         break;
+                break;    
+            case "IP":
+                this.loadInProcessInspectionModule();
+                break;
+            case "SN":
+                this.loadSerialNumberModule();
+                break;
+        
             case "GT":
                 this.loadGageAndToolModule();
                 break;
-            // case "SFE":
-            //     this.loadShopFloorExecutionModule();
-            //     break;
-        //     case "TCM":
-        //         openTemperatureControlledInventoryModule(this);
-        //         break;
-        //     // case "MD":
-        //     //     openMasterDataModule(this);
-        //     //     break;
+            case "SFE":
+                this.loadShopFloorExecutionModul();
+                break;
+            case "MD":
+                this.loadMasterDataModule();
+                break;
             case "APQ":
                 this.loadAdvProductQualityModule();
                 break;

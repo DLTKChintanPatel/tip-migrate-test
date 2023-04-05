@@ -74,7 +74,7 @@ export class CorrectiveActionModuleComponent {
         this.dataService = angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
+        this.correctiveActionModuleService = correctiveActionModuleService;
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -83,22 +83,7 @@ export class CorrectiveActionModuleComponent {
     }
 
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'correctiveActionModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-        
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-    }
-    */
+    
 
     processDataFromResponse(data) {
         data.caPwadmin.apprOverride = data.caPwadmin.apprOverride == 'T' ? true : false;
@@ -189,29 +174,14 @@ export class CorrectiveActionModuleComponent {
             "moduleType": this.parentScope.domain.currentSelectedModule
         };
 
-        //console.log(params);
-
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data) {
-                data.caPwadmin = data.caPwadmin;
-                data = this.processDataFromResponse(data);
-                self.correctiveAction = data.caPwadmin;
-                angular.element("#correctiveActionModule").modal("show");
-            }
-        });
-        */
+        
 
         this.correctiveActionModuleService.getModuleSetupDataForCA(params).subscribe(data => {
             console.log(params);
             console.log(data);
             if (data) {
-                //data.caPwadmin = data.caPwadmin;
                 data = this.processDataFromResponse(data);
                 this.correctiveAction = data.caPwadmin;
-                //angular.element("#correctiveActionModule").modal("show");
                 showModal("#correctiveActionModule");
             }
         });
@@ -224,15 +194,7 @@ export class CorrectiveActionModuleComponent {
             "caPwadmin": requestcorrectiveAction
         };
 
-        /*
-
-        this.dataService.saveOrUpdateCorrectiveActionModule(params).then(result => {
-            let data = result.data;
-            if (data && data.caPwadmin) {
-                angular.element('#correctiveActionModule').modal('hide');
-            }
-        });
-        */
+        
 
         this.correctiveActionModuleService.saveOrUpdateCorrectiveActionModule(params)
             .subscribe(data => {

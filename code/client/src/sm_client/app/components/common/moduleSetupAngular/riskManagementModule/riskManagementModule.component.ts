@@ -58,40 +58,7 @@ export class RiskManagementModuleComponent {
         ];
     }
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'riskManagementModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-
-        this.dataToConvert = [
-            "modSpecificMotd",
-            "allowDocumentCreation",
-            "alwApprGroupAdd",
-            "apprOverride",
-            "alwReassign",
-            "alwRvrsRvsOther",
-            "alwRvrsRvsCls",
-            "allowProcNew",
-            "allowProcWp",
-            "allowProcWcl",
-            "allowSubscribeOwnLogin",
-            "allowSubscribeAllLogin",
-            "allowReassignEmailCc",
-            "allowCaDocumentCreation",
-            "alwOverrideCaReq"
-        ];
-    }
-    */
+    
 
     processDataFromResponse(data) {
         this.dataToConvert.forEach(x => {

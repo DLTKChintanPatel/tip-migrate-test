@@ -6,30 +6,30 @@
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{ vari[0].ACCESS_CONTROL_SETUP }}</h5>
             </div>
-            <div class="modal-body">
+            <div class="modal-body" >
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
                     <label class="wrap-lablel equal-margin">{{ vari[0].LOGIN_ID_SETUP_EDIT_CAPABILITY }}</label>
-                    <div class="row equal-margin">
-                        <!--
+                    <div class="row equal-margin" *ngIf = 'accessControl'>
+                        
                         <div class="col-sm-7">
-                            <label><input type="radio" [disabled]="viewOnlyUser"
-                                    [(ngModel)]="accessControl?.alwFullOrLimitedLoginEdit" (value)="0" />{{
+                            <label><input type="radio" [disabled]="viewOnlyUser" name="radioGroup"
+                                    [(ngModel)]="accessControl.alwFullOrLimitedLoginEdit" [value]="0" />{{
                                 vari[0].LIMIT_TO_USER_CONTROL_GROUP_BOX_ONLY }}</label>
                         </div>
                         <div class="col-sm-5">
-                            <label><input type="radio" [disabled]="viewOnlyUser"
-                                    [(ngModel)]="accessControl?.alwFullOrLimitedLoginEdit" (value)="1" />{{
+                            <label><input type="radio" [disabled]="viewOnlyUser" name="radioGroup"
+                                    [(ngModel)]="accessControl.alwFullOrLimitedLoginEdit" [value]="1" />{{
                                 vari[0].FULL_ACCESS }}</label>
                         </div>
-                        -->
+                        
                     </div>
 
                 </div>
                 <br>
-                <div style="border: 1px solid #e2e0e1; padding: 10px;" *ngIf = "accessControl">
+                <div style="border: 1px solid #e2e0e1; padding: 10px;" >
                     <label class="wrap-lablel equal-margin">{{ vari[0].INTEGRATION }}</label>
                     <div class="row equal-margin">
-                        <div class="col-sm-8">
+                        <div class="col-sm-8" *ngIf = "accessControl">
                             <label><span><input type="checkbox" [disabled]="viewOnlyUser"
                                         [(ngModel)]="accessControl.alwAddEditInterfaceProfile" tipTrueFalseValue
                                         trueValue="T"
@@ -79,10 +79,7 @@
                 <div class="row equal-margin" *ngIf = "accessControl">
                     <div class="col-sm-8">
                         
-                        <!--
-                        <div dx-check-box="{value: undefined, bindingOptions: {disabled: 'vm.viewOnlyUser'}}"
-                            ng-model="vm.accessControl.alwApprScheduleRecPurge"></div>
-                        -->
+                        
 
                         <dx-check-box [(value)]="accessControl.alwApprScheduleRecPurge" [disabled]="viewOnlyUser"  >
                         </dx-check-box>

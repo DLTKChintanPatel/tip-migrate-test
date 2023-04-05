@@ -12,7 +12,7 @@
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{ vari[0].MANUFACTURING_PLAN }}</h5>
             </div>
-            <div class="modal-body module-setup">
+            <div class="modal-body module-setup" *ngIf = 'accessControl'>
                 <!-- <div class="row equal-margin">
                     <label>
                         <div dx-check-box="{value: false}" ng-model="vm.accessControl.alwEditMfgPlan"></div>

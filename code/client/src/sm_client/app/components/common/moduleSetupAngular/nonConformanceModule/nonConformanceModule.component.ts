@@ -154,6 +154,7 @@ export class NonConformanceModuleComponent {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.nonConformanceModuleService = nonConformanceModuleService;
 
 
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
@@ -162,24 +163,7 @@ export class NonConformanceModuleComponent {
             this.viewOnlyUser = true;
         }
     }
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
-        this.name = 'nonConformanceModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-    }
-
-    */
+    
 
     processDataFromResponse(data) {
         data.ncPwadmin.modSpecificMotd = data.ncPwadmin.modSpecificMotd == 'T' ? true : false;
@@ -322,29 +306,12 @@ export class NonConformanceModuleComponent {
             "moduleType": this.parentScope.domain.currentSelectedModule
         };
 
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            $log.info("getModuleSetupData: ", result);
-            let data = result.data;
-            if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                data.ncPwadmin = data.ncPwAdmin;
-                if (data.ncPwadmin == null) {
-                    data.ncPwadmin = {};
-                }
-                data = this.processDataFromResponse(data);
-                self.nonConformance = data.ncPwadmin;
-            }
-        });
-        */
+        
 
         this.nonConformanceModuleService.getModuleSetupDataForNC(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
-                //data.ncPwadmin = data.ncPwAdmin;
                 if (data["ncPwadmin"] == null) {
                     data["ncPwadmin"] = {};
                 }
@@ -374,14 +341,7 @@ export class NonConformanceModuleComponent {
             "ncPwadmin": requestNonConformance
         };
 
-        /*
-        this.dataService.saveOrUpdateNonConformanceModule(params).then(result => {
-            let data = result.data;
-            if (data && data.ncPwAdmin) {
-                angular.element('#nonConformanceModule').modal('hide');
-            }
-        });
-        */
+        
         this.nonConformanceModuleService.saveOrUpdateNonConformanceModule(params)
         .subscribe(data => {
             if (data) {
@@ -393,7 +353,6 @@ export class NonConformanceModuleComponent {
 
     openNonConformanceModule(param) {
         this.parentScope = param;
-        //angular.element("#nonConformanceModule").modal("show");
         showModal("#nonConformanceModule");
         this.initializeData();
     }

@@ -4,6 +4,7 @@
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import lodash from "lodash";
 import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadmin.model";
+import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -24,7 +25,6 @@ export class ShopFloorExecutionModuleComponent {
     name: string;
     securityGroup: string;
     selectedModule: string;
-    domain: any;
     shopFloorExecution: sfePwadminExtended;
 
     @ViewChild('shopFloorExecutionModule') shopFloorExecutionModule: ElementRef;
@@ -44,24 +44,7 @@ export class ShopFloorExecutionModuleComponent {
         }
     }
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
-        this.name = 'shopFloorExecutionModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.enums = new Enums();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-    }
-    */
+    
 
     processDataFromResponse(data) {
         if (!data.sfePwadmin) {
@@ -114,40 +97,31 @@ export class ShopFloorExecutionModuleComponent {
         shopFloorExecution.allowReverseStartedOpStep = shopFloorExecution.allowReverseStartedOpStep == true ? 'T' : 'F';
         shopFloorExecution.allowReverseCompletedOpStep = shopFloorExecution.allowReverseCompletedOpStep == true ? 'T' : 'F';
 
-        if (!shopFloorExecution.securityGroup) shopFloorExecution.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
+        if (!shopFloorExecution.securityGroup) shopFloorExecution.securityGroup = this.securityGroup;
         if (!shopFloorExecution.businessUnit) shopFloorExecution.businessUnit = this.userData.businessUnit;
         return shopFloorExecution;
     }
 
     initializeData() {
-        let params = {
-            "securityGroup": this.securityGroup,
-            "businessUnit": this.userData.businessUnit,
-            "moduleType": this.selectedModule
+
+        let params: ModuleSetupRequestDTO = {
+            securityGroup: this.securityGroup,
+            businessUnit: this.userData.businessUnit,
+            moduleType: this.selectedModule
         };
+
+
 
         return firstValueFrom(this.shopFloorExecutionModuleService.getModuleSetupDataForSFE(params)).then(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else if (data) {
-
-            }
-        });
-
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else if (data) {
-                data.sfePwadmin = data.sfePwadmin;
                 data = this.processDataFromResponse(data);
-                self.shopFloorExecution = data.sfePwadmin;
-                angular.element("#shopFloorExecutionModule").modal("show");
+                this.shopFloorExecution = data.sfePwadmin;                         
             }
         });
-        */
+
+        
     }
 
     toggleAllowViewAlWorkOrder() {
@@ -166,16 +140,7 @@ export class ShopFloorExecutionModuleComponent {
             "sfePwadmin": requestShopFloorExecution
         };
 
-        /*
-        this.dataService.saveOrUpdateShopFloorExecutionModule(params).then(result => {
-            let data = result.data;
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else if (data && data.sfePwadmin) {
-                angular.element('#shopFloorExecutionModule').modal('hide');
-            }
-        });
-        */
+        
         this.shopFloorExecutionModuleService.saveOrUpdateShopFloorExecutionModule(params).subscribe(data => {
             if (data) { // todo: check for data.sfePwadmin
                 hideModal(this.shopFloorExecutionModule.nativeElement);
@@ -191,10 +156,9 @@ export class ShopFloorExecutionModuleComponent {
         this.messageDialogBoxService.show(translatedi18nPropertyValue, MESSAGE_DIALOG_BOX.OK);
     }
 
-    openShopFloorExecutionModule(securityGroup: string, selectedModule: string, domain: any): void {
+    openShopFloorExecutionModule(securityGroup: string, selectedModule: string): void {
         this.securityGroup = securityGroup;
         this.selectedModule = selectedModule;
-        this.domain = domain;
         this.initializeData().then(() => {
             showModal(this.shopFloorExecutionModule.nativeElement);
         });

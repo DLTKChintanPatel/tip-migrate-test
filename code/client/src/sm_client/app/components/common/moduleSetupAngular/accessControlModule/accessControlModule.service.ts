@@ -26,6 +26,4 @@ export class AccessControlModuleService {
             .pipe(map(response => response.body));
     }
 
-
-
 }

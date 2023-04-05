@@ -72,6 +72,7 @@ export class ComplaintHandlingModuleComponent {
         this.dataService = angularDataService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.complaintHandlingModuleService = complaintHandlingModuleService;
 
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
@@ -81,22 +82,7 @@ export class ComplaintHandlingModuleComponent {
     }
 
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'complaintHandlingModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-    }
-    */
+    
 
     processDataFromResponse(data) {
         data.chPwadmin.modSpecificMotd = data.chPwadmin.modSpecificMotd == 'T' ? true : false;
@@ -149,20 +135,12 @@ export class ComplaintHandlingModuleComponent {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
             "moduleType": this.parentScope.domain.currentSelectedModule
+            //"moduleType": 'CH'
         };
 
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data) {
-                data.chPwadmin = data.chPwadmin;
-                data = this.processDataFromResponse(data);
-                self.complaintHandling = data.chPwadmin;
-                angular.element("#complaintHandlingModule").modal("show");
-            }
-        });
-        */
+        console.log(params);
+
+        
 
         this.complaintHandlingModuleService.getModuleSetupDataForCH(params).subscribe(data => {
             if (data) {
@@ -180,14 +158,7 @@ export class ComplaintHandlingModuleComponent {
             "chPwadmin": requestcomplaintHandling
         };
 
-        /*
-        this.dataService.saveOrUpdateComplaintHandlingModule(params).then(result => {
-            let data = result.data;
-            if (data && data.chPwadmin) {
-                angular.element('#complaintHandlingModule').modal('hide');
-            }
-        });
-        */
+        
 
         this.complaintHandlingModuleService.saveOrUpdateComplaintHandlingModule(params)
             .subscribe(data => {

@@ -75,21 +75,27 @@
 
 <access-control-module lang="vari[0]" *ngIf = 'accessControlModule.componentLoaded' ></access-control-module>
 <adv-product-quality-module lang="vari[0]" *ngIf = 'advProductQualityModule.componentLoaded' ></adv-product-quality-module>
-<audit-management-Module lang="vari[0]"></audit-management-Module>
-<corrective-action-module lang="vari[0]"></corrective-action-module>
-<document-management-module lang="vari[0]"></document-management-module>
-<failure-mode-effects-module lang="vari[0]"></failure-mode-effects-module>
-<gage-and-tool-module lang="vari[0]"></gage-and-tool-module>
+<audit-management-Module lang="vari[0]" *ngIf = 'auditManagementModule.componentLoaded'></audit-management-Module>
+<corrective-action-module lang="vari[0]" *ngIf = 'correctiveActionModule.componentLoaded'></corrective-action-module>
+<document-management-module lang="vari[0]" *ngIf = 'documentManagementModule.componentLoaded'></document-management-module>
+<failure-mode-effects-module lang="vari[0]" *ngIf = 'failureModeEffectsModule.componentLoaded'></failure-mode-effects-module>
+<gage-and-tool-module lang="vari[0]" *ngIf = 'gageAndToolModule.componentLoaded'></gage-and-tool-module>
+<in-process-inspection-module lang="vari[0]" *ngIf = 'inProcessInspectionModule.componentLoaded'></in-process-inspection-module>
+<master-data-module lang="vari[0]" *ngIf = 'masterDataModule.componentLoaded'></master-data-module>
+<non-conformance-module lang="vari[0]" *ngIf = 'nonConformanceModule.componentLoaded'></non-conformance-module>
+<serial-number-module lang="vari[0]" *ngIf = 'serialNumberModule.componentLoaded'></serial-number-module>
 
-<complaint-handling-module lang="vari[0]"></complaint-handling-module>
-<change-management-module lang="vari[0]"></change-management-module>
+<receiving-inspection-module lang="vari[0]" *ngIf = 'receivingInspectionModule.componentLoaded'></receiving-inspection-module>
+
+<complaint-handling-module lang="vari[0]" *ngIf = 'complaintHandlingModule.componentLoaded'></complaint-handling-module>
+<change-management-module lang="vari[0]" *ngIf = 'changeManagementModule.componentLoaded'></change-management-module>
 <training-management-module lang="vari[0]" *ngIf="trainingManagementModule.componentLoaded"></training-management-module>
 <temperature-controlled-inventory-module lang="vari[0]" *ngIf="temperatureControlledInventoryModule.componentLoaded"></temperature-controlled-inventory-module>
 <supplier-rating-module lang="vari[0]" *ngIf="supplierRatingModule.componentLoaded"></supplier-rating-module>
 <statistical-process-control-module lang="vari[0]" *ngIf="statisticalProcessControlModule.componentLoaded"></statistical-process-control-module>
 
 <risk-management-module lang="vari[0]" *ngIf="riskManagementModule.componentLoaded" ></risk-management-module>
-
+<shop-floor-execution-module lang="vari[0]" *ngIf="shopFloorExecutionModule.componentLoaded" ></shop-floor-execution-module>
 
 <!--
 <adv-product-quality-module lang="vari[0]" ></adv-product-quality-module>

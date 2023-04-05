@@ -77,22 +77,7 @@ export class AuditManagementModuleComponent {
         }
     }
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'auditManagementModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-    }
-    */
+    
 
     processDataFromResponse(data) {
         if (data.amPwadmin) {
@@ -145,27 +130,14 @@ export class AuditManagementModuleComponent {
         let params = {
             "securityGroup": this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "businessUnit": this.userData.businessUnit,
-            //"moduleType": this.parentScope.domain.currentSelectedModule
-            "moduleType": "AM"
+            "moduleType": this.parentScope.domain.currentSelectedModule
+            //"moduleType": "AM"
         };
 
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data) {
-                data.amPwadmin = data.amPwadmin;
-                data = this.processDataFromResponse(data);
-                self.auditManagement = data.amPwadmin;
-                angular.element("#auditManagementModule").modal("show");
-                
-            }
-        });
-        */
+        
 
         this.auditManagementModuleService.getModuleSetupDataForAM(params).subscribe(data => {
             if (data) {
-                //data.amPwadmin = data.amPwadmin;
                 data = this.processDataFromResponse(data);
                 this.auditManagement = data.amPwadmin;
                 showModal('#auditManagementModule');
@@ -179,14 +151,6 @@ export class AuditManagementModuleComponent {
             "amPwadmin": requestauditManagement
         };
 
-        /*
-        this.dataService.saveOrUpdateAuditManagementModule(params).then(result => {
-            let data = result.data;
-            if (data && data.amPwadmin) {
-                angular.element('#auditManagementModule').modal('hide');
-            }
-        });
-        */
 
         this.auditManagementModuleService.saveOrUpdateAuditManagementModule(params)
             .subscribe(data => {

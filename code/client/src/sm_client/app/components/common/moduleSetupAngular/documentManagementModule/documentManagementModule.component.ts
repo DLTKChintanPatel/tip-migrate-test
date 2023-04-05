@@ -82,22 +82,7 @@ export class DocumentManagementModuleComponent {
 
     }
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        this.name = 'documentManagementModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-    }
-    */
+    
 
     processDataFromResponse(data) {
         data.dmPwadmin.alwReassign = data.dmPwadmin.alwReassign == 'T' ? true : false;
@@ -165,25 +150,13 @@ export class DocumentManagementModuleComponent {
             "moduleType": this.parentScope.domain.currentSelectedModule
         };
 
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data) {
-                data.dmPwadmin = data.dmPwadmin;
-                data = this.processDataFromResponse(data);
-                self.documentManagement = data.dmPwadmin;
-                angular.element("#documentManagementModule").modal("show");
-            }
-        });
-        */
+        
 
         this.documentManagementModuleService.getModuleSetupDataForDM(params).subscribe(data => {
             if (data) {
                 data.dmPwadmin = data.dmPwadmin;
                 data = this.processDataFromResponse(data);
                 this.documentManagement = data.dmPwadmin;
-                //angular.element("#documentManagementModule").modal("show");
                 showModal('#documentManagementModule');
             }
         });
@@ -196,14 +169,7 @@ export class DocumentManagementModuleComponent {
             "dmPwadmin": requestdocumentManagement
         };
 
-        /*
-        this.dataService.saveOrUpdateDocumentManagementModule(params).then(result => {
-            let data = result.data;
-            if (data && data.dmPwadmin) {
-                angular.element('#documentManagementModule').modal('hide');
-            }
-        });
-        */
+        
 
         this.documentManagementModuleService.saveOrUpdateDocumentManagementModule(params)
             .subscribe(data => {

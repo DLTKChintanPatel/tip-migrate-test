@@ -70,6 +70,7 @@ export class ChangeManagementModuleComponent {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.changeManagementModuleService = changeManagementModuleService;
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -96,44 +97,12 @@ export class ChangeManagementModuleComponent {
 
 
 
-    /*
-    constructor($scope, dataService, messageDialogBoxService) {
-        this.name = 'changeManagementModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        currentScope = this;
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-
-        this.dataToConvert = [
-            "modSpecificMotd",
-            "allowDocumentCreation",
-            "allowCaDocumentCreation",
-            "allowApprGroupAdd",
-            "apprOverride",
-            "alwReassign",
-            "alwReverseRevisionOther",
-            "alwReverseRevisionClose",
-            "allowProcNew",
-            "allowProcWp",
-            "allowProcWcl",
-            "allowSubscribeOwnLogin",
-            "allowSubscribeAllLogin",
-            "allowReassignEmailCc"
-        ];
-    }
-    */
+    
 
     processDataFromResponse(data) {
         if (data && data.cmPwadmin) {
-            //this.dataToConvert.forEach(x => data.cmPwadmin[x] = data.cmPwadmin[x] == "T");
+            this.dataToConvert.forEach(x => data.cmPwadmin[x] = data.cmPwadmin[x] == "T");
+            /*
             for(var element of this.dataToConvert){
                 if(data.cmPwadmin[element] == "T"){
                     data.cmPwadmin[element] = true;
@@ -141,13 +110,15 @@ export class ChangeManagementModuleComponent {
                     data.cmPwadmin[element] = false;
                 }
             }
+            */
         }
         return data;
     }
 
     processRequestForSave(changeManagement) {
-        //this.dataToConvert.forEach(x => changeManagement[x] = changeManagement[x] ? "T" : "F");
+        this.dataToConvert.forEach(x => changeManagement[x] = changeManagement[x] ? "T" : "F");
         
+        /*
         for(var element of this.dataToConvert){
             if(changeManagement[element] == "T"){
                 changeManagement[element] = true;
@@ -155,6 +126,7 @@ export class ChangeManagementModuleComponent {
                 changeManagement[element] = false;
             }
         }
+        */
         
         if (!changeManagement.securityGroup) {
             changeManagement.securityGroup = this.parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
@@ -174,20 +146,7 @@ export class ChangeManagementModuleComponent {
             "moduleType": "CM"
         };
 
-        /*
-        this.dataService.getModuleSetupData(params).then(result => {
-            let data = result.data;
-            if (data) {
-                if(data.message) {
-                    this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
-                } else {
-                    data = this.processDataFromResponse(data);
-                    this.changeManagement = data.cmPwadmin;
-                    angular.element("#changeManagementModule").modal("show");
-                }
-            }
-        });
-        */
+        
 
         this.changeManagementModuleService.getModuleSetupDataForCM(params).subscribe(data => {
             console.log('data: '+data);
@@ -197,7 +156,6 @@ export class ChangeManagementModuleComponent {
                 } else {
                     data = this.processDataFromResponse(data);
                     this.changeManagement = data.cmPwadmin;
-                    //angular.element("#changeManagementModule").modal("show");
                     showModal('#changeManagementModule');
                 }
             }
@@ -211,14 +169,7 @@ export class ChangeManagementModuleComponent {
             "cmPwadmin": this.processRequestForSave(lodash.cloneDeep(this.changeManagement)),
             "businessUnit": this.userData.businessUnit
         };
-        /*
-        this.dataService.saveOrUpdateChangeManagementModule(params).then(result => {
-            let data = result.data;
-            if (data && data.cmPwadmin) {
-                angular.element('#changeManagementModule').modal('hide');
-            }
-        });
-        */
+
         this.changeManagementModuleService.saveOrUpdateChangeManagementModule(params)
             .subscribe(data => {
                 if (data) {

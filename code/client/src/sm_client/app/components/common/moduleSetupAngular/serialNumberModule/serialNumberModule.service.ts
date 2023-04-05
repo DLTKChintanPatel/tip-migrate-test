@@ -13,7 +13,7 @@ export class SerialNumberModuleService{
         this.angularDataService = angularDataService;
     }
 
-    getModuleSetupDataFoSN(params) {
+    getModuleSetupDataForSN(params) {
         return this.angularDataService.getModuleSetupDataForSN(params)
             .pipe(map(response => response.body));
     }

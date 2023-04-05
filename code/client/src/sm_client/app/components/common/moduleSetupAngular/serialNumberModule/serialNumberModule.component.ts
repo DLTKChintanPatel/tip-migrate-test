@@ -40,6 +40,7 @@ export class SerialNumberModuleComponent {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.serialNumberModuleService = serialNumberModuleService;
         this.checkBoxesDefaultFalse = [
             'upperConfigDel',
             'lowerConfigDel',
@@ -72,7 +73,6 @@ export class SerialNumberModuleComponent {
             'allowManualSnAssign',
         ];
 
-        //this.enums = new Enums();
 
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
@@ -81,55 +81,7 @@ export class SerialNumberModuleComponent {
         }
     }
 
-    /*
-    constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
-        this.name = 'serialNumberModule';
-        this.dataService = dataService;
-        this.scope = $scope;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.checkBoxesDefaultFalse = [
-            'upperConfigDel',
-            'lowerConfigDel',
-            'promptUserForBom',
-            'allowChangeTraceMethod',
-            'allowSnUnassign',
-            'allowConfigCreate',
-            'allowConfigUpdate',
-            'allowEditConfigEffDate',
-            'allowEditRevDiffInConfig',
-            'allowEditDesignRev',
-            'forcePwOnDeviceAppr',
-            'allowLowerQaConfirm',
-            'allowLowerConfigInsert',
-            'allowDevhistPriorConfig',
-            'allowAutoCustSnAssign'
-        ];
-        this.checkBoxesDefaultTrue = [
-            'modSpecificMotd',
-            'allowConfigComplete',
-            'allowDeviceApprConfig',
-            'allowModifyKeyDataConfig',
-            'allowChangeNontraceFields',
-            'allowCreateNewConfig',
-            'allowRefreshPartRevision',
-            'allowModifyKeyDataBom',
-            'allowCopyBom',
-            'allowSecControlData',
-            'allowLimitOpcodeConfigs',
-            'allowManualSnAssign',
-        ];
-        currentScope = this;
-        this.enums = new Enums();
-
-        if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
-            this.viewOnlyUser = false;
-        } else {
-            this.viewOnlyUser = true;
-        }
-    }
-    */
+    
 
     processDataFromResponse(data) {
         if (!data) {
@@ -159,29 +111,16 @@ export class SerialNumberModuleComponent {
             "moduleType": this.parentScope.domain.currentSelectedModule
         };
 
-        this.serialNumberModuleService.getModuleSetupDataFoSN(params).subscribe(data => {
+        this.serialNumberModuleService.getModuleSetupDataForSN(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
                 this.snPwadmin = this.processDataFromResponse(data.snPwadmin);
-                //angular.element("#snPwadminModule").modal("show");
                 showModal('#snPwadminModule');
             }
         });
 
-        /*
-        let self = this;
-        this.dataService.getModuleSetupData(params).then(result => {
-            $log.info("initializeData result: ".result);
-            let data = result.data;
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                self.snPwadmin = this.processDataFromResponse(data.snPwadmin);
-                angular.element("#snPwadminModule").modal("show");
-            }
-        });
-        */
+        
 
 
     }
@@ -214,16 +153,7 @@ export class SerialNumberModuleComponent {
             }
         });
 
-        /*
-        this.dataService.saveOrUpdateSerialNumberModule(params).then(result => {
-            let data = result.data;
-            if (data.message) {
-                this.showWarningMessage(data.message);
-            } else {
-                angular.element("#snPwadminModule").modal("hide");
-            }
-        });
-        */
+        
     }
 
     openSerialNumberModule(params) {
