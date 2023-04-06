@@ -40,7 +40,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
     poDetailGridContainer : string;
     inspectionQty: number;
-    poDetailGridConfig: TipGridConfig<any>;
+    poDetailGridConfig: TipGridConfig<PoClauseDetailDTO>;
     poDetailGridData : PoClauseDetailDTO[];
     defaultContacts : SupplierContactDTO[];
     poNumber : string;
@@ -69,11 +69,11 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     poDetailAttachSettings: TipAttachmentSettings;
     poLineAttachSettings: TipAttachmentSettings;
     siConfigData: RiSetup;
-    supplierLength: any;
+    supplierLength: number;
     supplier: string;
     disableSupplierField: boolean;
     siteCode: string;
-    poNumberValidate: any;
+    poNumberValidate: string;
     siPoLock: boolean;
     reqPoLineSI: boolean;
     siPoLineLock: boolean;
@@ -100,19 +100,16 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     requiredInspQty: boolean;
     siResultData: SiIdentificationResponseDTO;
     fromState: string;
-    scope: any;
-    API_BASE_URL: any;
+    API_BASE_URL: string;
     businessUnit: string;
     poDetailObj: PoClauseDetailDTO;
     poDetailNotes: string;
-    poClauseDetailListGridData: any[];
     poLineNotes: string;
     poHeaderNotes: string;
     canCreate: boolean;
-    validations: any = {};
-    poValidate: any;
-    appliesToSiNumber: any
-    invalidContacts: any;
+    poValidate: any; // usage only in html
+    appliesToSiNumber: any // usage only in html
+    invalidContacts: any; // usage olny in html
     suppliers: string[];
 
     @ViewChild("commentsAttachment") commentsAttachment: TipAttachmentBarComponent;
@@ -153,6 +150,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         super.onInit();
         this.activate();
         this.onConstructor();
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -1101,7 +1099,6 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
     openPoClauseDetail() {
         //Server call and get data
-        this.poClauseDetailListGridData = [];
         let index = this.domain.currentSiRecordIndex;
         let insp = null;
         if (index >= 0) {

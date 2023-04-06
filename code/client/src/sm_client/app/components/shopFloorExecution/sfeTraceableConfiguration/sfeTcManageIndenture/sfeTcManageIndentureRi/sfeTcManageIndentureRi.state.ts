@@ -4,7 +4,7 @@ import {
 } from "../../../../traceableConfiguration/tcManageIndenture/tcManageIndentureRi/tcManageIndentureRi.component";
 
 export const sfeTcManageIndentureRiState: Ng2StateDeclaration = {
-  name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetclist',
-  url:  '/sfetclist',
+  name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureri',
+  url:  '/sfetcmanageindentureri',
   component: TcManageIndentureRiComponent,
 };

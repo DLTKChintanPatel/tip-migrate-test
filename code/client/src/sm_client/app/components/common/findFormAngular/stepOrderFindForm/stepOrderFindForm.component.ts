@@ -130,10 +130,10 @@ export class StepOrderFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(workOrder?: any, operationCode?: any, apliesToFilter?: any, multiSelect?: boolean) {
+    showFindForm(workOrder?: any, operationCode?: any, apliesToFilter?: any, multiSelect?: boolean, fromWorkOrderHoldStep?: boolean) {
         let additionalParams = {
-            multipleSelection: false,
-            fromWorkorderHoldStep: false,
+            multipleSelection: multiSelect ? multiSelect : false,
+            fromWorkorderHoldStep: fromWorkOrderHoldStep ? fromWorkOrderHoldStep : false
         }
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
