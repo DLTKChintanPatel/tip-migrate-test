@@ -3318,7 +3318,8 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields(forSubject, "CUSTOMER_NUMBER"),
                     (customerNumber == null ? "N/A" : customerNumber));
         }
-        text = text.replace(generateKeyForFields(forSubject, "LOCATION_CODE"), record.getLocationCode());
+        text = text.replace(generateKeyForFields(forSubject, "LOCATION_CODE"),
+                record.getLocationCode() != null ? "N/A" : record.getLocationCode() );
 
         return text;
     }
