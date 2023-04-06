@@ -4,9 +4,9 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {ImSetupService} from './imSetup.service';
 import {ImSetupDomain} from './imSetup.domain';
 import {ImSetupCommonController} from "./imSetupCommon.controller";
-import {cancelAttachmentBars, saveAttachmentBars} from "../../attachmentBar/attachmentBar";
 import lodash from "lodash";
 import {SaveImSetupRequestDTO} from "../../../common/dataservice/dto/saveImSetupRequestDTO.model";
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
     selector: 'imsetup',
@@ -122,7 +122,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = this.domain.lastSelectedRecord;
             this.domain.excludedLocationGridData = this.domain.previousExcludedLocationGridData.slice();
             this.domain.isAddingNewLocateCode = false;
@@ -196,7 +196,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                     this.setFocusForAssetNumberOrStockRoomComb();
                 });
             } else {
-                saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                     let locationCodeList = this.domain.excludedLocationGridData.map((element) => {
                         return element.locateCode;
                     });

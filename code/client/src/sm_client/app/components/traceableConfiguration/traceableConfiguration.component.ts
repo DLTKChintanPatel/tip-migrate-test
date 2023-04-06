@@ -2,8 +2,6 @@
 'use strict';
 import $log from 'hlog';
 
-import { showFirstPane } from '../splitter/splitter';
-
 import lodash from 'lodash';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';

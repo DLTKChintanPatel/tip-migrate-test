@@ -14,7 +14,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
 import { makeModalResizableAndDraggable, showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import Enums from '../enums';
+import { Enums } from '../enums-angular';
 import { ReassigneeFindFormComponent, ReassignParams } from '../findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroup.model';
 

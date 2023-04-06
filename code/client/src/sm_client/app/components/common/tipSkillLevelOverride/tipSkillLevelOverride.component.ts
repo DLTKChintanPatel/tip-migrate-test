@@ -11,7 +11,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { TipSkillLevelOverrideService } from './tipSkillLevelOverride.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GSkillLevelOverride } from '../../../common/dataservice/domain/gSkillLevelOverride.model';
-import Enums from '../enums';
+import { Enums } from '../enums-angular';
 
 const USER = new WeakMap();
 

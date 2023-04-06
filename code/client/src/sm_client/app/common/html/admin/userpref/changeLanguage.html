@@ -13,7 +13,7 @@
                                 </h2>
                                 <div class="changePWDModal" style="height:100px; overflow:hidden">
                                     <select [(ngModel)]="scope.selectedLang" class="form-control" style="width:290px; margin-top:20px;">
-                                        <option *ngFor="let lang of languages" [value]="lang">{{lang}}</option>
+                                        <option *ngFor="let lang of scope.languages" [value]="lang">{{lang}}</option>
                                     </select>
                                 </div>
                                 <div style="margin-top:10px">

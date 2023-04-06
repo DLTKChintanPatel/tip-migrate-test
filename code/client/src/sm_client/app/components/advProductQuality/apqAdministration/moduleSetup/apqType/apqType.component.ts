@@ -7,7 +7,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeService } from './apqType.service';
 import { ApqTypeDomain } from './apqType.domain';
@@ -16,6 +15,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../utils/dateUtil
 import { isObjectNullOrEmpty, isNullOrEmpty } from '../../../../../utils/objectUtils';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
 	selector: 'apq-type',
@@ -185,7 +185,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     }
 
     saveChanges() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord.nextRunDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.nextRunDate, false);
             this.domain.currentSelectedRecord = this.populateNotNullableData(this.domain.currentSelectedRecord);
             let params = {
@@ -264,7 +264,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.clearFlags();
             this.domain.localizationService?.cancelChanges();

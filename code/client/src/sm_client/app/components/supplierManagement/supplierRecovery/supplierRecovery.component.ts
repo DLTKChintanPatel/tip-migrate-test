@@ -21,8 +21,6 @@ import {SupplierMasterDomainNew} from '../../supplierMaster/supplierMasterNew.do
 import { getAllSortOptions, GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import SupplierManagementController from '../supplierManagement.controller';
-import SupplierManagementDomain from '../supplierManagement.domain';
 import { SupplierRecoveryDomain } from './supplierRecovery.domain';
 import { SupplierRecoveryService } from './supplierRecovery.service';
 

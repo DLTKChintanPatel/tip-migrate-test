@@ -5,7 +5,7 @@ import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/g
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { AssetCategoryFindFormComponent } from '../assetCategoryFindForm/assetCategoryFindForm.component';

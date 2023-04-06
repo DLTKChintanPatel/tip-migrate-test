@@ -15,7 +15,7 @@ import {TipAttachmentBarComponent, TipAttachmentSettings} from "../../../tipBasi
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {GenericCodeMaintenanceFormViewComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component";
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import Enums from "../../../common/enums";
+import { Enums } from "../../../common/enums-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
 import lodash from "lodash";
 import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";

@@ -37,14 +37,14 @@
     </div>
     <div id="" class="white-bk">
         <label style="font-size:1.3em;">{{vari[0].TRACEABLE_CONFIGURATION}}</label>
-        <tip-grid-angular
+        <tip-grid
             #tcListGrid
             [gridContainer]= "tcListGridContainer" 
             [gridConfig]= "tcListGridConfig" 
             [results]= "domain.tcList" 
             [stateGenericName]= "tcListConfigGenericName"
             [lang]= "vari[0]"
-            ></tip-grid-angular>
+            ></tip-grid>
     </div>
 </div>
 <!-- General warning model -->
@@ -85,7 +85,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tip-grid-angular 
+                        <tip-grid 
                             #tcCompletionApprovalGrid
                             [gridContainer]= "tcCompletionApprovalGridContainer" 
                             [gridConfig]= "tcCompletionApprovalGridConfig" 
@@ -93,7 +93,7 @@
                             [stateGenericName]= "tcCompletionApprovalGridGenericName"
                             [lang]= "vari[0]"
                             >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

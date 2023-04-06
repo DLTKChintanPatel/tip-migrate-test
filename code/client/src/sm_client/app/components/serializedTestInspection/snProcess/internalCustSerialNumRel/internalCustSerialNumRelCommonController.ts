@@ -5,7 +5,6 @@ import BaseComponentController from "../../../baseComponent.controller";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {UIRouter} from "@uirouter/core";
-import {cancelAttachmentBars} from "../../../attachmentBar/attachmentBar";
 import lodash from "lodash";
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";
 

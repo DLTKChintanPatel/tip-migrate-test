@@ -9,7 +9,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../utils/observableUtils';
 import { getVariMessage, buildfailedOpCode } from '../../../utils/tipUtils';
-import Enums from '../enums';
+import { Enums } from '../enums-angular';
 import { TipTwoPaneFormComponent } from '../tipTwoPaneForm/tipTwoPaneForm.component';
 import { NonconformanceFindFormComponent } from '../findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
