@@ -75,9 +75,9 @@ class BaseComponentController {
     appDomain: AppDomain;
     angularDataService: AngularDataService;
 
-    constructor(public name: string, oldDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor(public name: string, angularDataService: AngularDataService, public uiRouter: UIRouter,
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
-        this.angularDataService = tipSharedService.angularDataService;
+        this.angularDataService = angularDataService;
         USER.set(this, this.angularDataService.getUser());
         this.initialize();
         this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];

@@ -48,7 +48,6 @@ export class OperationFindFormComponent implements OnInit {
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.angularDataService = angularDataService;
         this.ocMRU = this.angularDataService.getMRUList( "operationMRU" );
         this.setupDone = false;
         this.disableAllAppliesToFields = false;
@@ -79,7 +78,7 @@ export class OperationFindFormComponent implements OnInit {
 
     setup () {
         // this.saveQueryFindForm.initializeFindFormSaveQuery("findForm");
-        this.userData = this.angularDataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser()?.getUserData();
         this.methodTypes = [];
         if (!this.lang) {
             this.lang = this.angularDataService.returnLanguage();

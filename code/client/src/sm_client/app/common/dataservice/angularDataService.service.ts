@@ -2878,6 +2878,7 @@ import { AssociatedSubTierListResponseDTO } from './dto/associatedSubTierListRes
 import { ValidateGVendorsRequestDTO } from './dto/validateGVendorsRequestDTO.model';
 import { ValidateGVendorsResponseDTO } from './dto/validateGVendorsResponseDTO.model';
 import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventResponseDTO.model';
+import { environment } from '../../../../environments/environment';
 
 
 const HTTP = new WeakMap();
@@ -3320,10 +3321,16 @@ export class AngularDataService {
 
     getDateCalibration() {
         if (this.dateCalibration == null) {
+            // TO DO 
+            if ( this.API_BASE_URL == "") {
+                let baseUrl = environment.production ? '' : 'http://localhost:8080';
+                let apiPath = environment.production ? './../../TipQAWeb/': '/TipQAWeb/';
+                this.API_BASE_URL = baseUrl + apiPath;
+            }
             let url = this.API_BASE_URL + "getCurrentDBDate";
             let params = {};
             let queryJson = JSON.stringify(params);
-            return firstValueFrom(this.getCurrentDBTime()).then(data => { 
+            return this.http.put(url, queryJson).toPromise().then((data: any) => { 
                 this.dateCalibration = new Date(data.currentDate).getTime() - new Date().getTime();
                 return this.dateCalibration;
             });
