@@ -1,0 +1,321 @@
+import $log from 'hlog';
+//import { ViewChild } from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import lodash from 'lodash';
+import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
+import { showModal } from "../../utils/htmlComponentUtils";
+//import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+
+import BaseComponentController from '../baseComponent.controller';
+import { WorkInstructionDomain } from "./workInstruction.domain"
+
+export class WorkInstructionCommonController extends  BaseComponentController  {
+
+    pnData: GItemMaster;
+    pnQueryRouteCode: string;
+
+    //@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
+
+    constructor(public name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.activate();
+    }
+    
+    navigateToListTab () {
+        this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionlist' );
+    }
+
+
+    setHeader () {
+        // this.domain.workInstructions.header = {};
+        switch ( this.domain.workInstructions.queryType ) {
+            case "routing":
+                if ( this.domain.workInstructions.selectedRouting ) {
+                    this.domain.workInstructions.header.routeCode = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.routeCode);
+                    this.domain.workInstructions.header.partRevision = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partRevision);
+                    this.domain.workInstructions.header.partNumber = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partNumber);
+                    this.domain.workInstructions.header.routingNumber = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.routeNumber);
+                    this.domain.workInstructions.header.routingSequenceId = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.routingSequenceId);
+                }
+                break;
+            case "workOrder":
+                if ( this.domain.workInstructions.selectedWo ) {
+                    this.populateHeaderForWorkOrderType();
+                    this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? lodash.cloneDeep(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : lodash.cloneDeep(this.domain.workInstructions.selectedWo.planningApprovalType);
+                }
+                break;
+            default:
+                $log.info( "We somehow have not picked a queryType.");
+                break;
+        }
+    }
+
+    populateHeaderForWorkOrderType() {
+        this.domain.workInstructions.header.workOrder = lodash.cloneDeep(this.domain.workInstructions.selectedWo.workOrder);
+        this.domain.workInstructions.header.partNumber = lodash.cloneDeep(this.domain.workInstructions.selectedWo.partNumber);
+        this.domain.workInstructions.header.partRevision = lodash.cloneDeep(this.domain.workInstructions.selectedWo.partRevision);
+        this.domain.workInstructions.header.planNumber = lodash.cloneDeep(this.domain.workInstructions.selectedWo.planNumber);
+        this.domain.workInstructions.header.planRevision = lodash.cloneDeep(this.domain.workInstructions.selectedWo.planRevision);
+        this.domain.workInstructions.header.approvalStatus = lodash.cloneDeep(this.domain.workInstructions.selectedWo.planApprovalStatus);
+        this.domain.workInstructions.header.changeEventNum = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeEventNum);
+        this.domain.workInstructions.header.holdStepOrder = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrder);
+        this.domain.workInstructions.header.holdStepOrderSub = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrderSub);
+    }
+
+    allowApprovalTab() {
+        if (this.tipSharedService.uiRouter.globals.current.name.includes('app.workinstruction.workinstructionquery')) {
+            return false;
+        }
+        if (this.domain.workInstructions.queryType == 'routing') {
+            if (this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.planNumber) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            if (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planNumber) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    }
+
+    openPartNumberFindForm (routeCode, pnData) {
+        if ( this.domain.workInstructions.queryType == 'routing' ) {
+            this.pnData = {};
+            if (routeCode) {
+                this.pnQueryRouteCode = routeCode;
+                this.pnData = pnData;
+            }
+            //this.partNumberFindFormComponent.showFindForm(false);
+        }
+    }
+
+    setWorkOrderApprovalStatus(status) {
+        this.domain.workInstructions.header.approvalStatus = status;
+        // if (status === "NEW") {
+        //     this.domain.planningApprovalType = "TEST";
+        // }
+        if (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0) {
+            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex].planApprovalStatus =  status;
+            this.domain.workInstructions.selectedWo.planApprovalStatus =  status;
+        }
+    }
+
+    isOperationStepOnHold(operationStep) {
+        let holdStepOrder = lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", null);
+        let holdStepOrderSub = lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", null);
+        return holdStepOrder != null &&
+            holdStepOrderSub != null &&
+            operationStep &&
+            (operationStep.stepOrder < holdStepOrder ||
+                (operationStep.stepOrder == holdStepOrder && operationStep.stepOrderSub < holdStepOrderSub)
+            );
+    }
+
+    hasChangeEventParent() {
+        return this.domain.workInstructions &&
+               this.domain.workInstructions.selectedWo &&
+               !this.isNullOrEmpty(this.domain.workInstructions.selectedWo.changeEventParentWorkOrder);
+    }
+
+    clearSpecificInstructionDomain () {
+        this.domain.workInstructions.recordEdited = false;
+        this.domain.workInstructions.specificInstructionsIndex = 0;
+        this.domain.workInstructions.specificInstructions = [];
+        this.domain.workInstructions.specificInstructionsHeader = {};
+        this.domain.workInstructions.specificInstructionsText = "";
+        this.domain.workInstructions.specificInstructionsHeaderText = "";
+    }
+
+    getSpecificInstructionList (selectedOpStep) {
+        if (selectedOpStep == null || this.objectIsEmpty(selectedOpStep)) {
+            return;
+        }
+        this.clearSpecificInstructionDomain();
+        let selectedRecord = this.domain.workInstructions.header;
+        let params = {
+            "businessUnit":     this.userData.businessUnit,
+            "operationCode":    selectedOpStep.operationCode,
+            "partNumber":       selectedRecord ? selectedRecord.partNumber : null,
+            "partRevision":     selectedRecord ? selectedRecord.partRevision : null,
+            "workOrder":        selectedRecord ? selectedRecord.workOrder : null,
+            "stepOrder":        selectedOpStep.stepOrder,
+            "stepOrderSub":     selectedOpStep.stepOrderSub,
+            "routeCode":        selectedRecord.routeCode,
+            "routeNumber":      selectedRecord.routingNumber,
+            'planNumber':       selectedOpStep ? selectedOpStep.planNumber : null,
+            'planRevision':     selectedOpStep ? selectedOpStep.planRevision : null,
+            'manageByRoute':    this.domain.workInstructions.queryType == 'routing' ? true : false,
+            'opcodeRevision':   selectedOpStep.opcodeRevision,
+            'goperationHistPk': selectedOpStep.goperationHistPk
+
+        };
+        this.dataService.getWorkInstructionList( params )
+            .then( data => {
+                $log.info( 'workInstruction: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    showModal( '#generalWorkInstructionWarningModal' );
+                } else {
+                    this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
+                    if (this.objectIsEmpty(this.domain.workInstructions.specificInstructionList)
+                        || this.domain.workInstructions.specificInstructionList.length == 0) {
+                        if (this.domain.workInstructions.queryType == 'routing') {
+                            params.routeCode = null;
+                            params.routeNumber = null;
+                            this.dataService.getWorkInstructionList(params).then(result => result.data)
+                                .then(data2 => {
+                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                                    if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
+                                        this.navigationToIpSpecificCriteriaTab();
+                                    } else {
+                                        this.navigateToSpecificInstructionTab();
+                                    }
+                                    // if (navigate) {
+                                    // }
+                                });
+                        } else {
+                            params.workOrder = selectedRecord ? selectedRecord.workOrder : null;
+                            params.routeCode = selectedRecord.templateRouteCodeUsed;
+                            params.routeNumber = selectedRecord.templateRouteNumberUsed;
+                            this.dataService.getWorkInstructionList(params).then(result => result.data)
+                                .then(data2 => {
+                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                                    if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
+                                        this.navigationToIpSpecificCriteriaTab();
+                                    } else {
+                                        this.navigateToSpecificInstructionTab();
+                                    }
+                                    // if (navigate) {
+                                    // }
+                                });
+                        }
+                    } else {
+                        this.domain.dispatchEvent("OP_STEP_CHANGED");
+                        if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
+                            this.navigationToIpSpecificCriteriaTab();
+                        } else {
+                            this.navigateToSpecificInstructionTab();
+                        }
+                        // if (navigate) {
+                        // }
+                    }
+                }
+            } );
+    }
+
+    navigationToIpSpecificCriteriaTab() {
+        if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
+            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist' );
+        } else if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
+            this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist');
+        }
+    }
+
+    navigateToSpecificInstructionTab () {
+        if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
+            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
+        } else if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
+            this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+        } else if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionlist")) {
+            if (this.domain.workInstructions.queryType == "routing") {
+                this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
+            } else {
+                this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+            }
+        }
+    }
+
+    handleUpdatedWorkOrders(updatedWorkOrderList) { // this function has also been passed to mass update directive
+        if (updatedWorkOrderList) {
+            updatedWorkOrderList.forEach(wo => {
+                let woInList = this.domain.workInstructions.workOrderList.find(r => r.workOrder == wo.workOrder);
+                this.updateWorkOrderData(woInList, wo);
+            });
+        }
+    }
+
+    updateWorkOrderData(targetWorkOrderObj, sourceWorkOrderObj) {
+        if (targetWorkOrderObj && sourceWorkOrderObj) {
+            let keysToUpdate = [ "holdStepOrder", "holdStepOrderSub", "routeRev", "workOrderRevision", "whoModifiedRouting", "dateModifiedRouting", "planApprovalStatus", "changeEventParentWorkOrder", "changeEventNum" ];
+            let nullAllowed = new Set([ "holdStepOrder", "holdStepOrderSub", "changeEventParentWorkOrder" ]);
+            keysToUpdate
+                .filter(key => sourceWorkOrderObj[key] != null || nullAllowed.has(key))
+                .forEach(key => targetWorkOrderObj[key] = sourceWorkOrderObj[key]);
+        }
+    }
+
+    
+    setWorkOrderMaxStepAndSubStep(opStepsList) {
+        this.domain.woMaxStepOrder = 0;
+        this.domain.woMaxStepOrderSub = 0;
+        if (opStepsList && opStepsList.length > 0) {
+            let tmpOpStepsList = lodash.cloneDeep(opStepsList);
+            tmpOpStepsList.sort((a, b) => {
+                if (a.stepOrder == b.stepOrder) {
+                    return a.stepOrderSub > b.stepOrderSub ? -1 : 1;
+                } else {
+                    return a.stepOrder > b.stepOrder ? -1 : 1;
+                }
+            });
+            let opStep = tmpOpStepsList.find(item => item.operationStatus != 'W' && item.operationStatus != 'A');
+            if (opStep) {
+                this.domain.woMaxStepOrder = opStep.stepOrder;
+                this.domain.woMaxStepOrderSub = opStep.stepOrderSub;
+            }
+        }
+    }
+
+    getWoStepRelation ( req ) {
+        let deferred = $.Deferred();
+        let params = {
+            "workOrder":    req.workOrder,
+            // "routeRev":     req.routeRev,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getWoOpStepRel( params )
+            .then( data => {
+                $log.info( 'operationList: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    showModal( '#generalWorkInstructionWarningModal' );
+                    deferred.reject(false);
+                } else {
+                    this.domain.workInstructions.opListGridData = data.data.woOpStepList;
+                    this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
+                    deferred.resolve(true);
+                }
+            } );
+        return deferred.promise;
+    }
+
+    getWorkOrderSpecificInstructionList(selectedRecord) {
+        this.clearSpecificInstructionDomain();
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "planNumber":   selectedRecord ? selectedRecord.planNumber : null,
+            "planRevision": selectedRecord ? selectedRecord.planRevision : null,
+            "workOrder":    selectedRecord ? selectedRecord.workOrder : null,
+        };
+        this.dataService.getWorkinstructionListForWorkOrder( params )
+            .then( data => {
+                $log.info( 'workInstruction: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    showModal( '#generalWorkInstructionWarningModal' );
+                } else {
+                    this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
+                }
+            } );
+    }
+
+    // loadUILayout(params : LoadLayoutRequestDTO){
+    //     super.loadUILayout(params);
+    // }   
+   
+}

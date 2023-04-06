@@ -19,6 +19,8 @@ import { downgradeComponent } from '@angular/upgrade/static';
 import { environment } from 'src/environments/environment';
 import { EncryptDecryptService } from './sharedTools/encryptdecrypt.service';
 import { isNullOrUndefined } from './utils/objectUtils';
+import grid from './components/grid/grid';
+import operationFindForm from './components/common/operationFindForm/operationFindForm';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -33,7 +35,7 @@ function ConfigureHttpProvider ( $httpProvider ) {
 }
 
 let appModule = angular.module( 'app', [
-    uiRouter, 'ngStorage', 'ui.bootstrap', 'ui.router.state.events', 'grid', 'operationfindform',
+    uiRouter, 'ngStorage', 'ui.bootstrap', 'ui.router.state.events', grid.name, operationFindForm.name,
     assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,

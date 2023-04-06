@@ -27,6 +27,7 @@ import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceP
 import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
 import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
+import { ValueChangedEvent } from 'devextreme/ui/check_box';
 import { Enums } from './common/enums-angular';
 import { AppDomain } from '../app.domain';
 import { AngularDataService } from '../common/dataservice/angularDataService.service';
@@ -749,8 +750,55 @@ class BaseComponentController {
         return keyValuePair;
     }
 
-    cleanHelpTimer(timer) {
-        clearTimeout(timer);
+    cleanHelpTimer(timer?: any) {
+        // clearTimeout(timer);
+        /**
+         * this function was added here under TWJ-7891
+         * the original definition was in components.controller.js
+         * we are currently not sure where the "timer" is actually being initialized
+         * commented the function call to avoid unwanted behavior
+         */
+    }
+    openHelpInfo(helpId?: string, self_?: any) {
+        /**
+         * this function was originally defined in component.controller.js
+         * but has been commented out three years ago.
+         * currently we are not sure about its required functionality
+         */
+    }
+    /**
+     * Following function handles the DX-Check-Box events
+     * and toggles to the appropriate value/state.
+     ** this function was previously defined in component.controller.js
+     * @param {*} e - value changed event
+     */
+    checkBoxToggled(e: any) { //ValueChangedEvent
+        $log.info(e);
+        if (e.value == undefined || !e.event) {
+            /**
+             * Return - in this case, else we get into a loop
+             *  and go out of stack.
+             */
+            return;
+        }
+        if (e.previousValue) {
+            /** Handles the case when the previous value is true */
+            ($("#" + e.element.context.id) as any).dxCheckBox({
+                "value": false
+            });
+        } else {
+            if (e.previousValue === false) {
+                /** Handles the case when the previous value is defined and is false */
+                ($("#" + e.element.context.id) as any).dxCheckBox({
+                    "value": undefined
+                });
+            } else {
+                /** Handles the case when the previous value is undefined */
+                ($("#" + e.element.context.id) as any).dxCheckBox({
+                    "value": true
+                });
+            }
+        }
     }
 
     performActionFromBarcode(id, isClickable) {

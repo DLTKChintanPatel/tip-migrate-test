@@ -1714,6 +1714,9 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   TEST_STATION_AUDIT_TRAIL_GENERIC_NAME = 'testStationAuditTrailGenericName',
   GT_TOOL_USAGE_LIST_GRID_CONTAINER = 'gtToolUsageListGridContainer',
   GT_TOOL_USAGE_LIST_GENERIC_NAME = 'gtToolUsageListGridGenericName',
+   
+  DATAMANAGER_GRID_GENERIC_NAME = 'datamanagergrid',
+  CHARTWIZARD_GRID_GENERIC_NAME = 'chartwizardgrid',
 
   // Supplier Category
   SUPPLIER_CATEGORY_LIST_GRID_CONTAINER = 'supplierCategoryListGridContainer',

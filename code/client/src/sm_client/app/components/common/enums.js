@@ -1178,9 +1178,13 @@ class Enums {
         this.GT_OUT_TO_CUSTOMER_TREE_LIST_CONTAINER = "gtOutToCustomerTreeListContainer";
 
         this.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoWorkInstructionGridContainer";
+        this.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_GENERIC_NAME = "massUpdateWoWorkInstructionGridGenericName";
         this.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateWoOperationStepsWorkInstructionGridContainer";
+        this.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_GENERIC_NAME = "massUpdateWoOperationStepsWorkInstructionGridGenericName";
         this.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateRouteWorkInstructionGridContainer";
+        this.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_GENERIC_NAME = "massUpdateRouteWorkInstructionGenericName";
         this.MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER = "massUpdateRouteOperationStepsWorkInstructionGridContainer";
+        this.MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GENERIC_NAME = "massUpdateRouteOperationStepsWorkInstructionGenericName";
         this.IM_SETUP_REVISION_HISTORY_GRID_CONTAINER = "imSetupRevisionHistoryGridContainer";
         this.IM_SETUP_REVISION_HISTORY_GENERIC_NAME = "imSetupRevisionHistoryGenericName";
         this.VALIDATION_TYPE = {
@@ -1436,6 +1440,7 @@ class Enums {
         this.SFE_BATCH_PARTIAL_COMPLETION_GRID_GENERIC_NAME = "sfeBatchPartialCompletionGridGenericName";
 
         this.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_CONTAINER = "selectCopyStepsForWoCopyGridContainer";
+        this.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_GENERIC_NAME = "selectCopyStepsForWoCopyGridGenericName"
 
         //Receiving Inspection Select Completed Source Inspection
         this.RI_SELECT_SI_LIST_GRID_CONTAINER = "riSelectSIListGridContainer";

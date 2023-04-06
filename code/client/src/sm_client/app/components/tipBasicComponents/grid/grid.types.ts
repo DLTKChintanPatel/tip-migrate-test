@@ -27,6 +27,7 @@ export type EditingConfig = {
     allowDeleting?: DxoEditingComponent["allowDeleting"]
     selectTextOnEditStart?: DxoEditingComponent["selectTextOnEditStart"]
     startEditAction?: DxoEditingComponent["startEditAction"]
+    texts?: DxoEditingComponent["texts"]
 }
 
 export type ExportConfig = {
@@ -44,6 +45,7 @@ export type GroupPanelConfig = {
     visible?: DxoGroupPanelComponent["visible"]
 }
 export type FilterRowConfig = {
+    applyFilter?: DxoFilterRowComponent["applyFilter"]
     visible?: DxoFilterRowComponent["visible"]
 }
 export type HeaderFilterConfig = {
