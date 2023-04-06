@@ -13,12 +13,14 @@ import { LicenseVerificationComponent } from "./global/licenseVerification.compo
 import { ClockONOFFhandlerComponent } from "./sfe/clockONOFFhandler.component";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
+import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
 
 @NgModule({
     imports: [
         BrowserModule,
         FormsModule,
-        CommonModule
+        CommonModule,
+        NgMultiSelectDropDownModule,
     ],
     declarations: [
         ChangeLanguageComponent,
