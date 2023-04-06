@@ -202,7 +202,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
             "isNew":        this.domain.newRecord,
             "useHistory":   this.useHistory
         };
-        if (params.caTypeRecord.type && params.caTypeRecord.type != '') { // need to work
+        if (params.caTypeRecord.type && params.caTypeRecord.type != '') {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.caTypeService.updateSaveCaTypeRecord(params).subscribe(data => {
                     if (data?.message == "DUPLICATE_CA_TYPE_USE_HISTORY") {

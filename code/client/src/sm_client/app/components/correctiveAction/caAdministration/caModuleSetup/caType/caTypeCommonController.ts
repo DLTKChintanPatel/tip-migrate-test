@@ -342,7 +342,7 @@ class CaTypeCommonController extends BaseComponentController {
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
-                        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => { // need to work
+                        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
                             this.uiRouter.stateService.go(goingToState, goingToStateParams);
                         });

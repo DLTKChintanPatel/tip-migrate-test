@@ -30,7 +30,7 @@ import { environment } from 'src/environments/environment';
 import { map } from 'rxjs/operators';
 import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
 
-let context: AppComponent;
+ let context1: AppComponent;
 @Component({
     selector: 'app',
     templateUrl: './app.html',
@@ -138,6 +138,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     workOrderData: any;
     MRUData: any;
     dropdownSettings: IDropdownSettings;
+    context: AppComponent = this;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
@@ -216,7 +217,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.domain = appDomain;
-        context = this;
+        // context = this;
+        this.context = this;
+        context1 = this;
         restService.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
         restService.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
     }
@@ -6773,7 +6776,8 @@ export default class AppComponent extends BaseComponentController implements OnI
 
 // Exported to used from transfer module
 export function getSFEMenuList(parentScope) {
-    context.userData = parentScope.userData;
-    return context.getShopFloorExecution(parentScope.vari[0]);
+    context1.userData = parentScope.userData;
+    context1.userData = parentScope.userData;
+    return context1.getShopFloorExecution(parentScope.vari[0]);
 }
 

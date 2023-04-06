@@ -11,8 +11,8 @@ import { NewUserDetectAndLogoutComponent } from "./admin/newUserDetectAndLogout.
 import { WarningMessageComponent } from "./global/warningMessage.component";
 import { LicenseVerificationComponent } from "./global/licenseVerification.component";
 import { ClockONOFFhandlerComponent } from "./sfe/clockONOFFhandler.component";
-import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
+import { FormsModule } from "@angular/forms";
 import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
 
 @NgModule({
