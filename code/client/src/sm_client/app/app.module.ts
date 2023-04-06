@@ -1,8 +1,8 @@
 import {BrowserModule} from '@angular/platform-browser';
 import {NgModule} from '@angular/core';
 import { FormsModule } from "@angular/forms";
-import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
-import {UpgradeModule} from '@angular/upgrade/static';
+// import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
+// import {UpgradeModule} from '@angular/upgrade/static';
 import { ComponentModule } from './components/components.module';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
@@ -20,15 +20,15 @@ import { OperationFindFormModule } from './components/common/findFormAngular/ope
 import { TipDownloadFileModule } from './components/tipBasicComponents/tip-download-file/tip-download-file.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { appState } from './app.state';
-import { commonAJSProviders } from './common/ajs-upgraded-providers';
 import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.module';
+import { TipMenuItemComponentsModule } from './common/html/TipMenuItemComponents.module';
 
 @NgModule({
   imports: [
     BrowserModule,
     HttpClientModule,
-    UpgradeModule,
-    UIRouterUpgradeModule,
+    // UpgradeModule,
+    // UIRouterUpgradeModule,
     CommonModule,
     FormsModule,
     ComponentModule,
@@ -42,6 +42,7 @@ import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClock
     TipDownloadFileModule,
     DxLoadPanelModule,
     DxHtmlEditorModule,
+    TipMenuItemComponentsModule,
     ModalModule.forRoot(),
     UIRouterModule.forRoot({ states: [ appState ]})
   ],
@@ -54,12 +55,12 @@ import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClock
 
 export class AppNgModule {
 
-    constructor(private upgrade: UpgradeModule) {
-      setTheme("bs3");
-    }
+    // constructor(private upgrade: UpgradeModule) {
+    //   setTheme("bs3");
+    // }
 
-    public ngDoBootstrap() {
-        this.upgrade.bootstrap(document.body, ['app'], {strictDi: false});
-    }
+    // public ngDoBootstrap() {
+    //     this.upgrade.bootstrap(document.body, ['app'], {strictDi: false});
+    // }
 }
 

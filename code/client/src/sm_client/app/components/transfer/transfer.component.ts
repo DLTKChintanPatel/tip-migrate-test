@@ -18,6 +18,9 @@ import { isNullOrUndefined } from '../../utils/objectUtils';
 import { getSFEMenuList } from '../../app.component';
 import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
 import { ChIdentification } from '../../common/dataservice/domain/chIdentification.model';
+import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { InfoDrilldownRequestDTO } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { INFO_DRILLDOWN_TYPE } from '../common/enums-angular';
 
 
 @Component({
@@ -44,6 +47,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 	error: string;
 	loginId: string;
 	password: string;
+	successMessage: string;
 	newpassword: string;
 	confirmpassword: string;
 	drawRedBorder: boolean;
@@ -56,6 +60,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 	frcPasswordChange: boolean;
 
 	@ViewChild("skillLevelResultsAttachment") skillLevelResultsAttachment: TipAttachmentBarComponent;
+	@ViewChild(TipInfoDrilldownComponent) infoDrillDown: TipInfoDrilldownComponent;
 
     constructor(public ncApprovalsService: NcApprovalsService, public uiRouter: UIRouter, public domain: TransferDomain, 
 		public tipSharedService: TipSharedService) {
@@ -1293,5 +1298,14 @@ export class TransferComponent extends BaseComponentController implements OnInit
             sfeLoadUrl = this.getSFEUrlFromSFEMenuItem(menuItem);
         }
         return sfeLoadUrl;
+    }
+
+    viewInfoDrilldown(value: string, caption: string, drilldownType: string): void {
+        let params: InfoDrilldownRequestDTO = {
+            drilldownType: INFO_DRILLDOWN_TYPE[drilldownType],
+            drilldownValue: value,
+            businessUnit: this.userData.businessUnit
+        }
+        this.infoDrillDown.showInfoDrilldown(caption, params);
     }
 }
