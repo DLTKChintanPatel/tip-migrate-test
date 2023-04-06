@@ -20,7 +20,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
   })
 export class MassUpdateWorkOrderController implements AfterViewInit {
 
-    dataService: any;
+    angularDataService: any;
     userData: any;
     enums: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -58,9 +58,9 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
 
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        this.dataService = angularDataService.dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.enums = new Enums();
         this.messageDialogBoxService = messageDialogBoxService;
         this.upperGridContainer = this.enums.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER;
@@ -71,10 +71,10 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     }
 
     ngAfterViewInit(): void {
-        this.lowerGridHelper = new GridHelper(this.dataService, this.lowerGridContainer, this.lowerGridGenericName,
+        this.lowerGridHelper = new GridHelper(this.angularDataService, this.lowerGridContainer, this.lowerGridGenericName,
             this.lowerGridComponent.getGridInstance());
 
-        this.upperGridHelper = new GridHelper(this.dataService, this.upperGridContainer, this.upperGridGenericName,
+        this.upperGridHelper = new GridHelper(this.angularDataService, this.upperGridContainer, this.upperGridGenericName,
                 this.upperGridComponent.getGridInstance());
     };
 
@@ -96,7 +96,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             };
         }
 
-        this.dataService.getSFEInstructionData(request).then(result => result.data)
+        this.angularDataService.getSFEInstructionData(request).then(result => result.data)
             .then(data => {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -249,7 +249,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "operationCode": this.specificInstruction.operationCode,
             };
         }
-        return this.dataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).then(result => result.data)
+        return this.angularDataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).then(result => result.data)
             .then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -296,7 +296,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "businessUnit":             this.userData.businessUnit,
                 "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
             };
-            this.dataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
+            this.angularDataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -367,7 +367,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                     "mtsn":         mtsn,
                     "businessUnit": businessUnit
                 };
-                this.dataService.getMemo(params).then(result => result.data)
+                this.angularDataService.getMemo(params).then(result => result.data)
                     .then(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -671,7 +671,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "businessUnit":        this.userData.businessUnit
             };
         }
-        this.dataService.massUpdateWorkInstructionForWorkOrder(params).then(result => result.data)
+        this.angularDataService.massUpdateWorkInstructionForWorkOrder(params).then(result => result.data)
             .then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

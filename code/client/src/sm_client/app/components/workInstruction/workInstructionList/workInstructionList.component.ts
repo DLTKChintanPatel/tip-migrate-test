@@ -15,6 +15,7 @@ import { RoutingListDTO } from "../../../common/dataservice/dto/routingListDTO.m
 import { WorkOrderQueryResult } from "../../../common/dataservice/dto/workOrderQueryResult.model"
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import angular from 'angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 
 
 
@@ -59,17 +60,17 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
 
     ngAfterViewInit(): void {
 
-        this.woListGridHelper = new GridHelper(this.tipSharedService.dataService, this.woListGridContainer, this.woListGridGenericName,
+        this.woListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woListGridContainer, this.woListGridGenericName,
                                  this.woListGridComponent.getGridInstance());
         
-        this.routeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.routeListGridContainer, this.routeListGridGenericName,
+        this.routeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.routeListGridContainer, this.routeListGridGenericName,
                                 this.routeListGridComponent.getGridInstance());
         if ( this.vari ) { 
             this.woListGridConfig = this.getWoListGridConfig(this);
             this.routeListGridConfig = this.getRouteListGridConfig(this);
          } else {   
              this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                 this.vari = this.dataService.returnLanguage();
+                 this.vari = this.angularDataService.returnLanguage();
                  this.woListGridConfig = this.getWoListGridConfig(this);
                  this.routeListGridConfig = this.getRouteListGridConfig(this);
              })
@@ -87,15 +88,15 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         }
         //this.clickTimer = null;
         this.routeListGridData = [];
-        this.routeListGridContainer = this.enums.SFE_WORK_INST_ROUTE_GRID_CONTAINER;
-        this.routeListGridGenericName = this.enums.SFE_WORK_INST_ROUTE_GRID_GENERIC_NAME;
+        this.routeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_INST_ROUTE_GRID_CONTAINER;
+        this.routeListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_INST_ROUTE_GRID_GENERIC_NAME;
         if (this.domain.workInstructions.routingList) {
             this.routeListGridData = this.domain.workInstructions.routingList;
         }
 
         this.woListGridData = [];
-        this.woListGridContainer = this.enums.SFE_WORK_INST_WO_GRID_CONTAINER;
-        this.woListGridGenericName = this.enums.SFE_WORK_INST_WO_GRID_GENERIC_NAME;
+        this.woListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_INST_WO_GRID_CONTAINER;
+        this.woListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_INST_WO_GRID_GENERIC_NAME;
         if ( this.domain.workInstructions.workOrderList) {
             this.woListGridData = this.domain.workInstructions.workOrderList;
         }
@@ -807,7 +808,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             "routeCode":    routeCode ? ( routeCode ).toUpperCase() : routeCode,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getPartNumberList( params ).then( data =>{
+        this.angularDataService.getPartNumberList( params ).then( data =>{
             if ( data.data.message ) {
                 this.warningMessage = data.data.message;
                 showModal( '#generalWorkInstructionListWarningModal' );

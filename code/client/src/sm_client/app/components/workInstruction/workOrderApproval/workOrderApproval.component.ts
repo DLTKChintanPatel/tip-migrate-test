@@ -58,7 +58,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
                 "workOrder":    this.domain.workInstructions.selectedWo.workOrder
             };
 
-            this.dataService.getWOQueryResult( params ).then( data => {
+            this.angularDataService.getWOQueryResult( params ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = this.getVariMessage( data.data.message );
                     showModal( '#generalWorkInstructionQueryWarningModal' );

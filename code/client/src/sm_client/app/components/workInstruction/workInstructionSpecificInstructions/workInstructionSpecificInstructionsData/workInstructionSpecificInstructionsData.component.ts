@@ -7,7 +7,7 @@ import { openOperationUpdateForm } from '../../../common/operationUpdateForm/ope
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
 import { WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
@@ -24,6 +24,7 @@ import { AssetFamilyFindFormComponent } from '../../../common/findFormAngular/as
 import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 
 
 @Component({
@@ -97,10 +98,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     @ViewChild('recordAssetGroupsGridComponent') recordAssetGroupsGridComponent: GridComponent;
     @ViewChild('summernoteElementRef') summernoteElementRef:ElementRef;
 
-    constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, dataService : DataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, ) {
-        super( 'WorkInstructionSpecificInstructionsData', dataService, uiRouter, workInstructionDomain, tipSharedService);
+    constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, ) {
+        super( 'WorkInstructionSpecificInstructionsData', angularDataService, uiRouter, workInstructionDomain, tipSharedService);
         this.domain = workInstructionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         if ( !this.vari ) {
             this.initLanguage( );
         }
@@ -222,7 +223,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         // } );
         //$("#workInstructionSpecificInstructions").addClass("active");
 
-        this.recordAssetGroupsGridContainer = this.enums.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
+        this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
         this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
     }
 
@@ -235,8 +236,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     ngAfterViewInit(): void{
-        this.specificInstructionAuditListHelper = new GridHelper(this.dataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
-        this.opCodeCustomDataCalcGridHelper = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
+        this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
+        this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
         this.initializeCustomVariable();
     }
 
@@ -442,7 +443,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "timeLapseEventData": operationTimeLapseDataList
         };
 
-        return this.dataService.saveOperationTimeLapseData(params).then(data => {
+        return this.angularDataService.saveOperationTimeLapseData(params).then(data => {
             $log.info('routingList: ', data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
@@ -461,7 +462,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
                     "operationRecord":       operationRecord
                 };
-                this.dataService.updateRouteCodeTemplateList( params ).then( data =>{
+                this.angularDataService.updateRouteCodeTemplateList( params ).then( data =>{
                     if ( data.data.message ) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -509,7 +510,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             $log.info("params: ", params);
-            this.dataService.getAllCustomElements(params).then(data => {
+            this.angularDataService.getAllCustomElements(params).then(data => {
                 data = data.data;
                 $log.info("getAllCustomElements: ", data);
                 let message = data.message;
@@ -767,7 +768,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "businessUnit": this.userData.businessUnit,
         };
 
-        return this.dataService.findCustomElement(params).then(data =>{
+        return this.angularDataService.findCustomElement(params).then(data =>{
             let dataSegmentListGridData = [];
             if (data.data.message) {
                 this.warningMessage = data.data.message;
@@ -787,7 +788,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "planRevision":  this.domain.workInstructions.specificInstructionsHeader.planRevision
         };
 
-        return this.dataService.getSpecInstOperationInfo(params).then(data => {
+        return this.angularDataService.getSpecInstOperationInfo(params).then(data => {
             $log.info('routingList: ', data);
             let temp = [];
             if (data.data.message) {
@@ -904,7 +905,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "businessUnit": this.userData.businessUnit
         };
 
-        return this.dataService.getOperationTimeLapseData(params).then(data => {
+        return this.angularDataService.getOperationTimeLapseData(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 showModal('#generalRoutingOpWarningModal');
@@ -916,8 +917,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     prepareTimeLapseGridConfig(timeLapseEvent) {
         this.originalTimeLapseEvents.push( angular.copy(timeLapseEvent) );
-        timeLapseEvent.timeLapseEventListGridConainer = this.enums.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
-        timeLapseEvent.timeLapseEventListGenericName = this.enums.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
+        timeLapseEvent.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
+        timeLapseEvent.timeLapseEventListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
         timeLapseEvent.timeLapseEventListGridConfig = this.getTimeLapseEventListGridConfig(timeLapseEvent);
     }
 
@@ -1193,7 +1194,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "screenName":        "specificInstructions",
             "businessUnit":      this.userData.businessUnit
         };
-        this.dataService.updateRecordsToElementsRelation( params ).then( data => {
+        this.angularDataService.updateRecordsToElementsRelation( params ).then( data => {
             data = data.data;
             let message = data.message;
             if ( message ) {
@@ -1287,8 +1288,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     openAuditTrailModal () {
         if (this.domain.workInstructions.specificInstructions.specInstSn && this.domain.workInstructions.specificInstructions.specInstSn > 0 ) {
             let self = this;
-            this.specificInstructionAuditTrailListGridContainer = this.enums.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER;
-            this.specificInstructionAuditTrailListGenericName = this.enums.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME;
+            this.specificInstructionAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER;
+            this.specificInstructionAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME;
             this.specificInstructionAuditTrailListGridData = [];
             this.specificInstructionAuditTrailListGridCanEdit = false;
             this.specificInstructionAuditTrailSelectedRecord = {};
@@ -1306,7 +1307,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "specInstSn":         this.domain.workInstructions.specificInstructions.specInstSn,
                 "includeAllRevision": true
             };
-            this.dataService.getSpecificInstructionQueryResult( params ).then( data =>{
+            this.angularDataService.getSpecificInstructionQueryResult( params ).then( data =>{
                 if ( data.data.message ) {
                     self.warningMessage = data.data.message;
                     showModal( "#specificInstructionAuditTrailWarningModal" );
@@ -1404,7 +1405,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "screenName": "specificInstructions"
             };
             if (params.moduleFk > 0 && params.moduleRev > 0) {
-                this.dataService.getAllCustomElements(params).then(data=> {
+                this.angularDataService.getAllCustomElements(params).then(data=> {
                     data = data.data;
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -1482,7 +1483,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     this.userData.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
-                this.dataService.getMemoText( specificInstrucionRequestDto )
+                this.angularDataService.getMemoText( specificInstrucionRequestDto )
                     .then( data => {
                         let numberPattern = /id="\d+"/g;
                         let ids = data.data.text.match(numberPattern) || [];
@@ -1895,7 +1896,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         } else if (this.segmentRecord.assetInputType === 'assetFamily') {
             params.assetFamily = assetValue;
         }
-        this.dataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
+        this.angularDataService.validateAssetNumberOrFamily(params).then(result => result.data).then(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -83,8 +83,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         if (this.displaySpecInstDetail == null) {
             this.displaySpecInstDetail = false;
         }
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.initializeStateVariables();
     }
 
@@ -188,7 +188,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             };
 
             if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.dataService.getMemo(memoTextReqDto)
+                return this.angularDataService.getMemo(memoTextReqDto)
                     .then(data => {
                         if (data && !this.isNullOrEmpty(data.data.memoHtml)) {
                             this.domain.workInstructions.recordEdited = false;
@@ -270,7 +270,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             };
             if (params.requestDTOs && params.requestDTOs.length > 0) {
                 $log.info("params: ", params);
-                this.dataService.getAllCustomElementsInBatch(params).then(data => {
+                this.angularDataService.getAllCustomElementsInBatch(params).then(data => {
                     data = data.data;
                     $log.info("getAllCustomElements: ", data);
                     let message = data.message;
@@ -399,10 +399,10 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             this.domain.workInstructions.specificInstructionsHeader.whoModified = this.userData.loginId;
 
             if (this.domain.workInstructions.specificInstructionsHeader.workOrder) {
-                this.dataService.addMRUEntry('workOrderMRU', this.domain.workInstructions.specificInstructionsHeader.workOrder);
+                this.angularDataService.addMRUEntry('workOrderMRU', this.domain.workInstructions.specificInstructionsHeader.workOrder);
             }
             if (this.domain.workInstructions.specificInstructionsHeader.partNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.domain.workInstructions.specificInstructionsHeader.partNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.domain.workInstructions.specificInstructionsHeader.partNumber);
             }
 
             let params = {
@@ -414,7 +414,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                 "visibleAttachmentGrpList":            this.domain.visibleAttachmentGrpList,
             };
 
-            this.dataService.saveOrUpdateSpecificInstructionData(params)
+            this.angularDataService.saveOrUpdateSpecificInstructionData(params)
                 .then(data => {
                     $log.info('workInstructionSave: ', data);
                     if (data.data.message) {
@@ -511,7 +511,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         let params = {
             "specInstructions": this.domain.workInstructions.specificInstructions,
         };
-        this.dataService.deletespecificinstructiondata(params)
+        this.angularDataService.deletespecificinstructiondata(params)
             .then(data => {
                 $log.info('workInstructiondelete: ', data);
                 if (data.data.message) {
@@ -597,7 +597,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             "skipSpecificRouting":  true,
         };
         params.workOrderRecord.workOrderRevision = -1;
-        this.dataService.saveOrUpdateWorkOrderData(params)
+        this.angularDataService.saveOrUpdateWorkOrderData(params)
             .then(data => {
                 if (data.data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -661,7 +661,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                 "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getWorkOrder(params).then(data => {
+            this.angularDataService.getWorkOrder(params).then(data => {
                 if (data.data.workOrder) {
                     this.postWorkOrderUpdate(data.data.workOrder);
                 }
@@ -736,7 +736,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                         "mtsn":         instruction.specInstMtsn,
                         "businessUnit": instruction.businessUnit
                     };
-                    let newPromise: any = this.dataService.getMemo(memoTextReqDto).then(result => result.data)
+                    let newPromise: any = this.angularDataService.getMemo(memoTextReqDto).then(result => result.data)
                         .then(data => {
                             if (data.memoHtml) {
                                 return this.domain.workInstructions.queryType == 'routing' ?
