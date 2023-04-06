@@ -1,4 +1,4 @@
-export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
+export function makeModalResizableAndDraggable(selector: any) {
     ($(selector).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
     ($(selector).find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
     $(selector).on('show.bs.modal', function () {
@@ -13,11 +13,11 @@ export function makeAllTipUsedModalResizableAndDraggable() {
     tipUsedModalSelected.forEach(makeModalResizableAndDraggable)
 }
 
-export function showModal(selector: string | HTMLElement) {
+export function showModal(selector: any) {
     ($(selector) as any).modal('show')
 }
 
-export function hideModal(selector: string | HTMLElement) {
+export function hideModal(selector: any) {
     ($(selector) as any).modal('hide')
 }
 
