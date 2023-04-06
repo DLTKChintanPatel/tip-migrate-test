@@ -6,6 +6,8 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { RoutingDataRequestDTO } from '../../common/dataservice/dto/routingDataRequestDTO.model';
+import { WoOpStepRelRequestDTO } from '../../common/dataservice/dto/woOpStepRelRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'
@@ -335,6 +337,24 @@ export class workInstructionService {
     getPartNumberList(params) {
         return this.angularDataService.getPartNumberList(params).pipe(
             map(response => response)
+        );
+    }
+
+    getRoutingStepRelation(params: RoutingDataRequestDTO) {
+        return this.angularDataService.getRoutingStepRelation(params).pipe(
+            map(res => res.body)
+        );
+    }
+
+    getWoOpStepRel(params: WoOpStepRelRequestDTO) {
+        return this.angularDataService.getWoOpStepRel(params).pipe(
+            map(res => res.body)
+        );
+    }
+
+    getWorkInstructionList(params: any) {
+        return this.angularDataService.getWorkInstructionList(params).pipe(
+            map(res => res.body)
         );
     }
 }

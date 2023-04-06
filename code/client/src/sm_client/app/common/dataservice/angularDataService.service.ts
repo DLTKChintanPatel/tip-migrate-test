@@ -2877,6 +2877,7 @@ import { AssociatedSubTierListRequestDTO } from './dto/associatedSubTierListRequ
 import { AssociatedSubTierListResponseDTO } from './dto/associatedSubTierListResponseDTO.model';
 import { ValidateGVendorsRequestDTO } from './dto/validateGVendorsRequestDTO.model';
 import { ValidateGVendorsResponseDTO } from './dto/validateGVendorsResponseDTO.model';
+import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -13220,6 +13221,48 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<GridConfigUpdateResponseDTO>('updateGridLayout', params, true).pipe(
             map(response => response.body)
         );
+    }
+
+    deactivateDataSet(params: DashboardQueryDTO) {
+        return this.doPut<boolean>("dashboard/deleteQuery", params).pipe(
+            map(response => response.body)
+        );
+    }
+
+    getRoutingStepRelation(params: RoutingDataRequestDTO) {
+        return this.doPut<RoutingStepRelationResponseDTO>('getRoutingStepRelation', params);
+    }
+
+    getWorkInstructionList(params: any) {
+        return this.doPut<any>('getWorkInstructionList', params);
+    }
+
+    getWorkinstructionListForWorkOrder(params: any) {
+        return this.doPut<any>("getWorkinstructionListForWorkOrder", params);
+    }
+
+    cancelChangeEvent(params: any) {
+        return this.doPut<any>("gd/cancelChangeEvent", params);
+    }
+
+    workInstChangeEvent(params: any) {
+        return this.doPut<any>('workInstChangeEvent', params);
+    }
+
+    workInstCancelEvent(params: any) {
+        return this.doPut<any>('workInstCancelEvent', params);
+    }
+    
+    getWorkInstructionChangeEvents(params: any) {
+        return this.doPut<any>('wo/workInstChangeEvents', params);
+    }
+
+    workOrderPlanApprovalUpdate(params: any) {
+        return this.doPut<any>('workOrderPlanApprovalUpdate', params);
+    }
+
+    updateWorkOrderHoldStep(params: any) {
+        return this.doPut<any>('wo/updateWorkOrderHoldStep', params);
     }
 }
 
