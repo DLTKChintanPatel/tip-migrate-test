@@ -1069,7 +1069,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             super.unlockRecord(this.domain.gtSelectRow.gtsn);
                         }
                     }
-                    resolve("");
+                    Promise.resolve("");
                     
                 } );
             }
@@ -1327,7 +1327,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     }
                 } );
             }
-        // });
+        });
     }
 
     insertCriteriaCancel () {
