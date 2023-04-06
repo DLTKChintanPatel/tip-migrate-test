@@ -8,6 +8,7 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
 import { CaTypeHist } from '../../../../../common/dataservice/domain/caTypeHist.model';
 import { CaType } from '../../../../../common/dataservice/domain/caType.model';
 import DataSource from 'devextreme/data/data_source';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export type CaTypeDomainEventTypes = 
     'CA_TYPE_RECORD_CHANGED' |
@@ -46,7 +47,7 @@ export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any>
     showHistory: boolean;
     mapSource: any;
     timeOfDayWarn: boolean;
-    allAttachmentBarSettings: any[];
+    allAttachmentBarSettings: TipAttachmentBarComponent[];
     businessUnit: string;
     gridSettings: any;
     dataGrid: any;
