@@ -281,18 +281,18 @@ export class SpecificInstructionComponent extends BaseComponentController implem
     }
 
     saveData() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
           this.domain.dispatchEvent("SAVE_DATA");
-        });
+        // });
     }
 
     cancelData() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             if (this.isInMfgPlanSpecificInstruction()) {
                 this.displayDetail = false;
             }
             this.domain.dispatchEvent("CANCEL_CHANGES");
-        });
+        // });
     }
 
     openPartNumber() {

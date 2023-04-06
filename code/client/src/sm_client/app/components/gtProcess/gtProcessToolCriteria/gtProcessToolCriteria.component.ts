@@ -8,7 +8,7 @@ import { GtProcessToolCriteriaService } from './gtProcessToolCriteria.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { saveAttachmentBars} from '../../attachmentBar/attachmentBar';
+// import { saveAttachmentBars} from '../../attachmentBar/attachmentBar';
 import $log from 'hlog';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
@@ -42,7 +42,7 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
-import { map } from 'rxjs/operators';
+import { first, map } from 'rxjs/operators';
 
 @Component({
 	selector: 'gt-process-query',
@@ -1012,7 +1012,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     saveCritRows ( ) {
-        return saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        //! TODO - Migrate AttachmentBar
+        // return saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        return new Promise(resolve => {
+
             let saveToolCriteriaRowRequestDTO = {
                 "assetNumber":  this.domain.gtSelectRow.toolNum,
                 "businessUnit": this.domain.gtSelectRow.businessUnit,
@@ -1053,7 +1056,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 let message = this.vari[0].PLEASE_ENTER_ACTION;
                 this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
             } else {
-                return this.gtProcessService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO ).subscribe( data =>{
+                return firstValueFrom(this.gtProcessService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO )).then( data =>{
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1070,8 +1073,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             super.unlockRecord(this.domain.gtSelectRow.gtsn);
                         }
                     }
+                    resolve("");
+                    
                 } );
             }
+        // });
         });
     }
 
@@ -1210,7 +1216,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     insertCriteriaDone () {
-        saveAttachmentBars([ this.instructionEditAttachSettings ]).then(() => {
+        //! TODO - Migrate AttachmentBar
+        // saveAttachmentBars([ this.instructionEditAttachSettings ]).then(() => {
             if ( this.insertCriteriaObj.commonCriteria) {
                 let params = {
                     "critCode":         this.insertCriteriaObj.commonCriteria,
@@ -1325,7 +1332,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     }
                 } );
             }
-        });
+        // });
     }
 
     insertCriteriaCancel () {

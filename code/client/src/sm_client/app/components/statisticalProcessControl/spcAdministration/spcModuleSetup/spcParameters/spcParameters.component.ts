@@ -4,7 +4,7 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {SpcParametersService} from './spcParameters.service';
 import {SpcParametersDomain} from './spcParameters.domain';
 import {SpcParametersCommonController} from "./spcParametersCommon.controller";
-import {cancelAttachmentBars, saveAttachmentBars} from "../../../../attachmentBar/attachmentBar";
+// import {cancelAttachmentBars, saveAttachmentBars} from "../../../../attachmentBar/attachmentBar";
 import lodash from "lodash";
 import {SpcSetupSaveRequestDTO} from "../../../../../common/dataservice/dto/spcSetupSaveRequestDTO.model";
 
@@ -132,10 +132,11 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        //! TODO - Migrate AttachmentBar
+        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.clearFlags();
             this.domain.dispatchEvent('SPC_PARAMETERS_RECORD_CHANGED');
-        });
+        // });
     }
 
     clearFlags() {
@@ -144,7 +145,8 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     }
 
     saveChanges() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        //! TODO - Migrate AttachmentBar
+        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             let params: SpcSetupSaveRequestDTO = {
                 "spcSetup": this.domain.currentSelectedRecord,
                 "businessUnit": this.userData.businessUnit
@@ -164,7 +166,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
                     }
                 }
             });
-        });
+        // });
     }
 
 }
