@@ -8035,7 +8035,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             hideModal("#recordTraceabilityModal");
             this.setFocusToBarcodeInput("barCodeInput");
             if (this.domain.tcLowerLevelDataChanged) {
-                this.tipSharedService.rootScope.broadCast('GET_TC_LOWER_LEVEL_LIST');
+                this.tipSharedService.appDomain.dispatchEvent('GET_TC_LOWER_LEVEL_LIST');
             }
             this.tcLowerLevelList = [];
             this.tcOldLowerLevelList = [];

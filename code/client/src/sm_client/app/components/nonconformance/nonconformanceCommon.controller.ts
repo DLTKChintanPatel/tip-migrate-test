@@ -1898,7 +1898,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     loadWoOperationsListIfWorkFlowUpdatedFromSFE(): void {
         this.ncWorkflowUpdated = false;
-        this.tipSharedService.rootScope.$broadCast("UPDATE_STEP_NC_STATUS");
+        this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
     }
 
     setCustomElementsReadOnlyLogic(isReadOnly: boolean): void {

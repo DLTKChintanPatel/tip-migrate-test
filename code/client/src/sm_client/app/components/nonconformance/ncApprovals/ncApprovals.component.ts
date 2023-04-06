@@ -675,7 +675,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             super.navigateToPage('nccausecorrectiveaction');
         }
         if (this.domain.isShopFloorNc) {
-            this.tipSharedService.rootScope.$broadCast('UPDATE_STEP_NC_STATUS');
+            this.tipSharedService.appDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
         }
     }
 

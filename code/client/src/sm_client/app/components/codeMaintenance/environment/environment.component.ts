@@ -11,6 +11,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { EnvironmentUpdateRequestDTO } from '../../../common/dataservice/dto/environmentUpdateRequestDTO.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'environment',
@@ -27,8 +28,8 @@ export class Environment extends BaseComponentController implements OnInit, OnDe
 
     constructor(environmentService: EnvironmentService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("environment", angularDataService, uiRouter, environmentDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("environment", angularDataService, uiRouter, environmentDomain, tipSharedService);
 
         this.domain = environmentDomain;
         this.angularDataService = angularDataService;

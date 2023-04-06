@@ -13,6 +13,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { ChEnvironment } from '../../../../common/dataservice/domain/chEnvironment.model';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { EnvironmentUpdateRequestDTO } from '../../../../common/dataservice/dto/environmentUpdateRequestDTO.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
     selector: 'environment-form-view',
@@ -33,8 +34,8 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
 
     constructor(environmentFormViewService: EnvironmentFormViewService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("environmentFormView", angularDataService, uiRouter, environmentDomain, rootScope)
+        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("environmentFormView", angularDataService, uiRouter, environmentDomain, tipSharedService)
 
         this.environmentFormViewService = environmentFormViewService;
         this.domain = environmentDomain;

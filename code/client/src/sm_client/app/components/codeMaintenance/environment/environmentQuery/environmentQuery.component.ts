@@ -11,6 +11,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'environment-query',
@@ -28,8 +29,8 @@ export class EnvironmentQuery extends BaseComponentController implements OnInit,
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(environmentQueryService: EnvironmentQueryService, angularDataService: AngularDataService, 
-        environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("environmentQuery", angularDataService, uiRouter, environmentDomain, rootScope);
+        environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("environmentQuery", angularDataService, uiRouter, environmentDomain, tipSharedService);
         
         this.environmentQueryService = environmentQueryService;
         this.angularDataService = angularDataService;

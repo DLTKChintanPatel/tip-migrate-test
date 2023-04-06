@@ -855,7 +855,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
             }
             if (this.domain.isShopFloorNc) {
-                this.tipSharedService.rootScope.$broadCast('UPDATE_STEP_NC_STATUS');
+                this.tipSharedService.appDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
             }
         }
     }

@@ -13,6 +13,7 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { ChEnvironment } from '../../../../common/dataservice/domain/chEnvironment.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'environment-list',
@@ -28,8 +29,8 @@ export class EnvironmentList extends BaseComponentController implements OnInit, 
 
     constructor(environmentListService: EnvironmentListService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("environmentList", angularDataService, uiRouter, environmentDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("environmentList", angularDataService, uiRouter, environmentDomain, tipSharedService);
 
         this.environmentListService = environmentListService;
 
