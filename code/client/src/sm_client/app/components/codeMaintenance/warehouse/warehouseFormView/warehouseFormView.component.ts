@@ -61,6 +61,7 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);
+            this.valueChanged();
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_CHANGES", () => {
@@ -198,6 +199,7 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
     locationFindFormGridClickedOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.record[this.currentLocationCodeModel] = selectedRows[0].locateCode;
+            this.valueChanged();
         }
     }
 
