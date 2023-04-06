@@ -651,6 +651,10 @@ class AuditProcessController extends ComponentController {
         }
     }
 
+    viewPreviewCriteriaButton() {
+        return this.viewInitializeButton() && !this.isAmSchedulingDisabled;
+    }
+
     viewInitializeButton() {
         let canView = false;
         if (this.$state.current.name != 'app.auditprocess.auditidentification') {
@@ -659,7 +663,7 @@ class AuditProcessController extends ComponentController {
         if (
             (this.domain.amRecord.auditStatus == 'W'
             && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0
-            && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled
+            && !this.domain.isAuditReadOnly 
             && !this.domain.lockedByOther
             && (this.domain.amRecord.assignedTo == this.userData.loginId || (this.domain.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'F'))))  {
             canView = true;
@@ -681,7 +685,7 @@ class AuditProcessController extends ComponentController {
             //
         }
         if (this.$state.current.name == 'app.auditprocess.auditidentification') {
-            if (this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && !this.domain.lockedByOther) {
+            if (this.domain.amRecord && !this.domain.isAuditReadOnly && !this.domain.lockedByOther) {
                 canView = true;
             } else {
                 canView = false;
