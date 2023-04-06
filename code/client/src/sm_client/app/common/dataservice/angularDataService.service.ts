@@ -3321,12 +3321,6 @@ export class AngularDataService {
 
     getDateCalibration() {
         if (this.dateCalibration == null) {
-            // TO DO 
-            if ( this.API_BASE_URL == "") {
-                let baseUrl = environment.production ? '' : 'http://localhost:8080';
-                let apiPath = environment.production ? './../../TipQAWeb/': '/TipQAWeb/';
-                this.API_BASE_URL = baseUrl + apiPath;
-            }
             let url = this.API_BASE_URL + "getCurrentDBDate";
             let params = {};
             let queryJson = JSON.stringify(params);

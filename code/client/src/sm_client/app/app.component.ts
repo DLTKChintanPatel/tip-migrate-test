@@ -220,8 +220,8 @@ export default class AppComponent extends BaseComponentController implements OnI
         // context = this;
         this.context = this;
         context1 = this;
-        restService.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
-        restService.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
+        // restService.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
+        // restService.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
     }
     ngOnInit(): void{
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM" ];

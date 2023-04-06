@@ -1,5 +1,5 @@
 import {BrowserModule} from '@angular/platform-browser';
-import {NgModule} from '@angular/core';
+import {APP_INITIALIZER, NgModule} from '@angular/core';
 import { FormsModule } from "@angular/forms";
 // import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
 // import {UpgradeModule} from '@angular/upgrade/static';
@@ -23,6 +23,8 @@ import { appState } from './app.state';
 import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.module';
 import { TipMenuItemComponentsModule } from './common/html/TipMenuItemComponents.module';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
+import { RestService } from './common/dataservice/restService.service';
+import { environment } from '../../environments/environment';
 
 @NgModule({
   imports: [
@@ -48,7 +50,13 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
     UIRouterModule.forRoot({ states: [ appState ]}),
   ],
   providers: [
-    httpInterceptorProviders
+    httpInterceptorProviders,
+    {
+      provide: APP_INITIALIZER,
+      useFactory: initializeApp,
+      deps: [RestService],
+      multi: true,
+    },
   ],
   bootstrap: [AppComponent],
   declarations: [AppComponent]
@@ -65,3 +73,9 @@ export class AppNgModule {
     // }
 }
 
+export function initializeApp(restService: RestService) {
+  return () => {
+    restService.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
+    restService.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
+  }
+}
