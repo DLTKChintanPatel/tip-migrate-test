@@ -51,8 +51,7 @@ public class NonconformanceClosureController {
     @RequestMapping(value = "/getNonconformanceClosureInfo", method = RequestMethod.PUT)
     public NonconformCloseResponseDTO getNonconformanceClosureInfo(@RequestBody NonconformCloseRequestDTO request) {
         NonconformCloseResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-
+        //This end point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = nonconformanceClosureService.getNonconformanceClosureInfo(request);
@@ -68,6 +67,7 @@ public class NonconformanceClosureController {
     @RequestMapping(value = "/nonconformanceClosureSave", method = RequestMethod.PUT)
     public NonconformCloseSaveResponseDTO nonconformanceClosureSave(@RequestBody NonconformCloseSaveRequestDTO request) {
         NonconformCloseSaveResponseDTO response = null;
+        //This end point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = nonconformanceClosureService.nonconformanceClosureSave(request);
@@ -83,6 +83,7 @@ public class NonconformanceClosureController {
     @RequestMapping(value = "/nonconformanceClosureCleanup", method = RequestMethod.PUT)
     public NonconformCloseSaveResponseDTO nonconformanceClosureCleanup(@RequestBody NonconformCloseSaveRequestDTO aRequest, HttpServletRequest request) {
         NonconformCloseSaveResponseDTO response = null;
+        //This end point is not being called from front-end
         try {
             if (aRequest != null && aRequest.validate()) {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
@@ -122,6 +123,7 @@ public class NonconformanceClosureController {
     @RequestMapping(value = "/processToClose", method = RequestMethod.PUT)
     public NonconformProcessToCloseResponseDTO processToClose(@RequestBody NonconformProcessToCloseRequestDTO request) {
         NonconformProcessToCloseResponseDTO response = null;
+        //This end point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 //NonconformProcessToCloseResponseDTO response = nonconformanceClosureService.processToClose(request);
@@ -138,6 +140,7 @@ public class NonconformanceClosureController {
 
     @RequestMapping(value = "/nonconformanceCheckTaskIsComplete", method = RequestMethod.PUT)
     public boolean nonconformanceCheckTaskIsComplete(@RequestBody NonconformProcessToCloseRequestDTO params) {
+        //This end point is not being called from front-end
         boolean response = false;
         try {
             if (params != null && params.validate()) {

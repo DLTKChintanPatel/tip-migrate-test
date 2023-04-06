@@ -31,6 +31,10 @@ import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 @RestController(value = "NonconformanceTaskController")
 public class NonconformanceTaskController {
 
@@ -48,12 +52,21 @@ public class NonconformanceTaskController {
     @Autowired
     private RecordLockingService recordLockingService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/loadNonconformanceTask", method = RequestMethod.PUT)
     public NonconformanceTaskLoadResponseDTO loadNonconformanceTask(@RequestBody NonconformanceTaskLoadRequestDTO request) {
         NonconformanceTaskLoadResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (request != null && request.validate()) {
-                response = nonconformanceTaskService.loadNonconformanceTask(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = nonconformanceTaskService.loadNonconformanceTask(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -68,6 +81,7 @@ public class NonconformanceTaskController {
     @RequestMapping(value = "/saveNonconformanceTask", method = RequestMethod.PUT)
     public NonconformanceTaskSaveResponseDTO saveNonconformanceTask(@RequestBody NonconformanceTaskSaveRequestDTO request) {
         NonconformanceTaskSaveResponseDTO response = null;
+        //This end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = nonconformanceTaskService.saveNonconformanceTask(request);
@@ -85,6 +99,7 @@ public class NonconformanceTaskController {
     @RequestMapping(value = "/nonconformanceTaskCleanup", method = RequestMethod.PUT)
     public NonconformanceTaskSaveResponseDTO nonconformanceTaskCleanup(@RequestBody NonconformanceTaskSaveRequestDTO aRequest, HttpServletRequest request) {
         NonconformanceTaskSaveResponseDTO response = null;
+        //This end-point is not being called from front-end
         try {
             if (aRequest != null && aRequest.validate()) {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
@@ -124,9 +139,15 @@ public class NonconformanceTaskController {
     @RequestMapping(value = "/nc/saveNcTaskPlans", method = RequestMethod.PUT)
     public NcTaskPlanListDTO saveNcTaskPlans(@RequestBody NcTaskPlanUpdateDTO request) {
         NcTaskPlanListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349", "NCtsDisposition349", "NCfrmNcProcess65"};
         try {
-            if (request != null && request.validate()) {
-                response = nonconformanceTaskService.insertOrUpdateNcTaskPlan(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = nonconformanceTaskService.insertOrUpdateNcTaskPlan(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -140,9 +161,15 @@ public class NonconformanceTaskController {
     @RequestMapping(value = "/nc/getNcTaskPlanTemplate", method = RequestMethod.PUT)
     public NcTaskPlanTemplatesDTO getNcTaskPlanTemplate(@RequestBody NcBaseDTO req) {
         NcTaskPlanTemplatesDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65", "NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349", "NCtsDisposition349"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceTaskService.getTaskPlanTemplate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceTaskService.getTaskPlanTemplate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new NcTaskPlanTemplatesDTO();
@@ -158,11 +185,17 @@ public class NonconformanceTaskController {
     public NcTaskPlanTemplatesDTO getNcTaskPlanTemplateList(@RequestBody BaseRequestDTO req) {
         NcTaskPlanTemplatesDTO response = null;
         List<NcTaskPlanTemplateResponseDTO> taskPlanTemplates = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcType372"};
         try {
-            if (req != null && req.validate()) {
-                response = new NcTaskPlanTemplatesDTO();
-                taskPlanTemplates = nonconformanceTaskService.getTaskPlanTemplateList(req);
-                response.setTaskPlanTemplates(taskPlanTemplates);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = new NcTaskPlanTemplatesDTO();
+                    taskPlanTemplates = nonconformanceTaskService.getTaskPlanTemplateList(req);
+                    response.setTaskPlanTemplates(taskPlanTemplates);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new NcTaskPlanTemplatesDTO();
@@ -175,9 +208,15 @@ public class NonconformanceTaskController {
     @RequestMapping(value = "/nc/getNcTypeTaskPlanTemplateList", method = RequestMethod.PUT)
     public NCTypeTaskPLanTemplateResponseDTO getNcTaskPlanTemplate(@RequestBody NCTypeTaskPLanTemplateRequestDTO req) {
         NCTypeTaskPLanTemplateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65", "NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349", "NCtsDisposition349"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceTaskService.getNCTypeTaskPlanTemplates(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceTaskService.getNCTypeTaskPlanTemplates(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new NCTypeTaskPLanTemplateResponseDTO();

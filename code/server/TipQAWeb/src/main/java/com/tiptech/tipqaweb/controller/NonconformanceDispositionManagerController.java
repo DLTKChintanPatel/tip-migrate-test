@@ -25,6 +25,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+
 /**
  *
  * @author lgh
@@ -46,13 +51,22 @@ public class NonconformanceDispositionManagerController {
     @Autowired
     private ServletContext context;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "getDispositionManagerData", method = RequestMethod.PUT)
     public @ResponseBody
     List<NonconformanceDispositionManagerDTO> getDispositionManagerData(@RequestBody NonconformanceGetRequestDTO aRequest) {
         List<NonconformanceDispositionManagerDTO> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCtsDisposition349"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                return nonconformanceDispositionManagerService.getDispositionManagerData(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    return nonconformanceDispositionManagerService.getDispositionManagerData(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -67,9 +81,15 @@ public class NonconformanceDispositionManagerController {
     public @ResponseBody
     List<NonconformanceDispositionManagerDTO> getDispositionManagerAuditData(@RequestBody NonconformanceGetRequestDTO aRequest) {
         List<NonconformanceDispositionManagerDTO> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCtsDisposition349"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                return nonconformanceDispositionManagerService.getDispositionManagerAuditData(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    return nonconformanceDispositionManagerService.getDispositionManagerAuditData(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -84,9 +104,15 @@ public class NonconformanceDispositionManagerController {
     public @ResponseBody
     List<NonconformanceDispositionManagerDTO> insertDispositionManagerData(@RequestBody NcDispositionManagerSaveRequestDTO aRequest) {
         List<NonconformanceDispositionManagerDTO> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCtsDisposition349"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                return nonconformanceDispositionManagerService.insertDispositionManagerData(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    return nonconformanceDispositionManagerService.insertDispositionManagerData(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -101,9 +127,15 @@ public class NonconformanceDispositionManagerController {
     public @ResponseBody
     DispositionManagerResponseDTO saveDispositionManagerData(@RequestBody DispositionManagerRequestDTO aRequest) {
         DispositionManagerResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCtsDisposition349"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                return nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    return nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -118,11 +150,14 @@ public class NonconformanceDispositionManagerController {
     public @ResponseBody
     DispositionManagerResponseDTO cleanup(@RequestBody DispositionManagerRequestDTO aRequest, HttpServletRequest request) {
         DispositionManagerResponseDTO response = null;
-        //if (aRequest.getActionCompletedBy() != null) {
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCtsDisposition349"};
+        if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
         try {
-            if (aRequest != null && aRequest.validate() && aRequest.getActionCompletedBy() != null) {
-                response = nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
-            }
+                if (aRequest != null && aRequest.validate() && aRequest.getActionCompletedBy() != null) {
+                    response = nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
+                }
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DispositionManagerResponseDTO();
@@ -153,6 +188,9 @@ public class NonconformanceDispositionManagerController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+    }else{
+            throw new IllegalStateException("Unauthorized Access");
+        }
         return response;
     }
 
@@ -160,9 +198,15 @@ public class NonconformanceDispositionManagerController {
     public @ResponseBody
     List<NonconformanceDispositionManagerDTO> updateDispositionLine(@RequestBody NcDispositionManagerSaveRequestDTO aRequest) {
         List<NonconformanceDispositionManagerDTO> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCtsDisposition349"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                return nonconformanceDispositionManagerService.updateDispositionLine(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    return nonconformanceDispositionManagerService.updateDispositionLine(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -177,9 +221,15 @@ public class NonconformanceDispositionManagerController {
     public @ResponseBody
     Boolean insertDisposition(@RequestBody NcDispositionManagerSaveRequestDTO aRequest) {
         boolean response = false;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCtsDisposition349"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = nonconformanceDispositionManagerService.insertDisposition(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = nonconformanceDispositionManagerService.insertDisposition(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

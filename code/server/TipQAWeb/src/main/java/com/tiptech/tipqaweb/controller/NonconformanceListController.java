@@ -20,6 +20,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+
 @RestController(value = "NonconformanceListController")
 public class NonconformanceListController {
     
@@ -27,13 +32,22 @@ public class NonconformanceListController {
     
     @Autowired
     private NonconformanceListService nonconformanceListService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/getNonconformanceList", method = RequestMethod.PUT)
     public NonconformanceListResponseDTO getNonconformanceList(@RequestBody NonconformanceListRequestDTO request) {
         NonconformanceListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (request != null && request.validate()) {
-                response = nonconformanceListService.getNonconformanceList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = nonconformanceListService.getNonconformanceList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -47,9 +61,15 @@ public class NonconformanceListController {
     @RequestMapping(value = "/getOpenNcData", method = RequestMethod.PUT)
     public NonconformanceListResponseDTO getOpenNcData(@RequestBody NonconformanceListRequestDTO request) {
         NonconformanceListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "RIfrmRIInspect2"};
         try {
-            if (request != null && request.validate()) {
-                response = nonconformanceListService.getOpenNcData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = nonconformanceListService.getOpenNcData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -65,9 +85,15 @@ public class NonconformanceListController {
     public NcSQMListResponseDTO queryListNc(@RequestBody QueryRequestDTO request) {
         logger.debug("queryListNc start: " + Long.toString(System.currentTimeMillis()));
         NcSQMListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (request != null && request.validate()) {
-                response = nonconformanceListService.queryListNc(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = nonconformanceListService.queryListNc(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -84,9 +110,16 @@ public class NonconformanceListController {
     @RequestMapping(value = "/nc/getNcVoidData", method = RequestMethod.PUT)
     public NcVoidDataResponseDTO getNcVoidData(@RequestBody NcVoidDataRequestDTO req) {
         NcVoidDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcVoid199"};
+
         try {
-            if (req != null) {
-                response = nonconformanceListService.getNcVoidData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = nonconformanceListService.getNcVoidData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -101,6 +134,7 @@ public class NonconformanceListController {
     @RequestMapping(value = "/nc/list", method = RequestMethod.PUT)
     public NcSQMListResponseDTO getListNc() {
         NcSQMListResponseDTO response = null;
+        //This end-point is not being called from front-end
         try {
             response = nonconformanceListService.getListNc();
         } catch (Throwable e) {

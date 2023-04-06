@@ -76,6 +76,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+
 /**
  *
  * @author Anand
@@ -88,13 +93,22 @@ public class NonconformanceGeneralController {
     @Autowired
     private NonconformanceGeneralService nonconformanceGeneralService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/ncGeneral/getContractList", method = RequestMethod.PUT)
     public @ResponseBody
     ContractListResponseDTO getContractList(@RequestBody ContractListRequestDTO req) {
         ContractListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmContractToLocation953", "MDfrmContractToProgram953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getContractList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getContractList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ContractListResponseDTO();
@@ -109,9 +123,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ContractLocationDataResponseDTO getContractLocationData(@RequestBody ContractListRequestDTO req) {
         ContractLocationDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmContractToLocation953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getContractLocationData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getContractLocationData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ContractLocationDataResponseDTO();
@@ -126,9 +146,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ContractLocationDataResponseDTO saveUpdateContractLocationData(@RequestBody ContractLocationRelSaveRequestDTO req) {
         ContractLocationDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmContractToLocation953"};
         try {
-            if (req.getgContractLocationRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateContractLocationData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getgContractLocationRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateContractLocationData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ContractLocationDataResponseDTO();
@@ -143,8 +169,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ContractLocationDataResponseDTO deleteContractToLocationCode(@RequestBody ContractLocationRelDeleteRequestDTO req) {
         ContractLocationDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmContractToLocation953"};
         try {
-            response = nonconformanceGeneralService.deleteContractToLocationCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteContractToLocationCode(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new ContractLocationDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -158,9 +190,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ContractProgramDataResponseDTO getContractProgramDatagetContractProgramData(@RequestBody ContractListRequestDTO req) {
         ContractProgramDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmContractToProgram953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getContractProgramData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getContractProgramData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ContractProgramDataResponseDTO();
@@ -175,9 +213,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ContractProgramDataResponseDTO saveUpdateContractProgramData(@RequestBody ContractProgramRelSaveRequestDTO req) {
         ContractProgramDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmContractToProgram953"};
         try {
-            if (req.getgContractProgramRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateContractProgramData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getgContractProgramRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateContractProgramData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ContractProgramDataResponseDTO();
@@ -192,8 +236,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ContractProgramDataResponseDTO deleteContractToProgramCode(@RequestBody ContractProgramRelDeleteRequestDTO req) {
         ContractProgramDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmContractToProgram953"};
         try {
-            response = nonconformanceGeneralService.deleteContractToProgramCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteContractToProgramCode(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new ContractProgramDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -207,9 +257,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     DefectLocationListResponseDTO getDefectLocationList(@RequestBody DefectLocationListRequestDTO req) {
         DefectLocationListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDefectLocToDefect953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getDefectLocationList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getDefectLocationList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DefectLocationListResponseDTO();
@@ -224,9 +280,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     DefectLocationDefectDataResponseDTO getDefectLocationDefectData(@RequestBody DefectLocationListRequestDTO req) {
         DefectLocationDefectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDefectLocToDefect953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getDefectLocationDefectData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getDefectLocationDefectData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DefectLocationDefectDataResponseDTO();
@@ -241,9 +303,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     DefectLocationDefectDataResponseDTO saveUpdateDefectLocationDefectData(@RequestBody DefectLocationDefectRelSaveRequestDTO req) {
         DefectLocationDefectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDefectLocToDefect953"};
         try {
-            if (req.getgDefectLocationDefectRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateDefectLocationDefectData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getgDefectLocationDefectRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateDefectLocationDefectData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DefectLocationDefectDataResponseDTO();
@@ -258,8 +326,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     DefectLocationDefectDataResponseDTO deleteDefectLocationToDefectCode(@RequestBody DefectLocationDefectRelDeleteRequestDTO req) {
         DefectLocationDefectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDefectLocToDefect953"};
         try {
-            response = nonconformanceGeneralService.deleteDefectLocationToDefectCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteDefectLocationToDefectCode(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new DefectLocationDefectDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -273,9 +347,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     TemplateNameListResponseDTO getTemplateNameList(@RequestBody TemplateNameListRequestDTO req) {
         TemplateNameListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcTaskPlanTemplates199"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getTemplateNameList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getTemplateNameList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new TemplateNameListResponseDTO();
@@ -290,9 +370,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     NcTaskPlanTemplateNameResponseDTO getNcTaskPlanTemplateNameData(@RequestBody NcTaskPlanTemplateNameRequestDTO req) {
         NcTaskPlanTemplateNameResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcTaskPlanTemplates199"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getNcTaskPlanTemplateNameData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getNcTaskPlanTemplateNameData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new NcTaskPlanTemplateNameResponseDTO();
@@ -307,9 +393,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     NcTaskPlanTemplateNameResponseDTO saveNcTaskPlanTaskCodeTemplate(@RequestBody NcTaskPlanTaskCodeTemplateSaveRequestDTO req) {
         NcTaskPlanTemplateNameResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcTaskPlanTemplates199"};
         try {
-            if (req.getTaskPlanTemplateLowerData() != null) {
-                response = nonconformanceGeneralService.saveNcTaskPlanTaskCodeTemplate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getTaskPlanTemplateLowerData() != null) {
+                    response = nonconformanceGeneralService.saveNcTaskPlanTaskCodeTemplate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new NcTaskPlanTemplateNameResponseDTO();
@@ -324,8 +416,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     NcTaskPlanTemplateNameResponseDTO deleteTaskCodeTemplateData(@RequestBody NcTaskPlanTaskCodeTemplatelDeleteRequestDTO req) {
         NcTaskPlanTemplateNameResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcTaskPlanTemplates199"};
         try {
-            response = nonconformanceGeneralService.deleteTaskCodeTemplateData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteTaskCodeTemplateData(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new NcTaskPlanTemplateNameResponseDTO();
             logger.error(e.getMessage(), e);
@@ -339,9 +437,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     TemplateNameListResponseDTO saveTaskPlanUpperData(@RequestBody SaveNcTaskPlanTemplateUpperDTO req) {
         TemplateNameListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcTaskPlanTemplates199"};
         try {
-            if (req.getTemplateName() != null) {
-                response = nonconformanceGeneralService.saveTaskPlanUpperData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getTemplateName() != null) {
+                    response = nonconformanceGeneralService.saveTaskPlanUpperData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new TemplateNameListResponseDTO();
@@ -355,16 +459,28 @@ public class NonconformanceGeneralController {
     @RequestMapping(value = "/ncGeneral/deleteTaskPlanUpperData", method = RequestMethod.PUT)
     public @ResponseBody
     void deleteTaskPlanUpperData(@RequestBody NcTaskPlanTemplateNameDeleteRequestDTO req) {
-        nonconformanceGeneralService.deleteTaskPlanUpperData(req);
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcTaskPlanTemplates199"};
+        if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            nonconformanceGeneralService.deleteTaskPlanUpperData(req);
+        }else{
+            throw new IllegalStateException("Unauthorized Access");
+        }
     }
     
     @RequestMapping(value = "/ncGeneral/getDefectList", method = RequestMethod.PUT)
     public @ResponseBody
     DefectListResponseDTO getDefectList(@RequestBody DefectListRequestDTO req) {
         DefectListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDefectToFactory953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getDefectList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getDefectList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DefectListResponseDTO();
@@ -379,9 +495,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     DefectFactoryDataResponseDTO getDefectFactoryData(@RequestBody DefectListRequestDTO req) {
         DefectFactoryDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDefectToFactory953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getDefectFactoryData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getDefectFactoryData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DefectFactoryDataResponseDTO();
@@ -396,9 +518,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     DefectFactoryDataResponseDTO saveUpdateDefectToFactoryData(@RequestBody DefectFactoryRelSaveRequestDTO req) {
         DefectFactoryDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDefectToFactory953"};
         try {
-            if (req.getgFctryDfctRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateDefectToFactoryData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getgFctryDfctRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateDefectToFactoryData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DefectFactoryDataResponseDTO();
@@ -413,8 +541,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     DefectFactoryDataResponseDTO deleteDefectToFactoryCode(@RequestBody DefectFactoryRelDeleteRequestDTO req) {
         DefectFactoryDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDefectToFactory953"};
         try {
-            response = nonconformanceGeneralService.deleteDefectToFactoryCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteDefectToFactoryCode(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new DefectFactoryDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -428,9 +562,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     FactoryListResponseDTO getFactoryList(@RequestBody FactoryListRequestDTO req) {
         FactoryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmFactoryToDefect953" , "NCfrmFactoryToDispCmnts199", "MDfrmFactoryToOperation953"};
         try {
-            if (req.validate()) {
-                response = nonconformanceGeneralService.getFactoryList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.validate()) {
+                    response = nonconformanceGeneralService.getFactoryList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new FactoryListResponseDTO();
@@ -445,9 +585,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     FactoryDefectDataResponseDTO getFactoryDefectData(@RequestBody FactoryListRequestDTO req) {
         FactoryDefectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmFactoryToDefect953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getFactoryDefectData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getFactoryDefectData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new FactoryDefectDataResponseDTO();
@@ -462,9 +608,16 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     FactoryDefectDataResponseDTO saveUpdateFactoryToDefect(@RequestBody DefectFactoryRelSaveRequestDTO req) {
         FactoryDefectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmFactoryToDefect953"};
+
         try {
-            if (req.getgFctryDfctRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateFactoryToDefect(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getgFctryDfctRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateFactoryToDefect(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new FactoryDefectDataResponseDTO();
@@ -479,8 +632,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     FactoryDefectDataResponseDTO deleteFactoryToDefectCode(@RequestBody DefectFactoryRelDeleteRequestDTO req) {
         FactoryDefectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmFactoryToDefect953"};
         try {
-            response = nonconformanceGeneralService.deleteFactoryToDefectCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteFactoryToDefectCode(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new FactoryDefectDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -494,9 +653,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     FactoryOperationDataResponseDTO getFactoryOperationData(@RequestBody FactoryListRequestDTO req) {
         FactoryOperationDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmFactoryToOperation953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getFactoryOperationData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getFactoryOperationData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new FactoryOperationDataResponseDTO();
@@ -511,9 +676,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     FactoryOperationDataResponseDTO saveUpdateFactoryToOperation(@RequestBody FactoryOperationRelSaveRequestDTO req) {
         FactoryOperationDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmFactoryToOperation953"};
         try {
-            if (req.getgFactoryOperationRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateFactoryToOperation(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getgFactoryOperationRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateFactoryToOperation(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new FactoryOperationDataResponseDTO();
@@ -528,8 +699,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     FactoryOperationDataResponseDTO deleteFactoryToOperationCode(@RequestBody FactoryOperationRelDeleteRequestDTO req) {
         FactoryOperationDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmFactoryToOperation953"};
         try {
-            response = nonconformanceGeneralService.deleteFactoryToOperationCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteFactoryToOperationCode(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new FactoryOperationDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -543,9 +720,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProcessListResponseDTO getProcessList(@RequestBody ProcessListRequestDTO req) {
         ProcessListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProcessToDefect953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getProcessList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getProcessList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProcessListResponseDTO();
@@ -560,9 +743,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProcessDefectDataResponseDTO getProcessDefectData(@RequestBody ProcessListRequestDTO req) {
         ProcessDefectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProcessToDefect953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getProcessDefectData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getProcessDefectData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProcessDefectDataResponseDTO();
@@ -577,9 +766,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProcessDefectDataResponseDTO saveUpdateProcessToDefectData(@RequestBody ProcessDefectRelSaveRequestDTO req) {
         ProcessDefectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProcessToDefect953"};
         try {
-            if (req.getgProcessToDefectRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateProcessToDefectData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getgProcessToDefectRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateProcessToDefectData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProcessDefectDataResponseDTO();
@@ -594,8 +789,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProcessDefectDataResponseDTO deleteProcessToDefectCode(@RequestBody ProcessDefectRelDeleteRequestDTO req) {
         ProcessDefectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProcessToDefect953"};
         try {
-            response = nonconformanceGeneralService.deleteProcessToDefectCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteProcessToDefectCode(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new ProcessDefectDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -609,9 +810,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProgramListResponseDTO getProgramList(@RequestBody ProgramListRequestDTO req) {
         ProgramListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProgramToProject953", "NCfrmNcProgramToLogin199"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getProgramList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getProgramList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProgramListResponseDTO();
@@ -626,9 +833,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProgramProjectDataResponseDTO getProgramProjectData(@RequestBody ProgramListRequestDTO req) {
         ProgramProjectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProgramToProject953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getProgramProjectData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getProgramProjectData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProgramProjectDataResponseDTO();
@@ -643,9 +856,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProgramProjectDataResponseDTO saveUpdateProgramToProjectData(@RequestBody ProgramProjectRelSaveRequestDTO req) {
         ProgramProjectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProgramToProject953"};
         try {
-            if (req.getgProgramProjectRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateProgramToProjectData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getgProgramProjectRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateProgramToProjectData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProgramProjectDataResponseDTO();
@@ -660,8 +879,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProgramProjectDataResponseDTO deleteProgramToProjectCode(@RequestBody ProgramProjectRelDeleteRequestDTO req) {
         ProgramProjectDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProgramToProject953"};
         try {
-            response = nonconformanceGeneralService.deleteProgramToProjectCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteProgramToProjectCode(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new ProgramProjectDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -675,9 +900,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProjectListResponseDTO getProjectList(@RequestBody ProjectListRequestDTO req) {
         ProjectListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProLog199", "MDfrmProjectToProgram953"};
         try {
-            if (req.validate()) {
-                response = nonconformanceGeneralService.getProjectList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.validate()) {
+                    response = nonconformanceGeneralService.getProjectList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProjectListResponseDTO();
@@ -692,9 +923,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProjectProgramDataResponseDTO getProjectProgramData(@RequestBody ProjectListRequestDTO req) {
         ProjectProgramDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProjectToProgram953"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceGeneralService.getProjectProgramData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceGeneralService.getProjectProgramData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProjectProgramDataResponseDTO();
@@ -709,9 +946,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProjectProgramDataResponseDTO saveUpdateProjectToProgramData(@RequestBody ProjectProgramRelSaveRequestDTO req) {
         ProjectProgramDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProjectToProgram953"};
         try {
-            if (req.getgProjectProgramRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateProjectToProgramData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getgProjectProgramRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateProjectToProgramData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProjectProgramDataResponseDTO();
@@ -726,8 +969,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProjectProgramDataResponseDTO deleteProjectToProgramCode(@RequestBody ProjectProgramRelDeleteRequestDTO req) {
         ProjectProgramDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProjectToProgram953"};
         try {
-            response = nonconformanceGeneralService.deleteProjectToProgramCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteProjectToProgramCode(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new ProjectProgramDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -741,9 +990,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProgramNcrApprovalDataResponseDTO getProgramNcrApprovalData(@RequestBody ProgramListRequestDTO req) {
         ProgramNcrApprovalDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProgramToLogin199"};
         try {
-            if (req.getProgramCode() != null && req.validate()) {
-                response = nonconformanceGeneralService.getProgramNcrApprovalData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getProgramCode() != null && req.validate()) {
+                    response = nonconformanceGeneralService.getProgramNcrApprovalData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProgramNcrApprovalDataResponseDTO();
@@ -758,9 +1013,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProgramNcrApprovalDataResponseDTO saveUpdateProgramNcrApprovalCodeData(@RequestBody ProgramNcrApprovalRelSaveRequestDTO req) {
         ProgramNcrApprovalDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProgramToLogin199"};
         try {
-            if (req.getNcProgramToLoginRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateProgramNcrApprovalCodeData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getNcProgramToLoginRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateProgramNcrApprovalCodeData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProgramNcrApprovalDataResponseDTO();
@@ -775,8 +1036,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProgramNcrApprovalDataResponseDTO deleteProgramToNcrApprovalCode(@RequestBody ProgramNcrApprovalRelDeleteRequestDTO req) {
         ProgramNcrApprovalDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProgramToLogin199"};
         try {
-            response = nonconformanceGeneralService.deleteProgramToNcrApprovalCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteProgramToNcrApprovalCode(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new ProgramNcrApprovalDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -790,9 +1057,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProjectNcrApprovalDataResponseDTO getProjectNcrApprovalData(@RequestBody ProjectListRequestDTO req) {
         ProjectNcrApprovalDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProLog199"};
         try {
-            if (req.getProject() != null && req.validate()) {
-                response = nonconformanceGeneralService.getProjectNcrApprovalData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getProject() != null && req.validate()) {
+                    response = nonconformanceGeneralService.getProjectNcrApprovalData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProjectNcrApprovalDataResponseDTO();
@@ -807,9 +1080,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProjectNcrApprovalDataResponseDTO saveUpdateProjectToNcrApprovalCode(@RequestBody ProjectNcrApprovalRelSaveRequestDTO req) {
         ProjectNcrApprovalDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProLog199"};
         try {
-            if (req.getNcProjectToLoginRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateProjectToNcrApprovalCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getNcProjectToLoginRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateProjectToNcrApprovalCode(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProjectNcrApprovalDataResponseDTO();
@@ -824,8 +1103,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     ProjectNcrApprovalDataResponseDTO deleteProjectToNcrApprovalCode(@RequestBody ProjectNcrApprovalRelDeleteRequestDTO req) {
         ProjectNcrApprovalDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProLog199"};
         try {
-            response = nonconformanceGeneralService.deleteProjectToNcrApprovalCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteProjectToNcrApprovalCode(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new ProjectNcrApprovalDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -839,9 +1124,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     FactoryDispositionCommentDataResponseDTO getFactoryDispCommentsData(@RequestBody FactoryListRequestDTO req) {
         FactoryDispositionCommentDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmFactoryToDispCmnts199"};
         try {
-            if (req.getFactoryCode() != null && req.validate()) {
-                response = nonconformanceGeneralService.getFactoryDispCommentsData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getFactoryCode() != null && req.validate()) {
+                    response = nonconformanceGeneralService.getFactoryDispCommentsData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new FactoryDispositionCommentDataResponseDTO();
@@ -856,9 +1147,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     FactoryDispositionCommentDataResponseDTO saveUpdateFactoryToDispComment(@RequestBody FactoryDispositionCommentRelSaveRequestDTO req) {
         FactoryDispositionCommentDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmFactoryToDispCmnts199"};
         try {
-            if (req.getgFactoryDispositionRel() != null) {
-                response = nonconformanceGeneralService.saveUpdateFactoryToDispComment(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getgFactoryDispositionRel() != null) {
+                    response = nonconformanceGeneralService.saveUpdateFactoryToDispComment(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new FactoryDispositionCommentDataResponseDTO();
@@ -873,8 +1170,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     FactoryDispositionCommentDataResponseDTO deleteFactoryToDispositionComment(@RequestBody FactoryDispCommentlRelDeleteRequestDTO req) {
         FactoryDispositionCommentDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmFactoryToDispCmnts199"};
         try {
-            response = nonconformanceGeneralService.deleteFactoryToDispositionComment(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteFactoryToDispositionComment(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new FactoryDispositionCommentDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -888,9 +1191,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     DayOfWeekDataResponseDTO getDayOfWeekData(@RequestBody DayOfWeekRequestDTO req) {
         DayOfWeekDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDayOfWeek953"};
         try {
-            if (req.getBusinessUnit() != null) {
-                response = nonconformanceGeneralService.getDayOfWeekData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getBusinessUnit() != null) {
+                    response = nonconformanceGeneralService.getDayOfWeekData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DayOfWeekDataResponseDTO();
@@ -905,8 +1214,14 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     DayOfWeekDataResponseDTO deleteDayData(@RequestBody DeleteDayOfWeekRequestDTO req) {
         DayOfWeekDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDayOfWeek953"};
         try {
-            response = nonconformanceGeneralService.deleteDayData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = nonconformanceGeneralService.deleteDayData(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new DayOfWeekDataResponseDTO();
             logger.error(e.getMessage(), e);
@@ -920,9 +1235,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     DayOfWeekDataResponseDTO saveGAgeHoursData(@RequestBody SaveDayOfWeekRequestDTO req) {
         DayOfWeekDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDayOfWeek953"};
         try {
-            if (req.getgAgeHours() != null) {
-                response = nonconformanceGeneralService.saveGAgeHoursData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getgAgeHours() != null) {
+                    response = nonconformanceGeneralService.saveGAgeHoursData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DayOfWeekDataResponseDTO();
@@ -937,9 +1258,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     NonconformListResponseDTO getNcListForEsca(@RequestBody NcListEscalationRequestDTO req) {
         NonconformListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcEscalation199"};
         try {
-            if (req.getBusinessUnit() != null) {
-                response = nonconformanceGeneralService.getNcListForEsca(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getBusinessUnit() != null) {
+                    response = nonconformanceGeneralService.getNcListForEsca(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new NonconformListResponseDTO();
@@ -954,9 +1281,15 @@ public class NonconformanceGeneralController {
     public @ResponseBody
     NonconformListResponseDTO saveEscalationData(@RequestBody SaveEscalationDataRequestDTO req) {
         NonconformListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcEscalation199"};
         try {
-            if (!isNull(req.getNonconform())) {
-                response = nonconformanceGeneralService.saveEscalationData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (!isNull(req.getNonconform())) {
+                    response = nonconformanceGeneralService.saveEscalationData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new NonconformListResponseDTO();
