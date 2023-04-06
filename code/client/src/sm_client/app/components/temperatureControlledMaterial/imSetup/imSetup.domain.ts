@@ -6,7 +6,7 @@ import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
 import {TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {CustomTabInfoListSettings} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import {ImSetup} from "../../../common/dataservice/domain/imSetup.model";
-import {TipAttachmentSettings} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {TipAttachmentBarComponent, TipAttachmentSettings} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
 
 export type ImSetupDomainEventTypes = 'IM_REVISION_HISTORY_RECORD_CHANGED';
@@ -32,7 +32,7 @@ export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, an
     customTabSettings: CustomTabInfoListSettings;
 
     mtsnMap: {};
-    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarSettings: TipAttachmentBarComponent[];
     actualCommentsText: string;
     commentsText: string;
     commentsTextUpdated: boolean;

@@ -11,7 +11,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash, { merge } from 'lodash';
-import Enums from '../../../common/enums';
+import { Enums } from '../../../common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({

@@ -4,10 +4,8 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../common/enums-angular';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../baseComponent.controller';
 import { SpecificInstructionDomain } from './specificInstruction.domain';
@@ -21,6 +19,7 @@ import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNu
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { RouteCodeFindFormComponent } from '../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export interface StateInfoObjectType  {
 	state: any;
@@ -281,13 +280,13 @@ export class SpecificInstructionComponent extends BaseComponentController implem
     }
 
     saveData() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
           this.domain.dispatchEvent("SAVE_DATA");
         });
     }
 
     cancelData() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             if (this.isInMfgPlanSpecificInstruction()) {
                 this.displayDetail = false;
             }

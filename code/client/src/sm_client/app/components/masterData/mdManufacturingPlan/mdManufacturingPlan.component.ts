@@ -22,7 +22,6 @@ import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SaveUpdateManufacturingPlanRequestDTO } from '../../../common/dataservice/dto/saveUpdateManufacturingPlanRequestDTO.model';
 import { FindFormComponent } from '../../common/findFormAngular/genericFindForm/findForm.component';
-import { cancelAttachmentBars, saveAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';
 
@@ -239,7 +238,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.clearFlags();
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.dispatchEvent("CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES");
@@ -275,7 +274,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         } else if (!this.domain.currentSelectedRecord.partRevision) {
             this.showWarningMessage('PARTREV_REQUIRED', this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.domain.dispatchEvent("SAVE_MANUFACTURING_PLAN_RECORD_CHANGES");
             });
         }

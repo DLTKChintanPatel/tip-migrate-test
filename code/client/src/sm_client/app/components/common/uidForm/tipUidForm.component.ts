@@ -12,7 +12,7 @@ import { map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import Enums from '../enums';
+import { Enums } from '../enums-angular';
 import { CustomerFindFormComponent } from '../findFormAngular/customerFindForm/customerFindForm.component';
 import { SupplierFindFormComponent } from '../findFormAngular/supplierFindForm/supplierFindForm.component';
 import { FindFormComponent } from '../findFormAngular/genericFindForm/findForm.component';

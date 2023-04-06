@@ -11,7 +11,7 @@ import { UIRouter } from '@uirouter/angular';
 import ApqTypeCommonController from '../apqTypeCommonController';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
 	selector: 'apq-type-comments',
@@ -25,6 +25,8 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
     @ViewChild("apqTypeCommentsEditor") apqTypeCommentsEditorComponent: DxHtmlEditorComponent;
     apqTypeAttachmentSettings: TipAttachmentSettings;
     loading: boolean;
+
+    @ViewChild("apqTypeCommentsAttachments") apqTypeAttachment: TipAttachmentBarComponent;
 
     constructor(apqTypeCommentsService: ApqTypeCommentsService, 
         apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -73,7 +75,7 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
             "viewingDoc":          false
         };
         this.setupAttachBars(this.apqTypeAttachmentSettings);
-        this.domain.allAttachmentBarSettings = [ this.apqTypeAttachmentSettings ];
+        this.domain.allAttachmentBarSettings = [ this.apqTypeAttachment ];
     }
 
     saveApqTypeAttachment(attachmentGrp) {

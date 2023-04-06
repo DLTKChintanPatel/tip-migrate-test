@@ -1,5 +1,5 @@
 'use strict';
-import appModule from './app/app';
+// import appModule from './app/app';
 import {AppNgModule} from './app/app.module';
 import angular from 'angular';
 import { UIRouter, UrlService } from '@uirouter/core';
@@ -24,7 +24,7 @@ var noAngularDOM;
 //       strictDi: true
 //   };
 // });
-appModule.config([ '$urlServiceProvider', ($urlService: UrlService) => $urlService.deferIntercept() ]);
+// appModule.config([ '$urlServiceProvider', ($urlService: UrlService) => $urlService.deferIntercept() ]);
 
 setAngularJSGlobal(angular)
 platformBrowserDynamic().bootstrapModule(AppNgModule)

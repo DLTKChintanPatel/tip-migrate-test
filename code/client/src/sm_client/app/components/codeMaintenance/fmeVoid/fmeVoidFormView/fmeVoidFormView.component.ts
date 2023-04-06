@@ -14,7 +14,6 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash from 'lodash';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
