@@ -5,7 +5,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import Enums from "../../enums";
+import { Enums } from "../../enums-angular";
 import { TemperatureControlledInventoryModuleService } from "./temperatureControlledInventoryModule.service";
 import { TcmPwadmin } from "src/sm_client/app/common/dataservice/domain/tcmPwadmin.model";
 import { TcmPwAdminResponseDTO } from "src/sm_client/app/common/dataservice/dto/tcmPwAdminResponseDTO.model";
