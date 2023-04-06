@@ -14,6 +14,7 @@ import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumbe
 import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
 import { ProgramFindFormModule } from "../../common/findFormAngular/programFindForm/programFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
     imports: [
@@ -33,6 +34,7 @@ import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigne
             ]
         }),
         TipDateFieldModule,
+        TipDownloadFileModule,
     ],
     declarations: [ AmToCaRelationReport ]
 })
