@@ -8,7 +8,6 @@ import { GtProcessToolCriteriaService } from './gtProcessToolCriteria.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// import { saveAttachmentBars} from '../../attachmentBar/attachmentBar';
 import $log from 'hlog';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
@@ -679,7 +678,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.resultRemarksAttachSettings );
         this.setupAttachBars( this.instructionEditAttachSettings );
-        this.domain.allAttachmentBarSettings = [ this.resultRemarksAttachSettings ];
+        this.domain.allAttachmentBarSettings = [ this.resultRemarksAttachmentBar ];
         this.domain.allAttachmentBar = [this.instructionAttachmentBar,this.resultRemarksAttachmentBar,this.instructionEditAttachmentBar];
     }
 
@@ -1012,10 +1011,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     saveCritRows ( ) {
-        //! TODO - Migrate AttachmentBar
-        // return saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-        return new Promise(resolve => {
-
+        return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             let saveToolCriteriaRowRequestDTO = {
                 "assetNumber":  this.domain.gtSelectRow.toolNum,
                 "businessUnit": this.domain.gtSelectRow.businessUnit,
@@ -1073,7 +1069,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             super.unlockRecord(this.domain.gtSelectRow.gtsn);
                         }
                     }
-                    resolve("");
+                    Promise.resolve("");
                     
                 } );
             }
@@ -1216,8 +1212,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     insertCriteriaDone () {
-        //! TODO - Migrate AttachmentBar
-        // saveAttachmentBars([ this.instructionEditAttachSettings ]).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([ this.instructionEditAttachmentBar ]).then(() => {
             if ( this.insertCriteriaObj.commonCriteria) {
                 let params = {
                     "critCode":         this.insertCriteriaObj.commonCriteria,
@@ -1332,7 +1327,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     }
                 } );
             }
-        // });
+        });
     }
 
     insertCriteriaCancel () {

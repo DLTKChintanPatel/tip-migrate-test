@@ -14,7 +14,7 @@ import { StateInfoService } from "../../common/stateInfoService/stateInfoService
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
-import { showFirstPane, hideFirstPane } from "../splitter/splitter";
+// import { showFirstPane, hideFirstPane } from "../splitter/splitter";
 import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -949,14 +949,14 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             angular.element("#shopFloorUiTop").show();
             angular.element('#pageContent').removeClass("no-margin");
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfecomplainthandling")) {
-                showFirstPane("ShopFloorSplitter");
+                // showFirstPane("ShopFloorSplitter"); // need to work
             }
         } else {
             angular.element("#stickySidebar").hide();
             angular.element("#shopFloorUiTop").hide();
             angular.element('#pageContent').addClass("no-margin");
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfecomplainthandling")) {
-                hideFirstPane("ShopFloorSplitter");
+                // hideFirstPane("ShopFloorSplitter");
             }
         }
     }

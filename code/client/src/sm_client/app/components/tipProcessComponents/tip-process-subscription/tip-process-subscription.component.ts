@@ -2,7 +2,7 @@ import { Component, Input, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import lodash from "lodash";
 import $log from 'hlog';
-import Enums from "../../common/enums";
+import  { Enums } from "../../common/enums-angular";;
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";

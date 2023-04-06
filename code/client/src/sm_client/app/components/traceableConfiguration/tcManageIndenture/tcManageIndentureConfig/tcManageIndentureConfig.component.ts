@@ -6,9 +6,9 @@ import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.co
 import {TcManageIndentureConfigService} from "./tcManageIndentureConfig.service";
 import lodash from "lodash";
 import {
+    TipAttachmentBarComponent,
     TipAttachmentSettings
 } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-// import {cancelAttachmentBars, saveAttachmentBars} from "../../../attachmentBar/attachmentBar";
 import {updateGSerialAssignRequestDTO} from "../../../../common/dataservice/dto/updateGSerialAssignRequestDTO.model";
 import {TipQaUiElement, TipQaUiElementId} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
@@ -40,6 +40,8 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild("serialAssignAttachment") serialAssignAttachment: TipAttachmentBarComponent;
+
 
     constructor(tcManageIndentureConfigService : TcManageIndentureConfigService,
                 traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
@@ -109,8 +111,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     }
 
     saveSerialNumRel() : void {
-        //! TODO - Migrate AttachmentBar
-        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             let params : updateGSerialAssignRequestDTO = {
                 "gSerialAssign": this.manageIndenturedConfig,
                 "memoText":      this.memoText.text,
@@ -130,17 +131,16 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                         this.loadUi();
                     }
                 });
-        // });
+        });
     }
 
     cancelSerialNumRel() : void {
-        //! TODO - Migrate AttachmentBar
-        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.manageIndenturedConfig = lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation);
             this.memoText = lodash.cloneDeep(this.domain.manageIndenturedMemoText);
             this.domain.isConfigUpdating = false;
             this.loadUi();
-        // });
+        });
     }
 
     //length is erroring out in super
@@ -163,6 +163,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
         };
         this.setupAttachBars( this.serialAssignAttachSettings );
         this.domain.allAttachmentBarSettings = [ this.serialAssignAttachSettings ];
+        this.domain.allAttachmentBarComponents = [ this.serialAssignAttachment ];
         if (this.manageIndenturedConfig) {
             this.serialAssignAttachSettings.attachmentGrp = lodash.cloneDeep(this.manageIndenturedConfig.custSnAttachmentGrp);
         }

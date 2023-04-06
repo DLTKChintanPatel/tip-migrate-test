@@ -9,7 +9,7 @@ import { SFEInstructionDataResponseDTO } from "../../../../../common/dataservice
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../../../../utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "../../../../../utils/htmlComponentUtils";
-import Enums from "../../../../common/enums";
+import { Enums } from "../../../../common/enums-angular";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../../common/enums-angular";
 import { GridComponent } from "../../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../../../../tipBasicComponents/grid/grid.types";

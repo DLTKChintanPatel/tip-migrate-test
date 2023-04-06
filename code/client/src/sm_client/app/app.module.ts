@@ -22,6 +22,7 @@ import { UIRouterModule } from '@uirouter/angular';
 import { appState } from './app.state';
 import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.module';
 import { TipMenuItemComponentsModule } from './common/html/TipMenuItemComponents.module';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 
 @NgModule({
   imports: [
@@ -44,7 +45,7 @@ import { TipMenuItemComponentsModule } from './common/html/TipMenuItemComponents
     DxHtmlEditorModule,
     TipMenuItemComponentsModule,
     ModalModule.forRoot(),
-    UIRouterModule.forRoot({ states: [ appState ]})
+    UIRouterModule.forRoot({ states: [ appState ]}),
   ],
   providers: [
     httpInterceptorProviders

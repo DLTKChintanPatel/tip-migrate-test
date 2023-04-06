@@ -5,7 +5,7 @@ import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty, isNullOrEmpty } from '../../../utils/objectUtils';
-import Enums from '../enums';
+import { Enums } from '../enums-angular';
 import { INFO_DRILLDOWN_TYPE } from "../enums-angular";
 import { InfoDrilldownRequestDTO } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { KeyValueDTO } from '../../../common/dataservice/dto/keyValueDTO.model';
