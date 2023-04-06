@@ -8,7 +8,7 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { SaveStatisticalProcessControlModuleDTO } from "src/sm_client/app/common/dataservice/dto/saveStatisticalProcessControlModuleDTO.model";
 import { SpcPwadmin } from "src/sm_client/app/common/dataservice/domain/spcPwadmin.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { Enums } from "../../enums-angular";
+import { Enums, MESSAGE_DIALOG_BOX } from "../../enums-angular";
 
 @Component({
     selector: 'statistical-process-control-module',
@@ -79,7 +79,7 @@ export class StatisticalProcessControlModuleComponent {
         if (this.vari[0][translatedi18nPropertyValue]) {
             translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
         }
-        this.tipSharedService.messageDialogBoxService.show(translatedi18nPropertyValue, Enums.MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxService.show(translatedi18nPropertyValue, MESSAGE_DIALOG_BOX.OK);
     }
 
     checkBoxToggled(dataFieldName: string): void {
