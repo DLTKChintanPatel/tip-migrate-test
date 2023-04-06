@@ -329,18 +329,18 @@ public class DatabaseConnection {
                     sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() +
                             " -i \"" + file.getAbsolutePath() + "\" -I  -b -r ";
                 }
-                Log.appendLog("DB connection string: " + "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName());
+                //Log.appendLog("DB connection string: " + "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName());
             } else {
                 sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName;
-                Log.appendLog("DB connection string: " + "sqlplus -S " + connectionSettings.getUserName() +"/"+ "<password>" +"@"+ serverName);
+                //Log.appendLog("DB connection string: " + "sqlplus -S " + connectionSettings.getUserName() +"/"+ "<password>" +"@"+ serverName);
             }
-            Log.appendLog("About to establish DB connection");
+            //Log.appendLog("About to establish DB connection");
             if(Settings.os.contains("win")) {
                 processBuilder.command("cmd.exe", "/c", sqlCommand);
             }else{
                 processBuilder.command("bash", "-c", sqlCommand);
             }
-            Log.appendLog("Done establishing DB connection");
+            //Log.appendLog("Done establishing DB connection");
             proc = processBuilder.start();
             BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
             BufferedReader stdError = new BufferedReader(new InputStreamReader(proc.getErrorStream()));
@@ -356,7 +356,7 @@ public class DatabaseConnection {
                     );
                     executeOracleScriptWithServerOutputAndParaMeters(proc, file, commandLineParameter);
                 } else {
-                    Log.appendLog("About to executeOracleScriptWithServerOutput ");
+                    //Log.appendLog("About to executeOracleScriptWithServerOutput ");
                     executeOracleScriptWithServerOutput(proc, file);
                 }
             }
