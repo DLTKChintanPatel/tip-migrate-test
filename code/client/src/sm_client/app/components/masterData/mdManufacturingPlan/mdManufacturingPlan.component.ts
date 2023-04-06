@@ -242,7 +242,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
             this.domain.clearFlags();
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.dispatchEvent("CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES");
-        });
+        // });
     }
     addNewRecord() {
         this.domain.recordEdited = true;
@@ -276,7 +276,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         } else {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.domain.dispatchEvent("SAVE_MANUFACTURING_PLAN_RECORD_CHANGES");
-            });
+            // });
         }
     }
 

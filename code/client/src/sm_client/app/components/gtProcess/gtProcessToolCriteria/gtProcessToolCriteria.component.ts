@@ -41,7 +41,7 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
-import { map } from 'rxjs/operators';
+import { first, map } from 'rxjs/operators';
 
 @Component({
 	selector: 'gt-process-query',
@@ -1052,7 +1052,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 let message = this.vari[0].PLEASE_ENTER_ACTION;
                 this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
             } else {
-                return this.gtProcessService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO ).subscribe( data =>{
+                return firstValueFrom(this.gtProcessService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO )).then( data =>{
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1069,8 +1069,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             super.unlockRecord(this.domain.gtSelectRow.gtsn);
                         }
                     }
+                    resolve("");
+                    
                 } );
             }
+        // });
         });
     }
 
@@ -1324,7 +1327,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     }
                 } );
             }
-        });
+        // });
     }
 
     insertCriteriaCancel () {
