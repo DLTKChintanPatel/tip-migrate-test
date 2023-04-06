@@ -1,7 +1,7 @@
-export function makeModalResizableAndDraggable(selector: any) {
-    ($(selector).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
-    ($(selector).find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
-    $(selector).on('show.bs.modal', function () {
+export function makeModalResizableAndDraggable(selector: string | HTMLElement) {
+    ($(selector as any).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
+    ($(selector as any).find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
+    $(selector as any).on('show.bs.modal', function () {
         $(this).find('.modal-body').css({
             'max-height': '100%'
         });
@@ -13,12 +13,12 @@ export function makeAllTipUsedModalResizableAndDraggable() {
     tipUsedModalSelected.forEach(makeModalResizableAndDraggable)
 }
 
-export function showModal(selector: any) {
-    ($(selector) as any).modal('show')
+export function showModal(selector: string | HTMLElement) {
+    ($(selector as any) as any).modal('show')
 }
 
-export function hideModal(selector: any) {
-    ($(selector) as any).modal('hide')
+export function hideModal(selector: string | HTMLElement) {
+    ($(selector as any) as any).modal('hide')
 }
 
 //When findform is open form such a screen where background tab is not implemented as Component.
