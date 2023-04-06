@@ -49,7 +49,7 @@ export class TipDxListHelper {
         }
         this.configList = [];
         this.configListMap = new Map();
-        this.userData = dataService.getUser().getUserData();
+        this.userData = dataService.getUser() ? dataService.getUser().getUserData() : null;
         this.securityGroups = {};
         this.selectedLayoutConfig = {}
     }
@@ -262,7 +262,10 @@ export class TipDxListHelper {
                 this.userData = this.dataService.getUser().getUserData();
                 //Create a configuration list to display in dropdown list
                 for (let i = 0; i < data.length; i++) {
-                    this.configList.push({ "value": data[i].gUserSettingsPk, "text": data[i].configName });
+                    let listItem = this.configList.filter(config => config.value === data[i].gUserSettingsPk);
+                    if (listItem.length == 0) {
+                        this.configList.push({ "value": data[i].gUserSettingsPk, "text": data[i].configName });
+                    }
                 }
                 this.selectBoxInstance.getDataSource().reload();
                 //Create map of grid config list where id is primary key of gUserSettings and value is grid config object

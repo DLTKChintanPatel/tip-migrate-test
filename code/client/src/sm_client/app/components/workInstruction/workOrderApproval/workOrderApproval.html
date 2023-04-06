@@ -1,5 +1,5 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
-    <genericapprovals
+    <!-- <genericapprovals
         plan-item= "WORK ORDER"
         plan-number= "vm.domain.workInstructions.selectedWo.planNumber"
         plan-revision= "vm.domain.workInstructions.selectedWo.planRevision"
@@ -13,5 +13,20 @@
         view-only= "vm.gridIsViewOnly"
         parentScope = 'vm'
         should-validate-operation-steps="true"
-    ></genericapprovals>
+    ></genericapprovals> -->
+
+    <generic-approval
+        [planItem]="'WORK ORDER'"
+        [planNumber]="domain.workInstructions.selectedWo.planNumber"
+        [planRevision]="domain.workInstructions.selectedWo.planRevision"
+        [businessUnit]="domain.workInstructions.selectedWo.businessUnit"
+        [itemValue]="domain.workInstructions.selectedWo.workOrder"
+        [parentObject]="domain.workInstructions.selectedWo"
+        [revision]="domain.workInstructions.header.changeEventNum"
+        [planApprovalStatus]="domain.workInstructions.selectedWo.planApprovalStatus"
+        [viewOnly]="gridIsViewOnly"
+        [fromMdWorkOrder]="false"
+        [parentVm]="thisContext"
+        >
+    </generic-approval>
 </div>  

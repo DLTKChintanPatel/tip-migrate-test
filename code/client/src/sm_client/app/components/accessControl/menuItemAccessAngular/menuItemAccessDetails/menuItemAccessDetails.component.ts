@@ -39,6 +39,28 @@ import { UIRouter } from '@uirouter/core';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { AcMenuItemDTO } from 'src/sm_client/app/common/dataservice/dto/acMenuItemDTO.model';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { AccessControlModuleComponent } from '../../../common/moduleSetupAngular/accessControlModule/accessControlModule.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { AdvProductQualityModuleComponent } from '../../../common/moduleSetupAngular/advProductQualityModule/advProductQualityModule.components';
+import { AuditManagementModuleComponent } from '../../../common/moduleSetupAngular/auditManagementModule/auditManagementModule.component';
+import { ChangeManagementModuleComponent } from '../../../common/moduleSetupAngular/changeManagementModule/changeManagementModule.component';
+import { ComplaintHandlingModuleComponent } from '../../../common/moduleSetupAngular/complaintHandlingModule/complaintHandlingModule.component';
+import { CorrectiveActionModuleComponent } from '../../../common/moduleSetupAngular/correctiveActionModule/correctiveActionModule.component';
+import { DocumentManagementModuleComponent } from '../../../common/moduleSetupAngular/documentManagementModule/documentManagementModule.component';
+import { FailureModeEffectsModuleComponent } from '../../../common/moduleSetupAngular/failureModeEffectsModule/failureModeEffectsModule.component';
+import { TrainingManagementModuleComponent } from '../../../common/moduleSetupAngular/trainingManagementModule/trainingManagementModule.component';
+import { TemperatureControlledInventoryModuleComponent } from '../../../common/moduleSetupAngular/temperatureControlledInventoryModule/temperatureControlledInventoryModule.component';
+import { SupplierRatingModuleComponent } from '../../../common/moduleSetupAngular/supplierRatingModule/supplierRatingModule.component';
+import { StatisticalProcessControlModuleComponent } from '../../../common/moduleSetupAngular/statisticalProcessControlModule/statisticalProcessControlModule.component';
+import { ShopFloorExecutionModuleComponent } from '../../../common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.component';
+import { element } from 'angular';
+import { RiskManagementModuleComponent } from '../../../common/moduleSetupAngular/riskManagementModule/riskManagementModule.component';
+import { GageAndToolModuleComponent } from '../../../common/moduleSetupAngular/gageAndToolModule/gageAndToolModule.component';
+import { InProcessInspectionModuleComponent } from '../../../common/moduleSetupAngular/inProcessInspectionModule/inProcessInspectionModule.component';
+import { MasterDataModuleComponent } from '../../../common/moduleSetupAngular/masterDataModule/masterDataModule.component';
+import { NonConformanceModuleComponent } from '../../../common/moduleSetupAngular/nonConformanceModule/nonConformanceModule.component';
+import { SerialNumberModuleComponent } from '../../../common/moduleSetupAngular/serialNumberModule/serialNumberModule.component';
+import { ReceivingInspectionModuleComponent } from '../../../common/moduleSetupAngular/receivingInspectionModule/receivingInspectionModule.component';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -70,16 +92,126 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     gridSettings: any;
     warningNoStockroom: string;
     menuItemAccessGridHelper: GridHelper;
-    menuItemAccessGridDataSource: TipGridDataSource<ExtendedAcMenuItemDTO>; 
+    menuItemAccessGridDataSource: TipGridDataSource<ExtendedAcMenuItemDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("MenuItemAccessReportModal") MenuItemAccessReportModal: ElementRef;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    constructor(private menuItemAccessDetailsService: MenuItemAccessDetailsService, public domain: MenuItemAccessDomain, 
+
+    accessControlModule = new LazyLoadedChildHelper<AccessControlModuleComponent>();
+    @ViewChild(AccessControlModuleComponent) set accessControlModuleInit(element: AccessControlModuleComponent) {
+        this.accessControlModule.componentSetter(element);
+    }
+
+    advProductQualityModule = new LazyLoadedChildHelper<AdvProductQualityModuleComponent>();
+    @ViewChild(AdvProductQualityModuleComponent) set advProductQualityModuleInit(element: AdvProductQualityModuleComponent) {
+        this.advProductQualityModule.componentSetter(element);
+    }
+
+    auditManagementModule = new LazyLoadedChildHelper<AuditManagementModuleComponent>();
+    @ViewChild(AuditManagementModuleComponent) set auditManagementModuleComponentInit(element: AuditManagementModuleComponent) {
+        this.auditManagementModule.componentSetter(element);
+    }
+
+    changeManagementModule = new LazyLoadedChildHelper<ChangeManagementModuleComponent>();
+    @ViewChild(ChangeManagementModuleComponent) set changeManagementModuleComponentInit(element: ChangeManagementModuleComponent) {
+        this.changeManagementModule.componentSetter(element);
+    }
+
+    complaintHandlingModule = new LazyLoadedChildHelper<ComplaintHandlingModuleComponent>();
+    @ViewChild(ComplaintHandlingModuleComponent) set complaintHandlingModuleComponentInit(element: ComplaintHandlingModuleComponent) {
+        this.complaintHandlingModule.componentSetter(element);
+    }
+
+    correctiveActionModule = new LazyLoadedChildHelper<CorrectiveActionModuleComponent>();
+    @ViewChild(CorrectiveActionModuleComponent) set correctiveActionModuleComponentInit(element: CorrectiveActionModuleComponent) {
+        this.correctiveActionModule.componentSetter(element);
+    }
+
+    documentManagementModule = new LazyLoadedChildHelper<DocumentManagementModuleComponent>();
+    @ViewChild(DocumentManagementModuleComponent) set documentManagementModuleComponentInit(element: DocumentManagementModuleComponent) {
+        this.documentManagementModule.componentSetter(element);
+    }
+
+    failureModeEffectsModule = new LazyLoadedChildHelper<FailureModeEffectsModuleComponent>();
+    @ViewChild(FailureModeEffectsModuleComponent) set failureModeEffectsModuleeComponentInit(element: FailureModeEffectsModuleComponent) {
+        this.failureModeEffectsModule.componentSetter(element);
+    }
+    trainingManagementModule = new LazyLoadedChildHelper<TrainingManagementModuleComponent>();
+    @ViewChild(TrainingManagementModuleComponent) set trainingManagementModuleInit(element: TrainingManagementModuleComponent) {
+        this.trainingManagementModule.componentSetter(element);
+    }
+
+    temperatureControlledInventoryModule = new LazyLoadedChildHelper<TemperatureControlledInventoryModuleComponent>();
+    @ViewChild(TemperatureControlledInventoryModuleComponent) set temperatureControlledInventoryModuleInit(element: TemperatureControlledInventoryModuleComponent) {
+        this.temperatureControlledInventoryModule.componentSetter(element);
+    }
+
+    supplierRatingModule = new LazyLoadedChildHelper<SupplierRatingModuleComponent>();
+    @ViewChild(SupplierRatingModuleComponent) set supplierRatingModuleInit(element: SupplierRatingModuleComponent) {
+        this.supplierRatingModule.componentSetter(element);
+    }
+
+    statisticalProcessControlModule = new LazyLoadedChildHelper<StatisticalProcessControlModuleComponent>();
+    @ViewChild(StatisticalProcessControlModuleComponent) set statisticalProcessControlModuleInit(element: StatisticalProcessControlModuleComponent) {
+        this.statisticalProcessControlModule.componentSetter(element);
+    }
+
+    riskManagementModule = new LazyLoadedChildHelper<RiskManagementModuleComponent>();
+    @ViewChild(RiskManagementModuleComponent) set riskManagementModuleInit(element: RiskManagementModuleComponent) {
+        this.riskManagementModule.componentSetter(element);
+    }
+
+    gageAndToolModule = new LazyLoadedChildHelper<GageAndToolModuleComponent>();
+    @ViewChild(GageAndToolModuleComponent) set gageAndToolModuleInit(element: GageAndToolModuleComponent) {
+        this.gageAndToolModule.componentSetter(element);
+    }
+
+    inProcessInspectionModule = new LazyLoadedChildHelper<InProcessInspectionModuleComponent>();
+    @ViewChild(InProcessInspectionModuleComponent) set inProcessInspectionModuleInit(element: InProcessInspectionModuleComponent) {
+        this.inProcessInspectionModule.componentSetter(element);
+    }
+
+    masterDataModule = new LazyLoadedChildHelper<MasterDataModuleComponent>();
+    @ViewChild(MasterDataModuleComponent) set masterDataModuleInit(element: MasterDataModuleComponent) {
+        this.masterDataModule.componentSetter(element);
+    }
+
+    nonConformanceModule = new LazyLoadedChildHelper<NonConformanceModuleComponent>();
+    @ViewChild(NonConformanceModuleComponent) set nonConformanceModuleInit(element: NonConformanceModuleComponent) {
+        this.nonConformanceModule.componentSetter(element);
+    }
+
+    serialNumberModule = new LazyLoadedChildHelper<SerialNumberModuleComponent>();
+    @ViewChild(SerialNumberModuleComponent) set serialNumberModuleInit(element: SerialNumberModuleComponent) {
+        this.serialNumberModule.componentSetter(element);
+    }
+
+    receivingInspectionModule = new LazyLoadedChildHelper<ReceivingInspectionModuleComponent>();
+    @ViewChild(ReceivingInspectionModuleComponent) set receivingInspectionModuleInit(element: ReceivingInspectionModuleComponent) {
+        this.receivingInspectionModule.componentSetter(element);
+    }
+
+    shopFloorExecutionModule = new LazyLoadedChildHelper<ShopFloorExecutionModuleComponent>();
+    @ViewChild(ShopFloorExecutionModuleComponent) set shopFloorExecutionModuleInit(element: ShopFloorExecutionModuleComponent) {
+        this.shopFloorExecutionModule.componentSetter(element);
+    }
+
+
+
+
+
+
+
+
+
+    //@ViewChild(AccessControlModuleComponent) accessControlModule: AccessControlModuleComponent;
+
+    constructor(private menuItemAccessDetailsService: MenuItemAccessDetailsService, public domain: MenuItemAccessDomain,
         public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService) {
         super("menuItemAccessDetails", domain, tipSharedService);
         this.uiRouter = tipSharedService.uiRouter;
     }
-    
+
     ngOnInit(): void {
         super.onInit();
         super.activate();
@@ -115,7 +247,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             'F': this.vari[0].FORM,
             'T': this.vari[0].TABSHEET
         };
-        
+
         this.domain.isCreatingNewSecurityGroup = false;
 
         this.subscribeToEventQueueService(this.domain, "MODULE_TYPE_CHANGED", () => {
@@ -126,13 +258,13 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             this.setAccessOptions();
             this.initializeGrid();
         });
-        
+
         this.subscribeToEventQueueService(this.domain, "DOWNLOAD_REPORT_CLICKED", () => {
             this.downloadReportClicked();
         });
 
     }
-    
+
     ngAfterViewInit(): void {
         this.menuItemAccessGridHelper = new GridHelper(this.dataService, this.menuItemAccessListGridContainer, this.menuItemAccessListGenericName, this.dataGrid.getGridInstance());
         this.menuItemAccessGridDataSource = new TipGridDataSource(
@@ -269,8 +401,8 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             acModuleAccess.securityGroup = menuItem.securityGroup;
             acModuleAccess.moduleType = menuItem.moduleType;
             acModuleAccess.accessType = menuItem.accessType;
-            acModuleAccess.acGtsn = (menuItem.acGtsn) ? menuItem.acGtsn : 
-                ((this.domain.gtTool && this.domain.gtTool.menuGtAccessRecord && this.domain.gtTool.menuGtAccessRecord.acGtsn) 
+            acModuleAccess.acGtsn = (menuItem.acGtsn) ? menuItem.acGtsn :
+                ((this.domain.gtTool && this.domain.gtTool.menuGtAccessRecord && this.domain.gtTool.menuGtAccessRecord.acGtsn)
                 ? this.domain.gtTool.menuGtAccessRecord.acGtsn : 0);
             acModuleAccess.menuId = menuItem.menuId;
             acModuleAccess.businessUnit = menuItem.businessUnit;
@@ -447,7 +579,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                 }
             });
         };
-        
+
         gridConfig.onEditingStart = (row) => {
             this.currentSelectedMenuItemAccessRecord = row.data;
             this.currentRecordIndex = this.currentGridResults.indexOf(row.data);
@@ -560,72 +692,197 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         return hierarchyList;
     }
 
+    loadAcessControlModule (){
+        this.accessControlModule.loadComponent().then(element => {
+            element.openAccessControlModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'AC');
+        });
+    }
+
+    loadAdvProductQualityModule(){
+        this.advProductQualityModule.loadComponent().then(element => {
+            element.openAdvProductQualityModule(this);
+        });
+    }
+
+    loadAuditManagementModule(){
+        this.auditManagementModule.loadComponent().then(element => {
+            element.openAuditManagementModule(this);
+        });
+    }
+
+    loadChangeManagementModule(){
+        this.changeManagementModule.loadComponent().then(element => {
+            element.openChangeManagementModule(this);
+        });
+    }
+
+    // openComplaintHandlingModule(this);
+    loadComplaintHandlingModule(){
+        this.complaintHandlingModule.loadComponent().then(element => {
+            element.openComplaintHandlingModule(this);
+        });
+    }
+
+    loadCorrectiveActionModule(){
+        this.correctiveActionModule.loadComponent().then(element => {
+            element.openCorrectiveActionModule(this);
+        });
+    }
+
+    loadDocumentManagementModule(){
+        this.documentManagementModule.loadComponent().then(element => {
+            element.openDocumentManagementModule(this);
+        });
+    }
+
+    loadFailureModeEffectsModule(){
+        this.failureModeEffectsModule.loadComponent().then(element => {
+            element.openFailureModeEffectsModule(this);
+        });
+    }
+    loadTrainingManagementModule(){
+        this.trainingManagementModule.loadComponent().then(element => {
+            element.openTrainingManagementModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'TM');
+        });
+    }
+
+    loadTemperatureControlledInventoryModule(){
+        this.temperatureControlledInventoryModule.loadComponent().then(element => {
+            element.openTemperatureControlledInventoryModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'TCM');
+        });
+    }
+
+    loadSupplierRatingModule(){
+        this.supplierRatingModule.loadComponent().then(element => {
+            element.openSupplierRatingModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'SR');
+        });
+    }
+
+    loadStatisticalProcessControlModule(){
+        this.statisticalProcessControlModule.loadComponent().then(element => {
+            element.openStatisticalProcessControlModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'SPC');
+        });
+    }
+
+    loadRiskManagementModule(){
+        this.riskManagementModule.loadComponent().then(element => {
+            element.openRiskManagementModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'RSK');
+        });
+    }
+
+    loadGageAndToolModule(){
+        this.gageAndToolModule.loadComponent().then(element => {
+            element.openGageAndToolModule(this);
+        });
+    }
+
+    loadInProcessInspectionModule(){
+        this.inProcessInspectionModule.loadComponent().then(element => {
+            element.openInProcessInspectionModule(this);
+        });
+    }
+
+    loadMasterDataModule(){
+        this.masterDataModule.loadComponent().then(element => {
+            element.openMasterDataModule(this);
+        });
+    }
+
+    loadNonConformanceModule(){
+        this.nonConformanceModule.loadComponent().then(element => {
+            element.openNonConformanceModule(this);
+        });
+    } 
+
+    loadSerialNumberModule(){
+        this.serialNumberModule.loadComponent().then(element => {
+            element.openSerialNumberModule(this);
+        });
+    }
+
+    loadReceivingInspectionModule(){
+        this.receivingInspectionModule.loadComponent().then(element => {
+            element.openReceivingInspectionModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'RI');        });
+    }
+
+    loadShopFloorExecutionModul(){
+        this.shopFloorExecutionModule.loadComponent().then( element => {
+            element.openShopFloorExecutionModule(this.domain.currentSelectedSecurityGroupRecord.securityGroup, 'SFE');
+        });
+    }
+
+    
+    
+
+
+
     // TODO: Integrate when module setups are migrated
     openModuleSetup() {
-        // switch (this.domain.currentSelectedModule) {
-        //     case "AC":
-        //         openAccessControlModule(this);
-        //         break;
-        //     case "NC":
-        //         openNonConformanceModule(this);
-        //         break;
-        //     case "RI":
-        //         openReceivingInspectionModule(this);
-        //         break;
-        //     case "CA":
-        //         openCorrectiveActionModule(this);
-        //         break;
-        //     case "CH":
-        //         openComplaintHandlingModule(this);
-        //         break;
-        //     case "AM":
-        //         openAuditManagementModule(this);
-        //         break;
-        //     case "DM":
-        //         openDocumentManagementModule(this);
-        //         break;
-        //     case "SR":
-        //         openSupplierRatingModule(this);
-        //         break;
-        //     case "TM":
-        //         openTrainingManagementModule(this);
-        //         break;
-        //     case "IP":
-        //         openInProcessInspectionModule(this);
-        //         break;
-        //     case "SN":
-        //         openSerialNumberModule(this);
-        //         break;
-        //     case "SPC":
-        //         openStatisticalProcessControlModule(this);
-        //         break;
-        //     case "GT":
-        //         openGageAndToolModule(this);
-        //         break;
-        //     case "SFE":
-        //         openShopFloorExecutionModule(this);
-        //         break;
-        //     case "TCM":
-        //         openTemperatureControlledInventoryModule(this);
-        //         break;
-        //     // case "MD":
-        //     //     openMasterDataModule(this);
-        //     //     break;
-        //     case "APQ":
-        //         openAdvProductQualityModule(this);
-        //         break;
-        //     case "RSK":
-        //         openRiskManagementModule(this);
-        //         break;
-        //     case "FME":
-        //         openFailureModeEffectsModule(this);
-        //         break;
-        //     case "CM":
-        //         openChangeManagementModule(this);
-        //         break;
-        //     default:
-        //         break;
-        // }
+          switch (this.domain.currentSelectedModule) {
+             case "AC":
+                this.loadAcessControlModule();
+                 break;
+             case "NC":
+                this.loadNonConformanceModule();
+                break;
+            case "RI":
+                this.loadReceivingInspectionModule();
+                break;
+            case "CA":
+                this.loadCorrectiveActionModule();
+                break;
+            case "CH":
+                this.loadComplaintHandlingModule();
+                break;
+            case "AM":
+                this.loadAuditManagementModule();
+                break;
+            case "DM":
+                this.loadDocumentManagementModule();
+                break;    
+            case "IP":
+                this.loadInProcessInspectionModule();
+                break;
+            case "SN":
+                this.loadSerialNumberModule();
+                break;
+        
+            case "GT":
+                this.loadGageAndToolModule();
+                break;
+            case "SFE":
+                this.loadShopFloorExecutionModul();
+                break;
+            case "MD":
+                this.loadMasterDataModule();
+                break;
+            case "APQ":
+                this.loadAdvProductQualityModule();
+                break;
+            case "RSK":
+                this.loadRiskManagementModule();
+                break;
+            case "FME":
+                this.loadFailureModeEffectsModule();
+                break;
+            case "CM":
+                this.loadChangeManagementModule();
+                break;
+            case "SPC":
+                this.loadStatisticalProcessControlModule();
+                break;
+            case "SR":
+                this.loadSupplierRatingModule();
+                break;
+            case "TCM":
+                this.loadTemperatureControlledInventoryModule();
+                break;
+	        case "TM":
+                this.loadTrainingManagementModule();
+                break;
+            default:
+                 break;
+        }
     }
 
     downloadReportClicked() {

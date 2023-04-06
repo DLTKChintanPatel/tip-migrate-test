@@ -11,6 +11,7 @@ import { MenuItemAccessModule } from "./menuItemAccessAngular/menuItemAccess.mod
 import {
     GlobalProductParametersModule
 } from "./acAdministration/acProductSetup/globalProductParameters/globalProductParameters.module";
+import { ServerLogMaintenanceModule } from "./acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.module";
 
 @NgModule({
     imports:[
@@ -23,6 +24,7 @@ import {
         AcSecurityGroupModule,
         GlobalProductParametersModule,
         ImportExportBuSettingsModule,
+        ServerLogMaintenanceModule,
     ],
     declarations: [],
 })

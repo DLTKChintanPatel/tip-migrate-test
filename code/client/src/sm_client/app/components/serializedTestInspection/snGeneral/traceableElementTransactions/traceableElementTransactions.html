@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div role="tabpanel" class="tab-pane active">
         <div class="white-bk" id="panelTest">
@@ -7,7 +8,8 @@
                 </div>
                 <div class="col-md-4">
                     <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
-                        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()">
+                        (onDelete)="deleteSelectedRecord()" (onReactivate)="reactivateSelectedRecord()" [showDeleteButton]="!domain.isShopFloorTransaction"
+                        [showNewButton]="!domain.isShopFloorTransaction" [showSaveCancelButton]="!domain.isShopFloorTransaction" [showReactivateButton]="!domain.isShopFloorTransaction">
                     </tip-code-maintenance-header-button-row>
                 </div>
             </div>

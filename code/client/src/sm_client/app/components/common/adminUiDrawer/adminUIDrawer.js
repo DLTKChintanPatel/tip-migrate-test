@@ -11,7 +11,7 @@ import TipQaUi from '../tipqaui/tipqaUi';
 import 'angular-ui-sortable';
 
 let adminUiDrawerModule = angular.module('adminuidrawer', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable','tipqauicomponent'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', TipQaUi.name
 ])
 .directive('tipadminuidrawer', adminUiComponent);
 

@@ -64,6 +64,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
         this.domain.parentIdExpr = 'testStationNum';
         this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
         this.assetStatusList = [];
+        this.assetStatusCodeList = [];
         this.domain.currentName = "byEmployee";
         this.domain.defaultPriority = 0;
     }
@@ -130,7 +131,12 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
                 this.showWarningMessage(data.message);
             } else {
                 this.assetStatusList = data.statusList ? data.statusList : [];
-                this.assetStatusCodeList = this.assetStatusList.map(row => row.gtStatusCode).sort();
+                let notAllowedStatuses = ['IC', 'IS', 'OC', 'OE', 'OS', 'TI', 'TO'];
+                this.assetStatusList.forEach(row => {                    
+                    if (notAllowedStatuses.indexOf(row.gtStatusCode) == -1) {
+                        this.assetStatusCodeList.push(row.gtStatusCode);
+                    }
+                });
             }
         });
     }
