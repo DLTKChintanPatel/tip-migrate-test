@@ -1,7 +1,6 @@
 // LINT_TAG 8F27197EE3792AE4AAD6678698CCDF2DE6E10C18AC4B1FBCBA90E6E7ACAD7AFB
 'use strict';
 import $log from 'hlog';
-import supplierFindForm from '../supplierFindForm/supplierFindForm';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';

@@ -239,7 +239,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
                 "project":      this.workOrderData.project,
                 "businessUnit": this.userData.businessUnit
             };
-            this.angularDataService.getProjectList(params).then(data => {
+            this.angularDataService.getProjectList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

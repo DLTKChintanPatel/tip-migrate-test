@@ -13,7 +13,6 @@ import { NotificationService } from "../../common/notification/notification.serv
 import { StateInfoService } from "../../common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
-import { runClockOn } from "../common/sfeClock/sfeClock.controller";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { showFirstPane, hideFirstPane } from "../splitter/splitter";
 import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
@@ -52,6 +51,7 @@ import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.dom
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { StandardTextFindFormComponent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
+import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
 
 @Component({
     selector: 'complainthandling',
@@ -153,6 +153,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.domain.standardTextFindFormComponent.componentSetter(element);
     }
 
+    @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
     constructor(public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
         public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
 
@@ -213,6 +214,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     ngAfterViewInit(): void {
         this.initializeGridHelpers();
         this.setEditorConfigReverseComm();
+        this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
     }
 
     initializeGridHelpers(): void {
@@ -979,7 +981,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     checkClockOn(): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+            this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
                 $log.info("checkClockOn: ", result.clockedOn);
                 if (result.clockedOn) {
                     this.getClockState();

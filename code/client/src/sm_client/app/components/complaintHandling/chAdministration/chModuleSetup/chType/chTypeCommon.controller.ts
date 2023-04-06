@@ -77,7 +77,7 @@ export class ChTypeCommonController extends BaseComponentController {
         return this.domain.localizationService.edited;
     }
 
-    showWarningMessage(msg: string): Promise<void> {
+    showWarningMessage(msg: string): Promise<any> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
     }
 }

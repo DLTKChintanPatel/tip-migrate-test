@@ -28,8 +28,8 @@ export class PoNumberFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
     poNumberMRUValues: string[] = [];
-    releaseNumberMRUValues: number[] = [];
-    poLineNumberMRUValues: number[] = [];
+    releaseNumberMRUValues: string[] = [];
+    poLineNumberMRUValues: string[] = [];
     partNumberMRUValues: string[] = [];
     supplierMRUValues: string[] = [];
     partGroupMRUValues: string[] = [];

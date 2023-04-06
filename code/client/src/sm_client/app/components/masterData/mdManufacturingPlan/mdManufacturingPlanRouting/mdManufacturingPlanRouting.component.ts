@@ -72,7 +72,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
 
-    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
+    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("mdmanufacturingplanrouting", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.mdManufacturingPlanRoutingService = mdManufacturingPlanRoutingService;
         this.domain = mdManufacturingPlanDomain;
@@ -811,7 +811,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     }
 
     warnMismatchAlternate() {
-        let responsePromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.NO);
+        let responsePromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.NO);
         const planAlternate = lodash.get(this, 'domain.currentSelectedRecord.alternate', null);
         const routeAlternate = lodash.get(this, 'domain.routingData.gRouteCode.alternate', null);
         if (this.isNullOrEmptyString(routeAlternate)) {

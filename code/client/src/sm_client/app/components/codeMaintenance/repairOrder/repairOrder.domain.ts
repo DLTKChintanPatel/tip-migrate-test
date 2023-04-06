@@ -32,7 +32,7 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     partNumberMRUValues: string[];
-    customerNumberMRUValues: Map<string, string>;
+    customerNumberMRUValues: string[];
     customTabSettings: CustomTabInfoListSettings;
     workOrderGridState: any;
     originalWorkOrdersGridData: GWorkOrders[];

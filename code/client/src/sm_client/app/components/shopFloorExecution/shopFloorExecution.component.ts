@@ -153,6 +153,8 @@ import { LoginIdQueryRequestDTO } from '../../common/dataservice/dto/loginIdQuer
 import { TcmInventory } from '../../common/dataservice/domain/tcmInventory.model';
 import { SpecInstComponent } from '../tipCommonComponents/specInstComponent/specInstComponent.component';
 import { NotificationService } from '../../common/notification/notification.service';
+import { TipSfeMultiOpClockComponent } from '../common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 
 
 @Component({
@@ -606,7 +608,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-
+    tipSfeMultiOpClockComponent = new LazyLoadedChildHelper<TipSfeMultiOpClockComponent>();
+    @ViewChild(TipSfeMultiOpClockComponent) set tipSfeMultiOpClockInit(element: TipSfeMultiOpClockComponent) {
+        this.tipSfeMultiOpClockComponent.componentSetter(element);
+    }
 
     constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
             tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService) {

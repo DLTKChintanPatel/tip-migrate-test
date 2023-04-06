@@ -103,6 +103,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { NcSerialList } from "src/sm_client/app/common/dataservice/domain/ncSerialList.model";
 import { NcSerialListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialListRequestDTO.model";
 import { RICriteriaRecordDTO } from "src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model";
+import { map } from "rxjs/operators";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -4343,7 +4344,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.domain.isNcCreating || this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating) {
             this.ncRecord.ncInspector = this.userData.loginId;
             this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
-                this.ncRecord.ncDateCreat = result.data.currentDate;
+                this.ncRecord.ncDateCreat = result.currentDate;
             });
             if (this.userData.restrictCustomer) {
                 this.ncRecord.customerNumber = this.userData.restrictCustomer;
@@ -4433,7 +4434,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "businessUnit": this.userData.businessUnit,
             "rstatus":      'A'
         };
-        this.tipSharedService.angularDataService.listPartCriticalities(params).then(result => result.data).then(data => {
+        this.tipSharedService.angularDataService.listPartCriticalities(params).pipe(map(response => response.body)).subscribe(data => {
             if (data.partCriticalityList) {
                 data.partCriticalityList.forEach(code => {
                     let item = {
@@ -4745,7 +4746,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     setReleasedStatus(): void {
         this.currentPhysAccountability.checkedStatus = "R";
         this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
-            this.currentPhysAccountability.dateReleased = dateToFrmtDateDetailed(result.data.currentDate);
+            this.currentPhysAccountability.dateReleased = dateToFrmtDateDetailed(result.currentDate);
         });
         this.currentPhysAccountability.releasedBy = this.userData.loginId;
         this.currentPhysAccountability.dateCheckedOut = null;
@@ -6944,7 +6945,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    handleCreatedNcRecordFromRI(ncRecord: Nonconform, isFromDM: boolean = false): void {
+    handleCreatedNcRecordFromRI(ncRecord: Nonconform, isFromDM: boolean = false) {
         let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
         let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
         let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
@@ -6965,9 +6966,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId
             };
-            return this.tipSharedService.angularDataService.saveNcDiscrepancy(param_B)
-                .then(data1 => {
-                    data1 = data1.data;
+            return this.ncIdentificationService.saveNcDiscrepancy(param_B)
+                .subscribe(data1 => {
                     $log.info('Received: ', data1);
                     let message = data1.message;
                     if (message) {

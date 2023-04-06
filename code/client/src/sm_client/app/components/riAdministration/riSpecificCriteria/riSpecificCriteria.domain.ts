@@ -35,7 +35,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     partNumberMRUValues: string[];
-    customerNumberMRUValues: Map<string, string>;
+    customerNumberMRUValues: string[];
     supplierMRUValues: string[];
     siteCodeList: string[];
     memoText: string;

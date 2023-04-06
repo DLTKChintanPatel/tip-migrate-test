@@ -7,7 +7,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpTypeParamsService } from './ipTypeParams.service';
 import { IpTypeParamsDomain } from './ipTypeParams.domain';
@@ -27,7 +26,6 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     uiRouter: UIRouter;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    angularDataService: AngularDataService;
 
     constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 
             tipSharedService: TipSharedService) {

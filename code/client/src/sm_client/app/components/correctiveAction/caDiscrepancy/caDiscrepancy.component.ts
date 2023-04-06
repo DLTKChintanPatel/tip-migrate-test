@@ -29,7 +29,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 import { AcIds } from "src/sm_client/app/common/dataservice/domain/AcIds.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent, getGridInstance } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent, getGridInstance, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";

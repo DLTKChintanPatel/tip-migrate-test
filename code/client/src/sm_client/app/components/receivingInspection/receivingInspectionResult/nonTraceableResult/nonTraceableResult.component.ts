@@ -39,8 +39,9 @@ import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-u
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
 import { SpcPastResultsDetailsStandaloneComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import linkedNcCreationPromptComponent from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
+import { map } from 'rxjs/operators';
+
 @Component({
     templateUrl: './nonTraceableResult.html',
     selector: 'non-traceable-result'
@@ -937,12 +938,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "businessUnit": this.userData.businessUnit,
             "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
         };
-        this.angularDataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
-            .then(data => {
+        this.angularDataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO).pipe(map(response => response.body))
+            .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers ? data.data.subtiers : [];
+                    this.domain.riAssociatedSubTierSuppliersGridData = data.subtiers ? data.subtiers : [];
                     this.domain.associatedSubtiersIndices = [];
                     for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
                         this.domain.associatedSubtiersIndices.push(i);
@@ -1336,9 +1337,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         let params = {
             "loginId": this.userData.loginId,
         };
-        return this.angularDataService.getUserPref(params).then(result => {
-            if (result.data.ldata) {
-                let userPrefdata = JSON.parse(result.data.ldata);
+        return  firstValueFrom(this.nonTraceableResultService.getUserPref(params)).then(result => {
+            if (result.ldata) {
+                let userPrefdata = JSON.parse(result.ldata);
                 this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
                 this.defaultOperationCode = userPrefdata.defaultOperationCode;
                 this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;

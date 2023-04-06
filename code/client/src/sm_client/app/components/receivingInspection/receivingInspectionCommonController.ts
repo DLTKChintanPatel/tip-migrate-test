@@ -1,7 +1,6 @@
 // LINT_TAG BFAE5FCF68B93A9D5699CCF90B88E7419D257480A15A9CDF2DC81B36496E9DE7
 'use strict';
 import $log from 'hlog';
-import { openEmailReport } from './../common/emailReport/emailReport.controller';
 import { NotificationService } from '../../common/notification/notification.service';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
@@ -1198,7 +1197,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
     // }
 
     emailReport() {
-        openEmailReport(this, this.prepParamsForReport(), 'ReceivingInspectionRecordRequestDTO');
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: this.prepParamsForReport()});
     }
 
     // addFieldsToDownloadForm(form) {

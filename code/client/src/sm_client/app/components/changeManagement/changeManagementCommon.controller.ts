@@ -781,10 +781,12 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "CM"
         };
-        return this.angularDataService.recordLockStatus(params).pipe(
-            map(response => response.body))
-            .subscribe(data => {
+        return firstValueFrom(this.changeManagementService.recordLockStatus(params)).then( data => {
+            if (data) {
                 this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+                return data;
+            }
+            return null;
             });
     }
 
@@ -843,8 +845,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "lockSN":       lockSn,
             "moduleCode":   moduleCode
         };
-        return this.angularDataService.updateRecordLockWithNewSession(params)
-            .then(result => result.data)
+        return firstValueFrom(this.changeManagementService.updateRecordLockWithNewSession(params))
             .then(data => {
                 if (data) {
                     if (data.message) {

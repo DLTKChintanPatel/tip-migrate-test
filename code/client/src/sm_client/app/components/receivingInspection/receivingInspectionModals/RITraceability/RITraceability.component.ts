@@ -145,7 +145,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                         'receiverNum':  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                         'businessUnit': this.domain.modifiedRiIdentRec.riRecord.businessUnit
                     };
-                    promise = this.angularDataService.getRiTransactList(params).then(result => result.data).then(data => {
+                    promise = this.riTraceabilityService.getRiTransactList(params).subscribe(data => {
                         this.domain.modifiedRiIdentRec.transactList = data.riTransactList;
                         this.riTraceGridData = data.riTransactList;
                     });

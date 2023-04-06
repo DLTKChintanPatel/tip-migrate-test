@@ -35,7 +35,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     partNumberMRUValues: string[];
-    customerNumberMRUValues: Map<string, string>;
+    customerNumberMRUValues: string[];
     siteCodeList: string[];
     memoText: string;
     memoTextEdited: boolean;

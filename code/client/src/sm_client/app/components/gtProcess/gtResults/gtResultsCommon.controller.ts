@@ -295,7 +295,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
         });
     }
 
-    getMemoText(mtsn: number): Promise<string> {
+    getMemoText(mtsn: number): Promise<any> {
         return new Promise((resolve, reject) => {
             if (!mtsn) {
                 resolve('');

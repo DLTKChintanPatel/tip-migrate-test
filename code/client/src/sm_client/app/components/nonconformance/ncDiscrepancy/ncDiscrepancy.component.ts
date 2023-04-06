@@ -1784,8 +1784,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     "referenceDesignator": this.ncLineItem.referenceDesignator,
                     "businessUnit":        this.ncRecord.businessUnit
                 };
-                this.tipSharedService.angularDataService.getTraceableBOMDrilldown(params).then(result => {
-                    let data = result.data;
+                this.tipSharedService.angularDataService.getTraceableBOMDrilldown(params).pipe(map(response => response.body)).subscribe(result => {
+                    let data = result;
                     if (data.message) {
                         this.focusId = null;
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -2255,7 +2255,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage.this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.acceptedWarning = true;
                                 this.processToNextStatus(isAutoClose);

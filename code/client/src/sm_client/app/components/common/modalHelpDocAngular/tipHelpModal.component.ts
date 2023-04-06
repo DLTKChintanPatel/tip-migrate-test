@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { environment } from 'src/environments/environment';
 import { TipHelpModalService } from './tipHelpModal.service';
 
@@ -23,7 +22,6 @@ export class TipHelpModalComponent implements OnInit, OnDestroy {
 
 	constructor(angularDataService: AngularDataService, tipHelpModalService: TipHelpModalService) {
 		this.angularDataService = angularDataService;
-        this.angularDataService = angularDataService;
         this.tipHelpModalService = tipHelpModalService;
 	}
 

@@ -70,6 +70,7 @@ import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncW
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
+import { map } from "rxjs/operators";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -670,11 +671,11 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.dataModified();
         }
         let params = { ...this.popup67Obj };
-        this.tipSharedService.angularDataService.updateNcCostPopupData(params)
-            .then(data => {
+        this.tipSharedService.angularDataService.updateNcCostPopupData(params).pipe(map(response => response.body))
+            .subscribe(data => {
                 $log.info('popUp75PnList: ', data);
-                if (data.data.message) {
-                    let warningMessage = data.data.message;
+                if (data.message) {
+                    let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });

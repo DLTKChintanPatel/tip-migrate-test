@@ -1,7 +1,6 @@
 // LINT_TAG 287FFC83B7D337C0718534905971D0961A21D0A9A5A4CFE57AA282CAD9E03BEA
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { downloadFileFromServer } from '../../../common/downloadFile/downloadFile.controller';
 import lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
 import { UIRouter } from '@uirouter/angular';

@@ -13,9 +13,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { NcToCaReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncToCaReportRequestDTO.model';
-import { openPartNumberFindForm } from 'src/sm_client/app/components/common/partNumberFindForm/partNumberFindForm.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({

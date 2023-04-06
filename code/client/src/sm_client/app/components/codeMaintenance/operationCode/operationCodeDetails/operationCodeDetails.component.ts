@@ -779,7 +779,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         } else {
             if ( !this.operationRecord || !this.operationRecord.operationCode ) {
                 this.warningMessage = this.vari[0].ENTER_OPERATION_CODE;
-                this.messageDialogBoxService.show(this.warningMessage);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             }
         }
@@ -808,9 +808,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                     "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
                     "operationRecord":       operationRecord
                 };
-                this.angularDataService.updateRouteCodeTemplateList( params ).then( data =>{
-                    if ( data.data.message ) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.angularDataService.updateRouteCodeTemplateList( params ).pipe(map(response => response.body)).subscribe( data =>{
+                    if ( data.message ) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } );
             }

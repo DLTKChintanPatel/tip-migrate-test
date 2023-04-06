@@ -379,7 +379,7 @@ export class RouteCodeFindFormComponent implements OnInit {
     getBUIntegratedInterfaceInfo(mrpType) {
         let self = this;
         if (!self.userData.interfaceProfileListForCurrentBU) {
-            let response = this.getBUIntegratedInterfaceInfoFromDBPromise();
+            let response: any = this.getBUIntegratedInterfaceInfoFromDBPromise();
             return response.then(result => {
                 if (result.data) {
                     this.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep(result.data.interfaceProfileToBuDTO);

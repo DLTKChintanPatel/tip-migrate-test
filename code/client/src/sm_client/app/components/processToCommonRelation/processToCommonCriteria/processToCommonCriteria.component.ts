@@ -312,7 +312,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         return false;
     }
 
-    commonCriteriaFindFormGridClickOK ( selectedCriterias: CommonCriteriaFindFormEvent ): void {
+    commonCriteriaFindFormGridClickOK ( selectedCriterias: IpCommCrit[] ): void {
         if (lodash.size(selectedCriterias) > 0) {
             let recordAlreadyExist = this.checkDuplicatedRecordExist(selectedCriterias);
             if (recordAlreadyExist) {

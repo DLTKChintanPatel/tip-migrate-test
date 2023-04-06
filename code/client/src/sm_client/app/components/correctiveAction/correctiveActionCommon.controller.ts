@@ -28,7 +28,7 @@ import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.
 import { Correct } from "../../common/dataservice/domain/correct.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { GridComponent, getGridInstance } from "../tipBasicComponents/grid/grid.component";
+import { GridComponent, getGridInstance, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { CaType } from "../../common/dataservice/domain/caType.model";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";

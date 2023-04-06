@@ -100,7 +100,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
                             if (rows.length == 0) {
                                 this.riTraceSelectGridClickOK(null);
                             } else {
-                                this.messageDialogBoxService.show(this.lang['TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'], this.enums.MESSAGE_DIALOG_BOX.YESNO).subscribe(choice => {
+                                this.messageDialogBoxService.show(this.lang['TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'], this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         if (rows.length == 1) {
                                             this.riTraceSelectGridClickOK(rows[0]);

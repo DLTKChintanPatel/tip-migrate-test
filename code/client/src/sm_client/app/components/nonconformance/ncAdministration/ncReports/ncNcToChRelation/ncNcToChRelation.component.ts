@@ -13,8 +13,6 @@ import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import angular from 'angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { downloadFileFromServer } from 'src/sm_client/app/components/common/downloadFile/downloadFile.controller';
-import { openLocationFindForm } from 'src/sm_client/app/components/common/locationFindForm/locationFindForm.controller';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NcReportsDomain } from '../ncReports.domain';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';

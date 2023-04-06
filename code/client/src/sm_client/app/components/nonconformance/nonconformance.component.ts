@@ -2403,7 +2403,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     
     saveNcType(): Promise<boolean> {
         let params = this.ncTypeSetupDomain.getSaveNcTypeReqDto();
-        return this.tipSharedService.angularDataService.saveOrUpdateNcType(params).then(data => {
+        return firstValueFrom(this.nonconformanceService.saveOrUpdateNcType(params)).then(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
@@ -3055,7 +3055,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
                 this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
-                    element.dataSource[element.bindValue] = frmtDateToDate(result.data.currentDate, true);
+                    element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
                     this.domain.dispatchEvent('CUSTOM_DATE_TIME_MODIFIED');
                 });
             } else {

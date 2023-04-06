@@ -856,7 +856,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     saveTestInspect(params: TestInspectSaveRequestDTO) {
         this.testInspectCreateService.saveTestInspect(params).subscribe(response => {
             response = response;
-            let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+            let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
             if (response && response && !isNullOrEmpty(response.woCloseVerificationMsg)) {
                 woCloseVerificationMsgPromise = this.messageDialogBoxService.show(response.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             }

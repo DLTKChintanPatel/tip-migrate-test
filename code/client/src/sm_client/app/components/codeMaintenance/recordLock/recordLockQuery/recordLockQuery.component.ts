@@ -8,7 +8,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import lodash from 'lodash';
 import { UIRouter } from '@uirouter/core';
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
-import { openCountryCodeFindForm } from "../../../common/countryCodeFindForm/countryCodeFindForm.controller";
 import { RecordLockCommonController } from '../recordLockCommon.controller';
 import { RecordLockQueryService } from './recordLockQuery.service';
 import { RecordLockDomain } from '../recordLock.domain';

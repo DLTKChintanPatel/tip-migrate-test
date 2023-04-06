@@ -21,7 +21,6 @@ import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { AmTypeToCommCritAuditListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToCommCritAuditListRequestDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import moment from "moment";
-import { downloadFileFromServer } from "../../common/downloadFile/downloadFile.controller";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 

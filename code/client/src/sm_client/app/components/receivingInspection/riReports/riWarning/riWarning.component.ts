@@ -25,7 +25,7 @@ export class RiWarning extends RiWarningCommonController implements OnInit, OnDe
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        this.domain.accessType = this.tipSharedService.angularDataService.getUser().getUserData().menuAccessMap.RIfrmRiWarning36.accessType;
+        this.domain.accessType = this.userData?.menuAccessMap.RIfrmRiWarning36?.accessType;
     }
     ngOnInit(): void {
         super.onInit();

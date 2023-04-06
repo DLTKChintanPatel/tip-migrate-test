@@ -8,7 +8,6 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
 
 import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../common/enums-angular';
@@ -56,11 +55,11 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     API_BASE_URL: any;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
+    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
        super("mdmanufacturingplan", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
        
-           this.angularDataService = angularDataService;
+        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdManufacturingPlanService = mdManufacturingPlanService;
         this.vari = this.angularDataService.returnLanguage();

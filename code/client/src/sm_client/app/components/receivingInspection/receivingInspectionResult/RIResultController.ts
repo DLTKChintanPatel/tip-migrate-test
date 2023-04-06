@@ -36,6 +36,7 @@ import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZ
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
+import { map } from 'rxjs/operators';
 
 // For handling the common functionality
 @Component({
@@ -271,8 +272,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 "businessUnit": this.userData.businessUnit,
                 "inspOrigin":   this.domain.currentSelectedRI.inspOrigin
             };
-            this.angularDataService.getRiCritRequiredToolsValidationData(params).then(result => {
-                let data = result.data;
+            this.angularDataService.getRiCritRequiredToolsValidationData(params).pipe(map(response => response.body)).subscribe(result => {
+                let data = result;
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -523,7 +524,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     getTcmInventoryListForRiTransacts(params) {
-        return this.angularDataService.getTcmInventoryListForRiTransacts(params).then( result => result.data);
+        return firstValueFrom(this.angularDataService.getTcmInventoryListForRiTransacts(params)).then( result => result);
     }
 
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
@@ -544,7 +545,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let tcmInvList = data.inventoryList;
+                let tcmInvList: any = data.inventoryList;
                 if ( tcmInvList && tcmInvList.length > 0) {
                     let msgInsert = tcmInvList.reduce( (acc, rec) => {
                         let single = rec.inventoryItemNumber + "," + rec.partNumber + "," + rec.inventoryStatus;
@@ -835,7 +836,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                         "loginid":      this.spcSetup.riEmailRecipient,
                                         "businessUnit": this.userData.businessUnit
                                     };
-                                    this.angularDataService.getLoginIdQueryResult(params_).then(result => result.data).then(data_ => {
+                                    this.angularDataService.getLoginIdQueryResult(params_).pipe(map(response => response.body)).subscribe(data_ => {
                                         if (data_.message) {
                                             reject(data_.message);
                                             return;

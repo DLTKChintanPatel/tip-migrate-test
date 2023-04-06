@@ -97,7 +97,7 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
         this.projectToPlanApprovalRelationQueryService.getContractProjectList(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message));
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = lodash.get(data, 'contractList', []);
                     this.domain.currentRecordIndex = 0;

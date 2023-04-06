@@ -2834,6 +2834,13 @@ import { OtherUserChangePasswordRequestDTO } from './dto/otherUserChangePassword
 import { User } from '../user/user';
 import { SetGridLayoutResponseDTO } from './dto/setGridLayoutResponseDTO.model';
 import { DMVoidDocumentRequestDTO } from './dto/dMVoidDocumentRequestDTO.model';
+import { RiCritReqToolsValidationResponseDTO } from './dto/riCritReqToolsValidationResponseDTO.model';
+import { RITransactInventoryRequestDTO } from './dto/rITransactInventoryRequestDTO.model';
+import { NcCostPopup } from './domain/ncCostPopup.model';
+import { AssociatedSubTierListRequestDTO } from './dto/associatedSubTierListRequestDTO.model';
+import { AssociatedSubTierListResponseDTO } from './dto/associatedSubTierListResponseDTO.model';
+import { ValidateGVendorsRequestDTO } from './dto/validateGVendorsRequestDTO.model';
+import { ValidateGVendorsResponseDTO } from './dto/validateGVendorsResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -5201,6 +5208,14 @@ export class AngularDataService {
         return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
     }
 
+    getRiCritRequiredToolsValidationData(params: RICriteriaRequestDTO) {
+        return this.doPut<RiCritReqToolsValidationResponseDTO>("ri/getRiCritRequiredToolsValidationData", params);
+    }
+
+    getTcmInventoryListForRiTransacts(params: RITransactInventoryRequestDTO) {
+        return this.doPut<TcmInventoryListResponseDTO>("ri/getTcmInventoryListForRiTransacts", params).pipe(map(response => response.body));
+    }
+
     getToolTypeToStockRoom(params: BaseRequestDTO) {
         return this.doPut<GtStockRoomListResponse>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
@@ -5944,8 +5959,8 @@ export class AngularDataService {
         return this.doPut<DmCategoryUpdateResponseDTO>('dm/updateDMCategory', params);
     }
 
-    voidDocument(params: BaseDTO) {
-        return this.doPut<DMVoidDocumentRequestDTO>('dm/voidDocument', params);
+    voidDocument(params: DMVoidDocumentRequestDTO) {
+        return this.doPut<BaseDTO>('dm/voidDocument', params);
     }
 
     saveOrUpdateApqType(params: ApqTypeSaveOrUpdateRequestDTO) {
@@ -6585,6 +6600,10 @@ export class AngularDataService {
         }
     }
 
+    getNonConformance(request: NonconformanceGetRequestDTO) {
+        return this.doPut<NonconformanceDTO>('Nonconformances/Get', request);
+    }
+
     insertDisposition(ncDispositionManagerSaveRequestDTO: NcDispositionManagerSaveRequestDto) {
         return this.doPut<Boolean>('insertDisposition', ncDispositionManagerSaveRequestDTO);
     }
@@ -7011,6 +7030,10 @@ export class AngularDataService {
 
     updateNcTraceQty(params: UpdateTraceableQtyRequestDTO) {
         return this.doPut<BaseDTO>("nc/updateNcTraceQty", params);
+    }
+
+    updateNcCostPopupData(params: NcCostPopup) {
+        return this.doPut<BaseDTO>("nc/updateNcCostPopupData", params);
     }
 
     getNcTraceableHistory(params: NcTraceableHistoryRequestDTO) {
@@ -9503,7 +9526,7 @@ export class AngularDataService {
         }
     }
 
-    addMRUEntry(mapName: string, entry: string): void {
+    addMRUEntry(mapName?: string, entry?: any): void {
         let mruValues = this.getMRUList(mapName);
         this.addToArray(mruValues, entry, 10);
         this.setMRUItems(this.mruMap);
@@ -9982,6 +10005,10 @@ export class AngularDataService {
 
     saveRiResult(params: RiResultSaveRequestDTO) {
         return this.doPut<RiResultSaveResponseDTO>('ri/saveRiResult', params);
+    }
+
+    getAssociatedSupplierSubtiersList(request: AssociatedSubTierListRequestDTO) {
+        return this.doPut<AssociatedSubTierListResponseDTO>('ri/getAssociatedSupplierSubtiersList', request);
     }
 
     getSIConfig(params: SiCreateBeginRequestDTO) {
@@ -12391,6 +12418,10 @@ getSecGrpToRskTypeRelList(params: SecGrpRelListRequestDTO) {
 
     getSupplierSites(request: SupplierSiteCodeRequestDTO) {
         return this.doPut<SupplierSiteCodeListDTO>('sm/getSupplierSites', request);
+    }
+
+    validateGVendor(params: ValidateGVendorsRequestDTO) {
+        return this.doPut<ValidateGVendorsResponseDTO>('sm/validateGVendors', params);
     }
 
     reactivateSupplier(params: BaseSupplierRequestDTO) {

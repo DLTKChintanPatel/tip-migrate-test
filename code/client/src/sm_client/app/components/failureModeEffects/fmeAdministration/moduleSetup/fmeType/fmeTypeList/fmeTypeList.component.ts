@@ -6,7 +6,7 @@ import { FmeTypeCommonController } from '../fmeTypeCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeService } from '../fmeType.service';
 import { FmeTypeDomain } from '../fmeType.domain';
-import { GridComponent, getGridInstance } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent, getGridInstance, gridCellDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
@@ -175,7 +175,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
+                if (gridCellDoubleClick(e)) {
                     this.tipSharedService.uiRouter.stateService.go('app.fmetype.fmetypeactivation')
                 } else {
                     this.setRecord(e.data);

@@ -1,8 +1,6 @@
 // LINT_TAG 793990A1C1AB1BCE8E8453B13825F69283E04371D9ABDF2898D0524427C69D5B
 'use strict';
 import $log from 'hlog';
-import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
-import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
@@ -199,7 +197,6 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     openLocationFindFormModal() {
-        openLocationFindForm(this, { "moduleType": "SN" }, false);
         this.LocationFindForm.loadComponent()
             .then(element => {
                 element.showFindForm({ "moduleType": "SN" },false);
@@ -230,7 +227,6 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     openContractFindFormModal() {
-        openContractFindForm(this, false);
         this.ContractFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);

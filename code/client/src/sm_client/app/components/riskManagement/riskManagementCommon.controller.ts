@@ -375,15 +375,14 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
     }
 
-    updateRskRecordLockWithNewSession(moduleCode: string, lockSn: number): void {
+    updateRskRecordLockWithNewSession(moduleCode: string, lockSn: number) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
             "lockSN":       lockSn,
             "moduleCode":   moduleCode
         };
-        return this.angularDataService.updateRecordLockWithNewSession(params)
-            .then(result => result.data)
+        return firstValueFrom(this.riskManagementService.updateRecordLockWithNewSession(params))
             .then(data => {
                 if (data) {
                     if (data.message) {

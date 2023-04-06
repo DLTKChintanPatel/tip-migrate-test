@@ -73,7 +73,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         }
     }
 
-    showWarningMessage(msg: string) : void {
+    showWarningMessage(msg: string) {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 

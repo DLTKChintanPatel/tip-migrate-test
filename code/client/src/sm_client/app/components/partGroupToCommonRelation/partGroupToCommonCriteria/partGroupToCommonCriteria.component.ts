@@ -353,7 +353,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .subscribe(response => {
+            .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.relationNewRecord) {
                         this.deleteRow(this.currentCriteriaRecord);

@@ -27,7 +27,7 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
     lowerGridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    taskPlanTemplateMRUValues: string;
+    taskPlanTemplateMRUValues: string[];
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findForm = {}

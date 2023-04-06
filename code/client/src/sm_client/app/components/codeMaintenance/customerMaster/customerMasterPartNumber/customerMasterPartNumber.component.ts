@@ -134,9 +134,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         }
         this.dispData.serRo = (this.dispData.ro || this.dispData.partFamily);
         this.dispData.customerName = this.domain.currentSelectedRecord.customerName;
-        setTimeout(() => {
-            this.rootScope.$apply();
-        }, 0);
         if (!this.dispData.ro) {
             if (!this.curPart || this.curPart.partNumber != this.dispData.partNumber) {
                 let params : ItemMasterRequestDTO = {

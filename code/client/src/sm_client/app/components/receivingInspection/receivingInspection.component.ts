@@ -40,6 +40,7 @@ import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster
 import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreate.component';
+import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -80,6 +81,7 @@ receivingInspectionModifyKeyResultRowData: any[];
 @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
     this.domain.partNumberFindForm.componentSetter(element);
 }
+@ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
 
 @ViewChild(WarehouseFindFormComponent) set warehouseFindFormInit(element: WarehouseFindFormComponent) {
     this.domain.warehouseFindForm.componentSetter(element);
@@ -187,6 +189,7 @@ super.onInit();
 }
 
 ngAfterViewInit(): void {
+    this.domain.tipEmailReportComponent = this.tipEmailReportComponent;
     this.keyDataGridDataSource = new TipGridDataSource(
         this.domain.getOriginalKeyDataGridResult.bind(this.domain),
         this.domain.getCurrentKeyDataGridResult.bind(this.domain),

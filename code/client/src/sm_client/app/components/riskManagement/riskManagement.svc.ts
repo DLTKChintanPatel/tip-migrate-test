@@ -7,6 +7,7 @@ import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 import { ReassignRskRequestDTO } from "../../common/dataservice/dto/reassignRskRequestDTO.model";
+import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { RiskManagementRequestDTO } from "../../common/dataservice/dto/riskManagementRequestDTO.model";
 import { RskCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
 import { RskCustomDataGetRequestDTO } from "../../common/dataservice/dto/rskCustomDataGetRequestDTO.model";
@@ -64,6 +65,10 @@ export class RiskManagementService {
 
     processToNextStatus(params: RskProcessStatusRequestDTO) {
         return this.angularDataService.processToNextRSKStatus(params).pipe(map(result => result.body));
+    }
+
+    updateRecordLockWithNewSession(request: RecordLockingRequestDTO) {
+        return this.angularDataService.updateRecordLockWithNewSession(request).pipe(map(result => result.body));
     }
 
     getRskTypeListGridColumns(lang: Map<string, string>) : TipGridColumn[] {

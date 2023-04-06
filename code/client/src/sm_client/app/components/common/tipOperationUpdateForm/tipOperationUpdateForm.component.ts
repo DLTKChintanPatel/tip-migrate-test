@@ -529,14 +529,14 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
       }
       let numberOfSelectedRecords = params.openWOWaitingOperationRoutingList.length;
       if ( numberOfSelectedRecords > 0 ) {
-          this.angularDataService.updateOpenWOWithOperationRoutingRecords( params ).then( data =>{
-              if ( data.data.message ) {
+          this.tipOperationUpdateFormService.updateOpenWOWithOperationRoutingRecords( params ).subscribe( data =>{
+              if ( data.message ) {
                   this.hideUpdateOperationCodeModal();
-                  this.warningMessage = data.data.message;
+                  this.warningMessage = data.message;
                   this.showOperationUpdateFormWarningModal();
               } else {
-                  if ( data.data.openWOWaitingOperationRoutingList ) {
-                      this.openWorkOrderListGridData = data.data.openWOWaitingOperationRoutingList;
+                  if ( data.openWOWaitingOperationRoutingList ) {
+                      this.openWorkOrderListGridData = data.openWOWaitingOperationRoutingList;
                       this.routeCodeOrOpenWOUpdated = true;
                       for ( let i = 0 ;i < arrayOfSelectedRowIndexes.length;i++ ) {
                           this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";

@@ -5,6 +5,7 @@ import { PurchasingDetailClauseListRequestDTO } from 'src/sm_client/app/common/d
 import { PartGroupClauseCodeRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupClauseCodeRelationListRequestDTO.model';
 import { ClauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/clauseCodeListRequestDTO.model';
 import { PartGroupClauseCodeRelationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupClauseCodeRelationUpdateRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -39,5 +40,10 @@ export class PartGroupClauseCodeRelationService {
         return this.angularDataService.saveUpdatePartGroupClauseCodeRelation(params).pipe(
             map(response => response.body)
         );
+    }
+
+    getMemoText(params: MemoRequestDTO) {
+        return this.angularDataService.getMemo(params).pipe(
+            map(response => response.body));
     }
 }

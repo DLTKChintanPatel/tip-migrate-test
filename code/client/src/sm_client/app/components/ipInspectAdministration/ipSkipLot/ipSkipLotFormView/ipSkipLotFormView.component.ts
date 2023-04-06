@@ -269,7 +269,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
 
     focusInputFieldAfterShowingWarning(message, focusId) {
         this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK)
-            .subscribe(resp => {
+            .then(resp => {
             if (focusId) {
                 $('#' + focusId).focus();
             }

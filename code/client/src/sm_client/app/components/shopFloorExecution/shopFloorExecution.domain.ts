@@ -407,6 +407,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     customDataCalcDataGridsOnInstruction: GridComponent[];
     sfeTimeLapseInfoDataGridsOnInstruction: GridComponent[];
     specInstDispalyComponentForGroup: SpecInstComponent;
+    tipSfeMultiOpClockComponent: TipSfeMultiOpClockComponent;
 
     constructor() {
         super();

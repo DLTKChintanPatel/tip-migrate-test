@@ -7,11 +7,9 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import lodash from 'lodash';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import Enums from '../enums';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { makeModalResizableAndDraggable, showModal, hideModal, openTabFunction } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -762,10 +760,10 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.angularDataService.addMRUEntry("supplierMRU", request.ncSupplier);
         }
 
-        this.angularDataService.nonconformanceCreate(request).then(data => {
+        this.angularDataService.nonconformanceCreate(request).pipe(map(response => response.body)).subscribe(data => {
             $log.info("nonconformanceCreate", data);
-            if (data.data.message) {
-                this.handleValidationErrors(data.data.message);
+            if (data.message) {
+                this.handleValidationErrors(data.message);
             } else {
                 this.saveToList();
                 this.refreshCmnfGrid();
@@ -926,13 +924,13 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     "businessUnit": this.userData.businessUnit,
                     "isNcViewOnly": true
                 };
-                this.angularDataService.getNonConformance(params).then(data => {
+                this.angularDataService.getNonConformance(params).pipe(map(response => response.body)).subscribe(data => {
                     $log.info("getNonConformance", data);
-                    if (data.data.message) {
-                        this.warningMessage = this.getVariMessage(data.data.message);
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
                         showModal(this.copyMultiNcWarningMess.nativeElement);
                     } else {
-                        let row = data.data;
+                        let row = data;
                         this.newNcLines = row.ncline;
                         this.loadNewNcFromDb(row.ncRecord);
                         this.setDefaultNcData();

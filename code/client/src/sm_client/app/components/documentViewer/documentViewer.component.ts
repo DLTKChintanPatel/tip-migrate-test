@@ -34,7 +34,6 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.documentViewerService = documentViewerService;
-        this.vari = this.tipSharedService.angularDataService.getLanguage();
         if(lodash.isEmpty(this.vari)) {
             this.initLanguage();
         }
@@ -49,6 +48,10 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
             this.domain.onBusinessUnitUpdated(this.userData);
         }
         this.getPwadmin();
+
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        });
         if (!lodash.isEmpty(this.userData) && this.userData.dmViewerOnly) {
             $("#stickySidebar").hide();
             $('#pageContent').addClass("no-margin");

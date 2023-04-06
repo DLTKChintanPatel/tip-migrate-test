@@ -1965,7 +1965,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     this.domain.dispatchEvent("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
                 }
 
-                let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+                let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
                 if (data && !isNullOrEmpty(data.woCloseVerificationMsg)) {
                     woCloseVerificationMsgPromise = this.messageDialogBoxService.show(data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }

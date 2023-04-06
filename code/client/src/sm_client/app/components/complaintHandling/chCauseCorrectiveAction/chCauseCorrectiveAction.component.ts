@@ -1338,7 +1338,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     super.cleanup();
                     $log.info( "goingtostate=", transitionInfo.goingToState );
                     if (this.domain.isChUpdating) {
-                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"));
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     }
                     // this.saveData();

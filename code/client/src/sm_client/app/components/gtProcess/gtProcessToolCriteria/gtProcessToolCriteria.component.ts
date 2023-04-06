@@ -42,6 +42,7 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
+import { map } from 'rxjs/operators';
 
 @Component({
 	selector: 'gt-process-query',
@@ -1284,8 +1285,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     "toolCriteria": this.gtToolCriteriaGridData,
                     "businessUnit": this.domain.gtSelectRow.businessUnit,
                 };
-                this.angularDataService.saveUpdateGtProcess( insert ).then( data =>{
-                    data = data.data;
+                this.angularDataService.saveUpdateGtProcess( insert ).pipe(map(response => response.body)).subscribe( data =>{
                     if ( data.message ) {
                         this.domain.ipInspectMessage = data.message;
                         this.messageDialogBoxService.show(this.getVariMessage(this.domain.ipInspectMessage), MESSAGE_DIALOG_BOX.OK);

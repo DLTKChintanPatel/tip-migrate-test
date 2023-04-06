@@ -3,7 +3,6 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Injectable } from '@angular/core';
 import { isNullOrUndefined, isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipHelpModalComponent } from './tipHelpModal.component';
 import { first } from 'rxjs/operators';
 import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -34,7 +33,6 @@ export class TipHelpModalService {
     constructor(angularDataService: AngularDataService, 
         private bsModalService: BsModalService) {
 		this.angularDataService = angularDataService;
-        this.angularDataService = angularDataService;
         this.loadDefaultData();
 	}
 

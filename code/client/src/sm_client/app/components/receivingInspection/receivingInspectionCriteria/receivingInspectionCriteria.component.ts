@@ -1647,7 +1647,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
     }
 
-    getMemoText(mtsn: number): Promise<string> {
+    getMemoText(mtsn: number): Promise<any> {
         if (!mtsn || mtsn == 0) {
             return new Promise((resolve, reject) => {
                 resolve('');

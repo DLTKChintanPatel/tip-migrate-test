@@ -14,6 +14,7 @@ import { TipInfoDrilldownComponent } from "../tipInfoDrilldown/tipInfoDrilldown.
 import { UserSkillLevelAccessInfo } from '../../../common/dataservice/domain/userSkillLevelAccessInfo.model';
 import { SkillLevelOverrideDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelOverrideDTO.model';
 import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
+import { map } from 'rxjs/operators';
 
 const USER = new WeakMap();
 
@@ -161,8 +162,8 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                                             "mtsn": this.skillLevelOverrideListData[0].overrideMtsn,
                                             "businessUnit": this.skillLevelOverrideListData[0].businessUnit
                                         };
-                                        this.angularDataService.getMemoText(params1).then(data => {
-                                            overrideCommentsText = data.data.text;
+                                        this.angularDataService.getMemoText(params).pipe(map(res => res.body)).subscribe(data => {
+                                            overrideCommentsText = data.text;
                                         });
                                         let skillLevelValidationResponse: SkillLevelValidationResponse = {
                                             "validation": true,

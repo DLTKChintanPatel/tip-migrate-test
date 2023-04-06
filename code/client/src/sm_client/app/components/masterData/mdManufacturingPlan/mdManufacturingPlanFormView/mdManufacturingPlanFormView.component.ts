@@ -22,6 +22,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { InfoDrillDownType } from "../../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
+import { map } from "rxjs/operators";
 
 @Component({
 	selector: 'md-manufacturing-plan-form-view',
@@ -528,9 +529,9 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
                 "partNumber":   this.domain.currentSelectedRecord.partNumber,
                 "businessUnit": this.userData.businessUnit
             };
-            this.angularDataService.getItemMaster(params).then(data => {
-                if (data.data.itemMaster) {
-                    this.partInfoFromItemMaster(data.data.itemMaster);
+            this.angularDataService.getItemMaster(params).pipe(map(response => response.body)).subscribe(data => {
+                if (data.itemMaster) {
+                    this.partInfoFromItemMaster(data.itemMaster);
                 }
             });
         }

@@ -14,6 +14,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
+import { map } from 'rxjs/operators';
+
 
 @Component({
     selector: 'ri-associated-subtier-suppliers-listing-modal',
@@ -233,21 +235,21 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         let subTierList = riSubTierList.filter(item => (item.isNew && item.associatedToReceipt))
             .map(item => item.supplierNumber);
         if (subTierList.length > 0) {
-            let params = {
+            let params: any = {
                 "supplierNumList": [ ... new Set(subTierList) ],
                 "businessUnit":    this.userData.businessUnit
             };
-            return this.angularDataService.validateGVendor(params).then(data => {
-                if (data.data.suppliers != null && data.data.suppliers.length > 0) {
+            return this.angularDataService.validateGVendor(params).pipe(map(response => response.body)).subscribe(data => {
+                if (data.suppliers != null && data.suppliers.length > 0) {
                     riSubTierList.forEach(item => {
-                        let supplier = data.data.suppliers.filter(item2 => item2.vnumber === item.supplierNumber).shift();
+                        let supplier = data.suppliers.filter(item2 => item2.vnumber === item.supplierNumber).shift();
                         if (supplier) {
                             item.supplierName = supplier.vname;
                         }
                     });
                 }
                 this.setSupplierNumberOrName(riSubTierList);
-                if (!data.data.isValid && data.data.message == "THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE") {
+                if (!data.isValid && data.message == "THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE") {
                     let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
                     return this.tipSharedService.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         if (res === this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -256,10 +258,10 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                             return false;
                         }
                     });
-                } else if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
-                } else if (data.data.isValid) {
+                } else if (data.isValid) {
                     return true;
                 }
             });

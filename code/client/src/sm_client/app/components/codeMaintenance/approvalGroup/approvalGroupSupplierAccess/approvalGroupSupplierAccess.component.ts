@@ -244,7 +244,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 let warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_APPROVAL_GROUP;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data && data.supplierNumber) {
-                let newSupplierAccess = {
+                let newSupplierAccess: any = {
                     "supplierNumber": data.supplierNumber,
                     "supplierName":   data.vName,
                     "whoModified":    this.angularDataService.getUser().getUserData().loginId,

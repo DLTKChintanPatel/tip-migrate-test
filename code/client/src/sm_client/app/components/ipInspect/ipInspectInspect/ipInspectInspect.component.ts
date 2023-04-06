@@ -1715,11 +1715,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     getMemoText(mtsn) {
 
         if (!mtsn || mtsn == 0) {
-            return new Promise<string>((resolve) => {
+            return new Promise<any>((resolve) => {
                 resolve('');
             });
         }
-        return new Promise<string>((resolve, reject) => {
+        return new Promise<any>((resolve, reject) => {
             let riMemoTextRequestDTO = {
                 "moduleType":   "IP",
                 "rStatus":      "A",

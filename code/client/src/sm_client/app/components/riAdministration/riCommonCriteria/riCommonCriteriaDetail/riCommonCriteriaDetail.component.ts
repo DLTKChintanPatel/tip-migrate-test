@@ -162,6 +162,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     @ViewChild("dmTemplateAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("auditTrailAttachment") auditTrailAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild('customDataCalcGrid') customDataCalcGridComponent: GridComponent;
 
    	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
 		public riCommonCriteriaDetailService: RiCommonCriteriaDetailService, public riCommonCriteriaService: RiCommonCriteriaService) {
@@ -1420,7 +1421,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     saveCustomDataChanges(): void {
         //Attributes for custom data calculation
-        let customDataCalcDataGrid = getGridInstance(this.customDataCalcGridContainer);
+        let customDataCalcDataGrid = this.customDataCalcGridComponent.getGridInstance();
         customDataCalcDataGrid.saveEditData().then(() => {
             let customAttributes: any = {};
             if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {
