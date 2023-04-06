@@ -9,7 +9,7 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import { dateToFrmtDateDetailed, frmtDateToDate } from '../../../../../utils/dateUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import { saveAttachmentBars } from '../../../../attachmentBar/attachmentBar';
+// import { saveAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 import { CaTypeService } from './caType.service';
 import { CaTypeDomain } from './caType.domain';
 
@@ -342,10 +342,11 @@ class CaTypeCommonController extends BaseComponentController {
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
-                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                        //! TODO - Migrate AttachmentBar
+                        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
                             this.uiRouter.stateService.go(goingToState, goingToStateParams);
-                        });
+                        // });
                         return false; 
                     }
                 }

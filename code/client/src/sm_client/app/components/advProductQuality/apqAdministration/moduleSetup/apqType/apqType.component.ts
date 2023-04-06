@@ -7,7 +7,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
+// import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeService } from './apqType.service';
 import { ApqTypeDomain } from './apqType.domain';
@@ -185,7 +185,8 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     }
 
     saveChanges() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        //! TODO - Migrate AttachmentBar
+        // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord.nextRunDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.nextRunDate, false);
             this.domain.currentSelectedRecord = this.populateNotNullableData(this.domain.currentSelectedRecord);
             let params = {
@@ -223,7 +224,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
                     }
                 });
             }
-        });
+        // });
     }
 
     updateApqTypeGridData() {
@@ -264,13 +265,14 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        //! TODO - Migrate AttachmentBar
+        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.clearFlags();
             this.domain.localizationService?.cancelChanges();
             this.setScreenReadOnly();
             this.domain.dispatchEvent('CANCEL_APQ_TYPE_CHANGES');
-        });
+        // });
     }
 
     toggleHistory() {
