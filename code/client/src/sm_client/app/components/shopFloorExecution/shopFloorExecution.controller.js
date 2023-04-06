@@ -7445,15 +7445,22 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
 
-        if ((groupManagementInfo && groupManagementInfo.stepSn) || this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
-            return this.getMinStepSn(groupManagementInfo).then(minStepSn => {
-                if (minStepSn) {
-                    return this.getSavedElementsDataByMinStepSn(minStepSn, elementIdList, snTransHistSn, groupManagementInfo); // ModuleSn
-                }
-            });
-        } else {
-            return Promise.resolve();
-        }
+        return new Promise((resolve, reject) => {
+            if ((groupManagementInfo && groupManagementInfo.stepSn) || this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+                this.getMinStepSn(groupManagementInfo).then(minStepSn => {
+                    if (minStepSn) {
+                        this.getSavedElementsDataByMinStepSn(minStepSn, elementIdList, snTransHistSn, groupManagementInfo).then(() => {
+                            resolve();
+                        }); // ModuleSn
+                    } else {
+                        resolve();
+                    }
+                });
+            } else {
+                resolve();
+            }
+        })
+
     }
 
     getSavedElementsDataByMinStepSn(minStepSn, elementIdList, snTransHistSn, groupManagementInfo) {
@@ -7496,10 +7503,13 @@ class ShopFloorExecutionController extends ComponentController {
                             this.setCurrentBatchSerialNumbers();
                         }
                         this.updateView(data.customElementsData, snTransHistSn, this.domain.currentSelectedBatch, false, groupManagementInfo);
-                        return this.getSerialsToDisplayPieceLevelData(data.customElementsData, groupManagementInfo);
+                        this.getSerialsToDisplayPieceLevelData(data.customElementsData, groupManagementInfo);
                     }
                 }
+                return;
             });
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -7517,9 +7527,10 @@ class ShopFloorExecutionController extends ComponentController {
             };
             if (fromCompletion) {
                 self.updatePieceLevelElementsData(dataFromDb, this.domain.currentSelectedBatch, groupManagementInfo);
+                return Promise.resolve();
             } else {
                 if (!this.domain.serialNumbersInfoFetchedForCompletion) {
-                    this.dataService.getGSerialAssignRecords(params).then(data => {
+                    return this.dataService.getGSerialAssignRecords(params).then(data => {
                         if (data.data.message) {
                             this.warningMessage = data.data.message;
                             angular.element("#warningModalParent").modal("show");
@@ -7527,12 +7538,16 @@ class ShopFloorExecutionController extends ComponentController {
                             self.populateSerialNumbersGridDataInfo(data.data.serializedWorkOrder, data.data.gSerialAssignList, data.data.gSerialUnassigned);
                             self.updatePieceLevelElementsData(dataFromDb, this.domain.currentSelectedBatch, groupManagementInfo);
                         }
+                        return;
                     });
                 } else {
                     this.populateSerialNumbersGridDataInfo(this.domain.workOrderSerializable, this.domain.workOrderSerialNumbers, this.domain.notCompletedSerials);
                     this.updatePieceLevelElementsData(dataFromDb, this.domain.currentSelectedBatch, groupManagementInfo);
+                    return Promise.resolve();
                 }
             }
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -8634,9 +8649,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.getSavedElementsData(null, groupManagementInfo).then(() => {
                         this.loadUILayout(groupManagementInfo);
                         this.materialExpirSupOverrides = [];
+                        this.scope.$broadcast('BATCH_RECORD_CANCELED');
                     });
                 });
-                this.scope.$broadcast('BATCH_RECORD_CANCELED');
             });
         });
     }
