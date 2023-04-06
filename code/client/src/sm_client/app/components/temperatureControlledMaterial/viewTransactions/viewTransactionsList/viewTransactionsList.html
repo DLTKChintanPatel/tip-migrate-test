@@ -30,14 +30,14 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid-angular
+            <tip-grid
                 [gridContainer]="gridListContainer"
                 [gridConfig]="gridListConfig"
                 [stateGenericName]="gridListGenericName"
                 [results]="domain.viewTransactionsListGridData"
                 [gridHelper]="viewTransactionsListGridHelper"
                 [lang]="vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -58,13 +58,13 @@
             <div class="modal-body">
                 <div class="row">
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tip-grid-angular 
+                        <tip-grid 
                             [gridContainer]="materialExpirViewOverrideGridContainer"
                             [gridConfig]="materialExpirViewOverrideGridConfig" 
                             [results]="materialExpirViewOverrideGridData"
                             [stateGenericName]="materialExpirViewOverrideGridGenericName"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                         <tip-attachment-bar 
                             [vari]="vari"
                             [(settings)]="viewOverrideAttachSettings"
