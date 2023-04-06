@@ -1,7 +1,6 @@
 // LINT_TAG 2FE204B118260DCDECF3FFAC59C43BEA4FC8FF14AB7309CC3846176B710CB56
 'use strict';
 import $log from 'hlog';
-import { openMaintenanceDetails } from './../../../common/maintenanceDetails/maintenanceDetails.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from './checkInTransactionCommon.controller';
 import { CheckInTransactionService } from './checkInTransaction.service';

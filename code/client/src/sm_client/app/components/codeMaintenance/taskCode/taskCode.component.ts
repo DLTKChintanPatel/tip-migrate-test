@@ -10,9 +10,6 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import {UIRouter} from '@uirouter/angular';
 import  { TaskCodeService } from './taskCode.service'
 import  { TaskCodeDomain } from './taskCode.domain'
-import lodash from "lodash"
-import { saveAttachmentBars } from '../../attachmentBar/attachmentBar';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'task-code',

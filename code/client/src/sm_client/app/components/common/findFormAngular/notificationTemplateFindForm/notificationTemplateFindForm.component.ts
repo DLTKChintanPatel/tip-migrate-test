@@ -3,7 +3,7 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
@@ -125,7 +125,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
 
     getBUUnspecificBusinessUnit() {
         // hard coded bu of "???" as conditional-format notification template is not bu specific
-        return this.moduleType == new Enums().CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ? "???" : this.userData.businessUnit;
+        return this.moduleType == new Enums().GRID_CONTAINERS_GENERIC_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE ? "???" : this.userData.businessUnit;
     }
 
     createNewTemplate() {
@@ -169,7 +169,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
             response = false;
         } else if (isNullOrEmpty(this.currentSelectedTemplate.fromEmail)) {
             if (this.moduleType == 'INTERFACE') {
-                this.currentSelectedTemplate.fromEmail = new Enums().DEFUALT_FROM_EMAIL;
+                this.currentSelectedTemplate.fromEmail = new Enums().GRID_CONTAINERS_GENERIC_NAMES.DEFUALT_FROM_EMAIL;
             } else {
                 this.showWarningMessage(this.getVariMessage('PLEASE_ENTER_A_FROM_EMAIL'));
                 response = false;
@@ -687,7 +687,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
             ];
         }
 
-        if (moduleType == new Enums().CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE) {
+        if (moduleType == new Enums().GRID_CONTAINERS_GENERIC_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE) {
             return [
                 { 'displayKey': 'Cooler Expiration Date', 'displayValue': 'Cooler Expiration Date' },
                 { 'displayKey': 'Inventory Item Number', 'displayValue': 'Inventory Item Number' },

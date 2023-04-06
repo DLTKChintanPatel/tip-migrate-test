@@ -5,13 +5,13 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-// import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaTypeService } from './caType.service';
 import { CaTypeDomain } from './caType.domain';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import CaTypeCommonController from './caTypeCommonController';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 
 @Component({
@@ -203,8 +203,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
             "useHistory":   this.useHistory
         };
         if (params.caTypeRecord.type && params.caTypeRecord.type != '') {
-            //! TODO - Migrate AttachmentBar
-            // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.caTypeService.updateSaveCaTypeRecord(params).subscribe(data => {
                     if (data?.message == "DUPLICATE_CA_TYPE_USE_HISTORY") {
                         let warningMessage = this.getVariMessage(data.message);
@@ -231,7 +230,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
                         this.domain.dispatchEvent("SAVE_CONFIGURATION");
                     }
                 });
-            // });
+            });
         } else {
             this.messageDialogBoxService.show("Enter CA Type", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -267,13 +266,12 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
 	}
 
     cancelChanges() {
-        //! TODO - Migrate AttachmentBar
-        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.clearFlags();
             this.domain.localizationService?.cancelChanges();
             this.domain.dispatchEvent('CANCEL_CA_TYPE_CHANGES');
-        // });
+        });
     }
 
 	getNewCAType() {
