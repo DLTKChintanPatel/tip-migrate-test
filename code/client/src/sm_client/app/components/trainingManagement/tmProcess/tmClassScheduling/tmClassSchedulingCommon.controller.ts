@@ -23,7 +23,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
 
     isScreenReadOnly(): boolean {
         let isReadOnly: boolean = false;
-        if (this.domain.accessType != 'E' || this.domain.currentSelectedRecord.RStatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
+        if (this.domain.accessType != 'E' || this.domain.currentSelectedRecord?.RStatus != 'A' || this.domain.currentSelectedRecord?.businessUnit != this.userData.businessUnit) {
             isReadOnly = true;
         }
         //need to check screen specific access type
@@ -103,6 +103,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                 record.classPurpose = this.removeHeadAndBodyTagsFromHTML(record.classPurpose);
                 record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
+                record.businessUnit = this.userData.businessUnit;
                 this.convertDateBackToDbCompatible(record);
                 record.trainingClassDesc = lodash.cloneDeep(record.courseDesc);
                 let params: SaveClassSchedulingRequestDTO = {
