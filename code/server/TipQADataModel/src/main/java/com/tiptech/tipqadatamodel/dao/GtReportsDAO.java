@@ -1099,9 +1099,10 @@ public class GtReportsDAO {
 
         return sql;
     }
-    
-    
-    public List<CalibrationScheduleObjDTO> calibrationScheduleObj(GtCalibrationScheduleDTO req, List<String> businuessUnitList, String groupBy, String groupByToolType, String groupByStockRoom){
+
+
+    public List<CalibrationScheduleObjDTO> calibrationScheduleObj(GtCalibrationScheduleDTO req, List<String> businuessUnitList, String groupBy, String groupByToolType, String groupByStockRoom,
+                                                                List<String> childrenParentBuList){
         StringBuilder sql = new StringBuilder(2048);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sql.append(" SELECT count(*) AS COUNT, GT_MASTER.GTYPE,GT_MASTER.STOCK_ROOM, \n");
@@ -1143,7 +1144,7 @@ public class GtReportsDAO {
         sql.append(" (GT_MASTER.TOOL_NUM=GT_TOOL_USE.TOOL_NUM)  AND \n");
         sql.append(" (GT_MASTER.BUSINESS_UNIT=GT_TOOL_USE.BUSINESS_UNIT)  AND \n");
         sql.append(" (GT_MASTER.GTYPE=GT_TOOL_USE.GTYPE)  LEFT JOIN GT_STATUS ON  \n");
-        sql.append(" (GT_MASTER.GT_STATUS_CODE=GT_STATUS.GT_STATUS_CODE)  AND (GT_STATUS.BUSINESS_UNIT IN (:businessUnitList))\n");
+        sql.append(" (GT_MASTER.GT_STATUS_CODE=GT_STATUS.GT_STATUS_CODE)  AND (GT_STATUS.BUSINESS_UNIT IN (:childrenParentBuList))\n");
         //add in conditions
         sql.append(" WHERE GT_MASTER.r_status = 'A' AND GT_MASTER.BUSINESS_UNIT IN (:businessUnitList) \n");
         sql.append(calibrationScheduleConditions(req));
@@ -1188,10 +1189,11 @@ public class GtReportsDAO {
         } else if ("G".equals(req.getOrderBy())){
             sql.append(" GT_MASTER.STATUS_CODE_LOGIN, GT_MASTER.TOOL_NUM\n");
         }
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businuessUnitList);
+        query.setParameterList("childrenParentBuList", childrenParentBuList);
         if(!isNullorEmpty(groupBy) && !"N".equals(groupBy)){
             query.setParameter("groupBy", groupBy);
         }
@@ -1433,8 +1435,9 @@ public class GtReportsDAO {
         }
         return response;
     }
-    
-    public List<PmScheduleObjDTO> pmScheduleObj(GtPmScheduleDTO req, List<String> businuessUnitList, String stockRoom, String groupByToolType, String groupByStockRoom){
+
+    public List<PmScheduleObjDTO> pmScheduleObj(GtPmScheduleDTO req, List<String> businuessUnitList, String stockRoom, String groupByToolType, String groupByStockRoom,
+                                                List<String> childParentBuList){
         StringBuilder sql = new StringBuilder(2048);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sql.append(" SELECT count(*) AS COUNT, GT_MASTER.GTYPE, \n");
@@ -1467,7 +1470,7 @@ public class GtReportsDAO {
         sql.append(" (GT_MASTER.BUSINESS_UNIT=GT_TOOL_USE.BUSINESS_UNIT)  AND \n");
         sql.append(" (GT_MASTER.GTYPE=GT_TOOL_USE.GTYPE)  LEFT JOIN GT_STATUS ON  \n");
         sql.append(" (GT_MASTER.GT_STATUS_CODE=GT_STATUS.GT_STATUS_CODE)  AND (GT_STATUS.BUSINESS_UNIT IN \n");
-        sql.append(" (:businessUnitList))  WHERE GT_MASTER.r_status = 'A'  \n");
+        sql.append(" (:childParentBuList))  WHERE GT_MASTER.r_status = 'A'  \n");
         sql.append(" AND  (GT_MASTER.BUSINESS_UNIT = :businessUnit) \n");
         sql.append(" AND GT_MASTER.GTYPE = :groupByToolType \n");
         sql.append(" AND GT_MASTER.STOCK_ROOM = :groupByStockRoom \n");
@@ -1475,12 +1478,12 @@ public class GtReportsDAO {
             sql.append(" AND (GT_MASTER.LOCATION IS NULL OR GT_MASTER.LOCATION = '') \n");
         } else {
             sql.append(" AND GT_MASTER.LOCATION = :stockRoom  \n");
-        } 
+        }
         //add in conditions
         sql.append(pmScheduleConditions(req));
-        
+
         sql.append(" and GT_PREVENT_MAINTENANCE.PM_TYPE in (:typeList) \n");
-        
+
         //Group By
         sql.append(" Group By GT_MASTER.GTYPE, GT_PREVENT_MAINTENANCE.PM_TYPE, GT_MASTER.STOCK_ROOM, \n");
         sql.append(" GT_MASTER.TOOL_NUM, GT_MASTER.CATEGORY, GT_MASTER.LOCATION, GT_MASTER.BUSINESS_UNIT, \n");
@@ -1538,7 +1541,7 @@ public class GtReportsDAO {
         }
         query.setParameter("groupByToolType", groupByToolType);
         query.setParameter("groupByStockRoom", groupByStockRoom);
-        query.setParameterList("businessUnitList", businuessUnitList);
+        query.setParameterList("childParentBuList", childParentBuList);
         query.setParameterList("typeList", typeList);
         //create return object
         List<Object[]> queryResponse = query.list();
