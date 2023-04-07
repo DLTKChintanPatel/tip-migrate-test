@@ -31,7 +31,7 @@ public class RequestFilter implements Filter {
         HttpSession currentSession = ((HttpServletRequest) request).getSession();
 
         String requestURI = ((HttpServletRequest)request).getRequestURI();
-        if(!requestURI.contains("/sm/login") && !requestURI.contains("/api/") ){
+        if(!requestURI.contains("/") && !requestURI.contains("/api/") && !requestURI.contains("getCurrentDBDate")){
             MyRequestWrapper myRequestWrapper = new MyRequestWrapper((HttpServletRequest) request);
             MyResponseWrapper myResponseWrapper = new MyResponseWrapper((HttpServletResponse) response);
             chain.doFilter(myRequestWrapper, myResponseWrapper);
