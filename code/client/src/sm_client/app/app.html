@@ -646,18 +646,20 @@
                             <select [(ngModel)]="selectedStockRoom" class="form-control" ng-options="option as (vari[0].GT_TYPE + ' - '+ option.gtype + '; ' +vari[0].STOCK_ROOM + ' - '+ option.stockRoom) for option in gtStockRoomList track by option.gtsnGroup" ng-change="loadMenuItemAccessByStockRoom()"></select> -->
                     </div>
                     <div class="row">
-                        <div class="col-md-3" style="min-height: 450px;" *ngFor="menu in megaMenuItem.megaMenu.menuItem">
-                            <label>{{menu.menuName}}</label>
-                            <ng-container *ngFor="ul in menu.ul">
-                            <ul class="list-unstyled" *ngIf="menu.ul">
-                                <label *ngIf="ul.name">{{ul.name}}</label>
-                                <ng-container *ngFor="li in ul.li">
-                                <li *ngIf="li.isVisible">
-                                    <a uiSref="{{li.url}}({ accessType: li.accessType, module: li.module })" (click)="updateDocumentTitle(li);updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
-                                </li>
+                        <div class="col-md-3" style="min-height: 450px;" >
+                            <ng-conatiner *ngFor="let menu of megaMenuItem.megaMenu.menuItem">
+                                <label>{{menu.menuName}}</label>
+                                <ng-container *ngFor="let ul of menu.ul">
+                                <ul class="list-unstyled" *ngIf="menu.ul">
+                                    <label *ngIf="ul.name">{{ul.name}}</label>
+                                    <ng-container *ngFor="let li of ul.li">
+                                    <li *ngIf="li.isVisible">
+                                        <a uiSref="{{li.url}}({ accessType: li.accessType, module: li.module })" (click)="updateDocumentTitle(li);updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
+                                    </li>
+                                    </ng-container>
+                                </ul>
                                 </ng-container>
-                            </ul>
-                            </ng-container>
+                            </ng-conatiner>
                         </div>
                     </div>
                 </div>
