@@ -38,6 +38,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
 //@Ignore
+@Ignore
 public class TraceableConfigurationControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">

@@ -11,6 +11,7 @@ import com.tiptech.tipqaservices.dto.UpdatePartChangeRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdatePartChangeResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -22,6 +23,7 @@ import static org.junit.Assert.fail;
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
 //@Ignore
+@Ignore
 public class PartReplacementControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">

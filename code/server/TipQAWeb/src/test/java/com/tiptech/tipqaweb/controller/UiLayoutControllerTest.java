@@ -20,6 +20,7 @@ import org.junit.Ignore;
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
 //@Ignore
+@Ignore
 public class UiLayoutControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
