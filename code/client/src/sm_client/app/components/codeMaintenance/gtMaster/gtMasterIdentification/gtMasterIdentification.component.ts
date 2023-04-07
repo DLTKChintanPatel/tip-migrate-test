@@ -1754,7 +1754,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             {
                 "id":                      "lineNumber",
                 "elementType":             "number",
-                "displayLabelID":          "PO_LINE",
+                "displayLabelID":          "PO_LINE_NUMBER",
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
