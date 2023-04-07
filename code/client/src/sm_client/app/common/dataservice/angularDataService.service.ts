@@ -3321,7 +3321,7 @@ export class AngularDataService {
 
     getDateCalibration() {
         if (this.dateCalibration == null) {
-            let url = this.API_BASE_URL + "getCurrentDBDate";
+            let url = this.getBaseApiUrl() + "getCurrentDBDate";
             let params = {};
             let queryJson = JSON.stringify(params);
             return this.http.put(url, queryJson).toPromise().then((data: any) => { 
@@ -3370,7 +3370,7 @@ export class AngularDataService {
     }
 
     getLastActivityTime(api?: string) {
-        let url = this.API_BASE_URL + "getLoggedInUsersList";
+        let url = this.getBaseApiUrl() + "getLoggedInUsersList";
         if (this.getUser() && this.getUser().getUserData() && this.getUser().getUserData().loginId && this.getUser().getUserData().businessUnit) {
             let loginId = this.getUser().getUserData().loginId;
             let businessUnit = this.getUser().getUserData().businessUnit;
