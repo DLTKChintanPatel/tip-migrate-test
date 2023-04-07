@@ -295,7 +295,7 @@ public class DatabaseConnection {
                 connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
             }
             String[] splittedConnectionUrl = connectionUrl.split(":");
-            serverName = "//" + splittedConnectionUrl[3].substring(1);
+            serverName = "" + splittedConnectionUrl[3].substring(1);
             if (splittedConnectionUrl.length >= 5) {
                 serverName += ":" + splittedConnectionUrl[4];
             }
