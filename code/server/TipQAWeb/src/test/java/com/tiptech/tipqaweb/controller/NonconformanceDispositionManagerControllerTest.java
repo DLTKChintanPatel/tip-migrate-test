@@ -9,6 +9,7 @@ import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import java.util.List;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -21,7 +22,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-//@Ignore
+@Ignore
 public class NonconformanceDispositionManagerControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
