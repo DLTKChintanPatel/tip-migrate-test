@@ -31,6 +31,8 @@ import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { WOMaterialInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/wOMaterialInfoRequestDTO.model';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
 	selector: 'view-allocations-list',
@@ -50,6 +52,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     materialExpirViewOverrideGridData: MaterialExpirSupOverride[];
     currentSelectedViewOverrideRecord: MaterialExpirSupOverride;
     viewOverrideAttachSettings: TipAttachmentSettings; 
+    viewAllocMassUpdateAttachmentSettings: TipAttachmentSettings; 
     materialExpViewOverGridContainer: string;
     materialExpViewOverGridGenericName: string;
     viewAllocationsMassUpdateGridGenericName: string;
@@ -62,6 +65,9 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     newShelfLifeWipExpirationDate: Date;
     newRemainingRoomMinutes: number;
     newRemainingCoolerMinutes: number;
+    massAttachmentGrp: number;
+    changeCommentsText: string;
+    massCommentsText: string;
     viewAllocationsMassUpdateGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>;
     viewAllocationsMassUpdateGridHelper: GridHelper;
     @ViewChild('viewAllocMassUpdateGrid') viewAllocationsMassUpdateGrid: GridComponent;
@@ -73,6 +79,10 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     @ViewChild("viewOverrideAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
+    @ViewChild('changeCommentsContainer') changeCommentsContainerComponent: DxHtmlEditorComponent;
+    @ViewChild('viewAllocChangeAttachement') viewAllocChangeAttachementComponent: TipAttachmentBarComponent;
+    @ViewChild('massCommentsEditor') massCommentsEditorComponent: DxHtmlEditorComponent;
+    @ViewChild('viewAllocMassUpdateAttachement') viewAllocMassUpdateAttachementComponent: TipAttachmentBarComponent;
     
     constructor(viewAllocationsListService: ViewAllocationsListService, viewAllocationsService: ViewAllocationsService,
         viewAllocationsDomain: ViewAllocationsDomain, tipSharedService: TipSharedService) {
@@ -125,6 +135,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         }
         this.conditionFormatComponent.setupConditionFormat();
         this.initViewOverrideAttachmentBar();
+        this.setMassUpdateEditorConfig();
+        this.setChangeCommentsEditorConfig();
     }
 
     printTransactionReport() {
@@ -299,7 +311,21 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+
+        this.viewAllocMassUpdateAttachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
         this.setupAttachBars(this.viewOverrideAttachSettings);
+        this.setupAttachBars(this.viewAllocMassUpdateAttachmentSettings);
     }
 
     getMaterialExpirViewOverrideGridConfig(self): TipGridConfig<MaterialExpirSupOverride> {
@@ -401,6 +427,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.newShelfLifeWipExpirationDate = null;
         this.newRemainingRoomMinutes = null;
         this.newRemainingCoolerMinutes = null;
+        this.massAttachmentGrp = 0;
+        this.massCommentsText = "";
     }
 
     allowMassUpdate () {
@@ -462,5 +490,21 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                 }
             });
         }
+    }
+
+    viewAllocMassUpdateAttachSaveEvent(massAttachmentGrp: number): void {
+        this.massAttachmentGrp = massAttachmentGrp;
+    }
+
+    setMassUpdateEditorConfig(): void  {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        setHtmlConfigToComponent(this.massCommentsEditorComponent, editorConfig);
+    }
+
+    setChangeCommentsEditorConfig(): void  {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        setHtmlConfigToComponent(this.changeCommentsContainerComponent, editorConfig);
     }
 }
