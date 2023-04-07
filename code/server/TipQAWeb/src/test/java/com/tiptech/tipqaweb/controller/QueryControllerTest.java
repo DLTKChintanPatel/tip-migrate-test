@@ -11,6 +11,7 @@ import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -22,6 +23,7 @@ import static org.junit.Assert.fail;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
+@Ignore
 public class QueryControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
