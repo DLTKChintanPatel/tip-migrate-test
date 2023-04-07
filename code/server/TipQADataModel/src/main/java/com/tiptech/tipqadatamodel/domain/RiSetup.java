@@ -226,7 +226,24 @@ public class RiSetup  extends DomainBase {
      private String appliesToSiPartCritCode;
      private String lockPartGroupFld;
      private String appliesToSiPartGroup;
+     private String promptUserForCommentInputWhenReversing;
+     private String forceReversalComment;
 
+    public String getPromptUserForCommentInputWhenReversing() {
+        return promptUserForCommentInputWhenReversing;
+    }
+
+    public void setPromptUserForCommentInputWhenReversing(String promptUserForCommentInputWhenReversing) {
+        this.promptUserForCommentInputWhenReversing = promptUserForCommentInputWhenReversing;
+    }
+
+    public String getForceReversalComment() {
+        return forceReversalComment;
+    }
+
+    public void setForceReversalComment(String forceReversalComment) {
+        this.forceReversalComment = forceReversalComment;
+    }
 
     public String getReqApprPriorComplete() {
         return reqApprPriorComplete;
