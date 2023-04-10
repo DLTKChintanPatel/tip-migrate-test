@@ -198,7 +198,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     }
 
     ngAfterViewInit(): void {
-        if (this.isFromGtMasterUIConfig) {
+        if (this.isFromGtMasterUIConfig && this.userData.isWebAdmin) {
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", false);
         }
@@ -2127,12 +2127,16 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 this.isToolNumDisabled = true;
                 if (this.gtType.toolNumPrefix) {
                     this.domain.gtMaster.toolNum = this.gtType.toolNumPrefix + '-';
+                } else {
+                    this.domain.gtMaster.toolNum = '';
                 }
                 this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
             } else if (this.gtType && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "F") {
                 this.isToolNumDisabled = false;
                 if (this.gtType.toolNumPrefix) {
                     this.domain.gtMaster.toolNum = this.gtType.toolNumPrefix + '-';
+                } else {
+                    this.domain.gtMaster.toolNum = '';
                 }
                 this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
             }
