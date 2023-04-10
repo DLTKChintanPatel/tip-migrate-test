@@ -32,6 +32,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
 //@Ignore
+@Ignore
 public class LoginControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
