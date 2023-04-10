@@ -6330,10 +6330,10 @@ export default class AppComponent extends BaseComponentController implements OnI
             "accessType": accessType,
             "parentName": clickedItem.parentName // Don't you dare change
         };
-        let isAlreadyExist = this.openItemsArray.find(x => x.id === clickedItem.url);
+        let isAlreadyExist = this.openItemsArray?.find(x => x.id === clickedItem.url);
         if (!isAlreadyExist) {
-            this.openItemsArray.unshift(recentlyUsed);
-            if (this.openItemsArray.length > 10) {
+            this.openItemsArray?.unshift(recentlyUsed);
+            if (this.openItemsArray?.length > 10) {
                 this.openItemsArray.pop();
             }
         }
@@ -6373,8 +6373,8 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     assetTypeStockRoomSelectGridClickOK (gtStockRoom, gtStockRoomList) {
-        this.selectedStockRoom = gtStockRoom;
-        this.gtStockRoomList = gtStockRoomList;
+        this.selectedStockRoom = gtStockRoom.gtStockRoom;
+        this.gtStockRoomList = gtStockRoomList.gtStockRoomList;
         this.userData.gtData = this.userData.gtData ? this.userData.gtData : {};
         this.userData.gtData.stockRoomList = this.gtStockRoomList;
         if (this.gtStockRoomList && this.gtStockRoomList.length > 0 && this.loadGtAllAccessItem) {

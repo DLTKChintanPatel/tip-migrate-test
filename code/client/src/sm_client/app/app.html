@@ -646,8 +646,7 @@
                             <select [(ngModel)]="selectedStockRoom" class="form-control" ng-options="option as (vari?.[0]?.GT_TYPE + ' - '+ option.gtype + '; ' +vari?.[0]?.STOCK_ROOM + ' - '+ option.stockRoom) for option in gtStockRoomList track by option.gtsnGroup" ng-change="loadMenuItemAccessByStockRoom()"></select> -->
                     </div>
                     <div class="row" *ngIf="megaMenuItem && megaMenuItem.megaMenu">
-                        <div class="col-md-3" style="min-height: 450px;" >
-                            <ng-conatiner *ngFor="let menu of megaMenuItem.megaMenu.menuItem">
+                        <div class="col-md-3" style="min-height: 450px;" *ngFor="let menu of megaMenuItem.megaMenu.menuItem">
                                 <label>{{menu.menuName}}</label>
                                 <ng-container *ngFor="let ul of menu.ul">
                                 <ul class="list-unstyled" *ngIf="menu.ul">
@@ -659,7 +658,6 @@
                                     </ng-container>
                                 </ul>
                                 </ng-container>
-                            </ng-conatiner>
                         </div>
                     </div>
                 </div>

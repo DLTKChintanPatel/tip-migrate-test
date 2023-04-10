@@ -177,7 +177,9 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     }
 
     openAssetTypeStockRoomSelect(noSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        if (!noSelect) {
+            this.findFormComponent.showFindForm();
+        }
         this.loadAssetTypeStockRooms(noSelect);
     }
 
