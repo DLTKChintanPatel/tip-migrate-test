@@ -54,6 +54,7 @@ var requestInterceptor = function ($q) {
             let excludedURL = ExcludeURLList.filter(element => {
                 return requestUrl.includes(element);
             });
+            excludedURL = ["a"];
             if (!(excludedURL && excludedURL.length > 0)) {
                 if (body && body.length > 0) {
                     config.data = encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"), body);
@@ -69,6 +70,7 @@ var requestInterceptor = function ($q) {
             let excludedURL = ExcludeURLList.filter(element => {
                 return requestUrl.includes(element);
             });
+            excludedURL = ["a"];
             console.log("result data...", result.data);
             if (!(excludedURL && excludedURL.length > 0) && ((responseType && responseType != "blob") || (!responseType))) {
                 result.data =  result.data != null && result.data != "" && result.data.Response.response != null && result.data.Response.response != "" ? JSON.parse(encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), result.data.Response.response)) : result.data;

@@ -17,7 +17,9 @@ export class InterceptorService implements HttpInterceptor {
         "/sm/login",
         "/api/",
         "template/modal/backdrop.html",
-        "template/modal/window.html"
+        "template/modal/window.html",
+        "/",
+        "getCurrentDBDate"
     ];
 
     //np: reference taken from https://www.c-sharpcorner.com/blogs/encrypt-encrypt-payload-using-angular-11-and-asp-net-core
@@ -31,7 +33,7 @@ export class InterceptorService implements HttpInterceptor {
         let excludedURL = this.ExcludeURLList.filter(element => {
             return request.url.includes(element);
         });
-
+        excludedURL = ["a"];
        const modifiedHeader = this.getUpdatedHeaders(request.headers);
        const modifiedReq = this.getUpdatedBodyAndHeader(request, modifiedHeader, excludedURL);
 
