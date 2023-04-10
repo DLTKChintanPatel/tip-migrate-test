@@ -179,6 +179,18 @@ public class StgWoPickListDAO {
         return gWoPickList;
     }
 
+    public GWorkOrdersPickList getGWoPickListByWOSenNumAndBU(String workOrder, long picklistSeqNo, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        BigDecimal seqNo = new BigDecimal(picklistSeqNo);
+        cr.add(Restrictions.eq("picklistSeqNo", seqNo));
+
+        return (GWorkOrdersPickList) cr.uniqueResult();
+    }
+
     public GWorkOrdersPickList getGWoPickList(String workOrder, long picklistSeqNo, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -296,10 +308,11 @@ public class StgWoPickListDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-
+            GWorkOrdersPickList gWorkOrdersPickList = getGWoPickListByWOSenNumAndBU(gWoPickList.getWorkOrder(), gWoPickList.getPicklistSeqNo().longValue(), gWoPickList.getBusinessUnit() );
+            if(gWorkOrdersPickList != null) {
+                gWoPickList.setGWorkOrdersPickListPk(gWorkOrdersPickList.getGWorkOrdersPickListPk());
+            }
             session.saveOrUpdate(gWoPickList);
-
-
             tx.commit();
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Saved work order: " + gWoPickList.getWorkOrder(), logs);
