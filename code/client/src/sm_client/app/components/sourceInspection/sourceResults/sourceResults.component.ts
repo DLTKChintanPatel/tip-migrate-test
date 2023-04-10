@@ -34,6 +34,8 @@ import { SourceInspectionCriteriaDTO } from "src/sm_client/app/common/dataservic
 import { NonconformanceListDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceListDTO.model";
 import { GSkillsToEmp } from "src/sm_client/app/common/dataservice/domain/gSkillsToEmp.model";
 import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
+import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 @Component({
@@ -44,7 +46,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     stateName: string;
     fromState: string;
     instructions: string;
-    defaultContacts: any[];
+    defaultContacts: SupplierContactDTO[];
     sourceResultsGenericName: string;
     standardTextGridContainer: string;
     instructionAttachSettings: TipAttachmentSettings;
@@ -145,7 +147,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         } else {
             
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()  => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 
             });
         }
@@ -191,7 +193,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.instructions = "";
         this.defaultContacts = [];
         this.inpsectionImage = TRANSPARENT_IMAGE;
-        this.sourceResultsGenericName = this.enums.SOURCE_INSPECTION_RESULT_GENERIC_NAME;
+        this.sourceResultsGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_INSPECTION_RESULT_GENERIC_NAME;
         this.standardTextGridContainer = 'standardTextGridContainer';
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.resultRemarks = "";
@@ -2477,7 +2479,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     clickCreateNcQuestionOk() {
         $log.info("clickCreateNcQuestionOk");
        
-        if (this.isSerialized && this.serialList.length === 1) { // to do
+        if (this.isSerialized && this.serialList.length === 1) { 
             this.sourceResultsService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
                 if (result.nonconformanceList && result.nonconformanceList.length > 0) {
                     this.openNcData = result.nonconformanceList;
@@ -2901,10 +2903,10 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         case "stateChange":
             super.cleanup()
             $log.info("goingtostate=", transitionInfo.goingToState);
-            // if (transitionInfo.goingToState != "app.sourceinspection.sourceidentification") {
-            //     this.unlockInspection(false);
-            //     return false;
-            // }
+            if (transitionInfo.goingToState != "app.sourceinspection.sourceidentification") {
+                this.unlockInspection(false);
+                return true;
+            }
             break;
         case "unloadHandler":
         case "tip:logout":

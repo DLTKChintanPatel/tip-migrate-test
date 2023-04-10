@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {UIRouter} from '@uirouter/angular';
 

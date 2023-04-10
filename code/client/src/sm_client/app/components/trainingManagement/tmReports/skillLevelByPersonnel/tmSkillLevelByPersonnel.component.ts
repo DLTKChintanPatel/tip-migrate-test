@@ -3,7 +3,6 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import {UIRouter} from '@uirouter/angular';
 import { TmSkillLevelByPersonnelService } from './tmSkillLevelByPersonnel.service';
 import {TmReportsDomain} from '../tmReports.domain';
@@ -24,7 +23,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
   })
 export class TmSkillLevelByPersonnel extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TmReportsDomain;
     uiRouter: UIRouter;
@@ -45,9 +44,9 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
         super('tmSkillLevelByPersonnel',tmSkillLevelByPersonnelService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
         
         this.tmSkillLevelByPersonnelService = tmSkillLevelByPersonnelService;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmReportsDomain;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.record = {};
     }
 

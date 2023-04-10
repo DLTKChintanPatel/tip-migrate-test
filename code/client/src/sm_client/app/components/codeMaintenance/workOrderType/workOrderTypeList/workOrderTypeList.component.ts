@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {WorkOrderTypeDomain} from "../workOrderType.domain";
@@ -22,7 +22,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 
 export class WorkOrderTypeList extends WorkOrderTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     workOrderTypeListService: WorkOrderTypeListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -34,16 +34,16 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     workOrderTypeGridHelper: GridHelper;
     workOrderTypeGridDataSource: TipGridDataSource<any>;
-    constructor(workOrderTypeListService: WorkOrderTypeListService, dataService: DataService, uiRouter : UIRouter,
+    constructor(workOrderTypeListService: WorkOrderTypeListService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workOrderTypeList", dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
+        super("workOrderTypeList", angularDataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
 
         this.workOrderTypeListService = workOrderTypeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = workOrderTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.WORK_ORDER_TYPE_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.WORK_ORDER_TYPE_LIST_GRID_GENERIC_NAME;
@@ -67,7 +67,7 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.workOrderTypeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.workOrderTypeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.workOrderTypeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

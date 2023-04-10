@@ -57,9 +57,9 @@ export class OperationToCommonCrit extends BaseComponentController implements On
     }
 
     constructor(operationToCommonCritService: OperationToCommonCritService, operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super('operationToCommonCrit', tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter, operationtocommonrelationdomain, tipSharedService);
+        super('operationToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter, operationtocommonrelationdomain, tipSharedService);
 
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.operationToCommonCritService = operationToCommonCritService;
         this.domain = operationtocommonrelationdomain;
         this.operationToCommonCritListGridConfig = this.getOperationToCommonCritGridConfig();
@@ -69,7 +69,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         super.onInit();
         this.operationToCommonCritListGridContainer = 'operationToCommonCritListGridContainer';
         this.operationToCommonCritListGridGenericName = 'operationToCommonCritListGridGenericName';
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.queryInactiveCriterias = false;
         if (this.domain.accessType == "E") {
             this.screenIsViewOnly = false;
@@ -90,7 +90,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
     }
 
     ngAfterViewInit(): void {
-        this.operationToCommonCritGridHelper =  new GridHelper(this.dataService,this.operationToCommonCritListGridContainer,
+        this.operationToCommonCritGridHelper =  new GridHelper(this.angularDataService,this.operationToCommonCritListGridContainer,
                                               this.operationToCommonCritListGridGenericName, this.dataGrid.getGridInstance());
 
         this.operationToCommonCritGridDataSource = new TipGridDataSource(

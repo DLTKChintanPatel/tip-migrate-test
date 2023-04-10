@@ -91,7 +91,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.authModes = [ "Password", "JWT Token" ];
         this.queryData = {};
         this.queryData.erpProperties = {};
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.interfaceProfiles = [];
         this.srCategoryList = [];
         this.ipTypeCodeList = [];
@@ -374,7 +374,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             if (params.timeZoneInfo) {
                 params.timeZoneId = params.timeZoneInfo.zoneId;
             }
-            params.notifiTemplt = this.enums.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
+            params.notifiTemplt = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
             this.businessUnitGeneralInterfaceService.saveInterFaceProfile(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);

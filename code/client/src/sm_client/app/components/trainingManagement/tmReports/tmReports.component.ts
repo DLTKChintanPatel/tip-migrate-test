@@ -2,8 +2,6 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
-
 import {UIRouter} from '@uirouter/angular';
 import {TmReportsDomain} from './tmReports.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -19,7 +17,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
   })
 export class TmReports extends TmReportsCommonController implements OnInit, OnDestroy{
     tmReportsService: any;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TmReportsDomain;
     uiRouter: UIRouter;
@@ -31,9 +29,9 @@ export class TmReports extends TmReportsCommonController implements OnInit, OnDe
         super('tmReports',tmReportsService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
 
         this.domain = tmReportsDomain;
-        this.dataService = tipSharedService.angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

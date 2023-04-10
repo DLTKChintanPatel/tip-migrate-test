@@ -8,7 +8,6 @@ import {TmSkillLevelDomain, TmSkillLevelDomainEventTypes} from '../tmSkillLevel.
 import {UIRouter} from '@uirouter/angular';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -25,7 +24,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 export class TmSkillLevelList extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelListService: TmSkillLevelListService;
     domain: TmSkillLevelDomain;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GInspSkillLevel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -41,9 +40,9 @@ export class TmSkillLevelList extends TmSkillLevelCommonController implements On
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_SKILL_LEVEL_LIST_GENERIC_NAME;
 
         this.domain = tmSkillLevelDomain;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +51,7 @@ export class TmSkillLevelList extends TmSkillLevelCommonController implements On
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GInspSkillLevel, TmSkillLevelDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GInspSkillLevel, TmSkillLevelDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.tmSkillLevelListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

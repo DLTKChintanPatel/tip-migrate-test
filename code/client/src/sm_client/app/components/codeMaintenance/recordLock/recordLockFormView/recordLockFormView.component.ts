@@ -5,7 +5,7 @@ import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import lodash from 'lodash';
 import {RecordLockDomain} from "../recordLock.domain";
@@ -23,7 +23,7 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 export class RecordLockFormView extends RecordLockCommonController implements OnInit, OnDestroy{
     //     this.changeRecordTo(this.domain.currentSelectedRecord); 
     recordLockFormViewService: RecordLockFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,17 +31,17 @@ export class RecordLockFormView extends RecordLockCommonController implements On
     record: GLockFile;
     focusId: string;
     warningMessOkClickAction = null;
-    constructor(recordLockFormViewService: RecordLockFormViewService, dataService: DataService,
+    constructor(recordLockFormViewService: RecordLockFormViewService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("recordLockFormViewService", dataService, uiRouter, recordLockDomain, tipSharedService);
+        super("recordLockFormViewService", angularDataService, uiRouter, recordLockDomain, tipSharedService);
     
         this.recordLockFormViewService = recordLockFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         
         this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
     }

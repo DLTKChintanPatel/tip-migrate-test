@@ -40,7 +40,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpTraceableHistoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipTraceableHistoryResponseDTO.model';
 import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import Enums from '../../common/enums';
+import { Enums } from '../../common/enums-angular';
 import { INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -303,7 +303,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     
     ngOnInit(): void {
         this.self = this;
-        this.ipInspectResultGridContainer = this.enums.IP_RESULT_TRACEABLE_CONTAINER;
+        this.ipInspectResultGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_RESULT_TRACEABLE_CONTAINER;
         this.ipInspectResultNonTraceGridContainer = 'ipInspectResultNonTraceGridContainer';
         this.selectCriteriaGridContainer = 'selectCriteriaGridContainer';
         this.createNcPromptGridContainer = 'createNcPromptGridContainer';
@@ -397,7 +397,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     initGrids () {
-        this.selectBOMPartRevContainer = this.enums.SELECT_BOM_PART_REVISION_CONTAINER;
+        this.selectBOMPartRevContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SELECT_BOM_PART_REVISION_CONTAINER;
         this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
     }
 
@@ -1965,7 +1965,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     this.domain.dispatchEvent("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
                 }
 
-                let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+                let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
                 if (data && !isNullOrEmpty(data.woCloseVerificationMsg)) {
                     woCloseVerificationMsgPromise = this.messageDialogBoxService.show(data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -2952,7 +2952,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         //     this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
         //     this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;
         //      this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
-        //     this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
+        //     this.angularDataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
         // }
         let mrbSerials = this.getSelectedMrbSerials();
 
@@ -3085,7 +3085,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if ( traceableElements.length > 0 ) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
             if ( this.processMode == "update" ) {
-                this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.angularDataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
             } else {
                 this.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
                 // this.navigateToCreate(null, nonconformanceListDto, null, this.inspectionData, this.selectedNcType);
@@ -3108,7 +3108,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 nonconformanceListDto.ncQty = 1;
                 nonconformanceListDto.inspectionQty = 1;
                 if ( this.processMode == "update" ) {
-                    this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                    this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.angularDataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
                 } else {
                     this.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
                 }
@@ -3215,7 +3215,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
             //mwi 6/7/2016 #31965 - call updateNC to update an existing Nc if we are in update mode
             if ( this.processMode == "update" ) {
-                this.updateNC( this.tempNonconformanceListDto.defects, this.tempNonconformanceListDto.traceableElements, this.tempNonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                this.updateNC( this.tempNonconformanceListDto.defects, this.tempNonconformanceListDto.traceableElements, this.tempNonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.angularDataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
             } else {
                 this.createNewNCFromIP( this.ncNumber, this.inspectionData, this.tempNonconformanceListDto, this.selectedNcType );
             }

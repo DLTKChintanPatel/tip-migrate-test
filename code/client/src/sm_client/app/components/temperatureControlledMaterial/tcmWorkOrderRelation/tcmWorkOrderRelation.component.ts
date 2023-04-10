@@ -10,9 +10,8 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 import { TCMWORelationDTO } from './../../../common/dataservice/dto/tCMWORelationDTO.model';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { KeyDownEvent } from 'devextreme/ui/text_box';
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHelper';
-import { WorkOrderFindFormComponent } from './../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from './../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { TCMWOValidateRequestDTO } from './../../../common/dataservice/dto/tCMWOValidateRequestDTO.model';
 import { TCMWOPatchRelationsRequestDTO } from './../../../common/dataservice/dto/tCMWOPatchRelationsRequestDTO.model';
 
@@ -162,16 +161,16 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
     // Cancel editing and restore data state before entering in edit mode
     cancelChange() {
         let datagrid = this.tcmWorkOrderRelationListComponent.getGridInstance();
-        if (this.domain.mode == this.enums.FROM_MODE_EDIT) {
+        if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
             datagrid.cancelEditData();
             this.updateInputField();
         }
 
-        if (this.domain.mode == this.enums.FROM_MODE_NEW) {
+        if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) {
             this.updateInputField();
         }
 
-        this.domain.mode = this.enums.FROM_MODE_BROWSE;
+        this.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
         this.isCreatingNew = false;
         this.domain.setBrowseModeButtonState();
     }
@@ -179,8 +178,8 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
     // Save the edited changes
     acceptChange() {
         let that = this;
-        this.domain.mode = this.enums.FROM_MODE_NEW;
-        if (this.domain.mode == this.enums.FROM_MODE_EDIT) {
+        this.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
+        if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
             // save EDITED data
             let parent = this.domain.currentInputField.parentWorkOrder;
             let changedChild = this.domain.currentInputField.childWorkOrder;
@@ -246,7 +245,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                         };
                         that.domain.currentBuffer.push(updateObject);
                     }
-                    that.domain.mode = that.enums.FROM_MODE_BROWSE;
+                    that.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 
                     that.domain.setBrowseModeButtonState();
                     this.domain.dispatchEvent("TCM_WORK_ORDER_RECORD_CHANGED");
@@ -258,7 +257,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                     $("#tcmWorkOrderChildInput").focus();
                 }
             });
-        } else if (this.domain.mode == this.enums.FROM_MODE_NEW) {
+        } else if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW) {
             // save NEWLY INSERTED data. validate new input. reload grid
             let parent = that.domain.currentInputField.parentWorkOrder;
             let child = that.domain.currentInputField.childWorkOrder;
@@ -286,7 +285,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
 
                     that.domain.currentBuffer.push(createObject);
                     this.domain.dispatchEvent("NEW_QUERY");
-                    that.domain.mode = that.enums.FROM_MODE_BROWSE;
+                    that.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
                     that.isCreatingNew = false;
                     that.domain.setBrowseModeButtonState();
                     that.domain.currentInputField.childWorkOrder = "";
@@ -307,7 +306,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                             }
                         });
                 }
-                this.domain.mode = this.enums.FROM_MODE_BROWSE;
+                this.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
             });
         }
     }
@@ -343,7 +342,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
 
     // clicked on CANCEL button
     cancelAllChanges() {
-        this.domain.mode = this.enums.FROM_MODE_BROWSE;
+        this.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
         this.isCreatingNew = false;
         this.domain.setBrowseModeButtonState();
         this.domain.currentBuffer = [];
@@ -360,7 +359,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
     // add a new record
     newRecord() {
         this.domain.setNewModeButtonState();
-        this.domain.mode = this.enums.FROM_MODE_NEW;
+        this.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
         this.isCreatingNew = true;
         this.domain.currentInputField.parentWorkOrder = "";
         this.domain.currentInputField.childWorkOrder = "";
@@ -377,20 +376,20 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
         this.domain.dispatchEvent("NEW_QUERY");
     }
 
-    selectParentWorkOrderFind(data) {
+    selectParentWorkOrderFind(data: WorkOrderFindFormEvent) {
         this.domain.currentInputField.parentWorkOrder = data.workOrder;
     }
     selectChildWorkOrderFind(data) {
         this.domain.currentInputField.childWorkOrder = data.workOrder;
 
-        if (this.domain.mode == this.enums.FROM_MODE_BROWSE && this.domain.currentSelectedRecord) {
-            this.domain.mode = this.enums.FROM_MODE_EDIT;
+        if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE && this.domain.currentSelectedRecord) {
+            this.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT;
             this.domain.setEditModeButtonState();
         }
     }
 
     handleKeypressOnParentWorkOrder(keypressEvent) {
-        if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
+        if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW || this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
             return;
         }
         if (keypressEvent.keyCode == 13 || keypressEvent.keyCode == 9) {
@@ -401,8 +400,8 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
 
     // when childWorkOrder input box is changed
     childWorkOrderChanged() {
-        if (this.domain.mode == this.enums.FROM_MODE_BROWSE && !this.objectIsEmpty(this.domain.currentSelectedRecord)) {
-            this.domain.mode = this.enums.FROM_MODE_EDIT;
+        if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE && !this.objectIsEmpty(this.domain.currentSelectedRecord)) {
+            this.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT;
             this.domain.setEditModeButtonState();
         }
     }

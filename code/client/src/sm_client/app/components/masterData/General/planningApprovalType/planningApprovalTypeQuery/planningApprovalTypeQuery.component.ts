@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { PlanningApprovalTypeDomain } from '../planningApprovalType.domain';
@@ -71,7 +71,7 @@ export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeComm
                     }
 
                     //Move to list
-                    this.domain.formMode = this.enums.FROM_MODE_BROWSE;
+                    this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
                     this.uiRouter.stateService.go('app.planningapprovaltype.planningapprovaltypelist');
                 }
             });

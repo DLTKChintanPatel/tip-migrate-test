@@ -51,15 +51,15 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             public tipSharedService: TipSharedService) {
         super('auditProcess', auditProcessService, domain, tipSharedService, notificationService);
         this.amTypeListGridContainer = 'amTypeListGridContainer';
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
 
         if (!this.vari) {
             this.initLanguage();
         }
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.domain.isAuditReadOnly = true;

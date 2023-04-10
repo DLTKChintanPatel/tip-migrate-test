@@ -2351,14 +2351,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                 this.domain.setNcType( this.ncType);
                                 this.domain.ncTypeObject = this.ncType;
                                 this.domain.isNcCreateInit = true;
-                                this.tipSharedService.dataService.nonconformSavedData.tempNcType = this.ncType;
-                                this.tipSharedService.dataService.nonconformSavedData.tempNcData = this.ncData;
+                                this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
+                                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
                                 this.domain.parentNcData = lodash.cloneDeep(this.ncRecord);
-                                this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                                this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                                this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineQty = this.ncLineItem.lineQty;
-                                this.tipSharedService.dataService.nonconformSavedData.childNcCreating = true;
-                                this.tipSharedService.dataService.nonconformSavedData.previousState = this.stateName;
+                                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineQty = this.ncLineItem.lineQty;
+                                this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = true;
+                                this.tipSharedService.angularDataService.nonconformSavedData.previousState = this.stateName;
                                 this.domain.stateToReturn = this.stateName;
                                 this.navigateToIdentification(null, true);
                             });
@@ -2503,14 +2503,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.loadPartNumberDetails(this.ncData.ncRecord).then(() => {
                     this.domain.setNcData(this.ncData);
                     this.domain.isNcCreateInit = true;
-                    this.tipSharedService.dataService.nonconformSavedData.tempNcType = this.ncType;
-                    this.tipSharedService.dataService.nonconformSavedData.tempNcData = this.ncData;
+                    this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
+                    this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
                     this.domain.parentNcData = lodash.cloneDeep(this.ncRecord);
-                    this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                    this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                    this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineQty = this.ncLineItem.lineQty;
-                    this.tipSharedService.dataService.nonconformSavedData.childNcCreating = true;
-                    this.tipSharedService.dataService.nonconformSavedData.previousState = this.stateName;
+                    this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                    this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                    this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineQty = this.ncLineItem.lineQty;
+                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = true;
+                    this.tipSharedService.angularDataService.nonconformSavedData.previousState = this.stateName;
                     this.domain.stateToReturn = this.stateName;
                     this.navigateToIdentification(null, true);
                 });
@@ -4830,7 +4830,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     showStandardDispo () {
         this.standardDispoGridConfig = this.getStandardDispoGridConfig();
-        // this.tipSharedService.dataService.getStandardDispData(false,'')
+        // this.tipSharedService.angularDataService.getStandardDispData(false,'')
         let useFactory = (this.ncType.useFctryStdDsp && this.ncType.useFctryStdDsp == 'T') ? true : false;
         
         this.ncDispositionService.getStandardDispData(useFactory, useFactory ? this.ncRecord.ncFactoryCode : '')
@@ -5040,7 +5040,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             return false;
                         }
                     }
-                    this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
+                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     if (this.useDispositionManager) {
@@ -5388,8 +5388,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     openTraceableHistory(serialList: NcSerialMaster[]) {
         this.ncTraceableHistoryFilterPart = false;
         this.ncTraceableHistoryFilterDisp = false;
-        this.ncTraceableHistoryGridContainer = this.enums.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
-        this.ncTraceableHistoryGenericName = this.enums.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
+        this.ncTraceableHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
+        this.ncTraceableHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
         this.ncTraceableHistoryGridConfig = this.getNcTraceableHistoryGridConfigs(this.ncTraceableHistoryGridContainer);
         let sn = [];
         let lotCode = [];
@@ -6075,7 +6075,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (this.ncLineItem && (this.ncLineItem.referenceDesignator || this.ncLineItem.dispPn || this.ncLineItem.dispPnSn)) {
             ($('#subAssayCollapse') as any).collapse('show');
         } else {
-            this.getCollapsiblePanelState('#subAssayCollapse', this.enums.NC_DISPOSITION_SUBASSY_PANEL);
+            this.getCollapsiblePanelState('#subAssayCollapse', this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_DISPOSITION_SUBASSY_PANEL);
         }
     }
 

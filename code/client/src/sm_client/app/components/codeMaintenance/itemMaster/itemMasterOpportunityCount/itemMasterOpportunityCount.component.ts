@@ -126,7 +126,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.opportunityCountListGridContainer, this.opportunityCountListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.opportunityCountListGridContainer, this.opportunityCountListGenericName, this.dataGrid.getGridInstance());
         this.opportunityCountListGridConfig = this.listGetGridConfig();
     }
 

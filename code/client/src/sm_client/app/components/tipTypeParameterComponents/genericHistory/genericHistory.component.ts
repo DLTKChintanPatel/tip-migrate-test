@@ -13,7 +13,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { GenericHistoryService } from './genericHistory.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import Enums from '../../common/enums';
+import { Enums } from '../../common/enums-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
@@ -114,7 +114,7 @@ export class GenericHistory implements AfterViewInit {
                     e.component.selectRowsByIndexes([0]);
                 }
             }
-            this.tipSharedService.dataService.hideLoadPanel();
+            this.tipSharedService.angularDataService.hideLoadPanel();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

@@ -14,7 +14,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
     hasSavedAttachmentBars: boolean;
 
     constructor(name: string, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, globalProductParametersDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, globalProductParametersDomain, tipSharedService);
         this.domain = globalProductParametersDomain;
         this.setAccess();
     }

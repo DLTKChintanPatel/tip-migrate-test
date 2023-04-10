@@ -7,7 +7,7 @@ import {UIRouter} from '@uirouter/angular';
 import {TraceElementStatusService} from './traceElementStatus.service';
 import {TraceElementStatusDomain} from './traceElementStatus.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import lodash from 'lodash';
@@ -22,7 +22,7 @@ import { TraceElementStatusUpdateDeleteRequestDTO } from 'src/sm_client/app/comm
   })
 export class TraceElementStatus extends BaseComponentController implements OnInit, OnDestroy{
     traceElementStatusService: TraceElementStatusService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TraceElementStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -35,14 +35,14 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
 
     constructor(traceElementStatusService: TraceElementStatusService,
         traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
-        super("traceElementStatus", tipSharedService.dataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
+        super("traceElementStatus", tipSharedService.angularDataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
 
         this.domain = traceElementStatusDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.traceElementStatusService = traceElementStatusService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 
@@ -50,7 +50,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.accessType = this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
 
         var self = this;
         if ( !this.vari ) {
@@ -62,7 +62,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
         super.activate();
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', function ( ) {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', ( ) => {
@@ -129,13 +129,13 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
         if (this.domain.currentSelectedRecord) {
             this.domain.currentSelectedRecord.opdatetime = dateToFrmtDate(this.domain.currentSelectedRecord.opdatetime);
             if (this.domain.currentSelectedRecord.workOrder && (!isDeleting || this.domain.currentSelectedRecord.snTransCurrPk == 0)) {
-                this.dataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
+                this.angularDataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
             }
             if (this.domain.currentSelectedRecord.partNumber && (!isDeleting || this.domain.currentSelectedRecord.snTransCurrPk == 0)) {
-                this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
             }
             if (this.domain.currentSelectedRecord.workCenter && (!isDeleting || this.domain.currentSelectedRecord.snTransCurrPk == 0)) {
-                this.dataService.addMRUEntry('workCenterMRU', this.domain.currentSelectedRecord.workCenter);
+                this.angularDataService.addMRUEntry('workCenterMRU', this.domain.currentSelectedRecord.workCenter);
             }
             let params: TraceElementStatusUpdateDeleteRequestDTO = {
                 "snTransCurr":  this.domain.currentSelectedRecord,

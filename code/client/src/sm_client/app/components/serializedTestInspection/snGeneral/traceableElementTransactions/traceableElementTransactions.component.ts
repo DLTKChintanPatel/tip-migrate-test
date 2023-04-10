@@ -8,10 +8,9 @@ import {TraceableElementTransactionsService} from './traceableElementTransaction
 import {TraceableElementTransactionsDomain} from './traceableElementTransactions.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { showFirstPane } from 'src/sm_client/app/components/splitter/splitter';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
@@ -23,7 +22,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
   })
 export class TraceableElementTransactions extends BaseComponentController implements OnInit, OnDestroy{
     traceableElementTransactionsService: TraceableElementTransactionsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -32,14 +31,14 @@ export class TraceableElementTransactions extends BaseComponentController implem
 
     constructor(traceableElementTransactionsService: TraceableElementTransactionsService,
         traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService) {
-        super("traceableElementTransactions", tipSharedService.dataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
+        super("traceableElementTransactions", tipSharedService.angularDataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
 
         this.domain = traceableElementTransactionsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.traceableElementTransactionsService = traceableElementTransactionsService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 
@@ -213,22 +212,22 @@ export class TraceableElementTransactions extends BaseComponentController implem
                 this.domain.currentSelectedRecord.opdatetime = dateToFrmtDate(this.domain.currentSelectedRecord.opdatetime);
                 this.domain.currentSelectedRecord.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentText);
                 if (this.domain.currentSelectedRecord.workOrder && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.dataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
+                    this.angularDataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
                 }
                 if (this.domain.currentSelectedRecord.partNumber && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
+                    this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
                 }
                 if (this.domain.currentSelectedRecord.prevWorkOrder && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.dataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.prevWorkOrder);
+                    this.angularDataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.prevWorkOrder);
                 }
                 if (this.domain.currentSelectedRecord.workCenter && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.dataService.addMRUEntry('workCenterMRU', this.domain.currentSelectedRecord.workCenter);
+                    this.angularDataService.addMRUEntry('workCenterMRU', this.domain.currentSelectedRecord.workCenter);
                 }
                 if (this.domain.currentSelectedRecord.component && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.component);
+                    this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.component);
                 }
                 if (this.domain.currentSelectedRecord.compvend && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.dataService.addMRUEntry('supplierMRU', this.domain.currentSelectedRecord.compvend);
+                    this.angularDataService.addMRUEntry('supplierMRU', this.domain.currentSelectedRecord.compvend);
                 }
                 let params = {
                     "snTransHistRecord": this.domain.currentSelectedRecord,

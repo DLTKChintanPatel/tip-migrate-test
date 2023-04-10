@@ -348,7 +348,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.getAttachmentSettingsLocal();
         this.getEditorConfigForIns();
         this.getEditorConfigForResult();
-        this.receivingInspectionCriteriaGridHelper = new GridHelper(this.dataService,this.receivingInspectionCriteriaGridContainer, this.receivingInspectionCriteriaGridGenericName, this.dataGrid.getGridInstance());
+        this.receivingInspectionCriteriaGridHelper = new GridHelper(this.angularDataService,this.receivingInspectionCriteriaGridContainer, this.receivingInspectionCriteriaGridGenericName, this.dataGrid.getGridInstance());
         this.riCriteriaGridDataSource = new TipGridDataSource(
             this.domain.getOriginalRiCriteriaGridDataList.bind(this.domain),
             this.domain.getCurrentRiCriteriaGridDataList.bind(this.domain),
@@ -1647,7 +1647,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
     }
 
-    getMemoText(mtsn: number): Promise<string> {
+    getMemoText(mtsn: number): Promise<any> {
         if (!mtsn || mtsn == 0) {
             return new Promise((resolve, reject) => {
                 resolve('');

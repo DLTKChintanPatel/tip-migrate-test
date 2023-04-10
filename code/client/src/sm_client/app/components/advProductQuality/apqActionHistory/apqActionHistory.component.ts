@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqAging } from "src/sm_client/app/common/dataservice/domain/apqAging.model";
 import { ApqActionHistoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqActionHistoryListRequestDTO.model";
 import { FindFormDepartmentListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model";
@@ -11,6 +11,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -42,14 +43,14 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
         private apqActionHistoryService: ApqActionHistoryService) {
-        super( 'apqActionHistory', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
-        this.apqActionHistoryGridContainer = this.enums.APQ_ACTION_HISTORY_GRID_CONTAINER;
-        this.apqActionHistoryGenericName = this.enums.APQ_ACTION_HISTORY_GENERIC_NAME;
+        super( 'apqActionHistory', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        this.apqActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_ACTION_HISTORY_GRID_CONTAINER;
+        this.apqActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_ACTION_HISTORY_GENERIC_NAME;
         this.apqActionHistoryData = [];
         this.departmentMap = new Map();
     }
@@ -67,7 +68,7 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
     }
 
     ngAfterViewInit(): void {
-        this.apqActionHistoryGridHelper = new GridHelper(this.dataService, this.apqActionHistoryGridContainer, this.apqActionHistoryGenericName, this.apqActionHistoryGrid.getGridInstance());
+        this.apqActionHistoryGridHelper = new GridHelper(this.angularDataService, this.apqActionHistoryGridContainer, this.apqActionHistoryGenericName, this.apqActionHistoryGrid.getGridInstance());
         this.apqActionHistoryGridConfig = this.getActionHistoryGridConfig();
         this.setEditorConfig();
 

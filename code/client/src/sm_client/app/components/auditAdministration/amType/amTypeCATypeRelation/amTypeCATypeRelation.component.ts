@@ -18,6 +18,7 @@ import { UpdateAmTypeToCaTypeRequestDTO } from './../../../../common/dataservice
 import { CaTypeRequestDTO } from './../../../../common/dataservice/dto/caTypeRequestDTO.model';
 import { AmTypeToCaTypeListRequestDTO } from './../../../../common/dataservice/dto/amTypeToCaTypeListRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.controller';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'am-type-ca-type-relation',
@@ -54,8 +55,8 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         super.onInit();
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.AM_TYPE_CA_TYPE_REL_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.AM_TYPE_CA_TYPE_REL_GRID_GENERIC_NAME;
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_CA_TYPE_REL_GRID_CONTAINER;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_CA_TYPE_REL_GRID_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
@@ -71,7 +72,7 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }

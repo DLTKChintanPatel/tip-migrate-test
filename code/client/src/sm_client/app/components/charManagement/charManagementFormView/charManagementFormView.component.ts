@@ -5,7 +5,7 @@ import { UIRouter } from '@uirouter/angular';
 import { CharManagementFormViewService } from './charManagementFormView.service';
 import { CharManagementDomain } from '../charManagement.domain';
 import $log from 'hlog';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
 import { frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
@@ -18,7 +18,6 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent, gridGetSelectedRowsDataAll } from '../../tipBasicComponents/grid/grid.component';
 import {  jsPDF } from "jspdf";
-import Enums from '../../common/enums';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -52,7 +51,7 @@ import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSamp
 })
 export class CharManagementFormView extends CharManagementCommonController implements OnInit, OnDestroy {
     charManagementFormViewService: CharManagementFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -249,12 +248,12 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
         this.charManagementFormViewService = charManagementFormViewService;
         this.domain = charManagementDomain;
-        this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         $log.info("CharManagementFormViewController");
         this.charManagementFormViewService = charManagementFormViewService;
         this.charManagementDomain = charManagementDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.toggledOverlay = false;
         this.pageChanging = false;
     }
@@ -332,7 +331,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.charMangementCritListContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_CRIT_LIST_CONTAINER;
         this.charMangementCritListGenericName = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_CRIT_LIST_GENERIC_NAME;
         this.partNumPartRevGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PART_NUM_PART_REV_CONTAINER;
-        this.charMangementCritListGridHelper = new GridHelper(this.dataService, this.charMangementCritListContainer, 
+        this.charMangementCritListGridHelper = new GridHelper(this.angularDataService, this.charMangementCritListContainer, 
             this.charMangementCritListGenericName, this.charMangementCritListDataGrid.getGridInstance());
         this.charMangementCritListConfig = this.getCharManagementCritListGridConfigs();
         this.partNumPartRevGridConfig = this.getPartNumPartRevGridConfig();
@@ -1624,17 +1623,17 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 if (index >= 0) {
                     if (this.isThePartNumberAssociatedToAcceptedBubbles(partToDelete)) {
                         let message = this.getVariMessage("PART_NUMBER_DELETE_WARNING_FOR_ACCEPTED_BUBBLES");
-                        this.messageDialogBoxService.show(message, new Enums().MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
-                                if (response == new Enums().MESSAGE_DIALOG_BOX.YES) {
+                                if (response == MESSAGE_DIALOG_BOX.YES) {
                                     partNumberList.splice(index, 1);
                                     this.updateHeaderInfo(partToDelete);
                                 }
                             });
                     } else {
-                        this.messageDialogBoxService.show(this.getVariMessage("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD"), new Enums().MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(this.getVariMessage("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD"), MESSAGE_DIALOG_BOX.YESNO)
                             .then(res => {
-                                if (res == new Enums().MESSAGE_DIALOG_BOX.YES) {
+                                if (res == MESSAGE_DIALOG_BOX.YES) {
                                     partNumberList.splice(index, 1);
                                     this.updateHeaderInfo(partToDelete);
                                 }
@@ -2589,20 +2588,20 @@ export class CharManagementFormView extends CharManagementCommonController imple
         }
         if (this.areBubbleSequenced()) {
             let message = this.getVariMessage("BEGIN_THE_CRITERIA_CREATION_PROCESS");
-            this.messageDialogBoxService.show(message, new Enums().MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if (response == new Enums().MESSAGE_DIALOG_BOX.YES) {
+                    if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.completeYes();
                     }
                 });
         } else {
             let message = this.getVariMessage("WOULD_YOU_LIKE_TO_RESEQUENCE_ALL_COMPLETED_BUBBLES") + "\n"
                 + this.getVariMessage("NOTE_THIS_WILL_UPDATE_ALL_BUBBLES_PUT_INTO_SEQUENTIAL_ORDER_AND_UPDATE_THE_REF_LOCATION_WITH_NEW_VALUE");
-            this.messageDialogBoxService.show(message, new Enums().MESSAGE_DIALOG_BOX.YESNOCANCEL)
+            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNOCANCEL)
                 .then(response => {
-                    if (response == new Enums().MESSAGE_DIALOG_BOX.NO) {
+                    if (response == MESSAGE_DIALOG_BOX.NO) {
                         this.completeYes();
-                    } else if (response == new Enums().MESSAGE_DIALOG_BOX.YES) {
+                    } else if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.resequenceAcceptedBubbles();
                     }
                 });
@@ -4207,9 +4206,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.scopeApply();
         this.saveRecord(this.charManagementRecord).then(() => {
             let message = this.getVariMessage("THE_RESEQUENCING_PROCESS_COMPLETED_WOULD_YOU_REVIEW_THE_RESULTS_BEFORE_FINALIZING_COMPLETION");
-            this.messageDialogBoxService.show(message, new Enums().MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if (response == new Enums().MESSAGE_DIALOG_BOX.NO) {
+                    if (response == MESSAGE_DIALOG_BOX.NO) {
                         this.completeYes();
                     }
                 });

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {ComplaintCodeService} from "./complaintCode.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {ComplaintCodeDomain} from "./complaintCode.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
@@ -19,19 +19,19 @@ import { ComplaintCodeUpdateRequestDTO } from "../../../common/dataservice/dto/c
 
 export class ComplaintCode extends ComplaintCodeCommonController implements OnInit, OnDestroy {
     complaintCodeService: ComplaintCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(complaintCodeService: ComplaintCodeService, dataService: DataService,  complaintCodeDomain: ComplaintCodeDomain,
+    constructor(complaintCodeService: ComplaintCodeService, angularDataService: AngularDataService,  complaintCodeDomain: ComplaintCodeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("complaintCode", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+        super("complaintCode", angularDataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.domain = complaintCodeDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.complaintCodeService = complaintCodeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
     }

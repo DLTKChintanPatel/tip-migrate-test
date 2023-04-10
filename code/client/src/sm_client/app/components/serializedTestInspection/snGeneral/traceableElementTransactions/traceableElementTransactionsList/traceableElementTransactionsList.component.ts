@@ -6,7 +6,7 @@ import $log from 'hlog'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceableElementTransactionsListService } from './traceableElementTransactionsList.service';
 import {TraceableElementTransactionsDomain, TraceableElementTransactionsDomainEventTypes} from '../traceableElementTransactions.domain';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -24,14 +24,14 @@ export class TraceableElementTransactionsList extends BaseComponentController im
     traceableElementTransactionsListService: TraceableElementTransactionsListService;
     domain: TraceableElementTransactionsDomain;
     sfeDomain: ShopFloorExecutionDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TraceElemTransactionsQueryResponseObj> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(traceableElementTransactionsListService: TraceableElementTransactionsListService, 
             traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain) {
-        super("traceableElementTransactionsList", tipSharedService.dataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
+        super("traceableElementTransactionsList", tipSharedService.angularDataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
 
         this.traceableElementTransactionsListService = traceableElementTransactionsListService;
 
@@ -39,9 +39,9 @@ export class TraceableElementTransactionsList extends BaseComponentController im
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_ELEMENT_TRANSACTIONS_GRID_GENERIC_NAME;
 
         this.domain = traceableElementTransactionsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.sfeDomain = sfeDomain;
     }
     
@@ -105,7 +105,7 @@ export class TraceableElementTransactionsList extends BaseComponentController im
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TraceElemTransactionsQueryResponseObj, TraceableElementTransactionsDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TraceElemTransactionsQueryResponseObj, TraceableElementTransactionsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.traceableElementTransactionsListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

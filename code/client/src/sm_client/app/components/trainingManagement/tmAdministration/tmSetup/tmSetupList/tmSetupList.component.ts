@@ -35,13 +35,13 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
 
         this.tmSetupListService = tmSetupListService;
         this.domain = tmSetupDomain;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
     }
     ngOnInit(): void {
         super.onInit();
         
-        this.gridListContainer = this.enums.TM_SETUP_LIST_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.TM_SETUP_LIST_GRID_GENERIC_NAME;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TM_SETUP_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TM_SETUP_LIST_GRID_GENERIC_NAME;
         this.listGridData = [];
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         if (this.stateParams && this.stateParams.accessType) {
@@ -55,7 +55,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         
         if ( !this.vari ) {
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
             });
         }
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
@@ -69,7 +69,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
     
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentTmSetupGridResults.bind(this.domain),

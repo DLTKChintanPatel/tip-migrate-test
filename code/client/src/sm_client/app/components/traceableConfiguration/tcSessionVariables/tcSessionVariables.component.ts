@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/angular";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
@@ -27,11 +27,11 @@ export class TcSessionVariables extends BaseComponentController implements OnIni
          this.operationFindForm.componentSetter(e);
     }
 
-     constructor(dataService: DataService,private tcSessionVariablesService: TcSessionVariablesService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tcSessionVariables', dataService, uiRouter, null, tipSharedService);
+     constructor(angularDataService: AngularDataService,private tcSessionVariablesService: TcSessionVariablesService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('tcSessionVariables', angularDataService, uiRouter, null, tipSharedService);
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
      }

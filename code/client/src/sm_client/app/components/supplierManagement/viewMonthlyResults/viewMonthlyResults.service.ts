@@ -1,8 +1,6 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import lodash from 'lodash';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { SupplierMonthlyResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierMonthlyResultRequestDTO.model';
@@ -11,13 +9,13 @@ import { SupplierRating } from 'src/sm_client/app/common/dataservice/domain/supp
 import $log from 'hlog'
 import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/srVendorType.model';
 import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',
 })
 export class ViewMonthlyResultsService {
     angularDataService: AngularDataService;
-    dataService: DataService
     messageDialogBoxService: MessageDialogBoxService;
     resultsFilters: any;
     supplierType: SrVendorType;
@@ -38,11 +36,10 @@ export class ViewMonthlyResultsService {
     listLoaded: boolean;
     multipleSelection: boolean;
     
-    constructor(angularDataService: AngularDataService, dataService: DataService, messageDialogBoxService: MessageDialogBoxService) {
-        this.angularDataService = angularDataService;
-        this.dataService = dataService;
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+           this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.resultsFilters = {};
         this.supplier = "";
         this.monthlyResultList = [];
@@ -134,7 +131,7 @@ export class ViewMonthlyResultsService {
     getResultsData(params: SupplierMonthlyResultRequestDTO) {
         if (params) {
             if (this.supplier) {
-                this.dataService.addMRUEntry('supplierMRU', this.supplier);
+                this.angularDataService.addMRUEntry('supplierMRU', this.supplier);
             }
             this.getMonthlyResultsLists(params).subscribe(data => {
                 let message = data.message;
@@ -196,7 +193,7 @@ export class ViewMonthlyResultsService {
     }
 
     getParamBase() {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         return {
             "loginId":            userData.loginId,
             "businessUnit":       userData.businessUnit,

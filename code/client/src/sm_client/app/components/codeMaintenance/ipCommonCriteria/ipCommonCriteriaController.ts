@@ -1,7 +1,7 @@
 import { UIRouter } from "@uirouter/angular";
 import BaseComponentController from "../../baseComponent.controller";
 import $log from 'hlog';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { IpCommonCriteriaService } from "./ipCommonCriteria.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -21,8 +21,8 @@ export class IpCommonCriteriaController extends BaseComponentController {
     warningYesNoMessage: string;
     yesAction: any;
 
-    constructor(name, dataService: DataService, uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService | null) {
-        super(name, dataService, uiRouter, ipCommonCriteriaDomain, tipSharedService);
+    constructor(name, angularDataService: AngularDataService, uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService | null) {
+        super(name, angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService);
 
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
@@ -36,7 +36,7 @@ export class IpCommonCriteriaController extends BaseComponentController {
 
         
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
    }
@@ -327,12 +327,12 @@ export class IpCommonCriteriaController extends BaseComponentController {
                     "moduleName": "IPC",
                 };
                 if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-                    return this.dataService.getAllCustomElements(params).then(data => {
-                        let message = data.data.message;
+                    return this.ipCommonCriteriaService.getAllCustomElements(params).subscribe(data => {
+                        let message = data.message;
                         if (message) {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            if (!data.data.elements || data.data.elements.length == 0) {
+                            if (!data.elements || data.elements.length == 0) {
                                 this.customToleranceWarning(saveToDb, false, record);
                             } else {
                                 this.customToleranceWarning(saveToDb, true, record);

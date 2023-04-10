@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { QualitativeIndicatorQueryService } from './qualitativeIndicatorQuery.service';
 import {QualitativeIndicatorDomain} from '../qualitativeIndicator.domain';
@@ -19,7 +19,7 @@ import {CodeRequestDTO} from "../../../../common/dataservice/dto/codeRequestDTO.
   })
 export class QualitativeIndicatorQuery extends BaseComponentController implements OnInit, OnDestroy {
     qualitativeIndicatorQueryService: QualitativeIndicatorQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: QualitativeIndicatorDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -28,16 +28,16 @@ export class QualitativeIndicatorQuery extends BaseComponentController implement
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(qualitativeIndicatorQueryService: QualitativeIndicatorQueryService, dataService: DataService, 
+    constructor(qualitativeIndicatorQueryService: QualitativeIndicatorQueryService, angularDataService: AngularDataService, 
         qualitativeIndicatorDomain: QualitativeIndicatorDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("qualitativeIndicatorQuery", dataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
+        super("qualitativeIndicatorQuery", angularDataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
         
         this.qualitativeIndicatorQueryService = qualitativeIndicatorQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = qualitativeIndicatorDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

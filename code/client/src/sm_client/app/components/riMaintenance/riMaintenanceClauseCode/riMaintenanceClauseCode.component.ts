@@ -53,8 +53,8 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
        this.warningMessage = "";
        this.firstLoad = false;
        this.queryButton = false;
-       this.riMaintenanceClauseCodeListGridContainer = this.enums.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER;
-       this.riMaintenanceClauseCodeListGenericName = this.enums.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME;
+       this.riMaintenanceClauseCodeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER;
+       this.riMaintenanceClauseCodeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME;
        this.domain.riMaintenanceClauseCodeListData = [];
        this.new = false;
        this.selectedKey = null;
@@ -83,7 +83,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     ngAfterViewInit(): void {
         this.initializeAttachment();
         this.getEditorConfig();
-        this.gridHelper = new GridHelper(this.dataService, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName, this.dataGrid.getGridInstance());
         this.domain.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalClauseCodeGridData.bind(this.domain),
             this.domain.getCurrentClauseCodeGridResults.bind(this.domain),

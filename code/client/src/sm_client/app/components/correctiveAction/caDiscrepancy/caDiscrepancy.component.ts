@@ -29,7 +29,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 import { AcIds } from "src/sm_client/app/common/dataservice/domain/AcIds.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent, getGridInstance } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent, getGridInstance, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -127,7 +127,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-		this.dataService = tipSharedService.angularDataService;
+		this.angularDataService = tipSharedService.angularDataService;
 		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';
@@ -2456,7 +2456,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
 			copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
-			responsePromise = firstValueFrom(this.dataService.copyAttachments(copyAttachmentsDTO))
+			responsePromise = firstValueFrom(this.angularDataService.copyAttachments(copyAttachmentsDTO))
 				.then(result => {
 					this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result;
 					this.caLineItem.isAttachmentRevised = 'T';

@@ -115,13 +115,10 @@ export class UserService {
             //     console.log("MRU SETTTT........",asd);
             // });
     
-            //flush storage
-            window.localStorage.clear();
-    
             //TODO: email, 12/15/15 The business unit value from the postMessage takes precedence over the business unit pulled in the login process.   No other values from login should need to replace PostMessage values.
             //per above
             this.user.setBusinessUnit(this.postMessageData.businessUnit);
-    
+            this.angularDataService.setUser(this.user);
             resolve(this.user);
 
         });

@@ -3,39 +3,37 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {TitleOccupationService} from './titleOccupation.service';
 import {TitleOccupationDomain} from './titleOccupation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { TitleOccupationCommonController } from './titleOccupationCommon.controller';
-import {dataServiceProvider} from '../../../common/ajs-upgraded-providers';
 import { SaveOrUpdateTitleOccupationRequestDTO } from '../../../common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
 
 @Component({
 	selector: 'title-occupation',
-    templateUrl: './titleOccupation.html',
-    providers: [dataServiceProvider]
+    templateUrl: './titleOccupation.html'
   })
 export class TitleOccupation extends TitleOccupationCommonController implements OnInit, OnDestroy{
     domain : TitleOccupationDomain;
-    dataService : DataService;
+    angularDataService : AngularDataService;
     titleOccupationService : TitleOccupationService;
     vari : any[];
     messageDialogBoxService : MessageDialogBoxService;
     uiRouter : UIRouter;
     readOnly: boolean;
 
-    constructor(titleOccupationService: TitleOccupationService, dataService: DataService,
+    constructor(titleOccupationService: TitleOccupationService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("titleOccupation", dataService, uiRouter, titleOccupationDomain, tipSharedService);
+        super("titleOccupation", angularDataService, uiRouter, titleOccupationDomain, tipSharedService);
         this.domain = titleOccupationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.titleOccupationService = titleOccupationService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 

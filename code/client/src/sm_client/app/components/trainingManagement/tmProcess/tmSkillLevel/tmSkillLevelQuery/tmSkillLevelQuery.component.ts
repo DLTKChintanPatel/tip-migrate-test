@@ -6,7 +6,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import { TmSkillLevelQueryService } from './tmSkillLevelQuery.service';
 import {TmSkillLevelDomain} from '../tmSkillLevel.domain';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX, TM_SKILL_LEVEL_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -25,7 +24,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
   })
 export class TmSkillLevelQuery extends TmSkillLevelCommonController implements OnInit, OnDestroy {
     tmSkillLevelQueryService: TmSkillLevelQueryService;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -40,7 +39,7 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
         super("tmSkillLevelQuery", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
         
         this.tmSkillLevelQueryService = tmSkillLevelQueryService;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmSkillLevelDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;

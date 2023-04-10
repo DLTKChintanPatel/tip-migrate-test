@@ -5,7 +5,7 @@ import { Component, Input } from "@angular/core";
     templateUrl: './warningMessage.html',
 })
 
-export class WarningMessage {
+export class WarningMessageComponent {
     @Input() scope: any;
 
     constructor() {

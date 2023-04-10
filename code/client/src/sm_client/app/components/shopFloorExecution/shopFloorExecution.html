@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div id="shopFloorUi" style="margin: 0px; transition: 0.5s;">
     <div id="shopFloorUiTop" [hidden]="!domain.showSfeHeader">
     <div class="header-contents row white-bk" style="margin: 0px;" (keyup.escape)="escapePressed()">
@@ -3787,3 +3788,4 @@
     <tip-download-file [vari]="vari"></tip-download-file>
     <tip-sfe-clock [lang]="vari[0]" (refreshMultiClockState)="refreshMultiClockState()" 
         (startOperationIfNotStarted)="startOperationIfNotStarted()"></tip-sfe-clock>
+<tip-sfe-multi-op-clock [vari]="vari[0]">  </tip-sfe-multi-op-clock>

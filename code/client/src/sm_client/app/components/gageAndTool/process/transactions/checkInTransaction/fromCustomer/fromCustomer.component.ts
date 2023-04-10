@@ -58,7 +58,7 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
         this.domain.currentSelectedRecord = {};
         this.domain.currentCustomerFindFormField = '';
         this.domain.screenName = "FromCustomer";
-        this.customerNumberMRUValues = this.tipSharedService.dataService.getMRUList("customerNumberMRU");
+        this.customerNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("customerNumberMRU");
         this.domain.currentName = "fromCustomer";
     }
     ngOnDestroy(): void {

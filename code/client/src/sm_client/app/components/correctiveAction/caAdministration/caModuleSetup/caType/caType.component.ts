@@ -3,16 +3,15 @@
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../../../attachmentBar/attachmentBar';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaTypeService } from './caType.service';
 import { CaTypeDomain } from './caType.domain';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import CaTypeCommonController from './caTypeCommonController';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 
 @Component({
@@ -27,13 +26,12 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
     messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null;
     domain: CaTypeDomain;
-    dataService: DataService;
 
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
             uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("caType", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.domain = caTypeDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.caTypeService = caTypeService;
@@ -55,12 +53,12 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
 	activate() {
         super.activate();
         if (!this.uiRouter.globals.current.name.includes('app.catype.catypeuiconfig')) {
-            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
     }
 
-	createLocalizationService(dataService) {
+	createLocalizationService(angularDataService) {
         let options: LocalizationServiceType = {
             "labelEditEnabled":     this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
@@ -205,7 +203,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
             "useHistory":   this.useHistory
         };
         if (params.caTypeRecord.type && params.caTypeRecord.type != '') {
-            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.caTypeService.updateSaveCaTypeRecord(params).subscribe(data => {
                     if (data?.message == "DUPLICATE_CA_TYPE_USE_HISTORY") {
                         let warningMessage = this.getVariMessage(data.message);
@@ -268,7 +266,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
 	}
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.clearFlags();
             this.domain.localizationService?.cancelChanges();

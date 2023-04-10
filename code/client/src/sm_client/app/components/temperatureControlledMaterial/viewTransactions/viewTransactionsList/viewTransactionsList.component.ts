@@ -53,10 +53,10 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     constructor(private viewTransactionsListService: ViewTransactionsListService, public domain: ViewTransactionsDomain, 
         public tipSharedService: TipSharedService, public viewTransactionsService: ViewTransactionsService) {
         super("viewTransactionsList", tipSharedService.uiRouter, domain, tipSharedService, viewTransactionsService);
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain.clear();
-        this.gridListContainer = this.enums.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;
-        this.gridListGenericName = this.enums.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_TRANSACTIONS_GRID_LIST_GENERIC_NAME;
         this.domain.queryArg = {
             "queryType":           'TCM_VIEW_TRANS',
             "accessName":          '',
@@ -78,8 +78,8 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         });
         this.getCurrentDate();
 
-        this.materialExpirViewOverrideGridContainer = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_CONTAINER;
-        this.materialExpirViewOverrideGridGenericName = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_GENERIC_NAME;
+        this.materialExpirViewOverrideGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_CONTAINER;
+        this.materialExpirViewOverrideGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_GENERIC_NAME;
         this.materialExpirViewOverrideGridData = [];
         this.currentSelectedViewOverrideRecord = null;
     }
@@ -89,7 +89,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     }
 
     ngAfterViewInit(): void {
-        this.viewTransactionsListGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.viewTransactionsListGrid.getGridInstance());
+        this.viewTransactionsListGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.viewTransactionsListGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig();
         this.initViewOverrideAttachmentBar();
@@ -116,7 +116,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     }
 
     getCurrentDate() {
-        this.dataService.getCurrentDBTime().subscribe(data => {
+        this.angularDataService.getCurrentDBTime().subscribe(data => {
             if (data.message) {
                 this.currentDate = new Date();
             } else {
@@ -293,7 +293,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
             if (veiwOverrideGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0) {
-                    e.component.selectRowsByIndexes(0);
+                    e.component.selectRowsByIndexes([0]);
                 }
             }
         };

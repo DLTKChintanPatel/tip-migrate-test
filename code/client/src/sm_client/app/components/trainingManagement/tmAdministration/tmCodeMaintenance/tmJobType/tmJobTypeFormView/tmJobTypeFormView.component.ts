@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmJobTypeFormViewService } from './tmJobTypeFormView.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
@@ -34,10 +34,10 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("tmJobTypeFormView",tmJobTypeFormViewService, messageDialogBoxService,uiRouter, tmJobTypeDomain, tipSharedService);
         this.tmJobTypeFormViewService = tmJobTypeFormViewService;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmJobTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.setAccess();
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
@@ -54,7 +54,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateU
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {

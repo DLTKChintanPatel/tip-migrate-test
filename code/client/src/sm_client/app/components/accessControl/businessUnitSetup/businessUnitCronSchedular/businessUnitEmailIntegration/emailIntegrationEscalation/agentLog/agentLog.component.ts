@@ -18,6 +18,7 @@ import { EmailIntegrationEscalationCommonController } from "../emailIntegrationE
 import { BusinessUnitSetupDomain } from "../../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../../businessUnitEmailIntegration.domain";
 import { EmailIntegrationEscalationService } from "../emailIntegrationEscalation.service";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 
 
 const SERVICE_TYPE = 'CRONS';
@@ -71,9 +72,9 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
     onConstructor(): void {
 
         this.agentLogList = [];
-        this.userData = this.dataService.getUser().getUserData();
-        this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
-        this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.gridAgentLogContainer = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_CONTAINER;
+        this.gridAgentLogGenericName = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_GENERIC_NAME;
         this.configAgentGrid();
        
     }

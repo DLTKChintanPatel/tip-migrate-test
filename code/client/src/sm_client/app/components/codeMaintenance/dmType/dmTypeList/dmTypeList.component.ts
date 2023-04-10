@@ -38,8 +38,8 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 		if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
-        this.dmTypeListGridContainer = this.enums.DM_TYPE_LIST_GRID_CONTAINER;
-        this.dmTypeListGenericName = this.enums.DM_TYPE_LIST_GRID_GENERIC_NAME;
+        this.dmTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_CONTAINER;
+        this.dmTypeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_GENERIC_NAME;
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', (  ) => {
             this.changeSelectedRow();
         });
@@ -48,7 +48,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-		this.gridHelper = new GridHelper(this.dataService, this.dmTypeListGridContainer, this.dmTypeListGenericName, this.dataGrid.getGridInstance());
+		this.gridHelper = new GridHelper(this.angularDataService, this.dmTypeListGridContainer, this.dmTypeListGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentDmTypeGridResults.bind(this.domain),

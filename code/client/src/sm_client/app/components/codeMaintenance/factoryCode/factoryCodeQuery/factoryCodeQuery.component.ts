@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/core';
 import { FactoryCodeQueryService } from './factoryCodeQuery.service';
 import {FactoryCodeDomain} from '../factoryCode.domain';
@@ -20,22 +20,22 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
 
 export class FactoryCodeQuery extends FactoryCodeCommonController implements OnInit, OnDestroy {
     factoryCodeQueryService: FactoryCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(factoryCodeQueryService: FactoryCodeQueryService, dataService: DataService,
+    constructor(factoryCodeQueryService: FactoryCodeQueryService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('factoryCodeQuery', dataService, uiRouter, factoryCodeDomain, tipSharedService);
+        super('factoryCodeQuery', angularDataService, uiRouter, factoryCodeDomain, tipSharedService);
         
         this.factoryCodeQueryService = factoryCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = factoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.factorycode')) {
             this.domain.clear();

@@ -22,7 +22,7 @@ export class IpGlobalParams extends IpGlobalParamsController implements OnInit, 
         this.ipGlobalParamsService = ipGlobalParamsService;
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
     }

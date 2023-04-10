@@ -16,7 +16,7 @@ export class RskTypeCommonController extends BaseComponentController {
     templateList: GNotificationTemplate[];
 
     constructor(name: string, public domain: RskTypeDomain, public rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     onInit(): void {

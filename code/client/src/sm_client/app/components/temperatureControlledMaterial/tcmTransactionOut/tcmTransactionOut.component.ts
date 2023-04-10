@@ -35,6 +35,7 @@ import { GetInventoryRecordForTransactionOutResponseDTO } from 'src/sm_client/ap
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
 import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
+import { GRID_CONTAINERS_GENERIC_NAMES, INVENTORY_STATUS_TYPES } from '../../common/enums-angular';
 
 interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecordDTO {
     id?: number;
@@ -130,9 +131,9 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     constructor(private tcmTransactionOutService: TcmTransactionOutService, 
         public domain: TcmTransactionOutDomain, 
         public tipSharedService: TipSharedService) {
-        super('tcmTransactionOut', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('tcmTransactionOut', tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.dataService = this.tipSharedService.angularDataService;
+        this.angularDataService = this.tipSharedService.angularDataService;
         this.uiRouter = this.tipSharedService.uiRouter;
         this.hideWorkOrderRefresh = true;
         this.islocateMaterialDisabled = true;
@@ -142,21 +143,21 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
         if (!this.vari) {
             this.initLanguage();
         }
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.nextId = 1;
         this.screenReadOnly = this.getUserAccessTypeValue('TCMfrmTransactionOut998') == 'V';
         this.transactionGridData = [];
-        this.tcmTransactionOutGridContainer = this.enums.TCM_TRANSACTION_OUT_GRID_CONTAINER;
+        this.tcmTransactionOutGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TCM_TRANSACTION_OUT_GRID_CONTAINER;
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
-        this.tcmFilteredWorkOrderBomGridContainer = this.enums.TCM_FILTERED_WORK_ORDER_BOM_GRID_CONTAINER;
+        this.tcmFilteredWorkOrderBomGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TCM_FILTERED_WORK_ORDER_BOM_GRID_CONTAINER;
         this.currentSelectedTcmBomRecord = {};
         this.tcmFilteredWorkOrderBomList = [];
-        this.availableMaterialGridContainer = this.enums.AVAILABLE_MATERIAL_GRID_CONTAINER;
+        this.availableMaterialGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AVAILABLE_MATERIAL_GRID_CONTAINER;
         this.currentSelectedAvailableMaterialRecord = {};
         this.availableMaterialList = [];
         this.availableMaterialAvailableQty = 0;
@@ -204,7 +205,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     }
 
     showLocateMaterialModal() {
-        let workOrderPromise = new Promise<any>(() => {});
+        let workOrderPromise: any = new Promise<any>(() => {});
         if (this.objectIsEmpty(this.currentRecord)) {
             workOrderPromise = Promise.resolve({ "message": 'INVALID_WO' });
         } else {
@@ -439,7 +440,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     getInventoryStatusByStatusType() {
         let params: TcmInventoryStatusByStatusTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "statusType":   this.enums.INVENTORY_STATUS_TYPES.OUT
+            "statusType":   INVENTORY_STATUS_TYPES.OUT
         };
         this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params).subscribe(data => {
             if (data.message) {
@@ -678,7 +679,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                     }, 0);
                 } else if (this.currentRecord.transactionType == 'WorkOrder' && fieldName == 'workOrder') {
                     if (this.currentRecord.workOrder) {
-                        this.dataService.addMRUEntry('workOrderMRU', this.currentRecord.workOrder);
+                        this.angularDataService.addMRUEntry('workOrderMRU', this.currentRecord.workOrder);
                     }
                     this.reloadForWorkOrder();
                 }

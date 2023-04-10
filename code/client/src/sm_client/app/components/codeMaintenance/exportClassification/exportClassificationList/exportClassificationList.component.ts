@@ -4,7 +4,7 @@ import $log from 'hlog';
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {ExportClassificationDomain} from "../exportClassification.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -22,7 +22,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 
 export class ExportClassificationList extends ExportClassificationCommonController implements OnInit, OnDestroy, AfterViewInit {
     exportClassificationListService: ExportClassificationListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -34,9 +34,9 @@ export class ExportClassificationList extends ExportClassificationCommonControll
     @ViewChild(GridComponent) dataGrid: GridComponent;
     exportClassificationGridHelper: GridHelper;
     exportClassificationGridDataSource: TipGridDataSource<any>;
-    constructor(exportClassificationListService: ExportClassificationListService, dataService: DataService, uiRouter : UIRouter,
+    constructor(exportClassificationListService: ExportClassificationListService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationList", dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+        super("exportClassificationList", angularDataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
 
         this.exportClassificationListService = exportClassificationListService;
         this.domain = exportClassificationDomain;
@@ -63,7 +63,7 @@ export class ExportClassificationList extends ExportClassificationCommonControll
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.exportClassificationGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.exportClassificationGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.exportClassificationGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

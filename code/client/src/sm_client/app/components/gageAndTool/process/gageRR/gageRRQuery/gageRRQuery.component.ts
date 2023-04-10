@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { GageRRCommonController } from "../gageRRCommon.controller";
 import { GageRRDomain } from "../gageRR.domain";
@@ -16,7 +16,6 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
 import { AssetFamilyFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 @Component({
     selector: 'gage-rr-query',
@@ -25,14 +24,13 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 
 export class GageRRQuery extends GageRRCommonController implements OnInit, OnDestroy{
     gageRRQueryService: GageRRQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: GageRRDomain;
     dialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     customerNumberMRUValues: any[];
     partNumberMRUValues: any[];
-    angularDataService: AngularDataService;
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -57,18 +55,17 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
         this.partNumberFindForm.componentSetter(e);
     }
 
-    constructor(gageRRQueryService: GageRRQueryService, dataService: DataService, gageRRDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
-        super("gageRRQuery", dataService, uiRouter, gageRRDomain, tipSharedService);
+    constructor(gageRRQueryService: GageRRQueryService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("gageRRQuery", angularDataService, uiRouter, gageRRDomain, tipSharedService);
         this.gageRRQueryService = gageRRQueryService;
-        this.dataService = dataService;
         this.angularDataService = angularDataService;
         this.domain = gageRRDomain;
         this.dialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU"); 
+        this.vari = this.angularDataService.languageObject;
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU"); 
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.setCurrentGridResults(this.domain.originalGridData);
 
@@ -105,10 +102,10 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
 
     performQuery() {
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.customer) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
         }
         let params = {
             "businessUnit":    this.userData.businessUnit,

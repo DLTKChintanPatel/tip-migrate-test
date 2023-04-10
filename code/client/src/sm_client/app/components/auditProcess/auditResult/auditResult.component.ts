@@ -60,6 +60,7 @@ import { CreateLinkedCAFromAMRequestDTO } from 'src/sm_client/app/common/dataser
 import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { FindFormCommonCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormCommonCriteriaRequestDTO.model';
 import { UpdateBlankResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateBlankResultRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -216,8 +217,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         super('auditResult', auditProcessService, domain, tipSharedSevice, notificationService);
         
         this.name = 'auditResult';
-        this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
-        this.auditResultGenericName = this.enums.AUDIT_RESULT_GRID_GENERIC_NAME;
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_RESULT_GRID_CONTAINER;
+        this.auditResultGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_RESULT_GRID_GENERIC_NAME;
         this.generatingCaSelectListGridContainer = 'generatingCaSelectListGridContainer';
         this.caTypeListGridContainer = 'caTypeListGridContainer';
         this.caTypeListGridGenericName = 'caTypeListGridGenericName';
@@ -621,8 +622,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     setAuditToCaListGrid() {
-        this.auditToCaListGridContainer = this.enums.AUDIT_TO_CA_LIST_GRID_CONTAINER;
-        this.auditToCaListGeneraicName = this.enums.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME;
+        this.auditToCaListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_TO_CA_LIST_GRID_CONTAINER;
+        this.auditToCaListGeneraicName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME;
         this.gridConfigForAuditToCaList = GridComponent.getGridDefaultConfig(this.auditToCaListGridContainer);
         this.gridConfigForAuditToCaList.columns = this.auditResultService.getAuditToCaListGridColumns(this.vari[0]);
         this.gridConfigForAuditToCaList.stateStoring = this.auditToCaListGridHelper.initGridStateStoring();

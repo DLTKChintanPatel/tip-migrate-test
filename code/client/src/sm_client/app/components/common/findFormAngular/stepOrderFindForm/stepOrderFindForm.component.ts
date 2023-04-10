@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GetGWorkOrderOperationStepsListRequestDTO } from '../../../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model';
 import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/dataservice/dto/findFormGWorkOrderOperationStepsDTO.model';
 
@@ -21,7 +20,6 @@ export class StepOrderFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<StepOrderFindFormEventType>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -31,10 +29,10 @@ export class StepOrderFindFormComponent implements OnInit {
     
     multipleSelect?: boolean;
     stepOrderRowData?: {};
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 	}
@@ -132,10 +130,10 @@ export class StepOrderFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
     }
 
-    showFindForm(workOrder?: any, operationCode?: any, apliesToFilter?: any, multiSelect?: boolean) {
+    showFindForm(workOrder?: any, operationCode?: any, apliesToFilter?: any, multiSelect?: boolean, fromWorkOrderHoldStep?: boolean) {
         let additionalParams = {
-            multipleSelection: false,
-            fromWorkorderHoldStep: false,
+            multipleSelection: multiSelect ? multiSelect : false,
+            fromWorkorderHoldStep: fromWorkOrderHoldStep ? fromWorkOrderHoldStep : false
         }
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;

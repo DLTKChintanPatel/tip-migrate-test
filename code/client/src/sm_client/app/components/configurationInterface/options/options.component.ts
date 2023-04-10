@@ -90,7 +90,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     }
 
     onConstructor() {
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.queryData = {};
         this.outboundAgentOptionsData = {};
         this.gridAgentWipOperationContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_WIP_OPERATION_CONTAINER;

@@ -18,7 +18,7 @@ export class RiFaiCommonController extends BaseComponentController {
     isNewRecord: boolean;
 
     constructor(name: string, public riFaiDomain: RiFaiDomain , tipSharedService: TipSharedService, public riFaiService: RiFaiService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, riFaiDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riFaiDomain, tipSharedService);
         this.domain = riFaiDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }

@@ -1,6 +1,6 @@
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import $log from 'hlog'
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
@@ -36,12 +36,13 @@ import { CmType } from "../../common/dataservice/domain/cmType.model";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { CmListResultDTO } from "../../common/dataservice/dto/cmListResultDTO.model";
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "../common/enums-angular";
+import { map } from "rxjs/operators";
 
 type CmValidationError = {
     [key: string]: string
 }
 export class ChangemanagementCommonController extends BaseComponentController {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
     isFromUIConfig: boolean;
@@ -60,8 +61,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.dataService = tipSharedService.dataService;
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
@@ -780,10 +781,12 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "CM"
         };
-        return this.dataService.recordLockStatus(params)
-            .then( result => result.data)
-            .then(data => {
+        return firstValueFrom(this.changeManagementService.recordLockStatus(params)).then( data => {
+            if (data) {
                 this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther);
+                return data;
+            }
+            return null;
             });
     }
 
@@ -842,8 +845,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "lockSN":       lockSn,
             "moduleCode":   moduleCode
         };
-        return this.dataService.updateRecordLockWithNewSession(params)
-            .then(result => result.data)
+        return firstValueFrom(this.changeManagementService.updateRecordLockWithNewSession(params))
             .then(data => {
                 if (data) {
                     if (data.message) {
@@ -888,7 +890,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 "lockSN":       lockSn,
                 "moduleCode":   "CM"
             };
-            this.dataService.unLockRecord( params, cleanup );
+            this.angularDataService.unLockRecord( params, cleanup );
             this.resetRecordLockInformation();
         }
     }

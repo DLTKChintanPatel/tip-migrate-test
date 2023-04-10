@@ -8,7 +8,6 @@ import { showModal } from '../../utils/htmlComponentUtils';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
 import BaseComponentController from '../baseComponent.controller';
-import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
@@ -38,7 +37,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     disableDeviceHistoryReportOpt: boolean;
     constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
        
-        super( name,tipSharedService.dataService,tipSharedService.uiRouter,  domain, tipSharedService );
+        super( name,tipSharedService.angularDataService,tipSharedService.uiRouter,  domain, tipSharedService );
         this.activate();
         if( this.userData.moduleId == this.enums.MODULE_NAME.SFE ){
             //TODO
@@ -733,7 +732,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     prepParamsForReport() {
         if (this.processReport.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.processReport.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.processReport.partNumber);
         }
         let params = {
             ...this.processReport,

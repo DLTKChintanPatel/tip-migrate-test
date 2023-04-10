@@ -78,8 +78,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         let self = this;
         this.smListGridData = [];
         this.loadPivotGrid = true;
-        this.pivotGridContainer = this.enums.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
-        this.pivotGridGenericName = this.enums.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
+        this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_MASTER_LIST_PIVOT_GENERIC_NAME;
         this.counter = 1;
 
         this.gridCanEdit = true;
@@ -120,12 +120,12 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             this.smListGridConfig = this.getListGridConfig();
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.smListGridConfig = this.getListGridConfig();
             });
         }
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.smListGridConfig = this.getListGridConfig();
         });
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
@@ -250,8 +250,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             $log.info("defaultSuppliers: " + data);
             if ( data ) {
                 $log.info("vnumbers: " + data.vnumbers.length);
-                this.dataService.getUser().getUserData().suppliers = data.vnumbers;
-                $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
+                this.angularDataService.getUser().getUserData().suppliers = new Set(data.vnumbers);
+                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
             }
         });
     }

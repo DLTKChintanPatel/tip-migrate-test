@@ -56,11 +56,11 @@ export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController impl
         if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.accountabilityArray = [ "", "C", "P", "F", "A" ];
 
 		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-			this.vari = this.dataService.returnLanguage();
+			this.vari = this.angularDataService.returnLanguage();
 		} );
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('ricommoncriteria')) {

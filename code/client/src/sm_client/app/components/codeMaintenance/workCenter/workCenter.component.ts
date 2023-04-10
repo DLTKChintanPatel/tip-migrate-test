@@ -3,7 +3,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { WorkCenterDomain } from './workCenter.domain';
 import { WorkCenterService } from './workCenter.service';
@@ -15,16 +15,16 @@ import { WorkCenterCommonController } from './workCenterCommon.controller';
   })
 export class WorkCenter extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterService: WorkCenterService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     
-    constructor(workCenterService: WorkCenterService, dataService: DataService, workCenterDomain: WorkCenterDomain,
+    constructor(workCenterService: WorkCenterService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('workCenter', dataService, uiRouter, workCenterDomain, tipSharedService);
+        super('workCenter', angularDataService, uiRouter, workCenterDomain, tipSharedService);
         this.workCenterService = workCenterService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

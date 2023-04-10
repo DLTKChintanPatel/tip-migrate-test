@@ -4,7 +4,7 @@ import $log from 'hlog';
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {ProductSubgroupDomain} from "../productSubgroup.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
@@ -22,7 +22,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 
 export class ProductSubgroupList extends ProductSubgroupCommonController implements OnInit, OnDestroy, AfterViewInit {
     productSubgroupListService: ProductSubgroupListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProductSubgroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -34,16 +34,16 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
     @ViewChild(GridComponent) dataGrid: GridComponent;
     productSubgroupGridHelper: GridHelper;
     productSubgroupGridDataSource: TipGridDataSource<any>;
-    constructor(productSubgroupListService: ProductSubgroupListService, dataService: DataService, uiRouter : UIRouter,
+    constructor(productSubgroupListService: ProductSubgroupListService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('productSubgroupList', dataService, uiRouter, productSubgroupDomain, messageDialogBoxService, tipSharedService);
+        super('productSubgroupList', angularDataService, uiRouter, productSubgroupDomain, messageDialogBoxService, tipSharedService);
 
         this.productSubgroupListService = productSubgroupListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = productSubgroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_PRODUCT_SUBGROUP_GENERIC_NAME;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_PRODUCT_SUBGROUP_GRID_CONTAINER;
@@ -68,7 +68,7 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.productSubgroupGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.productSubgroupGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.productSubgroupGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

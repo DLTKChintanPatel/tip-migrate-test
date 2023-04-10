@@ -127,6 +127,8 @@ import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecutio
 import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
 import { SupplierCategoryModule } from "./supplierCategory/supplierCategory.module";
 
+// import { WorkInstructionModule } from "./workInstruction/workInstruction.module";
+
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
 import { LogEventsModule } from "./logEvents/logEvents.module";
@@ -154,8 +156,9 @@ import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
 import { TransferModule } from "./transfer/transfer.module";
-
+import { DashboardModule } from "./dashboard/dashboard.module";
 import { GtProcessModule } from "./gtProcess/gtProcess.module";
+import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
 @NgModule({
   imports: [
     BrowserModule,
@@ -289,6 +292,7 @@ import { GtProcessModule } from "./gtProcess/gtProcess.module";
     AssetTransactionModule,
     RskTypeModule,
     GtTypeModule,
+    // WorkInstructionModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
     SerialAssignModule,
@@ -318,6 +322,8 @@ import { GtProcessModule } from "./gtProcess/gtProcess.module";
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,
     GtProcessModule,
+    DashboardModule,
+    TestInspectModule
   ],
   entryComponents: []
 })

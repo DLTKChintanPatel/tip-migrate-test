@@ -118,7 +118,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     constructor(tmSkillLevelTrainingService: TmSkillLevelTrainingService,
         tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
             super("tmSkillLevelDetail", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
-            this.dataService = tipSharedService.angularDataService;
+            this.angularDataService = tipSharedService.angularDataService;
             this.domain = tmSkillLevelDomain;
             this.tmSkillLevelTrainingService = tmSkillLevelTrainingService;
     }
@@ -148,11 +148,11 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     ngAfterViewInit(): void {
         this.initAttachmentBars();
         this.setEditorConfigForCommentText();
-        this.applicableProcListGridHelper = new GridHelper(this.dataService, this.applicableProcListGridContainer, this.applicableProcListGenericName,
+        this.applicableProcListGridHelper = new GridHelper(this.angularDataService, this.applicableProcListGridContainer, this.applicableProcListGenericName,
             this.applicableProcListDataGrid.getGridInstance());
-        this.preSkillsReqListGridHelper = new GridHelper(this.dataService, this.preqSkillsReqListGridContainer, this.preqSkillsReqListGenericName, 
+        this.preSkillsReqListGridHelper = new GridHelper(this.angularDataService, this.preqSkillsReqListGridContainer, this.preqSkillsReqListGenericName, 
             this.preqSkillReqListDataGrid.getGridInstance());
-        this.courseTempListGridHelper = new GridHelper(this.dataService, this.courseTempListGridContainer, this.courseTempListGenericName,
+        this.courseTempListGridHelper = new GridHelper(this.angularDataService, this.courseTempListGridContainer, this.courseTempListGenericName,
             this.courseTempListDataGrid.getGridInstance());
         this.loadGridConfigAndGetData();
         this.loadCommentData();

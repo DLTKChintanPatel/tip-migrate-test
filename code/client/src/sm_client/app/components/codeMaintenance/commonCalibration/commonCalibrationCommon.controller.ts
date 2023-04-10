@@ -6,7 +6,7 @@ import { CommonCalibrationService } from './commonCalibration.svc';
 export class CommonCalibrationCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: CommonCalibrationDomain, public commonCalibrationService: CommonCalibrationService,  public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     showWarningMessage(msg: string, decision: string) {

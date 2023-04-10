@@ -5,7 +5,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmPersonnelClassDomain } from './tmPersonnelClass.domain';
 import {TmPersonnelClassService} from './tmPersonnelClass.service';
@@ -30,10 +30,10 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
         super("tmPersonnelClass", tmPersonnelClassService,messageDialogBoxService, uiRouter, tmPersonnelClassDomain, tipSharedService);
         this.domain = tmPersonnelClassDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.dataService = tipSharedService.angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.tmPersonnelClassService = tmPersonnelClassService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnDestroy(): void {
@@ -43,7 +43,7 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

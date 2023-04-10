@@ -33,6 +33,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model';
 import { ChLetterListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model';
 import { StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
+import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'ch-identification',
@@ -1069,15 +1070,15 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
-            this.dataService.getSupplierDefaultContacts( params ).then( data =>{
-                if ( data.data.message ) {
+            this.angularDataService.getSupplierDefaultContacts( params ).pipe(map(response => response.body)).subscribe( data =>{
+                if ( data.message ) {
                     this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if ( data.data.contactList.length > 0 ) {
-                        this.domain.defaultContacts[0] = data.data.contactList[0];
-                        if ( data.data.contactList[1] ) {
-                            this.domain.defaultContacts[1] = data.data.contactList[1];
+                    if ( data.contactList.length > 0 ) {
+                        this.domain.defaultContacts[0] = data.contactList[0];
+                        if ( data.contactList[1] ) {
+                            this.domain.defaultContacts[1] = data.contactList[1];
                         }
                     }
                 }
@@ -1198,7 +1199,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     super.cleanup();
                     $log.info( "goingtostate=", transitionInfo.goingToState );
                     if (this.domain.isChUpdating) {
-                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"));
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     }
                     if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {

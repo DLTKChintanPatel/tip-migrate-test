@@ -5,7 +5,7 @@ import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TaskCodeListService } from './taskCodeList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -39,9 +39,9 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
     
     
 
-    constructor(taskCodeListService: TaskCodeListService, dataService: DataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+    constructor(taskCodeListService: TaskCodeListService, angularDataService: AngularDataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
         
-        super('taskCodeList', dataService, uiRouter, taskCodedomain, tipSharedService);
+        super('taskCodeList', angularDataService, uiRouter, taskCodedomain, tipSharedService);
         
         this.taskCodeListService = taskCodeListService;
 
@@ -66,7 +66,7 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.taskCodeGridHelper = new GridHelper(this.dataService, this.taskCodeGridContainer, this.taskCodeListGridGenericName, this.dataGrid.getGridInstance());
+        this.taskCodeGridHelper = new GridHelper(this.angularDataService, this.taskCodeGridContainer, this.taskCodeListGridGenericName, this.dataGrid.getGridInstance());
         this.taskCodeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentTaskCodeGridResults.bind(this.domain),

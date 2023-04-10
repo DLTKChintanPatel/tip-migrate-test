@@ -69,9 +69,9 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
     onConstructor(): void {
 
         this.agentLogList = [];
-        this.userData = this.dataService.getUser().getUserData();
-        this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
-        this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.gridAgentLogContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_CONTAINER;
+        this.gridAgentLogGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_GENERIC_NAME;
         this.configAgentGrid();
        
     }

@@ -5,9 +5,8 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpTypeParamsService } from './ipTypeParams.service';
 import { IpTypeParamsDomain } from './ipTypeParams.domain';
@@ -27,13 +26,12 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     uiRouter: UIRouter;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    dataService: DataService;
 
     constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 
             tipSharedService: TipSharedService) {
         super("ipTypeParams", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
         this.domain = ipTypeParamsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;

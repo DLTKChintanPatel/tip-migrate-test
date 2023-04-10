@@ -4,7 +4,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from '../../../utils/objectUtils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ProjectDomain } from './project.domain';
@@ -18,22 +18,22 @@ import $log from 'hlog';
   })
   export class Project extends ProjectCommonController implements OnInit, OnDestroy  {
     projectService: ProjectService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
-    constructor(projectService: ProjectService, dataService: DataService,
+    constructor(projectService: ProjectService, angularDataService: AngularDataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-            super("project", projectService,dataService,messageDialogBoxService, uiRouter, projectDomain, tipSharedService);
+            super("project", projectService,angularDataService,messageDialogBoxService, uiRouter, projectDomain, tipSharedService);
         this.domain = projectDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.projectService = projectService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
 
         this.domain.screenReadOnly = true;
         this.validateUnAuthorizedAccess("MDfrmProject953", "NOT_AUTHORIZED");
@@ -49,7 +49,7 @@ import $log from 'hlog';
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

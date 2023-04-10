@@ -63,8 +63,8 @@ export class RiskManagementCommonController extends BaseComponentController {
     
     constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.dataService = tipSharedService.dataService;
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
@@ -375,15 +375,14 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
     }
 
-    updateRskRecordLockWithNewSession(moduleCode: string, lockSn: number): void {
+    updateRskRecordLockWithNewSession(moduleCode: string, lockSn: number) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
             "lockSN":       lockSn,
             "moduleCode":   moduleCode
         };
-        return this.dataService.updateRecordLockWithNewSession(params)
-            .then(result => result.data)
+        return firstValueFrom(this.riskManagementService.updateRecordLockWithNewSession(params))
             .then(data => {
                 if (data) {
                     if (data.message) {

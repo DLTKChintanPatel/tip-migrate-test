@@ -7,7 +7,6 @@ import {UIRouter} from '@uirouter/angular';
 import {TmSkillLevelService} from './tmSkillLevel.service';
 import {TmSkillLevelDomain} from './tmSkillLevel.domain';
 import { DeleteOrReactivateEventPayload, TmSkillLevelCommonController } from './tmSkillLevelCommonController';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS, GRID_CONTAINERS_GENERIC_NAMES, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +26,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
   })
 export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit, OnDestroy{
     tmSkillLevelService: TmSkillLevelService;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     vari: any[];
     skillLevelHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     skillLevelHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -45,7 +44,7 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
         super("tmSkillLevel", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
 
         this.domain = tmSkillLevelDomain;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tmSkillLevelService = tmSkillLevelService;
         this.uiRouter = tipSharedService.uiRouter;
@@ -103,7 +102,7 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
     }
 
     initiateAuditTrail(): void {
-        this.skillLevelHistoryGridListHelper = new GridHelper(this.dataService, this.skillLevelHistoryListGridContainer, 
+        this.skillLevelHistoryGridListHelper = new GridHelper(this.angularDataService, this.skillLevelHistoryListGridContainer, 
             this.skillLevelHistoryListGenericName, this.skillLevelHistoryDataGrid.getGridInstance());
         this.getSkillLevelHistoryListAndOpenAuditTrailModal();
     }

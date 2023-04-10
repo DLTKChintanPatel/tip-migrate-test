@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { StandardDispositionQueryService } from './standardDispositionQuery.service';
 import {StandardDispositionDomain} from '../standardDisposition.domain';
@@ -16,20 +16,20 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 	templateUrl: './standardDispositionQuery.html'
   })
 export class StandardDispositionQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: StandardDispositionDomain;
     uiRouter: UIRouter;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(private standardDispositionQueryService: StandardDispositionQueryService, dataService: DataService, 
+    constructor(private standardDispositionQueryService: StandardDispositionQueryService, angularDataService: AngularDataService, 
         standardDispositionDomain: StandardDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardDispositionQuery", dataService, uiRouter, standardDispositionDomain, tipSharedService);
+        super("standardDispositionQuery", angularDataService, uiRouter, standardDispositionDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = standardDispositionDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

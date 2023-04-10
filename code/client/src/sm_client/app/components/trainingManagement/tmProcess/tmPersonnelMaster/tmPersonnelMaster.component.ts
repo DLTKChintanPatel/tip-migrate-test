@@ -287,7 +287,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         this.showTmPmAuditModal = true;
         showModal("#tmPmHistoryModal");
         setTimeout(() => {
-            this.tmPmHistoryListGridHelper = new GridHelper(this.dataService, this.tmPmHistoryListGridContainer, this.tmPmHistoryListGenericName, this.dataGrid.getGridInstance());
+            this.tmPmHistoryListGridHelper = new GridHelper(this.angularDataService, this.tmPmHistoryListGridContainer, this.tmPmHistoryListGenericName, this.dataGrid.getGridInstance());
             this.setEditorConfig();
             this.tmPmHistoryListGridConfig = this.getTmPmHistoryGridConfig(fromScreen);
             this.tmPmHistoryList = [];

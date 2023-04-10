@@ -105,7 +105,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.eventPartNumberRelListGridContainer, this.eventPartNumberRelListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.eventPartNumberRelListGridContainer, this.eventPartNumberRelListGenericName, this.dataGrid.getGridInstance());
         this.eventPartNumberRelListGridConfig = this.listGetGridConfig();
     }
 

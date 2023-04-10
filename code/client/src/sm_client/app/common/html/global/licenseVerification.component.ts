@@ -5,7 +5,7 @@ import { Component, Input } from "@angular/core";
     templateUrl: 'licenseVerification.html',
 })
 
-export class LicenseVerification {
+export class LicenseVerificationComponent {
     @Input() scope: any;
 
     constructor() {

@@ -12,7 +12,7 @@ import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumbe
 import { PoNumberFindFormComponent } from '../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
 import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 
@@ -28,7 +28,7 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
 export class CharManagement extends CharManagementCommonController implements OnInit, OnDestroy{
 
     charManagementService: CharManagementService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -70,11 +70,11 @@ export class CharManagement extends CharManagementCommonController implements On
         super("charManagement", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
 
         this.domain = charManagementDomain;
-        this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.charManagementService = charManagementService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 

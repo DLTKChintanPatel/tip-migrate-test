@@ -7,7 +7,7 @@ import { CaProcessReportTypeListService } from './caProcessReportTypeList.servic
 import {CaProcessReportTypeDomain} from '../caProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
 import {GridComponent, getGridInstance, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
@@ -25,7 +25,7 @@ import {CaProcessReportRequestDTO} from "../../../../../../common/dataservice/dt
 export class CaProcessReportTypeList extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caProcessReportTypeListService: CaProcessReportTypeListService;
     domain: CaProcessReportTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[]
 
@@ -36,17 +36,17 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
     caProcessReportTypeGridHelper: GridHelper;
     caProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
-    constructor(caProcessReportTypeListService: CaProcessReportTypeListService, dataService: DataService,
+    constructor(caProcessReportTypeListService: CaProcessReportTypeListService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caProcessReportTypeList", dataService, caProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("caProcessReportTypeList", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.caProcessReportTypeListService = caProcessReportTypeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = caProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -61,7 +61,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.caProcessReportTypeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.caProcessReportTypeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.getCaProcessReportTypeList();
     }
 

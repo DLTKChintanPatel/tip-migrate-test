@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
@@ -18,7 +18,7 @@ export class CaTypeValidation extends CaTypeCommonController implements OnInit, 
     caTypeValidationService: CaTypeValidationService;
     caTypeService: CaTypeService;
     domain: CaTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
 	nmpOptions: any [];
 	vari: any;
 
@@ -26,7 +26,7 @@ export class CaTypeValidation extends CaTypeCommonController implements OnInit, 
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("validation", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.caTypeValidationService = caTypeValidationService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;
 		this.nmpOptions = [ {
             "id":   'N',

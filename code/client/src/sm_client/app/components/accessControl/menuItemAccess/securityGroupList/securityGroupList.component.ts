@@ -46,8 +46,8 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
         this.domain.isCopyHeaderDisable = true;
         this.domain.reactivateDisable = true;
         this.domain.auditTrailDisable = true;
-        this.securityGroupListGridContainer = this.enums.SECURITY_GROUP_LIST_GRID_CONTAINER;
-        this.securityGroupListGenericName = this.enums.SECURITY_GROUP_LIST_GENERIC_NAME;
+        this.securityGroupListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SECURITY_GROUP_LIST_GRID_CONTAINER;
+        this.securityGroupListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SECURITY_GROUP_LIST_GENERIC_NAME;
         this.securityGroupListGridCanEdit = false;
         
         this.domain.isCreatingNewSecurityGroup = false;
@@ -64,7 +64,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
     ngAfterViewInit(): void {
 
         this.domain.dataGrid = this.dataGrid;
-        this.securityGroupGridHelper = new GridHelper(this.dataService, this.securityGroupListGridContainer, this.securityGroupListGenericName, this.dataGrid.getGridInstance());
+        this.securityGroupGridHelper = new GridHelper(this.angularDataService, this.securityGroupListGridContainer, this.securityGroupListGenericName, this.dataGrid.getGridInstance());
         this.domain.securityGroupGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

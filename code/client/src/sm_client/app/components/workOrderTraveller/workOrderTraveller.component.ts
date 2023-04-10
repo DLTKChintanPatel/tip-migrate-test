@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import BaseComponentController from '../baseComponent.controller';
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { WorkOrderTravellerService } from './workOrderTraveller.service';
@@ -19,14 +19,13 @@ import { WorkOrderTravellerValidationResponseDTO } from '../../common/dataservic
 import { WorkOrderQueryRequestDTO } from '../../common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'work-order-traveller',
     templateUrl: './workordertraveller.html'
 })
 export class WorkOrderTraveller extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
@@ -65,9 +64,9 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     }
 
     constructor(workOrderTravellerService: WorkOrderTravellerService, tipSharedService: TipSharedService) {
-        super('workOrderTraveller', tipSharedService.dataService, tipSharedService.uiRouter, null/* no domain */, tipSharedService);
+        super('workOrderTraveller', tipSharedService.angularDataService, tipSharedService.uiRouter, null/* no domain */, tipSharedService);
 
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {
@@ -87,9 +86,9 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     }
 
     initializeMRULists() {
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
     }
 
     initializeVariables() {
@@ -209,13 +208,13 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
 
     prepParamsForReport (): WorkOrderQueryRequestDTO {
         if (this.record.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.record.workOrder);
         }
         if (this.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
         if (this.record.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', this.record.workCenter);
         }
         let params: WorkOrderQueryRequestDTO = {};
         params.workOrder = this.record.workOrder ? this.record.workOrder : "";

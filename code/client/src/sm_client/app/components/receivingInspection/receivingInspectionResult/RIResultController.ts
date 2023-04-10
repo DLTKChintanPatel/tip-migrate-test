@@ -36,6 +36,7 @@ import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZ
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
+import { map } from 'rxjs/operators';
 
 // For handling the common functionality
 @Component({
@@ -123,10 +124,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.isInspectionComplete = true;
         this.findFormLoaded = {};
         this.resultAcceptedWarnings = [];
-        this.failedCriteriaListGridContainer = this.enums.FAILED_CRITERIA_LIST_GRID_CONTAINER;
-        this.failedCriteriaGenericName = this.enums.FAILED_CRITERIA_GENERIC_NAME;
+        this.failedCriteriaListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_CRITERIA_LIST_GRID_CONTAINER;
+        this.failedCriteriaGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_CRITERIA_GENERIC_NAME;
         this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
-        this.failedCriteriaListGridHelper = new GridHelper(this.dataService, this.failedCriteriaListGridContainer, this.failedCriteriaGenericName, null);
+        this.failedCriteriaListGridHelper = new GridHelper(this.angularDataService, this.failedCriteriaListGridContainer, this.failedCriteriaGenericName, null);
         this.failedCriteriaListGridData = [];
         this.riCritRequiredToolsList = [];
         this.riCriteriaRecordList = [];
@@ -134,7 +135,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
         this.quantities = {};
         this.previousQuantity = {};
-        this.inventoryGridContainer = this.enums.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER;
+        this.inventoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER;
         this.faiPartTypes = [ {
             "id":   'D',
             "name": this.vari[0].DETAIL
@@ -271,8 +272,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 "businessUnit": this.userData.businessUnit,
                 "inspOrigin":   this.domain.currentSelectedRI.inspOrigin
             };
-            this.dataService.getRiCritRequiredToolsValidationData(params).then(result => {
-                let data = result.data;
+            this.angularDataService.getRiCritRequiredToolsValidationData(params).pipe(map(response => response.body)).subscribe(result => {
+                let data = result;
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -523,7 +524,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     getTcmInventoryListForRiTransacts(params) {
-        return this.dataService.getTcmInventoryListForRiTransacts(params).then( result => result.data);
+        return firstValueFrom(this.angularDataService.getTcmInventoryListForRiTransacts(params)).then( result => result);
     }
 
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
@@ -544,7 +545,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let tcmInvList = data.inventoryList;
+                let tcmInvList: any = data.inventoryList;
                 if ( tcmInvList && tcmInvList.length > 0) {
                     let msgInsert = tcmInvList.reduce( (acc, rec) => {
                         let single = rec.inventoryItemNumber + "," + rec.partNumber + "," + rec.inventoryStatus;
@@ -835,7 +836,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                         "loginid":      this.spcSetup.riEmailRecipient,
                                         "businessUnit": this.userData.businessUnit
                                     };
-                                    this.dataService.getLoginIdQueryResult(params_).then(result => result.data).then(data_ => {
+                                    this.angularDataService.getLoginIdQueryResult(params_).pipe(map(response => response.body)).subscribe(data_ => {
                                         if (data_.message) {
                                             reject(data_.message);
                                             return;

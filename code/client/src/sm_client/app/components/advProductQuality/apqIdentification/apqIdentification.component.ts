@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog';
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AdvProductQualityRequestDTO } from "src/sm_client/app/common/dataservice/dto/advProductQualityRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -122,11 +122,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             element.handleAdminUIPaneOpenClose('APQIdentificationParentId', false);
         }
     }
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqIdentification', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqIdentification', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
 
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("apqsn"))  {
@@ -821,11 +821,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "project":      project,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getProjectList(params).then(data =>{
-                if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.data.projectList && data.data.projectList.length > 0) {
-                    this.populateProjectRelatedFields(data.data.projectList[0]);
+            this.angularDataService.getProjectList(params).subscribe(data =>{
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.projectList && data.projectList.length > 0) {
+                    this.populateProjectRelatedFields(data.projectList[0]);
                 } else {
                     this.populateProjectRelatedFields({});
                 }

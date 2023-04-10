@@ -120,8 +120,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     ngAfterViewInit(): void {
-        this.rskTaskPlanGridHelper = new GridHelper(this.dataService, this.rskTaskPlanGridContainer, this.rskTaskPlanGridGenericName, this.rskTaskPlanGrid.getGridInstance());
-        this.rskTaskPlanForCaGridHelper = new GridHelper(this.dataService, this.rskTaskPlanForCaGridContainer, this.rskTaskPlanForCaGridGenericName, this.rskTaskPlanForCaGrid.getGridInstance());
+        this.rskTaskPlanGridHelper = new GridHelper(this.angularDataService, this.rskTaskPlanGridContainer, this.rskTaskPlanGridGenericName, this.rskTaskPlanGrid.getGridInstance());
+        this.rskTaskPlanForCaGridHelper = new GridHelper(this.angularDataService, this.rskTaskPlanForCaGridContainer, this.rskTaskPlanForCaGridGenericName, this.rskTaskPlanForCaGrid.getGridInstance());
         this.activate();
         this.setEditorConfigTaskDescription();
     }

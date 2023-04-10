@@ -1,7 +1,7 @@
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog'
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
@@ -48,10 +48,10 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     goingToStateWithoutSaving: string;
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
-    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public name: string, public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService) {
-        super(name, dataService, uiRouter, domain, tipSharedService);
+        super(name, angularDataService, uiRouter, domain, tipSharedService);
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.APQfrmApqProcess1075.accessType') == 'E';
     }

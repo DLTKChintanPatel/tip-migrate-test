@@ -3,7 +3,7 @@ import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehousePartNumberService } from "./warehousePartNumber.service";
@@ -26,7 +26,7 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 
 export class WarehousePartNumber extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit{
     warehousePartNumberService: WarehousePartNumberService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -45,27 +45,27 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
     warehouseRowData: any;
     currentSelectedRecord: any;
 
-    constructor(warehousePartNumberService: WarehousePartNumberService, dataService: DataService, warehouseDomain: WarehouseDomain,
+    constructor(warehousePartNumberService: WarehousePartNumberService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("warehousePartNumber", dataService, uiRouter, warehouseDomain, tipSharedService);
+        super("warehousePartNumber", angularDataService, uiRouter, warehouseDomain, tipSharedService);
         this.warehousePartNumberService = warehousePartNumberService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.warehouseGridContainer, this.warehouseGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.warehouseGridContainer, this.warehouseGenericName, this.dataGrid.getGridInstance());
     }
 
     ngOnInit(): void {
         super.onInit();
         this.massUpdate = {};
 
-        this.warehouseGridContainer = this.enums.WAREHOUSE_PART_NUMBER_LIST_GRID_CONTAINER;
-        this.warehouseGenericName = this.enums.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME;
+        this.warehouseGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WAREHOUSE_PART_NUMBER_LIST_GRID_CONTAINER;
+        this.warehouseGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WAREHOUSE_PART_NUMBER_LIST_GENERIC_NAME;
 
         let self = this;
         this.domain.defaultItemType = 'E';

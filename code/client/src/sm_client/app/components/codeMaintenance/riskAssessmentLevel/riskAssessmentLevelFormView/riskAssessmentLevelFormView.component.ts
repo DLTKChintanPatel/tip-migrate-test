@@ -5,7 +5,7 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -19,7 +19,7 @@ import { RiskAssessmentLevelFormViewService } from './riskAssessmentLevelFormVie
   })
 export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: RiskAssessmentLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -29,11 +29,11 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     isNew: any;
     dataChanged: boolean;
 
-    constructor(riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService, dataService: DataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
+    constructor(riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevelFormView', dataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
+        super('riskAssessmentLevelFormView', angularDataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
         this.riskAssessmentLevelFormViewService = riskAssessmentLevelFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

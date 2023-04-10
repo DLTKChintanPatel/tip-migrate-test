@@ -2,7 +2,7 @@
 
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {UIRouter} from "@uirouter/core";
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../sharedTools/tipSharedService.service";
 import {
     GenericCodeMaintenanceHeaderButtonRowComponent
@@ -32,7 +32,7 @@ import {LogEventsViewEventComponent} from "./logEventsViewEvent/logEventsViewEve
 export class LogEvents extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     logEventsService: LogEventsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: LogEventsDomain;
     uiRouter: UIRouter;
@@ -111,7 +111,7 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
     }
 
     setupGrid() : void {
-        this.eventTypeGridHelper = new GridHelper(this.dataService, this.eventTypeListGridContainer, this.eventTypeListGridGenericName, this.eventTypeDataGrid.getGridInstance());
+        this.eventTypeGridHelper = new GridHelper(this.angularDataService, this.eventTypeListGridContainer, this.eventTypeListGridGenericName, this.eventTypeDataGrid.getGridInstance());
         this.getGridConfigs();
     }
 
@@ -146,7 +146,7 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
     }
 
     prepareIntervalControlGrid() : void {
-        this.intervalControlGridHelper = new GridHelper(this.dataService, this.intervalControlListGridContainer, this.intervalControlListGridGenericName, this.intervalControlDataGrid.getGridInstance());
+        this.intervalControlGridHelper = new GridHelper(this.angularDataService, this.intervalControlListGridContainer, this.intervalControlListGridGenericName, this.intervalControlDataGrid.getGridInstance());
         this.intervalControlListGridConfig = this.getIntervalControlListGridConfig();
     }
 

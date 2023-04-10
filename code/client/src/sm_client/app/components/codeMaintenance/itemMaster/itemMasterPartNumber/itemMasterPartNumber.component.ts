@@ -312,7 +312,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     setupGrid(): void {
         this.domain.intervalControlDataGrid = this.fleetManagementView[0].dataGrid;
-        this.gridHelper = new GridHelper(this.dataService, this.domain.intervalControlListGridContainer, this.domain.intervalControlListGridGenericName, this.domain.intervalControlDataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.domain.intervalControlListGridContainer, this.domain.intervalControlListGridGenericName, this.domain.intervalControlDataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getIntervalControlListGridData.bind(this.domain),
             this.getIntervalControlListGridResults.bind(this.domain),

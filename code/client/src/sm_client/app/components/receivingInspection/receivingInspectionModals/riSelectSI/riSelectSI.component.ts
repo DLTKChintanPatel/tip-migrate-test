@@ -35,8 +35,8 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
 
     ngOnInit(): void {
          super.onInit();
-        this.riSelectSIListGridContainer = this.enums.RI_SELECT_SI_LIST_GRID_CONTAINER;
-        this.riSelectSIListGenericName = this.enums.RI_SELECT_SI_LIST_GENERIC_NAME;
+        this.riSelectSIListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_SELECT_SI_LIST_GRID_CONTAINER;
+        this.riSelectSIListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_SELECT_SI_LIST_GENERIC_NAME;
     }
     ngOnDestroy(): void {
        super.onDestroy();

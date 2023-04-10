@@ -39,8 +39,9 @@ import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-u
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
 import { SpcPastResultsDetailsStandaloneComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import linkedNcCreationPromptComponent from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
+import { map } from 'rxjs/operators';
+
 @Component({
     templateUrl: './nonTraceableResult.html',
     selector: 'non-traceable-result'
@@ -151,10 +152,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         super.ngOnInit();
         this.previousState = this.tipSharedService.stateInfoService.getPreviousState();
         this.canCreateConfig = false;
-        this.RINonTraceableResultGridContainer = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
-        this.RINonTraceableResultGenericName = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
+        this.RINonTraceableResultGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
+        this.RINonTraceableResultGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
         let self = this;
-        this.selectBOMPartRevContainer = this.enums.SELECT_BOM_PART_REVISION_CONTAINER;
+        this.selectBOMPartRevContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SELECT_BOM_PART_REVISION_CONTAINER;
         
         if (!this.domain.modifiedRiIdentRec) {
             this.domain.modifiedRiIdentRec = {};
@@ -217,10 +218,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     ngAfterViewInit(): void {
         this.getRIResultAttachmentSettings();
-        this.RINonTraceableResultGridHelper = new GridHelper(this.dataService, this.RINonTraceableResultGridContainer, 
+        this.RINonTraceableResultGridHelper = new GridHelper(this.angularDataService, this.RINonTraceableResultGridContainer, 
             this.RINonTraceableResultGenericName, this.RINonTraceableResultGrid.getGridInstance());
         
-        this.failedCriteriaListGridHelper = new GridHelper(this.dataService, this.failedCriteriaListGridContainer, 
+        this.failedCriteriaListGridHelper = new GridHelper(this.angularDataService, this.failedCriteriaListGridContainer, 
             this.failedCriteriaGenericName, this.failedCriteriaListGrid.getGridInstance());
         
         if (this.uiRouter.globals.params && this.uiRouter.globals.params.ncsn > 0 
@@ -937,12 +938,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "businessUnit": this.userData.businessUnit,
             "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
         };
-        this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
-            .then(data => {
+        this.angularDataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO).pipe(map(response => response.body))
+            .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers ? data.data.subtiers : [];
+                    this.domain.riAssociatedSubTierSuppliersGridData = data.subtiers ? data.subtiers : [];
                     this.domain.associatedSubtiersIndices = [];
                     for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
                         this.domain.associatedSubtiersIndices.push(i);
@@ -1336,9 +1337,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         let params = {
             "loginId": this.userData.loginId,
         };
-        return this.dataService.getUserPref(params).then(result => {
-            if (result.data.ldata) {
-                let userPrefdata = JSON.parse(result.data.ldata);
+        return  firstValueFrom(this.nonTraceableResultService.getUserPref(params)).then(result => {
+            if (result.ldata) {
+                let userPrefdata = JSON.parse(result.ldata);
                 this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
                 this.defaultOperationCode = userPrefdata.defaultOperationCode;
                 this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;

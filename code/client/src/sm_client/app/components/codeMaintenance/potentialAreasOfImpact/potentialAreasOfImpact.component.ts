@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {PotentialAreasOfImpactService} from './potentialAreasOfImpact.service';
@@ -19,24 +19,24 @@ import {PotentialAreasOfImpactSaveUpdateRequestDTO} from "../../../common/datase
   })
 export class PotentialAreasOfImpact extends BaseComponentController implements OnInit, OnDestroy{
     potentialAreasOfImpactService: PotentialAreasOfImpactService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: PotentialAreasOfImpactDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(potentialAreasOfImpactService: PotentialAreasOfImpactService, dataService: DataService,
+    constructor(potentialAreasOfImpactService: PotentialAreasOfImpactService, angularDataService: AngularDataService,
         potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("potentialAreasOfImpact", dataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
+        super("potentialAreasOfImpact", angularDataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
 
         this.domain = potentialAreasOfImpactDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.potentialAreasOfImpactService = potentialAreasOfImpactService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

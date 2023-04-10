@@ -69,6 +69,8 @@ import NonconformanceDomain from "../../nonconformance/nonconformance.domain";
 import { firstValueFrom } from "../../../utils/observableUtils";
 import { ComplaintHandlingDomain } from "../../complaintHandling/complaintHandling.domain";
 import { ChangeManagementDomain } from "../../changeManagement/changeManagement.domain";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { map } from "rxjs/operators";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -96,10 +98,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	associatedPartNumbersListConfigGenericName: string = "associatedPartList";
 	caTypeListGridContainer: string = "caTypeListGridContainer";
 	caTypeListConfigGenericName: string = 'catypelist';
-	associatedPartNumbersListContainer: string = this.enums.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER;
-	associatedPartNumbersListGenericName: string = this.enums.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME;
-	caLinkedDocumentGridContainer = this.enums.CA_LINKED_DOCUMENT_GRID_CONTAINER;
-	caLinkedDocumentGridGenericName = this.enums.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME;
+	associatedPartNumbersListContainer: string = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER;
+	associatedPartNumbersListGenericName: string = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME;
+	caLinkedDocumentGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_LINKED_DOCUMENT_GRID_CONTAINER;
+	caLinkedDocumentGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME;
 	associatedPartNumbersList: CaAssociatedPartsDTO[] = [];
 	associatedPartNumbersListBeforeInsert: CaAssociatedPartsDTO[] = [];
 	associatedPartNumbersListResult: CaAssociatedPartsDTO[];
@@ -376,7 +378,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	activate(): void {
 		super.activate();
-		this.userData = this.dataService.getUser().getUserData();
+		this.userData = this.angularDataService.getUser().getUserData();
 		this.loadDataBasedOnPreviousState();
 		this.lookUp = {};
 		this.caRecord = {};
@@ -3530,8 +3532,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openAssociatedPartNumbersModal() {
 		this.addingAssociatedPN = false;
-		this.associatedPartNumbersListContainer = this.enums.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER;
-		this.associatedPartNumbersListGenericName = this.enums.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME;
+		this.associatedPartNumbersListContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER;
+		this.associatedPartNumbersListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME;
 		this.associatedPartNumbersGridConfig = this.getAssociatedPartNumbersGridConfig();
 		let params = {
 			"casn": this.caRecord.casn,
@@ -4029,18 +4031,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	updateDataBasedOnCaType(caType: CaType, caLineDList: CalineD[]) {
         let defer = $.Deferred();
-        this.tipSharedService.dataService.getCurrentDBTime().then(data => {
-            data = data.data;
+        this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(data => {
             if (data.currentDate) {
                 if (caType.defaultContainDays) {
-                    let params = {
+                    let params: any = {
                         "businessUnit": this.userData.businessUnit,
                         "indexDate":    data.currentDate,
                         "offset":       caType.defaultContainDays
                     };
-                    this.tipSharedService.dataService.getNextDateInRange( params )
-                        .then( data => {
-                            data = data.data;
+                    this.tipSharedService.angularDataService.getNextDateInRange( params ).pipe(map(response => response.body))
+                        .subscribe( data => {
                             this.updateContainementDate(data.nextDateInRange, caLineDList);
                             defer.resolve();
                         } );

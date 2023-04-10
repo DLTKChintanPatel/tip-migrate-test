@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { ChLetterTypeCommonController } from "./chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "./chLetterType.domain";
@@ -19,22 +19,22 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 
 export class ChLetterType extends ChLetterTypeCommonController implements OnInit, OnDestroy{
     chLetterTypeService: ChLetterTypeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
 
-    constructor(chLetterTypeService: ChLetterTypeService, dataService: DataService, chLetterTypeDomain: ChLetterTypeDomain,
+    constructor(chLetterTypeService: ChLetterTypeService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chLetterType", dataService, uiRouter, chLetterTypeDomain, tipSharedService);
+        super("chLetterType", angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
         
         this.chLetterTypeService = chLetterTypeService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.domain.screenReadOnly = true;
         if (this.userData.menuAccessMap["CHfrmChStandardLetter506"].accessType == 'E') {

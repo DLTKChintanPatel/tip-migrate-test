@@ -17,6 +17,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { CaTypeRelFactoryCodeService } from './caTypeRelFactoryCode.service';
 import { CaTypeFactoryCdRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeFactoryCdRelDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'ca-type-rel-factory-code',
@@ -58,7 +59,7 @@ export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnIn
         this.gridData = [];
         this.selectedRelation = {};
         this.gridContainer = "caTypeRelFactoryCode";
-        this.gridContainerGenericName = this.enums.CA_TYPE_REL_FACTORY_CODE_GENERIC_NAME;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_FACTORY_CODE_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
@@ -75,7 +76,7 @@ export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnIn
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.loadGridData();
     }
 

@@ -1,6 +1,5 @@
 // LINT_TAG F85C90F9A3DD57D3CEA1AD617D3B6B0EC0FD55655372CC5CCBACE432AB14878C
 'use strict';
-import { gridSelectAll } from './../../../../../grid/grid.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
 import { CheckOutTransactionService } from '../checkOutTransaction.service';
@@ -107,8 +106,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         this.domain.employeeCheckedOutTempList = [];
         this.domain.outByEmployeeInfo.dateTaken = dateToFrmtDate(this.domain.transactionDate);
         this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.domain.dateOfExpectedReturn ? dateToFrmtDate(this.domain.dateOfExpectedReturn) : null;
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
         this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
         this.printSelection = "A";
 

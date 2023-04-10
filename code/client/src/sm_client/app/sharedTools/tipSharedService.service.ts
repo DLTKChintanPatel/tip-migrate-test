@@ -1,4 +1,3 @@
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { Injectable, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -16,20 +15,20 @@ import { AppDomain } from '../app.domain';
 export class TipSharedService {
   /**
    * 
-   * @param dataService deprecated: AngularJS dataService will be removed in future
-   * @param rootScope deprecated: AngularJS dataService will be removed in future
+   * @param angularDataService deprecated: AngularJS angularDataService will be removed in future
+   * @param rootScope deprecated: AngularJS angularDataService will be removed in future
    * \@param uiRouter Routing Service to handle state transition
-   * @param angularDataService Angular DataService for communicating with the server
+   * @param angularDataService Angular AngularDataService for communicating with the server
    * @param tipHelpModalService Service to display help modal
    * @param stateInfoService Service that holds state transition information
    * @param messageDialogBoxService Previous AngularJS MessageDialogBoxService is now migrated to Angular 13 named messageDialogBoxService
    * @param appDomain A global domain which is used to subscribe or broadcast to events globally
    */
-    constructor(public dataService: DataService, @Inject('$rootScope') public rootScope: any, 
+    constructor(public angularDataService: AngularDataService,
       public  uiRouter : UIRouter, 
-      public angularDataService: AngularDataService, public tipHelpModalService: TipHelpModalService,
+      public tipHelpModalService: TipHelpModalService,
       public stateInfoService: StateInfoService,
-      public messageDialogBoxService: MessageDialogBoxService, 
+      public messageDialogBoxService: MessageDialogBoxService,
       public appDomain: AppDomain) {
     }
 }

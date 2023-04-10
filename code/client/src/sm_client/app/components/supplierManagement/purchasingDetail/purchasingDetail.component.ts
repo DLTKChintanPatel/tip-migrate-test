@@ -2,7 +2,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "./purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "./purchasingDetail.domain";
 import { PurchasingDetailService } from "./purchasingDetail.service";
@@ -22,7 +22,7 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 })
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     purchasingDetailService: PurchasingDetailService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -38,24 +38,24 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     @ViewChild('poAuditTrailModal', { static: false }) poAuditTrailModal: ElementRef;
     gridHelper: GridHelper;
 
-    constructor(purchasingDetailService: PurchasingDetailService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
+    constructor(purchasingDetailService: PurchasingDetailService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("purchasingDetail", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        super("purchasingDetail", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.purchasingDetailService = purchasingDetailService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
-        this.poAuditGridContainer = this.enums.PO_AUDIT_GRID_CONTAINER;
-        this.poAuditGenericName = this.enums.PO_AUDIT_GENERIC_NAME;
+        this.vari = this.angularDataService.languageObject;
+        this.poAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GRID_CONTAINER;
+        this.poAuditGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GENERIC_NAME;
         this.poAuditGridData = [];
         this.currentShipmentIndex = 0;
         this.purchaseData = this.purchasingDetailService.purchaseData;
         this.purchasingDetailService.allAttachmentBarSettings = [];
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', function() {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
             self.purchasingDetailService.vari = self.vari;
         });
         this.purchasingDetailService.shipFirst = false;
@@ -77,7 +77,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.poAuditGridContainer, this.poAuditGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.poAuditGridContainer, this.poAuditGenericName, this.dataGrid.getGridInstance());
         this.poAuditGridConfig = this.getPoAuditGridConfig();
     }
 

@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { PlanningTypeFormViewService } from './planningTypeFormView.service';
 import { PlanningTypeDomain } from '../planningType.domain';
@@ -36,7 +36,7 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("planningTypeFormView",planningTypeFormViewService, messageDialogBoxService,uiRouter, planningTypeDomain, tipSharedService);
         this.planningTypeFormViewService = planningTypeFormViewService;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = planningTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         let self = this;

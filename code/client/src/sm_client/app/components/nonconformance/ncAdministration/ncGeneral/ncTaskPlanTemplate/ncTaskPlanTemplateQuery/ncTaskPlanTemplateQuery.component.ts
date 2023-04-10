@@ -5,7 +5,7 @@ import {UIRouter} from '@uirouter/angular';
 import { NcTaskPlanTemplateQueryService } from './ncTaskPlanTemplateQuery.service';
 import {NcTaskPlanTemplateDomain} from '../ncTaskPlanTemplate.domain';
 import lodash from 'lodash';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -19,22 +19,22 @@ import { TemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservice
   })
 export class NcTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: NcTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService, dataService: DataService, 
+    constructor(ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("ncTaskPlanTemplateQuery", dataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
+        super("ncTaskPlanTemplateQuery", angularDataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
         this.ncTaskPlanTemplateQueryService = ncTaskPlanTemplateQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = ncTaskPlanTemplateDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

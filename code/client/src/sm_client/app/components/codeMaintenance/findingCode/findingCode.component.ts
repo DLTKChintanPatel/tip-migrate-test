@@ -5,7 +5,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { FindingCodeDomain } from './findingCode.domain';
 import {FindingCodeService} from './findingCode.service';
@@ -17,21 +17,21 @@ import { FindingCodeCommonController } from './findingCodeCommon.controller';
   })
 export class FindingCode extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeService: FindingCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FindingCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
-    constructor(findingCodeService: FindingCodeService, dataService: DataService,
+    constructor(findingCodeService: FindingCodeService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("findingCode", findingCodeService,dataService,messageDialogBoxService, uiRouter, findingCodeDomain, tipSharedService);
+        super("findingCode", findingCodeService,angularDataService,messageDialogBoxService, uiRouter, findingCodeDomain, tipSharedService);
         this.findingCodeService = findingCodeService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = findingCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.setAccess();
     }
     ngOnDestroy(): void {
@@ -41,7 +41,7 @@ export class FindingCode extends FindingCodeCommonController implements OnInit, 
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 }

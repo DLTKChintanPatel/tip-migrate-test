@@ -14,7 +14,7 @@ export class ProgramToNotificationRelationCommonController extends BaseComponent
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, programToNotificationRelationDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, programToNotificationRelationDomain, tipSharedService);
         this.domain = programToNotificationRelationDomain;
         this.programToNotificationRelationService = programToNotificationRelationService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

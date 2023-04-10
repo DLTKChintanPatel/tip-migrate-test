@@ -6,7 +6,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -35,7 +35,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     domain: NcTypeSetupDomain;
     ncTypeSetupListCurrentGridConfig: TipGridConfig<any>;
     ncTypeGridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -47,7 +47,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         super("ncTypeSetupNcTypeList", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.ncTypeSetupNcTypeListService = ncTypeSetupNcTypeListService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
     }
@@ -55,8 +55,8 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     ngOnInit(): void {
         super.onInit();
         this.userData = this.angularDataService.getUser().getUserData();
-        this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
-        this.ncTypeListGenericName = this.enums.NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.ncTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_CONTAINER;
+        this.ncTypeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_GENERIC_NAME;
         
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeSelectedRow();
@@ -65,7 +65,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.ncTypeGridHelper = new GridHelper(this.dataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.dataGrid.getGridInstance());
+        this.ncTypeGridHelper = new GridHelper(this.angularDataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.dataGrid.getGridInstance());
         this.domain.ncTypeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentNcTypeGridResults.bind(this.domain),

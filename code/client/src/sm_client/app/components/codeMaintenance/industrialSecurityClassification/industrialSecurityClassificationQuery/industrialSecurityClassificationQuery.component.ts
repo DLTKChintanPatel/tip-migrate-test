@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { IndustrialSecurityClassificationQueryService } from './industrialSecurityClassificationQuery.service';
 import {IndustrialSecurityClassificationDomain} from '../industrialSecurityClassification.domain';
@@ -16,20 +16,20 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 	templateUrl: './industrialSecurityClassificationQuery.html'
   })
 export class IndustrialSecurityClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: IndustrialSecurityClassificationDomain;
     uiRouter: UIRouter;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(private industrialSecurityClassificationQueryService: IndustrialSecurityClassificationQueryService, dataService: DataService, 
+    constructor(private industrialSecurityClassificationQueryService: IndustrialSecurityClassificationQueryService, angularDataService: AngularDataService, 
         industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("industrialSecurityClassificationQuery", dataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService);
+        super("industrialSecurityClassificationQuery", angularDataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = industrialSecurityClassificationDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

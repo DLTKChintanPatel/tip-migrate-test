@@ -40,6 +40,7 @@ import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster
 import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreate.component';
+import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -80,6 +81,7 @@ receivingInspectionModifyKeyResultRowData: any[];
 @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
     this.domain.partNumberFindForm.componentSetter(element);
 }
+@ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
 
 @ViewChild(WarehouseFindFormComponent) set warehouseFindFormInit(element: WarehouseFindFormComponent) {
     this.domain.warehouseFindForm.componentSetter(element);
@@ -168,15 +170,15 @@ ngOnInit(): void {
 super.onInit();
     this.findFormLoaded = {};
     this.thisContext = this;
-    this.RIPurchasingDetailsGridContainer = this.enums.RI_PURCHASING_DETAILS_GRID_CONTAINER;
+    this.RIPurchasingDetailsGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_PURCHASING_DETAILS_GRID_CONTAINER;
     this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
-    this.keyDataGridContainer = this.enums.RI_MODIFY_KEY_DATA_GRID_CONTAINER;
+    this.keyDataGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MODIFY_KEY_DATA_GRID_CONTAINER;
 
     this.domain.currentKeyDataResults = [];
     this.domain.currentSelectedKeyDataIndex = 0;
     this.domain.currentSelectedKeyData = {};
     this.resolveInventoryPromise;
-    this.invalidInventoryListGridContainer = this.enums.INVALID_INVENTORY_LIST_GRID_CONTAINER;
+    this.invalidInventoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVALID_INVENTORY_LIST_GRID_CONTAINER;
     this.riSubTierAssociationsToSave = [];
     this.riSelectSIModalHasClosed = false;
     this.isModifyKeyDataOkClicked = false;
@@ -187,6 +189,7 @@ super.onInit();
 }
 
 ngAfterViewInit(): void {
+    this.domain.tipEmailReportComponent = this.tipEmailReportComponent;
     this.keyDataGridDataSource = new TipGridDataSource(
         this.domain.getOriginalKeyDataGridResult.bind(this.domain),
         this.domain.getCurrentKeyDataGridResult.bind(this.domain),

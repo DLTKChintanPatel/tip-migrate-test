@@ -4,7 +4,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -36,22 +36,22 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     domain: MDCategoryCodeDomain;
     mdCategoryCodeListGridConfig: TipGridConfig<any>;
     mdCategoryCodeGridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(mdCategoryCodeListService: MDCategoryCodeListService, dataService: DataService,
+    constructor(mdCategoryCodeListService: MDCategoryCodeListService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdCategoryCodeList", mdCategoryCodeListService,dataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, tipSharedService);
+        super("mdCategoryCodeList", mdCategoryCodeListService,angularDataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, tipSharedService);
         this.mdCategoryCodeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_CATEGORY_CODE_LIST_GRID_CONTAINER;
         this.mdCategoryCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME;
         this.mdCategoryCodeListService = mdCategoryCodeListService;
         this.originalGridData = [];
         this.domain = mdCategoryCodeDomain;
         this.uiRouter = uiRouter;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
     ngOnDestroy(): void {
@@ -60,7 +60,7 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.mdCategoryCodeListGridConfig = this.listGetGridConfig();
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -69,7 +69,7 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     }
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.mdCategoryCodeGridHelper = new GridHelper(this.dataService, this.mdCategoryCodeListGridContainer, this.mdCategoryCodeListGenericName, this.dataGrid.getGridInstance());
+        this.mdCategoryCodeGridHelper = new GridHelper(this.angularDataService, this.mdCategoryCodeListGridContainer, this.mdCategoryCodeListGenericName, this.dataGrid.getGridInstance());
         this.originalGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentMDCategoryCodeGridResults.bind(this.domain),

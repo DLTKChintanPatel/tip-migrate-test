@@ -7,7 +7,7 @@ import { CharManagementListService } from './charManagementList.service';
 import {CharManagementDomain} from '../charManagement.domain';
 import $log from 'hlog';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 
 import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -28,7 +28,7 @@ import { CharManagementService } from '../charManagement.service';
 export class CharManagementList extends CharManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     charManagementListService: CharManagementListService;
     domain: CharManagementDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GCharMangMentQueryDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -48,9 +48,9 @@ export class CharManagementList extends CharManagementCommonController implement
 
 
         this.domain = charManagementDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -66,7 +66,7 @@ export class CharManagementList extends CharManagementCommonController implement
         
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_LIST_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_LIST_GENERIC_NAME;
-        this.gridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.gridListConfig = this.getCharManagementListGridConfigs(this);
         this.domain.currentSelectedRecord = null;
         this.domain.dataGrid = this.dataGrid;

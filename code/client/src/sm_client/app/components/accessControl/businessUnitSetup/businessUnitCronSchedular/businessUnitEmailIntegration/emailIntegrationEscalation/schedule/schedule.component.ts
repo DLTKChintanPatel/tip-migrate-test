@@ -48,7 +48,7 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
     }
 
     onConstructor(): void {  
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.agentServerList = [];
         this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];

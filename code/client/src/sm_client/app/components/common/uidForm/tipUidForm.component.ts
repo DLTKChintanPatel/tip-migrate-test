@@ -1,11 +1,9 @@
 // LINT_TAG 8F27197EE3792AE4AAD6678698CCDF2DE6E10C18AC4B1FBCBA90E6E7ACAD7AFB
 'use strict';
 import $log from 'hlog';
-import supplierFindForm from '../supplierFindForm/supplierFindForm';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -14,7 +12,7 @@ import { map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import Enums from '../enums';
+import { Enums } from '../enums-angular';
 import { CustomerFindFormComponent } from '../findFormAngular/customerFindForm/customerFindForm.component';
 import { SupplierFindFormComponent } from '../findFormAngular/supplierFindForm/supplierFindForm.component';
 import { FindFormComponent } from '../findFormAngular/genericFindForm/findForm.component';
@@ -31,11 +29,10 @@ export class TipUidFormComponent implements OnInit {
      @Input() lang: any;
     // @Input() parentScope: any;
     name: string;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     serialNumberListGridContainer: string;
     tipSharedService: TipSharedService;
     messageDialogBoxService: MessageDialogBoxService;
-    angularDataService: AngularDataService;
     vari: any;
     form: any;
     gVendor: any;
@@ -70,9 +67,9 @@ export class TipUidFormComponent implements OnInit {
     multiSelect: boolean;
     isScreenViewOnly: boolean;
     
-    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipSharedService: TipSharedService) {
+    constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipSharedService: TipSharedService) {
         this.name = 'uidForm';
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.serialNumberListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.UID_FORM_SERIAL_NUMBER_LIST_GRID_CONTAINER;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -251,7 +248,7 @@ export class TipUidFormComponent implements OnInit {
     }
 
     // constructDownloadForm () {
-    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     this.API_BASE_URL = this.angularDataService.API_BASE_URL;
     //     var url = this.API_BASE_URL + 'generateUidLabel';
     //     var form = document.createElement( "form" );
     //     form.method = "POST";

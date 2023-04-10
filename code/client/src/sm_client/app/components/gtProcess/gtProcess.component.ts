@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {GtProcessService} from './gtProcess.service';
 import {GtProcessDomain} from './gtProcess.domain';
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { GtProcessCommonController } from './gtProcessCommon.controller';
@@ -20,17 +20,17 @@ import { NotificationService } from '../../common/notification/notification.serv
     templateUrl: './gtProcess.html'
   })
 export class GtProcess extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: GtProcessDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild('procedureList') procedureListGridComponent: GridComponent;
+    @ViewChild('procedureListGrid') procedureListGridComponent: GridComponent;
     @ViewChild('gtPreviewCritGrid') gtPreviewCritGridComponent: GridComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
     constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService) {
-        super("gtProcess", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
+        super("gtProcess", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
         this.domain = gtProcessDomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }

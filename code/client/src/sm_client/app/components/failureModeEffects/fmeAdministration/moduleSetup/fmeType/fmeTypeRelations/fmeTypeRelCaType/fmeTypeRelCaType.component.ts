@@ -56,8 +56,8 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
         super.onInit();
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.FME_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.FME_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME;
+        this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_REL_CA_TYPE_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_REL_CA_TYPE_LIST_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
@@ -74,7 +74,7 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadCaTypeList(); 
         this.setEditingAccess();

@@ -17,7 +17,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     userAcceptedAllWarnings: boolean;
 
     constructor(public name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService,  public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
     }
 

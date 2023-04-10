@@ -33,8 +33,8 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
         super("dataSegmentExportList", domain, tipSharedService, dataSegmentExportService);
 
         this.domain.clear();
-        this.dataSegmentExportGridListContainer = this.enums.DATA_SGEMENT_EXPORT_GRID_CONTAINER;
-        this.dataSegmentExportListGridGenericName = this.enums.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME;
+        this.dataSegmentExportGridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DATA_SGEMENT_EXPORT_GRID_CONTAINER;
+        this.dataSegmentExportListGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME;
         this.domain.queryArg = {
             "queryType":        'SFE_DS_EXP',
             "accessName":       '',
@@ -56,7 +56,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
     }
 
     ngAfterViewInit(): void {
-        this.dataSegmentExportListGridHelper = new GridHelper(this.dataService, this.dataSegmentExportGridListContainer, this.dataSegmentExportListGridGenericName, this.dataSegmentExportListGrid.getGridInstance());
+        this.dataSegmentExportListGridHelper = new GridHelper(this.angularDataService, this.dataSegmentExportGridListContainer, this.dataSegmentExportListGridGenericName, this.dataSegmentExportListGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
     }
 

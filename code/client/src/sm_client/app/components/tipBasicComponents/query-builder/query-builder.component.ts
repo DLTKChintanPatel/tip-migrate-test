@@ -1,6 +1,5 @@
 import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges} from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
-import DataService from '../../../common/dataservice/dataService';
 import { TipBooleanType } from '../../../types/tipBasicTypes';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -173,22 +172,22 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 	
     constructor(uiRouter : UIRouter, tipSharedService: TipSharedService, 
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        super("queryBuilder", tipSharedService.dataService, uiRouter, null, tipSharedService);
+        super("queryBuilder", tipSharedService.angularDataService, uiRouter, null, tipSharedService);
         
-		this.dataService = tipSharedService.angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
+		this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.scope = this;
         
         this.internalUser = this.userData.restrictSupplier == null && this.userData.restrictCustomer == null;
         
-		this.delimiters = "[" + this.dataService.getListDelimiters() + "]";
+		this.delimiters = "[" + this.angularDataService.getListDelimiters() + "]";
         $log.info("delimiters: " + this.delimiters);
         this.splitRegEx = new RegExp(this.delimiters);
         $log.info("splitRegEx: " + this.splitRegEx);
 
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
 	ngOnInit(): void {
@@ -196,13 +195,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             this.buildRelations();
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.buildRelations();
             });
         }
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.lang = this.vari[0];
             this.buildRelations();
         });
@@ -1550,8 +1549,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             $log.info("defaultSuppliers: " + data);
             if (data) {
                 $log.info("vnumbers: " + data.vnumbers.length);
-                this.dataService.getUser().getUserData().suppliers = data.vnumbers;
-                $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
+                this.angularDataService.getUser().getUserData().suppliers = new Set(data.vnumbers);
+                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
             }
         });
     }

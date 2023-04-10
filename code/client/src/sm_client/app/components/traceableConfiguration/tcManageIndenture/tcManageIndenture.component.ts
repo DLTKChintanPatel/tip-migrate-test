@@ -64,6 +64,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     includeTimeCharges: boolean;
     snSetup: SnSetupDTO;
     traceableItemsOnly: boolean;
+    tcManageIndentureTabUrlMap: Map<string, string>;
+    isFromShopFloor: boolean;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
@@ -72,6 +74,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     constructor(public tcManageIndentureService: TcManageIndentureService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService) {
         super('tcManageIndenture', domain, tipSharedService);
+        this.tcManageIndentureTabUrlMap =  new Map();
+        this.updateTcManageIndentureTabUrls();
     }
 
     ngOnInit(): void {
@@ -89,6 +93,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             'nc': true,
             'ri': true,
         };
+        this.isFromShopFloor = ( this.tipSharedService.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ) );
+        this.updateTcManageIndentureTabUrls(this.isFromShopFloor);
+
         this.nodeMap = new Map();
         this.domain.manageIndenturedSelectedRow = {};
         this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
@@ -115,7 +122,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     ngAfterViewInit(): void {
-        this.tcManageIndentureGridHelper = new TipTreeListHelper(this.dataService, this.tcManageIndentureContainer, this.tcManageIndentureGenericName, this.treeListComponent.getTreeListInstance());
+        this.tcManageIndentureGridHelper = new TipTreeListHelper(this.angularDataService, this.tcManageIndentureContainer, this.tcManageIndentureGenericName, this.treeListComponent.getTreeListInstance());
         this.treeListOptions = this.getTreeListGridConfig();
         this.conditionFormatComponent.setupConditionFormat();
         this.showEventIntervalSegmentsChanged();
@@ -683,5 +690,14 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     doesUserHaveSfeLicense(): boolean {
         return lodash.get(this, "userData.licenseInfo.sfe", false);
+    }
+
+    updateTcManageIndentureTabUrls(fromSfe: boolean = false): void {
+        this.tcManageIndentureTabUrlMap.set("tcManageIndConfig", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureconfig");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndRouting", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturerouting" : "app.traceableconfiguration.tcmanageindenture.tcmanageindenturerouting");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndIp", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureip" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureip");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndNc", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturenc" : "app.traceableconfiguration.tcmanageindenture.tcmanageindenturenc");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndRi", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureri" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureri");
+        this.tcManageIndentureTabUrlMap.set("tcManageIndTi", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureti" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureti");
     }
 }

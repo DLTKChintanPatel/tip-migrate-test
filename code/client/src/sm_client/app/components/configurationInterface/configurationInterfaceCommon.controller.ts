@@ -17,7 +17,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService,
         public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService) {
 
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService)
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService)
 
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.configurationinterface") && this.name == 'configurationInterface') {
@@ -34,7 +34,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
 
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         })
      
         this.activate();

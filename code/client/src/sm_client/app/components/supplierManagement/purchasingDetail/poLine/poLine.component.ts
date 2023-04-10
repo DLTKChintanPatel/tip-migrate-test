@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { PoLineService } from "./poLine.service";
@@ -26,7 +26,7 @@ import { PurchasingDetailClauseListResponseDTO } from "src/sm_client/app/common/
 })
 export class PoLine extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     poLineService: PoLineService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -57,16 +57,16 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     zoomElement: ZoomElementDataType;
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
-    constructor(poLineService: PoLineService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
+    constructor(poLineService: PoLineService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
-        super("poLine", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        super("poLine", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.poLineService = poLineService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.selectedClauseNote = {};
         this.canEditAndIsActivePO = this.purchasingDetailService.userCanEdit && this.purchasingDetailService.activeStatusToggle;
         this.purchaseType = {
@@ -81,7 +81,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         });
         $log.info('this.poLineService.clauseList :' + this.purchasingDetailService.clauseList);
         this.gridContainer = 'gridContainer';
-        this.purchasePOLineGenericName = this.enums.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME;
+        this.purchasePOLineGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_CLAUSE_GENERIC_NAME;
         this.MIN_MEASUREMENT = 0;
         this.MAX_MEASUREMENT = 9999999999;
     }
@@ -90,7 +90,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         super.onInit();
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
             $log.info("poLine tip:logout");
@@ -120,7 +120,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     }
     
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.purchasePOLineGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.purchasePOLineGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.listGridConfig();
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
             setTimeout(() => {
@@ -375,7 +375,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     }
 
     getParamBase() {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         return {
             "loginId":      userData.loginId,
             "businessUnit": userData.businessUnit,
@@ -449,7 +449,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             dataGrid.cellValue(0, "shipmentNumber", clauseInfo.shipmentNumber);
             dataGrid.cellValue(0, "clauseDesc", clauseInfo.clauseDesc);
             dataGrid.cellValue(0, "origBusinessUnit", clauseInfo.businessUnit);
-            let userData = self.dataService.getUser().getUserData();
+            let userData = self.angularDataService.getUser().getUserData();
             dataGrid.cellValue(0, "businessUnit", userData.businessUnit);
             dataGrid.cellValue(0, "clauseMtsn", clauseInfo.clauseMtsn);
             dataGrid.cellValue(0, "attachmentGrp", clauseInfo.attachmentGrp);

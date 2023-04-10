@@ -93,7 +93,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     }
 
     constructor(tipSharedService: TipSharedService) {
-        super( "caSupplierRecoveryPopup", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService );
+        super( "caSupplierRecoveryPopup", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService );
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;

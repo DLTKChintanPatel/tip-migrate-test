@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../common/dataservice/dataService';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { GridComponent, gridDoubleClick } from '../../../../tipBasicComponents/grid/grid.component';
@@ -28,8 +27,8 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     spcPastResultsGridHelper : GridHelper;
     spcPastResultsRowData: any;
 
-    constructor(spcPastResultsListService : SpcPastResultsListService, dataService: DataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("spcPastResultsList", dataService, uiRouter, spcPastResultsDomain,  tipSharedService);
+    constructor(spcPastResultsListService : SpcPastResultsListService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+        super("spcPastResultsList", angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
         
         this.spcPastResultsListService = spcPastResultsListService;
         this.domain = spcPastResultsDomain;
@@ -52,7 +51,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     }
 
     ngAfterViewInit(): void{
-        this.spcPastResultsGridHelper = new GridHelper(this.dataService, this.spcPastResultsGridContainer, this.spcPastResultsGridGenericName, this.spcPastResultsGridComponent.getGridInstance());
+        this.spcPastResultsGridHelper = new GridHelper(this.angularDataService, this.spcPastResultsGridContainer, this.spcPastResultsGridGenericName, this.spcPastResultsGridComponent.getGridInstance());
         this.loadData();
     }
 

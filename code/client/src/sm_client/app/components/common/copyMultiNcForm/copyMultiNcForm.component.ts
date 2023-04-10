@@ -7,11 +7,9 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import lodash from 'lodash';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import Enums from '../enums';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { makeModalResizableAndDraggable, showModal, hideModal, openTabFunction } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -67,6 +65,7 @@ import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import {Enums, GRID_CONTAINERS_GENERIC_NAMES} from '../enums-angular';
 
 @Component({
     selector: 'tip-copy-multi-nc-form',
@@ -77,7 +76,6 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @Input() parentScope: any;
     @Output() onCancelClicked = new EventEmitter<any[]>();
     name: string;
-    dataService: DataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
@@ -223,18 +221,18 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     ngOnInit(): void {
         this.thisScope = this;
         this.name = 'copyMultiNcForm';
-        this.dataService = this.tipSharedService.dataService;
         this.angularDataService = this.tipSharedService.angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = this.tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.enums = new Enums();
 
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
-        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.receiverNumberMRUValues = this.angularDataService.getMRUList("receiverNumberMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.enums = new Enums();
         this.copyMultiNcListGridContainer = 'copyMultiNcListGridContainer';
         this.copyMultiNcListLineGridContainer = 'copyMultiNcListLineGridContainer';
@@ -744,28 +742,28 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         // validate
         let request: NonconformanceDTO = this.buildTrialReq();
         if (request.workOrder) {
-            this.dataService.addMRUEntry("workOrderMRU", request.workOrder);
+            this.angularDataService.addMRUEntry("workOrderMRU", request.workOrder);
         }
         if (request.ncPn) {
-            this.dataService.addMRUEntry("partNumberMRU", request.ncPn);
+            this.angularDataService.addMRUEntry("partNumberMRU", request.ncPn);
         }
         if (request.customerNumber) {
-            this.dataService.addMRUEntry("customerNumberMRU", request.customerNumber);
+            this.angularDataService.addMRUEntry("customerNumberMRU", request.customerNumber);
         }
         if (request.ncRecNum) {
-            this.dataService.addMRUEntry("receiverNumberMRU", request.ncRecNum);
+            this.angularDataService.addMRUEntry("receiverNumberMRU", request.ncRecNum);
         }
         if (request.workCenter) {
-            this.dataService.addMRUEntry("workCenterMRU", request.workCenter);
+            this.angularDataService.addMRUEntry("workCenterMRU", request.workCenter);
         }
         if (request.ncSupplier) {
-            this.dataService.addMRUEntry("supplierMRU", request.ncSupplier);
+            this.angularDataService.addMRUEntry("supplierMRU", request.ncSupplier);
         }
 
-        this.dataService.nonconformanceCreate(request).then(data => {
+        this.angularDataService.nonconformanceCreate(request).pipe(map(response => response.body)).subscribe(data => {
             $log.info("nonconformanceCreate", data);
-            if (data.data.message) {
-                this.handleValidationErrors(data.data.message);
+            if (data.message) {
+                this.handleValidationErrors(data.message);
             } else {
                 this.saveToList();
                 this.refreshCmnfGrid();
@@ -926,13 +924,13 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     "businessUnit": this.userData.businessUnit,
                     "isNcViewOnly": true
                 };
-                this.dataService.getNonConformance(params).then(data => {
+                this.angularDataService.getNonConformance(params).pipe(map(response => response.body)).subscribe(data => {
                     $log.info("getNonConformance", data);
-                    if (data.data.message) {
-                        this.warningMessage = this.getVariMessage(data.data.message);
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
                         showModal(this.copyMultiNcWarningMess.nativeElement);
                     } else {
-                        let row = data.data;
+                        let row = data;
                         this.newNcLines = row.ncline;
                         this.loadNewNcFromDb(row.ncRecord);
                         this.setDefaultNcData();
@@ -1855,8 +1853,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     loadPurchasingDetailGrid() {
-        this.purchasingDetailGridContainer = this.enums.PURCHASING_DETAILS_FOR_NC_CONTAINER_2;
-        this.purchasingDetailGenericName = this.enums.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2;
+        this.purchasingDetailGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_CONTAINER_2;
+        this.purchasingDetailGenericName = GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME_2;
         this.purchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
     }
 

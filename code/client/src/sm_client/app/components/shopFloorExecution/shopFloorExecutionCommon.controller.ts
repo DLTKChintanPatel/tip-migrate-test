@@ -99,7 +99,6 @@ import { UserSettingsRequestDTO } from "../../common/dataservice/dto/userSetting
 import { TcmInventory } from "../../common/dataservice/domain/tcmInventory.model";
 import { TCMInventoryListFindFormRecordDTO } from "../../common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { openMultiOpClockWarningModal } from "../common/sfeMultiOpClock/sfeMultiOpClock.controller";
 import { DataSegmentSupOverride } from "../../common/dataservice/domain/dataSegmentSupOverride.model";
 import { MaterialExpirSupOverride } from "../../common/dataservice/domain/materialExpirSupOverride.model";
 import DataSource from "devextreme/data/data_source";
@@ -284,7 +283,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
             this.angularDataService = tipSharedService.angularDataService;
     }
@@ -7673,7 +7672,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 || this.domain.multipleOperationClockOnWarningGridData.length > 1
                 || (this.domain.multipleOperationClockOnWarningGridData.length == 1
                     && (this.clockOnFromGroupManagement || !this.checkIfClockedOntoSelectedOpStep(this.domain.multipleOperationClockOnWarningGridData[0])))) {
-                openMultiOpClockWarningModal(this, this.domain.multipleOperationClockOnWarningGridData, this.domain);
+                this.domain.tipSfeMultiOpClockComponent.openMultiOpClockWarningModal(this.domain.multipleOperationClockOnWarningGridData);
             } else {
                 this.sfeClockMultiOpCheckOverMethod(fromStateChange);
             }
@@ -8045,7 +8044,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "savingTimeout": 5000,
             "type":          'custom',
             "customLoad":   () => {
-                return this.dataService.getGridLayout(this.getUser(), this.pieceLevelElementsConfigGenericName, null);
+                return this.angularDataService.getGridLayout(this.getUser(), this.pieceLevelElementsConfigGenericName, null);
             }
         };
         gridConfig['filterRow'] = {

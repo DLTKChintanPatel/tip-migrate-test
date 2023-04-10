@@ -5,7 +5,7 @@ import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '
 import { UIRouter } from '@uirouter/angular';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {ProcessCodeDomain} from '../processCode.domain';
 import { ProcessCodeCommonController } from '../processCodeCommon.controller';
@@ -23,7 +23,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 export class ProcessCodeList extends ProcessCodeCommonController implements OnInit, OnDestroy, AfterViewInit{
     processCodeListService: ProcessCodeListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -35,17 +35,17 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
     processCodeGridDataSource: TipGridDataSource<any>;
     processCodeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(processCodeListService: ProcessCodeListService, dataService: DataService,
+    constructor(processCodeListService: ProcessCodeListService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('processCodeList', dataService, uiRouter, processCodeDomain, tipSharedService);
+        super('processCodeList', angularDataService, uiRouter, processCodeDomain, tipSharedService);
         
         this.processCodeListService = processCodeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = processCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.processCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_CODE_GRID_CONTAINER;
         this.processCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_CODE_GRID_GENERIC_NAME;
@@ -67,7 +67,7 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.processCodeGridHelper = new GridHelper(this.dataService, this.processCodeGridContainer, this.processCodeGridGenericName, this.dataGrid.getGridInstance());
+        this.processCodeGridHelper = new GridHelper(this.angularDataService, this.processCodeGridContainer, this.processCodeGridGenericName, this.dataGrid.getGridInstance());
         this.processCodeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

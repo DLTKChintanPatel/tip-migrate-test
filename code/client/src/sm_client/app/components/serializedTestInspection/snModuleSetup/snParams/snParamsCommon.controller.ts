@@ -13,7 +13,7 @@ export class SnParamsCommonController extends BaseComponentController {
 
     constructor(public name: string, domain: SnParamsDomain, public tipSharedService: TipSharedService,
             snParamsService: SnParamsService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.domain = domain;
         this.snParamsService = snParamsService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

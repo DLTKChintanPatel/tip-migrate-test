@@ -7,7 +7,7 @@ import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommo
 import { PartCriticalityCodeQueryService } from './partCriticalityCodeQuery.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityCodeListRequestDTO } from '../../../../common/dataservice/dto/partCriticalityCodeListRequestDTO.model';
@@ -19,21 +19,21 @@ import { PartCriticalityCodeListRequestDTO } from '../../../../common/dataservic
 
 export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
     partCriticalityCodeQueryService: PartCriticalityCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PartCriticalityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(partCriticalityCodeQueryService: PartCriticalityCodeQueryService, dataService: DataService, partCriticalityCodeDomain: PartCriticalityCodeDomain,
+    constructor(partCriticalityCodeQueryService: PartCriticalityCodeQueryService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partCriticalityCodeQuery", dataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
+        super("partCriticalityCodeQuery", angularDataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeQueryService = partCriticalityCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject
+        this.vari = this.angularDataService.languageObject
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.partcriticalitycode')) {
             this.domain.clear();

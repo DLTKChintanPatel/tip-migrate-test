@@ -278,7 +278,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
+            let userData = this.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,
@@ -679,7 +679,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.inspectionIdentProcessCodeGridConfig = this.getInspectionIdentProcessCodeConfig();
     }
 
-    getInspectionIdentProcessCodeConfig(): TipGridConfig<any> {
+    getInspectionIdentProcessCodeConfig(): TipGridConfig<IpRecordToProcDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.inspectionIdentProcessCodeGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.ipMainIdentService.getInspectionIdentProcessCodeColumns(this.vari[0]);
         gridConfig.height = 400;

@@ -87,12 +87,12 @@ export class DmProcessCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
             public dmProcessService: DmProcessService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;      
-        this.dataService = tipSharedService.dataService;
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.returnLanguage();
 	if (!this.domain.startMs) {
-            this.domain.startMs = tipSharedService.dataService.getStartMs();
+            this.domain.startMs = tipSharedService.angularDataService.getStartMs();
         }    }
 
     showWarningMessage(msg: string): Promise<string> {

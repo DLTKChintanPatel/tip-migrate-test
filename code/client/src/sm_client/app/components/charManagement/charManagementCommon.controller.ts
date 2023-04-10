@@ -37,7 +37,7 @@ export class CharManagementCommonController extends BaseComponentController {
     findFormParams: {};
 
     constructor(name: string,charManagementService: CharManagementService, uiRouter : UIRouter, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, uiRouter, null, tipSharedService);
         this.charManagementService = charManagementService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = charManagementDomain;
@@ -294,7 +294,7 @@ export class CharManagementCommonController extends BaseComponentController {
                                     "fileName":         data.charManagement.fileName,
                                     "businessUnit":     self.userData.businessUnit
                                 };
-                                self.charManagementService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using dataService to enable the loading screen
+                                self.charManagementService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using angularDataService to enable the loading screen
                                     .subscribe(response => {
                                         if (response.message) {
                                             self.showWarningMessage(response.message);
@@ -494,7 +494,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     hideLoadPanel() : void {
-        this.dataService.updateReponses(null);
+        this.angularDataService.updateResponses(null);
     }
 
     convertBubbleAdditionalPropertiesToObj() : void{

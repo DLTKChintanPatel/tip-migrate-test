@@ -104,7 +104,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.clearInfoWo();
             }
         }
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
 
         super.subMenuDisableAll();
 
@@ -154,7 +154,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.setQueryType(origQueryType);
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 let origQueryType = this.domain.getQueryType();
                 this.domain.setQueryType("SFE_WO");
                 this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");

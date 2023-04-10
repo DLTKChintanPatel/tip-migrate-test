@@ -1,7 +1,7 @@
 import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { PlanningApprovalTypeDomain } from "./planningApprovalType.domain";
 import { PlanningApprovalTypeService } from "./planningApprovalType.service";
@@ -55,7 +55,7 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
 
     newRecord() {
         this.domain.setEditModeBtnState();
-        this.domain.formMode = this.enums.FROM_MODE_NEW;
+        this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
         this.domain.dispatchEvent("APPROVAL_TYPE_ADD");
         this.uiRouter.stateService.go('app.planningapprovaltype.planningapprovaltypeformview');
     }

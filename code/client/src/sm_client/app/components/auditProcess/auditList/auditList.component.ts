@@ -17,7 +17,7 @@ import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-
 import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 @Component({
     selector: 'audit-list',
     templateUrl: './auditList.html'
@@ -54,8 +54,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         
         super('auditList', auditProcessService, domain, tipSharedSevice, notificationService);
 
-        this.gridContainer = this.enums.AUDIT_LIST_GRID_CONTAINER;
-        this.auditListGenericName = this.enums.AUDIT_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_LIST_GRID_CONTAINER;
+        this.auditListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_LIST_GRID_GENERIC_NAME;
         this.gridConfig = null;
         this.pivotGridConfig = {};
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -63,8 +63,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.auditListGridData = [];
         this.firstLoad = true;
         this.loadPivotGrid = true;
-        this.pivotGridContainer = this.enums.AM_LIST_PIVOT_CONTAINER;
-        this.pivotGridGenericName = this.enums.AM_LIST_PIVOT_GENERIC_NAME;
+        this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_LIST_PIVOT_GENERIC_NAME;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.autoload = (this.domain.getAuditList().length > 0 || this.passedQuery) ? false : true;
         this.queryArg = {
@@ -110,7 +110,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                 this.activate();
             } else {
                 this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                    this.vari = this.dataService.returnLanguage();
+                    this.vari = this.angularDataService.returnLanguage();
                     this.activate();
                 });
             }

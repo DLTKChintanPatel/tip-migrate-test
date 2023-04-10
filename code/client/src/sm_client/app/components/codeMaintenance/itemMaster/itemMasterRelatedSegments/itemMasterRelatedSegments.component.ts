@@ -104,7 +104,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.relatedSegmentListGridContainer, this.relatedSegmentListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.relatedSegmentListGridContainer, this.relatedSegmentListGenericName, this.dataGrid.getGridInstance());
         this.relatedSegmentListGridConfig = this.listGetGridConfig();
     }
 

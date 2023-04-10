@@ -201,8 +201,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.ipInspectInspectionGridGenericName = 'ipInspectInspectionGridGenericName';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
         this.ipToolUsageGridContainer = 'ipToolUsageGridContainer';
-        this.RIToolListingGridContainer = this.enums.RI_TOOL_USAGE_GRID_CONTAINER;
-        this.RIToolUsageGridGenericName = this.enums.RI_TOOL_USAGE_GRID_GENERIC_NAME;
+        this.RIToolListingGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TOOL_USAGE_GRID_CONTAINER;
+        this.RIToolUsageGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TOOL_USAGE_GRID_GENERIC_NAME;
         this.domain.selectedCriteria = {} as InspectionCriteriaDTO;
         this.domain.selectedRowIndex = 0;
         this.reqToolListingData = [];
@@ -315,7 +315,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.attachmentBarSetup();
             this.getEditorConfigForIns();
             this.getEditorConfigForResult()
-            this.ipInspectInspectionGridHelper = new GridHelper(this.dataService,this.ipInspectInspectionGridContainer, this.ipInspectInspectionGridGenericName, this.dataGrid.getGridInstance());
+            this.ipInspectInspectionGridHelper = new GridHelper(this.angularDataService,this.ipInspectInspectionGridContainer, this.ipInspectInspectionGridGenericName, this.dataGrid.getGridInstance());
             this.ipOperationToCommRelGridDataSource = new TipGridDataSource(
             this.domain.getOriginalInspectionGridDataList.bind(this.domain),
             this.domain.getCurrentInspectionGridDataList.bind(this.domain),
@@ -1715,11 +1715,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     getMemoText(mtsn) {
 
         if (!mtsn || mtsn == 0) {
-            return new Promise<string>((resolve) => {
+            return new Promise<any>((resolve) => {
                 resolve('');
             });
         }
-        return new Promise<string>((resolve, reject) => {
+        return new Promise<any>((resolve, reject) => {
             let riMemoTextRequestDTO = {
                 "moduleType":   "IP",
                 "rStatus":      "A",

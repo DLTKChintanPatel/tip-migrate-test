@@ -53,8 +53,8 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
     }
 
     ngOnInit(): void {
-        this.riMaintenanceGridContainer = this.enums.RI_MAINTENANCE_LIST_GRID_CONTAINER;
-        this.riMaintenanceGenericName = this.enums.RI_MAINTENANCE_LIST_GENERIC_NAME;
+        this.riMaintenanceGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_LIST_GRID_CONTAINER;
+        this.riMaintenanceGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_LIST_GENERIC_NAME;
         this.savedQuery = null;
 
         this.addCol = {};
@@ -83,7 +83,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.riMaintenanceListGridHelper = new GridHelper(this.dataService, this.riMaintenanceGridContainer, 
+        this.riMaintenanceListGridHelper = new GridHelper(this.angularDataService, this.riMaintenanceGridContainer, 
             this.riMaintenanceGenericName, this.dataGrid.getGridInstance());
         this.domain.riMaintenanceListGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),

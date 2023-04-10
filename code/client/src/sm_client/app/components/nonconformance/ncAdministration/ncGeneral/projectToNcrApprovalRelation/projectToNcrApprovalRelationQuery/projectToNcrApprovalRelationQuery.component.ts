@@ -6,7 +6,7 @@ import {UIRouter} from '@uirouter/angular';
 import { ProjectToNcrApprovalRelationQueryService } from './projectToNcrApprovalRelationQuery.service';
 import {ProjectToNcrApprovalRelationDomain} from '../projectToNcrApprovalRelation.domain';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -24,7 +24,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
   })
 export class ProjectToNcrApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     projectToNcrApprovalRelationQueryService: ProjectToNcrApprovalRelationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProjectToNcrApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -38,10 +38,10 @@ export class ProjectToNcrApprovalRelationQuery extends BaseComponentController i
 
     constructor(projectToNcrApprovalRelationQueryService: ProjectToNcrApprovalRelationQueryService, 
             projectToNcrApprovalRelationDomain: ProjectToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("projectToNcrApprovalRelationQuery", tipSharedService.dataService, tipSharedService.uiRouter, projectToNcrApprovalRelationDomain, tipSharedService);
+        super("projectToNcrApprovalRelationQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, projectToNcrApprovalRelationDomain, tipSharedService);
         
         this.projectToNcrApprovalRelationQueryService = projectToNcrApprovalRelationQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = projectToNcrApprovalRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;

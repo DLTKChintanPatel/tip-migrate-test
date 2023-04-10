@@ -4,7 +4,7 @@ import BaseComponentController from "../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit} from "@angular/core";
 import uiRouter from "@uirouter/angularjs";
 import {OperationToCommonRelationDomain} from "./operationToCommonRelation.domain";
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {OperationToCommonRelationService} from "./operationToCommonRelation.service";
 import {TipSharedService} from "../../sharedTools/tipSharedService.service";
@@ -15,7 +15,7 @@ import {TipSharedService} from "../../sharedTools/tipSharedService.service";
 })
 export class OperationToCommonRelation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
 
-    dataService: DataService;
+    angularDataService: AngularDataService;
     operationToCommonRelationService: OperationToCommonRelationService;
     domain: OperationToCommonRelationDomain;
     uiRouter: UIRouter;
@@ -23,7 +23,7 @@ export class OperationToCommonRelation extends BaseComponentController implement
     tipSharedService: TipSharedService;
 
     constructor ( operationToCommonRelationService:OperationToCommonRelationService, operationToCommonRelationDomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService ) {
-        super( 'operationToCommonRelation', tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter, operationToCommonRelationDomain, tipSharedService);
+        super( 'operationToCommonRelation', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter, operationToCommonRelationDomain, tipSharedService);
         this.domain = operationToCommonRelationDomain;
         this.operationToCommmonRelationService = operationToCommonRelationService;
         super.activate();
@@ -32,7 +32,7 @@ export class OperationToCommonRelation extends BaseComponentController implement
 
     ngOnInit(): void {
         super.onInit();
-        this.userData = this. tipSharedService.tipHelpModalService.dataService.getUser().getUserData();
+        this.userData = this. tipSharedService.tipHelpModalService.angularDataService.getUser().getUserData();
         if ( !this.vari ) {
             this.initLanguage();
         }

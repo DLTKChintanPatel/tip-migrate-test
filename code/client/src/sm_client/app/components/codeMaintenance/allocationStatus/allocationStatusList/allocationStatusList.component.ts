@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AllocationStatusListService } from './allocationStatusList.service';
 import {AllocationStatusDomain, AllocationStatusDomainEventTypes} from '../allocationStatus.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -26,16 +26,16 @@ import { TCMAllocationStatus } from 'src/sm_client/app/common/dataservice/domain
 export class AllocationStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     allocationStatusListService: AllocationStatusListService;
     domain: AllocationStatusDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TCMAllocationStatus> = {};
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
    
-    constructor(allocationStatusListService: AllocationStatusListService, dataService: DataService,
+    constructor(allocationStatusListService: AllocationStatusListService, angularDataService: AngularDataService,
         allocationStatusDomain: AllocationStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("allocationStatusList", dataService, uiRouter, allocationStatusDomain, tipSharedService);
+        super("allocationStatusList", angularDataService, uiRouter, allocationStatusDomain, tipSharedService);
 
         this.allocationStatusListService = allocationStatusListService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -44,9 +44,9 @@ export class AllocationStatusList extends BaseComponentController implements OnI
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALLOCATION_STATUS_GRID_GENERIC_NAME;
 
         this.domain = allocationStatusDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -56,7 +56,7 @@ export class AllocationStatusList extends BaseComponentController implements OnI
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.queryData().then(() => {
-            this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TCMAllocationStatus, AllocationStatusDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+            this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TCMAllocationStatus, AllocationStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
                 this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
                 this.allocationStatusListService.getListGridColumns(this.vari[0]), 
                 this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

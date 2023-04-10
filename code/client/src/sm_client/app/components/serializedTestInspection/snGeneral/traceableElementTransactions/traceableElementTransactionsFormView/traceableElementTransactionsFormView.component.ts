@@ -7,7 +7,7 @@ import { TraceableElementTransactionsDomain } from '../traceableElementTransacti
 import $log from 'hlog';
 import { StateParams } from "@uirouter/core";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -60,7 +60,7 @@ import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -220,11 +220,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     
     constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService,
             traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain) {
-        super("traceableElementTransactionsFormView", tipSharedService.dataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
+        super("traceableElementTransactionsFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
 
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
         this.domain = traceableElementTransactionsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
         this.toolNumEntry = this.getToolNumEntry();
@@ -233,9 +233,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     ngAfterViewInit(): void {
         let self = this;
-        this.historyListGridHelper = new GridHelper(this.dataService, this.historyListGridContainer, this.historyListGenericName, this.historyListDataGrid.getGridInstance());
+        this.historyListGridHelper = new GridHelper(this.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.historyListDataGrid.getGridInstance());
         if(this.sfeTimeLapseInfoDataGrid) {
-            this.sfeTimeLapseInfoGridHelper = new GridHelper(this.dataService, this.sfeTimeLapseInfoGridContainer, this.sfeTimeLapseInfoGridGenericName, this.sfeTimeLapseInfoDataGrid.getGridInstance());
+            this.sfeTimeLapseInfoGridHelper = new GridHelper(this.angularDataService, this.sfeTimeLapseInfoGridContainer, this.sfeTimeLapseInfoGridGenericName, this.sfeTimeLapseInfoDataGrid.getGridInstance());
         }
 
         this.setEditorConfigSnComm();
@@ -260,10 +260,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         this.isFromSfe = this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetransaction");
 
-        this.historyListGridContainer = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER;
-        this.historyListGenericName = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME;
-        this.sfeTimeLapseInfoGridContainer = this.enums.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
-        this.sfeTimeLapseInfoGridGenericName = this.enums.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
+        this.historyListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER;
+        this.historyListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME;
+        this.sfeTimeLapseInfoGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
+        this.sfeTimeLapseInfoGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
         this.shopToolsGridContainer = "shopToolsGridContainer";
         this.historyList = [];
         this.shopToolsGridData = [];
@@ -272,13 +272,13 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         if (!this.vari) {
             this.initLanguage();
         }
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         var self = this;
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain,  'RECORD_CHANGED', ()=> {
@@ -956,8 +956,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                         element.sampleQty = sampleSize;
                     }
                     element.showSpcDataEntryGrid = element.showSpcDataEntryGrid || false;
-                    element.spcDataEntryListContainer = this.enums.SPC_DATA_ENTRY_LIST_CONTAINER + element.label;
-                    element.spcDataEntryGenericName = this.enums.SPC_DATA_ENTRY_GENERIC_NAME + element.label;
+                    element.spcDataEntryListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SPC_DATA_ENTRY_LIST_CONTAINER + element.label;
+                    element.spcDataEntryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SPC_DATA_ENTRY_GENERIC_NAME + element.label;
                     element.spcDataEntryList = element.spcDataEntryList || [];
                     element.spcDataEntryListConfig = GridComponent.getGridDefaultConfig(element.spcDataEntryListContainer);
                     element.spcDataEntryCanEdit = this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';

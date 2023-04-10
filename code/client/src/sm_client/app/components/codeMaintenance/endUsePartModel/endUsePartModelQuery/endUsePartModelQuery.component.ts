@@ -4,7 +4,7 @@ import { EndUsePartModelCommonController } from '../endUsePartModelCommon.contro
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { endUsePartModelQueryService } from './endUsePartModelQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -18,9 +18,9 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
     endUsePartModelQueryService: endUsePartModelQueryService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(endUsePartModelQueryService: endUsePartModelQueryService, dataService: DataService, 
+    constructor(endUsePartModelQueryService: endUsePartModelQueryService, angularDataService: AngularDataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelQuery", dataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        super("endUsePartModelQuery", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
 
         this.endUsePartModelQueryService = endUsePartModelQueryService;
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.endusepartmodel")) {

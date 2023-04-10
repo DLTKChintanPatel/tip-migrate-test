@@ -1,15 +1,6 @@
 // LINT_TAG C095F2B2325A0EFCB9612DE07E05A91848D84D4DE3A7E6FF03569A27F7969472
 'use strict';
 import $log from 'hlog';
-import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
-
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
-
-import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { openRiTraceSelect } from '../../common/riTraceSelect/riTraceSelect.controller';
-
-import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import lodash from 'lodash';
 import moment from 'moment';
 import { TcDetailService } from './tcDetail.service';
@@ -61,6 +52,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
+import { TipRiTraceSelectComponent } from '../../common/tipRiTraceSelect/tipRiTraceSelect.component';
 
 @Component({
 	selector: 'tc-detail',
@@ -314,6 +306,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
      @ViewChild("modifytcUpperLevelcomments") modifytcUpperLevelcomments: DxHtmlEditorComponent;
      @ViewChild("newUpperLevelCommentsContainer") newUpperLevelCommentsContainer: DxHtmlEditorComponent;
+     @ViewChild(TipRiTraceSelectComponent) tipRiTraceSelectComponent: TipRiTraceSelectComponent;
 
     constructor ( public tcDetailService:TcDetailService, public snparamsdomain: SnParamsDomain, public shopfloorexecutiondomain:ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public domain:TraceableConfigurationDomain, public notificationService: NotificationService ,  public tipSharedService: TipSharedService) {
         super( "tcDetail", domain, traceableConfigurationService, tipSharedService );
@@ -354,14 +347,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
            this.domain.fullView = true;
        }
 
-       this.tcLowerAuditGridContainer = this.enums.TC_LOWER_AUDIT_GRID_CONTAINER;
-       this.tcLowerAuditGridGenericName = this.enums.TC_LOWER_AUDIT_GRID_GENERIC_NAME;
+       this.tcLowerAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_AUDIT_GRID_CONTAINER;
+       this.tcLowerAuditGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_AUDIT_GRID_GENERIC_NAME;
 
-       this.tcLowerLevelGridContainer = this.enums.TC_LOWER_LEVEL_GRID_CONTAINER;
-       this.tcLowerLevelConfigGenericName = this.enums.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
+       this.tcLowerLevelGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_CONTAINER;
+       this.tcLowerLevelConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
 
-       this.tcUpperLevelAuditGridContainer = this.enums.TC_UPPER_LEVEL_GRID_CONTAINER;
-       this.tcUpperLevelAuditGridGenericName = this.enums.TC_UPPER_LEVEL_GRID_GENERIC_NAME;
+       this.tcUpperLevelAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_UPPER_LEVEL_GRID_CONTAINER;
+       this.tcUpperLevelAuditGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_UPPER_LEVEL_GRID_GENERIC_NAME;
 
        this.deviceApprovalListGridContainer = 'deviceApprovalListGridContainer';
        this.deviceApprovalListGridGenericName = 'deviceApprovalListGridGenericName';    
@@ -418,9 +411,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.tiOnly = false;
        this.tiMissing = false;
        this.partNumFilter = '';
-       this.partNumberMRUValues = this.dataService.getMRUList( "partNumberMRU" );
-       this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-       this.receiverNumberMRUValues = this.dataService.getMRUList( "receiverNumberMRU" );
+       this.partNumberMRUValues = this.angularDataService.getMRUList( "partNumberMRU" );
+       this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+       this.receiverNumberMRUValues = this.angularDataService.getMRUList( "receiverNumberMRU" );
        this.warningMessage = "";
        this.warningMessageYesNo = "";
 
@@ -611,7 +604,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
  }
 
     populateDataSource(){
-        this.tcLowerLevelListGridHelper = new GridHelper(this.dataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
+        this.tcLowerLevelListGridHelper = new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
         this.domain.tcLowerLevelListGridDataSource = new TipGridDataSource(
             this.domain.getLowerLevelOriginalGridData.bind(this.domain),
             this.domain.getLowerLevelCurrentGridResults.bind(this.domain),
@@ -1661,21 +1654,21 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.findFormLoaded.riTraceSelect = true;
                 }
                 setTimeout(() => {
-                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'beginningSn', this.evaluatedLowerRecord.llSerialNumber);
+                    this.tipRiTraceSelectComponent.openRiTraceSelect( this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'beginningSn', this.evaluatedLowerRecord.llSerialNumber);
                 }, 0);
             } else if (this.evaluatedLowerRecord.traceByInventoryItemNumber == 'T' && this.evaluatedLowerRecord.inventoryItemNumber) {
                 if (!this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration.sfetcdetail")) {
                     this.findFormLoaded.riTraceSelect = true;
                 }
                 setTimeout(() => {
-                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'inventoryItemNumber', this.evaluatedLowerRecord.inventoryItemNumber);
+                    this.tipRiTraceSelectComponent.openRiTraceSelect( this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'inventoryItemNumber', this.evaluatedLowerRecord.inventoryItemNumber);
                 }, 0);
             } else if (this.evaluatedLowerRecord.traceByLotCode == 'T' && this.evaluatedLowerRecord.lotCode) {
                 if (!this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration.sfetcdetail")) {
                     this.findFormLoaded.riTraceSelect = true;
                 }
                 setTimeout(() => {
-                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'lotCode', this.evaluatedLowerRecord.lotCode);
+                    this.tipRiTraceSelectComponent.openRiTraceSelect(this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'lotCode', this.evaluatedLowerRecord.lotCode);
                 }, 0);
             } else if (this.userData.businessUnitObj.usePickListCreateConfig == 'T') {
                 this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1690,7 +1683,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.findFormLoaded.riTraceSelect = true;
                 }
                 setTimeout(() => {
-                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber);
+                    this.tipRiTraceSelectComponent.openRiTraceSelect(this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber);
                 }, 0);
             }
         }
@@ -3789,13 +3782,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
             let updateOperation = this.modifyTcRecord.ulOperation != this.snUpperLevel.ulOperation;
             if (this.modifyTcRecord.workOrder) {
-                this.dataService.addMRUEntry('workOrderMRU', this.modifyTcRecord.workOrder);
+                this.angularDataService.addMRUEntry('workOrderMRU', this.modifyTcRecord.workOrder);
             }
             if (this.modifyTcRecord.ulPartNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.modifyTcRecord.ulPartNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.modifyTcRecord.ulPartNumber);
             }
             if (this.modifyTcRecord.ulReceiverNumber) {
-                this.dataService.addMRUEntry('receiverNumberMRU', this.modifyTcRecord.ulReceiverNumber);
+                this.angularDataService.addMRUEntry('receiverNumberMRU', this.modifyTcRecord.ulReceiverNumber);
             }
             this.clickSave(this.modifyTcRecord).then(() => {
                 if (updateOperation) {
@@ -4000,7 +3993,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
         this.findFormLoaded.operation = true;
         setTimeout(() => {
-            openOperationFindForm(this, params, false);
+            this.operationFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            });
         }, 0);
     }
 
@@ -4162,8 +4158,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.forModifyKeyData = forModifyKeyData;
         this.findFormLoaded.workOrder = true;
         setTimeout(() => {
-          
-           openWorkOrderFindForm(this, null, null);
            this.workOrderFindForm.loadComponent().then(element=>{
                 element.showFindForm(false, false,null, null);
            })
@@ -4360,13 +4354,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             return;
         }
         if (this.newTcRecord.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.newTcRecord.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.newTcRecord.workOrder);
         }
         if (this.newTcRecord.ulPartNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.newTcRecord.ulPartNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.newTcRecord.ulPartNumber);
         }
         if (this.newTcRecord.ulReceiverNumber) {
-            this.dataService.addMRUEntry('receiverNumberMRU', this.newTcRecord.ulReceiverNumber);
+            this.angularDataService.addMRUEntry('receiverNumberMRU', this.newTcRecord.ulReceiverNumber);
         }
         let params = this.newTcRecord;
         params.configEffDate = params.configEffDate ? dateToFrmtDate(params.configEffDate) : null,
@@ -5322,8 +5316,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.forModifyKeyData = forModifyKeyData;
         this.findFormLoaded.invNumber = true;
         setTimeout(() => {
-            openInventoryItemNumberFindForm(this);
-        }, 0);
+            this.inventoryItemNumberFindForm.loadComponent().then(element => element.showFindForm());
+        }, 100);
     }
 
     selectInventoryItemNumberFind(data) {
@@ -5342,7 +5336,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
         this.findFormLoaded.assetNumber = true;
         setTimeout(() => {
-            openAssetNumberFindForm(this, false, gtData);
             this.assetNumberFindForm.loadComponent().then(element=>{
                 element.showFindForm(false,gtData);
             })

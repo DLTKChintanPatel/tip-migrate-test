@@ -50,7 +50,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-		this.gridHelper = new GridHelper(this.dataService, this.gtTypeListGridContainer, this.gtTypeListGenericName, this.dataGrid.getGridInstance());
+		this.gridHelper = new GridHelper(this.angularDataService, this.gtTypeListGridContainer, this.gtTypeListGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGtTypeGridResults.bind(this.domain),

@@ -149,8 +149,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     ngAfterViewInit(): void {
-        this.smQAGridHelper = new GridHelper(this.dataService, this.smQAGridContainer, this.smQAGenericName, this.smQAGrid.getGridInstance());
-        this.smQAAuditGridHelper = new GridHelper(this.dataService, this.smQAAuditGridContainer, this.smQAAuditGenericName, this.smQAAuditGrid.getGridInstance());
+        this.smQAGridHelper = new GridHelper(this.angularDataService, this.smQAGridContainer, this.smQAGenericName, this.smQAGrid.getGridInstance());
+        this.smQAAuditGridHelper = new GridHelper(this.angularDataService, this.smQAAuditGridContainer, this.smQAAuditGenericName, this.smQAAuditGrid.getGridInstance());
         this.smQAGridConfig = this.getListGridConfig();
     }
 

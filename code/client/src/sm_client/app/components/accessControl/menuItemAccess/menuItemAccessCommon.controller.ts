@@ -8,7 +8,7 @@ export class MenuItemAccessCommonController extends BaseComponentController {
 
 
     constructor(name: string, public menuItemAccessDomain: MenuItemAccessDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, menuItemAccessDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, menuItemAccessDomain, tipSharedService);
         this.activate();
     }
 

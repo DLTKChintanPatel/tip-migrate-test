@@ -1,7 +1,6 @@
 // LINT_TAG BFAE5FCF68B93A9D5699CCF90B88E7419D257480A15A9CDF2DC81B36496E9DE7
 'use strict';
 import $log from 'hlog';
-import { openEmailReport } from './../common/emailReport/emailReport.controller';
 import { NotificationService } from '../../common/notification/notification.service';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
@@ -74,15 +73,15 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
     
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain, 
         public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
-        super(name,  tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name,  tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
        
         if (!this.domain.startMs) {
-            this.domain.startMs = this.dataService.getStartMs();
+            this.domain.startMs = this.angularDataService.getStartMs();
         }
      
-        this.userData = this.dataService.getUser().getUserData(); this.receivingInspectionService = receivingInspectionService;
+        this.userData = this.angularDataService.getUser().getUserData(); this.receivingInspectionService = receivingInspectionService;
       
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
      
        
         this.domain.allAttachmentBarSettings = [];
@@ -95,10 +94,10 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
         
         let self = this;
         // $scope.$on('UPDATE_LANG', function (event, arg) {
-        //     this.vari = this.dataService.returnLanguage();
+        //     this.vari = this.angularDataService.returnLanguage();
         // });
         this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')) {
@@ -139,7 +138,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
     //                     "programCode": this.domain.modifiedRiIdentRec.riRecord.programCode,
     //                     "businessUnit": this.userData.businessUnit
     //                 };
-    //                 this.dataService.getProgramCode(params).then(result => result.data).then(data => {
+    //                 this.angularDataService.getProgramCode(params).then(result => result.data).then(data => {
     //                     if (data.programRecord) {
     //                         if (data.programRecord.useAutogenTraceInRi == 'T') {
     //                             resolve(true);
@@ -1180,7 +1179,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
     }
 
     // constructDownloadForm(reportType) {
-    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     this.API_BASE_URL = this.angularDataService.API_BASE_URL;
     //     var url = this.API_BASE_URL + "ri/get" + reportType;
     //     var form = document.createElement("form");
     //     form.method = "POST";
@@ -1198,7 +1197,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
     // }
 
     emailReport() {
-        openEmailReport(this, this.prepParamsForReport(), 'ReceivingInspectionRecordRequestDTO');
+        this.domain.tipEmailReportComponent.openEmailReport({emailClass: "ReceivingInspectionRecordRequestDTO", emailParams: this.prepParamsForReport()});
     }
 
     // addFieldsToDownloadForm(form) {

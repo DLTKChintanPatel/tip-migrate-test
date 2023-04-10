@@ -6,7 +6,7 @@ import { FmeProcessReportTypeGeneralService } from './fmeProcessReportTypeGenera
 import { FmeProcessReportTypeDomain } from '../fmeProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {FmeProcessReportTypeCommonController} from "../fmeProcessReportTypeCommon.controller";
 
 @Component({
@@ -21,10 +21,10 @@ export class FmeProcessReportTypeGeneral extends FmeProcessReportTypeCommonContr
     record: any;
     vari: any[];
 
-    constructor(fmeProcessReportTypeGeneralService: FmeProcessReportTypeGeneralService, dataService: DataService,
+    constructor(fmeProcessReportTypeGeneralService: FmeProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("fmeProcessReportTypeGeneral", dataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("fmeProcessReportTypeGeneral", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.fmeProcessReportTypeGeneralService = fmeProcessReportTypeGeneralService;
         this.domain = fmeProcessReportTypeDomain;

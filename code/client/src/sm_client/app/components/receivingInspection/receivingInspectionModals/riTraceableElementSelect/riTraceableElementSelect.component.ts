@@ -52,8 +52,8 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     }
 
     ngOnInit(): void {
-        this.riTraceableElementSelectGridContainer = this.enums.RI_TRACEABLE_ELEMENT_SELECT_GRID_CONTAINER;
-        this.riTraceableElementSelectGridGenericName = this.enums.RI_TRACEABLE_ELEMENT_SELECT_GRID_GENERIC_NAME;
+        this.riTraceableElementSelectGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TRACEABLE_ELEMENT_SELECT_GRID_CONTAINER;
+        this.riTraceableElementSelectGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TRACEABLE_ELEMENT_SELECT_GRID_GENERIC_NAME;
         this.uniqueTraceableElementList = [];
         this.riTraceableSelectGridData = [];
         this.currentSelectedTraceableElement = {};
@@ -61,7 +61,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     }
     
     ngAfterViewInit(): void {
-        this.riTraceableElementSelectGridHelper = new GridHelper(this.dataService, this.riTraceableElementSelectGridContainer, 
+        this.riTraceableElementSelectGridHelper = new GridHelper(this.angularDataService, this.riTraceableElementSelectGridContainer, 
             this.riTraceableElementSelectGridGenericName, this.dataGrid.getGridInstance());
         this.loadTraceableElementGrid();
     }

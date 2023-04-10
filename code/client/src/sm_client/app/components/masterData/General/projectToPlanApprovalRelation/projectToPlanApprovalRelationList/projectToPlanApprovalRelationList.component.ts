@@ -11,7 +11,7 @@ import BaseComponentController from "../../../../baseComponent.controller";
 import {GenericCodeMaintenanceUtils} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import {CodeMaintenanceGridInfo} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../common/enums-angular";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
 
 @Component({
@@ -25,10 +25,10 @@ export class ProjectToPlanApprovalRelationList extends BaseComponentController i
     gridInfo: CodeMaintenanceGridInfo<GProject> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService, dataService: DataService,
+    constructor(projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelationList", dataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
+        super("projectToPlanApprovalRelationList", angularDataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.projectToPlanApprovalRelationListService = projectToPlanApprovalRelationListService;
 
@@ -37,9 +37,9 @@ export class ProjectToPlanApprovalRelationList extends BaseComponentController i
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_TO_PLAN_APPROVAL_RELATION_GRID_GENERIC_NAME;
 
         this.domain = projectToPlanApprovalRelationDomain;
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class ProjectToPlanApprovalRelationList extends BaseComponentController i
 
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GProject, ProjectToPlanApprovalRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GProject, ProjectToPlanApprovalRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
             this.projectToPlanApprovalRelationListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

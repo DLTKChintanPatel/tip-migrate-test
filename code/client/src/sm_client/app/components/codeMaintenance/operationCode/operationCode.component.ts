@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {StateParams, UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
@@ -12,7 +12,6 @@ import { OperationCodeDomain } from './operationCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './../../common/enums-angular';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils'
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -28,7 +27,7 @@ import { isNullOrEmpty } from '../../../utils/objectUtils';
   })
 export class OperationCodeComponent extends  BaseComponentController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;
-    dataService : DataService;
+    angularDataService : AngularDataService;
     vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
@@ -40,7 +39,6 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     approvalStateUrl: string;
     operationCodeAuditTrailListGridContainer: string;
     operationCodeAuditTrailListGenericName: string;
-    angularDataService: AngularDataService;
     newOperationCode: string;
     newOperationCodeDesc: string;
     newPlanNumber: any;
@@ -58,8 +56,8 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     gridHelper: GridHelper;
     stateParams: StateParams;
   
-    constructor(operationCodeservice : OperationCodeService, dataService : DataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService ) {
-       super("operationCode", dataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(operationCodeservice : OperationCodeService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, mdManufacturingPlanDomain : MdManufacturingPlanDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+       super("operationCode", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
         this.domain = operationcodedomain;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -162,7 +160,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.operationCodeAuditTrailListGridContainer, this.operationCodeAuditTrailListGenericName, this.operationCodeAuditGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.operationCodeAuditTrailListGridContainer, this.operationCodeAuditTrailListGenericName, this.operationCodeAuditGrid.getGridInstance());
        
     }
 

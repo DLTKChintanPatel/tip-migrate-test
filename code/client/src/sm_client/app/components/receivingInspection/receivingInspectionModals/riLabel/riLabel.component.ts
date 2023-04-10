@@ -46,7 +46,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.riPrintSerialLabelGridContainer, this.riPrintSerialLabelGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.riPrintSerialLabelGridContainer, this.riPrintSerialLabelGenericName, this.dataGrid.getGridInstance());
     }
 
     createRiLabels(serialList?) {
@@ -256,8 +256,8 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
 
     openSerialLabelModal() {
         this.riPrintSerialLabelGridConfig = this.getRiPrintSerialLabelGridConfig();
-        this.riPrintSerialLabelGridContainer = this.enums.RI_PRINT_SERIAL_LABEL_GRID_CONTAINER;
-        this.riPrintSerialLabelGenericName = this.enums.RI_PRINT_SERIAL_LABEL_GRID_GENERIC_NAME;
+        this.riPrintSerialLabelGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_PRINT_SERIAL_LABEL_GRID_CONTAINER;
+        this.riPrintSerialLabelGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_PRINT_SERIAL_LABEL_GRID_GENERIC_NAME;
         ($(this.riserialmodal.nativeElement) as any).modal('show');
 
         setTimeout(() => {

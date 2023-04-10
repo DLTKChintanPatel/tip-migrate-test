@@ -4,7 +4,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PlanningTypeDomain } from './planningType.domain';
 import {PlanningTypeService} from './planningType.service';
@@ -28,7 +28,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("planningType", planningTypeService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
-        this.dataService = tipSharedService.angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -37,7 +37,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

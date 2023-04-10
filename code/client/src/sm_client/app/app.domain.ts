@@ -4,7 +4,7 @@ import { CleanUpEvents } from "./components/baseComponent.controller";
 
 export type AppDomainEvents = "ESCAPE_PRESSED_MODAL_CLOSED" | "DEL_BUTTON_PRESSED" | "USER_DATA_CHANGED_DUE_TO_BU_CHANGE" 
     | "DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL" | "LANGUAGE_READY" | "UPDATE_LANG" | "BUSINESS_UNIT_CHANGED"
-    | "CHANGE_BUSINESS_UNIT_TO" | CleanUpEvents;
+    | "CHANGE_BUSINESS_UNIT_TO" | "UPDATE_STEP_NC_STATUS" | "GET_TC_LOWER_LEVEL_LIST" | CleanUpEvents;
 
 @Injectable({
     providedIn: "root"

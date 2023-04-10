@@ -95,13 +95,13 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             $log.info("passedQuery: ", this.passedQuery);
         }
 
-        this.receivingInspectionGridContainer = this.enums.RECEIVING_INSPECTION_LIST_GRID_CONTAINER;
-        this.receivingInspectionGenericName = this.enums.RECEIVING_INSPECTION_LIST_GENERIC_NAME;
+        this.receivingInspectionGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RECEIVING_INSPECTION_LIST_GRID_CONTAINER;
+        this.receivingInspectionGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RECEIVING_INSPECTION_LIST_GENERIC_NAME;
 
-        this.riAssigneeGridContainer = this.enums.RECEIVING_INSPECTION_LIST_ASSIGN_CONTAINER;
+        this.riAssigneeGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RECEIVING_INSPECTION_LIST_ASSIGN_CONTAINER;
 
-        this.pivotGridContainer = this.enums.RI_INSPECT_LIST_PIVOT_CONTAINER;
-        this.pivotGridGenericName = this.enums.RI_INSPECT_LIST_PIVOT_GENERIC_NAME;
+        this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_INSPECT_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_INSPECT_LIST_PIVOT_GENERIC_NAME;
 
         this.loadPivotGrid = true;
         this.savedQuery = null;
@@ -154,7 +154,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     ngAfterViewInit(): void {
-        this.receivingInspectionGridHelper = new GridHelper(this.dataService, this.receivingInspectionGridContainer, 
+        this.receivingInspectionGridHelper = new GridHelper(this.angularDataService, this.receivingInspectionGridContainer, 
             this.receivingInspectionGenericName, this.dataGrid.getGridInstance());
         
         this.mapSource = new DataSource( {

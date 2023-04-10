@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FmeEscalationListService } from './fmeEscalationList.service';
 import {FmeEscalationDomain, FmeEscalationDomainEventTypes} from '../fmeEscalation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/FmeRecord
 export class FmeEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     fmeEscalationListService: FmeEscalationListService;
     domain: FmeEscalationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<FmeRecord> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(fmeEscalationListService: FmeEscalationListService, dataService: DataService,
+    constructor(fmeEscalationListService: FmeEscalationListService, angularDataService: AngularDataService,
         fmeEscalationDomain: FmeEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeEscalationList", dataService, uiRouter, fmeEscalationDomain, tipSharedService);
+        super("fmeEscalationList", angularDataService, uiRouter, fmeEscalationDomain, tipSharedService);
 
         this.fmeEscalationListService = fmeEscalationListService;
 
@@ -38,9 +38,9 @@ export class FmeEscalationList extends BaseComponentController implements OnInit
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_ESCALATION_GRID_GENERIC_NAME;
 
         this.domain = fmeEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class FmeEscalationList extends BaseComponentController implements OnInit
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<FmeRecord, FmeEscalationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<FmeRecord, FmeEscalationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.fmeEscalationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

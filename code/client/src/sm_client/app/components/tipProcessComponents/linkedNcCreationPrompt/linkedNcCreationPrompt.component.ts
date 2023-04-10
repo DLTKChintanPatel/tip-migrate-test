@@ -1,7 +1,6 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {TipGridColumn, TipGridConfig} from '../../tipBasicComponents/grid/grid.types';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../common/enums';
+import { Enums } from '../../common/enums-angular';
 import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
 import {GridComponent, gridDoubleClick} from "../../tipBasicComponents/grid/grid.component";
 import {NclineListDTO} from "../../../common/dataservice/dto/nclineListDTO.model";
@@ -36,6 +35,7 @@ import {Nonconform} from "../../../common/dataservice/domain/nonconform.model";
 import {ChSerialEvaluation} from "../../../common/dataservice/domain/chSerialEvaluation.model";
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export type LinkedNcCreationParams = {
     parentLines?: LinkedNcCreationLineLetterType[];
@@ -182,7 +182,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
 
 	constructor(tipSharedService: TipSharedService) {
-        this.userData = tipSharedService.dataService.getUser().getUserData();
+        this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;

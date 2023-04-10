@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import DataService from '../../../../../common/dataservice/dataService';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from './acSecurityGroup.domain';
 import { UIRouter } from '@uirouter/core';
@@ -28,11 +27,11 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     angularDataService: AngularDataService;
     uiRouter: UIRouter;
 
-    constructor(acSecurityGroupService : AcSecurityGroupService, dataService: DataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("acSecurityGroup", dataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupService : AcSecurityGroupService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+        super("acSecurityGroup", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupService = acSecurityGroupService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -60,12 +59,12 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     activate(): void {
         super.activate();
         if (!this.uiRouter.globals.current.name.includes('app.accesscontrol.acsecuritygroup.itemmasteruiconfig')) {
-            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
     }
 
-    createLocalizationService(dataService) {
+    createLocalizationService(angularDataService) {
         let options: LocalizationServiceType = {
             "labelEditEnabled":     this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),

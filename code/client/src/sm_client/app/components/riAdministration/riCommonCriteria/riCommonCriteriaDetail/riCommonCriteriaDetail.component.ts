@@ -162,6 +162,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     @ViewChild("dmTemplateAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("auditTrailAttachment") auditTrailAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild('customDataCalcGrid') customDataCalcGridComponent: GridComponent;
 
    	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
 		public riCommonCriteriaDetailService: RiCommonCriteriaDetailService, public riCommonCriteriaService: RiCommonCriteriaService) {
@@ -170,7 +171,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 	ngOnInit(): void {
 		super.onInit();
-		this.userData = this.dataService.getUser().getUserData();
+		this.userData = this.angularDataService.getUser().getUserData();
         this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
 
@@ -186,7 +187,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             "cancel": true
         };
 		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-			this.vari = this.dataService.returnLanguage();
+			this.vari = this.angularDataService.returnLanguage();
 		} );
 		this.subscribeToEventQueueService(this.domain, 'CREATE_NEW_CRIT', () =>{
             this.createNewCrit();
@@ -1048,7 +1049,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 } else {
 					showModal("#riCommonCriteriaAuditTrailModal");
                     setTimeout(() => {
-                        this.riCommonCritHistGridHelper = new GridHelper(this.dataService, this.riCommonCriteriaHistoryListGridContainer, 
+                        this.riCommonCritHistGridHelper = new GridHelper(this.angularDataService, this.riCommonCriteriaHistoryListGridContainer, 
                             this.riCommonCriteriaHistoryListGenericName, this.riCommonCritHistGrid.getGridInstance());
                         this.riCommonCriteriaHistoryListGridConfig = this.listGetHistoryGridConfig();
                         this.auditMemoText = "";
@@ -1420,7 +1421,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     saveCustomDataChanges(): void {
         //Attributes for custom data calculation
-        let customDataCalcDataGrid = getGridInstance(this.customDataCalcGridContainer);
+        let customDataCalcDataGrid = this.customDataCalcGridComponent.getGridInstance();
         customDataCalcDataGrid.saveEditData().then(() => {
             let customAttributes: any = {};
             if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {

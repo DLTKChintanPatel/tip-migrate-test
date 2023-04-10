@@ -1,4 +1,3 @@
-import Enums from '../../../common/enums';
 import lodash from 'lodash';
 import { Component, Input, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -8,6 +7,7 @@ import { ApqRiskStatusGanttChartComponent } from './apq-risk-status-gantt-chart/
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ApqTaskPlan } from 'src/sm_client/app/common/dataservice/domain/apqTaskPlan.model';
 import { ApqProcessHeaderInfo } from '../../advProductQuality.domain';
+import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     templateUrl: './apq-status-presentation-modal.component.html',
@@ -31,7 +31,7 @@ export class ApqStatusPresentationModalComponent {
     @ViewChild(ApqRiskStatusGanttChartComponent) apqRiskStatusGanttChartModal: ApqRiskStatusGanttChartComponent;
 
     constructor(private tipSharedService: TipSharedService) {
-        this.apqStatusPresentationContainer = this.enums.APQ_STATUS_PRESENTATION_MODAL_GRID_CONTAINER;
+        this.apqStatusPresentationContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_STATUS_PRESENTATION_MODAL_GRID_CONTAINER;
         this.gridVisible = false;
     }
 

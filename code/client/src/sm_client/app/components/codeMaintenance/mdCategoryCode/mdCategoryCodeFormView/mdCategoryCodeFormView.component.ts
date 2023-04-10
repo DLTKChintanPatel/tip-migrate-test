@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { MDCategoryCodeFormViewService } from './mdCategoryCodeFormView.service';
 import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
@@ -20,7 +20,7 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
   })
 export class MDCategoryCodeFormView extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeFormViewService: MDCategoryCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: MDCategoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,12 +31,12 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     viewOnly: boolean;
     dataChanged: boolean;
     
-    constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, dataService: DataService,
+    constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("mdCategoryCodeFormView",mdCategoryCodeFormViewService, dataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, tipSharedService);
+        super("mdCategoryCodeFormView",mdCategoryCodeFormViewService, angularDataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, tipSharedService);
         this.mdCategoryCodeFormViewService = mdCategoryCodeFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = mdCategoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.loadData();
@@ -53,7 +53,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {

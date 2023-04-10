@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit,  ViewChild } from '@angular/core';
 import { ApqListService } from './apqList.svc';
 import { AdvProductQualityService } from '../advProductQuality.svc';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AdvProductQualityDomain } from '../advProductQuality.domain';
 import { AdvProductQualityCommonController } from '../advProductQualityCommon.controller';
 import { UIRouter } from '@uirouter/core';
@@ -18,6 +18,7 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
 import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 
 export interface ApqProcessQueryParams extends QueryRequestDTO{
     previewQuery?: boolean;
@@ -43,11 +44,11 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     lastRowCLickedId: number;
     clickTimer: any;
     @ViewChild(GridComponent) apqListGrid: GridComponent;
-    constructor ( private apqListService: ApqListService, public dataService: DataService, public uiRouter: UIRouter,
+    constructor ( private apqListService: ApqListService, public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService) {
-        super( 'apqList', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqList', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
 
         if (uiRouter.globals.current.params) {
             this.passedQuery = uiRouter.globals.current.params.data.params;
@@ -56,8 +57,8 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         }
 
         this.apqListService = apqListService;
-        this.apqListGridContainer = this.enums.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
-        this.apqListGenericName = this.enums.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME;
+        this.apqListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
+        this.apqListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME;
         this.firstLoad = true;
         this.apqListGridData = [];
         this.apqMapSource = null;
@@ -123,12 +124,12 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     }
 
     ngAfterViewInit(): void {
-        this.apqListGridHelper = new GridHelper(this.dataService, this.apqListGridContainer, this.apqListGenericName, this.apqListGrid.getGridInstance());
+        this.apqListGridHelper = new GridHelper(this.angularDataService, this.apqListGridContainer, this.apqListGenericName, this.apqListGrid.getGridInstance());
         if ( this.vari ) {
             this.apqListGridConfig = this.getListGridConfig(this.vari);
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.apqListGridConfig = this.getListGridConfig(this.vari);
             } );
         }

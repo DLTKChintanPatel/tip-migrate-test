@@ -62,7 +62,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         this.woListGridConfig = this.listGetGridConfig(  );
         } else {   
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.woListGridConfig = this.listGetGridConfig( );
             })
         }       
@@ -73,7 +73,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
 
     onConstructor(): void {
         this.firstLoad = true;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.woListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.WO_LIST_GRID_CONTAINER;
         this.woListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.WO_LIST_GRID_GENERIC_NAME;
         this.woListgridCanEdit = this.gridCanEdit;

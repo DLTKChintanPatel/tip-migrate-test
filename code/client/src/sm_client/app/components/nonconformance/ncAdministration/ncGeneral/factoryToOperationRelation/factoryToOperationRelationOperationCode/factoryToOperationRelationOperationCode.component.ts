@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FactoryToOperationRelationOperationCodeService } from './factoryToOperationRelationOperationCode.service';
 import { FactoryToOperationRelationDomain } from '../factoryToOperationRelation.domain';
@@ -29,7 +29,7 @@ import { FactoryOperationRelSaveRequestDTO } from 'src/sm_client/app/common/data
 })
 export class FactoryToOperationRelationOperationCode extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FactoryToOperationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -61,14 +61,14 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
     @ViewChild(OperationFindFormComponent) operationFindForm: OperationFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService, dataService: DataService,
+    constructor(factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelationFormView", dataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
+        super("factoryToOperationRelationFormView", angularDataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
 
         this.factoryToOperationRelationOperationCodeService = factoryToOperationRelationOperationCodeService;
         this.domain = factoryToOperationRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 
@@ -98,7 +98,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
     }
 
     ngAfterViewInit() : void {
-        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, 
+        this.gridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, 
             this.gridListGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }

@@ -106,7 +106,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     }
 
     ngAfterViewInit(): void {
-        this.fmeApprovalsGridHelper = new GridHelper(this.dataService, this.fmeApprovalsGridContainer, this.fmeApprovalsGridGenericName, this.fmeApprovalsGrid.getGridInstance());
+        this.fmeApprovalsGridHelper = new GridHelper(this.angularDataService, this.fmeApprovalsGridContainer, this.fmeApprovalsGridGenericName, this.fmeApprovalsGrid.getGridInstance());
         this.fmeApprovalsGridConfig = this.getApprovalsGridConfig();
         this.setEditorConfigForComments(this.instructionsMemo)
         this.setEditorConfigForComments(this.instructionsMemoForModal)

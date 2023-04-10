@@ -72,7 +72,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.setEditingAccess();
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -82,7 +82,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }

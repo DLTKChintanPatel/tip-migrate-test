@@ -198,7 +198,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     }
 
     ngAfterViewInit(): void {
-        if (this.isFromGtMasterUIConfig) {
+        if (this.isFromGtMasterUIConfig && this.userData.isWebAdmin) {
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("GTMasterIdentificationParentId", false);
         }
@@ -2127,12 +2127,16 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 this.isToolNumDisabled = true;
                 if (this.gtType.toolNumPrefix) {
                     this.domain.gtMaster.toolNum = this.gtType.toolNumPrefix + '-';
+                } else {
+                    this.domain.gtMaster.toolNum = '';
                 }
                 this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
             } else if (this.gtType && this.gtType.autoSequenceToolnumbers == "T" && this.gtType.forceAutoSequenceUse == "F") {
                 this.isToolNumDisabled = false;
                 if (this.gtType.toolNumPrefix) {
                     this.domain.gtMaster.toolNum = this.gtType.toolNumPrefix + '-';
+                } else {
+                    this.domain.gtMaster.toolNum = '';
                 }
                 this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
             }
@@ -2501,7 +2505,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     }
 
     constructDownloadCvsForm (rows) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        this.API_BASE_URL = this.angularDataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'gt/downloadTransactionOutCSV';
         var form = document.createElement( "form" );
         form.target = '_blank';
@@ -2547,7 +2551,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     }
 
     constructDownloadForm (rows) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        this.API_BASE_URL = this.angularDataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'gt/downloadTransactionOutPDF';
         var form = document.createElement( "form" );
         form.target = '_blank';

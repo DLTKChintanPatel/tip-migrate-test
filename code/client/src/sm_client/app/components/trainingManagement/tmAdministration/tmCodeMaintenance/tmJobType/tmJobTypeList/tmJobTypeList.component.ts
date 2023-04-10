@@ -4,7 +4,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
@@ -48,8 +48,8 @@ import lodash from 'lodash';
             this.originalGridData = [];
             this.domain = tmJobTypeDomain;
             this.uiRouter = uiRouter;
-            this.dataService = tipSharedService.angularDataService;
-            this.vari = this.dataService.languageObject;
+            this.angularDataService = tipSharedService.angularDataService;
+            this.vari = this.angularDataService.languageObject;
             this.setAccess();
     }
 
@@ -59,7 +59,7 @@ import lodash from 'lodash';
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.tmJobTypeListGridConfig = this.listGetGridConfig();
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -72,7 +72,7 @@ import lodash from 'lodash';
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.tmJobTypeGridHelper = new GridHelper(this.dataService, this.tmJobTypeListGridContainer, this.tmJobTypeListGenericName, this.dataGrid.getGridInstance());
+        this.tmJobTypeGridHelper = new GridHelper(this.angularDataService, this.tmJobTypeListGridContainer, this.tmJobTypeListGenericName, this.dataGrid.getGridInstance());
         this.originalGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

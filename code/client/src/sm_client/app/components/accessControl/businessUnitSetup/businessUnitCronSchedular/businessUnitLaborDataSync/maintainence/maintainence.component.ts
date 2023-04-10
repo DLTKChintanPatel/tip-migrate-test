@@ -63,7 +63,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
      }
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.interfaceServer = [];
         this.queryData = this.domain.agentData ? lodash.cloneDeep(this.domain.agentData) : {};
         this.gridLabel = new Map();
