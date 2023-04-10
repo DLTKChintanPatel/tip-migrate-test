@@ -40,6 +40,8 @@ import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster
 import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreate.component';
+import { hideModal, showModal } from '../../utils/htmlComponentUtils';
+import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdentificationRequestDTO.model';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -71,6 +73,10 @@ keyDataSavedRow: any;
 keyDataGridConfig: TipGridConfig<RiTransactDTO>;
 thisContext: any;
 receivingInspectionModifyKeyResultRowData: any[];
+documentReversalAskComments: boolean;
+documentReversalCommentModel: string;
+documentReversalRiStatus: string;
+@ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent; //TODO
 @ViewChild('previewCriteria', { static: false }) previewCriteriaModal: ElementRef;
 @ViewChild('modifyKeyDataModal', { static: false }) modifyKeyDataModal: ElementRef;
 @ViewChild('purchasingDetails', { static: false }) purchasingDetails: ElementRef;
@@ -206,6 +212,8 @@ ngAfterViewInit(): void {
     //     this.domain.setCurrentPurchaseDetails.bind(this.domain),
     //     this.domain.setCurrentPurchaseDetailsIndex.bind(this.domain)
     // );
+
+    this.setEditorConfigDocRev();
 }
 ngOnDestroy(): void {
 super.onDestroy();
@@ -1429,7 +1437,7 @@ clickReverseButton() {
     if (this.getInspStatus() == 'C') {
         this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.reverseInspection();
+                this.showCommentAndReverseInspection()
             }
         });
     } else if (this.getInspStatus() == 'S') {
@@ -1440,17 +1448,29 @@ clickReverseButton() {
         } else {
             this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.reverseInspection();
+                    this.showCommentAndReverseInspection();
                 }
             });
         }
     }
 }
 
-reverseInspection() {
-    let params = {
+showCommentAndReverseInspection() {
+    if(this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'F') {
+        this.reverseInspection();
+    } else {
+        this.documentReversalRiStatus = this.getInspStatus();
+        this.documentReversalCommentModel = "";
+        this.documentReversalAskComments = this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'T';
+        showModal('#riDocumentReversalMess');
+    }
+}
+
+reverseInspection(reversalComment?: string) {
+    let params: RIIdentificationRequestDTO = {
         "risn":         this.domain.currentSelectedRI.risn,
-        "businessUnit": this.userData.businessUnit
+        "businessUnit": this.userData.businessUnit,
+        "reversalComment": reversalComment
     };
     this.receivingInspectionService.riReverseRiRecord(params).subscribe(data => {
         if (data.message) {
@@ -1537,6 +1557,42 @@ downloadReport() {
         }
     }
 }
+
+documentReversalClickOk() {
+    let reversalComment = this.documentReversalCommentModel;
+    if (this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'T') {
+        if (this.domain.riSetup.forceReversalComment === 'T' && reversalComment.trim() === '') {
+            this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        } else {
+            hideModal('#riDocumentReversalMess');
+        }
+    } else {
+        hideModal('#riDocumentReversalMess');
+    }
+    this.reverseInspection(reversalComment);
+}
+
+documentReversalClickRestore() {
+    this.documentReversalCommentModel = "";
+}
+
+setEditorConfigDocRev(): void {
+    let editorConfig = getDefaultHtmlEditorConfig();
+    editorConfig.height = 450;
+    editorConfig.readOnly = false;
+    editorConfig.onContentReady = (e) => {
+        let instance = e.component;
+        let quillInstane = instance.getQuillInstance();
+        quillInstane.on('text-change', (delta, oldDelta, source) => {
+            if (source == 'user') {
+                //this.domain.isNcUpdating = true; //TODO
+            }
+        });
+    };
+    setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
+}
+
 }
 
 

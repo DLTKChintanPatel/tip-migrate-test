@@ -13,6 +13,8 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiRecordAudit } from 'src/sm_client/app/common/dataservice/domain/riRecordAudit.model';
 import { RiTransactHist } from 'src/sm_client/app/common/dataservice/domain/riTransactHist.model';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
     selector: 'ri-audit-trail-modal',
@@ -30,9 +32,11 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     riTransactAuditGridData: RiTransactHist[];
     riIdentAuditGridHelper: GridHelper;
     riTransactAuditGridHelper: GridHelper;
+    reversalCommentMemoText: string;
     @ViewChild("riTransactAuditGrid") riTransactAuditGrid: GridComponent;
     @ViewChild("riIdentAuditGrid") riIdentAuditGrid: GridComponent;
     @ViewChild('riAuditTrailModal', { static: false }) riAuditTrailModal: ElementRef;
+    @ViewChild("reversalCommentMemoContainer") reversalCommentMemoComponent: DxHtmlEditorComponent;
     constructor(public riAuditTrailService: RiAuditTrailService, public receivingInspectionDomain: ReceivingInspectionDomain, public tipSharedService: TipSharedService ) {
         super("RiAuditTrail", tipSharedService.dataService, tipSharedService.uiRouter, receivingInspectionDomain, tipSharedService);
        
@@ -47,6 +51,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         this.riTransactAuditGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_TRANSACT_AUDIT_GRID_CONTAINER;
         this.riTransactAuditGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_TRANSACT_AUDIT_GENERIC_NAME;
         this.riTransactAuditGridData = [];
+        this.loadReversalCommentMemo();
       
     }
     ngOnDestroy(): void {
@@ -57,6 +62,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         this.riTransactAuditGridHelper = new GridHelper(this.dataService, this.riTransactAuditGridContainer, this.riTransactAuditGenericName, this.riTransactAuditGrid.getGridInstance());
         this.riTransactAuditGridConfig = this.getRiTransactAuditGridConfig(this);
         this.riIdentAuditGridConfig = this.getRiIdentAuditGridConfig(this);
+        this.setReversalCommentEditorConfig();
     }
 
     viewAuditTrail() {
@@ -172,6 +178,26 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     openRiAuditTrailModal(params) {
         this.modalParams = params;
         this.viewAuditTrail();
+    }
+
+    setReversalCommentEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        setHtmlConfigToComponent(this.reversalCommentMemoComponent, editorConfig);
+    }
+
+    loadReversalCommentMemo() {
+        let params = {
+            "moduleType":   "RI",
+            "rStatus":      "A",
+            "mtsn":        this.receivingInspectionDomain.riIdentRec.riRecord.reversalCommentMtsn,
+            "businessUnit": this.receivingInspectionDomain.riIdentRec.riRecord.businessUnit
+        };
+
+        this.riAuditTrailService.getMemoText( params )
+        .subscribe( data => {
+            this.reversalCommentMemoText = data.text;
+        } );
     }
 }
 
