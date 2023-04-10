@@ -47,7 +47,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     recursiveSelectionEnabled: boolean = false;
     module: string[];
     selectedModule: string;
-    favorite: any;
+    favorite: any = {};
     dmTreeGridList: any;
     userCanEditFavorites: boolean;
     disableGT: boolean = true;
@@ -220,6 +220,8 @@ export default class AppComponent extends BaseComponentController implements OnI
         // context = this;
         this.context = this;
         context1 = this;
+        this.vari = [];
+        this.vari.push({});
         // restService.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
         // restService.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
     }
@@ -1441,70 +1443,66 @@ export default class AppComponent extends BaseComponentController implements OnI
             //variable exists, do what you want
             this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
             this.vari = this.angularDataService.returnLanguage();
-
-            if (!this.vari) {
-                this.initLanguage();
-            }
-            if (!this.userData) {
-                return;
-            }
-            this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
-            this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
-            this.buHomeScreenAttachSettings.canInsertAttachment = (this.userData.businessUnitObj.attachmentInsert == "T");
-            this.buHomeScreenAttachSettings.maxAttachmentSize = this.userData.setupObj.maxAttachmentSize;
-            this.buHomeScreenAttachSettings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
-            this.buHomeScreenAttachSettings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
-            this.buHomeScreenAttachSettings.businessUnit = this.userData.businessUnit;
-            this.tabWorkFlow = this.userData.moduleId;
-            let showSfe = (this.userData.moduleId == this.enums.MODULE_NAME.SFE) && (this.userData.licenseInfo.sfe);
-
-            this.isAMEnabled = this.isModuleEnabled('AM');
-            this.isAPQEnabled = this.isModuleEnabled('APQ');
-            this.isRSKEnabled = this.isModuleEnabled('RSK');
-            this.isCAEnabled = this.isModuleEnabled('CA');
-            this.isCHEnabled = this.isModuleEnabled('CH');
-            this.isDMEnabled = this.isModuleEnabled('DM');
-            this.isFMEEnabled = this.isModuleEnabled('FME');
-            this.isGTEnabled = this.isModuleEnabled('GT');
-            this.isIPEnabled = this.isModuleEnabled('IP');
-            this.isNCEnabled = this.isModuleEnabled('NC');
-            this.isRIEnabled = this.isModuleEnabled('RI');
-            this.isRSKEnabled = this.isModuleEnabled('RSK');
-            this.isSNEnabled = this.isModuleEnabled('SN');
-            this.isSPCEnabled = this.isModuleEnabled('SPC');
-            this.isTCMEnabled = this.isModuleEnabled('TCM');
-            this.isTMEnabled = this.isModuleEnabled('TM');
-            this.isCMEnabled = this.isModuleEnabled('CM');
-
-            let li = this.userData.licenseInfo;
-            if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
-                this.setMegaColor(this.userData.setupObj.nonProdMegaColor);
-            }
-
-            // console.log("this.vari.length ==> " + this.vari.length);
-            // console.log("this.vari.toString ==> " + this.vari[0].toString());
-            //  console.log("this.vari[0].ENVIRONMENT ==> " + this.vari[0].ENVIRONMENT);
-            // if (!showSfe) {
-            //     setTimeout(function () {
-            //         $("#sfeMenu").remove();
-            //     }, 1000);
-            // }
-            let hideNC = ((showSfe) || !this.userData.licenseInfo.nc);
-            if (hideNC) {
-                setTimeout(function () {
-                    $("#ncMenu").remove();
-                }, 1000);
-            }
-            this.userData.gtData = {
-                "gtype":       "TP",
-                "stockRoom":   "TP",
-                "gtAccessMap": null,
-                "gtPwadmin":   null
-            };
-            this.getUserFavorites();
-            if (this.vari) {
-                this.updateAssetTypeStockRoom();
-            }
+            let languagePromise = this.vari ? Promise.resolve() : this.initLanguage();
+            languagePromise.then(() => {
+                this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
+                this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
+                this.buHomeScreenAttachSettings.canInsertAttachment = (this.userData.businessUnitObj.attachmentInsert == "T");
+                this.buHomeScreenAttachSettings.maxAttachmentSize = this.userData.setupObj.maxAttachmentSize;
+                this.buHomeScreenAttachSettings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
+                this.buHomeScreenAttachSettings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
+                this.buHomeScreenAttachSettings.businessUnit = this.userData.businessUnit;
+                this.tabWorkFlow = this.userData.moduleId;
+                let showSfe = (this.userData.moduleId == this.enums.MODULE_NAME.SFE) && (this.userData.licenseInfo.sfe);
+    
+                this.isAMEnabled = this.isModuleEnabled('AM');
+                this.isAPQEnabled = this.isModuleEnabled('APQ');
+                this.isRSKEnabled = this.isModuleEnabled('RSK');
+                this.isCAEnabled = this.isModuleEnabled('CA');
+                this.isCHEnabled = this.isModuleEnabled('CH');
+                this.isDMEnabled = this.isModuleEnabled('DM');
+                this.isFMEEnabled = this.isModuleEnabled('FME');
+                this.isGTEnabled = this.isModuleEnabled('GT');
+                this.isIPEnabled = this.isModuleEnabled('IP');
+                this.isNCEnabled = this.isModuleEnabled('NC');
+                this.isRIEnabled = this.isModuleEnabled('RI');
+                this.isRSKEnabled = this.isModuleEnabled('RSK');
+                this.isSNEnabled = this.isModuleEnabled('SN');
+                this.isSPCEnabled = this.isModuleEnabled('SPC');
+                this.isTCMEnabled = this.isModuleEnabled('TCM');
+                this.isTMEnabled = this.isModuleEnabled('TM');
+                this.isCMEnabled = this.isModuleEnabled('CM');
+    
+                let li = this.userData.licenseInfo;
+                if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
+                    this.setMegaColor(this.userData.setupObj.nonProdMegaColor);
+                }
+    
+                // console.log("this.vari.length ==> " + this.vari.length);
+                // console.log("this.vari.toString ==> " + this.vari[0].toString());
+                //  console.log("this.vari[0].ENVIRONMENT ==> " + this.vari[0].ENVIRONMENT);
+                // if (!showSfe) {
+                //     setTimeout(function () {
+                //         $("#sfeMenu").remove();
+                //     }, 1000);
+                // }
+                let hideNC = ((showSfe) || !this.userData.licenseInfo.nc);
+                if (hideNC) {
+                    setTimeout(function () {
+                        $("#ncMenu").remove();
+                    }, 1000);
+                }
+                this.userData.gtData = {
+                    "gtype":       "TP",
+                    "stockRoom":   "TP",
+                    "gtAccessMap": null,
+                    "gtPwadmin":   null
+                };
+                this.getUserFavorites();
+                if (this.vari) {
+                    this.updateAssetTypeStockRoom();
+                }
+            })
         } else {
             //If userData does not returned from the server try again
             setTimeout(this.waitForUserData, 1000);

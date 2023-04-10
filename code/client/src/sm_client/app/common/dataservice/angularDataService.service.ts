@@ -3055,13 +3055,14 @@ export class AngularDataService {
 
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
+        
         return queryJson;
     }
 
     processPutResponse<T>(observable: Observable<T>, hideLoadPanel: boolean, preProcess?: (response: T) => any) {
         return observable.pipe(
             tap(
-                response => {
+                response => { 
                     if (preProcess) {
                         preProcess(response);
                     }
@@ -12885,7 +12886,7 @@ export class AngularDataService {
     }
 
     getUserFromServerWhenChangeBusinessUnit(params: UserLoginRequestDTO) {
-        return this.doPut<UserLoginResponseDTO>('sqm/getUser', params);
+        return this.doPut<UserLoginResponseDTO>('sqm/getUser', params, null);
     }
 
     getLanguage(language: getLanguageRequestDTO) {

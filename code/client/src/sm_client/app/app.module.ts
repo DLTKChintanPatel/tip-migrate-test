@@ -153,10 +153,13 @@ export function initializeApp(restService: RestService, angularDataService: Angu
             window.localStorage.removeItem('whoApproved');
             window.localStorage.removeItem('inventoryItemNumbersTransactionOut');
             window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
-            window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc');
+            window.localStorage.removeItem('inventoryItemNumberTcmMatAlloc'); 
             window.localStorage.removeItem('inventoryOverrideTransactionInItemNumbers');
             window.localStorage.removeItem('inventoryOverrideTcmMatAllocItemNumbers');
         }
+        // userService.validateUser(data).then(user => {
+        //   angularDataService.initLanguate();
+        // })
         return userService.validateUser(data);
     });
   }

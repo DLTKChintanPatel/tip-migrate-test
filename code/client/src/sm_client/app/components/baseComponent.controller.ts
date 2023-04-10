@@ -88,7 +88,7 @@ class BaseComponentController {
         this.configListMap = {};
         this.securityGroups = {};
         this.enums = new Enums();
-        this.appDomain = this.tipSharedService?.appDomain;
+        this.appDomain = tipSharedService?.appDomain;
         this.eventQueueServiceSubscriptions = [];
         //Added to clear domain on business Unit change
         this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
@@ -202,15 +202,15 @@ class BaseComponentController {
         makeAllTipUsedModalResizableAndDraggable()
     }
 
-    initLanguage() {
+    initLanguage(): Promise<void> {
         if (!this.angularDataService.returnLanguage()) {
             let hasLangObj = this.angularDataService.getUser() ?  this.angularDataService.getUser().getUserData().hasLangObj : false;
             if (!hasLangObj || (!this.angularDataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
                 let loginId = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData().loginId : null;
                 let loginIdObj = { "loginId": loginId, "authenticated": !!this.angularDataService.getUser() };
-                this.angularDataService.getLanguagePreferanceFromDB(loginIdObj)
-                    .pipe(map(response => response.body))
-                    .subscribe(result => {
+                return firstValueFrom(this.angularDataService.getLanguagePreferanceFromDB(loginIdObj)
+                    .pipe(map(response => response.body)))
+                    .then(result => {
                         let tempLData = null;
                         let availablelanguages = result.langList;
                         let selectedLanguage = null;
@@ -227,9 +227,9 @@ class BaseComponentController {
                         };
                         this.locale = selectedLanguage;
                         tempLData = { "workorder": [], "language": selectedLanguage };
-                        this.angularDataService.getLanguage(langObj)
-                            .pipe(map(response => response.body))
-                            .subscribe(resultLang => {
+                        return firstValueFrom(this.angularDataService.getLanguage(langObj)
+                            .pipe(map(response => response.body)))
+                            .then(resultLang => {
                                 this.language = resultLang;
                                 this.angularDataService.setLanguage(this.language); //alert("usersvc",this.language);
                                 if (this.angularDataService.getUser()) {
@@ -244,6 +244,8 @@ class BaseComponentController {
             } else {
                 this.setLanguage();
             }
+        } else {
+            return Promise.resolve();
         }
     }
 

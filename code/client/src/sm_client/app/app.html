@@ -161,8 +161,8 @@
 
 
 
-                <ul id="sideBarMenu" class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="true" data-slide-speed="200"
-                     [ngClass]="{'page-sidebar-menu-closed': settings.layout.pageSidebarClosed}">
+                <ul id="sideBarMenu" class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="true" data-slide-speed="200">
+                     <!-- [ngClass]="{'page-sidebar-menu-closed': settings.layout.pageSidebarClosed}"> -->
                     <!-- DOC: To remove the search box from the sidebar you just need to completely remove the below "sidebar-search-wrapper" LI element -->
                     <li class="sidebar-search-wrapper">
                         <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
@@ -424,7 +424,7 @@
                             </div>
                           </div>
                         </div>
-                          <div class="panel panel-default" *ngIf="openItemsArray.length > 0">
+                          <div class="panel panel-default" *ngIf="openItemsArray && openItemsArray.length > 0">
                             <div class="panel-heading" role="tab" id="headingFour">
 
                                     <li class="nav-item side_Menu">
@@ -434,7 +434,7 @@
                                         </li>
                                 </div>
                           <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFour">
-                            <div>
+                            <div *ngIf="openItemsArray && openItemsArray.length > 0">
                                 <li *ngFor="let openItem of openItemsArray" class="side_Menu">
                                     <a (click)="updateDocumentTitle(openItem);navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
                                         <span class="left-menu-icon">
@@ -612,7 +612,7 @@
                 <div class="container-fluid">
                     <div class="row">
                         <div class="col-md-6" *ngIf="!isGtMenu">
-                            <h2> {{megaMenuItem.megaMenu.heading}} </h2>
+                            <h2> {{megaMenuItem?.megaMenu?.heading}} </h2>
                         </div>
                         <div class="col-md-4" *ngIf="isGtMenu">
                             <h2> {{megaMenuItem.megaMenu.heading}} </h2>
@@ -645,7 +645,7 @@
                             <!-- <label>{{vari[0].SELECTED_TOOL_TYPE}}</label>
                             <select [(ngModel)]="selectedStockRoom" class="form-control" ng-options="option as (vari[0].GT_TYPE + ' - '+ option.gtype + '; ' +vari[0].STOCK_ROOM + ' - '+ option.stockRoom) for option in gtStockRoomList track by option.gtsnGroup" ng-change="loadMenuItemAccessByStockRoom()"></select> -->
                     </div>
-                    <div class="row">
+                    <div class="row" *ngIf="megaMenuItem && megaMenuItem.megaMenu">
                         <div class="col-md-3" style="min-height: 450px;" >
                             <ng-conatiner *ngFor="let menu of megaMenuItem.megaMenu.menuItem">
                                 <label>{{menu.menuName}}</label>
@@ -722,10 +722,10 @@
 <tip-download-file [vari]="vari[0]"></tip-download-file>
 
 <!--Sfe multiple operation clock-->
-<tip-sfe-multi-op-clock [vari]="vari[0]">  </tip-sfe-multi-op-clock>
+<tip-sfe-multi-op-clock *ngIf="vari && vari[0]" [vari]="vari[0]">  </tip-sfe-multi-op-clock>
 
 <!--Clock On/Off-->
-<tip-sfe-clock [lang]="vari[0]"></tip-sfe-clock>
+<tip-sfe-clock *ngIf="vari && vari[0]" [lang]="vari[0]"></tip-sfe-clock>
 
 <!-- Asset Type Stock Room selection -->
 <asset-type-stock-room-select [lang]="vari[0]" (onOkClicked)="assetTypeStockRoomSelectGridClickOK($event, $event)"></asset-type-stock-room-select>
