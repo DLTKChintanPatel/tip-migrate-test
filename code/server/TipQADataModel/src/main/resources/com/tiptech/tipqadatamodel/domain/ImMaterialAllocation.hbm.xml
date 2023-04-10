@@ -91,6 +91,16 @@
             <comment>Expiration date for shelf wip life</comment>
         </column>
         </property>
+        <property name="commentMtsn" type="long">
+            <column name="COMMENT_MTSN" precision="10" scale="0">
+            <comment>A numerical field which is used to point to the Comments memo.</comment>
+            </column>
+        </property>
+        <property name="attachmentGrp" type="java.lang.Long">
+            <column name="ATTACHMENT_GRP" precision="10" scale="0">
+            <comment>A numeric value used to reference the attachment information.</comment>
+            </column>
+        </property>
 
     </class>
 
