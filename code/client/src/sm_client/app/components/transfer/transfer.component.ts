@@ -14,7 +14,7 @@ import { CaAppr } from '../../common/dataservice/domain/caAppr.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { UIRouter } from '@uirouter/core';
-import { isNullOrUndefined } from '../../utils/objectUtils';
+import { isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import { getSFEMenuList } from '../../app.component';
 import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
 import { ChIdentification } from '../../common/dataservice/domain/chIdentification.model';
@@ -411,7 +411,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 }
             }
 
-            if (this.userData.menuAccessMap.IPfrmIpInspect4 && !this.objectIsEmpty(this.userData.userParameters) && !this.userData.userParameters.urlParams) {
+            if (this.userData.menuAccessMap.IPfrmIpInspect4 && !objectIsEmpty(this.userData.userParameters) && !this.userData.userParameters.urlParams) {
                 this.uiRouter.stateService.go("app.ipinspect.ipinspectlist", {}, { "inherit": false });
                 return;
             }

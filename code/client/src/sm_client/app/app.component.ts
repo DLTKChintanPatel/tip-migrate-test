@@ -13,7 +13,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from './components/t
 import { UIRouter } from '@uirouter/core';
 import { AppDomain } from './app.domain';
 import { hideModal, showModal } from './utils/htmlComponentUtils';
-import { isNullOrEmpty, isNullOrUndefined } from './utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from './utils/objectUtils';
 import { TipSfeClockComponent } from './components/common/tipSfeClockAngular/tipSfeClock.component';
 import { AssetTypeStockRoomSelectComponent } from './components/common/findFormAngular/assetTypeStockRoomSelect/assetTypeStockRoomSelect.component';
 import { LazyLoadedChildHelper } from './sharedTools/LazyLoadedChildHelper';
@@ -99,7 +99,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     clickedItemIconUri: any;
     isGtMenu: boolean;
     megaMenuName: {};
-    openItemsArray: any;
+    openItemsArray: any = [];
     buHomeScreenComment: string;
     defaultOperationCode: any;
     openedModules: any;
@@ -6232,7 +6232,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         // $log.info( "userCanViewPage: ", menuItem );
         return (this.userData &&
             this.userData.menuAccessMap &&
-            (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) &&
+            (!objectIsEmpty(this.userData.menuAccessMap[menuItem]) &&
                 this.userData.menuAccessMap[menuItem].accessType != 'N'));
     }
 
@@ -6286,11 +6286,11 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     userCanViewPageForGt(menuItem) {
         // $log.info( "userCanViewPage: ", menuItem );
-        return (!this.objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem]) && this.userData.gtData.gtAccessMap[menuItem].accessType != 'N');
+        return (!objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem]) && this.userData.gtData.gtAccessMap[menuItem].accessType != 'N');
     }
 
     userCanEditPageForGt(menuItem) {
-        return (!this.objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem])
+        return (!objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem])
             && this.userData.gtData.gtAccessMap[menuItem].accessType == 'E');
     }
 
