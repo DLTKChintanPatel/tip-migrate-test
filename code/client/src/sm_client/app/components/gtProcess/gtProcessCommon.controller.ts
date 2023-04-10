@@ -10,7 +10,7 @@ import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import BaseComponentController from '../baseComponent.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../common/enums-angular';
 import { GtProcessService } from './gtProcess.service';
-import { getGridInstance, GridComponent, gridGetSelectedRowsDataAll } from '../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { SaveUpdateGtProcessRequestDTO } from '../../common/dataservice/dto/saveUpdateGtProcessRequestDTO.model';
 import { GtProcessRequestDTO } from '../../common/dataservice/dto/gtProcessRequestDTO.model';
 import { GtPreventMaintenanceRequestDTO } from '../../common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
@@ -31,6 +31,7 @@ import { Subscription } from 'rxjs';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
 import { GtProcessReportRequestDTO } from '../../common/dataservice/dto/gtProcessReportRequestDTO.model';
+import dxDataGrid from 'devextreme/ui/data_grid';
 
  
 type PmType = {
@@ -69,6 +70,7 @@ export class GtProcessCommonController extends BaseComponentController {
     procedureCodeGridGenericName: string;
     procedureCodeGridGridHelper: GridHelper;
     gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    procedureListGridComponent: GridComponent;
  
     constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService,public gtProcessService: GtProcessService,gtProcessDomain : GtProcessDomain,public notificationService: NotificationService) {
         super(name, angularDataService, uiRouter, null, tipSharedService);
@@ -192,7 +194,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 this.procedureCodeList = this.allPreventMaintenanceData.filter(item => item.pmStatus == 'N');
                 this.enableDisablePmType();
             });
-            showModal('#initCalModal');
+            showModal('#initPmModal');
         }
     }
 
@@ -232,8 +234,9 @@ export class GtProcessCommonController extends BaseComponentController {
                 return;
             }
         } else {
-            hideModal('#initCalModal');
-            params.processInit.prevMaintenanceList = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
+            hideModal('#initPmModal');
+            let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
+            params.processInit.prevMaintenanceList = dataGrid ? dataGrid.getSelectedRowsData() : [];
             for (let i = 0; i < this.pmTypeList.length; i++) {
                 params.processInit[this.pmTypeList[i].id] = this.pmTypeList[i].selected;
             }
@@ -367,7 +370,7 @@ export class GtProcessCommonController extends BaseComponentController {
             hasCheckedPmType = hasCheckedPmType || pmType.selected;
         });
         this.enableInitOk = hasCheckedPmType;
-        let dataGrid = getGridInstance(this.procedureCodeGridContainer);
+        let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
         if (dataGrid) {
             dataGrid.selectRows([selectedRowsInInitModal], false);
         }
@@ -556,7 +559,7 @@ export class GtProcessCommonController extends BaseComponentController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            let dataGrid = getGridInstance(self.gtPreviewCritGridContainer);
+            let dataGrid: dxDataGrid = e.component;
             let selectedRows = dataGrid.getSelectedRowsData();
             if (!selectedRows || selectedRows.length == 0) {
                 dataGrid.selectRows(self.domain.gtPreviewCriteria[0], false);

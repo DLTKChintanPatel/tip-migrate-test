@@ -33,7 +33,7 @@ export class InterceptorService implements HttpInterceptor {
         let excludedURL = this.ExcludeURLList.filter(element => {
             return request.url.includes(element);
         });
-
+        excludedURL = ["a"];
        const modifiedHeader = this.getUpdatedHeaders(request.headers);
        const modifiedReq = this.getUpdatedBodyAndHeader(request, modifiedHeader, excludedURL);
 
