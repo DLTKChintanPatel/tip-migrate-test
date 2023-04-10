@@ -253,6 +253,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     e.component.selectRowsByIndexes([0]);
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                    this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
                     this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
                 } else {
                     e.component.selectRows([this.domain.currentSelectedRecord], false);
@@ -278,6 +279,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             this.domain.multipleSelectedRecords = e.selectedRowsData;
             this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
+            this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
             this.selectedGtMasters = e.selectedRowsData;
         };
         gridConfig.onRowClick = (e) => {
@@ -288,6 +290,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     this.navToListTab();
                 } else {
                     this.domain.currentSelectedRecord = e.data;
+                    this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
                     this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
                     this.updateGridRow();
                 }
@@ -352,6 +355,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.headerToolNum = "";
                     this.routingListGridData = this.domain.originalGridData;
                     this.domain.mapSource = new DataSource({
                         "store":    this.domain.originalGridData,

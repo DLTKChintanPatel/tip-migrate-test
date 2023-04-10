@@ -2140,6 +2140,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 }
                 this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
             }
+            this.domain.headerToolNum = this.domain.gtMaster?.toolNum;
             this.domain.gtMaster.gtype = this.userData.gtData.gtype;
             this.domain.gtMaster.stockRoom = this.userData.gtData.stockRoom;
             this.domain.gtMaster.toolNumCost = 0;
