@@ -1218,7 +1218,9 @@ public class NonconformanceController {
         try {
               //njp: removed validation since it was not valid for this service
             if (request != null) {
-                response = nonconformanceService.validateAssignToData(request.getLoginId(), request.getSupplier(), request.getSiteCode());
+                response = nonconformanceService.validateAssignToData(request.getLoginId(),
+                        request.getSupplier() != null ? request.getSupplier() : "",
+                        request.getSiteCode() != null ? request.getSiteCode() : "");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
