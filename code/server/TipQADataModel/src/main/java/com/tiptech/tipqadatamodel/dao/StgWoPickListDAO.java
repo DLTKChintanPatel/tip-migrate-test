@@ -288,7 +288,7 @@ public class StgWoPickListDAO {
     }
 
 
-    public Boolean saveGWoPickList(GWorkOrdersPickList gWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
+    public Boolean saveGWoPickList(GWorkOrdersPickList gWoPickList, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
 
@@ -297,12 +297,8 @@ public class StgWoPickListDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            if (isNewRecord) {
-                session.save(gWoPickList);
-            }
-            else{
-                session.update(gWoPickList);
-            }
+            session.saveOrUpdate(gWoPickList);
+
 
             tx.commit();
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
