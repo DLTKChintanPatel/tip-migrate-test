@@ -287,6 +287,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     serialsAlreadyAssigned: boolean = false;
     hasDependency: boolean = true;
     workOrder: GWorkOrders = null;
+    associatedWorkOrders: string[];
     workOrderSerials: SerialNumberObjectType[] = [];
     ncIsOnHold: boolean = false;
     isPoValid: boolean = true;
@@ -5438,6 +5439,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openWorkOrderFindForm(): void {
         this.addingAssociatedWO = false;
+        this.associatedWorkOrders = [];
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
@@ -6332,7 +6334,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         return (this.assocWoCount > 0 && this.assocWoIndex < (this.assocWoCount - 1));
     }
 
+    getAssociatedWorkOrders():string[] {
+        let ascteWO = [];
+        for (let data of this.associatedWoListGridData){
+            ascteWO.push(data.workOrder);
+        }
+        return ascteWO;
+    }
+
     addAssocWO() {
+        this.addingAssociatedWO = true;
+        this.associatedWorkOrders = this.getAssociatedWorkOrders();
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm(false, false, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn);
         });
