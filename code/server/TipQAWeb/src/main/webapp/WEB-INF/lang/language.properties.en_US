@@ -9104,7 +9104,6 @@ SEND_EMAIL_WITH_CH_REASSIGNMENT=Send Email with CH Reassignment
 SEND_EMAIL_WITH_DM_REASSIGNMENT=Send Email with DM Reassignment
 SEND_EMAIL_WITH_NC_REASSIGNMENT=Send Email with NC Reassignment
 SEND_EMAIL_WITH_SPR_REASSIGNMENT=Send Email with SPR Reassignment
-SEND_ESCALATION_TO_LOCATION_CODE_CONTRACTS=Send Escalation To Location Code Contracts
 SEND_EXPIRATION_NOTIFICATION_TO=Send Expiration Notification To
 SEND_IP_TI_RULES_VIOLATION_EMAIL=Send IP - T/I Rules Violation Email
 SEND_MATERIAL_LOT_TRANSACTIONS_TO_ORACLE=Send Material Lot Transactions to Oracle
@@ -11620,3 +11619,4 @@ INVALID_REASSIGNMENT=The Login ID selected is not associated to the record's Sup
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 APPROVAL_GRP_RELATED_RELATED_TO_DIFF_SUPPLIER_AND_SITECODE=The Approval Group Selected is related to a different Supplier and does contain a Supplier relation for the currently selected Record's Supplier value
+SEND_ESCALATION_TO_LOCATION_CODE_CONTACTS=Send Escalation To Location Code Contacts
