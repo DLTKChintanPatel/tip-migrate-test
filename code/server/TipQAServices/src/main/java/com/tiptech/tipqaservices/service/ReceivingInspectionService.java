@@ -6856,6 +6856,10 @@ public class ReceivingInspectionService {
             riRecord.setQtyRejected(BigDecimal.ZERO);
             riRecord.setQtyScrap(BigDecimal.ZERO);
             riRecord.setQtyStocked(BigDecimal.ZERO);
+            if (!StringHelper.isNullorEmpty(req.getReversalComment())) {
+                long mtsn = memoService.saveMemo("RI", req.getBusinessUnit(), req.getReversalComment(), Long.valueOf(0));
+                riRecord.setReversalCommentMtsn(mtsn);
+            }
             receivingDAO.saveRiRecord(session, riRecord);
 
         } else {
