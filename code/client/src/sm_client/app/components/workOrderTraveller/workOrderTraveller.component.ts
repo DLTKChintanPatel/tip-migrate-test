@@ -220,10 +220,10 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
         params.workOrder = this.record.workOrder ? this.record.workOrder : "";
         params.businessUnit = this.userData.businessUnit;
         params.partNumber = this.record.partNumber ? this.record.partNumber : "";
-        params.schCompleteDateTo = this.record.schCompleteDateTo ? this.record.schCompleteDateTo : "";
+        params.schCompleteDateTo = this.record.schCompleteDateTo ? this.record.schCompleteDateTo : null;
         params.partRevision = this.record.partRevision ? this.record.partRevision : "";
         params.project = this.record.project ? this.record.project : "";
-        params.jobDate = this.record.jobDate ? this.record.jobDate : "";
+        params.jobDate = this.record.jobDate ? this.record.jobDate : null;
         params.printOneReportForEachSerial = this.record.printOneReportForEachSerial ? this.record.printOneReportForEachSerial : false;
         params.workCenter = this.record.workCenter ? this.record.workCenter : "";
         params.serialNmber = this.record.serialNmber ? this.record.serialNmber : "";
