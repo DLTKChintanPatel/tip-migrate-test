@@ -3319,7 +3319,7 @@ public class NotificationTemplateService {
                     (customerNumber == null ? "N/A" : customerNumber));
         }
         text = text.replace(generateKeyForFields(forSubject, "LOCATION_CODE"),
-                record.getLocationCode() != null ? "N/A" : record.getLocationCode() );
+                record.getLocationCode() != null ? record.getLocationCode() :  "N/A");
 
         return text;
     }
