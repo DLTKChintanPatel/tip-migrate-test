@@ -690,7 +690,7 @@
             <div class="modal-header">
                 <span>
                     <label class="wrap-lablel" style="width:80px;" attr.title="{{vari?.[0]?.BUSINESS_UNIT_INFO}}">{{vari?.[0]?.BUSINESS_UNIT_INFO}}</label>
-                    <img [hidden]="userData.businessUnitObj.reportHeaderImage == null || domain.currentBuRecord.businessUnitObj == '' " class="img-responsive center-block" [src]="getImageHeader()" id="bu-header-image" style="max-height:100px;"/>
+                    <img [hidden]="userData?.businessUnitObj?.reportHeaderImage == null || domain.currentBuRecord?.businessUnitObj == '' " class="img-responsive center-block" [src]="getImageHeader()" id="bu-header-image" style="max-height:100px;"/>
                 </span>
             </div>
             <div class="modal-body" style="height: calc(100% - 220px);">
