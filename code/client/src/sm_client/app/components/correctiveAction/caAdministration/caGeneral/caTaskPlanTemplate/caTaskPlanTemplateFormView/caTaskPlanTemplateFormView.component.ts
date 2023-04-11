@@ -293,6 +293,9 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
+            if (!e.row) {
+                return;
+            }
             e.editorOptions.onValueChanged = (args) => {
                 if (e.dataField == "correctCode") {
                     e.row.data.correctCode = args.value;
