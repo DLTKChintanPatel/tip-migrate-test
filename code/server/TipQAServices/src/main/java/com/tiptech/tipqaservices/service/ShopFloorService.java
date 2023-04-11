@@ -775,6 +775,7 @@ public class ShopFloorService {
                 List<WorkOrderOperationsResponseDTO> filteredList = getFilteredSfeWorkOrderOperationForDashboardQuery(stepSnSet, operationListByWoTemp);
                 if (!isNull(filteredList)) {
                     operationListByWo.addAll(filteredList);
+                    stepSnSet.removeIf(s -> filteredList.stream().anyMatch(o -> s == o.getStepSn()));
                 }
             } else {
                 operationListByWo.addAll(operationListByWoTemp);
@@ -793,7 +794,11 @@ public class ShopFloorService {
                 List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
                 operationData.setAssociatedToGroup(groupInfo != null && groupInfo.size() > 0);
                 BeanUtils.copyProperties(workOrderData, woListDto);
-                BeanUtils.copyProperties(operationData, woListDto);
+                // Prevent Work Order Plan Number information from getting overridden by Step Order information
+                String[] ignoreProperties = {"planNumber", "planRevision"};
+                BeanUtils.copyProperties(operationData, woListDto, ignoreProperties);
+                woListDto.setStepOrderPlanNumber(operationData.getPlanNumber());
+                woListDto.setStepOrderPlanRevision(operationData.getPlanRevision());
                 newResponse.add(woListDto);
                 if(groupInfo != null && groupInfo.size() > 0)  {
                     for(SfeWorkOrderGroups group : groupInfo) {
@@ -1851,8 +1856,13 @@ public class ShopFloorService {
                     : shopFloorDAO.getSpecificInstructionsInstRel(transHist.get( 0 ), req.getBusinessUnit() , isNull(gWorkOrders) ? req.getPlanNumber() : null, isNull(gWorkOrders) ? req.getPlanRevision() : null);
         }
         String reqWorkOrder = req.getWorkOrder();
+        boolean checkChangeEventNumber = (!isNull(gWorkOrders)) && req.isCheckChangeEventNumber() && req.getChangeEventNumber() != null;
+        GWorkOrderOperationSteps opStep = new GWorkOrderOperationSteps();
         if(instructions.isEmpty()) {
-            boolean checkChangeEventNumber = (!isNull(gWorkOrders)) && req.isCheckChangeEventNumber() && req.getChangeEventNumber() != null;
+            opStep = workOrderDAO.getGWorkOrderOperationStep(req.getWorkOrder(), req.getOperationCode(),
+                    String.valueOf(req.getStepOrder()), String.valueOf(req.getSubStepOrder()),req.getBusinessUnit(), "");
+        }
+        if(instructions.isEmpty()  && (checkChangeEventNumber || req.isIgnoreTransHistRelation() || (!isNull(opStep) && "W".equals(opStep.getOperationStatus())))) {
             if(checkChangeEventNumber) {
                 req.setWorkOrder(snSetup.getSubstWorkOrder()); // to handle work order's change event separately, will reset again after the block
             }
@@ -2527,7 +2537,7 @@ public class ShopFloorService {
             // need to save transaction to lock data segments and instructions
             req.getWorkOrderOperationStep().setDateCodeQuantity(0L);
             saveSnTransHistRecordForWo(new SnTransHist(), req, "", null, null);
-            updateSnTransToSpecificInstructionRelation(req, null);
+            updateSnTransToSpecificInstructionRelation(req, true, null);
         }
         return success;
     }
@@ -2788,6 +2798,7 @@ public class ShopFloorService {
         String nextOp = "";
         long nextStepOrder = 0L;
         long nextStepOrderSub = 0L;
+        long mfgPercentageCmplt = 0L;
 
         if ( assignStep != null ) {
             op = assignStep.getOperationCode();
@@ -2797,6 +2808,7 @@ public class ShopFloorService {
             opRev = assignStep.getOpcodeRevision();
             stepOrder = assignStep.getStepOrder();
             stepOrderSub = assignStep.getStepOrderSub();
+            mfgPercentageCmplt = assignStep.getMfgPercentageCmplt();
         } else if (!isNullorEmpty(assignName)){
             GOperation operation = operationDAO.getOperation(assignName, buList);
             if (!isNull(operation)) {
@@ -2864,6 +2876,7 @@ public class ShopFloorService {
             snTransHist.setPartRev( transCurr.getPartRevision() );
             snTransHist.setRetestInsp( transCurr.getReworkStep() );
             snTransHist.setDefectPopupSn(0L);
+            snTransHist.setMfgPercentageCmplt(mfgPercentageCmplt);
             snProcDAO.saveSnTransHist( snTransHist, session );
 
             if ( "T".equals( busUnit.getActivateOutSnAssignments()) ) {
@@ -4100,7 +4113,7 @@ public class ShopFloorService {
 
                     startTime = LocalDateTime.now();
                     logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
-                    this.updateSnTransToSpecificInstructionRelation(request, gWorkOrder, userInfoBuList, true, session);
+                    this.updateSnTransToSpecificInstructionRelation(request, gWorkOrder, userInfoBuList, true, false, session);
                     logger.debug("QARBON end updateSnTransToSpecificInstructionRelation");
                     endTime = LocalDateTime.now();
                     logger.error("updateSnTransToSpecificInstructionRelation takes " + ChronoUnit.MILLIS.between(startTime, endTime));
@@ -4163,6 +4176,7 @@ public class ShopFloorService {
             }
             SnTransHistParamsFromSfeDTO sfeParams = new SnTransHistParamsFromSfeDTO(batchNumber,
                     groupNoteMtsn, groupNoteAttachGrp);
+            sfeParams.setMfgPercentageCmplt(request.getWorkOrderOperationStep().getMfgPercentageCmplt());
             SnTransSnDTO transactionRecord = session != null ?
                     snProcDAO.saveSnTransCurrWithBatch(session, snTransCurrRecord, null, sfeParams)
                     : snProcDAO.saveSnTransCurrWithBatch(snTransCurrRecord, null, sfeParams);
@@ -4402,7 +4416,9 @@ public class ShopFloorService {
                                     updateToolUsageForAssetNumber(request, session);
                                     //Update Batch record
                                     logger.error("TCS-2246: Batch number: " + batchRecord.getBatchNumber() + ", snsn: " + batchRecord.getSnsn() + ", Batch quantity: " + batchRecord.getQuantity());
-                                    batchRecord.setStatus("C");
+                                    if (request.getCompletionQty() > 0) {
+                                        batchRecord.setStatus("C");
+                                    }
                                     batchRecord.setWhoModified(userInfo.getLoginId());
                                     batchRecord.setDateModified(now);
                                     batchRecord.setRevision(batchRecord.getRevision() + 1);
@@ -4427,7 +4443,7 @@ public class ShopFloorService {
 
                 if (!isStepReversedEarlier) {
                     logger.debug("QARBON start updateSnTransToSpecificInstructionRelation");
-                    this.updateSnTransToSpecificInstructionRelation(request, gWorkOrder, userInfoBuList, true, session);
+                    this.updateSnTransToSpecificInstructionRelation(request, gWorkOrder, userInfoBuList, true, false, session);
                     logger.debug("QARBON end updateSnTransToSpecificInstructionRelation");
                 }
 
@@ -4773,6 +4789,7 @@ public class ShopFloorService {
         snTransHistRecord.setConcatenatedUid(request.getWorkOrderOperationStep().getConcatenatedUID());
         snTransHistRecord.setCustomPopRevision(new Long(0));
         snTransHistRecord.setDateCode(request.getWorkOrderOperationStep().getDateCode());
+        snTransHistRecord.setMfgPercentageCmplt(request.getWorkOrderOperationStep().getMfgPercentageCmplt());
         if(!request.isSerializedWorkOrder()){
             snTransHistRecord.setDateCodeQuantity(request.getWorkOrderOperationStep().getDateCodeQuantity());
         }
@@ -4870,18 +4887,18 @@ public class ShopFloorService {
         }
     }
 
-    private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request, Session session) throws Exception {
+    private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request, boolean ignoreTransHistRelation, Session session) throws Exception {
         List<String> buList = session != null
                 ? businessUnitService.getBusinessUnitList(session, userInfo.getBusinessUnit() )
                 : businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
         GWorkOrders gWorkOrders = session != null ?
                 workOrderDAO.getGWorkOrder(session, request.getWorkOrderOperationStep().getWorkOrder(), buList)
                 : workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), buList);
-        updateSnTransToSpecificInstructionRelation(request, gWorkOrders, buList, false, session);
+        updateSnTransToSpecificInstructionRelation(request, gWorkOrders, buList, false, ignoreTransHistRelation, session);
     }
-    
-    private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request, GWorkOrders gWorkOrders, List<String> buList, 
-                                                            boolean isBeforeOperationCompletion, Session session) throws Exception {
+
+    private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request, GWorkOrders gWorkOrders, List<String> buList,
+                                                            boolean isBeforeOperationCompletion, boolean ignoreSnTransHistRelation, Session session) throws Exception {
         SFEInstructionDataRequestDTO specInstReqest = new SFEInstructionDataRequestDTO(request.getCurrentWoOperationStep().getOperationCode(), request.getWorkOrderOperationStep().getPartNumber(), request.getWorkOrderOperationStep().getPartRevision(), request.getWorkOrderOperationStep().getWorkOrder(), request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub(), request.getCurrentWoOperationStep().getBusinessUnit());
         //Get SnTransHist records
         specInstReqest.setBusinessUnit(request.getCurrentWoOperationStep().getBusinessUnit());
@@ -4904,7 +4921,7 @@ public class ShopFloorService {
         specInstReqest.setPlanRevision(currentStep.getPlanRevision());
         specInstReqest.setIsFromSFEInstruction(true);
         specInstReqest.setCheckChangeEventNumber(false);
-        specInstReqest.setIgnoreTransHistRelation(true);
+        specInstReqest.setIgnoreTransHistRelation(ignoreSnTransHistRelation);
         specInstReqest.setChangeEventNumber(gWorkOrders.getChangeEventNum());
         specInstReqest.setOpcodeRevision(currentStep.getOpcodeRevision());
         specInstReqest.setGOperationHistPk(currentStep.getGOperationHistPk());
@@ -7199,6 +7216,7 @@ public class ShopFloorService {
                                 batchDto.setReworkStep(operationStep.getReworkStep());
                                 batchDto.setStepOrderAttachmentGrp(operationStep.getStepOrderAttachmentGrp());
                                 batchDto.setGOperationHistPk(operationData.getGOperationHistPk());
+                                batchDto.setOpCodeBusinessUnit(operationData.getBusinessUnit());
                             }
                             List<String> businessUnitList = new ArrayList<>();
                             businessUnitList.add(record.getBusinessUnit());

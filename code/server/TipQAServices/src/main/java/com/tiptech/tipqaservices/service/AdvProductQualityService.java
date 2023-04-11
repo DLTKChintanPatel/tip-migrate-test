@@ -989,7 +989,7 @@ public class AdvProductQualityService extends BaseDAO {
                     setEscalationFields(typeHist, apqRecord);
                 }
                 advProductQualityDAO.updateApqRecord(session, apqRecord);
-                updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), nextStatus,
+                updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), userInfo.getLoginId(), nextStatus,
                         currentStatus, req.getReassignCommentText(), req.getReassignCommentAttachmentGrp());
                 session.flush();
                 notificationTemplateService.sendApqSubscriptionEmailsWhileProcessing(apqRecord, "", nextStatus, emailSentToLogins);
@@ -1157,7 +1157,7 @@ public class AdvProductQualityService extends BaseDAO {
                 populateReassignFieldsAndSendEmail(apqRecord, typeHist, req.getNewApqWhoResp(), req.getCcLoginId(),
                         req.getReassignCommentText(), true, false, apqApprList);
                 advProductQualityDAO.updateApqRecord(session, apqRecord);
-                updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), apqRecord.getApqStatus(),
+                updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), userInfo.getLoginId(), apqRecord.getApqStatus(),
                         apqRecord.getApqStatus(), req.getReassignCommentText(), 0L);
                 session.flush();
 
@@ -1203,7 +1203,7 @@ public class AdvProductQualityService extends BaseDAO {
                 clearProcessDateUntilStatus(apqRecord, newStatus);
 
         advProductQualityDAO.updateApqRecord(session, apqRecord);
-        updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), apqRecord.getApqWhoResp(), newStatus,
+        updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), userInfo.getLoginId(), newStatus,
                 currentStatus, req.getComments(), 0L);
 
         session.flush();

@@ -102,8 +102,6 @@ public final class PropertyUtil {
             FileInputStream fileInput1 = null;
             JasperReportsContext jasperReportsContext = DefaultJasperReportsContext.getInstance();
             JRPropertiesUtil jrPropertiesUtil = JRPropertiesUtil.getInstance(jasperReportsContext);
-            jrPropertiesUtil.setProperty("net.sf.jasperreports.awt.ignore.missing.font", "true");
-            jrPropertiesUtil.setProperty("net.sf.jasperreports.default.font.name", "Unifont");
             if (systemPropFileToLoad1.isFile() && systemPropFileToLoad1.exists() && systemPropFileToLoad1.canRead()) {
                 fileInput1 = new FileInputStream(systemPropFileToLoad1);
                 systemProperties = new Properties();
@@ -115,6 +113,12 @@ public final class PropertyUtil {
                 Iterator sysPropIter = systemProperties.entrySet().iterator();
                 while (sysPropIter.hasNext()) {
                     Map.Entry<String, String> pair = (Map.Entry<String, String>) sysPropIter.next();
+                    if (pair != null && pair.getKey() != null && pair.getKey().trim().startsWith("JR_PROPERTY_")) {
+                        String key = pair.getKey().substring("JR_PROPERTY_".length()).trim();
+                        if (pair.getValue() != null) {
+                            jrPropertiesUtil.setProperty(key, pair.getValue().trim());
+                        }
+                    }
                     System.setProperty(pair.getKey(), pair.getValue());
                 }
                 /** Setting the system properties -- ends */

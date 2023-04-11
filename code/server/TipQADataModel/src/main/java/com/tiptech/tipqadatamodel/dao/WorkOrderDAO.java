@@ -2941,8 +2941,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("  GWOPS.WHO_MODIFIED_STEP, GP.OPERATION_DESC, GWOPS.CHANGE_EVENT_NUM, GWOPS.G_WORK_ORDER_OPER_STEPS_PK, G_WORK_ORDERS.ORDER_QTY, \n");
         sb.append("  GWOPS.STEP_SN \n");
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS GWOPS \n");
-        sb.append("INNER JOIN G_OPERATION GP ON GP.OPERATION_CODE = GWOPS.OPERATION_CODE AND GP.BUSINESS_UNIT IN (:buList) \n");
-        sb.append("LEFT JOIN G_OPERATION_EXT ON (GP.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (GP.REVISION = G_OPERATION_EXT.REVISION) \n");
+        sb.append("LEFT JOIN G_OPERATION_HIST GP ON GP.G_OPERATION_HIST_PK = GWOPS.G_OPERATION_HIST_PK\n");
         sb.append("INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = GWOPS.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT = GWOPS.BUSINESS_UNIT \n");
         sb.append("WHERE GWOPS.WORK_ORDER = :workOrder \n");
         sb.append("AND GWOPS.BUSINESS_UNIT = :businessUnit \n");
@@ -2967,11 +2966,10 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
-        query.setParameterList("buList", buList);
         if (!isNullorEmpty(workCenter)) {
            query.setParameter("workCenter", workCenter);
         }
-        
+
         List<Object[]> resultList = query.list();
         logger.error("TWJ-8760: query.list process completed ");
         List<WorkOrderTravelerDetailReportDTO> returnList = new ArrayList<>();

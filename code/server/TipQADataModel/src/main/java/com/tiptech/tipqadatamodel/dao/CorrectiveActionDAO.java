@@ -781,6 +781,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CA_CODE G_CA_CODE ON CALINE_CA_CO.CORRECT_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN CA_SUPREC_POP_HEADER SUPREC ON CORRECT.CASN = SUPREC.CASN AND CALINE_D.CA_LETTER = SUPREC.CA_LETTER AND SUPREC.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN G_PROJECT G_PROJECT ON CORRECT.CA_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n");
+            if (isSupplierRestricted) {
+                sql.append("LEFT JOIN CA_TYPE_HIST ON CORRECT.CA_TYPE = CA_TYPE_HIST.TYPE AND CORRECT.TYPE_REV = CA_TYPE_HIST.TYPE_REV AND CA_TYPE_HIST.BUSINESS_UNIT IN ( :buList ) \n");
+            }
             sql.append("WHERE (CORRECT.CA_TYPE IN (:caTypes)) \n");
             sql.append("AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
             if (!isNull(customer) && !customer.isEmpty()) {
@@ -812,9 +815,12 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("CORRECT", "CA_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("CORRECT", "CA_TASK_PLAN", "CASN",
                         "ASSIGN_TO", "VERIFIED_BY", "", siteCodeActivated, loginid, businessUnit));
+                sql.append(" OR (((CALINE_CA_CO.CAUSE_CODE is NULL) OR  (CALINE_CA_CO.CAUSE_CODE = '')) AND CA_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE = 'T') ");
+                sql.append(" OR (CALINE_CA_CO.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T'))");
                 sql.append(" )\n");
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
             }
-            sql.append("ORDER BY CORRECT.CASN \n");
+            sql.append(" ORDER BY CORRECT.CASN \n");
             logger.debug("getCAList: " + sql.toString());
 
             Session session = sessionFactory.getCurrentSession();

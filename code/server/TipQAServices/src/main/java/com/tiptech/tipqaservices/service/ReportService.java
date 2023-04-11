@@ -1608,7 +1608,7 @@ public class ReportService {
 
     public List<UiElemRecDTO> getCustomElementsWithoutDrawerElements( String screenName, String drawerView, String typeCode, long typeRev, String businessUnit, List<UiElemRecDTO> custRec) {
 
-        List<Long> excludeCustom = null;
+        List<Long> excludeCustom = new ArrayList<Long>();
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(screenName, typeCode, typeRev, businessUnit);
 
         if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {

@@ -75,6 +75,9 @@ public class AgingService {
 
         actionDate = Objects.isNull(transactionDate) ? dateUtils.getCurrentUTCDate() : transactionDate;
         prevActionDate = tempPrevActionDate;
+        if (Objects.isNull(prevActionDate)) {
+            prevActionDate = actionDate;
+        }
         long mtsn = 0;
         
         if (!StringHelper.isNullorEmpty(agingMemo)) {

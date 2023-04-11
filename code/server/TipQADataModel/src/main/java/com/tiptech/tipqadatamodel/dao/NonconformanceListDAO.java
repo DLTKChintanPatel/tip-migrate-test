@@ -630,6 +630,12 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("LEFT JOIN G_PROJECT G_PROJECT ON NONCONFORM.NC_PROJECT = G_PROJECT.PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buListWithParent ) \n");
             sql.append("        AND NC_TYPE_HIST.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
             sql.append("        AND NC_TYPE_HIST.BUSINESS_UNIT in ( :buList ) \n");
+            if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_D ") && isSupplierRestricted) {
+                sql.append("LEFT JOIN NCLINE_D ON NONCONFORM.NCSN = NCLINE_D.NCSN AND NCLINE_D.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+            }
+            if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_C ") && isSupplierRestricted) {
+                sql.append("LEFT JOIN NCLINE_C ON NONCONFORM.NCSN = NCLINE_C.NCSN AND NCLINE_C.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT \n");
+            }
             sql.append("WHERE NONCONFORM.BUSINESS_UNIT =  :businessUnit  \n");
             sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
             if (!isNull(customer) && !customer.isEmpty()) {
@@ -640,13 +646,20 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("NONCONFORM", "NC_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("NONCONFORM", "NC_TASK_PLAN", "NCSN",
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
+                sql.append(" OR ");
+                sql.append(getNoCauseCodeCheckSqlForNcList());
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' and NCLINE_C.CA_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T'))");
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' and NCLINE_D.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T'))");
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' and (NCLINE_D.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T')) ");
+                sql.append(" OR (NCLINE_C.CA_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T')))");
                 sql.append(" )\n");
+                sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
             }
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);
                 sql.append("\n");
             }
-            sql.append("ORDER BY NONCONFORM.NCSN");
+            sql.append(" ORDER BY NONCONFORM.NCSN");
             
             logger.debug( "getListNc: " + sql.toString() );
 
@@ -798,13 +811,26 @@ public class NonconformanceListDAO extends BaseDAO {
         return response;
 
     }
-    
+
+    public String getNoCauseCodeCheckSqlForNcList() {
+        StringBuilder sql = new StringBuilder();
+        sql.append("( ( \n");
+        sql.append("(NC_TYPE_HIST.TYPE_SR_RATE = 'T' AND NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' AND (NCLINE_C.CA_CODE is NULL OR NCLINE_C.CA_CODE = ''))\n");
+        sql.append("OR\n");
+        sql.append("(NC_TYPE_HIST.TYPE_SR_RATE = 'T' AND NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' AND (NCLINE_D.CAUSE_CODE is NULL OR NCLINE_D.CAUSE_CODE = ''))\n");
+        sql.append("OR\n");
+        sql.append("(NC_TYPE_HIST.TYPE_SR_RATE = 'F' AND (NCLINE_C.CA_CODE is NULL OR NCLINE_C.CA_CODE = '') AND (NCLINE_D.CAUSE_CODE is NULL OR NCLINE_D.CAUSE_CODE = ''))\n");
+        sql.append(")\n");
+        sql.append("AND NC_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE = 'T')\n");
+        return sql.toString();
+    }
+
     public List<NcVoidDTO> getNcVoidData(List<String> buList, QueryOptionsDTO qOptions, Map<String, Set<String>> supplierSiteCodeMap) {
         List<NcVoidDTO> result = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
-        
+
         StringBuffer sql = new StringBuffer(2048);
-        
+
         sql.append("SELECT NCSN, \n");
         sql.append("NCNUMBER,  \n");
         sql.append("NC_REV,  \n");

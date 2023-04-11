@@ -2649,7 +2649,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     String vNumber = (String) queryResult[2];
                     String siteCode = (String) queryResult[3];
 
-                    StgVendorSites vendorSites = stgVendorDAO.getVendorSite(vNumber, siteCode, vendorSiteId.toString(), agentInfo.getBusinessUnit());
+                    StgVendorSites vendorSites = stgVendorDAO.getSTGVendorSite(vNumber, siteCode, vendorSiteId.toString(), agentInfo.getBusinessUnit());
                     if(isNull(vendorSites)) {
                         continue;
                     }

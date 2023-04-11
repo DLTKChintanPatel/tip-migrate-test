@@ -14,7 +14,7 @@ goto :EOF
 set serverHash=%~1
 set clientHash=%~2
 set teamcityBuildNum=%~3
-set CostpointViewCompatibleVersion=1.2
+set CostpointViewCompatibleVersion=1.3
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DexcludedFolders="asset/**, handheldasset/**"
 
 cd TipQAWeb
@@ -58,7 +58,7 @@ call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DCostpoint
 cd ..
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\product\SQLViewUtility.jar
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\sqm_installer\sm_installation_root\SQLViewUtility.jar
-copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV12.zip ..\product\TIPQAcpupdatesV12.zip
+copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV13.zip ..\product\TIPQAcpupdatesV13.zip
 
 cd ..
 zip -r -p tipqa-help.zip tipqa-help
@@ -67,7 +67,7 @@ copy /B tipqa-help.zip .\product\tipqa-help.zip
 del .\tipqa-help.zip
 
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.16.02.02B"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.16.02.02D"
 cd ..
 REM md .\product\DBscripts
 REM xcopy /s .\database_scripts\Done .\product\DBscripts

@@ -3538,7 +3538,7 @@ public class InterfaceToTipQaDataService {
                                 stgWoPickList.getHostOrganization(), businessUnit);
                         for (GWorkOrdersPickList woPickList : gWoPickLists) {
                             woPickList.setRStatus("I");
-                            stgWoPickListDAO.saveGWoPickList(gWoPickList, false, logId, agentInfo, logs);
+                            stgWoPickListDAO.saveGWoPickList(gWoPickList, logId, agentInfo, logs);
                         }
                     } else {
                         GWorkOrdersPickList woPickList = stgWoPickListDAO.getGWoPickList(stgWoPickList.getWorkOrder(),
@@ -3546,7 +3546,7 @@ public class InterfaceToTipQaDataService {
                         if (!isNull(woPickList)) {
                             woPickList.setRStatus("I");
 
-                            stgWoPickListDAO.saveGWoPickList(gWoPickList, false, logId, agentInfo, logs);
+                            stgWoPickListDAO.saveGWoPickList(gWoPickList, logId, agentInfo, logs);
                         }
                     }
                 }
@@ -3614,7 +3614,7 @@ public class InterfaceToTipQaDataService {
                     if (countReceiverRecord == 1 && !heatCodes.isEmpty()) {
                         gWoPickList.setHeatCode(heatCodes.get(0));
                     }
-                    saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo, logs);
+                    saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, logId, agentInfo, logs);
                     BigDecimal pickLostSequenceNo = gWoPickList.getPicklistSeqNo();
                     BigDecimal increment = new BigDecimal("0.001");
                     if (countReceiverRecord > 1) {
@@ -3625,7 +3625,7 @@ public class InterfaceToTipQaDataService {
                             pickLostSequenceNo = pickLostSequenceNo.add(increment);
                             newPickList.setPicklistSeqNo(pickLostSequenceNo);
                             newPickList.setGWorkOrdersPickListPk(0L);
-                            stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo, logs);
+                            stgWoPickListDAO.saveGWoPickList(newPickList, logId, agentInfo, logs);
                         }
                     }
                 } catch (Exception ex) {
@@ -4954,7 +4954,6 @@ public class InterfaceToTipQaDataService {
 
                         try {
                             if (saveResult && newRecord && "F".equals(ASBSC)) {
-
                                 GVendorSites gVendorSites = stgVendorDAO.getGVendorSites(businessUnit,
                                         stgVendor.getVNumber(), gBusinessUnit.getDefaultSiteCode(),
                                         false);
@@ -5060,17 +5059,20 @@ public class InterfaceToTipQaDataService {
                         }
 
                         copyProperties(stgSites, vendorSites, propertiesToSkip);
-
-                        boolean noSiteCodeAvailable = false;
-                        if(isNull(siteCodeExistForSupplier.get(stgSites.getvNumber()))){
-                            siteCodeExistForSupplier.put(stgSites.getvNumber(), true);
-                            List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList(stgSites.getvNumber(), stgSites.getBusinessUnit(), "A", null, gBusinessUnit.getDefaultSiteCode());
-                            if (list.isEmpty()) {
-                                noSiteCodeAvailable = true;
+                        vendorSites.setUseForReports("T".equals(stgSites.getUseForReports()) ? "T" : "F");
+                        if ("A".equals(vendorSites.getRStatus()) &&
+                                "T".equals(vendorSites.getUseForReports())) {
+                            List<GVendorSites> gVendorSitesList = gVendorSitesDAO.getVendorSiteList(
+                                    vendorSites.getVNumber(), agentInfo.getBusinessUnit(), "A", null, null);
+                            for(GVendorSites vendorSiteFromDB : gVendorSitesList) {
+                                if("T".equals(vendorSiteFromDB.getUseForReports()) &&
+                                        (!(vendorSites.getSiteCode().equalsIgnoreCase(vendorSiteFromDB.getSiteCode())))) {
+                                    vendorSiteFromDB.setUseForReports("F");
+                                    gVendorSitesDAO.saveOrUpdateGVendorSites(vendorSiteFromDB);
+                                }
                             }
-
                         }
-                        vendorSites.setUseForReports((noSiteCodeAvailable || ("T".equals(stgSites.getUseForReports()))) ? "T" : "F");
+
                         Boolean saveResult = false;
                         try {
                             saveResult = gVendorSitesDAO.saveOrUpdateGVendorSites(vendorSites);

@@ -403,6 +403,7 @@ public final class StringHelper {
                 .replace("<p>","<br>")
                 .replace("</p>","")
                 .replaceAll("<p .*?>","<br>")
+                .replaceAll("Open Sans","Sans Serif")
                 .replaceAll(" &quot;Segoe UI&quot;,","");
     }
 

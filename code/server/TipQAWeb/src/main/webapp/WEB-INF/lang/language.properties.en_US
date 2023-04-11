@@ -9104,7 +9104,6 @@ SEND_EMAIL_WITH_CH_REASSIGNMENT=Send Email with CH Reassignment
 SEND_EMAIL_WITH_DM_REASSIGNMENT=Send Email with DM Reassignment
 SEND_EMAIL_WITH_NC_REASSIGNMENT=Send Email with NC Reassignment
 SEND_EMAIL_WITH_SPR_REASSIGNMENT=Send Email with SPR Reassignment
-SEND_ESCALATION_TO_LOCATION_CODE_CONTRACTS=Send Escalation To Location Code Contracts
 SEND_EXPIRATION_NOTIFICATION_TO=Send Expiration Notification To
 SEND_IP_TI_RULES_VIOLATION_EMAIL=Send IP - T/I Rules Violation Email
 SEND_MATERIAL_LOT_TRANSACTIONS_TO_ORACLE=Send Material Lot Transactions to Oracle
@@ -11474,9 +11473,6 @@ ZIP_CODE=Zip Code
 ZONE_A=Zone A
 ZONE_B=Zone B
 ZONE_C=Zone C
-
-
-############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 DISABLE_SFE_CLOCK_ON_PROMPT=Automatically prompt the user to clock on when selecting a Shop Floor function
 SFE_AUTO_CLOCK_DISABLED=Warning\: Disabling the parameter "Automatically prompt the user to clock on when selecting a Shop Floor function" shall leave the responsibility of collecting Shop Floor time charges to the individual users. Do you wish to continue?
 DEFAULT_TOTAL_QUANTITY_TO_ALLOCATE=Default Total Quantity to Allocate
@@ -11617,3 +11613,10 @@ SELECT_SERIAL_NUMBERS_TO_COMPLETE = Select Serial Numbers to Complete
 INSPECTION_QUANTITY_IS_GREATER_THAN_REMAINING_OPEN_QUANTITY = The Inspection Quantity (%1%) you are attempting to Transact is not available as the remaining open quantity = %2%. If you are performing a re-inspection please mark the inspection as so, correct your quantity or cancel the inspection.
 DUPLICATE_PERSONNEL_ID_EXISTS=A Duplicate Personnel Id already exists in the Database. Please re-enter.
 PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON = Please complete the nonconformance process by hitting Done button
+MFG_PERCENT_COMPLETE=Mfg. % Complete
+INVALID_REASSIGNMENT=The Login ID selected is not associated to the record's Supplier / Site Code and cannot be assigned to this user
+
+
+############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
+APPROVAL_GRP_RELATED_RELATED_TO_DIFF_SUPPLIER_AND_SITECODE=The Approval Group Selected is related to a different Supplier and does contain a Supplier relation for the currently selected Record's Supplier value
+SEND_ESCALATION_TO_LOCATION_CODE_CONTACTS=Send Escalation To Location Code Contacts

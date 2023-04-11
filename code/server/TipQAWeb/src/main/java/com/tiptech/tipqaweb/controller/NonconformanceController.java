@@ -53,87 +53,7 @@ import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListByWorkorderResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
-import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
-import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
-import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
-import com.tiptech.tipqaservices.dto.CheckModifyDTO;
-import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
-import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
-import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
-import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
-import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
-import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
-import com.tiptech.tipqaservices.dto.GDllFormsRequestDTO;
-import com.tiptech.tipqaservices.dto.GDllFormsResponseDTO;
-import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCRequestDTO;
-import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCResponseDTO;
-import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
-import com.tiptech.tipqaservices.dto.NCApprovalCommentsResponseDTO;
-import com.tiptech.tipqaservices.dto.NcActionHistoryRequestDTO;
-import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
-import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
-import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
-import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
-import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
-import com.tiptech.tipqaservices.dto.NcBaseDTO;
-import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.NcDfctCSVGenerateRequestDTO;
-import com.tiptech.tipqaservices.dto.NcHoldOrReleaseRequestDTO;
-import com.tiptech.tipqaservices.dto.NcKeyDataGetRequestDTO;
-import com.tiptech.tipqaservices.dto.NcKeyDataGetResponseDTO;
-import com.tiptech.tipqaservices.dto.NcKeyDataUpdateListRequestDTO;
-import com.tiptech.tipqaservices.dto.NcLetterAndLineRequestDTO;
-import com.tiptech.tipqaservices.dto.NcLetterRequestDTO;
-import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
-import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
-import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
-import com.tiptech.tipqaservices.dto.NcReverseRequestDTO;
-import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
-import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
-import com.tiptech.tipqaservices.dto.NcSerialDispListDTO;
-import com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO;
-import com.tiptech.tipqaservices.dto.NcSortApprovalRequestDTO;
-import com.tiptech.tipqaservices.dto.NcTypeListResponseDTO;
-import com.tiptech.tipqaservices.dto.NcTypeObjectResponseDTO;
-import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
-import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.NcTypeSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
-import com.tiptech.tipqaservices.dto.NclineCListDTO;
-import com.tiptech.tipqaservices.dto.NclineClsListDTO;
-import com.tiptech.tipqaservices.dto.NclineDListDTO;
-import com.tiptech.tipqaservices.dto.NclineListDTO;
-import com.tiptech.tipqaservices.dto.NonconformListResponseDTO;
-import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformSplitLetterResponseDTO;
-import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformSplitTraceResponseDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceLinkedMultipleCreateRequestDTO;
-import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
-import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
-import com.tiptech.tipqaservices.dto.ReassignNcResponseDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import com.tiptech.tipqaservices.dto.ResultDTO;
-import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
-import com.tiptech.tipqaservices.dto.StandardClosureRequestDTO;
-import com.tiptech.tipqaservices.dto.StandardClosureResponseDTO;
-import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
-import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
-import com.tiptech.tipqaservices.dto.ValidatePartRequestDTO;
-import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
+import com.tiptech.tipqaservices.dto.*;
 import com.tiptech.tipqaservices.service.NcPopupService;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import com.tiptech.tipqaservices.service.NonconformSplitService;
@@ -172,7 +92,7 @@ public class NonconformanceController {
 
     @Autowired
     private NcTypeService ncTypeService;
-    
+
     @Autowired
     private NonconformanceService nonconformanceService;
 
@@ -196,7 +116,7 @@ public class NonconformanceController {
 
     @Autowired
     private ValidationService validationService;
-    
+
     @Autowired
     private NcPopupService ncPopupService;
 
@@ -235,7 +155,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "nc/multicreate", method = RequestMethod.PUT)
     public @ResponseBody CreateMultiNcDTO createMultiNonconform(@RequestBody CreateMultiNcDTO aRequest) {
         CreateMultiNcDTO response = null;
@@ -391,7 +311,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/Nonconformances/Get", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO getNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
@@ -416,7 +336,7 @@ public class NonconformanceController {
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
-                if(response.isSuccess()) {        
+                if(response.isSuccess()) {
                     pushNotificationService.publish("NC"+aRequest.getNcsn()+aRequest.getBusinessUnit(), response.getLockStatus());
             }
             }
@@ -479,7 +399,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/maint/getNcTypeListForBU", method = RequestMethod.PUT)
     public @ResponseBody NcTypeListResponseDTO getNcTypeList(@RequestBody NcTypeRequestDTO request) {
         NcTypeListResponseDTO response = new NcTypeListResponseDTO();
@@ -492,7 +412,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/maint/getNcTypeLastHist", method = RequestMethod.PUT)
     public @ResponseBody NcTypeObjectResponseDTO getNcTypeLastHist(@RequestBody NcTypeRequestDTO request) {
         NcTypeObjectResponseDTO response = new NcTypeObjectResponseDTO();
@@ -505,7 +425,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/saveOrUpdateNcType", method= RequestMethod.PUT)
     public @ResponseBody NcTypeObjectResponseDTO saveOrUpdateNcType(@RequestBody NcTypeSaveRequestDTO request){
         NcTypeObjectResponseDTO response = new NcTypeObjectResponseDTO();
@@ -518,7 +438,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/deleteNcType", method= RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteNcType(@RequestBody NcTypeRequestDTO request){
         BaseDTO response = new BaseDTO();
@@ -531,7 +451,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/Nonconformances/DefectCodes", method = RequestMethod.PUT)
     public @ResponseBody
     List<DefectCodeResponseDTO> getDefectCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
@@ -645,7 +565,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody
     NcCreateAndUpdateRequestDTO createOrUpdateNc(@RequestBody NcCreateAndUpdateRequestDTO req) {
@@ -661,7 +581,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/holdOrRelease", method = RequestMethod.PUT)
     public @ResponseBody
     NcHoldOrReleaseRequestDTO holdOrReleaseNc(@RequestBody NcHoldOrReleaseRequestDTO req) {
@@ -677,7 +597,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/reverse", method = RequestMethod.PUT)
     public @ResponseBody
     NcReverseResponseDTO reverseNc(@RequestBody NcReverseRequestDTO req) {
@@ -721,7 +641,7 @@ public class NonconformanceController {
             response.setMessage(e.getMessage());
         }
         return response;
-    }   
+    }
 
     @RequestMapping(value = "/nc/validateNcWorkFlow", method = RequestMethod.PUT)
     public @ResponseBody
@@ -737,9 +657,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "/nc/checkModifyNcline", method = RequestMethod.PUT)
     public @ResponseBody
     CheckModifyDTO checkModifyNcline(@RequestBody NcLetterRequestDTO aRequest) {
@@ -756,8 +676,8 @@ public class NonconformanceController {
         }
         return response;
     }
-    
-    
+
+
     @RequestMapping(value = "/nc/checkModifyNclineC", method = RequestMethod.PUT)
     public @ResponseBody
     CheckModifyDTO checkModifyNclineC(@RequestBody NcLetterRequestDTO aRequest) {
@@ -774,7 +694,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/checkModifyNclineD", method = RequestMethod.PUT)
     public @ResponseBody
     CheckModifyDTO checkModifyNclineD(@RequestBody NcLetterAndLineRequestDTO aRequest) {
@@ -791,7 +711,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @LoggableProcessScreen
     @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
     public @ResponseBody
@@ -809,7 +729,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/getNcTypes", method = RequestMethod.PUT)
     public @ResponseBody
     NcTypeListResponseDTO getNcsTypes(@RequestBody NcTypeRequestDTO req) {
@@ -873,7 +793,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/getCauseCodesForNcType", method = RequestMethod.PUT)
     public @ResponseBody CauseCodeListResponseDTO getCauseCodesForNcType(@RequestBody SimpleCodeRequestDTO aRequest) {
         CauseCodeListResponseDTO response = null;
@@ -902,7 +822,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/getDefectCodes", method = RequestMethod.PUT)
     public @ResponseBody
     GDefectCodesListDTO getDefectCodesNc(@RequestBody SimpleCodeRequestDTO req) {
@@ -918,7 +838,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/getDefectCodesFromProcessCode", method = RequestMethod.PUT)
     public @ResponseBody
     GDefectCodesListDTO getDefectCodesFromProcessCode(@RequestBody GDefectCodeFromProcessCodeAndDefLocRequestDTO req) {
@@ -934,7 +854,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/getDefectCodeBasedOnFactoryForNc", method = RequestMethod.PUT)
     public @ResponseBody
     GDefectCodesListDTO getDefectCodeBasedOnFactoryForNc(@RequestBody GDefectCodeFromProcessCodeAndDefLocRequestDTO req) {
@@ -1094,7 +1014,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/getNcSerialMasterFromNcSerialDisp", method = RequestMethod.PUT)
     public @ResponseBody
     NcSerialMasterListResponseDTO getNcSerialMasterFromNcSerialDisp(@RequestBody NcSerialCreateDTO req) {
@@ -1142,7 +1062,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/processToNextNcState", method = RequestMethod.PUT)
     public @ResponseBody
     NcProcessToNextStatusResponseDTO processToNextNcState(@RequestBody NcProcessToNextStatusRequestDTO req) {
@@ -1206,7 +1126,7 @@ public class NonconformanceController {
         }
         return res;
     }
-    
+
     @RequestMapping(value = "/nc/saveDisposition", method = RequestMethod.PUT)
     public @ResponseBody
     NclineDListDTO saveNclineDForNc(@RequestBody NclineDListDTO req) {
@@ -1255,7 +1175,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/reassigNonconformance", method = RequestMethod.PUT)
     public @ResponseBody
     ReassignNcResponseDTO reassignNc(@RequestBody ReassignNcRequestDTO request) {
@@ -1290,15 +1210,17 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/validateAssignTo", method = RequestMethod.PUT)
     public @ResponseBody
-    validationAssignToDataResponseDTO validateAssignToDataForNc(@RequestBody NcBaseDTO request) {
+    validationAssignToDataResponseDTO validateAssignToDataForNc(@RequestBody ValidationAssignToDataRequestDTO request) {
         validationAssignToDataResponseDTO response = null;
         try {
               //njp: removed validation since it was not valid for this service
             if (request != null) {
-                response = nonconformanceService.validateAssignToData(request.getLoginId());
+                response = nonconformanceService.validateAssignToData(request.getLoginId(),
+                        request.getSupplier() != null ? request.getSupplier() : "",
+                        request.getSiteCode() != null ? request.getSiteCode() : "");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1308,7 +1230,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/getLoginidListForApprovalGroup", method = RequestMethod.PUT)
     public @ResponseBody
     ApprovalGroupResponseDTO getLoginidListForApprovalGroup(@RequestBody ApprovalGroupRequestDTO request) {
@@ -1441,7 +1363,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/ApprovalsList", method = RequestMethod.PUT)
     public @ResponseBody
     NcApprovalsListResponseDTO getNcApprovalsList(@RequestBody NcApprovalsListRequestDTO req) {
@@ -1457,7 +1379,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/createOrUpdateApproval", method = RequestMethod.PUT)
     public @ResponseBody
     NcProcessToNextStatusResponseDTO createNewNcApproval(@RequestBody NcProcessToNextStatusRequestDTO req) {
@@ -1473,7 +1395,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "nc/saveUpdateApprovalComments", method = RequestMethod.PUT)
     public @ResponseBody
     NCApprovalCommentsResponseDTO saveUpdateApprovalComments(@RequestBody NCApprovalCommentsRequestDTO req) {
@@ -1505,7 +1427,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "nc/getNextStatusAssignTo", method = RequestMethod.PUT)
     public @ResponseBody
     ApprovalGroupResponseDTO getNextStatusAssignTo(@RequestBody NcProcessToNextStatusRequestDTO req) {
@@ -1553,7 +1475,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/dailyActivityLog", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadDailyActivityReport(@RequestBody NCDailyActivityLogRequestDTO req) {
         ResponseEntity<byte[]> response = null;
@@ -1585,7 +1507,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/ncToChRelation", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadNcToChRelationReport(@RequestBody NCToCHRelationRequestDTO req) {
         ResponseEntity<byte[]> response = null;
@@ -1603,7 +1525,7 @@ public class NonconformanceController {
                 headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
+
         } catch (Exception e) {
             e.printStackTrace();
             logger.error(e.getMessage(), e);
@@ -1614,7 +1536,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/aging", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadNcAgingReport(@RequestBody NcAgingRequestDTO req) {
         ResponseEntity<byte[]> response = null;
@@ -1632,7 +1554,7 @@ public class NonconformanceController {
                 headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1642,7 +1564,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/ncWorkOrderSpecificRouter", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadNcWorkOrderSpecificRouter(@RequestBody WorkOrderSpecificRouterRequestDTO req) {
         ResponseEntity<byte[]> response = null;
@@ -1660,7 +1582,7 @@ public class NonconformanceController {
                 headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1670,7 +1592,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/pareto", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadParetoReport(@RequestBody NcParetoRequestDTO req) {
         ResponseEntity<byte[]> response = null;
@@ -1718,7 +1640,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "getPartDetail", method = RequestMethod.PUT)
     public @ResponseBody PartNumberValidationResponseDTO getPartDetails(@RequestBody ValidatePartRequestDTO req) {
         PartNumberValidationResponseDTO response = null;
@@ -1731,7 +1653,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/getNcMutipleReceivers", method = RequestMethod.PUT)
     public @ResponseBody GetNcMultipleReceiverResponseDTO getNcMutipleReceivers(@RequestBody SaveMultipleReceiverForNcRequestDTO req) {
         GetNcMultipleReceiverResponseDTO response = null;
@@ -1746,7 +1668,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/saveNcMutipleReceivers", method = RequestMethod.PUT)
     public @ResponseBody GetNcMultipleReceiverResponseDTO saveMutipleReceivers(@RequestBody SaveMultipleReceiverForNcRequestDTO req) {
         GetNcMultipleReceiverResponseDTO response = null;
@@ -1761,7 +1683,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate", method = RequestMethod.PUT)
     public @ResponseBody GetNcMultipleReceiverResponseDTO saveReceiverTracebilityToNcSerialMasterAndNcSerialCreate(@RequestBody SaveReceiverTracebilityForNcRequestDTO req) {
         GetNcMultipleReceiverResponseDTO response = null;
@@ -1776,7 +1698,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/autoAllocateReceiverTracebility", method = RequestMethod.PUT)
     public @ResponseBody GetNcMultipleReceiverResponseDTO autoAllocateReceiverTracebility(@RequestBody GetReceiverTracebilityRequestDTO req) {
         GetNcMultipleReceiverResponseDTO response = null;
@@ -1791,7 +1713,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "nc/actionHistory", method = RequestMethod.PUT)
     public @ResponseBody
     NcActionHistoryResponseDTO getNcActionHistoryList(@RequestBody NcBaseDTO req) {
@@ -1807,7 +1729,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "nc/updatePhysicalAccountability", method = RequestMethod.PUT)
     public @ResponseBody
     BaseDTO updatePhysicalAccountability(@RequestBody NcMultipleNcsnRequestDTO req) {
@@ -1838,7 +1760,7 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
 
     @RequestMapping(value = "/nc/updateAssociatedWorkOrders", method = RequestMethod.PUT)
@@ -1855,9 +1777,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "/nc/getTotalNcQtyForLinkedNC", method = RequestMethod.PUT)
     public @ResponseBody
     GetTotalNcQtyForLinkedNCResponseDTO getTotalNcQtyForLinkedNC(@RequestBody GetTotalNcQtyForLinkedNCRequestDTO req) {
@@ -1872,7 +1794,7 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
     @RequestMapping(value="/nc/getNonconformListByWorkorder", method = RequestMethod.PUT)
     public @ResponseBody NonconformListByWorkorderResponseDTO getNonconformListByWorkorder(@RequestBody NonconformListByWorkorderRequestDTO req) {
@@ -1903,9 +1825,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "/nc/getNcProcessReportTypeList", method = RequestMethod.PUT)
     public @ResponseBody NcProcessReportTypeListResponseDTO getNcProcessReportTypeList(@RequestBody BaseRequestDTO req) {
         NcProcessReportTypeListResponseDTO response = null;
@@ -1919,9 +1841,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "/nc/saveUpdateNcProcessReportType", method = RequestMethod.PUT)
     public @ResponseBody NcProcessReportTypeResponseDTO saveUpdateNcProcessReportType(@RequestBody NcProcessReportTypeRequestDTO req) {
         NcProcessReportTypeResponseDTO response = null;
@@ -1935,9 +1857,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "nc/voidNonconformance", method = RequestMethod.PUT)
     public @ResponseBody ResultDTO voidNonconformance(@RequestBody NcVoidDTO req) {
         ResultDTO response = null;
@@ -1956,9 +1878,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "/nc/getLabel", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadLabel(@ModelAttribute NcBaseDTO req) {
         ResponseEntity<byte[]> response = null;
@@ -1989,7 +1911,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/getSerialCreate", method = RequestMethod.PUT)
     public @ResponseBody NcSerialCreateListResponseDTO getSerialCreate(@RequestBody NonconformanceGetRequestDTO req) {
         NcSerialCreateListResponseDTO response = null;
@@ -2001,9 +1923,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
-    }  
-            
+        return response;
+    }
+
     @RequestMapping(value = "nc/getNcValidateDispositionCodes", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO getNcValidateDispositionCodes(@RequestBody NonconformanceGetRequestDTO req) {
         BaseDTO response = null;
@@ -2015,9 +1937,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "nc/splitTraceable", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformSplitTraceResponseDTO splitTraceable(@RequestBody NonconformSplitTraceRequestDTO req) {
@@ -2032,9 +1954,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "nc/splitLetter", method = RequestMethod.PUT)
     public @ResponseBody NonconformSplitLetterResponseDTO splitLetter(@RequestBody NonconformSplitLetterRequestDTO req) {
         NonconformSplitLetterResponseDTO response = null;
@@ -2049,7 +1971,7 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
 
     @RequestMapping(value = "nc/getNcPopup67Data", method = RequestMethod.PUT)
@@ -2096,9 +2018,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "nc/saveUpdateNcPopup75DetailData", method = RequestMethod.PUT)
     public @ResponseBody NcPopup75DetailDataSaveResponseDTO saveUpdateNcPopup75DetailData(@RequestBody NcPopup75DetailDataSaveRequestDTO req) {
         NcPopup75DetailDataSaveResponseDTO response = null;
@@ -2112,9 +2034,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "nc/getPopupListData", method = RequestMethod.PUT)
     public @ResponseBody GDllFormsResponseDTO getPopupListData(@RequestBody GDllFormsRequestDTO req) {
         GDllFormsResponseDTO response = null;
@@ -2128,9 +2050,9 @@ public class NonconformanceController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "/nc/performSplitTraceability", method = RequestMethod.PUT)
     public @ResponseBody
     BaseDTO performSplitTraceability(@RequestBody UpdateTraceSplitRequestDTO req) {
@@ -2146,7 +2068,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
         @RequestMapping(value = "/nc/updateNcTraceQty", method = RequestMethod.PUT)
     public @ResponseBody
     BaseDTO updateNcTraceQty(@RequestBody UpdateTraceableQtyRequestDTO req) {
@@ -2162,7 +2084,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
         @RequestMapping(value = "/nc/getClsLetter", method = RequestMethod.PUT)
     public @ResponseBody NcClsLetterResponseDTO getNcClsLetter(@RequestBody NcClsLetterRequestDTO req) {
         NcClsLetterResponseDTO response = null;
@@ -2177,7 +2099,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/nc/getCaCoLetter", method = RequestMethod.PUT)
     public @ResponseBody NcCaCoLetterResponseDTO getNcCaCoLetter(@RequestBody NcCaCoLetterRequestDTO req) {
         NcCaCoLetterResponseDTO response = null;
@@ -2192,7 +2114,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping( value = "nc/ncToCaRelation", method = RequestMethod.PUT)
     public @ResponseBody ResponseEntity<byte[]> getNcToCaReport(@RequestBody NcToCaReportRequestDTO request){
         ResponseEntity<byte[]> response = null;
@@ -2221,10 +2143,10 @@ public class NonconformanceController {
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        
+
         return response;
     }
-    
+
     @RequestMapping(value = "nc/report/listing", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getNcListingReport(@RequestBody NcListingReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
@@ -2251,7 +2173,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "nc/report/history", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadNcHistory(@RequestBody NcHistoryReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
@@ -2293,7 +2215,7 @@ public class NonconformanceController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/Nonconformances/CreateMultipleFromLinked", method = RequestMethod.PUT)
     public @ResponseBody
     CreateMultiNcDTO createMultipleNonconformanceFromLinked(@RequestBody NonconformanceLinkedMultipleCreateRequestDTO aRequest) {

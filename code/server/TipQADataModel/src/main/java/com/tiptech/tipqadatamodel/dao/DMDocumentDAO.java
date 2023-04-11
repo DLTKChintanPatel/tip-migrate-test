@@ -539,6 +539,10 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append("  (((r.doc_superseded = 'T') OR (r.REV_SUPERSEDES_PRE_REV = 'T' )) OR D.dm_status IN ('OBS','VD')) AND \n");
         }
 
+        if (dmPwAdmin == null || "F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsDocSuperseded()))) {
+            sql.append(" (r.doc_superseded = 'F' OR r.doc_superseded IS NULL) AND \n");
+        }
+
         if ("T".equals(req.getIsForAttachmentBar()) || req.getFromDmViewer() || (dmPwAdmin != null && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()) && "T".equals(req.getIsDocSuperseded()))) {
             sql.append(" (business_unit = d.business_unit)) \n");
         } else {
@@ -1008,8 +1012,9 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("DM_DOCUMENT", "G_TASK_PLAN", "SN",
                     "ASSIGN_TO", "VERIFIED_BY", "T", siteCodeActivated, loginid, businessUnit, "DMSN"));
             sql.append(" )\n");
+            sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "RESTRICT_VEND_REL", "SUPPLIER", "SITE_CODE"));
         }
-        sql.append("ORDER BY DM_DOCUMENT.DMSN \n");
+        sql.append(" ORDER BY DM_DOCUMENT.DMSN \n");
         
         logger.debug(sql.toString());
         Session session = sessionFactory.getCurrentSession();

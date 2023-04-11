@@ -1494,9 +1494,17 @@ public class TraceableConfigurationListService {
 
     public boolean isMaterialAllocationNeededToAdd(SnLowerLevel newSnLowerLevel) {
         boolean response = false;
-        if(newSnLowerLevel.getSnLowerLevelExt() != null && !isNullorEmpty(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber())) {
-            response = true;
+
+        boolean isTraceByInventoryAndInventoryItemPopulated = false;
+        if(newSnLowerLevel.getSnLowerLevelExt() != null) {
+            String traceByInventoryItemNumberFlagStr = newSnLowerLevel.getSnLowerLevelExt().getTraceByInventoryItemNumber();
+
+            isTraceByInventoryAndInventoryItemPopulated = !isNullorEmpty(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber()) &&
+                    traceByInventoryItemNumberFlagStr != null &&
+                    "T".equalsIgnoreCase(traceByInventoryItemNumberFlagStr.trim());
+            response = isTraceByInventoryAndInventoryItemPopulated;
         }
+
         return response;
     }
 

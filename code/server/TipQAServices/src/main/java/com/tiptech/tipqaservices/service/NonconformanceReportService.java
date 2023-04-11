@@ -2698,12 +2698,17 @@ public class NonconformanceReportService {
         if(!isNullorEmpty(ncRecord.getNcInspector())){
             headerContent.setNcInspector(ncRecord.getNcInspector());
             AcIds inspector = accessConterolDAO.getLoginId(ncRecord.getNcInspector());
-            String inspectorName = "";
-            if(!isNullorEmpty(inspector.getFirstname())) {
-                inspectorName += inspector.getFirstname();
-            }
-            if(!isNullorEmpty(inspector.getLastname())) {
-                inspectorName += " " + inspector.getLastname();
+            String inspectorName = ncRecord.getNcInspector();
+            if(inspector != null) {
+                StringBuilder inspectorNameBuilder = new StringBuilder(20);
+                if (!isNullorEmpty(inspector.getFirstname())) {
+                    inspectorNameBuilder.append(inspector.getFirstname());
+                    inspectorNameBuilder.append(" ");
+                }
+                if (!isNullorEmpty(inspector.getLastname())) {
+                    inspectorNameBuilder.append(inspector.getLastname());
+                }
+                inspectorName = inspectorNameBuilder.toString();
             }
             headerContent.setNcWhoInspName(inspectorName);
         }

@@ -326,7 +326,9 @@ public class ShopFloorDAO extends BaseDAO {
                 "AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION " +
                 "AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
-                "AND SN_TRANS_CURR.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
+                "AND SN_TRANS_CURR.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT AND SN_TRANS_CURR.OPDATETIME = " +
+                "(Select MAX(SN.OPDATETIME) From SN_TRANS_CURR SN Where SN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER " +
+                "AND SN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT) \n" );
 
         if("T".equals(showBatchOp)) {
             sb.append( "INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos ON " +
@@ -1528,27 +1530,30 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" AND SIEXT.SPEC_INST_REV = SREL.SPEC_INST_REV \n");
         sql.append(" AND SIEXT.BUSINESS_UNIT = SREL.ORG_BUSINESS_UNIT) \n");
         sql.append(" WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n");
-        
-        if (isNull(planNumber)) {
-            sql.append(" AND SIEXT.PLAN_NUMBER = 0 \n" );
-        }
-        else {
+
+        /*If plan number and plan revision comes as null on the parameter, we should then skip adding the plan number condition
+        rather than imposing an equal zero condition */
+//        if (isNull(planNumber)) {
+//            sql.append(" AND SIEXT.PLAN_NUMBER = 0 \n" );
+//        }
+        if(!isNull(planNumber)) {
             sql.append(" AND SIEXT.PLAN_NUMBER = :planNumber \n");
         }
-        if (isNull(planRevision)) {
-            sql.append(" AND SIEXT.PLAN_REVISION = 0 \n" );
-        }
-        else {
+
+//        if (isNull(planRevision)) {
+//            sql.append(" AND SIEXT.PLAN_REVISION = 0 \n" );
+//        }
+        if(!isNull(planRevision)) {
             sql.append(" AND SIEXT.PLAN_REVISION = :planRevision \n" );
         }
         sql.append(" ORDER BY SI.SPEC_INST_ORDER \n" );
-        
+
         NativeQuery query = session.createNativeQuery( sql.toString() );
         logger.error("TWJ-8760: SQLquery " + sql);
         query.setParameter( "snSn", req.getSnsn() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "rev", req.getRevision() );
-        if (!isNull(planNumber)) { 
+        if (!isNull(planNumber)) {
             query.setParameter("planNumber", planNumber);
         }
         if (!isNull(planRevision)) {
@@ -1968,7 +1973,8 @@ public class ShopFloorDAO extends BaseDAO {
                 + "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n"
                 + "             AS PRIORITY,\n"
                 +"           SN_TRANS_HIST.BATCH_NUMBER,\n"
-                +"           SFE_WORK_ORDER_GROUPS.GROUP_NUMBER\n"
+                +"           SFE_WORK_ORDER_GROUPS.GROUP_NUMBER, \n"
+                +"           SN_TRANS_HIST.MFG_PCT_COMPLETE \n"
                 + "    FROM SN_TRANS_HIST SN_TRANS_HIST\n"
                 + "         LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS\n"
                 + "             ON     (SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n"
@@ -1998,7 +2004,6 @@ public class ShopFloorDAO extends BaseDAO {
                 + "         AND (SN_TRANS_HIST.WORK_ORDER = :workOrder)\n"
                 + "         AND (SN_TRANS_HIST.BUSINESS_UNIT = :businessUnit)\n"
                 + "         AND (SN_TRANS_HIST.R_STATUS = 'A')\n"
-                + "         AND (SN_TRANS_HIST.DATE_CODE_QUANTITY > 0) \n"
                 + "ORDER BY SN_TRANS_HIST.SERIALNUM,\n"
                 + "         SN_TRANS_HIST.PART_NUMBER,\n"
                 + "         SN_TRANS_HIST.OPDATETIME \n" );
@@ -2115,7 +2120,11 @@ public class ShopFloorDAO extends BaseDAO {
             temp.setPriority( (String) item[89] );
             temp.setBatchNumber((String) item[90]);
             temp.setGroupNumber((String) item[91]);
-
+            if ( item[92] != null ) {
+                temp.setMfgPercentageCmplt( ( (Number) item[92] ).longValue() );
+            } else {
+                temp.setMfgPercentageCmplt(0L);
+            }
             response.add( temp );
         }
 
