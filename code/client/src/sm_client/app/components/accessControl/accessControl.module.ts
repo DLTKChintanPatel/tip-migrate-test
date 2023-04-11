@@ -12,6 +12,9 @@ import {
     GlobalProductParametersModule
 } from "./acAdministration/acProductSetup/globalProductParameters/globalProductParameters.module";
 import { ServerLogMaintenanceModule } from "./acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.module";
+import { UIRouterModule } from "@uirouter/angular";
+import { accessControlState } from "./accessControl.state";
+import { AccessControlComponent } from "./accessControl.component";
 
 @NgModule({
     imports:[
@@ -25,8 +28,13 @@ import { ServerLogMaintenanceModule } from "./acAdministration/acGeneral/serverL
         GlobalProductParametersModule,
         ImportExportBuSettingsModule,
         ServerLogMaintenanceModule,
+        UIRouterModule.forChild({
+          states: [
+            accessControlState
+          ]
+      }),
     ],
-    declarations: [],
+    declarations: [AccessControlComponent],
 })
 
 export class AccessControlModule {};
