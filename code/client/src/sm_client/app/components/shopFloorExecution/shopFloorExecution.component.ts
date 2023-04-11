@@ -13,7 +13,7 @@ import lodash from 'lodash';
 import { generateRecordLockInfoMessage, createRecordLockSubscriptionTopic, RecordLockInfo } from "../../utils/recordLockUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { GROUP_MANAGEMENT_VALIDATION, MachineRetrievalMethods, QEBase, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
 import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
@@ -12555,5 +12555,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     getOrderedLowerLevelTransactionTypeList(): TCMAllocationStatusDTO[] {
         return this.lowerLevelTransactionTypeList ? 
             this.lowerLevelTransactionTypeList.sort((a, b) => a["allocStatus"] > b["allocStatus"] ? 1 : a["allocStatus"] === b["allocStatus"] ? 0 : -1) : [];
+    }
+
+    isObjectNullOrEmpty(obj: any): boolean {
+        return isObjectNullOrEmpty(obj);
     }
 }
