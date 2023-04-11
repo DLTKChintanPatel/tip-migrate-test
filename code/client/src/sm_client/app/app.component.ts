@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit } from '@angular/core';
+import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit, ChangeDetectorRef } from '@angular/core';
 import { TipSharedService } from './sharedTools/tipSharedService.service';
 import { AngularDataService } from './common/dataservice/angularDataService.service';
 import BaseComponentController from './components/baseComponent.controller';
@@ -214,7 +214,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     };
 
     constructor( public olddataService: AngularDataService, public appDomain: AppDomain, public uiRouter: UIRouter, tipSharedService: TipSharedService, 
-            angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer){
+            angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef){
         super("app", olddataService, uiRouter, appDomain, tipSharedService);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -351,6 +351,10 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.waitForUserData();
         this.modalShowBsHandler();
     }
+
+    ngAfterContentChecked(): void {
+        this.changeDetector.detectChanges();
+      }
 
     cancelEnabledLanguages() {
         hideModal("#enableLanguage");
@@ -763,10 +767,10 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     openAddChartModal (data)  {
-        this.domain.dispatch('DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL', data);
+        this.domain.dispatchEvent('DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL', data);
     }
 
-    newBUSubmit (toBusinessUnit, navigateToState, navigateWithStateParams) {
+    newBUSubmit (toBusinessUnit?: any, navigateToState?: any, navigateWithStateParams?: any) {
         this.newBU = toBusinessUnit ? toBusinessUnit : this.newBU;
         if (this.newBU !== this.userData.businessUnit) {
             let buObj = {
@@ -1650,11 +1654,11 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.angularDataService.deleteOnUnload = deleteFiles;
         if (deleteFiles) {
             this.angularDataService.deleteFilesFromDirectory().then(() => {
-                this.domain.dispatch("tip:logout", "logout");
+                this.domain.dispatchEvent("tip:logout", "logout");
                 console.log("app.controller logout invoked");
             });
         } else {
-            this.domain.dispatch("tip:logout", "logout");
+            this.domain.dispatchEvent("tip:logout", "logout");
             console.log("app.controller logout invoked");
         }
     };
