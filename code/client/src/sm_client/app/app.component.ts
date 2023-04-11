@@ -6768,6 +6768,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
             helpDocRoot = this.userData.businessUnitObj.webHelpRootDir;
         }
+        if (!environment.production) {
+            helpDocRoot = environment.nonProductionHelpDocRoot;
+        }
         window.open(helpDocRoot + '/helpDoc/WHP/Default.htm', '_blank');
     }
 
