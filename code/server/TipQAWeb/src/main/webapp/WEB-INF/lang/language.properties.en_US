@@ -11635,3 +11635,4 @@ INVALID_REASSIGNMENT=The Login ID selected is not associated to the record's Sup
 ACTIVE_LOGIN_ID=Active Login ID
 WHEN_REVERSING_RI_PROMPT_USER_FOR_COMMENT_INPUT = When Reversing RI, Prompt User for Comment Input
 FORCE_REVERSAL_COMMENT = Force Reversal Comment
+WHEN_REVERSING_IP_PROMPT_USER_FOR_COMMENT_INPUT = When Reversing IP, Prompt User for Comment Input
