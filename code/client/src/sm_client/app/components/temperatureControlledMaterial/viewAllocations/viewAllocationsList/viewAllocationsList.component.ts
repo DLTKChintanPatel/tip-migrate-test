@@ -81,7 +81,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     @ViewChild("viewOverrideAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
-    @ViewChild('changeCommentsContainer') changeCommentsContainerComponent: DxHtmlEditorComponent;
+    @ViewChild('changeCommentsEditor') changeCommentsContainerComponent: DxHtmlEditorComponent;
     @ViewChild('viewAllocChangeAttachement') viewAllocChangeAttachementComponent: TipAttachmentBarComponent;
     @ViewChild('massCommentsEditor') massCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild('viewAllocMassUpdateAttachement') viewAllocMassUpdateAttachementComponent: TipAttachmentBarComponent;
@@ -215,6 +215,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         let dataGrid = this.viewAllocationsListGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         dataGrid.getSelectedRowsData();
+        this.getMemo();
+        this.initViewAllocAttachmentBar();
     }
 
     getSelectedRowsForViewAllocationGrid() {
@@ -309,7 +311,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     initViewAllocAttachmentBar() {
         this.viewAllocMassUpdateAttachmentSettings = {
             "isViewOnly":          false,
-            "moduleType":          "G",
+            "moduleType":          "TCM",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -321,7 +323,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
         this.viewAllocChangeAttachmentSettings = {
             "isViewOnly":          true,
-            "moduleType":          "G",
+            "moduleType":          "TCM",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -537,11 +539,11 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     }
 
     getMemo() {
-        if (this.domain.currentSelectedRecord.commentMtsn && this.domain.currentSelectedRecord.commentMtsn > 0) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commentMtsn && this.domain.currentSelectedRecord.commentMtsn > 0) {
             let params: MemoRequestDTO = {
                 "rStatus":      'A',
                 "mtsn":         this.domain.currentSelectedRecord.commentMtsn,
-                "moduleType":   'G',
+                "moduleType":   'TCM',
                 "businessUnit": this.userData.businessUnit
             };
             this.viewAllocationsListService.getMemo(params)
