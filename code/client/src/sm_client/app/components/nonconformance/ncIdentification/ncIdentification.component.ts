@@ -5785,6 +5785,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.lookUpUIElementById.get("ncRecNum").isAddButtonEnable) {
             if (this.ncRecord && this.ncRecord.ncsn > 0 && this.ncRecord.businessUnit && this.ncRecord.ncRecNum) {
                 this.currentAssocReceiver = {};
+                this.currentAssocReceiver.receiverNum = null;
                 showModal("#associatedReceiverModal");
                 this.associatedReceiversGridConfig = this.getAssociatedReceiversGridConfig();
                 this.getAssociatedReceivers();
@@ -5804,6 +5805,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             } else {
                 if (data.ncMutipleReceiversList) {
                     this.associatedReceiversGridData = data.ncMutipleReceiversList;
+                    this.currentAssocReceiver = this.associatedReceiversGridData[0];
                 } else {
                     this.associatedReceiversGridData = [];
                 }
