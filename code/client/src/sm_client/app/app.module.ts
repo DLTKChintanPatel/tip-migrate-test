@@ -28,6 +28,8 @@ import { firstValueFrom } from './utils/observableUtils';
 import { map } from 'rxjs/operators';
 import { UserService } from './common/user/user.service';
 import { AppStateModule } from './app-state/app-state.module';
+import { UIRouterModule } from '@uirouter/angular';
+import { appState } from './app-state/app.state';
 
 @NgModule({
   imports: [
@@ -51,6 +53,11 @@ import { AppStateModule } from './app-state/app-state.module';
     TipMenuItemComponentsModule,
     AppStateModule,
     ModalModule.forRoot(),
+    UIRouterModule.forRoot({
+        states: [
+            appState
+        ]
+      }),
   ],
   providers: [
     httpInterceptorProviders,

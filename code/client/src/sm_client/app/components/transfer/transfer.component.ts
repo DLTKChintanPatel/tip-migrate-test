@@ -122,7 +122,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 			this.setLanguage();
 		}
 		
-		this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG',  () => {
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG',  () => {
             this.vari = this.angularDataService.returnLanguage();
         });
 
@@ -135,7 +135,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             if ( this.vari ) {
                 this.doTransfer();
             } else {
-				this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
+				this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
 					this.vari = this.angularDataService.returnLanguage();
 				});
             }

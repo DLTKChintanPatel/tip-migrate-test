@@ -103,7 +103,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     openItemsArray: any = [];
     buHomeScreenComment: string;
     defaultOperationCode: any;
-    openedModules: any;
+    openedModules: any = [];
     motdPopUpLoaded: boolean;
     gtMenuItemArray: any[];
     clock: any;
@@ -350,7 +350,6 @@ export default class AppComponent extends BaseComponentController implements OnI
     ngAfterContentInit(): void {
         this.waitForUserData();
         this.modalShowBsHandler();
-        this.uiRouter.stateService.go("app.transfer");
     }
 
     cancelEnabledLanguages() {
@@ -1450,6 +1449,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.vari = this.angularDataService.returnLanguage();
             let languagePromise = this.vari ? Promise.resolve() : this.initLanguage();
             languagePromise.then(() => {
+                this.uiRouter.stateService.go("app.transfer");
                 this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
                 this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
                 this.buHomeScreenAttachSettings.canInsertAttachment = (this.userData.businessUnitObj.attachmentInsert == "T");
@@ -6781,7 +6781,11 @@ export default class AppComponent extends BaseComponentController implements OnI
         let img: any = `data:image/*;base64,${this.userData.businessUnitObj.reportHeaderImage}`;
         img = this.domSanitizer.bypassSecurityTrustResourceUrl(img)
         return img;
-   }
+    }
+
+    openItem(listItem): void {
+        this.uiRouter.stateService.go(listItem.url, { accessType: listItem.accessType, module: listItem.module })
+    }
 }
 
 // Exported to used from transfer module

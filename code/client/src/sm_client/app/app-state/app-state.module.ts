@@ -7,11 +7,7 @@ import { UIRouterModule } from "@uirouter/angular";
 @NgModule({
     imports: [ 
         CommonModule,
-        UIRouterModule.forRoot({
-            states: [
-                appState
-            ]
-          }),
+        UIRouterModule,
     ],
     declarations: [AppStateComponent],
     exports: [
