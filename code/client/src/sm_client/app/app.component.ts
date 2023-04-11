@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { OnDestroy, OnInit, ViewChild, HostListener, Component } from '@angular/core';
+import { OnDestroy, OnInit, ViewChild, HostListener, Component, AfterContentInit } from '@angular/core';
 import { TipSharedService } from './sharedTools/tipSharedService.service';
 import { AngularDataService } from './common/dataservice/angularDataService.service';
 import BaseComponentController from './components/baseComponent.controller';
@@ -29,13 +29,14 @@ import { RestService } from './common/dataservice/restService.service';
 import { environment } from 'src/environments/environment';
 import { map } from 'rxjs/operators';
 import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
+import { DomSanitizer } from "@angular/platform-browser";
 
  let context1: AppComponent;
 @Component({
     selector: 'app',
     templateUrl: './app.html',
 })
-export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy {
+export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit {
 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -141,7 +142,10 @@ export default class AppComponent extends BaseComponentController implements OnI
     context: AppComponent = this;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
-    @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
+    tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
+    @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
+        this.tipSfeClockComponent.componentSetter(element);
+    }
     @ViewChild("buHomeScreenAttach") buHomeScreenAttach: TipAttachmentBarComponent;
     @HostListener('document:keydown', ['$event'])
     assetTypeStockRoomSelect = new LazyLoadedChildHelper<AssetTypeStockRoomSelectComponent>();
@@ -210,7 +214,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     };
 
     constructor( public olddataService: AngularDataService, public appDomain: AppDomain, public uiRouter: UIRouter, tipSharedService: TipSharedService, 
-            angularDataService: AngularDataService, private restService: RestService){
+            angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer){
         super("app", olddataService, uiRouter, appDomain, tipSharedService);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -266,7 +270,6 @@ export default class AppComponent extends BaseComponentController implements OnI
             });
         });
 
-        this.waitForUserData();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
             this.disableGT = true;
@@ -344,8 +347,10 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     }
 
-    ngAfterViewInit(): void {
-        this.setEditorConfigBuConfig();
+    ngAfterContentInit(): void {
+        this.waitForUserData();
+        this.modalShowBsHandler();
+        this.uiRouter.stateService.go("app.transfer");
     }
 
     cancelEnabledLanguages() {
@@ -1671,6 +1676,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     showBusinessUnitInfo() {
+        this.setEditorConfigBuConfig();
         this.buHomeScreenComment = "";
         this.buHomeScreenAttachSettings.attachmentGrp = this.userData.businessUnitObj.attachGrpComments;
         let memoTextReqDto = {
@@ -6675,7 +6681,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.setInfoForExternalDataSend();
         this.getPwadmin().then(() => {
             this.domain.sfePwAdmin = this.sfePwadmin;
-            this.tipSfeClockComponent.runMultiClock(this.userData, this.domain);
+            this.tipSfeClockComponent.loadComponent().then(element => element.runMultiClock(this.userData, this.domain));
         });
     }
 
@@ -6770,6 +6776,12 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
         return sfeLoadUrl;
     }
+
+    getImageHeader(): string {
+        let img: any = `data:image/*;base64,${this.userData.businessUnitObj.reportHeaderImage}`;
+        img = this.domSanitizer.bypassSecurityTrustResourceUrl(img)
+        return img;
+   }
 }
 
 // Exported to used from transfer module

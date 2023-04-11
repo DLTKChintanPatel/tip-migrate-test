@@ -2879,6 +2879,7 @@ import { ValidateGVendorsRequestDTO } from './dto/validateGVendorsRequestDTO.mod
 import { ValidateGVendorsResponseDTO } from './dto/validateGVendorsResponseDTO.model';
 import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventResponseDTO.model';
 import { environment } from '../../../../environments/environment';
+import { isNullOrEmptyString } from '../../utils/objectUtils';
 
 
 const HTTP = new WeakMap();
@@ -3237,6 +3238,9 @@ export class AngularDataService {
                     "businessUnit": businessUnit,
                     "api":          api
                 };
+                if (isNullOrEmptyString(this.API_BASE_URL)) {
+                    this.API_BASE_URL = this.getBaseApiUrl();
+                }
                 let queryUrl = this.API_BASE_URL + "saveOrUpdateLoggedInUsers";
                 let queryParams = JSON.stringify(params);
                 this.lastUserActivityUpdated = this.lastUserActivity;

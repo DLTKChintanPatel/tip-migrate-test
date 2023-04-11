@@ -67,13 +67,13 @@ export class TransferComponent extends BaseComponentController implements OnInit
         super("transfer", tipSharedService.angularDataService, uiRouter, domain, tipSharedService);
 		this.angularDataService = tipSharedService.angularDataService;
 		this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
 		this.domain = domain;
 		this.ncApprovalsService = ncApprovalsService;
     }
     
     ngOnInit(): void {
         super.onInit();
+        this.vari = this.angularDataService.returnLanguage();
 		this.ncApprovalsDataCount = [];
         this.chApprovalsDataCount = [];
         this.caApprovalsDataCount = [];

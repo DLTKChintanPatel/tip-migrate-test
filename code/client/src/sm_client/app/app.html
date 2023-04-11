@@ -484,7 +484,7 @@
                     <!-- Added in attempt to fix chrome autofill -->
                     <input type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
                     <!-- BEGIN ACTUAL CONTENT -->
-                    <div ui-view></div>
+                    <app-state></app-state>
                     <!-- END ACTUAL CONTENT -->
                 </div>
             </div>
@@ -653,7 +653,7 @@
                                     <label *ngIf="ul.name">{{ul.name}}</label>
                                     <ng-container *ngFor="let li of ul.li">
                                     <li *ngIf="li.isVisible">
-                                        <a uiSref="{{li.url}}({ accessType: li.accessType, module: li.module })" (click)="updateDocumentTitle(li);updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
+                                        <a uiSref="{{li.url}}" (click)="updateDocumentTitle(li);updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
                                     </li>
                                     </ng-container>
                                 </ul>
@@ -690,7 +690,7 @@
             <div class="modal-header">
                 <span>
                     <label class="wrap-lablel" style="width:80px;" attr.title="{{vari?.[0]?.BUSINESS_UNIT_INFO}}">{{vari?.[0]?.BUSINESS_UNIT_INFO}}</label>
-                    <img [hidden]="userData.businessUnitObj.reportHeaderImage == null || domain.currentBuRecord.businessUnitObj == '' " class="img-responsive center-block" [src]="'data:image/*;base64,' + userData.businessUnitObj.reportHeaderImage" id="bu-header-image" style="max-height:100px;"/>
+                    <img [hidden]="userData.businessUnitObj.reportHeaderImage == null || domain.currentBuRecord.businessUnitObj == '' " class="img-responsive center-block" [src]="getImageHeader()" id="bu-header-image" style="max-height:100px;"/>
                 </span>
             </div>
             <div class="modal-body" style="height: calc(100% - 220px);">
@@ -717,19 +717,19 @@
 
 
 <!--Download File-->
-<tip-download-file  *ngIf="vari && vari[0]" [vari]="vari?.[0]"></tip-download-file>
+<tip-download-file [vari]="vari?.[0]"></tip-download-file>
 
 <!--Sfe multiple operation clock-->
-<tip-sfe-multi-op-clock *ngIf="vari && vari[0]" [vari]="vari?.[0]">  </tip-sfe-multi-op-clock>
+<tip-sfe-multi-op-clock *ngIf="tipSfeMultiOpClockComponent.componentLoaded" [vari]="vari?.[0]">  </tip-sfe-multi-op-clock>
 
 <!--Clock On/Off-->
-<tip-sfe-clock *ngIf="vari && vari[0]" [lang]="vari?.[0]"></tip-sfe-clock>
+<tip-sfe-clock *ngIf="tipSfeClockComponent.componentLoaded" [lang]="vari?.[0]"></tip-sfe-clock>
 
 <!-- Asset Type Stock Room selection -->
-<asset-type-stock-room-select *ngIf="vari && vari[0]"  [lang]="vari?.[0]" (onOkClicked)="assetTypeStockRoomSelectGridClickOK($event, $event)"></asset-type-stock-room-select>
+<asset-type-stock-room-select *ngIf="assetTypeStockRoomSelect.componentLoaded"  [lang]="vari?.[0]" (onOkClicked)="assetTypeStockRoomSelectGridClickOK($event, $event)"></asset-type-stock-room-select>
 
 <!--Operation find form-->
-<tip-operation-find-form *ngIf="vari && vari[0]" [lang]="vari?.[0]" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-operation-find-form *ngIf="operationFindForm.componentLoaded" [lang]="vari?.[0]" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 
 
  <!-- TO DO ANGULAR -->

@@ -18,8 +18,6 @@ import AppComponent from './app.component';
 import { setTheme } from 'ngx-bootstrap/utils';
 import { OperationFindFormModule } from './components/common/findFormAngular/operationFindForm/operationFindForm.module';
 import { TipDownloadFileModule } from './components/tipBasicComponents/tip-download-file/tip-download-file.module';
-import { UIRouterModule } from '@uirouter/angular';
-import { appState } from './app.state';
 import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.module';
 import { TipMenuItemComponentsModule } from './common/html/TipMenuItemComponents.module';
 import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
@@ -29,6 +27,7 @@ import { AngularDataService } from './common/dataservice/angularDataService.serv
 import { firstValueFrom } from './utils/observableUtils';
 import { map } from 'rxjs/operators';
 import { UserService } from './common/user/user.service';
+import { AppStateModule } from './app-state/app-state.module';
 
 @NgModule({
   imports: [
@@ -50,8 +49,8 @@ import { UserService } from './common/user/user.service';
     DxLoadPanelModule,
     DxHtmlEditorModule,
     TipMenuItemComponentsModule,
+    AppStateModule,
     ModalModule.forRoot(),
-    UIRouterModule.forRoot({ states: [ appState ]}),
   ],
   providers: [
     httpInterceptorProviders,
