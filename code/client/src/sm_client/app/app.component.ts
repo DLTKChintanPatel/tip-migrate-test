@@ -147,7 +147,6 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.tipSfeClockComponent.componentSetter(element);
     }
     @ViewChild("buHomeScreenAttach") buHomeScreenAttach: TipAttachmentBarComponent;
-    @HostListener('document:keydown', ['$event'])
     assetTypeStockRoomSelect = new LazyLoadedChildHelper<AssetTypeStockRoomSelectComponent>();
     deregisterTransitionOnSuccess: Function;
     @ViewChild(AssetTypeStockRoomSelectComponent) set assetTypeStockRoomSelectInit(element: AssetTypeStockRoomSelectComponent) {
@@ -168,50 +167,51 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.tipSfeMultiOpClockComponent.componentSetter(element);
     }
     @ViewChild('buHomeScreenEditor') buHomeScreenEditorComponent: DxHtmlEditorComponent;
-    handleKeyboardEvent(event: KeyboardEvent) {
-        let isEscape = false;
-        if (event.isComposing || event.keyCode === 229) {
-            return;
-        }
-        if ("Key" in event) {
-            isEscape = (event.key === "Escape" || event.key === "Esc");
-        } else {
-            isEscape = (event.keyCode === 27);
-        }
-        if (isEscape) {
-            console.log('Escape Pressed');
-            this.angularDataService.forceHideLoadingModal();
-            this.domain.dispatchEvent('ESCAPE_PRESSED_MODAL_CLOSED');
-            console.log('Modal closing success');
-        } else {
-            console.log('KeyCode : ' + event.keyCode);
-            switch (event.keyCode) {
-                case 116: //F5 button
-                event.preventDefault();
-                event.stopPropagation();
-                break;
+    // @HostListener('document:keydown', ['$event'])
+    // handleKeyboardEvent(event: KeyboardEvent) {
+    //     let isEscape = false;
+    //     if (event.isComposing || event.keyCode === 229) {
+    //         return;
+    //     }
+    //     if ("Key" in event) {
+    //         isEscape = (event.key === "Escape" || event.key === "Esc");
+    //     } else {
+    //         isEscape = (event.keyCode === 27);
+    //     }
+    //     if (isEscape) {
+    //         console.log('Escape Pressed');
+    //         this.angularDataService.forceHideLoadingModal();
+    //         this.domain.dispatchEvent('ESCAPE_PRESSED_MODAL_CLOSED');
+    //         console.log('Modal closing success');
+    //     } else {
+    //         console.log('KeyCode : ' + event.keyCode);
+    //         switch (event.keyCode) {
+    //             case 116: //F5 button
+    //             event.preventDefault();
+    //             event.stopPropagation();
+    //             break;
 
-                case 82: //R button
-                    if (event.ctrlKey) {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        break;
-                    }
-                case 46: //DEL Button
-                this.domain.dispatchEvent('DEL_BUTTON_PRESSED');
-                    break;
-                case 81:    //Q key
-                    if (event.altKey) {
-                        if (event.target && event.target['helpName']) {
-                            let helpName = event.target['helpName'];
-                            this.openHelpInfo(helpName, this);
-                        }
-                        event.stopPropagation();
-                        event.preventDefault();
-                    }
-            }
-        }
-    };
+    //             case 82: //R button
+    //                 if (event.ctrlKey) {
+    //                     event.preventDefault();
+    //                     event.stopPropagation();
+    //                     break;
+    //                 }
+    //             case 46: //DEL Button
+    //             this.domain.dispatchEvent('DEL_BUTTON_PRESSED');
+    //                 break;
+    //             case 81:    //Q key
+    //                 if (event.altKey) {
+    //                     if (event.target && event.target['helpName']) {
+    //                         let helpName = event.target['helpName'];
+    //                         this.openHelpInfo(helpName, this);
+    //                     }
+    //                     event.stopPropagation();
+    //                     event.preventDefault();
+    //                 }
+    //         }
+    //     }
+    // };
 
     constructor( public olddataService: AngularDataService, public appDomain: AppDomain, public uiRouter: UIRouter, tipSharedService: TipSharedService, 
             angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef){
