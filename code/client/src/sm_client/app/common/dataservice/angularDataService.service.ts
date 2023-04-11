@@ -3015,11 +3015,15 @@ export class AngularDataService {
         let savedFiles = this.savedFiles;
         this.savedFiles = [];
         this.editedFiles = [];
-        return Promise.all(savedFiles.map(item => {
-            return this.directoryHandle.removeEntry(item.filename).then(() => {
-            }, () => {
-            });
-        }));
+        if (savedFiles) {
+            return Promise.all(savedFiles.map(item => {
+                return this.directoryHandle.removeEntry(item.filename).then(() => {
+                }, () => {
+                });
+            }));
+        } else {
+            return Promise.resolve();
+        }
     }
 
     deleteEditedFilesFromDirectory() {
