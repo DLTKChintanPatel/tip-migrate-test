@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EventLocationListService } from './eventLocationList.service';
 import {EventLocationDomain, EventLocationDomainEventTypes} from '../eventLocation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 export class EventLocationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     eventLocationListService: EventLocationListService;
     domain: EventLocationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(eventLocationListService: EventLocationListService, dataService: DataService,
+    constructor(eventLocationListService: EventLocationListService, angularDataService: AngularDataService,
         eventLocationDomain: EventLocationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("eventLocationList", dataService, uiRouter, eventLocationDomain, tipSharedService);
+        super("eventLocationList", angularDataService, uiRouter, eventLocationDomain, tipSharedService);
 
         this.eventLocationListService = eventLocationListService;
 
@@ -38,9 +38,9 @@ export class EventLocationList extends BaseComponentController implements OnInit
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.EVENT_LOCATION_GRID_GENERIC_NAME;
 
         this.domain = eventLocationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class EventLocationList extends BaseComponentController implements OnInit
     }
     
     ngAfterViewInit() {
-       this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, EventLocationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+       this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, EventLocationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.eventLocationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

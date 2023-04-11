@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { SupplierStatusQueryService } from './supplierStatusQuery.service';
 import {SupplierStatusDomain} from '../supplierStatus.domain';
@@ -20,7 +20,7 @@ import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/
   })
 export class SupplierStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusQueryService: SupplierStatusQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: SupplierStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,16 +29,16 @@ export class SupplierStatusQuery extends BaseComponentController implements OnIn
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(supplierStatusQueryService: SupplierStatusQueryService, dataService: DataService, 
+    constructor(supplierStatusQueryService: SupplierStatusQueryService, angularDataService: AngularDataService, 
         supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierStatusQuery", dataService, uiRouter, supplierStatusDomain, tipSharedService);
+        super("supplierStatusQuery", angularDataService, uiRouter, supplierStatusDomain, tipSharedService);
         
         this.supplierStatusQueryService = supplierStatusQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = supplierStatusDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

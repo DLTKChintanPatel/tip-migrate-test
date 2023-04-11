@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {RiPriorityByPoLineNumberService} from './riPriorityByPoLineNumber.service';
@@ -19,24 +19,24 @@ import { RiPriorityDeleteRequestDTO } from 'src/sm_client/app/common/dataservice
   })
 export class RiPriorityByPoLineNumber extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiPriorityByPoLineNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService, dataService: DataService,
+    constructor(riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService, angularDataService: AngularDataService,
         riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPoLineNumber", dataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
+        super("riPriorityByPoLineNumber", angularDataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
 
         this.domain = riPriorityByPoLineNumberDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByPoLineNumberService = riPriorityByPoLineNumberService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

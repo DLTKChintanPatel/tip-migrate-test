@@ -10,6 +10,7 @@ import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TcManageIndentureTiService} from "./tcManageIndentureTi.service";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
 import {TestInspectDTO} from "../../../../common/dataservice/dto/testInspectDTO.model";
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'tc-manage-indenture-ti',
@@ -27,13 +28,13 @@ export class TcManageIndentureTiComponent extends TcManageIndentureCommmonContro
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(tcManageIndentureTiService : TcManageIndentureTiService,
+    constructor(tcManageIndentureTiService : TcManageIndentureTiService, angularDataService: AngularDataService,
                 traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
         super("tcManageIndentureTi", traceableConfigurationDomain, tipSharedService )
 
         this.tcManageIndentureTiService = tcManageIndentureTiService;
         this.domain = traceableConfigurationDomain;
-
+        this.angularDataService = angularDataService;            
     }
 
     ngOnInit(): void {
@@ -56,7 +57,7 @@ export class TcManageIndentureTiComponent extends TcManageIndentureCommmonContro
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getIpListGridConfig();
     }
 

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { NcVoidListService } from './ncVoidList.service';
 import {NcVoidDomain, NcVoidDomainEventTypes} from '../ncVoid.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { NcVoidDTO } from '../../../common/dataservice/dto/ncVoidDTO.model';
 export class NcVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncVoidListService: NcVoidListService;
     domain: NcVoidDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcVoidDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(ncVoidListService: NcVoidListService, dataService: DataService,
+    constructor(ncVoidListService: NcVoidListService, angularDataService: AngularDataService,
         ncVoidDomain: NcVoidDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncVoidList", dataService, uiRouter, ncVoidDomain, tipSharedService);
+        super("ncVoidList", angularDataService, uiRouter, ncVoidDomain, tipSharedService);
 
         this.ncVoidListService = ncVoidListService;
 
@@ -39,9 +39,9 @@ export class NcVoidList extends BaseComponentController implements OnInit, OnDes
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_VOID_GRID_GENERIC_NAME;
 
         this.domain = ncVoidDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class NcVoidList extends BaseComponentController implements OnInit, OnDes
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcVoidDTO, NcVoidDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcVoidDTO, NcVoidDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.ncVoidListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

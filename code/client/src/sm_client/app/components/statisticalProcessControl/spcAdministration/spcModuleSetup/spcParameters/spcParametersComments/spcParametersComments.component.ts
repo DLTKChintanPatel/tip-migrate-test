@@ -67,7 +67,7 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
             "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
         };
         this.setupAttachBars(this.commentsAttachSettings);
-        this.domain.allAttachmentBarSettings = [this.commentsAttachSettings];
+        this.domain.allAttachmentBarSettings = [this.commentsAttachmentBar];
     }
 
     commentsAttachmentSaveEvent(attachmentGrp) {

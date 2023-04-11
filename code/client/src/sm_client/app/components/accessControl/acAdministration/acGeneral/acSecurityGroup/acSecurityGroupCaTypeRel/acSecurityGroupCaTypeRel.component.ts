@@ -6,14 +6,12 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
 import { SecGrpToCaTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToCaTypeRelSaveRequestDTO.model';
 import { SecGrpToCmTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToCmTypeRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import MessageDialogBoxController from '../../../../../messageDialogBox/messageDialogBox.controller';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
@@ -28,7 +26,6 @@ import { AcSecurityGroupCaTypeRelService } from './acSecurityGroupCaTypeRel.serv
 export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;
     acSecurityGroupCaTypeRelService: AcSecurityGroupCaTypeRelService;
-    dataService: DataService;
     angularDataService: AngularDataService;
     secGrpToCaTypeRelationGridData: any[];
     gridDataCopyBeforeInserting: any[];
@@ -49,9 +46,9 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupCaTypeRelService : AcSecurityGroupCaTypeRelService, dataService: DataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupCaTypeRel", dataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
-        this.dataService = dataService;
+    constructor(acSecurityGroupCaTypeRelService : AcSecurityGroupCaTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupCaTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+        this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupCaTypeRelService = acSecurityGroupCaTypeRelService;
         this.angularDataService = angularDataService;

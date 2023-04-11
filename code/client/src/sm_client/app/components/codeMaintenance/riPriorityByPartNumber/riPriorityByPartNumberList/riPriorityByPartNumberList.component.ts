@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RiPriorityByPartNumberListService } from './riPriorityByPartNumberList.service';
 import {RiPriorityByPartNumberDomain, RiPriorityByPartNumberDomainEventTypes} from '../riPriorityByPartNumber.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto
 export class RiPriorityByPartNumberList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByPartNumberListService: RiPriorityByPartNumberListService;
     domain: RiPriorityByPartNumberDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RiPriorityWithNamesDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(riPriorityByPartNumberListService: RiPriorityByPartNumberListService, dataService: DataService,
+    constructor(riPriorityByPartNumberListService: RiPriorityByPartNumberListService, angularDataService: AngularDataService,
         riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPartNumberList", dataService, uiRouter, riPriorityByPartNumberDomain, tipSharedService);
+        super("riPriorityByPartNumberList", angularDataService, uiRouter, riPriorityByPartNumberDomain, tipSharedService);
 
         this.riPriorityByPartNumberListService = riPriorityByPartNumberListService;
 
@@ -39,9 +39,9 @@ export class RiPriorityByPartNumberList extends BaseComponentController implemen
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_PRIORITY_BY_PART_NUMBER_GRID_GENERIC_NAME;
 
         this.domain = riPriorityByPartNumberDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class RiPriorityByPartNumberList extends BaseComponentController implemen
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiPriorityWithNamesDTO, RiPriorityByPartNumberDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiPriorityWithNamesDTO, RiPriorityByPartNumberDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.riPriorityByPartNumberListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

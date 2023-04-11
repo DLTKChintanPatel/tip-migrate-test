@@ -58,7 +58,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
     }
 
     ngAfterViewInit(): void {
-        this.tmTrainingClassListGridHelper = new GridHelper(this.dataService, this.tmTrainingClassListGridContainer, this.tmTrainingClassListGenericName, this.tmTrainingClassGrid.getGridInstance());
+        this.tmTrainingClassListGridHelper = new GridHelper(this.angularDataService, this.tmTrainingClassListGridContainer, this.tmTrainingClassListGenericName, this.tmTrainingClassGrid.getGridInstance());
         this.loadData();
     }
 

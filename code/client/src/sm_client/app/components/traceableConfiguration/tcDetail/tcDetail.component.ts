@@ -1,22 +1,12 @@
 // LINT_TAG C095F2B2325A0EFCB9612DE07E05A91848D84D4DE3A7E6FF03569A27F7969472
 'use strict';
 import $log from 'hlog';
-import GridController from '../../grid/grid.controller';
-import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
-
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-import { openInventoryItemNumberFindForm } from '../../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
-
-import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
-import { openRiTraceSelect } from '../../common/riTraceSelect/riTraceSelect.controller';
-
-import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import lodash from 'lodash';
 import moment from 'moment';
 import { TcDetailService } from './tcDetail.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
 import { LowerLevelResponseDTOExtended, TraceableConfigurationDomain } from '../traceableConfiguration.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 
@@ -43,7 +33,7 @@ import { ReceiverFindFormComponent } from '../../common/findFormAngular/receiver
 import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
 
 import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { TipUidFormComponent } from '../../common/uidFormAngular/tipUidForm.component';
+import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
 import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
@@ -51,7 +41,7 @@ import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExec
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { SnParamsDomain } from '../../serializedTestInspection/snModuleSetup/snParamsAngular/snParams.domain';
+import { SnParamsDomain } from '../../serializedTestInspection/snModuleSetup/snParams/snParams.domain';
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { LowerLevelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/lowerLevelResponseDTO.model';
 import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
@@ -62,6 +52,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
+import { TipRiTraceSelectComponent } from '../../common/tipRiTraceSelect/tipRiTraceSelect.component';
 
 @Component({
 	selector: 'tc-detail',
@@ -315,6 +306,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
      @ViewChild("modifytcUpperLevelcomments") modifytcUpperLevelcomments: DxHtmlEditorComponent;
      @ViewChild("newUpperLevelCommentsContainer") newUpperLevelCommentsContainer: DxHtmlEditorComponent;
+     @ViewChild(TipRiTraceSelectComponent) tipRiTraceSelectComponent: TipRiTraceSelectComponent;
 
     constructor ( public tcDetailService:TcDetailService, public snparamsdomain: SnParamsDomain, public shopfloorexecutiondomain:ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public domain:TraceableConfigurationDomain, public notificationService: NotificationService ,  public tipSharedService: TipSharedService) {
         super( "tcDetail", domain, traceableConfigurationService, tipSharedService );
@@ -330,10 +322,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.stateParams = this.tipSharedService.uiRouter.globals.params;
       
        this.self =this;
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
        this.isTcDetailFromChange = false;
        
-       this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+       this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
        this.UlCompleteDefer = [];
        this.haveChangesBeenMade = false;
        this.rowConfirmationChanged = false;
@@ -355,14 +347,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
            this.domain.fullView = true;
        }
 
-       this.tcLowerAuditGridContainer = this.enums.TC_LOWER_AUDIT_GRID_CONTAINER;
-       this.tcLowerAuditGridGenericName = this.enums.TC_LOWER_AUDIT_GRID_GENERIC_NAME;
+       this.tcLowerAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_AUDIT_GRID_CONTAINER;
+       this.tcLowerAuditGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_AUDIT_GRID_GENERIC_NAME;
 
-       this.tcLowerLevelGridContainer = this.enums.TC_LOWER_LEVEL_GRID_CONTAINER;
-       this.tcLowerLevelConfigGenericName = this.enums.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
+       this.tcLowerLevelGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_CONTAINER;
+       this.tcLowerLevelConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
 
-       this.tcUpperLevelAuditGridContainer = this.enums.TC_UPPER_LEVEL_GRID_CONTAINER;
-       this.tcUpperLevelAuditGridGenericName = this.enums.TC_UPPER_LEVEL_GRID_GENERIC_NAME;
+       this.tcUpperLevelAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_UPPER_LEVEL_GRID_CONTAINER;
+       this.tcUpperLevelAuditGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_UPPER_LEVEL_GRID_GENERIC_NAME;
 
        this.deviceApprovalListGridContainer = 'deviceApprovalListGridContainer';
        this.deviceApprovalListGridGenericName = 'deviceApprovalListGridGenericName';    
@@ -419,9 +411,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.tiOnly = false;
        this.tiMissing = false;
        this.partNumFilter = '';
-       this.partNumberMRUValues = this.dataService.getMRUList( "partNumberMRU" );
-       this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-       this.receiverNumberMRUValues = this.dataService.getMRUList( "receiverNumberMRU" );
+       this.partNumberMRUValues = this.angularDataService.getMRUList( "partNumberMRU" );
+       this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+       this.receiverNumberMRUValues = this.angularDataService.getMRUList( "receiverNumberMRU" );
        this.warningMessage = "";
        this.warningMessageYesNo = "";
 
@@ -612,7 +604,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
  }
 
     populateDataSource(){
-        this.tcLowerLevelListGridHelper = new GridHelper(this.dataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
+        this.tcLowerLevelListGridHelper = new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
         this.domain.tcLowerLevelListGridDataSource = new TipGridDataSource(
             this.domain.getLowerLevelOriginalGridData.bind(this.domain),
             this.domain.getLowerLevelCurrentGridResults.bind(this.domain),
@@ -1219,7 +1211,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     getLowerAuditGridConfig ( lang, activateMassDataEntry?:any ) {
-        let gridConfig = new GridController().getGridDefaultConfig();
+        let gridConfig = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( lang, false, this.domain, activateMassDataEntry );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
@@ -1662,21 +1654,21 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.findFormLoaded.riTraceSelect = true;
                 }
                 setTimeout(() => {
-                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'beginningSn', this.evaluatedLowerRecord.llSerialNumber);
+                    this.tipRiTraceSelectComponent.openRiTraceSelect( this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'beginningSn', this.evaluatedLowerRecord.llSerialNumber);
                 }, 0);
             } else if (this.evaluatedLowerRecord.traceByInventoryItemNumber == 'T' && this.evaluatedLowerRecord.inventoryItemNumber) {
                 if (!this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration.sfetcdetail")) {
                     this.findFormLoaded.riTraceSelect = true;
                 }
                 setTimeout(() => {
-                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'inventoryItemNumber', this.evaluatedLowerRecord.inventoryItemNumber);
+                    this.tipRiTraceSelectComponent.openRiTraceSelect( this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'inventoryItemNumber', this.evaluatedLowerRecord.inventoryItemNumber);
                 }, 0);
             } else if (this.evaluatedLowerRecord.traceByLotCode == 'T' && this.evaluatedLowerRecord.lotCode) {
                 if (!this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration.sfetcdetail")) {
                     this.findFormLoaded.riTraceSelect = true;
                 }
                 setTimeout(() => {
-                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'lotCode', this.evaluatedLowerRecord.lotCode);
+                    this.tipRiTraceSelectComponent.openRiTraceSelect(this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber, 'lotCode', this.evaluatedLowerRecord.lotCode);
                 }, 0);
             } else if (this.userData.businessUnitObj.usePickListCreateConfig == 'T') {
                 this.messageDialogBoxService.show(this.getVariMessage('RECEIVER_CANNOT_BE_ENTERED_NO_PICKLIST'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1691,7 +1683,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.findFormLoaded.riTraceSelect = true;
                 }
                 setTimeout(() => {
-                    openRiTraceSelect(this, this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber);
+                    this.tipRiTraceSelectComponent.openRiTraceSelect(this.evaluatedLowerRecord.llPartNumber, this.evaluatedLowerRecord.receiverNumber);
                 }, 0);
             }
         }
@@ -1798,7 +1790,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     if ( message ) {
                         self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                        
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                     }
                     return  Promise.resolve();
@@ -1814,7 +1806,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     if ( message ) {
                         self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                         
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                     }
                     return Promise.resolve();
@@ -1838,7 +1830,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     if ( message ) {
                         self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                        
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     return  Promise.resolve();
                     
@@ -1854,7 +1846,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     if ( message ) {
                         self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                        
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         
                     }
                     return  Promise.resolve();
@@ -1871,7 +1863,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     if ( message ) {
                         self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                         
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                        
                     }
                     return Promise.resolve();
@@ -1901,7 +1893,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if ( message ) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.tcModifiedLowerLevelList = [];
                 this.tcDetailService.updateTcDetailData ( data.itemList, this );
@@ -1944,7 +1936,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 if ( message ) {
                     self.warningMessage = self.vari[0].LL_CONFIGURATION_NOT_FOUND;
                    
-                   this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                   this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.partNumberList.push( row.llPartNumber );
                     self.domain.partList.push({
@@ -1975,7 +1967,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     if ( message ) {
                         self.warningMessage = self.vari[0].UL_CONFIGURATION_NOT_FOUND;
                        
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         self.domain.partList.splice( self.domain.partList.length - 1, 1 );
                     }
@@ -1996,7 +1988,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     if ( message ) {
                         self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                       
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         self.domain.partList.splice( index + 1, self.domain.partList.length - index - 1 );
                     }
@@ -2085,14 +2077,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             if (data.message) {
                                 self.warningMessage = self.getVariMessage(data.message);
                                 
-                                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else if ( data.isLocked && this.domain.lockedByOther) {
                                 //Only two fields are editable in screen
                                 self.setScreenViewOnly();
                                 if (data.lockedBy != self.userData.loginId) {
                                     self.warningMessage = self.generateRecordLockInfoMessage(data);
                                     
-                                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
                                 self.subscribeRecordLockUpdate(self.snUpperLevel);
@@ -2286,7 +2278,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     } else {
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                        
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                
@@ -2336,7 +2328,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if ( message ) {
                 self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
       
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.tcUpperLevelAuditList = data.tcList ? data.tcList : [];
 
@@ -2433,7 +2425,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.manageIndenturedList = data;
                     if ( this.domain.isShopFloorTc ) {
@@ -2531,7 +2523,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if ( data.message ) {
                 this.warningMessage = data.message;
                
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.snSetupObj = data.snSetup;
                 this.domain.snSetup = data.snSetup;
@@ -2749,7 +2741,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         } else {
             this.warningMessage = this.vari[0].SKILL_LEVEL_REQUIRED_TO_PERFORM_DEVICE_APPROVAL.replace( "%1%", this.snSetupObj.deviceApprSkillLevel );
            
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -2765,7 +2757,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 if ( data.message ) {
                     this.warningMessage = data.message;
                   
-                   this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                   this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.snPwadmin = data.snPwadmin;
                     this.domain.snPwadmin = this.snPwadmin;
@@ -2805,7 +2797,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         this.warningMessage = data.message;
                     }
                  
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration")) {
@@ -2818,7 +2810,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         } else {
             this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
         
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -2837,7 +2829,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( !rows || rows.length == 0 ) {
             this.warningMessage = this.vari[0].AT_LEAST_ONE_ROW;
            
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         //
@@ -2855,7 +2847,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if ( message ) {
                 self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
              
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.tcLowerAuditList = data.lowerConfigurationList;
           
@@ -3116,7 +3108,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( this.filterLockedUpperLevels.length > 0 ) {
             this.warningMessage =  this.vari[0].ONE_OR_MORE_RECORDS_LOCKED + "\n LL_ULSN :" + this.filterLockedUpperLevels;
            
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -3171,7 +3163,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                 if ( message ) {
                                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                                    
-                                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     self.domain.tcLowerLevelList = data.lowerConfigurationList;
                                     this.domain.tcLowerLevelListGridDataSource.refreshMapSource();
@@ -3292,7 +3284,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.warningMessage = this.vari[0].TC_LL_TC_NOT_COMPLETED;
             this.warningMessage = this.warningMessage.replace( "%1%", records );
            
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
           
         }
     }
@@ -3574,7 +3566,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 };
                 this.warningMessage = this.vari[0].SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED;
                
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
         }
@@ -3790,13 +3782,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
             let updateOperation = this.modifyTcRecord.ulOperation != this.snUpperLevel.ulOperation;
             if (this.modifyTcRecord.workOrder) {
-                this.dataService.addMRUEntry('workOrderMRU', this.modifyTcRecord.workOrder);
+                this.angularDataService.addMRUEntry('workOrderMRU', this.modifyTcRecord.workOrder);
             }
             if (this.modifyTcRecord.ulPartNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.modifyTcRecord.ulPartNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.modifyTcRecord.ulPartNumber);
             }
             if (this.modifyTcRecord.ulReceiverNumber) {
-                this.dataService.addMRUEntry('receiverNumberMRU', this.modifyTcRecord.ulReceiverNumber);
+                this.angularDataService.addMRUEntry('receiverNumberMRU', this.modifyTcRecord.ulReceiverNumber);
             }
             this.clickSave(this.modifyTcRecord).then(() => {
                 if (updateOperation) {
@@ -3835,7 +3827,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             return false;
         } else if (this.itemMasterRec.traceByInventoryItemNumber == 'T' && !this.modifyTcRecord.inventoryItemNumber) {
             this.warningMessage2 = this.vari[0].PLEASE_ENTER_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING;
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;
@@ -3879,7 +3871,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.warningMessageYesNo2 = this.vari[0].WOULD_YOU_LIKE_TO_TO_USE_OPERATION_CODE;
                 this.warningMessageYesNo2 = this.warningMessageYesNo2.replace("%1%", localStorage.getItem('dfltOpCodeForTc'));
                 
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         
@@ -3918,7 +3910,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         } else {
             this.warningMessage = this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED;
            
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
     openPartNumberFindFormModalForGrid() {
@@ -4001,7 +3993,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
         this.findFormLoaded.operation = true;
         setTimeout(() => {
-            openOperationFindForm(this, params, false);
+            this.operationFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm(false);
+            });
         }, 0);
     }
 
@@ -4093,7 +4088,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 if (data.message) {
                     this.warningMessage = data.message;
                   
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.serialAssignList.length > 0) {
                         this.populateSerialNumberForNewTCRecord(data.serialAssignList[0]);
@@ -4163,8 +4158,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.forModifyKeyData = forModifyKeyData;
         this.findFormLoaded.workOrder = true;
         setTimeout(() => {
-          
-           openWorkOrderFindForm(this, null, null);
            this.workOrderFindForm.loadComponent().then(element=>{
                 element.showFindForm(false, false,null, null);
            })
@@ -4265,7 +4258,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 if (data.message) {
                     this.warningMessage = data.message;
                    
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.serialAssignList && data.serialAssignList.length == 1) {
                     this.newTcRecord.ulSerialNumber = data.serialAssignList[0].serialnum;
                     this.newTcRecord.quantity = 1;
@@ -4282,7 +4275,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if (!this.newTcRecord.ulPartNumber) {
             this.warningMessage2 = this.vari[0].PLEASE_ENTER_A_PART_NUMBER_BEFORE_CONTINUING;
            
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if ((this.domain.showTraceCodes && ((this.itemMasterRec.traceByDateCode == 'T' && !this.newTcRecord.ulDateCode) || (this.itemMasterRec.traceByHeatCode == 'T' && !this.newTcRecord.ulHeatCode)
                 || (this.itemMasterRec.traceByLotCode == 'T' && !this.newTcRecord.ulLotCode) || (this.itemMasterRec.traceByTraceCode == 'T' && !this.newTcRecord.ulTraceCode)
@@ -4290,12 +4283,12 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 || (this.itemMasterRec.traceBySerialNumber == 'T' && !this.newTcRecord.ulSerialNumber)) { // DDD 3/2/2019 : Added this.domain.showTraceCodes param-check in the validation otherwise it will fail validation even when fields are hidden
             this.warningMessage2 = this.vari[0].PLEASE_ENTER_TRACEABLE_ELEMENT_BEFORE_CONTINUING;
            
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (this.itemMasterRec.traceByInventoryItemNumber == 'T' && !this.newTcRecord.inventoryItemNumber) {
             this.warningMessage2 = this.vari[0].PLEASE_ENTER_INVENTORY_ITEM_NUMBER_BEFORE_CONTINUING;
             
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;
@@ -4305,7 +4298,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if (!this.isTraceBomConfirmed && this.domain.snPwadmin.promptUserForBom == 'T' ) {
             this.warningMessageYesNo2 = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
             
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     
@@ -4361,13 +4354,13 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             return;
         }
         if (this.newTcRecord.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.newTcRecord.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.newTcRecord.workOrder);
         }
         if (this.newTcRecord.ulPartNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.newTcRecord.ulPartNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.newTcRecord.ulPartNumber);
         }
         if (this.newTcRecord.ulReceiverNumber) {
-            this.dataService.addMRUEntry('receiverNumberMRU', this.newTcRecord.ulReceiverNumber);
+            this.angularDataService.addMRUEntry('receiverNumberMRU', this.newTcRecord.ulReceiverNumber);
         }
         let params = this.newTcRecord;
         params.configEffDate = params.configEffDate ? dateToFrmtDate(params.configEffDate) : null,
@@ -4403,7 +4396,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             this.warningMessage2 = errorMessageTcCreate;
                             this.fillDataInErrorMessage();
                            
-                            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.ulPartRevFromServer = data.ulPartRev ? data.ulPartRev : this.domain.snSetup.substPartRev;
                             this.openBomPartRevModal(data.snBomUpperList);
@@ -4732,7 +4725,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.errorMessageKeyValue = "DELETE_TC_RECORD";
             this.warningMessageYesNo3 = this.vari[0].DELETE_RECORD_CONFIRM;
        
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessageYesNo3, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo3, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.softWarningClickYes3(true);
@@ -4753,7 +4746,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 if (data.message) {
                     this.warningMessage2 = data.message;
                   
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage2, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.partNumberList = [];
                     this.domain.partList = [];
@@ -5323,8 +5316,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.forModifyKeyData = forModifyKeyData;
         this.findFormLoaded.invNumber = true;
         setTimeout(() => {
-            openInventoryItemNumberFindForm(this);
-        }, 0);
+            this.inventoryItemNumberFindForm.loadComponent().then(element => element.showFindForm());
+        }, 100);
     }
 
     selectInventoryItemNumberFind(data) {
@@ -5343,7 +5336,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
         this.findFormLoaded.assetNumber = true;
         setTimeout(() => {
-            openAssetNumberFindForm(this, false, gtData);
             this.assetNumberFindForm.loadComponent().then(element=>{
                 element.showFindForm(false,gtData);
             })
@@ -6391,7 +6383,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
              
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 console.log(data.message);
             } else {
                 if (data.itemMaster) {

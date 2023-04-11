@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { FederalSupplyClassificationQueryService } from './federalSupplyClassificationQuery.service';
 import {FederalSupplyClassificationDomain} from '../federalSupplyClassification.domain';
@@ -19,7 +19,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
   })
 export class FederalSupplyClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -28,16 +28,16 @@ export class FederalSupplyClassificationQuery extends BaseComponentController im
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService, dataService: DataService, 
+    constructor(federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService, angularDataService: AngularDataService, 
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
-        super("federalSupplyClassificationQuery", dataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
+        super("federalSupplyClassificationQuery", angularDataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
         
         this.federalSupplyClassificationQueryService = federalSupplyClassificationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = federalSupplyClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

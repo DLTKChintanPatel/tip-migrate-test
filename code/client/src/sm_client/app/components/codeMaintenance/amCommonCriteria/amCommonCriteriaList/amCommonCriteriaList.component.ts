@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AmCommonCriteriaListService } from './amCommonCriteriaList.service';
 import {AmCommonCriteriaDomain, AmCommonCriteriaDomainEventTypes} from '../amCommonCriteria.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/AmCommCr
 export class AmCommonCriteriaList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amCommonCriteriaListService: AmCommonCriteriaListService;
     domain: AmCommonCriteriaDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<AmCommCrit> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(amCommonCriteriaListService: AmCommonCriteriaListService, dataService: DataService,
+    constructor(amCommonCriteriaListService: AmCommonCriteriaListService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amCommonCriteriaList", dataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
+        super("amCommonCriteriaList", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
 
         this.amCommonCriteriaListService = amCommonCriteriaListService;
 
@@ -39,9 +39,9 @@ export class AmCommonCriteriaList extends BaseComponentController implements OnI
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_COMMON_CRITERIA_GRID_GENERIC_NAME;
 
         this.domain = amCommonCriteriaDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class AmCommonCriteriaList extends BaseComponentController implements OnI
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmCommCrit, AmCommonCriteriaDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmCommCrit, AmCommonCriteriaDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.amCommonCriteriaListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

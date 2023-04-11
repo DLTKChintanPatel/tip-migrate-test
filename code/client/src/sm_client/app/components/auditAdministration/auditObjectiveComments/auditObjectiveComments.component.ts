@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {UIRouter} from '@uirouter/angular';
 import {AuditObjectiveCommentsService} from './auditObjectiveComments.service';
@@ -19,24 +19,24 @@ import $log from 'hlog';
   })
 export class AuditObjectiveComments extends BaseComponentController implements OnInit, OnDestroy{
     auditObjectiveCommentsService: AuditObjectiveCommentsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AuditObjectiveCommentsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(auditObjectiveCommentsService: AuditObjectiveCommentsService, dataService: DataService,
+    constructor(auditObjectiveCommentsService: AuditObjectiveCommentsService, angularDataService: AngularDataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("auditObjectiveComments", dataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
+        super("auditObjectiveComments", angularDataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
 
         this.domain = auditObjectiveCommentsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.auditObjectiveCommentsService = auditObjectiveCommentsService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

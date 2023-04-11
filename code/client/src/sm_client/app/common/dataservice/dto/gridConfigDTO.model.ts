@@ -1,8 +1,8 @@
-import { BaseRequestDTO } from "./baseRequestDTO.model";
+import { GridLayoutDTO } from "./gridLayoutDTO.model";
 
 
 
-export interface GridConfigDTO extends BaseRequestDTO {
+export interface GridConfigDTO extends GridLayoutDTO {
      
      isPublic?: boolean;
      securityGroups?: string[];

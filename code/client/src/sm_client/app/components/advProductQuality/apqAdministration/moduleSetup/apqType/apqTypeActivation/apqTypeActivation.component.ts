@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { ApqTypeActivationService } from './apqTypeActivation.service';
 import { ApqTypeService } from '../apqType.service';
 import { ApqTypeDomain } from '../apqType.domain';
@@ -17,13 +17,13 @@ export class ApqTypeActivation extends ApqTypeCommonController implements OnInit
     apqTypeActivationService: ApqTypeActivationService;
     apqTypeService: ApqTypeService;
     domain: ApqTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
 
     constructor(apqTypeActivationService: ApqTypeActivationService, 
         apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("apqTypeActivation", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
         this.apqTypeActivationService = apqTypeActivationService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = apqTypeDomain;
         
     }

@@ -1,6 +1,6 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -13,24 +13,24 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
  
 export class DefectToFactoryRelationCommonController extends BaseComponentController {
     defectToFactoryRelationService: DefectToFactoryRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DefectToFactoryRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(name: string,defectToFactoryRelationService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService,
+    constructor(name: string,defectToFactoryRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter,
         defectToFactoryRelationDomain: DefectToFactoryRelationDomain,
         tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, defectToFactoryRelationDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, defectToFactoryRelationDomain, tipSharedService);
 
         this.domain = defectToFactoryRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.defectToFactoryRelationService = defectToFactoryRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

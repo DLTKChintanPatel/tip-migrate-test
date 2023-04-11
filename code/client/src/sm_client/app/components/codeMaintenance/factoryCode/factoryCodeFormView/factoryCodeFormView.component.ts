@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FactoryCodeFormViewService } from './factoryCodeFormView.service';
 import {FactoryCodeDomain} from '../factoryCode.domain';
@@ -21,24 +21,24 @@ import { GFactoryCode } from '../../../../common/dataservice/domain/gFactoryCode
 
 export class FactoryCodeFormView extends FactoryCodeCommonController implements OnInit, OnDestroy {
     factoryCodeFormViewService: FactoryCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     record: any;
     warningMessOkClickAction: any;
-    constructor(factoryCodeFormViewService: FactoryCodeFormViewService, dataService: DataService,
+    constructor(factoryCodeFormViewService: FactoryCodeFormViewService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("factoryCodeFormViewService", dataService, uiRouter, factoryCodeDomain, tipSharedService);
+        super("factoryCodeFormViewService", angularDataService, uiRouter, factoryCodeDomain, tipSharedService);
     
         this.factoryCodeFormViewService = factoryCodeFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = factoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         
         this.warningMessOkClickAction = null;
         this.record = {};

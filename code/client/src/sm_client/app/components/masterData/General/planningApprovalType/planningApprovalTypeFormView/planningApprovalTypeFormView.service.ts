@@ -11,29 +11,29 @@ import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/g
     providedIn: "root"
 })
 export class PlanningApprovalTypeFormViewService {
-    constructor(private dataService: AngularDataService) {
+    constructor(private angularDataService: AngularDataService) {
     }
 
     getApprovalGroupRelationList(params: GPlanApprTypeApprGrpListRequestDTO) {
-        return this.dataService.getGPlanApprovalGroupList(params).pipe(
+        return this.angularDataService.getGPlanApprovalGroupList(params).pipe(
             map(response => response.body)
         );
     }
 
     saveUpdateApprovalGroup(params: SaveUpdateGPlanApprTypeApprGrpRequestDTO) {
-        return this.dataService.saveUpdateGPlanApprovalGroup(params).pipe(
+        return this.angularDataService.saveUpdateGPlanApprovalGroup(params).pipe(
             map(response => response.body)
         );
     }
 
     deleteApprovalGroup(params: DeleteGPlanApprTypeApprGrpRequestDTO) {
-        return this.dataService.deleteGPlanApprovalGroup(params).pipe(
+        return this.angularDataService.deleteGPlanApprovalGroup(params).pipe(
             map(response => response.body)
         );
     }
 
     saveUpdatePlanningApprovalType(params: SaveUpdateGPlanningApprovalTypeRequestDTO) {
-        return this.dataService.saveUpdateGPlanningApprovalType(params).pipe(
+        return this.angularDataService.saveUpdateGPlanningApprovalType(params).pipe(
             map(response => response.body)
         );
     }

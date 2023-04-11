@@ -12,13 +12,13 @@ import {
     GetEventSegmentRelListRequestDTO
 } from "../../../../common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
 import {EventSegmentRelDTO} from "../../../../common/dataservice/dto/eventSegmentRelDTO.model";
-import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     GetEventSegmentRelPartsRequestDTO
 } from "../../../../common/dataservice/dto/getEventSegmentRelPartsRequestDTO.model";
 import {showModal} from "../../../../utils/htmlComponentUtils";
 import {GItemMaster} from "../../../../common/dataservice/domain/gItemMaster.model";
-import {DOMAIN_EVENT_TYPES} from "../../../common/enums-angular";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 
 @Component({
     selector: 'events-segment-relation',
@@ -49,7 +49,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
     dataLoading: boolean;
     isScreenReadOnly: boolean;
 
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild('segmentRelationGrid') segmentRelationDataGrid: GridComponent;
     @ViewChild('partsRelationModalGrid') partRelationDataGrid: GridComponent;
@@ -59,17 +59,17 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
         super("eventsSegmentRelation", eventsDomain, tipSharedService);
         this.eventsSegmentRelationService = eventsSegmentRelationService;
         this.domain = eventsDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.eventSegmentRelListGridContainer = this.enums.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
-        this.eventSegmentRelListGenericName = this.enums.ALTERNATE_PARTS_LIST_GENERIC_NAME;
+        this.eventSegmentRelListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
+        this.eventSegmentRelListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.eventSegmentRelList = [];
 
-        this.eventSegmentRelPartsListGridContainer = this.enums.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
-        this.eventSegmentRelPartsListGenericName = this.enums.ALTERNATE_PARTS_LIST_GENERIC_NAME;
+        this.eventSegmentRelPartsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
+        this.eventSegmentRelPartsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.eventSegmentRelPartsList = [];
 
         if (!this.userData.licenseInfo.fleetManagement) {
@@ -100,8 +100,8 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
     }
 
     setupGrid(): void {
-        this.segRelationGridHelper = new GridHelper(this.dataService, this.eventSegmentRelListGridContainer, this.eventSegmentRelListGenericName, this.segmentRelationDataGrid.getGridInstance());
-        this.partRelationGridHelper = new GridHelper(this.dataService, this.eventSegmentRelPartsListGridContainer, this.eventSegmentRelPartsListGenericName, this.partRelationDataGrid.getGridInstance());
+        this.segRelationGridHelper = new GridHelper(this.angularDataService, this.eventSegmentRelListGridContainer, this.eventSegmentRelListGenericName, this.segmentRelationDataGrid.getGridInstance());
+        this.partRelationGridHelper = new GridHelper(this.angularDataService, this.eventSegmentRelPartsListGridContainer, this.eventSegmentRelPartsListGenericName, this.partRelationDataGrid.getGridInstance());
         this.eventSegmentRelListGridConfig = this.listGetGridConfig();
         this.eventSegmentRelPartsListGridConfig = this.relPartsListGetGridConfig();
     }
@@ -420,7 +420,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

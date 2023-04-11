@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { KeyWordListService } from './keyWordList.service';
 import {KeyWordDomain, KeyWordDomainEventTypes} from '../keyWord.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { GKeyword } from 'src/sm_client/app/common/dataservice/domain/GKeyword.m
 export class KeyWordList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     keyWordListService: KeyWordListService;
     domain: KeyWordDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GKeyword> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(keyWordListService: KeyWordListService, dataService: DataService,
+    constructor(keyWordListService: KeyWordListService, angularDataService: AngularDataService,
         keyWordDomain: KeyWordDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("keyWordList", dataService, uiRouter, keyWordDomain, tipSharedService);
+        super("keyWordList", angularDataService, uiRouter, keyWordDomain, tipSharedService);
 
         this.keyWordListService = keyWordListService;
 
@@ -38,9 +38,9 @@ export class KeyWordList extends BaseComponentController implements OnInit, OnDe
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.KEY_WORD_GRID_GENERIC_NAME;
 
         this.domain = keyWordDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class KeyWordList extends BaseComponentController implements OnInit, OnDe
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GKeyword, KeyWordDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GKeyword, KeyWordDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.keyWordListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

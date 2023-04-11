@@ -110,7 +110,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
     }
 
@@ -133,35 +133,35 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     setCountryCodeListGrid() {
         this.loginIdCountryCodeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER;
         this.loginIdCountryCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME;
-        this.loginIdCountryCodeListGridHelper = new GridHelper(this.dataService, this.loginIdCountryCodeListGridContainer, this.loginIdCountryCodeListGenericName, this.countryCodeDataGrid.getGridInstance());
+        this.loginIdCountryCodeListGridHelper = new GridHelper(this.angularDataService, this.loginIdCountryCodeListGridContainer, this.loginIdCountryCodeListGenericName, this.countryCodeDataGrid.getGridInstance());
         this.loginIdCountryCodeGridConfig = this.getCountryCodeGridConfig();
     }
 
     setAssociationListGrid() {
         this.loginIdAssociationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_LIST_GRID_CONTAINER;
         this.loginIdAssociationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_LIST_GENERIC_NAME;
-        this.loginIdAssociationListGridHelper = new GridHelper(this.dataService, this.loginIdAssociationListGridContainer, this.loginIdAssociationListGenericName, this.loginIdAssociationDataGrid.getGridInstance());
+        this.loginIdAssociationListGridHelper = new GridHelper(this.angularDataService, this.loginIdAssociationListGridContainer, this.loginIdAssociationListGenericName, this.loginIdAssociationDataGrid.getGridInstance());
         this.loginIdAssociationGridConfig = this.getAssociationGridConfig();
     }
 
     setCountryCodeAuditTrailGrid() {
         this.loginIdCountryCodeAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.loginIdCountryCodeAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GENERIC_NAME;
-        this.countryCodeAuditTrailListGridHelper = new GridHelper(this.dataService, this.loginIdCountryCodeAuditTrailListGridContainer, this.loginIdCountryCodeAuditTrailListGenericName, this.countryCodeAuditTrailDataGrid.getGridInstance());
+        this.countryCodeAuditTrailListGridHelper = new GridHelper(this.angularDataService, this.loginIdCountryCodeAuditTrailListGridContainer, this.loginIdCountryCodeAuditTrailListGenericName, this.countryCodeAuditTrailDataGrid.getGridInstance());
         this.loginIdCountryCodeAuditTrailListGridConfig = this.getCountryCodeAuditTrailGridConfig();
     }
 
     setLoginIdAuditTrailGrid() {
         this.loginIdAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.loginIdAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_AUDIT_TRAIL_LIST_GENERIC_NAME;
-        this.loginIdAuditTrailGridHelper = new GridHelper(this.dataService, this.loginIdAuditTrailListGridContainer, this.loginIdAuditTrailListGenericName, this.loginIdAuditTrailDataGrid.getGridInstance());
+        this.loginIdAuditTrailGridHelper = new GridHelper(this.angularDataService, this.loginIdAuditTrailListGridContainer, this.loginIdAuditTrailListGenericName, this.loginIdAuditTrailDataGrid.getGridInstance());
         this.loginIdAuditTrailListGridConfig = this.getLoginIdAuditTrailGridConfig();
     }
 
     setAssociationAuditTrailGrid() {
         this.loginIdAssociationAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.loginIdAssociationAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GENERIC_NAME;
-        this.associationAuditTrailGridHelper = new GridHelper(this.dataService, this.loginIdAssociationAuditTrailListGridContainer, this.loginIdAssociationAuditTrailListGenericName, this.associationAuditTrailDataGrid.getGridInstance());
+        this.associationAuditTrailGridHelper = new GridHelper(this.angularDataService, this.loginIdAssociationAuditTrailListGridContainer, this.loginIdAssociationAuditTrailListGenericName, this.associationAuditTrailDataGrid.getGridInstance());
         this.loginIdAssociationAuditTrailListGridConfig = this.getAssociationAuditTrailGridConfig();
     }
 

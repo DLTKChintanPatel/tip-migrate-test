@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {AssetInventoryService} from './assetInventory.service';
 import {AssetInventoryDomain} from './assetInventory.domain';
@@ -17,7 +17,7 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '.
 
 export class AssetInventory extends BaseComponentController implements OnInit, OnDestroy{
     assetInventoryService: AssetInventoryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AssetInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -25,15 +25,15 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
 
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
 
-    constructor(assetInventoryService: AssetInventoryService, dataService: DataService, assetInventoryDomain: AssetInventoryDomain, 
+    constructor(assetInventoryService: AssetInventoryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('assetInventory', dataService, uiRouter, assetInventoryDomain, tipSharedService);
+        super('assetInventory', angularDataService, uiRouter, assetInventoryDomain, tipSharedService);
         this.domain = assetInventoryDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.assetInventoryService = assetInventoryService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;     
         super.activate();
     }

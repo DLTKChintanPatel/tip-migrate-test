@@ -47,14 +47,14 @@
         <div class="col-xs-12" *ngFor="let agent of agentGrids">  
             <label style="margin-top: 10px;">{{gridLabel[agent.grid]}}</label>
             <div>
-                <tip-grid-angular
+                <tip-grid
                    #maintainenceGrid
                     [gridContainer]="gridAgentMaintenanceContainer[agent.grid]"
                     [gridConfig]="gridAgentMaintenanceConfig[agent.grid]"
                     [results]="paginatedGridDataSource[agent.grid]"
                     [lang]="vari[0]"
                    >
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
     </div>

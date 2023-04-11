@@ -81,13 +81,13 @@
                 deletestate="onGridConfigDeleteClick"
                 pagescope="vm">
             </tipgrid> -->
-            <tip-grid-angular #receivingInspectionGrid
+            <tip-grid #receivingInspectionGrid
                 [gridContainer]="receivingInspectionGridContainer" 
                 [gridConfig]="receivingInspectionGridConfig" 
                 [results]="domain.receivingInspectionListData" 
                 [stateGenericName]="receivingInspectionGenericName"
                 [lang]="vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
             <!-- [gridHelper]="receivingInspectionListGridHelper" -->
         </div>
     </div>
@@ -138,12 +138,12 @@
                             lang="vari[0]"
                             pagescope="vm">
                         </tipgrid> -->
-                        <tip-grid-angular #riAssigneeGrid
+                        <tip-grid #riAssigneeGrid
                             [gridContainer]="riAssigneeGridContainer" 
                             [gridConfig]="riAssigneeGridConfig" 
                             [results]="riAssigneeListData" 
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                         <!-- [stateGenericName]="riMaintenanceGenericName"
                         [gridHelper]="riMaintenanceListGridHelper" -->
                     </div>

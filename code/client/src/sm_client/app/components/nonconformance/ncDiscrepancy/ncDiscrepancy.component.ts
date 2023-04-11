@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -79,6 +79,7 @@ import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { map } from "rxjs/operators";
 
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
@@ -288,8 +289,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.screenPermWca = (this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E');
         this.screenPermWd = (this.userData.menuAccessMap.NCtsDisposition349 && this.userData.menuAccessMap.NCtsDisposition349.accessType == 'E');
 
-        this.llBomListGridContainer = this.enums.LL_BOM_LIST_GRID_CONTAINER;
-        this.llBomListGenericName = this.enums.LL_BOM_LIST_GENERIC_NAME;
+        this.llBomListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LL_BOM_LIST_GRID_CONTAINER;
+        this.llBomListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.LL_BOM_LIST_GENERIC_NAME;
         this.ncLineItem = {};
 
         this.ncData = {};
@@ -323,9 +324,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.internalUser = this.userData.restrictSupplier ? false : true;
         this.hasDependency = true;
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" || this.siState == "app.testinspect.testinspectnccreate") {
-            this.domain.setNcData(this.tipSharedService.dataService.getNcData());
+            this.domain.setNcData(this.tipSharedService.angularDataService.getNcData());
             this.domain.setSiStateData(this.siState);
-            this.domain.setSelectedListRow(this.tipSharedService.dataService.getNcData().ncRecord);
+            this.domain.setSelectedListRow(this.tipSharedService.angularDataService.getNcData().ncRecord);
             this.domain.selectedListRow.isNcViewOnly = false;
         } else if (this.tipSharedService.stateInfoService.getPreviousState() == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" || this.tipSharedService.stateInfoService.getPreviousState() == "app.ipinspect.ipinspectresult") {
             this.domain.setNcData(this.stateParams.ncData);
@@ -377,8 +378,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.process();
         });
 
-		this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
@@ -395,10 +396,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 	}
 
 	ngAfterViewInit(): void {
-		this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTypeListGridContainerFailChain, this.ncTypeListGenericName, this.ncTypeListGrid.getGridInstance());
-		this.llBomListGridHelper = new GridHelper(this.tipSharedService.dataService, this.llBomListGridContainer, this.llBomListGenericName, this.llBomListGrid.getGridInstance());
-		this.popUp75PnGridHelper = new GridHelper(this.tipSharedService.dataService, this.popUp75PnContainer, this.popUp75PnGenericName, this.popUp75PnGrid.getGridInstance());
-		this.ncTraceableHistoryGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTraceableHistoryGridContainer, this.ncTraceableHistoryGenericName, this.ncTraceableHistoryGrid.getGridInstance());
+		this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTypeListGridContainerFailChain, this.ncTypeListGenericName, this.ncTypeListGrid.getGridInstance());
+		this.llBomListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.llBomListGridContainer, this.llBomListGenericName, this.llBomListGrid.getGridInstance());
+		this.popUp75PnGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.popUp75PnContainer, this.popUp75PnGenericName, this.popUp75PnGrid.getGridInstance());
+		this.ncTraceableHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTraceableHistoryGridContainer, this.ncTraceableHistoryGenericName, this.ncTraceableHistoryGrid.getGridInstance());
         this.setEditorConfigForStandardDisp();
         this.setEditorConfigCa();
         this.setEditorConfigCo();
@@ -1783,8 +1784,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     "referenceDesignator": this.ncLineItem.referenceDesignator,
                     "businessUnit":        this.ncRecord.businessUnit
                 };
-                this.tipSharedService.dataService.getTraceableBOMDrilldown(params).then(result => {
-                    let data = result.data;
+                this.tipSharedService.angularDataService.getTraceableBOMDrilldown(params).pipe(map(response => response.body)).subscribe(result => {
+                    let data = result;
                     if (data.message) {
                         this.focusId = null;
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -2048,12 +2049,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.ncType = data.ncType;
                         this.domain.setNcType(this.ncType);
                         this.domain.ncTypeObject = this.ncType;
-                        this.tipSharedService.dataService.nonconformSavedData.tempNcType = this.ncType;
-                        this.tipSharedService.dataService.nonconformSavedData.tempNcData = this.ncData;
-                        this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                        this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                        this.tipSharedService.dataService.nonconformSavedData.childNcCreating = true;
-                        this.tipSharedService.dataService.nonconformSavedData.previousState = this.tipSharedService.stateInfoService.getCurrentState();
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                        this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                        this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = true;
+                        this.tipSharedService.angularDataService.nonconformSavedData.previousState = this.tipSharedService.stateInfoService.getCurrentState();
                         this.domain.stateToReturn = this.tipSharedService.stateInfoService.getCurrentState();
                         this.navigateToIdentification(null, true);
                     }
@@ -2163,12 +2164,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (pass) {
                 this.domain.setNcType(ncType);
                 this.domain.ncTypeObject = ncType;
-                this.tipSharedService.dataService.nonconformSavedData.tempNcType = this.ncType;
-                this.tipSharedService.dataService.nonconformSavedData.tempNcData = this.ncData;
-                this.tipSharedService.dataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
-                this.tipSharedService.dataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
-                this.tipSharedService.dataService.nonconformSavedData.childNcCreating = true;
-                this.tipSharedService.dataService.nonconformSavedData.previousState = this.tipSharedService.stateInfoService.getCurrentState();
+                this.tipSharedService.angularDataService.nonconformSavedData.tempNcType = this.ncType;
+                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = this.ncData;
+                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter = this.ncLineItem.ncLetter;
+                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = true;
+                this.tipSharedService.angularDataService.nonconformSavedData.previousState = this.tipSharedService.stateInfoService.getCurrentState();
                 this.domain.stateToReturn = this.tipSharedService.stateInfoService.getCurrentState();
                 this.navigateToIdentification(null, true);
             }
@@ -2254,7 +2255,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage.this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.acceptedWarning = true;
                                 this.processToNextStatus(isAutoClose);
@@ -3620,7 +3621,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             return false;
                         }
                     }
-                    this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
+                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
@@ -3741,12 +3742,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.multiSelectFindForm = false;
         this.newRec = 0;
 
-        this.popUp75SerialNumContainer = this.enums.POP_UP_75_SERIAL_NUM_CONTAINER;
+        this.popUp75SerialNumContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_SERIAL_NUM_CONTAINER;
         this.popUp75SerialNumGridConfig = this.getPopup75SerialNumGridConfig();
         this.popUp75SerialNumList = [];
 
-        this.popUp75PnContainer = this.enums.POP_UP_75_PN_CONTAINER;
-        this.popUp75PnGenericName = this.enums.POP_UP_75_PN_GENERIC_NAME;
+        this.popUp75PnContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_PN_CONTAINER;
+        this.popUp75PnGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_75_PN_GENERIC_NAME;
         this.popUp75PnGridConfig = this.getPopup75PnGridConfig();
 
         this.loadPopup75PnData();
@@ -3934,9 +3935,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "isDeleting":             true
         };
         params.ncTracePopupDetailInfo.push(this.selectedRelation);
-        this.tipSharedService.dataService.saveUpdateNcPopup75DetailData(params).then(data => {
-            if (data.data.message) {
-                let warningMessage = data.data.message;
+        this.tipSharedService.angularDataService.saveUpdateNcPopup75DetailData(params).pipe(map(response => response.body)).subscribe(data => {
+            if (data.message) {
+                let warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.popUp75PnList.splice(this.selectedRelationIndex, 1);
@@ -3951,7 +3952,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     let dataGrid = this.popUp75PnGrid.getGridInstance();
                     dataGrid.selectRows([this.selectedRelation], false);
                 }
-                this.popUp75PnList = data.data.popUp75PnList;
+                this.popUp75PnList = data.popUp75PnList;
                 this.popUp75PnGrid.getGridInstance().refresh();
             }
         });
@@ -3971,22 +3972,22 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "businessUnit":           this.popup75ObjHeader.businessUnit,
                 "isDeleting":             false
             };
-            this.tipSharedService.dataService.saveUpdateNcPopup75DetailData(params).then(result => {
-                if (result.data.message) {
-                    if (result.data.message == "PLEASE_ENTER_VALID_PART_NUMBER") {
+            this.tipSharedService.angularDataService.saveUpdateNcPopup75DetailData(params).pipe(map(response => response.body)).subscribe(result => {
+                if (result.message) {
+                    if (result.message == "PLEASE_ENTER_VALID_PART_NUMBER") {
                         let warningMessage = this.vari[0].PLEASE_ENTER_VALID_PART_NUMBER;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.ncTracePopupDetailPk != 0) {
                             this.loadPopup75PnData();
                         }
                     } else {
-                        let warningMessage = result.data.message;
+                        let warningMessage = result.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
-                    this.popUp75PnList = result.data.popUp75PnList;
+                    this.popUp75PnList = result.popUp75PnList;
                     this.popUp75PnGrid.getGridInstance().refresh();
                 }
             });
@@ -4285,8 +4286,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     openTraceableHistory(serialList: NcSerialMaster[]): void {
         this.ncTraceableHistoryFilterPart = false;
         this.ncTraceableHistoryFilterDisp = false;
-        this.ncTraceableHistoryGridContainer = this.enums.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
-        this.ncTraceableHistoryGenericName = this.enums.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
+        this.ncTraceableHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_CONTAINER;
+        this.ncTraceableHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TRACEABLE_HISTORY_GRID_GENERIC_NAME;
         this.ncTraceableHistoryGridConfig = this.getNcTraceableHistoryGridConfigs(this.ncTraceableHistoryGridContainer);
         let sn = [];
         let lotCode = [];
@@ -4976,7 +4977,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.ncLineItem && (this.ncLineItem.referenceDesignator || this.ncLineItem.dispPn || this.ncLineItem.dispPnSn)) {
             ($('#subAssayCollapse') as any).collapse('show');
         } else {
-            this.getCollapsiblePanelState('#subAssayCollapse', this.enums.NC_DISCREPANCY_SUBASSY_PANEL);
+            this.getCollapsiblePanelState('#subAssayCollapse', this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_DISCREPANCY_SUBASSY_PANEL);
         }
     }
 

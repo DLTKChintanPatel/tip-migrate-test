@@ -3,12 +3,12 @@ import { UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import $log from 'hlog';
 import lodash from "lodash";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
 import { ServerLogRequestDTO } from "src/sm_client/app/common/dataservice/dto/serverLogRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES, LOGGING_LEVEL, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -25,8 +25,7 @@ import { ServerLogMaintenanceService } from "./serverLogMaintenance.service";
 
 export class ServerLogMaintenance extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     serverLogMaintenanceService: ServerLogMaintenanceService;
-    dataService: DataService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     serverLogGridContainer: string;
@@ -51,12 +50,12 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     @ViewChild(DxHtmlEditorComponent) emailHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild('commentsAttachment') emailAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('viewLogModal', { static: false }) viewLogModal: ElementRef;
-    constructor(serverLogMaintenanceService: ServerLogMaintenanceService,
-                messageDialogBoxService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("serverLogMaintenance", tipSharedService.dataService, uiRouter, null, tipSharedService);
+    constructor(serverLogMaintenanceService: ServerLogMaintenanceService, angularDataService: AngularDataService,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("serverLogMaintenance", angularDataService, uiRouter, null, tipSharedService);
         
         this.serverLogMaintenanceService = serverLogMaintenanceService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
     }

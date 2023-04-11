@@ -27,7 +27,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-12">
 
-            <tip-grid-angular
+            <tip-grid
             [gridContainer]="loginIdProgramCodeAccessGridContainer"
             [gridConfig]="loginIdProgramCodeAccessGridConfig"
             [results]="loginIdProgramCodeAccessGridData"
@@ -35,7 +35,7 @@
             [lang]="vari[0]"
             [gridHelper]="loginIdProgramCodeAccessGridHelper"
             >
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -48,7 +48,7 @@
                 {{vari[0].AUDIT_TRAIL}}
             </div>
             <div class="modal-body">
-                <tip-grid-angular
+                <tip-grid
                 [gridContainer]="programCodeHistoryGridContainer"
                 [gridConfig]="programCodeHistoryGridConfig"
                 [results]="programCodeHistoryData"
@@ -56,7 +56,7 @@
                 [lang]="vari[0]"
                 [gridHelper]="programCodeHistoryGridHelper"
                 >
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
@@ -74,7 +74,7 @@
             </div>
             <div class="modal-body">
                 
-                <tip-grid-angular
+                <tip-grid
                 [gridContainer]="allBusinessUnitsGridContainer"
                 [gridConfig]="allBusinessUnitsGridConfig"
                 [results]="allBusinessUnitsData"
@@ -83,7 +83,7 @@
                 [gridHelper]="allBusinessUnitsGridHelper"
                 >
 
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>

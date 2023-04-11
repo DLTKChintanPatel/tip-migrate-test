@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DispositionCodeFormViewService } from './dispositionCodeFormView.service';
 import { DispositionCodeDomain } from '../dispositionCode.domain';
@@ -16,7 +16,7 @@ import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCod
     templateUrl: './dispositionCodeFormView.html'
 })
 export class DispositionCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DispositionCodeDomain;
     uiRouter: UIRouter;
     record: GDispCodes;
@@ -24,13 +24,13 @@ export class DispositionCodeFormView extends BaseComponentController implements 
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(private dispositionCodeFormViewService: DispositionCodeFormViewService, dataService: DataService,
+    constructor(private dispositionCodeFormViewService: DispositionCodeFormViewService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dispositionCodeFormView", dataService, uiRouter, dispositionCodeDomain, tipSharedService)
+        super("dispositionCodeFormView", angularDataService, uiRouter, dispositionCodeDomain, tipSharedService)
 
         this.domain = dispositionCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = {};
     }
 

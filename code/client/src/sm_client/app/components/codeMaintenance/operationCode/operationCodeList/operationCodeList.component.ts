@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {UIRouter} from '@uirouter/angular';
 import { OperationCodeListService } from './operationCodeList.service';
@@ -18,7 +18,6 @@ import { getGridInstance, GridComponent, gridDoubleClick } from '../../../tipBas
 import BaseComponentController from '../../../baseComponent.controller';
 import DevExpress from "devextreme/bundles/dx.all";
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import DataSource from 'devextreme/data/data_source';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 
@@ -28,7 +27,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
   })
 export class OperationCodeListComponent extends BaseComponentController implements OnInit, OnDestroy {
     operationCodeListService : OperationCodeListService;
-    dataService : DataService;
+    angularDataService : AngularDataService;
     vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
@@ -45,12 +44,11 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     operationCodeListGridConfig: TipGridConfig<any>;
     tipSharedService : TipSharedService;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
-    angularDataService: AngularDataService;
     gridHelper: GridHelper;
     @ViewChild('operationCodeListGrid') operationCodeListGrid: GridComponent;
     
-    constructor(operationCodeListService : OperationCodeListService,operationCodeQueryService:OperationCodeQueryService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, angularDataService : AngularDataService) {
-        super("operationCodeList", dataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(operationCodeListService : OperationCodeListService,operationCodeQueryService:OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanDomain: MdManufacturingPlanDomain) {
+        super("operationCodeList", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
         super.activate();
         this.operationCodeListService = operationCodeListService;
         this.domain = operationcodedomain;
@@ -108,7 +106,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.operationCodeListGridContainer, this.operationCodeListGenericName, this.operationCodeListGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.operationCodeListGridContainer, this.operationCodeListGenericName, this.operationCodeListGrid.getGridInstance());
         this.loadData();
         this.mapSource = this.getMapsource();
         if (!this.domain.gridSettings) {

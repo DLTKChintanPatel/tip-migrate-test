@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RepairQueryService } from './repairQuery.service';
 import {RepairDomain} from '../repair.domain';
@@ -19,7 +19,7 @@ import $log from 'hlog'
   })
 export class RepairQuery extends BaseComponentController implements OnInit, OnDestroy {
     repairQueryService: RepairQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -28,16 +28,16 @@ export class RepairQuery extends BaseComponentController implements OnInit, OnDe
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(repairQueryService: RepairQueryService, dataService: DataService, 
+    constructor(repairQueryService: RepairQueryService, angularDataService: AngularDataService, 
         repairDomain: RepairDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("repairQuery", dataService, uiRouter, repairDomain, tipSharedService);
+        super("repairQuery", angularDataService, uiRouter, repairDomain, tipSharedService);
         
         this.repairQueryService = repairQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = repairDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

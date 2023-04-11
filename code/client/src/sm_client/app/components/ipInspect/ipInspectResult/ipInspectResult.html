@@ -122,12 +122,12 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-xs-12">
-                <tip-grid-angular #ipInspectResultGrid
+                <tip-grid #ipInspectResultGrid
                     [gridContainer]= "ipInspectResultGridContainer" 
                     [gridConfig]= "ipInspectResultGridConfig" 
                     [results]= "ipInspectResultGridData"
                     [lang]= "vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
     </div>
@@ -232,12 +232,12 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-xs-12">
-                <tip-grid-angular 
+                <tip-grid 
                     [gridContainer]="ipInspectResultNonTraceGridContainer" 
                     [gridConfig]="ipInspectResultNonTraceGridConfig" 
                     [results]="ipInspectResultNonTraceGridData" 
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
     </div>
@@ -268,7 +268,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular #createNcPromptGrid [gridContainer]="createNcPromptGridContainer" [gridConfig]="createNcPromptGridConfiguration" [results]="openNcList"></tip-grid-angular> 
+                        <tip-grid #createNcPromptGrid [gridContainer]="createNcPromptGridContainer" [gridConfig]="createNcPromptGridConfiguration" [results]="openNcList"></tip-grid> 
                     </div>
                 </div>
             </div>
@@ -291,7 +291,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular #selectCriteriaGridContainer [gridContainer]="selectCriteriaGridContainer" [gridConfig]="selectCriteriaGridConfig" [results]="criteriaSelectGridData"></tip-grid-angular> 
+                        <tip-grid #selectCriteriaGridContainer [gridContainer]="selectCriteriaGridContainer" [gridConfig]="selectCriteriaGridConfig" [results]="criteriaSelectGridData"></tip-grid> 
                     </div>
                 </div>
             </div>
@@ -314,7 +314,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="ncTypeListGridContainer" [gridConfig]="ncTypeListGridConfig" [results]="ncTypeListGridData"></tip-grid-angular>
+                        <tip-grid [gridContainer]="ncTypeListGridContainer" [gridConfig]="ncTypeListGridConfig" [results]="ncTypeListGridData"></tip-grid>
                     </div>
                 </div>
             </div>
@@ -451,11 +451,11 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #traceableHistoryListGrid
+                        <tip-grid #traceableHistoryListGrid
                             [gridContainer]="traceableHistoryListGridContainer"
                             [gridConfig]="traceableHistoryListGridConfig"
                             [results]="traceableHistoryListGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row">
@@ -488,11 +488,11 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular
+                        <tip-grid
                              [gridContainer]="ipAuditListGridContainer" 
                              [gridConfig]="ipAuditListGridConfig" 
                              [results]="ipAuditListGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -687,12 +687,12 @@
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <tip-grid-angular #selectBOMPartRevGrid
+                        <tip-grid #selectBOMPartRevGrid
                             [gridContainer]="selectBOMPartRevContainer"
                             [gridConfig]="bomPartRevGridConfig"
                             [results]="snBOMUpperList"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -853,12 +853,12 @@
             <div class="modal-body">
                 <div class="row" *ngIf="displayIPInspectList">
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="ipInspectGridContainer" [gridConfig]="ipInspectGridConfig" [results]="ipInspectGridData" gridcanedit="false"></tip-grid-angular>
+                        <tip-grid [gridContainer]="ipInspectGridContainer" [gridConfig]="ipInspectGridConfig" [results]="ipInspectGridData" gridcanedit="false"></tip-grid>
                     </div>
                 </div>
                 <div class="row" *ngIf="displayNCList">
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="ncGridContainer" [gridConfig]="ncGridConfig" [results]="ncGridData" gridcanedit="false"></tip-grid-angular>
+                        <tip-grid [gridContainer]="ncGridContainer" [gridConfig]="ncGridConfig" [results]="ncGridData" gridcanedit="false"></tip-grid>
                     </div>
                 </div>
             </div>

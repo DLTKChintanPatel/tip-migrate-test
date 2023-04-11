@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CaCategory } from 'src/sm_client/app/common/dataservice/domain/caCategory.model';
 
 @Component({
@@ -21,7 +20,6 @@ export class AssetCategoryFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData: AssetCategoryFindFormType;
     assetCategoryMRUValues: string[];
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,13 +27,12 @@ export class AssetCategoryFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.angularDataService = angularDataService;
-        this.userData = dataService.getUser().getUserData();
+           this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.assetCategoryMRUValues = this.dataService.getMRUList("caCategoryMRU");
+        this.assetCategoryMRUValues = this.angularDataService.getMRUList("caCategoryMRU");
 	}
 
     ngOnInit(): void {
@@ -76,7 +73,7 @@ export class AssetCategoryFindFormComponent implements OnInit {
 
     findAssetCategory() {
         if (this.findFormData.assetCategory) {
-            this.dataService.addMRUEntry("caCategoryMRU", this.findFormData.assetCategory);
+            this.angularDataService.addMRUEntry("caCategoryMRU", this.findFormData.assetCategory);
         }
 
         this.gridInfo.gridData = [];

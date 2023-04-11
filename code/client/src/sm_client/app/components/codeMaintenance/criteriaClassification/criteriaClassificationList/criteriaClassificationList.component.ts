@@ -5,7 +5,7 @@ import { CriteriaClassificationCommonController } from '../criteriaClassificatio
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CriteriaClassificationListService } from './criteriaClassificationList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -39,9 +39,9 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
     firstLoad: boolean;
     
    
-    constructor(criteriaClassificationListService: CriteriaClassificationListService, dataService: DataService, criteriaClassificationdomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+    constructor(criteriaClassificationListService: CriteriaClassificationListService, angularDataService: AngularDataService, criteriaClassificationdomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
      
-        super('criteriaClassificationList', dataService, uiRouter, criteriaClassificationdomain, tipSharedService);
+        super('criteriaClassificationList', angularDataService, uiRouter, criteriaClassificationdomain, tipSharedService);
      
         this.criteriaClassificationListService = criteriaClassificationListService;
 
@@ -63,7 +63,7 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.criteriaClassificationGridHelper = new GridHelper(this.dataService, this.criteriaClassificationGridContainer, this.criteriaClassificationListGridGenericName, this.dataGrid.getGridInstance());
+        this.criteriaClassificationGridHelper = new GridHelper(this.angularDataService, this.criteriaClassificationGridContainer, this.criteriaClassificationListGridGenericName, this.dataGrid.getGridInstance());
         this.criteriaClassificationGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

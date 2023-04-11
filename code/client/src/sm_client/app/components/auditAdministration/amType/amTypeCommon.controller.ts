@@ -8,14 +8,14 @@ import { AmTypeDomain } from './amType.domain';
 import { AmTypeService } from "./amType.service";
 import { AmTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/amTypeListResponseDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { LocalizationServiceType } from './../../../common/localizationServiceAngular/localizationService.type';
-import { LocalizationService } from './../../../common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from '../../../common/localizationService/localizationService.type';
+import { LocalizationService } from '../../../common/localizationService/localizationService';
 
 
 export class AmTypeCommonController extends BaseComponentController {
     constructor(public name: string, public domain: AmTypeDomain, 
         public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     setScreenAccess() {

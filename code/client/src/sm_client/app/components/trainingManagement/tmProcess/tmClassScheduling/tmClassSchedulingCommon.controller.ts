@@ -17,7 +17,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     userAcceptedAllWarnings: boolean;
 
     constructor(public name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService,  public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
     }
 
@@ -35,7 +35,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     }
 
     showMessageBox(msg: string, decision: string): Promise<string> {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), decision);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
     navToListTab(): void {

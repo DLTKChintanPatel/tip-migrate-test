@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CapabilityCodeListService } from './capabilityCodeList.service';
 import {CapabilityCodeDomain, CapabilityCodeDomainEventTypes} from '../capabilityCode.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { SrPCodeStatus } from 'src/sm_client/app/common/dataservice/domain/SrPCo
 export class CapabilityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     capabilityCodeListService: CapabilityCodeListService;
     domain: CapabilityCodeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SrPCodeStatus> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(capabilityCodeListService: CapabilityCodeListService, dataService: DataService,
+    constructor(capabilityCodeListService: CapabilityCodeListService, angularDataService: AngularDataService,
         capabilityCodeDomain: CapabilityCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("capabilityCodeList", dataService, uiRouter, capabilityCodeDomain, tipSharedService);
+        super("capabilityCodeList", angularDataService, uiRouter, capabilityCodeDomain, tipSharedService);
 
         this.capabilityCodeListService = capabilityCodeListService;
 
@@ -38,9 +38,9 @@ export class CapabilityCodeList extends BaseComponentController implements OnIni
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CAPABILITY_CODE_GRID_GENERIC_NAME;
 
         this.domain = capabilityCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class CapabilityCodeList extends BaseComponentController implements OnIni
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrPCodeStatus, CapabilityCodeDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrPCodeStatus, CapabilityCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.capabilityCodeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

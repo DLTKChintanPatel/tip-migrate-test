@@ -4,9 +4,9 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {SpcParametersService} from './spcParameters.service';
 import {SpcParametersDomain} from './spcParameters.domain';
 import {SpcParametersCommonController} from "./spcParametersCommon.controller";
-import {cancelAttachmentBars, saveAttachmentBars} from "../../../../attachmentBar/attachmentBar";
 import lodash from "lodash";
 import {SpcSetupSaveRequestDTO} from "../../../../../common/dataservice/dto/spcSetupSaveRequestDTO.model";
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
     selector: 'spc-parameters',
@@ -22,7 +22,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
         super("SpcParameters", spcParametersDomain, tipSharedService);
 
         this.domain = spcParametersDomain;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.spcParametersService = spcParametersService;
         this.tipSharedService = tipSharedService;
     }
@@ -132,7 +132,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.clearFlags();
             this.domain.dispatchEvent('SPC_PARAMETERS_RECORD_CHANGED');
         });
@@ -144,7 +144,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     }
 
     saveChanges() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             let params: SpcSetupSaveRequestDTO = {
                 "spcSetup": this.domain.currentSelectedRecord,
                 "businessUnit": this.userData.businessUnit

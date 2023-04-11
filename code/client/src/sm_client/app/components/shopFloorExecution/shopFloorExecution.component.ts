@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
-import { NotificationService } from '../../common/notification/notification.svc';
 import {TcDetailService} from '../traceableConfiguration/tcDetail/tcDetail.service';
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -33,7 +32,7 @@ import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { ShopFloorExecutionDomain } from './shopFloorExecution.domain';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { MaterialExpirationWarningMessagesComponent } from '../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component';
+import { MaterialExpirationWarningMessagesComponent } from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
@@ -153,6 +152,9 @@ import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from '../../common/datase
 import { LoginIdQueryRequestDTO } from '../../common/dataservice/dto/loginIdQueryRequestDTO.model';
 import { TcmInventory } from '../../common/dataservice/domain/tcmInventory.model';
 import { SpecInstComponent } from '../tipCommonComponents/specInstComponent/specInstComponent.component';
+import { NotificationService } from '../../common/notification/notification.service';
+import { TipSfeMultiOpClockComponent } from '../common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
+import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 
 
 @Component({
@@ -606,7 +608,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-
+    tipSfeMultiOpClockComponent = new LazyLoadedChildHelper<TipSfeMultiOpClockComponent>();
+    @ViewChild(TipSfeMultiOpClockComponent) set tipSfeMultiOpClockInit(element: TipSfeMultiOpClockComponent) {
+        this.tipSfeMultiOpClockComponent.componentSetter(element);
+    }
 
     constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
             tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService) {
@@ -617,7 +622,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.serialNumbers = null;
         this.serialNumbersGridData = [];
         this.pieceLevelDataCaptureGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PIECE_LEVEL_DATA_CAPTURE_GRID;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.notificationService = notificationService;
         this.sfeRequiredToolListingGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_REQUIRED_TOOL_LISTING_GRID_CONTAINER;
         this.sfeRequiredToolListingGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_REQUIRED_TOOL_LISTING_GRID_GENERIC_NAME;
@@ -684,7 +689,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.secondPaneVisible = true;
         this.currentStateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.tipSharedService.rootScope.$on('UPDATED_INSPECTION_FOR_OPERATION',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATED_INSPECTION_FOR_OPERATION', () => {
             this.loadWoOperationsList(this.domain.selectedWorkOrderData);
         });
         this.activate();
@@ -695,8 +700,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         this.sfeEntryStateParams = this.tipSharedService.uiRouter.globals.params.data;
         this.disableTraceabilityModalDragging();
-        this.vari = this.dataService.returnLanguage();
-        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
         if (!this.userData.businessUnitObj.gBusinessUnitExt) {
             this.userData.businessUnitObj.gBusinessUnitExt = {};
         }
@@ -745,8 +750,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.buildQuickEntry(this.vari[0]);
             }
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY',() => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 if (this.domain.QEChoices.length == 0) {
                     this.buildQuickEntry(this.vari[0]);
                 }
@@ -778,8 +783,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.setRecordDataCapture = this.setRecordDataCapture.bind(this);
         
         // TODO Migration: Need to change these broadcasts using rootscope. We may need to create a global event service
-        this.tipSharedService.rootScope.$on('UPDATE_LANG',() => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
             this.buildQuickEntry(this.vari[0]);
         });
         
@@ -787,24 +792,24 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.loadWoOperationsList(this.domain.selectedWorkOrderData);
         });
 
-        this.tipSharedService.rootScope.$on('REFRESH_CURRENT_DATA',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'REFRESH_CURRENT_DATA', () => {
             this.refreshCurrentData();
         });
 
-        this.tipSharedService.rootScope.$on('UPDATE_OP_STATUS',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_OP_STATUS', () => {
             this.startOperationIfNotStarted();
         });
 
-        this.tipSharedService.rootScope.$on('IP_INSP_CREATED_UPDATE_OP_STATUS',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'IP_INSP_CREATED_UPDATE_OP_STATUS', () => {
             this.startOperationIfNotStarted();
         });
 
-        this.tipSharedService.rootScope.$on("USER_DATA_CHANGED_DUE_TO_BU_CHANGE",() => {
-            this.userData = this.dataService.getUser().getUserData();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, "USER_DATA_CHANGED_DUE_TO_BU_CHANGE", () => {
+            this.userData = this.angularDataService.getUser().getUserData();
         });
         
 
-        this.tipSharedService.rootScope.$on('TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER',() => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER', () => {
             let woOperationStepRecord = lodash.get(this.domain, 'currentOperationInfo.woOperationStepRecord');
             this.takeConfirmationToCloseWO(woOperationStepRecord);
         });
@@ -890,11 +895,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.setCurrentOpIndex.bind(this.domain),
         );
         this.domain.timeLapseNonSerializedBatchSelectDataGrid = this.timeLapseNonSerializedBatchSelectDataGrid;
-        this.domain.timeLapseNonSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.timeLapseNonSerializedBatchSelectGenericName,
+        this.domain.timeLapseNonSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.timeLapseNonSerializedBatchSelectGenericName,
             this.domain.timeLapseNonSerializedBatchSelectGenericName, this.domain.timeLapseNonSerializedBatchSelectDataGrid.getGridInstance());
         this.lang = this.vari[0];
         this.domain.sfeOperationQuickDataGrid = this.sfeOperationQuickDataGrid;
-        this.domain.sfeOperationQuickGridHelper = new GridHelper(this.tipSharedService.dataService,this.domain.sfeOperationQuickGridContainer,
+        this.domain.sfeOperationQuickGridHelper = new GridHelper(this.tipSharedService.angularDataService,this.domain.sfeOperationQuickGridContainer,
             this.domain.sfeOperationQuickListGenericName, this.sfeOperationQuickDataGrid.getGridInstance());
         this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig();
         this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
@@ -1165,7 +1170,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (!objectIsEmpty(this.domain.currentSelectedBatch)) {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
                     if (this.notificationService) {
-                        this.notificationService.unsubscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit));
+                        this.notificationService.unsubscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit), this);
                     }
                 }
                 super.cleanup();
@@ -1179,7 +1184,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 super.cleanup("unloadHandler");
                 if (!objectIsEmpty(this.domain.currentSelectedBatch)) {
                     this.unlockBatchRecord(this.domain.currentSelectedBatch.sfeBatchRecordsPk, true);
-                    this.notificationService.unsubscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit));
+                    this.notificationService.unsubscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch.sfeBatchRecordsPk, this.userData.businessUnit), this);
                 }
                 break;
             }
@@ -4678,7 +4683,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getLowerLevelGridConfig(userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridConfig<SfeTcLowerLevel> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcLowerLevelGridContainer); //Load default config from Grid Component
-        this.tcLowerLevelGridHelper = new GridHelper(this.tipSharedService.dataService, this.tcLowerLevelGridContainer, 
+        this.tcLowerLevelGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tcLowerLevelGridContainer, 
             this.tcLowerLevelConfigGenericName, this.tcLowerLevelDataGrid.getGridInstance());
         gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, userCanEdit, isSerialized, sendWoMaterialTransactToOracle);
         gridConfig.columnAutoWidth = true;
@@ -5365,7 +5370,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
         this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
         this.domain.opGridContainer = 'sfeOperationsGridContainer';
-        this.domain.sfeOperationsGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
+        this.domain.sfeOperationsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATIONS_LIST_GENERIC_NAME;
         this.loadOperationsList();
         this.domain.travelerReportGridConfig = this.getTravelerReportGridConfig();
         showModal('#travelerReportModal');
@@ -5447,7 +5452,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
         };
-        this.domain.traverReportGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.opGridContainer,
+        this.domain.traverReportGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.opGridContainer,
             this.domain.sfeOperationsGenericName, this.traverReportDataGrid.getGridInstance());
         travelerReportGridConfig.stateStoring = this.domain.traverReportGridHelper.initGridStateStoring();
         return travelerReportGridConfig;
@@ -8030,7 +8035,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             hideModal("#recordTraceabilityModal");
             this.setFocusToBarcodeInput("barCodeInput");
             if (this.domain.tcLowerLevelDataChanged) {
-                this.tipSharedService.rootScope.broadCast('GET_TC_LOWER_LEVEL_LIST');
+                this.tipSharedService.appDomain.dispatchEvent('GET_TC_LOWER_LEVEL_LIST');
             }
             this.tcLowerLevelList = [];
             this.tcOldLowerLevelList = [];
@@ -8224,7 +8229,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     populateGroupListing(selectedRows: OperationStepBatchDTO[], afterCreateGroup: boolean, filterOutCompleteGroups: boolean = false, 
                 useAllSelectedRowsWithoutFiltering: boolean = false): void {
-        this.domain.sfeGroupListingGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.sfeGroupListingGridContainer, this.domain.sfeGroupListingGenericName, 
+        this.domain.sfeGroupListingGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.sfeGroupListingGridContainer, this.domain.sfeGroupListingGenericName, 
             this.sfeGroupListingDataGrid.getGridInstance());
         this.domain.sfeGroupListingGridConfig = this.getGroupListingGridConfig();
         this.domain.currentlySelectedGroupManagementRow = {};
@@ -8521,7 +8526,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.customElementDtoList = [];
         this.domain.instructionDataList = [];
         this.customDataCaptureView = [];
-        this.domain.sfeGroupManagementWoGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.sfeGroupManagementWoGridContainer, this.domain.sfeGroupManagementWoGridGenericName,
+        this.domain.sfeGroupManagementWoGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.sfeGroupManagementWoGridContainer, this.domain.sfeGroupManagementWoGridGenericName,
             this.sfeGroupManagementWoDataGrid.getGridInstance());
         this.domain.sfeGroupManagementWoGridConfig = this.getGroupManagementWoGridConfig();
         this.domain.showGroupManagementFooter = true;
@@ -9477,8 +9482,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.groupManagementWoGridData.forEach(row => {
                     let statusObj = {
                         "stepSn": row.minStepSn,
-                        "status": row.groupStatus == "O" && row.operationStatus != "C" ? this.enums.GROUP_MANAGEMENT_VALIDATION_NOT_STARTED
-                            : this.enums.GROUP_MANGEMENT_VALIDATION_COMPLETED,
+                        "status": row.groupStatus == "O" && row.operationStatus != "C" ? this.enums.GRID_CONTAINERS_GENERIC_NAMES.GROUP_MANAGEMENT_VALIDATION_NOT_STARTED
+                            : this.enums.GRID_CONTAINERS_GENERIC_NAMES.GROUP_MANGEMENT_VALIDATION_COMPLETED,
                         "warningMsg":           "",
                         "failureMsg":           "",
                         "sfeWorkOrderGroupsPk": row.sfeWorkOrderGroupsPk
@@ -10489,7 +10494,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     createSfeWorkOrderGroupsBySelectingSerialNum(): void {
         hideModal('#createGroupModal');
         this.initializeOrResetSerializedGroupcreationValues();
-        this.domain.sfeSerialListingForGroupCreationGridHelper = new GridHelper(this.tipSharedService.dataService, this.domain.sfeSerialListingForGroupCreationGridContainer,
+        this.domain.sfeSerialListingForGroupCreationGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.sfeSerialListingForGroupCreationGridContainer,
             this.domain.sfeSerialListingForGroupCreationGenericName, this.sfeSerialListingForGroupCreationDataGrid.getGridInstance());
         this.domain.sfeSerialListingForGroupCreationGridConfig = this.getSerialListingForGroupCreationGridConfig();
         this.domain.rowIdentifierForGroupCreationRow = 0;
@@ -11878,7 +11883,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             }
         };
-        this.actionItemGridHelper = new GridHelper(this.tipSharedService.dataService, this.actionItemsGridContainer, 
+        this.actionItemGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.actionItemsGridContainer, 
             this.actionItemsListGridGenericName, this.actionItemDataGrid.getGridInstance());
         
         gridConfig.stateStoring = this.actionItemGridHelper.initGridStateStoring();

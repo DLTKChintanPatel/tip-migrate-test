@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import DataSource from "devextreme/data/data_source";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -97,16 +97,16 @@ export class RskListComponent extends RiskManagementCommonController implements 
     }
     
     ngAfterViewInit(): void {
-        this.rskListGridHelper = new GridHelper(this.tipSharedService.dataService, this.rskListGridContainer, this.rskListGenericName, this.rskListGrid.getGridInstance());
+        this.rskListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.rskListGridContainer, this.rskListGenericName, this.rskListGrid.getGridInstance());
         if (this.vari) {
             this.rskListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.rskListGridConfig = this.getListGridConfig(this.vari);
             });
         }
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         if (this.passedQuery) {
             this.loadRskList(this.passedQuery);
             this.passedQuery = null;

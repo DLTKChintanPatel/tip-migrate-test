@@ -4,7 +4,7 @@ import { EndUsePartModelCommonController } from '../endUsePartModelCommon.contro
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelListService } from './endUsePartModelList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -34,9 +34,9 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
     massUpLoginIdFrm: string;
     massUpLoginIdTo: string;
 
-    constructor(endUsePartModelListService: EndUsePartModelListService, dataService: DataService, 
+    constructor(endUsePartModelListService: EndUsePartModelListService, angularDataService: AngularDataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelList", dataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        super("endUsePartModelList", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.endUsePartModelListService = endUsePartModelListService;
 
@@ -55,7 +55,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.endUsePartModelGridHelper = new GridHelper(this.dataService, this.endUsePartModelGridContainer, this.endUsePartModelListGridGenericName, this.dataGrid.getGridInstance());
+        this.endUsePartModelGridHelper = new GridHelper(this.angularDataService, this.endUsePartModelGridContainer, this.endUsePartModelListGridGenericName, this.dataGrid.getGridInstance());
         this.endUsePartModelGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

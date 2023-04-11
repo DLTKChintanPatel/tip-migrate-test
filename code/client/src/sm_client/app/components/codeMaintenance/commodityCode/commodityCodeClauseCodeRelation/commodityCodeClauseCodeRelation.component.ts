@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CommodityCodeClauseCodeRelationService } from './commodityCodeClauseCodeRelation.service';
 import { CommodityCodeDomain } from '../commodityCode.domain';
@@ -30,7 +30,7 @@ import { CommCodeClauseCodeRelationListRequestDTO } from 'src/sm_client/app/comm
 })
 export class CommodityCodeClauseCodeRelation extends BaseComponentController implements OnInit, OnDestroy {
     commodityCodeClauseCodeRelationService: CommodityCodeClauseCodeRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -62,14 +62,14 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     @ViewChild("clauseCodeAttachment") clauseCodeAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("clauseCodeHtmlEditor") clauseCodeHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(commodityCodeClauseCodeRelationService: CommodityCodeClauseCodeRelationService, dataService: DataService,
+    constructor(commodityCodeClauseCodeRelationService: CommodityCodeClauseCodeRelationService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("commodityCodeClauseCodeRelation", dataService, uiRouter, commodityCodeDomain, tipSharedService);
+        super("commodityCodeClauseCodeRelation", angularDataService, uiRouter, commodityCodeDomain, tipSharedService);
 
         this.commodityCodeClauseCodeRelationService = commodityCodeClauseCodeRelationService;
         this.domain = commodityCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 
@@ -98,7 +98,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     }
 
     ngAfterViewInit() {
-        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, 
+        this.gridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, 
             this.gridListGenericName, this.dataGrid.getGridInstance());
         
         this.getEditorConfig();

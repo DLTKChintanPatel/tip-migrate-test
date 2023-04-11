@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ComplaintCodeQueryService } from './complaintCodeQuery.service';
 import {ComplaintCodeDomain} from '../complaintCode.domain';
@@ -18,20 +18,20 @@ import {ComplaintCodeListRequestDTO} from "../../../../common/dataservice/dto/co
 })
 export class ComplaintCodeQuery extends ComplaintCodeCommonController implements OnInit, OnDestroy {
     complaintCodeQueryService: ComplaintCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor( complaintCodeQueryService: ComplaintCodeQueryService, dataService: DataService, complaintCodeDomain: ComplaintCodeDomain,
+    constructor( complaintCodeQueryService: ComplaintCodeQueryService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
                 uiRouter : UIRouter, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
-        super("complaintCodeQuery", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+        super("complaintCodeQuery", angularDataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.complaintCodeQueryService = complaintCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = complaintCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject
+        this.vari = this.angularDataService.languageObject
     }
 
     ngOnInit(): void {

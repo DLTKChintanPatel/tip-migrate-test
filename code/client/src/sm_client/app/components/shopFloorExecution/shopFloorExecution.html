@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div id="shopFloorUi" style="margin: 0px; transition: 0.5s;">
     <div id="shopFloorUiTop" [hidden]="!domain.showSfeHeader">
     <div class="header-contents row white-bk" style="margin: 0px;" (keyup.escape)="escapePressed()">
@@ -272,14 +273,14 @@
             <as-split-area minSize="10" [visible]="domain.firstPaneVisible" [order]="0">
                 <div id="operationQuickView"><!--</div> style="height:100%;z-index: 1;overflow-x: hidden;"> -->
                     <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
-                        <tip-grid-angular #sfeOperationQuickGrid
+                        <tip-grid #sfeOperationQuickGrid
                             [gridContainer]="domain.sfeOperationQuickGridContainer" 
                             [gridConfig]="domain.sfeOperationQuickGridConfig"
                             [results]="domain.sfeOperationQuickGridData" 
                             [stateGenericName]="domain.sfeOperationQuickListGenericName" 
                             [gridHelper]="domain.sfeOperationQuickGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </as-split-area>
@@ -321,14 +322,14 @@
                     <span>{{ skillLevelWarning  }}</span>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
-                            <tip-grid-angular #skillLevelInfoGrid
+                            <tip-grid #skillLevelInfoGrid
                                 [gridContainer]="skillLevelInfoGridContainer" 
                                 [gridConfig]="skillLevelInfoGridConfig"
                                 [results]="skillLevelInfoGridData" 
                                 [stateGenericName]="skillLevelInfoGridGenericName" 
                                 [gridHelper]="skillLevelInfoGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -461,14 +462,14 @@
                 <div class="modal-body">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
-                            <tip-grid-angular #serialNumberGrid
+                            <tip-grid #serialNumberGrid
                                 [gridContainer]="serialNumbersGridContainer" 
                                 [gridConfig]="serialNumbersGridConfig"
                                 [results]="serialNumbersGridData" 
                                 [stateGenericName]="serialNumberGridGenericName" 
                                 [gridHelper]="serialNumberGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                     <div class="margin-btn-rows red-color" *ngIf="hasDestroyedSerial">
@@ -601,14 +602,14 @@
                     <hr>
                     <div class="row">
                         <div class="col-sm-12">
-                            <tip-grid-angular #viewTimeGrid
+                            <tip-grid #viewTimeGrid
                                 [gridContainer]="viewTimeGridContainer" 
                                 [gridConfig]="viewTimeGridConfig"
                                 [results]="viewTimeGridData" 
                                 [stateGenericName]="viewTimeGridGenericName" 
                                 [gridHelper]="viewTimeGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -775,14 +776,14 @@
                                     <div class="row margin-btn-rows" *ngIf="element.elementType === 'customDataCalculation'" >
                                             <!-- <div *ngIf="customDataLoadStatus.get('shopData_' + element.id.toString())" class='col-xs-12 margin-btn-rows' style="height: 400px"> -->
                                             <div class='col-xs-12 margin-btn-rows' style="height: 400px">
-                                                <tip-grid-angular #customDataCalcGridOnShopData 
+                                                <tip-grid #customDataCalcGridOnShopData 
                                                     [gridContainer]="customDataCalcGridContainer + element.id" 
                                                     [gridConfig]="customDataCalcGridConfig"
                                                     [results]="customDataCalcGridData.get(element.id)" 
                                                     [stateGenericName]="customDataCalcGridGenericName + element.id" 
                                                     [gridHelper]="customDataCalcGridHelper.get(element.id)"
                                                     [lang]="vari[0]">
-                                                </tip-grid-angular>
+                                                </tip-grid>
                                             </div>
                                     </div>
                                     <div class="col-sm-12 tipqaui-dotted-border" *ngIf = "element.elementType != 'customDataCalculation'">
@@ -840,14 +841,14 @@
                                                 </button>
                                             </div>
                                             <div class='col-xs-12 margin-btn-rows'>
-                                                <tip-grid-angular #invItemNumberGridOnShopData
+                                                <tip-grid #invItemNumberGridOnShopData
                                                     [gridContainer]="invItemNumberGridContainer + element.id" 
                                                     [gridConfig]="invItemNumberGridConfig"
                                                     [results]="customElementMaterialAllocation.get(element.id)" 
                                                     [stateGenericName]="invItemNumberGridGenericName" 
                                                     [gridHelper]="invItemNumberGridHelper.get(element.id)"
                                                     [lang]="vari[0]">
-                                                </tip-grid-angular>
+                                                </tip-grid>
                                             </div>
                                         </div>
                                         <div class="margin-btn-rows" style="margin:5px;" *ngIf="element.elementType === 'timeLapseEvent'">
@@ -944,14 +945,14 @@
                                             <div class="row" style="padding-top: 5px;">
                                                 <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                                                     <!--+ element.id-->
-                                                    <tip-grid-angular #sfeTimeLapseInfoGridOnShopData
+                                                    <tip-grid #sfeTimeLapseInfoGridOnShopData
                                                         [gridContainer]="sfeTimeLapseInfoGridContainer + element.id" 
                                                         [gridConfig]="timeLapseInfoGridConfig"
                                                         [results]="timeLapseInfoGridDataCollection.get(element.id)" 
                                                         [stateGenericName]="sfeTimeLapseInfoGridGenericName" 
                                                         [gridHelper]="sfeTimeLapseInfoGridHelper.get(element.id)"
                                                         [lang]="vari[0]">
-                                                    </tip-grid-angular>
+                                                    </tip-grid>
                                                 </div>
                                             </div>
                                         </div>
@@ -974,14 +975,14 @@
                                 <button class="btn" title= "delete" *ngIf="domain.currentOperationInfo?.operation?.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit"  [disabled]="isCustomElementEdited || domain.isBatchRecordEdited || domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep || showPieceDataHistory || !showActiveCustomElementValue || disableDeletePieceRow" (click)="openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                             </div>
                             <div class="col-xs-12 col-sm-12 col-md-12">
-                                <tip-grid-angular #pieceLevelDataCaptureGrid
+                                <tip-grid #pieceLevelDataCaptureGrid
                                     [gridContainer]="pieceLevelDataCaptureGridContainer" 
                                     [gridConfig]="pieceLevelElementsGridConfig"
                                     [results]="pieceLevelElementsGridData" 
                                     [stateGenericName]="pieceLevelElementsConfigGenericName" 
                                     [gridHelper]="pieceLevelDataCaptureGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -1077,14 +1078,14 @@
                                 </div>
                                 <br>
                                 <div class="col-sm-12">
-                                    <tip-grid-angular #actionItemGrid
+                                    <tip-grid #actionItemGrid
                                         [gridContainer]="actionItemsGridContainer" 
                                         [gridConfig]="actionItemsGridConfig"
                                         [results]="actionItemRecordsList" 
                                         [stateGenericName]="actionItemsListGridGenericName" 
                                         [gridHelper]="actionItemGridHelper"
                                         [lang]="vari[0]">
-                                    </tip-grid-angular>
+                                    </tip-grid>
                                 </div>
                             </div>
                             <div id="actionItemFormView" class="actionItemTabContent tabcontent white-bk" style="display: none;">
@@ -1272,14 +1273,14 @@
                 <div class="modal-body">
                     <div class="row">   
                         <div class="col-md-12 col-sm-12 col-xs-12">
-                            <tip-grid-angular #actionItemHistoryGrid
+                            <tip-grid #actionItemHistoryGrid
                                 [gridContainer]="actionItemHistoryListGridContainer" 
                                 [gridConfig]="actionItemHistoryListGridConfig"
                                 [results]="actionItemHistoryList" 
                                 [stateGenericName]="actionItemHistoryListGridGenericName" 
                                 [gridHelper]="actionItemHistoryListGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                     <div class="row">
@@ -1340,14 +1341,14 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class='col-xs-12 margin-btn-rows'>
-                            <tip-grid-angular #promptInvItemNumberGrid
+                            <tip-grid #promptInvItemNumberGrid
                                 [gridContainer]="promptInvItemNumberGridContainer" 
                                 [gridConfig]="invItemNumberMultipleSelectGridConfig"
                                 [results]="promptInvItemNumberGridData" 
                                 [stateGenericName]="promptInvItemNumberGridGenericName" 
                                 [gridHelper]="promptInvItemNumberGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -1763,14 +1764,14 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12">
-                                <tip-grid-angular #witnessHistGrid
+                                <tip-grid #witnessHistGrid
                                     [gridContainer]="witnessHistContainer" 
                                     [gridConfig]="witnessHistConfig"
                                     [results]="witnessHistGridData" 
                                     [stateGenericName]="witnessHistGridGenericName" 
                                     [gridHelper]="witnessHistGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -2098,14 +2099,14 @@
                         <div class="col-sm-8">
                             <label>{{vari[0].SELECT_STEPS_TO_INCLUDE_IN_TRAVELER_REPORT}}</label>
                             <div class="col-sm-12">
-                                <tip-grid-angular #travelerReportGrid
+                                <tip-grid #travelerReportGrid
                                     [gridContainer]="domain.opGridContainer" 
                                     [gridConfig]="domain.travelerReportGridConfig"
                                     [results]="domain.originalOperationGridData" 
                                     [stateGenericName]="domain.sfeOperationsGenericName" 
                                     [gridHelper]="domain.traverReportGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>  
                     </div>
@@ -2147,14 +2148,14 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class='col-xs-12 margin-btn-rows'>
-                            <tip-grid-angular #materialExpirationViewOverrideGrid
+                            <tip-grid #materialExpirationViewOverrideGrid
                                 [gridContainer]="materialExpirViewOverrideGridContainer" 
                                 [gridConfig]="materialExpirViewOverrideGridConfig"
                                 [results]="domain.materialExpirViewOverrideGridData" 
                                 [stateGenericName]="materialExpirViewOverrideGridGenericName" 
                                 [gridHelper]="materialExpirationViewOverrideGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                             <tip-attachment-bar #viewOverrideAttachment
                                 class="dropdown"
                                 [vari]="vari"
@@ -2296,14 +2297,14 @@
                     <br/>
                     <div class="row">
                         <div class="col-sm-12"> 
-                            <tip-grid-angular #bomPartRevGrid
+                            <tip-grid #bomPartRevGrid
                                 [gridContainer]="selectBOMPartRevContainer" 
                                 [gridConfig]="bomPartRevGridConfig"
                                 [results]="snBOMUpperList" 
                                 [stateGenericName]="selectBOMPartRevGridGenericName" 
                                 [gridHelper]="selectBOMPartRevGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -2379,14 +2380,14 @@
                     </div>
                     <div class="row">
                         <div class='col-xs-12 col-sm-9 margin-btn-rows'>
-                            <tip-grid-angular #sfeTimeLapseCommencementGrid
+                            <tip-grid #sfeTimeLapseCommencementGrid
                                 [gridContainer]="sfeTimeLapseCommencementGridContainer" 
                                 [gridConfig]="timeLapseCommencementGridConfig"
                                 [results]="timeLapseCommencementGridData" 
                                 [stateGenericName]="sfeTimeLapseCommencementGridGenericName" 
                                 [gridHelper]="sfeTimeLapseCommencementGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                         <div class='col-sm-3 margin-btn-rows'>
                             <button type="button" class="btn btn-sm btn-primary" *ngIf="!isSerialized" (click)="openTimeLapseWarningBatchSelectPrompt(false)">{{vari[0].VIEW_BATCHS}}</button>
@@ -2473,14 +2474,14 @@
                     </div>
                     <div class="row">
                         <div class='col-xs-12 col-sm-12 margin-btn-rows'>
-                            <tip-grid-angular #timeLapseCompletionGrid
+                            <tip-grid #timeLapseCompletionGrid
                                 [gridContainer]="sfeTimeLapseCompletionGridContainer" 
                                 [gridConfig]="timeLapseCompletionGridConfig"
                                 [results]="timeLapseCompletionGridData" 
                                 [stateGenericName]="timeLpaseCompletionGridGenericName" 
                                 [gridHelper]="timeLapseCompletionGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -2615,14 +2616,14 @@
                             <h4 style="text-align:right;">{{vari[0].PLEASE_ENTER_TOTAL_QTY_TO_ALLOC}}</h4>
                         </div>
                         <div *ngIf = "suppressingMatAllocForInventory == false" class='col-xs-12 margin-btn-rows'>
-                            <tip-grid-angular #sfeTransactMaterialGrid
+                            <tip-grid #sfeTransactMaterialGrid
                                 [gridContainer]="sfeTransactMaterialGridContainer" 
                                 [gridConfig]="lowerLevelTransactMaterialGridConfig"
                                 [results]="lowerLevelTransactMaterialGridData" 
                                 [stateGenericName]="sfeTransactMaterialGridGenericName" 
                                 [gridHelper]="sfeTransactMaterialGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -2808,14 +2809,14 @@
                     
                     <div class="row">
                         <div class='col-xs-12 margin-btn-rows'>
-                            <tip-grid-angular #timeLapseNonSerializedBatchSelectGrid
+                            <tip-grid #timeLapseNonSerializedBatchSelectGrid
                                 [gridContainer]="domain.timeLapseNonSerializedBatchSelectGridContainer" 
                                 [gridConfig]="domain.timeLapseNonSerializedBatchSelectGridConfig"
                                 [results]="domain.timeLapseBatchSelectGridData" 
                                 [stateGenericName]="domain.timeLapseNonSerializedBatchSelectGenericName" 
                                 [gridHelper]="domain.timeLapseNonSerializedSelectGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                     <div class="row">  
@@ -2860,14 +2861,14 @@
                     <div class="modal-body" >
                         <div class = "row">
                             <div class='col-xs-12 margin-btn-rows'>
-                                <tip-grid-angular #sfeBatchPartialCompletionGrid
+                                <tip-grid #sfeBatchPartialCompletionGrid
                                     [gridContainer]="sfeBatchPartialCompletionGridContainer" 
                                     [gridConfig]="sfeBatchPartialCompletionGridConfig"
                                     [results]="domain.batchList" 
                                     [stateGenericName]="sfeBatchPartialCompletionGridGenericName" 
                                     [gridHelper]="sfeBatchPartialCompletionGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                         <div class="row">  
@@ -2908,14 +2909,14 @@
                     
                     <div class="row">
                         <div class='col-xs-12 margin-btn-rows'>
-                            <tip-grid-angular #sfeTimeLapseNonSerializedBatchSelectGrid
+                            <tip-grid #sfeTimeLapseNonSerializedBatchSelectGrid
                                 [gridContainer]="domain.timeLapseNonSerializedBatchSelectGridContainer" 
                                 [gridConfig]="domain.timeLapseNonSerializedBatchSelectGridConfig"
                                 [results]="domain.timeLapseBatchSelectGridData" 
                                 [stateGenericName]="domain.timeLapseNonSerializedBatchSelectGenericName" 
                                 [gridHelper]="domain.timeLapseNonSerializedBatchSelectGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                     <div class="row">  
@@ -2955,14 +2956,14 @@
                     
                     <div class="row">
                         <div class='col-xs-12 margin-btn-rows'>
-                            <tip-grid-angular #timeLapseSerializedBatchSelectGrid
+                            <tip-grid #timeLapseSerializedBatchSelectGrid
                                 [gridContainer]="domain.timeLapseSerializedBatchSelectGridContainer" 
                                 [gridConfig]="domain.timeLapseSerializedBatchSelectGridConfig"
                                 [results]="domain.timeLapseBatchSelectGridData" 
                                 [stateGenericName]="domain.timeLapseSerializedBatchSelectGenericName" 
                                 [gridHelper]="domain.timeLapseSerializedBatchSelectGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                     <div class="row">  
@@ -3072,25 +3073,25 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6" style="height: 300px">
-                            <tip-grid-angular #shopToolGrid
+                            <tip-grid #shopToolGrid
                                 [gridContainer]="shopToolsGridContainer" 
                                 [gridConfig]="shopToolsGridConfig"
                                 [results]="shopToolsGridData" 
                                 [stateGenericName]="shopToolGridGenericName" 
                                 [gridHelper]="shopToolGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                         <div class="col-sm-6" style="height: 300px">
                             <label>{{vari[0].REQUIRED_TOOLS_LISTING}}</label>
-                            <tip-grid-angular #sfeRequiredToolListingGrid
+                            <tip-grid #sfeRequiredToolListingGrid
                                 [gridContainer]="sfeRequiredToolListingGridContainer" 
                                 [gridConfig]="sfeRequiredToolListingGridConfiguration"
                                 [results]="reqToolListingData" 
                                 [stateGenericName]="sfeRequiredToolListingGridGenericName" 
                                 [gridHelper]="sfeRequiredToolListingGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -3198,7 +3199,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <tip-grid-angular #tcLowerLevelGrid
+                            <tip-grid #tcLowerLevelGrid
                                 [gridContainer]="tcLowerLevelGridContainer" 
                                 [gridConfig]="tcLowerLevelGridConfig"
                                 [results]="tcLowerLevelList" 
@@ -3214,7 +3215,7 @@
                                         template: inventoryItemNumberEditTemplate
                                     }]"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                     <div class="row">
@@ -3355,14 +3356,14 @@
                 <div class="modal-body">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
-                            <tip-grid-angular #sfeSerialListingForGroupCreationGrid
+                            <tip-grid #sfeSerialListingForGroupCreationGrid
                                 [gridContainer]="domain.sfeSerialListingForGroupCreationGridContainer" 
                                 [gridConfig]="domain.sfeSerialListingForGroupCreationGridConfig"
                                 [results]="domain.sfeSerialListingForGroupCreationGridData" 
                                 [stateGenericName]="domain.sfeSerialListingForGroupCreationGenericName" 
                                 [gridHelper]="domain.sfeSerialListingForGroupCreationGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -3426,14 +3427,14 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12">
-                                <tip-grid-angular #sfeGroupListingGrid
+                                <tip-grid #sfeGroupListingGrid
                                     [gridContainer]="domain.sfeGroupListingGridContainer" 
                                     [gridConfig]="domain.sfeGroupListingGridConfig"
                                     [results]="domain.groupListingGridData" 
                                     [stateGenericName]="domain.sfeGroupListingGenericName" 
                                     [gridHelper]="domain.sfeGroupListingGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -3455,14 +3456,14 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12">
-                                <tip-grid-angular #sfeGroupManagementWoGrid
+                                <tip-grid #sfeGroupManagementWoGrid
                                     [gridContainer]="domain.sfeGroupManagementWoGridContainer" 
                                     [gridConfig]="domain.sfeGroupManagementWoGridConfig"
                                     [results]="domain.groupManagementWoGridData" 
                                     [stateGenericName]="domain.sfeGroupManagementWoGridGenericName" 
                                     [gridHelper]="domain.sfeGroupManagementWoGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                         <div class="row">
@@ -3538,7 +3539,7 @@
                                     [(settings)]="instructionAttachSettings"
                                 ></tip-attachment-bar>
                                 <div *ngFor="let item of instructionImage">
-                                    <tipzoomzoomimage fieldname="item.critAttachPk" visableimage="item.attachment" lang="vari[0]" pagescope="vm"></tipzoomzoomimage>
+                                    <tip-zoom-zoom-image [fieldname]="item.critAttachPk" [visableimage]="item.attachment" [lang]="vari[0]"></tip-zoom-zoom-image>
                                 </div>
                             </div>
                         </div>
@@ -3628,14 +3629,14 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <tip-grid-angular #duplicateInventoryTcLowerGrid
+                            <tip-grid #duplicateInventoryTcLowerGrid
                                 [gridContainer]="duplicateInventoryForTcLowerGridContainer" 
                                 [gridConfig]="duplicateInventoryModalGridConfig"
                                 [results]="duplicateInventoryModalGridData" 
                                 [stateGenericName]="duplicateInventoryForTcLowerGridGenericName" 
                                 [gridHelper]="duplicateInventoryTcLowerGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -3659,14 +3660,14 @@
                 </div>
                 <div class="modal-body">
                     <div class="row margin-btn-rows">
-                        <tip-grid-angular #serialGroupStepSelectGrid
+                        <tip-grid #serialGroupStepSelectGrid
                             [gridContainer]="serialGroupStepSelectGridContainer" 
                             [gridConfig]="serialGroupStepSelectGridConfig"
                             [results]="serialGroupStepSelectGridData" 
                             [stateGenericName]="serialGroupStepSelectGridGenericName" 
                             [gridHelper]="serialGroupStepSelectGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -3706,14 +3707,14 @@
                 <div class="modal-body">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
-                            <tip-grid-angular #woBOMGrid
+                            <tip-grid #woBOMGrid
                             [gridContainer]="domain.woBOMGridContainer" 
                             [gridConfig]="domain.woBOMGridConfig"
                             [results]="domain.woBOMGridData" 
                             [stateGenericName]="domain.woBOMGridGenericName" 
                             [gridHelper]="domain.woBOMGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -3787,3 +3788,4 @@
     <tip-download-file [vari]="vari"></tip-download-file>
     <tip-sfe-clock [lang]="vari[0]" (refreshMultiClockState)="refreshMultiClockState()" 
         (startOperationIfNotStarted)="startOperationIfNotStarted()"></tip-sfe-clock>
+<tip-sfe-multi-op-clock [vari]="vari[0]">  </tip-sfe-multi-op-clock>

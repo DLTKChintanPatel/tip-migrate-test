@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiPriorityByPoLineNumberQueryService } from './riPriorityByPoLineNumberQuery.service';
 import {RiPriorityByPoLineNumberDomain} from '../riPriorityByPoLineNumber.domain';
@@ -20,7 +20,7 @@ import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/f
   })
 export class RiPriorityByPoLineNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiPriorityByPoLineNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -32,18 +32,18 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
 
     poNumberMRUValues?: string[];
     priorityComboList?: string[];
-    constructor(riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService, dataService: DataService, 
+    constructor(riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService, angularDataService: AngularDataService, 
         riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPoLineNumberQuery", dataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
+        super("riPriorityByPoLineNumberQuery", angularDataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
         
         this.riPriorityByPoLineNumberQueryService = riPriorityByPoLineNumberQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = riPriorityByPoLineNumberDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
-        this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
+        this.poNumberMRUValues = this.angularDataService.getMRUList('poNumberMRU');
         this.priorityComboList = ['0','1','2','3','4','5','6','7','8','9'];
     }
 
@@ -65,7 +65,7 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
 
     queryData(){
         if (this.domain.queryData.poNumber) {
-            this.dataService.addMRUEntry('poNumberMRU', this.domain.queryData.poNumber);
+            this.angularDataService.addMRUEntry('poNumberMRU', this.domain.queryData.poNumber);
         }
 
         let params : RiPriorityListRequestDTO = {

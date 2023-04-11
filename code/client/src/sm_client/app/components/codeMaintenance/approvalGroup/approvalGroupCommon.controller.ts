@@ -12,19 +12,19 @@ import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGr
 export class ApprovalGroupCommonController extends BaseComponentController {
 
     constructor(name: string,public approvalGroupService: ApprovalGroupService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.initiate();
     }
 
    initiate() {
 
-    this.userData = this.dataService.getUser().getUserData();
-    this.vari = this.dataService.returnLanguage();
+    this.userData = this.angularDataService.getUser().getUserData();
+    this.vari = this.angularDataService.returnLanguage();
 
     super.activate();
 
-    this.tipSharedService.rootScope.$on('UPDATE_LANG', (event, arg) => {
-        this.vari = this.dataService.returnLanguage();
+    this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+        this.vari = this.angularDataService.returnLanguage();
     });
    }
 

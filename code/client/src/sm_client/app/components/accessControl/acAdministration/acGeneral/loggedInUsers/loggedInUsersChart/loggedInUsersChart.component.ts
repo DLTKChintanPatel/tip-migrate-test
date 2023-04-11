@@ -34,7 +34,7 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
         super("loggedInUsersChart", loggedInUsersDomain, tipSharedService)
         this.loggedInUsersChartService = loggedInUsersChartService;
         this.domain = loggedInUsersDomain;
-        this.vari = tipSharedService.dataService.languageObject;
+        this.vari = tipSharedService.angularDataService.languageObject;
         this.gridChoice = "line";
 
         this.radioItems =  ["line", "bar"];

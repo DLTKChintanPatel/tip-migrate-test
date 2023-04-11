@@ -6,7 +6,7 @@ import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { FmeIdentificationService } from "./fmeIdentification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
@@ -141,7 +141,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     ngOnInit(): void {
         super.onInit();
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.findFormLoaded = {};
         this.isFromUIConfig = false;
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypeuiconfig')) {

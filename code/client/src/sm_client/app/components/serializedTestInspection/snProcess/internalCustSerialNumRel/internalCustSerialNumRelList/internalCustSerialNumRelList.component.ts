@@ -43,8 +43,8 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
         this.qyeryButton = false;
         this.repaintGrid = false;
         this.multipleSelection = false;
-        this.internalCustSerialNumRelListGridContainer = this.enums.INTERNAL_CUST_SN_REL_LIST_GRID_CONTAINER;
-        this.internalCustSerialNumRelListGenericName = this.enums.INTERNAL_CUST_SN_REL_LIST_GENERIC_NAME;
+        this.internalCustSerialNumRelListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INTERNAL_CUST_SN_REL_LIST_GRID_CONTAINER;
+        this.internalCustSerialNumRelListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INTERNAL_CUST_SN_REL_LIST_GENERIC_NAME;
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", (event) => {
             this.changeSelectedRow();
@@ -56,7 +56,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     }
 
     ngAfterViewInit(): void {
-        this.internalCustSerialNumRelGridHelper = new GridHelper(this.dataService, this.internalCustSerialNumRelListGridContainer, this.internalCustSerialNumRelListGenericName, this.dataGrid.getGridInstance());
+        this.internalCustSerialNumRelGridHelper = new GridHelper(this.angularDataService, this.internalCustSerialNumRelListGridContainer, this.internalCustSerialNumRelListGenericName, this.dataGrid.getGridInstance());
         this.internalCustSerialNumRelGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

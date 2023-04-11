@@ -2,7 +2,7 @@
 
 import BaseComponentController from "../../baseComponent.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/core";
  import {WorkShiftDomain} from "./workShift.domain";
@@ -10,9 +10,9 @@ import {UIRouter} from "@uirouter/core";
 export class WorkShiftCommonController extends BaseComponentController {
     uiRouter: UIRouter;
     domain: WorkShiftDomain;
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, workShiftDomain: WorkShiftDomain,
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, workShiftDomain: WorkShiftDomain,
                 messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, workShiftDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, workShiftDomain, tipSharedService);
         this.uiRouter = uiRouter;
         this.domain = workShiftDomain;
     }

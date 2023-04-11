@@ -7,7 +7,7 @@ import { ProcessToDefectRelationListService } from './processToDefectRelationLis
 import {ProcessToDefectRelationDomain, ProcessToDefectRelationDomainEventTypes} from '../processToDefectRelation.domain';
 import {UIRouter} from '@uirouter/angular';
 
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -24,23 +24,23 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 export class ProcessToDefectRelationList extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     processToDefectRelationListService: ProcessToDefectRelationListService;
     domain: ProcessToDefectRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralProcessDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(processToDefectRelationListService: ProcessToDefectRelationListService, dataService: DataService,
+    constructor(processToDefectRelationListService: ProcessToDefectRelationListService, angularDataService: AngularDataService,
         processToDefectRelationDomain: ProcessToDefectRelationDomain, uiRouter : UIRouter, tipSharedService: TipSharedService,
         processToDefectRelationService: ProcessToDefectRelationService, messageDialogBoxService: MessageDialogBoxService) {
-        super("processToDefectRelationList", processToDefectRelationService, dataService, messageDialogBoxService, 
+        super("processToDefectRelationList", processToDefectRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, processToDefectRelationDomain, tipSharedService);
 
         this.processToDefectRelationListService = processToDefectRelationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_GENERIC_NAME;
         this.domain = processToDefectRelationDomain;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class ProcessToDefectRelationList extends ProcessToDefectRelationCommonCo
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralProcessDataDTO, ProcessToDefectRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralProcessDataDTO, ProcessToDefectRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.processToDefectRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

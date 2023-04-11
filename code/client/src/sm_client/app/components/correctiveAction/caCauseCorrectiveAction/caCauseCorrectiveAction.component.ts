@@ -6,7 +6,7 @@ import lodash from "lodash";
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
-import { NotificationService } from "../../../common/notification/notification.svc";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaPwadmin } from "../../../common/dataservice/domain/caPwadmin.model";
 import { CaCauseCorrectiveActionService } from "./caCauseCorrectiveAction.service";
@@ -123,7 +123,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-		this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.angularDataService = tipSharedService.angularDataService;
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';
@@ -2271,9 +2272,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.causeAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.causeAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments( copyAttachmentsDTO )
-                .then( result => {
-                    this.caLineItem.attachGrpCause = this.causeAttachSettings.attachmentGrp = result.data;
+            this.angularDataService.copyAttachments( copyAttachmentsDTO )
+                .subscribe( result => {
+                    this.caLineItem.attachGrpCause = this.causeAttachSettings.attachmentGrp = result;
                     this.caLineItem.isCauseAttachmentRevised = 'T';
                 } );
         }

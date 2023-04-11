@@ -1,7 +1,7 @@
 
 import { StateParams, UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import { GetAssetStatusListRequestDTO } from '../../common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { GtTypeGetRequestDTO } from '../../common/dataservice/dto/gtTypeGetRequestDTO.model';
@@ -23,9 +23,9 @@ import { firstValueFrom } from '../../utils/observableUtils';
 import { GtProcessDomain } from './gtProcess.domain';
 import { DownloadAttachmentHttpParams } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { GtPreventMaintenance } from '../../common/dataservice/domain/gtPreventMaintenance.model';
-import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { Subscription } from 'rxjs';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -48,7 +48,7 @@ export class GtProcessCommonController extends BaseComponentController {
     allPreventMaintenanceData: GtPreventMaintenance[];
     procedureCodeList: GtPreventMaintenance[];
     pmTypeList: PmType[];
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     isInit: boolean;
     assetNumber: string;
     dynamicPrefixType: { id: string; name: string; };
@@ -72,8 +72,8 @@ export class GtProcessCommonController extends BaseComponentController {
     gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     procedureListGridComponent: GridComponent;
  
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService,public gtProcessService: GtProcessService,gtProcessDomain : GtProcessDomain,public notificationService: NotificationService) {
-        super(name, dataService, uiRouter, null, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService,public gtProcessService: GtProcessService,gtProcessDomain : GtProcessDomain,public notificationService: NotificationService) {
+        super(name, angularDataService, uiRouter, null, tipSharedService);
         this.domain = gtProcessDomain;
     }
 

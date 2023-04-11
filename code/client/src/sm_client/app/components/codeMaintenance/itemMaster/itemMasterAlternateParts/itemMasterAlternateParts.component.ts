@@ -14,6 +14,7 @@ import {
     GetItemMasterQueryResponseObject
 } from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'item-master-alternate-parts',
@@ -46,8 +47,8 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
 
     ngOnInit(): void {
         super.onInit();
-        this.alternatePartsListGridContainer = this.enums.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
-        this.alternatePartsListGenericName = this.enums.ALTERNATE_PARTS_LIST_GENERIC_NAME;
+        this.alternatePartsListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GRID_CONTAINER;
+        this.alternatePartsListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALTERNATE_PARTS_LIST_GENERIC_NAME;
         this.alternatePartsList = [];
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
@@ -70,7 +71,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.alternatePartsListGridContainer, this.alternatePartsListGenericName, this.alternatePartsDataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.alternatePartsListGridContainer, this.alternatePartsListGenericName, this.alternatePartsDataGrid.getGridInstance());
         this.alternatePartsListGridConfig = this.listGetGridConfig();
     }
 
@@ -166,7 +167,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiClauseQueryService } from './riClauseQuery.service';
 import {RiClauseDomain} from '../riClause.domain';
@@ -19,7 +19,7 @@ import {GenericCodeMaintenanceQueryComponent} from "../../../codeMaintenance/gen
   })
 export class RiClauseQuery extends BaseComponentController implements OnInit, OnDestroy {
     riClauseQueryService: RiClauseQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiClauseDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -28,16 +28,16 @@ export class RiClauseQuery extends BaseComponentController implements OnInit, On
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(riClauseQueryService: RiClauseQueryService, dataService: DataService, 
+    constructor(riClauseQueryService: RiClauseQueryService, angularDataService: AngularDataService, 
         riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riClauseQuery", dataService, uiRouter, riClauseDomain, tipSharedService);
+        super("riClauseQuery", angularDataService, uiRouter, riClauseDomain, tipSharedService);
         
         this.riClauseQueryService = riClauseQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = riClauseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

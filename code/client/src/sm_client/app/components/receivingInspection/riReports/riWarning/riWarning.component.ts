@@ -1,6 +1,6 @@
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiWarningCommonController } from './riWarningCommon.controller';
@@ -25,7 +25,7 @@ export class RiWarning extends RiWarningCommonController implements OnInit, OnDe
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        this.domain.accessType = this.tipSharedService.dataService.getUser().getUserData().menuAccessMap.RIfrmRiWarning36.accessType;
+        this.domain.accessType = this.userData?.menuAccessMap.RIfrmRiWarning36?.accessType;
     }
     ngOnInit(): void {
         super.onInit();
