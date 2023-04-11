@@ -2857,6 +2857,7 @@ import { SFEDashboardNcActivityResponseDTO } from './dto/sFEDashboardNcActivityR
 import { SFEDashboardSkillsResponseDTO } from './dto/sFEDashboardSkillsResponseDTO.model';
 import { SFEDashboardWorkAssignmentsResponseDTO } from './dto/sFEDashboardWorkAssignmentsResponseDTO.model';
 import { SFEDashboardSaveOperatorRequestDTO } from './dto/sFEDashboardSaveOperatorRequestDTO.model';
+import { TCMTransactionUpdateLocationCodeDTO } from './dto/tCMTransactionUpdateLocationCodeDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -6969,8 +6970,8 @@ export class AngularDataService {
         return this.doPut<TmCourseTemplateSaveUpdateResponseDTO>('tm/saveUpdateTmCourseTemplate', params);
     }
 
-    getInventoryRecordForTransactionOut(params: GetInventoryRecordForTransactionOutRequestDTO) {
-        return this.doPut<GetInventoryRecordForTransactionOutResponseDTO>("tcm/getInventoryRecordForTransactionOut", params);
+    getInventoryRecordForTransactionOut(params: GetInventoryRecordListForTransactionRequestDTO) {
+        return this.doPut<GetInventoryRecordListForTransactionResponseDTO>("tcm/getInventoryRecordForTransactionOut", params);
     }
 
     saveTcmTransactionOutRecord(params: GetInventoryRecordForTransactionOutResponseDTO) {
@@ -12652,6 +12653,14 @@ saveOrUpdateAccessControlModule(params) {
 
     getTraceElemTransactionsQueryResult(params: TraceElemTransactionsQueryRequestDTO) {
         return this.doPut<TraceElemTransactionsQueryResponseDTO>('sn/getTraceElemTransactionsQueryResult', params);
+    }
+
+    getInventoryMasterLocationList(params: BaseRequestDTO) {
+        return this.doPut<LocationCodeListResponseDTO>('tcm/cm/inventoryStatus/getLocationList', params);
+    }
+
+    updateLocationCodeForOutTransaction(params: TCMTransactionUpdateLocationCodeDTO) {
+        return this.doPut<BaseDTO>('tcm/cm/inventoryStatus/updateLocationCodeForOutTransaction', params);
     }
 }
 

@@ -41,6 +41,9 @@ import { TCMInventoryPoValidationDTO } from 'src/sm_client/app/common/dataservic
 import { GtToolNumRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolNumRequestDTO.model';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtAssetToStockRoomDTO } from 'src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TCMTransactionUpdateLocationCodeDTO } from 'src/sm_client/app/common/dataservice/dto/tCMTransactionUpdateLocationCodeDTO.model';
+import { FindFormLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLocationCodeRequestDTO.model';
 
 interface TcmInventoryExtenedType extends TcmInventory {
     siteCode?: string;
@@ -64,6 +67,9 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     inventoryMasterAttachSettings: TipAttachmentSettings;
     prevMemoText: string;
     inventoryList: TcmInventoryExtenedType[];
+    locationList: string[];
+    locationCodeEdited: boolean;
+    previousLocation: string;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
@@ -146,8 +152,11 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.updateQRImage(this.domain.currentSelectedIM);
             this.domain.partNumberOnly = this.isPartNumberOnly();
         }
+            this.locationList = [];
+            this.locationCodeEdited = false;
         this.loadGtLocationList();
         this.loadSideData();
+        this.getLocationCodesList();
 
         this.subscribeToEventQueueService(this.domain, "INVENTORY_MASTER_RECORD_CHANGED", () => {
             if (this.domain.recordEdited && this.domain.newRecord && !this.domain.copyRecordWIP) {
@@ -592,6 +601,21 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         this.domain.partNumberOnly = this.isPartNumberOnly();
                                     }
                                 });
+
+                                if(this.locationCodeEdited) {
+                                    let updateParams: TCMTransactionUpdateLocationCodeDTO = {
+                                        'businessUnit': this.record.businessUnit,
+                                        'itemNumber': this.record.inventoryItemNumber,
+                                        'locationCode': this.record.locationCode,
+                                        'transactionType': this.record.statusType
+                                    }
+                                    this.inventoryService.updateLocationCodeForOutTransaction(updateParams).subscribe(data => {
+                                        if(data.message) {
+                                            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                                        }
+                                    });
+                                    this.locationCodeEdited = false;
+                                }
                             }
                         });
                     } else {
@@ -1512,5 +1536,25 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     dateToFrmtDateDetailedCorrectHours(date: string) {
         return dateToFrmtDateDetailed(date);
+    }
+
+    getLocationCodesList () {
+        let params: FindFormLocationCodeRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": 'IM',
+        };
+        this.inventoryService.getLocationCodeList(params).subscribe(data => {
+            if(data.message) {
+                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            } else if ( lodash.size(data.locationCodesList) > 0 ) {
+                this.locationList = data.locationCodesList.map(item => item.locateCode);
+            }
+            this.locationList.unshift("");
+        });
+    }
+
+    locationCodeChanged(): void {
+        this.locationCodeEdited = true;
+        this.dataChanged();
     }
 }
