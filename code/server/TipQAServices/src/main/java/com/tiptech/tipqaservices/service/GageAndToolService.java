@@ -2228,7 +2228,7 @@ public class GageAndToolService {
                     GtType gtType = getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate = request.getEmployeeScreenInfo().getDateOfExpectedReturn();
 //                    Date newDueDate =  isNull(request.getEmployeeScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getEmployeeScreenInfo().getDateOfExpectedReturn();
-                        this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE, gtType, businessUnits);
+                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE, gtType, businessUnits);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
                         CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
@@ -2332,7 +2332,8 @@ public class GageAndToolService {
             gtToolUse.setOutSecondaryGtLocContact(gtLocation.getSecondaryGtLocationContact());
             gtToolUse.setOutAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
         }
-        GLocationCodes locationCode = locationDao.getLocation(gtMaster.getLocationCode(), businessUnitList);
+        String locationCodeValue = !isNullorEmpty(request.getEmployeeScreenInfo().getLocationCode()) ? request.getEmployeeScreenInfo().getLocationCode() : gtMaster.getLocationCode();
+        GLocationCodes locationCode = locationDao.getLocation(locationCodeValue, businessUnitList);
         if(locationCode != null) {
             gtToolUse.setOutPrimaryLocContact(locationCode.getPrimaryLocationContact());
             gtToolUse.setOutSecondaryLocContact(locationCode.getSecondaryLocationContact());
