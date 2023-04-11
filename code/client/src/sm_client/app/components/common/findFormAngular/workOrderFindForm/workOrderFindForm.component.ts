@@ -310,13 +310,14 @@ export class WorkOrderFindFormComponent implements OnInit {
                 }
             } else {
                 this.gridInfo.gridData = data.list;
-                // filter data
                 if(this.associatedWorkOrders && this.associatedWorkOrders.length>0){
-                    $log.info("associatedWorkOrders - findform: ", this.associatedWorkOrders);
+                    /**
+                     * This block of code will filter out the WorkOrders that exists in the associatedWorkOrders list
+                     * from the query data list,
+                     * if associatedWorkOrders is passed from the parent
+                     */
                     let tempList = this.gridInfo.gridData.filter(data=>
                         this.associatedWorkOrders.every(wo=>data.workOrder!=wo));
-                    $log.info("gridData: ", this.gridInfo.gridData.length);
-                    $log.info("Templist: ", tempList.length);
                     this.gridInfo.gridData = tempList;
                 }
                 this.findFormComponent.navigateToListTab();
