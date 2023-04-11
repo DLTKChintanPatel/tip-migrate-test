@@ -2341,7 +2341,7 @@ public class TCMInventoryMasterService {
                 boolean isUpdated = populateImMateAllocOfMassUpdateByNewValue(imMaterialAllocation, req);
                 if(!isNullorEmpty(req.getMassComments())){
                     String existingMemoText = "";
-                    if(imMaterialAllocation.getCommentMtsn() > 0){
+                    if(!isNull(imMaterialAllocation.getCommentMtsn()) && imMaterialAllocation.getCommentMtsn() > 0){
                         MemoRequestDTO memoReq = new MemoRequestDTO();
                         memoReq.setBusinessUnit(req.getBusinessUnit());
                         memoReq.setModuleType("TCM");
@@ -2359,12 +2359,12 @@ public class TCMInventoryMasterService {
                     AttachmentRequestDTO copyFromAttachmentDTO = new AttachmentRequestDTO();
                     AttachmentRequestDTO copyToAttachmentDTO = new AttachmentRequestDTO();
 
-                    copyFromAttachmentDTO.setModuleType("G");
+                    copyFromAttachmentDTO.setModuleType("TCM");
                     copyFromAttachmentDTO.setrStatus("A");
                     copyFromAttachmentDTO.setBusinessUnit(req.getBusinessUnit());
                     copyFromAttachmentDTO.setAttachmentGrp(req.getAttachmentGroup());
 
-                    copyToAttachmentDTO.setModuleType("G");
+                    copyToAttachmentDTO.setModuleType("TCM");
                     copyToAttachmentDTO.setrStatus("A");
                     copyToAttachmentDTO.setBusinessUnit(imMaterialAllocation.getBusinessUnit());
                     copyToAttachmentDTO.setAttachmentGrp(imMaterialAllocation.getAttachmentGrp() == null ? 0 : imMaterialAllocation.getAttachmentGrp() );

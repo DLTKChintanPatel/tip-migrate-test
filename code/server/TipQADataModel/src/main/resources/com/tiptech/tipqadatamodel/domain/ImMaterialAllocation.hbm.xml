@@ -92,7 +92,7 @@
         </column>
         </property>
         <property name="commentMtsn" type="long">
-            <column name="COMMENT_MTSN" precision="10" scale="0">
+            <column name="COMMENTS_MTSN" precision="10" scale="0">
             <comment>A numerical field which is used to point to the Comments memo.</comment>
             </column>
         </property>
