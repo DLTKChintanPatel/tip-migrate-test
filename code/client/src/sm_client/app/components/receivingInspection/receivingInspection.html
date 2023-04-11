@@ -949,7 +949,7 @@
         </div>
         <div class="modal-content">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row">{{vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vari[0].RECEIVING_INSPECTION).replace('%2%', documentReversalRiStatus)}}</div>
+                <div class="row">{{documentReversalWarning}}</div>
                 <div class="row" [hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
                     <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>

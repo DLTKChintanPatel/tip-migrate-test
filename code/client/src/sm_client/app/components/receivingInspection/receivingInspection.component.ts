@@ -75,7 +75,7 @@ thisContext: any;
 receivingInspectionModifyKeyResultRowData: any[];
 documentReversalAskComments: boolean;
 documentReversalCommentModel: string;
-documentReversalRiStatus: string;
+documentReversalWarning: string;
 @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent; //TODO
 @ViewChild('previewCriteria', { static: false }) previewCriteriaModal: ElementRef;
 @ViewChild('modifyKeyDataModal', { static: false }) modifyKeyDataModal: ElementRef;
@@ -1435,35 +1435,40 @@ canReverse() {
 
 clickReverseButton() {
     if (this.getInspStatus() == 'C') {
-        this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.showCommentAndReverseInspection()
-            }
-        });
+        if(this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'F') {
+            this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reverseInspection()
+                }
+            });
+        } else {
+            this.documentReversalWarning = this.getVariMessage('REVERSE_STARTED_WARN');
+            this.showCommentAndReverseInspection();
+        }
     } else if (this.getInspStatus() == 'S') {
         let hasModifiedRiRecord = this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord ? true : false;
         let record = hasModifiedRiRecord ? this.domain.modifiedRiIdentRec.riRecord : this.domain.currentSelectedRI;
         if (record.qtyOpen != record.lotQty) {
             this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.showCommentAndReverseInspection();
-                }
-            });
+            if(this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'F') {
+                this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.reverseInspection();
+                    }
+                });
+            } else {
+                this.documentReversalWarning = this.getVariMessage('REVERSE_WAITING_WARN');
+                this.showCommentAndReverseInspection();
+            }
         }
     }
 }
 
 showCommentAndReverseInspection() {
-    if(this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'F') {
-        this.reverseInspection();
-    } else {
-        this.documentReversalRiStatus = this.getInspStatus();
-        this.documentReversalCommentModel = "";
-        this.documentReversalAskComments = this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'T';
-        showModal('#riDocumentReversalMess');
-    }
+    this.documentReversalCommentModel = "";
+    this.documentReversalAskComments = this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'T';
+    showModal('#riDocumentReversalMess');
 }
 
 reverseInspection(reversalComment?: string) {
