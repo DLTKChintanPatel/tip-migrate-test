@@ -487,7 +487,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         };
         $log.info("User Preference save obj:", params);
         this.angularDataService.saveUserPref(params).subscribe(result => {
-            if (result.message) {
+            if (result?.message) {
                 this.warningMessage = result.message;
                 showModal("#warningMess");
             }
