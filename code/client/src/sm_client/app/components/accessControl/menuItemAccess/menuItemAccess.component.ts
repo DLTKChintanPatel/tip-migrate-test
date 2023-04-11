@@ -37,7 +37,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             this.initLanguage();
         }
 
-        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.accesscontrol.menuitemaccessangular")) {
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.accesscontrol.menuitemaccess")) {
             this.domain.clear();
         }
         this.activate();
@@ -112,13 +112,13 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             if (this.domain.accessTypeChanged) {
                 this.showWarningForSaveOrCancel(true);
             } else {
-                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccessangular.securitygrouplist');
+                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.securitygrouplist');
             }
         } else if (tab == "MENU_ITEM_ACCESS") {
             if (!this.domain.currentSelectedModule) {
                 this.showWarningForModuleSelect();
             } else {
-                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccessangular.menuitemaccessdetails');
+                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.menuitemaccessdetails');
             }
         }
     }

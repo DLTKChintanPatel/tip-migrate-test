@@ -226,7 +226,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.setAccessOptions();
         this.domain.accessTypeChanged = false;
         if (!this.domain.currentSelectedModule) {
-            this.uiRouter.stateService.go('app.accesscontrol.menuitemaccessangular.securitygrouplist');
+            this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.securitygrouplist');
         }
 
         if ((this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") && (this.userData.consolidatedSecurityGroup.viewOnlySecurityGroup == "F")) {
