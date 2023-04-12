@@ -12655,10 +12655,6 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<TraceElemTransactionsQueryResponseDTO>('sn/getTraceElemTransactionsQueryResult', params);
     }
 
-    getInventoryMasterLocationList(params: BaseRequestDTO) {
-        return this.doPut<LocationCodeListResponseDTO>('tcm/cm/inventoryStatus/getLocationList', params);
-    }
-
     updateLocationCodeForOutTransaction(params: TCMTransactionUpdateLocationCodeDTO) {
         return this.doPut<BaseDTO>('tcm/cm/inventoryStatus/updateLocationCodeForOutTransaction', params);
     }
