@@ -1,7 +1,6 @@
 // LINT_TAG CDC3F6CCFDFE917A8F85CAF61EB1878701E5B6A72F669BEB213CEA2CC07BBA18
 'use strict';
 import $log from 'hlog';
-import { getGridInstance } from '../../../grid/grid.controller';
 import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
@@ -71,7 +70,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         this.ipSkipLotFormViewService = ipSkipLotFormViewService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipSkipLotDomain;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
 
         this.ipSkipLotAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.ipSkipLotAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_SKIP_LOT_AUDIT_TRAIL_LIST_GENERIC_NAME;
@@ -115,7 +114,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
 
     ngAfterViewInit(): void {
         this.domain.ipSkipLotGridComponent = this.ipSkipLotGridComponent;
-        this.ipSkipLotFormViewGridHelper = new GridHelper(this.dataService, this.ipSkipLotAuditTrailListGridContainer, this.ipSkipLotAuditTrailListGenericName, this.ipSkipLotGridComponent.getGridInstance());
+        this.ipSkipLotFormViewGridHelper = new GridHelper(this.angularDataService, this.ipSkipLotAuditTrailListGridContainer, this.ipSkipLotAuditTrailListGenericName, this.ipSkipLotGridComponent.getGridInstance());
     }
 
     createNewIpSkipLotRecord() {
@@ -162,7 +161,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
 
     saveUpdateIpSkipLotRecord(record: IpSkipLot) {
         if (this.domain.newRecord && record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', record.partNumber);
         }
 
         let params: IpSkipLotSaveUpdateRequestResponseDTO = {
@@ -270,7 +269,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
 
     focusInputFieldAfterShowingWarning(message, focusId) {
         this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK)
-            .subscribe(resp => {
+            .then(resp => {
             if (focusId) {
                 $('#' + focusId).focus();
             }
@@ -296,7 +295,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
                     this.ipSkipLotAuditTrailListGridData = data.ipSkipLotAuditTrailList;
                 }
 
-                let ipSkipLotGridComponent = getGridInstance(this.ipSkipLotAuditTrailListGridContainer);
+                let ipSkipLotGridComponent = this.ipSkipLotGridComponent.getGridInstance();
                 ipSkipLotGridComponent.refresh();
             }
         });

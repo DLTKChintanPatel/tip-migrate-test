@@ -3,7 +3,7 @@
 import { ApqVoidQueryService } from './apqVoidQuery.service';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
@@ -19,7 +19,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
   })
   export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,15 +27,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     query: any;
     criticalView: TipQaUiElement[];
     lookUpUIElementById: any;
-    constructor(apqVoidQueryService: ApqVoidQueryService, dataService: DataService, 
+    constructor(apqVoidQueryService: ApqVoidQueryService, angularDataService: AngularDataService, 
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqVoidQuery",apqVoidQueryService, dataService,messageDialogBoxService, uiRouter, apqVoidDomain, tipSharedService);
+        super("apqVoidQuery",apqVoidQueryService, angularDataService,messageDialogBoxService, uiRouter, apqVoidDomain, tipSharedService);
         this.apqVoidQueryService = apqVoidQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.query = this.newQuery();
         this.query.apqStatus = this.query.statusList.map(item => item.id);
         this.setAccess();

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GenericCodeMaintenanceQueryComponent } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
@@ -25,7 +25,7 @@ import lodash from "lodash";
 export class LogEventsQuery extends LogEventsCommonController implements OnInit, OnDestroy {
 
     logEventsQueryService: LogEventsQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: LogEventsDomain;
     uiRouter: UIRouter;
@@ -56,17 +56,17 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
         super("logEventsQuery", logEventsDomain, tipSharedService);
         this.logEventsQueryService = logEventsQueryService;
         this.domain = logEventsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.getEventTypeList();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.segmentMRUValues = this.dataService.getMRUList("segmentMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.segmentMRUValues = this.angularDataService.getMRUList("segmentMRU");
         this.eventTypeList = [ '' ];
     }
 
@@ -96,13 +96,13 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 
     queryData() : void {
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
         }
         if (this.domain.queryData.segment) {
-            this.dataService.addMRUEntry('segmentMRU', this.domain.queryData.segment);
+            this.angularDataService.addMRUEntry('segmentMRU', this.domain.queryData.segment);
         }
         let params : LogEventSummaryListRequestDTO = {
             "partNumber": this.domain.queryData.partNumber,

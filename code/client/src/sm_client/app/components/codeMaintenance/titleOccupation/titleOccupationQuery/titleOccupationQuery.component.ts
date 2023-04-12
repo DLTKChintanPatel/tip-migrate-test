@@ -2,37 +2,35 @@
 'use strict';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TitleOccupationQueryService } from './titleOccupationQuery.service';
 import { TitleOccupationDomain } from '../titleOccupation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TitleOccupationCommonController } from '../titleOccupationCommon.controller';
-import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
 import { TitleOccupationQueryRequestDTO } from '../../../../common/dataservice/dto/titleOccupationQueryRequestDTO.model';
 @Component({
 	selector: 'title-occupation-query',
 	templateUrl: './titleOccupationQuery.html',
-    providers: [dataServiceProvider]
   })
 export class TitleOccupationQuery extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationQueryService: TitleOccupationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TitleOccupationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     titleOccupationQuery: any;
 
-    constructor(titleOccupationQueryService: TitleOccupationQueryService, dataService: DataService, 
+    constructor(titleOccupationQueryService: TitleOccupationQueryService, angularDataService: AngularDataService, 
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("titleOccupationQuery", dataService, uiRouter, titleOccupationDomain, tipSharedService);
+        super("titleOccupationQuery", angularDataService, uiRouter, titleOccupationDomain, tipSharedService);
 
         this.titleOccupationQueryService = titleOccupationQueryService;
         this.domain = titleOccupationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

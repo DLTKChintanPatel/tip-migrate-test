@@ -1,13 +1,12 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {TipGridColumn} from '../../../tipBasicComponents/grid/grid.types';
 import {FindFormGridUtils} from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { dateToFrmtDate } from "../../../../utils/dateUtils";
 import { GAltItem } from "../../../../common/dataservice/domain/gAltItem.model";
 import { FindFormAltItemRequestDTO } from "../../../../common/dataservice/dto/findFormAltItemRequestDTO.model";
@@ -26,7 +25,6 @@ export class AlternatePartFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<AlternatePartFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -50,10 +48,10 @@ export class AlternatePartFindFormComponent implements OnInit {
         mfgPartNumber: string
     };
     auxillaryDataLoaded: boolean = false;
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 	}
@@ -71,13 +69,13 @@ export class AlternatePartFindFormComponent implements OnInit {
         if(!this.auxillaryDataLoaded) {
             this.auxillaryDataLoaded = true;
 
-            this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-            this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-            this.supplierPartNumberMRUValues = this.dataService.getMRUList("supplierPartNumberMRU");
-            this.supplierPartRevisionMRUValues = this.dataService.getMRUList("supplierPartRevisionMRU");
-            this.manufacturerMRUValues = this.dataService.getMRUList("manufacturerMRU");
-            this.manufacturerPartNumberMRUValues = this.dataService.getMRUList("manufacturerPartNumberMRU");
-            this.manufacturerPartRevisionMRUValues = this.dataService.getMRUList("manufacturerPartRevisionMRU");
+            this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+            this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+            this.supplierPartNumberMRUValues = this.angularDataService.getMRUList("supplierPartNumberMRU");
+            this.supplierPartRevisionMRUValues = this.angularDataService.getMRUList("supplierPartRevisionMRU");
+            this.manufacturerMRUValues = this.angularDataService.getMRUList("manufacturerMRU");
+            this.manufacturerPartNumberMRUValues = this.angularDataService.getMRUList("manufacturerPartNumberMRU");
+            this.manufacturerPartRevisionMRUValues = this.angularDataService.getMRUList("manufacturerPartRevisionMRU");
         }
     }
 
@@ -174,25 +172,25 @@ export class AlternatePartFindFormComponent implements OnInit {
     queryFindFormData() {
         this.gridInfo.gridData = [];
         if (this.findFormData.partNumber) {
-            this.dataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
+            this.angularDataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
         }
         if (this.findFormData.supplier) {
-            this.dataService.addMRUEntry("supplierMRU", this.findFormData.supplier);
+            this.angularDataService.addMRUEntry("supplierMRU", this.findFormData.supplier);
         }
         if (this.findFormData.supplierPartNumber) {
-            this.dataService.addMRUEntry("supplierPartNumberMRU", this.findFormData.supplierPartNumber);
+            this.angularDataService.addMRUEntry("supplierPartNumberMRU", this.findFormData.supplierPartNumber);
         }
         if (this.findFormData.supplierPartRevision) {
-            this.dataService.addMRUEntry("supplierPartRevisionMRU", this.findFormData.supplierPartRevision);
+            this.angularDataService.addMRUEntry("supplierPartRevisionMRU", this.findFormData.supplierPartRevision);
         }
         if (this.findFormData.manufacturer) {
-            this.dataService.addMRUEntry("manufacturerMRU", this.findFormData.manufacturer);
+            this.angularDataService.addMRUEntry("manufacturerMRU", this.findFormData.manufacturer);
         }
         if (this.findFormData.manufacturerPartNumber) {
-            this.dataService.addMRUEntry("manufacturerPartNumberMRU", this.findFormData.manufacturerPartNumber);
+            this.angularDataService.addMRUEntry("manufacturerPartNumberMRU", this.findFormData.manufacturerPartNumber);
         }
         if (this.findFormData.manufacturerPartRevision) {
-            this.dataService.addMRUEntry("manufacturerPartRevisionMRU", this.findFormData.manufacturerPartRevision);
+            this.angularDataService.addMRUEntry("manufacturerPartRevisionMRU", this.findFormData.manufacturerPartRevision);
         }
 
         let params : FindFormAltItemRequestDTO = {

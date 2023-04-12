@@ -5,7 +5,7 @@ import { UIRouter } from '@uirouter/angular';
 import { ProcessToDefectRelationDefectCodeService } from './processToDefectRelationDefectCode.service';
 import { ProcessToDefectRelationDomain } from '../processToDefectRelation.domain';
 import $log from 'hlog';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { ProcessToDefectRelationService } from '../processToDefectRelation.service';
@@ -31,7 +31,7 @@ interface DefectCodeToSave extends GDefectCodes {
 })
 export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
     processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProcessToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -57,15 +57,15 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent : DefectCodeFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService, dataService: DataService,
+    constructor(processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService, angularDataService: AngularDataService,
         processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService) {
-        super("processToDefectRelationDefectCode", processToDefectRelationService, dataService, messageDialogBoxService, 
+        super("processToDefectRelationDefectCode", processToDefectRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, processToDefectRelationDomain, tipSharedService);
 
         this.processToDefectRelationDefectCodeService = processToDefectRelationDefectCodeService;
         this.domain = processToDefectRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_PROCESS_TO_DEFECT_CODE_REL_GRID_CONTAINER;
@@ -92,7 +92,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     }
 
     ngAfterViewInit() {
-        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, 
+        this.gridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, 
             this.gridListGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }

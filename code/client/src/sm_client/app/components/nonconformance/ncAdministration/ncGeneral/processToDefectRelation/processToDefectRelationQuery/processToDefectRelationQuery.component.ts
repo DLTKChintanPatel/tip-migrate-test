@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import { ProcessToDefectRelationQueryService } from './processToDefectRelationQuery.service';
 import {ProcessToDefectRelationDomain} from '../processToDefectRelation.domain';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -23,7 +23,7 @@ import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/ap
   })
 export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
     processToDefectRelationQueryService: ProcessToDefectRelationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProcessToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,17 +33,17 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
     @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(processToDefectRelationQueryService: ProcessToDefectRelationQueryService, dataService: DataService, 
+    constructor(processToDefectRelationQueryService: ProcessToDefectRelationQueryService, angularDataService: AngularDataService, 
         processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService) {
-        super("processToDefectRelationQuery", processToDefectRelationService, dataService, messageDialogBoxService, 
+        super("processToDefectRelationQuery", processToDefectRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, processToDefectRelationDomain, tipSharedService);
         this.processToDefectRelationQueryService = processToDefectRelationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = processToDefectRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

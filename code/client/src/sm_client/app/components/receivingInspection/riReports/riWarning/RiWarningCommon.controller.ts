@@ -5,7 +5,7 @@ import { RiWarningDomain } from "./riWarning.domain";
 
 export class RiWarningCommonController extends BaseComponentController {
     constructor(name: string, uiRouter: UIRouter, riWarningDomain: RiWarningDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, uiRouter, riWarningDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, uiRouter, riWarningDomain, tipSharedService);
     }
 
     showWarningMessage(message) {

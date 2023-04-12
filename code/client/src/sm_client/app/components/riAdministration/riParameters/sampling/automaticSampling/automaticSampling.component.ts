@@ -7,7 +7,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { RiParametersDomain } from '../../riParameters.domain';
 import { RiParametersCommonController } from '../../riParametersCommon.controller';
 import lodash from 'lodash';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiParametersService } from '../../riParameters.service';
 
@@ -19,7 +19,7 @@ import { RiParametersService } from '../../riParameters.service';
 })
 export class AutomaticSampling extends RiParametersCommonController implements OnInit, OnDestroy {
     automaticSamplingService: AutomaticSamplingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -39,7 +39,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
 
         this.automaticSamplingService = automaticSamplingService;
         this.domain = riParametersDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 

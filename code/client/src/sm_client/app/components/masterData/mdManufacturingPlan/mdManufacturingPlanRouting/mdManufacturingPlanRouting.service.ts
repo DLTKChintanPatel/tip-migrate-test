@@ -5,7 +5,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import { GetRouteCodeByPlanRequestDTO } from '../../../../common/dataservice/dto/getRouteCodeByPlanRequestDTO.model';
 import { MfgPlanApplyRoutingStepsRequestDTO } from '../../../../common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
 import { RoutingDataRequestDTO } from '../../../../common/dataservice/dto/routingDataRequestDTO.model';

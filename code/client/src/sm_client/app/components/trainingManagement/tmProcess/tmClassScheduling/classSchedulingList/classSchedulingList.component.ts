@@ -58,7 +58,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
     }
 
     ngAfterViewInit(): void {
-        this.tmTrainingClassListGridHelper = new GridHelper(this.dataService, this.tmTrainingClassListGridContainer, this.tmTrainingClassListGenericName, this.tmTrainingClassGrid.getGridInstance());
+        this.tmTrainingClassListGridHelper = new GridHelper(this.angularDataService, this.tmTrainingClassListGridContainer, this.tmTrainingClassListGenericName, this.tmTrainingClassGrid.getGridInstance());
         this.loadData();
     }
 
@@ -194,7 +194,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
     }
 
     getClassPurpose(record: TmTrainingClassRecord): void {
-        if (record.tcMtsn && record.tcMtsn > 0) {
+        if (record && record.tcMtsn && record.tcMtsn > 0) {
             let params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
@@ -211,7 +211,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
     }
 
     getInstructorComments(record: TmTrainingClassRecord): void {
-        if (record.tiMtsn && record.tiMtsn > 0) {
+        if (record && record.tiMtsn && record.tiMtsn > 0) {
             let params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";

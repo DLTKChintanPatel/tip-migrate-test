@@ -84,7 +84,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         this.conditionFormatEmailGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONDITION_FORMAT_EMAIL_LIST_GRID_CONTAINER;
         this.conditionFormatEmailGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CONDITION_FORMAT_EMAIL_LIST_GENERIC_NAME;
 		this.conditionFormatTemplate = EMAIL_TEMPLATE_NAMES.CONDITIONAL_FORMAT_EMAIL_TEMPLATE_MODULE_TYPE;
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.columns = [];
         this.isNew = false;
         this.currChanged = false;
@@ -96,7 +96,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     ngAfterViewInit(): void {
-		this.conditionFormatEmailGridHelper = new GridHelper(this.tipSharedService.dataService, this.conditionFormatEmailGridContainer, 
+		this.conditionFormatEmailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.conditionFormatEmailGridContainer, 
             this.conditionFormatEmailGridGenericName, this.conditionFormatEmailGrid.getGridInstance());
 
 		this.conditionFormatEmailGridConfig = this.getConditionFormatEmailGridConfig();
@@ -228,12 +228,12 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                     .findIndex(login => login.loginId === item.loginId) > -1;
                 if (!available) {
                     item.revisedBy = this.userData.loginId;
-                    this.tipSharedService.dataService.getCurrentDBTime().then(data => {
+                    this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(data => {
                         let currentDbDate = null;
                         if (data.message) {
                             currentDbDate = new Date();
                         } else {
-                            currentDbDate = moment(data.data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
+                            currentDbDate = moment(data.currentDate, "MM/DD/YYYY HH:mm:ss.SSS").toDate();
                         }
                         item.dateRevised = dateToFrmtDateDetailedWithoutAmPm(currentDbDate);
                         this.emailRecipientList.push(item);

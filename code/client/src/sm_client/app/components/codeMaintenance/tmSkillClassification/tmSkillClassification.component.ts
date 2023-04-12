@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {TmSkillClassificationService} from './tmSkillClassification.service';
@@ -19,28 +19,28 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
   })
 export class TmSkillClassification extends BaseComponentController implements OnInit, OnDestroy{
     tmSkillClassificationService: TmSkillClassificationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TmSkillClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(tmSkillClassificationService: TmSkillClassificationService, dataService: DataService,
+    constructor(tmSkillClassificationService: TmSkillClassificationService, angularDataService: AngularDataService,
         tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmSkillClassification", dataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
+        super("tmSkillClassification", angularDataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
 
         this.domain = tmSkillClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.tmSkillClassificationService = tmSkillClassificationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

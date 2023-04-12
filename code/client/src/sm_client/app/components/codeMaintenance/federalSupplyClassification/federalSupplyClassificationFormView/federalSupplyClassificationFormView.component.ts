@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FederalSupplyClassificationFormViewService } from './federalSupplyClassificationFormView.service';
 import { FederalSupplyClassificationDomain } from '../federalSupplyClassification.domain';
@@ -18,7 +18,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 })
 export class FederalSupplyClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     federalSupplyClassificationFormViewService: FederalSupplyClassificationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -29,14 +29,14 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(federalSupplyClassificationFormViewService: FederalSupplyClassificationFormViewService, dataService: DataService,
+    constructor(federalSupplyClassificationFormViewService: FederalSupplyClassificationFormViewService, angularDataService: AngularDataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter,  tipSharedService: TipSharedService) {
-        super("federalSupplyClassificationFormView", dataService, uiRouter, federalSupplyClassificationDomain, tipSharedService)
+        super("federalSupplyClassificationFormView", angularDataService, uiRouter, federalSupplyClassificationDomain, tipSharedService)
 
         this.federalSupplyClassificationFormViewService = federalSupplyClassificationFormViewService;
         this.domain = federalSupplyClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

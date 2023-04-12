@@ -5,7 +5,7 @@ import {WorkShiftFormViewService} from './workShiftFormView.service';
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {WorkShiftDomain} from "../workShift.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -20,20 +20,20 @@ import lodash from 'lodash';
 
 export class WorkShiftFormView extends WorkShiftCommonController implements OnInit, OnDestroy{
     workShiftFormViewService: WorkShiftFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: WorkShiftDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     record: any;
-    constructor(workShiftFormViewService : WorkShiftFormViewService, dataService: DataService, uiRouter : UIRouter,
+    constructor(workShiftFormViewService : WorkShiftFormViewService, angularDataService: AngularDataService, uiRouter : UIRouter,
             tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workShiftFormView", dataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
+        super("workShiftFormView", angularDataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftFormViewService = workShiftFormViewService;
         this.domain = workShiftDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 

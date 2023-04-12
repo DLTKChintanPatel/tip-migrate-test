@@ -6,8 +6,8 @@ import { CmType } from "src/sm_client/app/common/dataservice/domain/cmType.model
 import { CmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model";
 import { CmTypeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTypeSaveOrUpdateRequestDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
-import { LocalizationServiceType } from "src/sm_client/app/common/localizationServiceAngular/localizationService.type";
+import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
+import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";

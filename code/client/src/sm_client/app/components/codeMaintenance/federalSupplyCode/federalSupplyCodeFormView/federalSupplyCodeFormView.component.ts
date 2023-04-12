@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FederalSupplyCodeFormViewService } from './federalSupplyCodeFormView.service';
 import { FederalSupplyCodeDomain } from '../federalSupplyCode.domain';
@@ -16,7 +16,7 @@ import { GtFedSupplyCodeResponseDTO } from 'src/sm_client/app/common/dataservice
     templateUrl: './federalSupplyCodeFormView.html'
 })
 export class FederalSupplyCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FederalSupplyCodeDomain;
     uiRouter: UIRouter;
     record: GtFedSupplyCodeResponseDTO;
@@ -24,13 +24,13 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(private federalSupplyCodeFormViewService: FederalSupplyCodeFormViewService, dataService: DataService,
+    constructor(private federalSupplyCodeFormViewService: FederalSupplyCodeFormViewService, angularDataService: AngularDataService,
         federalSupplyCodeDomain: FederalSupplyCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("federalSupplyCodeFormView", dataService, uiRouter, federalSupplyCodeDomain, tipSharedService)
+        super("federalSupplyCodeFormView", angularDataService, uiRouter, federalSupplyCodeDomain, tipSharedService)
 
         this.domain = federalSupplyCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = {};
     }
 

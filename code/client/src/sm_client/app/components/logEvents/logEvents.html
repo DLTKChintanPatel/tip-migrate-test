@@ -32,14 +32,14 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <tip-grid-angular #intervalControlDataGrid
+                            <tip-grid #intervalControlDataGrid
                                     [gridContainer]="intervalControlListGridContainer"
                                     [gridConfig]="intervalControlListGridConfig"
                                     [results]="intervalControlListGridData"
                                     [stateGenericName]="intervalControlListGridGenericName"
                                     [gridHelper]="intervalControlGridHelper"
                                     [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
 					    </div>
                     </div>
                 </div>
@@ -95,14 +95,14 @@
                 <h4 class="modal-title">{{vari[0].EVENT_TYPE}}</h4>
             </div>
             <div class="modal-body">
-                <tip-grid-angular #eventTypeDataGrid
+                <tip-grid #eventTypeDataGrid
                                   [gridContainer]="eventTypeListGridContainer"
                                   [gridConfig]="eventTypeListGridConfig"
                                   [results]="eventTypeListGridData"
                                   [stateGenericName]="eventTypeListGridGenericName"
                                   [gridHelper]="eventTypeGridHelper"
                                   [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal">{{vari[0].CANCEL}}</button>

@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CriteriaService } from './criteria.service';
 import { RiParametersDomain } from '../riParameters.domain';
@@ -19,7 +19,7 @@ import { RiParametersService } from '../riParameters.service';
 })
 export class Criteria extends RiParametersCommonController implements OnInit, OnDestroy {
     criteriaService: CriteriaService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -45,7 +45,7 @@ export class Criteria extends RiParametersCommonController implements OnInit, On
 
         this.criteriaService = criteriaService;
         this.domain = riParametersDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.thisContext = this;
         

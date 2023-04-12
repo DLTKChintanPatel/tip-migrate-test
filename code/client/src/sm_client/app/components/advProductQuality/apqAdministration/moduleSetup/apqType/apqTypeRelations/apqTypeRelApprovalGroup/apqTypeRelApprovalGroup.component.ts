@@ -18,6 +18,7 @@ import { ApqTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'apq-type-rel-approval-group',
@@ -59,8 +60,8 @@ export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements 
         this.fromModule = "APQ_APPROVALS_NO_DEFAULT";
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
@@ -73,7 +74,7 @@ export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements 
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.loadGridData();
     }
 

@@ -5,7 +5,7 @@ import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.contro
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TmPersonnelTypeListService } from './tmPersonnelTypeList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -37,13 +37,13 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
     
 
 
-    constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
-        super('tmPersonnelTypeList', dataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
+    constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+        super('tmPersonnelTypeList', uiRouter, tmPersonnelTypeDomain, tipSharedService);
         
 
         this.tmPersonnelTypeListService = tmPersonnelTypeListService;
         this.domain = tmPersonnelTypeDomain;
-
+        this.angularDataService = tipSharedService.angularDataService;
         this.tmPersonnelTypeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER;
         this.tmPersonnelTypeListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME;
 
@@ -64,7 +64,7 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
    
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.tmPersonnelTypeGridHelper = new GridHelper(this.dataService, this.tmPersonnelTypeGridContainer, this.tmPersonnelTypeListGridGenericName, this.dataGrid.getGridInstance());
+        this.tmPersonnelTypeGridHelper = new GridHelper(this.angularDataService, this.tmPersonnelTypeGridContainer, this.tmPersonnelTypeListGridGenericName, this.dataGrid.getGridInstance());
         this.tmPersonnelTypeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

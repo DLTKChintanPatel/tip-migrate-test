@@ -3,7 +3,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import $log from 'hlog';
 import lodash from 'lodash';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -30,7 +30,7 @@ import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservi
 })
 export class RiMasterRelationSampling extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     riMasterRelationSamplingService: RiMasterRelationSamplingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -65,7 +65,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         super("riMasterRelationSampling", riMasterRelationDomain, tipSharedService, riMasterRelationSamplingService);
         this.riMasterRelationSamplingService = riMasterRelationSamplingService;
         this.domain = riMasterRelationDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.riMasterRelationSamplingGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_MASTER_SAMPLING_LIST_GRID_CONTAINER;
         this.riMasterRelationSamplingGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME;
@@ -85,9 +85,9 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     }
 
     ngAfterViewInit() {
-        this.riMasterRelationSamplingGridHelper = new GridHelper(this.dataService, this.riMasterRelationSamplingGridContainer, 
+        this.riMasterRelationSamplingGridHelper = new GridHelper(this.angularDataService, this.riMasterRelationSamplingGridContainer, 
             this.riMasterRelationSamplingGridGenericName, this.dataGrid.getGridInstance());
-        this.riMasterRelationSamplingHistoryGridHelper = new GridHelper(this.dataService, this.riMasterRelationSamplingHistoryGridContainer, 
+        this.riMasterRelationSamplingHistoryGridHelper = new GridHelper(this.angularDataService, this.riMasterRelationSamplingHistoryGridContainer, 
             this.riMasterRelationSamplingHistoryGridGenericName, this.dataGridHist.getGridInstance());
         this.setGridDataSource();
         this.loadGridConfigAndData();

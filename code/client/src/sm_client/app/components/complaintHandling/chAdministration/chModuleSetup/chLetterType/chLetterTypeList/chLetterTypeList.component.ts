@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { ChLetterTypeCommonController } from "../chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "../chLetterType.domain";
@@ -23,7 +23,7 @@ import lodash from "lodash";
 
 export class ChLetterTypeList extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
     chLetterTypeListService: ChLetterTypeListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -39,15 +39,15 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(chLetterTypeListService: ChLetterTypeListService, dataService: DataService, chLetterTypeDomain: ChLetterTypeDomain,
+    constructor(chLetterTypeListService: ChLetterTypeListService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chLetterTypeList", dataService, uiRouter, chLetterTypeDomain, tipSharedService);
+        super("chLetterTypeList", angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
         this.chLetterTypeListService = chLetterTypeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_GENERIC_NAME;
@@ -81,7 +81,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
 
     setupGrid() {
         this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

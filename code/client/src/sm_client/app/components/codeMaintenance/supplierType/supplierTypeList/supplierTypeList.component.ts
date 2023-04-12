@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SupplierTypeListService } from './supplierTypeList.service';
 import {SupplierTypeDomain, SupplierTypeDomainEventTypes} from '../supplierType.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/SrVend
 export class SupplierTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     supplierTypeListService: SupplierTypeListService;
     domain: SupplierTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SrVendorType> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(supplierTypeListService: SupplierTypeListService, dataService: DataService,
+    constructor(supplierTypeListService: SupplierTypeListService, angularDataService: AngularDataService,
         supplierTypeDomain: SupplierTypeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierTypeList", dataService, uiRouter, supplierTypeDomain, tipSharedService);
+        super("supplierTypeList", angularDataService, uiRouter, supplierTypeDomain, tipSharedService);
 
         this.supplierTypeListService = supplierTypeListService;
 
@@ -38,9 +38,9 @@ export class SupplierTypeList extends BaseComponentController implements OnInit,
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_TYPE_GRID_GENERIC_NAME;
 
         this.domain = supplierTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class SupplierTypeList extends BaseComponentController implements OnInit,
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrVendorType, SupplierTypeDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrVendorType, SupplierTypeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.supplierTypeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

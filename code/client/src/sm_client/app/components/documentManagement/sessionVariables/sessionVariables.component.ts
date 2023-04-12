@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
 import { DmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -24,8 +24,8 @@ export class SessionVariables extends DocumentManagementController implements On
             this.dmTypeFindForm.componentSetter(e)
     }
 
-    constructor(dataService: DataService, uiRouter: UIRouter, private sessionVariablesService: SessionVariablesService, tipSharedService: TipSharedService ) {
-        super('sessionVariables', dataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, private sessionVariablesService: SessionVariablesService, tipSharedService: TipSharedService ) {
+        super('sessionVariables', angularDataService, uiRouter, tipSharedService);
 
     }
 

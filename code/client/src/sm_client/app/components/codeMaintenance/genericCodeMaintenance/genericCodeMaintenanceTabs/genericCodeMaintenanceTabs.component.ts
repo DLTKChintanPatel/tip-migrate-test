@@ -4,7 +4,7 @@
 import { Component, Input, OnInit, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TabInfo } from '../genericCodeMaintenance.types';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 
@@ -16,8 +16,8 @@ export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceC
     @Input() tabInfoList: TabInfo[] = [];
 	@Input() lang: Map<string, string>;
 
-    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-    	super("genericCodeMaintenanceTabs", dataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+    	super("genericCodeMaintenanceTabs", angularDataService, uiRouter, tipSharedService);
   	}
 
 	ngOnInit(): void {

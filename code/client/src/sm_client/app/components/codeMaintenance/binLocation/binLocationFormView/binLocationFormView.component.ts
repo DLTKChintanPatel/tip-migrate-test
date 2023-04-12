@@ -5,7 +5,7 @@ import { BinLocationCommonController } from '../binLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { BinLocationFormViewService } from './binLocationFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -26,8 +26,8 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     record: GBinLocationCodes;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(binLocationFormViewService: BinLocationFormViewService, dataService: DataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("binLocationFormView", dataService, uiRouter, binLocationDomain, tipSharedService);
+    constructor(binLocationFormViewService: BinLocationFormViewService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("binLocationFormView", angularDataService, uiRouter, binLocationDomain, tipSharedService);
      
         this.binLocationFormViewService = binLocationFormViewService;
         this.domain = binLocationDomain;

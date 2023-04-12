@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -18,14 +18,14 @@ import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
 })
 export class FracasQuery extends FracasCommonController implements OnInit, OnDestroy {
     fracasQueryService: FracasQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(fracasQueryService: FracasQueryService, dataService: DataService, fracasDomain: FracasDomain,
+    constructor(fracasQueryService: FracasQueryService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fracasQuery", dataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
+        super("fracasQuery", angularDataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
         this.fracasQueryService = fracasQueryService;
         this.domain = fracasDomain;
     }

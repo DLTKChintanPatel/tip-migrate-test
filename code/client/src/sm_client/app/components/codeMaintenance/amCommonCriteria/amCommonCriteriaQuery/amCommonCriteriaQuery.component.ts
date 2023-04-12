@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AmCommonCriteriaQueryService } from './amCommonCriteriaQuery.service';
 import {AmCommonCriteriaDomain} from '../amCommonCriteria.domain';
@@ -19,7 +19,7 @@ import { GetAuditCommonCriteriaListRequestDTO } from 'src/sm_client/app/common/d
   })
 export class AmCommonCriteriaQuery extends BaseComponentController implements OnInit, OnDestroy {
     amCommonCriteriaQueryService: AmCommonCriteriaQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AmCommonCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,15 +27,15 @@ export class AmCommonCriteriaQuery extends BaseComponentController implements On
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(amCommonCriteriaQueryService: AmCommonCriteriaQueryService, dataService: DataService, 
+    constructor(amCommonCriteriaQueryService: AmCommonCriteriaQueryService, angularDataService: AngularDataService, 
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amCommonCriteriaQuery", dataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
+        super("amCommonCriteriaQuery", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
         
         this.amCommonCriteriaQueryService = amCommonCriteriaQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = amCommonCriteriaDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

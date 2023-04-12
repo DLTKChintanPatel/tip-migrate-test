@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {RskVoidService} from './rskVoid.service';
@@ -18,24 +18,24 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
   })
 export class RskVoid extends BaseComponentController implements OnInit, OnDestroy{
     rskVoidService: RskVoidService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RskVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(rskVoidService: RskVoidService, dataService: DataService,
+    constructor(rskVoidService: RskVoidService, angularDataService: AngularDataService,
         rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskVoid", dataService, uiRouter, rskVoidDomain, tipSharedService);
+        super("rskVoid", angularDataService, uiRouter, rskVoidDomain, tipSharedService);
 
         this.domain = rskVoidDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.rskVoidService = rskVoidService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

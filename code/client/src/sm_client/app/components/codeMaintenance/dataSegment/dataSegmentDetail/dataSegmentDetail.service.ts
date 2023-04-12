@@ -16,46 +16,46 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
     providedIn: 'root',
 })
 export class DataSegmentDetailService {
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
 
     constructor(angularDataService: AngularDataService) {
-        this.dataService = angularDataService;
+        this.angularDataService = angularDataService;
     }
 
     customElementAuditTrail(params: CustomElementAuditTrailRequestDTO) {
-        return this.dataService.customElementAuditTrail( params ).pipe(
+        return this.angularDataService.customElementAuditTrail( params ).pipe(
             map(result => result.body)
         );
     }
 
     findCustomElement(params: FindCustomElementsRequestDTO) {
-        return this.dataService.findCustomElement(params); // pipe has already been added inside the function
+        return this.angularDataService.findCustomElement(params); // pipe has already been added inside the function
     }
 
     getInspectMachineFuncResponse(url?: string, params?: any) {
-        return this.dataService.getInspectMachineFuncResponse(url, params); //* returns any
+        return this.angularDataService.getInspectMachineFuncResponse(url, params); //* returns any
     }
 
     getInventoryItemNumberRecords(params: GetInventoryRecordForTransactionOutRequestDTO) {
-        return this.dataService.getInventoryItemNumberRecords(params).pipe(
+        return this.angularDataService.getInventoryItemNumberRecords(params).pipe(
             map(result => result.body)
         );
     }
 
     getTimeLapseEventCustomElements(params: GetCustomElementRequestDTO) {
-        return this.dataService.getCustomElementsByPkList(params).pipe(
+        return this.angularDataService.getCustomElementsByPkList(params).pipe(
             map(result => result.body)
         );
     }
 
     updateSaveSfeSpcDataEntry(params: SfeSpcDataEntryUpdateRequestDTO) {
-        return this.dataService.updateSaveSfeSpcDataEntry(params).pipe(
+        return this.angularDataService.updateSaveSfeSpcDataEntry(params).pipe(
             map(result => result.body)
         );
     }
 
     validateAssetNumberOrFamily(params: CustomElementCreateRequestDTO){
-        return this.dataService.validateAssetNumberOrFamily(params).pipe(
+        return this.angularDataService.validateAssetNumberOrFamily(params).pipe(
             map(result => result.body)
         );
     }

@@ -1,34 +1,34 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active">
     <div class="white-bk" [hidden]="domain.getQueryType() != 'SFE_WO'">
-        <tip-grid-angular #infoWoGrid
+        <tip-grid #infoWoGrid
             [gridContainer]="domain.infoWO.gridController" 
             [gridConfig]="domain.infoWO.gridConfig"
             [results]="domain.infoWO.gridData" 
             [stateGenericName]="domain.infoWO.genericName" 
             [gridHelper]="domain.infoWO.gridHelper"
             [lang]="vari[0]">
-        </tip-grid-angular>
+        </tip-grid>
     </div>
     <div class="white-bk" [hidden]="domain.getQueryType() != 'SFE_TI'">
-        <tip-grid-angular #infoTiGrid
+        <tip-grid #infoTiGrid
             [gridContainer]="domain.infoTI.gridController" 
             [gridConfig]="domain.infoTI.gridConfig"
             [results]="domain.infoTI.gridData" 
             [stateGenericName]="domain.infoTI.genericName" 
             [gridHelper]="domain.infoTI.gridHelper"
             [lang]="vari[0]">
-        </tip-grid-angular>
+        </tip-grid>
    </div>
    <div class="white-bk" [hidden]="domain.getQueryType() != 'SFE_WO_ROUTE'">
-        <tip-grid-angular #infoWoRouteGrid
+        <tip-grid #infoWoRouteGrid
             [gridContainer]="domain.infoWORoute.gridController" 
             [gridConfig]="domain.infoWORoute.gridConfig"
             [results]="domain.infoWORoute.gridData" 
             [stateGenericName]="domain.infoWORoute.genericName" 
             [gridHelper]="domain.infoWORoute.gridHelper"
             [lang]="vari[0]">
-        </tip-grid-angular>
+        </tip-grid>
     </div>
 </div>  
 

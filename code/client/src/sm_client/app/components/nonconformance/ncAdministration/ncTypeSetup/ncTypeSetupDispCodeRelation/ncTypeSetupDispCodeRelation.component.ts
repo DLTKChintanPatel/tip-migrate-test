@@ -52,8 +52,8 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
         super.onInit();
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.DISP_CODE_NC_TYPE_LIST_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.DISP_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DISP_CODE_NC_TYPE_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DISP_CODE_NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
@@ -71,7 +71,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.getDispCodeList().then(() => {
             this.loadGridData();

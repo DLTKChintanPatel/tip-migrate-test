@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { InspectionLevelFormViewService } from './inspectionLevelFormView.service';
 import { InspectionLevelDomain } from '../inspectionLevel.domain';
@@ -20,7 +20,7 @@ import { InspectionLevelUpdateRequestDTO } from 'src/sm_client/app/common/datase
 })
 export class InspectionLevelFormView extends BaseComponentController implements OnInit, OnDestroy {
     inspectionLevelFormViewService: InspectionLevelFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: InspectionLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -32,14 +32,14 @@ export class InspectionLevelFormView extends BaseComponentController implements 
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(inspectionLevelFormViewService: InspectionLevelFormViewService, dataService: DataService,
+    constructor(inspectionLevelFormViewService: InspectionLevelFormViewService, angularDataService: AngularDataService,
         inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionLevelFormView", dataService, uiRouter, inspectionLevelDomain, tipSharedService);
+        super("inspectionLevelFormView", angularDataService, uiRouter, inspectionLevelDomain, tipSharedService);
 
         this.inspectionLevelFormViewService = inspectionLevelFormViewService;
         this.domain = inspectionLevelDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

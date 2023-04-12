@@ -7,15 +7,14 @@ import { ApqProcessReportTypeListService } from './apqProcessReportTypeList.serv
 import {ApqProcessReportTypeDomain} from '../apqProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import {ApqProcessReportTypeCommonController} from "../apqProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import $log from "hlog";
-import {gridDoubleClick} from "../../../../../grid/grid.controller";
 import {BaseRequestDTO} from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
 import lodash from "lodash";
 
@@ -26,7 +25,7 @@ import lodash from "lodash";
 export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeListService: ApqProcessReportTypeListService;
     domain: ApqProcessReportTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[]
 
@@ -37,17 +36,17 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
     apqProcessReportTypeGridHelper: GridHelper;
     apqProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
-    constructor(apqProcessReportTypeListService: ApqProcessReportTypeListService, dataService: DataService,
+    constructor(apqProcessReportTypeListService: ApqProcessReportTypeListService, angularDataService: AngularDataService,
         apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqProcessReportTypeList", dataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("apqProcessReportTypeList", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.apqProcessReportTypeListService = apqProcessReportTypeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = apqProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_PROCESS_REPORT_TYPE_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_PROCESS_REPORT_TYPE_GRID_GENERIC_NAME;
@@ -63,7 +62,7 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.apqProcessReportTypeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.apqProcessReportTypeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.getApqProcessReportTypeList();
     }
 

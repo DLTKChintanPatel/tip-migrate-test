@@ -116,6 +116,12 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         setHtmlConfigToComponent(this.classPurposeHistContainer, editorConfig);
     }
 
+    trainingClassDescChanged(value){
+        if(this.domain.currentSelectedRecord){
+            this.domain.currentSelectedRecord.trainingClassDesc = value;
+        }
+    }
+
     triggerSave(): void {
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.SAVE_CHANGES);
     }

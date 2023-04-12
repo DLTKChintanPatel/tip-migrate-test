@@ -1,14 +1,14 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import Enums from '../enums';
 import $log from 'hlog';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
 import { TipRiTraceSelectService } from './tipRiTraceSelect.service';
 import { GetRiTransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiTransactListRequestDTO.model';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
+import { Enums } from '../enums-angular';
 
 @Component({
   selector: 'tip-ri-trace-select',
@@ -30,15 +30,15 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     receiverNum: string;
     userData: any;
 
-    constructor(messageDialogBoxService: MessageDialogBoxService, dataService: DataService, tipRiTraceSelectService: TipRiTraceSelectService) { 
+    constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipRiTraceSelectService: TipRiTraceSelectService) { 
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = dataService.getUser().getUserData();
+        this.userData = angularDataService.getUser().getUserData();
         this.tipRiTraceSelectService = tipRiTraceSelectService;
         this.enums = new Enums();
     }
 
     ngOnInit(): void {
-        this.riTraceListGridContainer = this.enums.RI_TRACE_SELECT_GRID_CONTAINER;
+        this.riTraceListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TRACE_SELECT_GRID_CONTAINER;
     }
 
     ngAfterViewInit(): void {
@@ -100,7 +100,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
                             if (rows.length == 0) {
                                 this.riTraceSelectGridClickOK(null);
                             } else {
-                                this.messageDialogBoxService.show(this.lang['TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'], this.enums.MESSAGE_DIALOG_BOX.YESNO).subscribe(choice => {
+                                this.messageDialogBoxService.show(this.lang['TRACEABILITY_ASSOCIATED_TO_RECEIVER_NOT_MATCH_EXISTING_WARN'], this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         if (rows.length == 1) {
                                             this.riTraceSelectGridClickOK(rows[0]);

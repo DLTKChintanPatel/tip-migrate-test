@@ -4,7 +4,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ProjectDomain } from '../project.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -35,23 +35,23 @@ import lodash from 'lodash';
     domain: ProjectDomain;
     projectListGridConfig: TipGridConfig<any>;
     projectGridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     firstLoad: boolean;
-    constructor(projectListService: ProjectListService, dataService: DataService,
+    constructor(projectListService: ProjectListService, angularDataService: AngularDataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectList", projectListService,dataService, messageDialogBoxService,uiRouter, projectDomain, tipSharedService);
+        super("projectList", projectListService,angularDataService, messageDialogBoxService,uiRouter, projectDomain, tipSharedService);
         this.projectListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_LIST_CODE_MAINTENANCE_GRID_CONTAINER;
         this.projectListGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_LIST_CODE_MAINTENANCE_GENERIC_NAME;
         this.projectListService = projectListService;
         this.originalGridData = [];
         this.domain = projectDomain;
         this.uiRouter = uiRouter;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
 
 
@@ -69,7 +69,7 @@ import lodash from 'lodash';
     }
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.projectGridHelper = new GridHelper(this.dataService, this.projectListGridContainer, this.projectListGenericName, this.dataGrid.getGridInstance());
+        this.projectGridHelper = new GridHelper(this.angularDataService, this.projectListGridContainer, this.projectListGenericName, this.dataGrid.getGridInstance());
         this.originalGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentProjectGridResults.bind(this.domain),

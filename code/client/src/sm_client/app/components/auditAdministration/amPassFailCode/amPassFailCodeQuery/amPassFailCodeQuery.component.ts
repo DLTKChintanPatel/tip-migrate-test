@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AmPassFailCodeQueryService } from './amPassFailCodeQuery.service';
 import {AmPassFailCodeDomain} from '../amPassFailCode.domain';
@@ -20,7 +20,7 @@ import { AmPassFailCodesRequestDTO } from '../../../../common/dataservice/dto/am
   })
 export class AmPassFailCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeQueryService: AmPassFailCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AmPassFailCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,16 +29,16 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(amPassFailCodeQueryService: AmPassFailCodeQueryService, dataService: DataService, 
+    constructor(amPassFailCodeQueryService: AmPassFailCodeQueryService, angularDataService: AngularDataService, 
         amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amPassFailCodeQuery", dataService, uiRouter, amPassFailCodeDomain, tipSharedService);
+        super("amPassFailCodeQuery", angularDataService, uiRouter, amPassFailCodeDomain, tipSharedService);
         
         this.amPassFailCodeQueryService = amPassFailCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = amPassFailCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

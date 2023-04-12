@@ -2,14 +2,14 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row form-inline">
         <div class="col-sm-12">
-            <tip-grid-angular #nonConformanceDataGrid
+            <tip-grid #nonConformanceDataGrid
                     [gridContainer]="gridListContainer"
                     [gridConfig]="gridListConfig"
                     [results]="domain.ncLineRecordsData"
                     [stateGenericName]="gridListGenericName"
                     [gridHelper]="gridHelper"
                     [lang]="vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
         <div class="col-sm-12">
             <div class="col-sm-12">&nbsp;</div>
@@ -78,13 +78,13 @@
                         {{vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}
                     </label>
                     <fieldset class="scheduler-border" style="padding: 13px !important;">
-                        <tip-grid-angular
+                        <tip-grid
                                 [gridContainer]="gridContainerEarlyLate"
                                 [gridConfig]="gridConfigEarlyLate"
                                 [results]="domain.settings.srNcScales"
                                 [stateGenericName]="gridGenericNameEarlyLate"
                                 [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </fieldset>
                 </div>
                 <div class="col-sm-12">&nbsp;</div>

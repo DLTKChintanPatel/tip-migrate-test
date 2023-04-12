@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { ViewConsumableTransactionsListService } from './viewConsumableTransactionsList.service';
 import {ViewConsumableTransactionsDomain, ViewConsumableTransactionsDomainEventTypes} from '../viewConsumableTransactions.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import { GtInventoryTrans } from 'src/sm_client/app/common/dataservice/domain/gt
 export class ViewConsumableTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewConsumableTransactionsListService: ViewConsumableTransactionsListService;
     domain: ViewConsumableTransactionsDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(viewConsumableTransactionsListService: ViewConsumableTransactionsListService, dataService: DataService,
+    constructor(viewConsumableTransactionsListService: ViewConsumableTransactionsListService, angularDataService: AngularDataService,
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactionsList", dataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+        super("viewConsumableTransactionsList", angularDataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
 
         this.viewConsumableTransactionsListService = viewConsumableTransactionsListService;
 
@@ -40,9 +40,9 @@ export class ViewConsumableTransactionsList extends BaseComponentController impl
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.VIEW_CONSUMABLE_TRANSACTIONS_GRID_GENERIC_NAME;
 
         this.domain = viewConsumableTransactionsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -51,7 +51,7 @@ export class ViewConsumableTransactionsList extends BaseComponentController impl
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtInventoryTrans, ViewConsumableTransactionsDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtInventoryTrans, ViewConsumableTransactionsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.viewConsumableTransactionsListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

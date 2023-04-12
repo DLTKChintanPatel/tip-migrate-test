@@ -247,14 +247,14 @@
                             <legend class="scheduler-border" attr.title="{{vari[0].FAI_TRACEABILITY}}">{{vari[0].FAI_TRACEABILITY}}</legend>
                             <div class="row">
                                 <div class="col-xs-12">
-                                    <tip-grid-angular #riFaiTraceListGrid 
+                                    <tip-grid #riFaiTraceListGrid 
                                         [gridContainer]="gridContainer" 
                                         [gridConfig]="riFaiTraceListGridConfig"
                                         [results]="domain.currentRecord.riFAITransactList" 
                                         [stateGenericName]="riFaiTraceListGridName"
                                         [gridHelper]="gridHelper"
                                         [lang]="vari[0]">
-                                    </tip-grid-angular>
+                                    </tip-grid>
                                 </div>
                             </div>
                         </fieldset>

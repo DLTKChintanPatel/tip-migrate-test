@@ -18,6 +18,7 @@ import { LocationFindFormComponent } from '../../../../../../common/findFormAngu
 import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
 import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'ca-type-rel-approval-group',
@@ -62,8 +63,8 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 		this.fromModule = "CA_APPROVALS_NO_DEFAULT";
 		this.gridData = [];
 		this.selectedRelation = {};
-		this.gridContainer = this.enums.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
-		this.gridContainerGenericName = this.enums.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
+		this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER;
+		this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME;
 		this.selectedRelationIndex = 0;
 		this.isCreatingNewRelation = false;
 		this.domain.relationDataEdited = false;
@@ -81,7 +82,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 	}
 
 	ngAfterViewInit() {
-		this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+		this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
 		this.loadGridData();
 	}
 

@@ -100,9 +100,9 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.listGridHelper = new GridHelper(this.tipSharedService.dataService, this.specCalCopyWizListGridContainer, this.specCalCopyWizListGenericName, this.listDataGrid.getGridInstance());
-        this.prevGridHelper = new GridHelper(this.tipSharedService.dataService, this.specCalCopyWizPrevDataGridContainer, this.specCalCopyWizPrevDataGenericName, this.prevDataGrid.getGridInstance());
-        this.currentSelectedGridHelper = new GridHelper(this.tipSharedService.dataService, this.specCalCopyWizCurrSelectGridContainer, this.specCalCopyWizCurrSelectGenericName, this.currentSelectedDataGrid.getGridInstance());
+        this.listGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.specCalCopyWizListGridContainer, this.specCalCopyWizListGenericName, this.listDataGrid.getGridInstance());
+        this.prevGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.specCalCopyWizPrevDataGridContainer, this.specCalCopyWizPrevDataGenericName, this.prevDataGrid.getGridInstance());
+        this.currentSelectedGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.specCalCopyWizCurrSelectGridContainer, this.specCalCopyWizCurrSelectGenericName, this.currentSelectedDataGrid.getGridInstance());
         this.initializeScope();
     }
 

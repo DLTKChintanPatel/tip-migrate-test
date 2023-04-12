@@ -1,7 +1,7 @@
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ViewMonthlyResultsDomain } from "./viewMonthlyResults.domain";
@@ -12,9 +12,9 @@ export class ViewMonthlyResultsCommonController extends BaseComponentController 
     domain: ViewMonthlyResultsDomain;
     viewMonthlyResultsService: ViewMonthlyResultsService;
 
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
         tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super(name, dataService, uiRouter, viewMonthlyResultsDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, viewMonthlyResultsDomain, tipSharedService);
         this.domain = viewMonthlyResultsDomain;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
     }

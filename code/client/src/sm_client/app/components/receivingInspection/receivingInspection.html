@@ -501,12 +501,12 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-xs-12">
-                        <tip-grid-angular
+                        <tip-grid
                             #purchasingDetails
                             [gridContainer]="RIPurchasingDetailsGridContainer"
                             [gridConfig]="purchasingDetailsConfig"
                             [results]="clauseList">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row">
@@ -655,7 +655,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <tip-grid-angular
+                    <tip-grid
                      #keyDataGrid
                      [gridContainer]="keyDataGridContainer" 
                      [gridConfig]="keyDataGridConfig" 
@@ -664,7 +664,7 @@
                      [templates]="[
                      {templateName: 'manufacturerViewTemplate', template: manufacturerViewTemplate} ]"
                     >
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
             </div>
             <div class="modal-footer">
@@ -693,12 +693,12 @@
             </div>
             <div class="modal-body">
                 <!-- TODO -->
-                <!-- <tip-grid-angular 
+                <!-- <tip-grid 
                 #invalidInventoryGrid
                 [gridContainer]="invalidInventoryListGridContainer" 
                 [gridConfig]="invalidInventoryGridConfig"
                 [results]="invalidInventories">
-                </tip-grid-angular> -->
+                </tip-grid> -->
             </div>
         </div>
     </div>
@@ -941,6 +941,7 @@
 ></ri-traceability-modal>
 
 <source-create #sourceCreateModal [lang]="vari[0]" *ngIf="sourceCreateModal.componentLoaded" [parentScope]="thisContext"></source-create>
+<tip-email-report [vari]="vari"></tip-email-report>
 
 <div class="modal" id="riDocumentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
