@@ -90,12 +90,15 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
 
     setEditingAccess(): void {
         if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' &&
-            this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" &&
+            this.domain.dmData && this.domain.dmData.dmRecord && this.checkStatus() &&
             this.domain.screenViewOnly == false && this.hasTypeEditAccess()) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
+    }
+    checkStatus(){
+        return !(this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "OBS" || this.domain.dmData.dmRecord.dmStatus === "VD");
     }
 
     loadGridData(): void {
