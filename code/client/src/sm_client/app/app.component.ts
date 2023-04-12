@@ -6222,7 +6222,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             menuAccessArray.push(this.getGtMenuItemAccess(stockRel));
         });
         let self = this;
-        Promise.all( menuAccessArray ).then( function () {
+        Promise.all( menuAccessArray ).then( () => {
             if (self.gtMenuItemArray.length > 0) {
                 self.disableGT = false;
             } else {
@@ -6231,17 +6231,15 @@ export default class AppComponent extends BaseComponentController implements OnI
         } );
     }
 
-    getGtMenuItemAccess(selectedStockRoom) {
+    async getGtMenuItemAccess(selectedStockRoom) {
         let request = {
             "businessUnit": this.userData.businessUnit,
             "gtsnGroup":    selectedStockRoom.gtsnGroup
         };
-        return this.angularDataService.getGtMenuItemAccess(request)
-            .subscribe(data => {
-                if (!data.message && Object.keys(data.menuItemAccess).length > 0) {
-                    this.gtMenuItemArray.push(data.menuItemAccess);
-                }
-            });
+        const data = await this.angularDataService.getGtMenuItemAccess(request).toPromise();
+        if (!data.message && Object.keys(data.menuItemAccess).length > 0) {
+            this.gtMenuItemArray.push(data.menuItemAccess);
+          }
     }
 
     assetTypeStockRoomSelectGridClickOK (gtStockRoom, gtStockRoomList) {
