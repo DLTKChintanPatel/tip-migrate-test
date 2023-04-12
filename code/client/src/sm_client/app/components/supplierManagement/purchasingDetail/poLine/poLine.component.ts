@@ -187,10 +187,12 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     needUpdateForPurchaseOrderLineNotes () {
         let convert = this.purchasingDetailService.origPoLineNotes;
         let newConvert = convert;
-        do {
-            convert = newConvert;
-            newConvert = convert.replace('<br/>', '<br>');
-        } while (newConvert != convert);
+        if (newConvert) {
+            do {
+                convert = newConvert;
+                newConvert = convert.replace('<br/>', '<br>');
+            } while (newConvert != convert);
+        }
         if (this.purchasingDetailService.currentPOLine.poLineNotes != newConvert) {
             this.needUpdate('purchaseOrderLineNotes');
         }
