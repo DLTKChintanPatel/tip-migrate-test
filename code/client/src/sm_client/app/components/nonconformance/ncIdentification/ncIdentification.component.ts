@@ -3017,22 +3017,31 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     poModified(): void {
-        if (this.ncRecord.ncPo == "") {
+        if (this.ncRecord.ncPo == "" && (isNullOrEmpty(this.ncRecord.ncRecNum))) {
+            this.ncRecord.ncLn = null;
+            this.ncRecord.releaseNum = null;
+            this.ncRecord.ncPo = "";
+            this.ncRecord.ncSupplier = "";
             this.ncRecord.ncPn = "";
-            this.ncRecord.ncSummary = "";
-            this.ncRecord.ncSupPn = "";
             this.ncRecord.ncPnDesc = "";
-            this.ncRecord.mfgPartNumber = "";
-            this.ncRecord.ncCommodity = "";
+            this.ncRecord.planner = "";
             this.ncRecord.ncPnRev = "";
-            this.ncRecord.ncBuyer = "";
-            this.ncRecord.customerNumber = "";
-            this.ncRecord.ncDrawNum = "";
-            this.ncRecord.ncDrawRev = "";
-            this.ncRecord.mslLevel = "";
-            this.ncRecord.ncReferenceDoc = "";
+            this.ncRecord.ncCommodity = "";
             this.ncRecord.ncModelNumber = "";
             this.ncRecord.ncPartCriticality = "";
+            this.ncRecord.partFamily = "";
+            this.ncRecord.mslLevel = "";
+            this.ncRecord.unitOfMeasure = "";
+            this.ncRecord.productGroup = "";
+            this.ncRecord.productSubgroup = "";
+            this.ncRecord.ncDrawNum = "";
+            this.ncRecord.ncEndItemSn = "";
+            this.ncRecord.ncFactoryCode = "";
+            this.ncRecord.ncPnCost = null;
+            this.ncRecord.partExtendedCost = null;
+            this.ncRecord.ncEndItemSn = "";
+            this.ncRecord.ncBuyer = "";
+
         }
         this.dataModified();
     }
