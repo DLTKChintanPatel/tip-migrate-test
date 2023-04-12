@@ -1,7 +1,13 @@
-<div class=" white-bk" style="padding:20px">
+<!-- --ignore-html-conversion -->
+<div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-xs-12">
-            <tipquery lang="vm.vari[0]" pagescope="vm"></tipquery>
+            <tip-query-builder 
+                [queryBuilderConfig]="domain.queryArg" 
+                [quickFindQuery]="domain.qfQuery"
+                [lang]="vari[0]"
+                (query)="queryData($event)">
+            </tip-query-builder>
         </div>
     </div>
     <!-- ADD NAVIGATION HERE??? -->
@@ -11,341 +17,66 @@
         </div>
         <div class="col-md-4 col-sm-6">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tipgrid
-            gridcontainer="vm.gridListContainer"
-            gridconfig="vm.gridListConfig"
-            stategenericname= "vm.gridListGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridListContainer]"
-            results="vm.domain.viewTransactionsListGridData"
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm"></tipgrid>
+            <tip-grid
+                [gridContainer]="gridListContainer"
+                [gridConfig]="gridListConfig"
+                [stateGenericName]="gridListGenericName"
+                [results]="domain.viewTransactionsListGridData"
+                [gridHelper]="viewTransactionsListGridHelper"
+                [lang]="vari[0]">
+            </tip-grid>
         </div>
     </div>
 </div>
 
-<div class="modal" id="warningMessViewTransactionsList" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div  ng-hide = "true">
-    <div class="material-label">
-        <style>
-            #material-label {
-                width: 768px;
-                margin: 0 auto;
-            }
-            #my-table {
-                width: 768px;
-                border: 1px solid gray;
-                margin: 0 auto;
-                border-collapse: collapse;
-            }
-            #my-table tr {
-                border: 1px solid gray;
-            }
-            #my-table th {
-                font-family: Helvetica;
-                background-color: lightgray;
-                text-align: center;
-                font-weight: bolder;
-                padding: 2px 10px;
-                border-right: 1px solid gray;
-            }
-            #my-table td {
-                font-family: Helvetica;
-                text-align: center;
-                padding: 5px 10px;
-                border-right: 1px solid gray;
-            }
-
-            #material-label div.heading {
-                margin-top: 20px;
-                text-align: center;
-                vertical-align: middle;
-            }
-            #material-label div.heading span {
-                vertical-align: middle;
-            }
-            #material-label span.title {
-                font-size: 28px;
-                font-weight: bolder;
-                font-family: sans-serif;
-                text-align: center;
-            }
-            #material-label span.print-date {
-                float: right;
-                /* text-align: right; */
-                /* position: absolute; */
-                /* right: 15px; */
-                /* top: 10px; */
-            }
-
-            #barcode {
-                width: 30%;
-                float: right;
-                margin-right: 16px;
-                margin-bottom: 10px;
-            }
-
-            .col-1 {
-                width: 100%;
-            }
-            .col-2 {
-                width: 50%;
-            }
-            .col-3 {
-                width: 33.3%;
-            }
-        </style>
-
-        <div style="">
-            <div id="material-label">
-                <div class="heading">
-                    <span class="title">{{ vm.vari[0].MATERIAL_LABEL }}</span>
-                    <span class="print-date">{{ vm.vari[0].PRINTED_ON }} {{ vm.materialLabelPdf.currentDate }}</span>
-                </div>
-                <img id="barcode">
-
-                <table id="my-table">
-                    <tr>
-                        <th colspan="6" class="col-1">{{ vm.vari[0].MATERIAL_DESCRIPTION }}</th>
-                    </tr>
-                    <tr>
-                        <td colspan="6" class="col-1">{{ vm.materialLabelPdf.materialDescription }}</td>
-                    </tr>
-                    <tr>
-                        <th colspan="2" class="col-3">{{ vm.vari[0].PART_NUMBER }}</th>
-                        <th colspan="2" class="col-3">{{ vm.vari[0].MANUFACTURER }}</th>
-                        <th colspan="2" class="col-3">{{ vm.vari[0].DATE_OF_INVENTORY }}</th>
-                    </tr>
-                    <tr>
-                        <td colspan="2" class="col-3">{{ vm.materialLabelPdf.partNumber }}</td>
-                        <td colspan="2" class="col-3">{{ vm.materialLabelPdf.manufacturer }}</td>
-                        <td colspan="2" class="col-3">{{ vm.materialLabelPdf.dateOfInventory }}</td>
-                    </tr>
-
-                    <tr>
-                        <th colspan="3" class="col-2">{{ vm.vari[0].SUPPLIER_LOT_CODE }}</th>
-                        <th colspan="3" class="col-2">{{ vm.vari[0].CONTAINER }}</th>
-                    </tr>
-                    <tr>
-                        <td colspan="3" class="col-2">{{ vm.materialLabelPdf.supplierLotCode }}</td>
-                        <td colspan="3" class="col-2">{{ vm.materialLabelPdf.container }}</td>
-                    </tr>
-
-                    <tr>
-                        <th colspan="6" class="col-1">{{ vm.vari[0].MATERIAL_EXPIRATION_DATE }}</th>
-                    </tr>
-                    <tr>
-                        <td colspan="6" class="col-1">{{ vm.materialLabelPdf.materialExpirationDate }}</td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-<tipsconditionformat lang='vm.vari[0]' pagescope='vm'></tipsconditionformat>
-
-
-<div style="display: none">
-        <style>
-            #bonding-material-label {
-                width: 768px;
-                margin: 0 auto;
-            }
-            #material-table {
-                width: 97%;
-                border: 1px solid gray;
-                margin: 0 auto;
-                border-collapse: collapse;
-                table-layout: fixed;
-                overflow-wrap: break-word;
-            }
-            #material-table tr {
-                border: 1px solid gray;
-            }
-            #material-table th {
-                font-size: 18px;
-                font-family: Helvetica;
-                background-color: lightgray;
-                text-align: center;
-                font-weight: bold;
-                padding: 5px 4px;
-                border-right: 1px solid gray;
-            }
-            #material-table td {
-                font-size: 16px;
-                font-family: Helvetica;
-                text-align: center;
-                padding: 5px 4px;
-                border-right: 1px solid gray;
-            }
-    
-            div.heading {
-                margin-top: 20px;
-                text-align: left;
-                vertical-align: middle;
-                position: relative;
-            }
-            div.heading span {
-                vertical-align: middle;
-            }
-            div.heading span.title {
-                font-size: 28px;
-                font-weight: bold;
-                font-family: Helvetica;
-                float: left;
-                margin-left: 15px;
-            }
-            div.heading span.print-date {
-                font-size: 16px;
-                font-family: Helvetica;
-                position: absolute;
-                right: 15px;
-            }
-    
-            #bonding-material-barcode {
-                width: 40%;
-                height: 50%;
-                float: right;
-                margin-right: 16px;
-                margin-top: 30px;
-                margin-bottom: 10px;
-            }
-            
-            .col-1 {
-                width: 100%;
-            }
-            .col-2 {
-                width: 50%;
-            }
-            .col-3 {
-                width: 33.3%;
-            }
-        </style>
-        <div>
-            <div id="bonding-material-label">
-                <div class="heading">
-                    <span class="title">{{vm.vari[0].BONDING_MATERIAL_LABEL}}</span>
-                    <span class="print-date">{{vm.vari[0].PRINTED_ON}} {{vm.dateToFrmtDate(vm.labelData.currentDate)}}</span>
-                </div>
-                <img id="bonding-material-barcode">
-    
-                <table id="material-table">
-                    <tr>
-                        <th colspan="2" class="col-3">{{vm.vari[0].PART_DESC}}</th>
-                        <th colspan="2" class="col-3">{{vm.vari[0].SUPPLIER_SITE_CODE}}</th>
-                        <th colspan="2" class="col-3">{{vm.vari[0].DATE_OF_INVENTORY}}</th>
-                    </tr>
-                    <tr>
-                        <td colspan="2" class="col-3">{{vm.labelData.partDesc}}</td>
-                        <td colspan="2" class="col-3">{{vm.labelData.concatenatedSupplierSiteCode}}</td>
-                        <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailed(vm.labelData.dateOfInventory)}}</td>
-                    </tr>
-                    <tr>
-                        <th colspan="2" class="col-3">{{vm.vari[0].PART_NUMBER}}</th>
-                        <th colspan="2" class="col-3">{{vm.vari[0].SUPPLIER_LOT_CODE}}</th>
-                        <th colspan="2" class="col-3">{{vm.vari[0].CONTAINER}}</th>
-                    </tr>
-                    <tr>
-                        <td colspan="2" class="col-3">{{vm.labelData.partNumber}}</td>
-                        <td colspan="2" class="col-3"><b>{{vm.labelData.lotCode}}</b></td>
-                        <td colspan="2" class="col-3">{{vm.labelData.container}}</td>
-                    </tr>
-                    <tr>
-                        <th colspan="2" class="col-3">{{vm.vari[0].RECEIVING_INSPECTION_DISPOSITION}}</th>
-                        <th colspan="2" class="col-3">{{vm.vari[0].INSPECTION_COMPLETION_DATE}}</th>
-                        <th colspan="2" class="col-3">{{vm.vari[0].INSPECTION_COMPLETED_BY}}</th>
-                    </tr>
-                    <tr>
-                        <td colspan="2" class="col-3">{{vm.labelData.receiverDisposition}}</td>
-                        <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.dateReceiverCompleted)}}</td>
-                        <td colspan="2" class="col-3">{{vm.labelData.inspectedBy}}</td>
-                    </tr>
-                    <tr>
-                        <th colspan="2" class="col-3">{{vm.vari[0].IN_DATE}}</th>
-                        <th colspan="2" class="col-3">{{vm.vari[0].OUT_DATE}}</th>
-                        <th colspan="2" class="col-3">{{vm.vari[0].CERT_NUMBER}}</th>
-                    </tr>
-                    <tr>
-                        <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.inDate)}}</td>
-                        <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.outDate)}}</td>
-                        <td colspan="2" class="col-3">{{vm.labelData.certificateNumber}}</td>
-                    </tr>
-                    <tr>
-                        <th colspan="2" class="col-3">{{vm.vari[0].SHELF_EXPIRATION_DATE}}</th>
-                        <th colspan="2" class="col-3">{{vm.vari[0].ROOM_TEMP_EXPIRATION_DATE}}</th>
-                        <th colspan="2" class="col-3">{{vm.vari[0].PRE_RELEASE_NUM}}</th>
-                    </tr>
-                    <tr>
-                        <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.shelfLifeExpirationDate)}}</td>
-                        <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.roomTemperatureExpirationDate)}}</td>
-                        <td colspan="2" class="col-3">{{vm.labelData.preReleaseNumber}}</td>
-                    </tr>
-                    <tr>
-                        <th colspan="6" class="col-1">{{vm.vari[0].EXPIRATION_DATE}}</th>
-                    </tr>
-                    <tr>
-                        <td colspan="6" class="col-1">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.expirationTime)}}</td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    
+<!-- COMMENTED OUT THE CONDITION-FORMAT CODES -->
+<!-- <tipsconditionformat lang='vm.vari[0]' pagescope="vm"></tipsconditionformat> -->
+<tip-condition-format [lang]="vari[0]" moduleType="TCM_VIEW_TRANSACTION" [isQueryViewOnly]="false" [currentDate]="currentDate"
+                        (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
+</tip-condition-format>
 
 <!-- Material Expiration View Override Modal -->
 <div class="modal" id="materialExpirViewOverrideModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].VIEW_OVERRIDE}}</h5>
+                <h5 class="modal-title">{{vari[0].VIEW_OVERRIDE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tipgrid gridcontainer="vm.materialExpirViewOverrideGridContainer"
-                            gridconfig="vm.materialExpirViewOverrideGridConfig" 
-                            results="vm.materialExpirViewOverrideGridData"
-                            stategenericname="vm.materialExpirViewOverrideGridGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.materialExpirViewOverrideGridContainer]"
-                            lang="vm.vari[0]" securitygroups="vm.securityGroups" pagescope="vm">
-                        </tipgrid>
-                        <attachmentbar class="dropdown" settings="vm.viewOverrideAttachSettings"></attachmentbar>
+                        <tip-grid 
+                            [gridContainer]="materialExpirViewOverrideGridContainer"
+                            [gridConfig]="materialExpirViewOverrideGridConfig" 
+                            [results]="materialExpirViewOverrideGridData"
+                            [stateGenericName]="materialExpirViewOverrideGridGenericName"
+                            [lang]="vari[0]">
+                        </tip-grid>
+                        <tip-attachment-bar 
+                            [vari]="vari"
+                            [(settings)]="viewOverrideAttachSettings"
+                        ></tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
 </div>
+
+<tip-download-file [vari]="vari[0]"></tip-download-file>

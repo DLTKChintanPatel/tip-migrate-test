@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { ReceiptsService } from "./receipts.service";
@@ -18,7 +18,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 
 export class Receipts extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     receiptsService: ReceiptsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,23 +31,23 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;
 
-    constructor(receiptsService: ReceiptsService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
+    constructor(receiptsService: ReceiptsService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
-        super("receipts", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        super("receipts", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.receiptsService = receiptsService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.receiptsList = this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.receipts : [];
         this.gridContainer = 'gridContainer';
-        this.purchaseReceiptsGenericName = this.enums.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;
+        this.purchaseReceiptsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_RECEIPT_GENERIC_NAME;
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
             this.receiptsList = this.purchasingDetailService.currentPOLine.receipts;
@@ -67,13 +67,13 @@ export class Receipts extends PurchasingDetailCommonController implements OnInit
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.purchaseReceiptsGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.purchaseReceiptsGenericName, this.dataGrid.getGridInstance());
         let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig();
         } else {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                self.vari = self.dataService.returnLanguage();
+                self.vari = self.angularDataService.returnLanguage();
                 self.gridConfig = self.listGridConfig();
             });
         }

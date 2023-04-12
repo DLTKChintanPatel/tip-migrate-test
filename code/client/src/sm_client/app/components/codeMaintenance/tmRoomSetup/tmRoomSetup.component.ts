@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {TmRoomSetupService} from './tmRoomSetup.service';
@@ -19,28 +19,28 @@ import lodash from 'lodash';
   })
 export class TmRoomSetup extends BaseComponentController implements OnInit, OnDestroy{
     tmRoomSetupService: TmRoomSetupService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TmRoomSetupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(tmRoomSetupService: TmRoomSetupService, dataService: DataService,
+    constructor(tmRoomSetupService: TmRoomSetupService, angularDataService: AngularDataService,
         tmRoomSetupDomain: TmRoomSetupDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmRoomSetup", dataService, uiRouter, tmRoomSetupDomain, tipSharedService);
+        super("tmRoomSetup", angularDataService, uiRouter, tmRoomSetupDomain, tipSharedService);
 
         this.domain = tmRoomSetupDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.tmRoomSetupService = tmRoomSetupService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

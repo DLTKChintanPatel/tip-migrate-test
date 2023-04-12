@@ -62,7 +62,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
     
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentRiWarningRecipientGridResults.bind(this.domain),

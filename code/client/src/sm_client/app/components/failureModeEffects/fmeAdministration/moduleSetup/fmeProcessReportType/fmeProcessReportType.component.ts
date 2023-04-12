@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {FmeProcessReportTypeService} from './fmeProcessReportType.service';
 import {FmeProcessReportTypeDomain} from './fmeProcessReportType.domain';
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import $log from "hlog";
 import {FmeProcessReportTypeCommonController} from "./fmeProcessReportTypeCommon.controller";
@@ -19,7 +19,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
   })
 export class FmeProcessReportType extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy{
     fmeProcessReportTypeService: FmeProcessReportTypeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,17 +27,17 @@ export class FmeProcessReportType extends FmeProcessReportTypeCommonController i
 
     booleanFields: string[]
 
-    constructor(fmeProcessReportTypeService: FmeProcessReportTypeService, dataService: DataService,
+    constructor(fmeProcessReportTypeService: FmeProcessReportTypeService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeProcessReportType", dataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("fmeProcessReportType", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.domain = fmeProcessReportTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.fmeProcessReportTypeService = fmeProcessReportTypeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

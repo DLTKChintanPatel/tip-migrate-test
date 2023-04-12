@@ -4,7 +4,7 @@ import { EndUsePartModelCommonController } from '../endUsePartModelCommon.contro
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelFormViewService } from './endUsePartModelFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import { EndUsePartModelService } from '../endUsePartModel.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -34,9 +34,9 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     memoLoading: boolean;
 
-    constructor(endUsePartModelFormViewService: EndUsePartModelFormViewService, endUsePartModelService: EndUsePartModelService, dataService: DataService, 
+    constructor(endUsePartModelFormViewService: EndUsePartModelFormViewService, endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelFormView", dataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        super("endUsePartModelFormView", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.domain = endUsePartModelDomain;
         this.messageDialogBoxService = messageDialogBoxService;

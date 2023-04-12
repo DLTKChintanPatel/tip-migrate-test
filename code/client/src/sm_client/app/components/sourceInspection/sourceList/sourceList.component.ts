@@ -21,6 +21,7 @@ import { QueryBuilderConfig, QueryParamsType } from "../../tipBasicComponents/qu
 import { RiRecordListDTO } from "src/sm_client/app/common/dataservice/dto/riRecordListDTO.model";
 import { SiIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationResponseDTO.model";
 import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 
 
@@ -90,11 +91,11 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         });
     }
     ngAfterViewInit(): void {
-       this.sourceListGridHelper = new GridHelper(this.tipSharedService.dataService, this.sourceListGridContainer, 
+       this.sourceListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.sourceListGridContainer, 
         this.sourceListGenericName, this.sourceListGridComponent.getGridInstance());
         this.sourceListGridConfig = this.listGridConfig();
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.buildAdditionalGridColumns();
         this.pivotGridConfig = this.setPivotGridConfig();
     }
@@ -112,7 +113,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         this.currentPageNumber = 0;
         this.samePage = true;
         this.queryButton = false;
-        this.sourceListGenericName = this.enums.SOURCE_INSPECTION_LIST_GENERIC_NAME;
+        this.sourceListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_INSPECTION_LIST_GENERIC_NAME;
         this.mapSource = new DataSource({
             "store":    this.siListGridData,
             "paginate": false
@@ -341,7 +342,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                 $log.info('Received: ', data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
      
                 } else {
                     this.siListGridData = data.siRecords;

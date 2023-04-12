@@ -23,7 +23,7 @@ import { RiNcHistoryModule } from "../../receivingInspectionModals/RiNcHistory/R
 import { RIAssociatedSubTierSuppliersListingModule } from "../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.module";
 import { RiLabelModule } from "../../receivingInspectionModals/riLabel/riLabel.module";
 import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
-import { SpcPastResultsStandaloneModule } from "../../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetails.standalone.module";
+import { SpcPastResultsStandaloneModule } from "../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone.module";
 
 
 @NgModule({

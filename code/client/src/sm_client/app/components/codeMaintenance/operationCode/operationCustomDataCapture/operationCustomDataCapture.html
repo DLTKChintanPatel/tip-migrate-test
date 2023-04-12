@@ -88,14 +88,14 @@
                                         </button>
                                     </div>
                                     <div class='col-xs-12 margin-btn-rows'>
-                                        <tip-grid-angular
+                                        <tip-grid
                                             [gridContainer]= "element.timeLapseEventListGridConainer" 
                                             [gridConfig]= "element.timeLapseEventListGridConfig" 
                                             [results]= "element.attributes" 
                                             [stateGenericName]= "element.timeLapseEventListGenericName"
                                             [lang]= "vari[0]"
                                             >
-                                        </tip-grid-angular>
+                                        </tip-grid>
                                     </div>
                                 </div>
                             </div>
@@ -115,7 +115,7 @@
                                         <button class="btn" [disabled]="screenIsViewOnly" title="Cancel"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                     </div>
                                     <div class='col-xs-12' >
-                                        <tip-grid-angular
+                                        <tip-grid
                                             [gridContainer]="customDataCalcGridContainer"
                                             [gridConfig]="customDataCalcGridConfig"
                                             [stateGenericName]= "customDataCalcGridGenericName"
@@ -123,7 +123,7 @@
                                             [gridHelper] = "customDataCalcGridHelper"
                                             [lang]= "vari[0]"
                                             >
-                                        </tip-grid-angular>
+                                        </tip-grid>
                                     </div>
                                 </div>
                             </div>
@@ -180,14 +180,14 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class='col-xs-12'>
-                                    <tip-grid-angular 
+                                    <tip-grid 
                                         [gridContainer]="invItemNumberGridContainer"
                                         [gridConfig]="invItemNumberGridConfig"
                                         [results]="invItemNumberGridData"
                                         [stateGenericName]="invItemNumberGridGenericName"
                                         [lang]="vari[0]"
                                         >
-                                    </tip-grid-angular>
+                                    </tip-grid>
                                 </div>
                             </div>
                         </div>
@@ -203,7 +203,7 @@
         <label> {{vari[0].ALLOW_USER_TO_ADD_DELETE_PIECE_LEVEL_DATA_ROW}}</label>
         <hr style="margin-top: 0px;"/>
         <div [hidden]="!viewPieceGrid">
-            <tip-grid-angular #pieceLevelDataCaptureGrid
+            <tip-grid #pieceLevelDataCaptureGrid
                 [gridContainer]= "pieceLevelDataCaptureGridContainer"
                 [gridConfig]= "pieceLevelElementsGridConfig" 
                 [results]= "pieceLevelElementsGridData" 
@@ -213,7 +213,7 @@
                                 {templateName: 'cellnHeaderTemplate', template: cellnHeaderTemplate},
                             ]"
                 [lang]= "vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -354,7 +354,7 @@
             </div>
             <div class="modal-body">
                 <div class="col-sm-12">
-                    <tip-grid-angular
+                    <tip-grid
                         [gridContainer]="recordAssetGroupsGridContainer"
                         [gridConfig]="recordAssetGroupsGridConfig"
                         [results]="domain.recordAssetGroupsGridData"
@@ -366,7 +366,7 @@
                                 {templateName: 'assetFamilyEditTemplate', template: assetFamilyEditTemplate},
                             ]"
                         >
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
             </div>
             <div class="modal-footer">

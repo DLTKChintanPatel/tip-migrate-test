@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
 import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";

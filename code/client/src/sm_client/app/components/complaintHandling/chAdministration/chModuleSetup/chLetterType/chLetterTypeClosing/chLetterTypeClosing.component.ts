@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { ChLetterTypeCommonController } from "../chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "../chLetterType.domain";
@@ -18,7 +18,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 
 export class ChLetterTypeClosing extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
     chLetterTypeClosingService: ChLetterTypeClosingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -28,15 +28,15 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
 
     @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;
 
-    constructor(chLetterTypeClosingService: ChLetterTypeClosingService, dataService: DataService, chLetterTypeDomain: ChLetterTypeDomain,
+    constructor(chLetterTypeClosingService: ChLetterTypeClosingService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chLetterTypeClosing", dataService, uiRouter, chLetterTypeDomain, tipSharedService);
+        super("chLetterTypeClosing", angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
         this.chLetterTypeClosingService = chLetterTypeClosingService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         
         if (this.domain.loadClosingMemo) {

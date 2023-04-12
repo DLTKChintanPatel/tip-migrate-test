@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
 import {ExtendedRiSetup, RiParametersDomain} from './riParameters.domain';
@@ -18,7 +18,7 @@ import { RiParametersService } from './riParameters.service';
 
 export class RiParametersCommonController extends BaseComponentController {
     riParametersService: RiParametersService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -28,12 +28,12 @@ export class RiParametersCommonController extends BaseComponentController {
 	
 
     constructor(name: string,riParametersService: RiParametersService,  riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
 
         this.domain = riParametersDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.riParametersService = riParametersService;
         this.uiRouter = tipSharedService.uiRouter;
         this.domain.allAttachmentBar = [];

@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FailureModeFormViewService } from './failureModeFormView.service';
 import { FailureModeDomain } from '../failureMode.domain';
@@ -20,7 +20,7 @@ import { FmeFailureMode } from '../../../../common/dataservice/domain/fmeFailure
 })
 export class FailureModeFormView extends BaseComponentController implements OnInit, OnDestroy {
     failureModeFormViewService: FailureModeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FailureModeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(failureModeFormViewService: FailureModeFormViewService, dataService: DataService,
+    constructor(failureModeFormViewService: FailureModeFormViewService, angularDataService: AngularDataService,
         failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("failureModeFormView", dataService, uiRouter, failureModeDomain, tipSharedService);
+        super("failureModeFormView", angularDataService, uiRouter, failureModeDomain, tipSharedService);
 
         this.failureModeFormViewService = failureModeFormViewService;
         this.domain = failureModeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }
@@ -69,7 +69,7 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
     saveData() {
         if (this.validationCheck()) {
             if (this.domain.newRecord && this.record.failureMode) {
-                this.dataService.addMRUEntry('failureModeMRU', this.record.failureMode);
+                this.angularDataService.addMRUEntry('failureModeMRU', this.record.failureMode);
             }
     
             let params = {

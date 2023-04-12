@@ -33,7 +33,7 @@
     </div>
     <div class="row">
         <div class="col-xs-12">   
-            <tip-grid-angular
+            <tip-grid
                 #viewAllocationsListGrid
                 [gridContainer]="gridContainer"
                 [gridConfig]="viewAllocationsGridConfig"
@@ -41,7 +41,7 @@
                 [stateGenericName]="gridGenericName"
                 [gridHelper]="viewAllocationsListGridHelper"
                 [lang]="vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -56,7 +56,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tip-grid-angular
+                        <tip-grid
                             #viewOverrideGrid
                             [gridContainer]="materialExpViewOverGridContainer"
                             [gridConfig]="matAllocOvrrideGridConfig"
@@ -64,7 +64,7 @@
                             [stateGenericName]="materialExpViewOverGridGenericName"
                             [gridHelper]="matAllocOvrrideGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                         <tip-attachment-bar #viewOverrideAttachment
                                             [vari]="vari"
                                             [(settings)]="viewOverrideAttachSettings" >
@@ -161,7 +161,7 @@
                 <div class="row margin-btn-rows">
                     <div class = "col-md-12">
                         <div>
-                            <tip-grid-angular
+                            <tip-grid
                                 #viewAllocMassUpdateGrid
                                 [gridContainer]="viewAllocationsMassUpdateGridContainer"
                                 [gridConfig]="viewAllocationsMassUpdateGridConfig"
@@ -169,7 +169,7 @@
                                 [stateGenericName]="viewAllocationsMassUpdateGridGenericName"
                                 [gridHelper]="viewAllocationsMassUpdateGridHelper"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </div>

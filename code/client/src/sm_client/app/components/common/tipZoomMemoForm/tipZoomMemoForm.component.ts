@@ -4,7 +4,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../utils/dxUtils/dxHtmlUtils';
@@ -20,7 +19,6 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     @Output() onOkClicked= new EventEmitter<any>();
     @ViewChild("zoomMemoHtmlEditor") zoomMemoHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("zoomMemo") zoomMemoComponent: ElementRef;
-    dataService: DataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
@@ -29,14 +27,14 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     zoomMemoTextValue: string;
     textChanged: boolean;
 
-    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-		this.dataService = dataService;
+    constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+		this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
     }
 
     ngOnInit(): void {
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
     }
 
     ngAfterViewInit(): void {

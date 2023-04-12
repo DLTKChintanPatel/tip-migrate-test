@@ -6,7 +6,7 @@ import { CaProcessReportTypeBodyAndClosingService } from './caProcessReportTypeB
 import { CaProcessReportTypeDomain } from '../caProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -21,7 +21,7 @@ import {
 })
 export class CaProcessReportTypeBodyAndClosing extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caProcessReportTypeBodyAndClosingService: CaProcessReportTypeBodyAndClosingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CaProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class CaProcessReportTypeBodyAndClosing extends CaProcessReportTypeCommon
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) closeZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
-    constructor(caProcessReportTypeBodyAndClosingService: CaProcessReportTypeBodyAndClosingService, dataService: DataService,
+    constructor(caProcessReportTypeBodyAndClosingService: CaProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caProcessReportTypeBodyAndClosing", dataService, caProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("caProcessReportTypeBodyAndClosing", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.caProcessReportTypeBodyAndClosingService = caProcessReportTypeBodyAndClosingService;
         this.domain = caProcessReportTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
 

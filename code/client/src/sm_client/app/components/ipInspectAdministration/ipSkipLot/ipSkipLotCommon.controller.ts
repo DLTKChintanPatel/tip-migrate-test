@@ -9,7 +9,7 @@ export class IpSkipLotCommonController extends BaseComponentController {
 
     domain: IpSkipLotDomain;
     constructor(name: string, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService,) {
-        super("ipSkipLot", tipSharedService.dataService, tipSharedService.uiRouter, ipSkipLotDomain, tipSharedService);
+        super("ipSkipLot", tipSharedService.angularDataService, tipSharedService.uiRouter, ipSkipLotDomain, tipSharedService);
         this.domain = ipSkipLotDomain;
     }
     onInit(): void {

@@ -61,7 +61,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
 
     ngAfterViewInit() {
 
-        this.ipGlobalParamsHistGridHelper = new GridHelper(this.dataService, this.ipGlobalParamsHistoryGridContainer, this.ipGlobalParamsHistoryGenericName, this.ipGlobalParamsHistDataGrid.getGridInstance());
+        this.ipGlobalParamsHistGridHelper = new GridHelper(this.angularDataService, this.ipGlobalParamsHistoryGridContainer, this.ipGlobalParamsHistoryGenericName, this.ipGlobalParamsHistDataGrid.getGridInstance());
         this.ipGlobalParamsHistGridConfig = this.listGetGridConfig();
         this.loadListData();
 

@@ -79,8 +79,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         this.domain.sName = this.stateName;
         this.nextOrder = 0;
         if (!this.vari) {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.dmApprovalsGridConfig = this.getApprovalsGridConfig();
             });
         }

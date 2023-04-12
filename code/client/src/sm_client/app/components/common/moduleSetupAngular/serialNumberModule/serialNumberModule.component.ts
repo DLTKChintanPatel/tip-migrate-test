@@ -24,7 +24,7 @@ export class SerialNumberModuleComponent {
     viewOnlyUser: boolean;
     name: string;
     parentScope: any;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     serialNumberModuleService: SerialNumberModuleService;
     messageDialogBoxService: MessageDialogBoxService;
     checkBoxesDefaultFalse: string[];
@@ -35,9 +35,9 @@ export class SerialNumberModuleComponent {
         serialNumberModuleService: SerialNumberModuleService,
         messageDialogBoxService: MessageDialogBoxService) {
         this.name = 'serialNumberModule';
-        this.dataService = angulearDataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angulearDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.serialNumberModuleService = serialNumberModuleService;
         this.checkBoxesDefaultFalse = [

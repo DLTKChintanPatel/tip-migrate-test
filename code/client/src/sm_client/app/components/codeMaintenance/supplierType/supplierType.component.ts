@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {SupplierTypeService} from './supplierType.service';
@@ -19,24 +19,24 @@ import {CodeUpdateRequestDTO} from "../../../common/dataservice/dto/codeUpdateRe
   })
 export class SupplierType extends BaseComponentController implements OnInit, OnDestroy{
     supplierTypeService: SupplierTypeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: SupplierTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(supplierTypeService: SupplierTypeService, dataService: DataService,
+    constructor(supplierTypeService: SupplierTypeService, angularDataService: AngularDataService,
         supplierTypeDomain: SupplierTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierType", dataService, uiRouter, supplierTypeDomain, tipSharedService);
+        super("supplierType", angularDataService, uiRouter, supplierTypeDomain, tipSharedService);
 
         this.domain = supplierTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.supplierTypeService = supplierTypeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

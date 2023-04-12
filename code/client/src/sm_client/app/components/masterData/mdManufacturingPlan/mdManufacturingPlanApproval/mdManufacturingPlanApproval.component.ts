@@ -4,10 +4,9 @@ import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MdManufacturingPlanApprovalService } from './mdManufacturingPlanApproval.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
@@ -79,8 +78,8 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
    
     fromfromModuleScreen: string;
     
-    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
-        super("mdManufacturingPlanApprovals", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("mdManufacturingPlanApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         let self = this;
         // this.stateName = $state.current.name;
         // this.fromState = $stateParams.fromState;
@@ -117,7 +116,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     }
 
     ngAfterViewInit(): void {
-        this.gaApprovalsGridHelper = new GridHelper(this.dataService, this.gaApprovalsGridContainer, this.gaListConfigGenericName, this.gaApprovalsGridComponent.getGridInstance()); 
+        this.gaApprovalsGridHelper = new GridHelper(this.angularDataService, this.gaApprovalsGridContainer, this.gaListConfigGenericName, this.gaApprovalsGridComponent.getGridInstance()); 
         this.loadGAApprovalsGrid();
         this.setMemoTextModalEditorConfig();
         this.setinstructionsMemoEditorConfig();

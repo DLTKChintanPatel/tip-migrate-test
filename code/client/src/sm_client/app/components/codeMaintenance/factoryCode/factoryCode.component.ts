@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import { UIRouter } from '@uirouter/angular';
 import { FactoryCodeService } from './factoryCode.service';
@@ -20,22 +20,22 @@ import { FactoryCodeUpdateRequestDTO } from '../../../common/dataservice/dto/fac
 
 export class FactoryCode extends FactoryCodeCommonController implements OnInit, OnDestroy {
     factoryCodeService: FactoryCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(factoryCodeService: FactoryCodeService, dataService: DataService,
+    constructor(factoryCodeService: FactoryCodeService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('factoryCode', dataService, uiRouter, factoryCodeDomain, tipSharedService);
+            super('factoryCode', angularDataService, uiRouter, factoryCodeDomain, tipSharedService);
 
             this.factoryCodeService = factoryCodeService;
-            this.dataService = dataService;
+            this.angularDataService = angularDataService;
             this.domain = factoryCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.uiRouter = uiRouter;
-            this.vari = this.dataService.languageObject;
+            this.vari = this.angularDataService.languageObject;
 
             this.validateUnAuthorizedAccess("MDfrmFactory953", "NOT_AUTHORIZED");
     }

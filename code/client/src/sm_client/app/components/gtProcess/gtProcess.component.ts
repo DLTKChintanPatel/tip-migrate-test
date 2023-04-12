@@ -5,34 +5,34 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {GtProcessService} from './gtProcess.service';
 import {GtProcessDomain} from './gtProcess.domain';
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
-import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { GtProcessCommonController } from './gtProcessCommon.controller';
 import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 
 @Component({
 	selector: 'gt-process',
     templateUrl: './gtProcess.html'
   })
 export class GtProcess extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: GtProcessDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild('procedureListGrid') procedureListGridComponent: GridComponent;
     @ViewChild('gtPreviewCritGrid') gtPreviewCritGridComponent: GridComponent;
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
     constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService) {
-        super("gtProcess", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
+        super("gtProcess", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
         this.domain = gtProcessDomain;
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {

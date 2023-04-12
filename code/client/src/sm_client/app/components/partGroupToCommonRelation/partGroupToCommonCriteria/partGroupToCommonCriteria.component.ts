@@ -1,6 +1,6 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import DataService from './../../../common/dataservice/dataService';
+import { AngularDataService } from './../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 
 import BaseComponentController from './../../baseComponent.controller';
@@ -35,7 +35,7 @@ import { GWarehouse } from '../../../common/dataservice/domain/gWarehouse.model'
 
 export class PartGroupToCommonCriteria  extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonCriteriaService : PartGroupToCommonCriteriaService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PartGroupToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -66,14 +66,14 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     isScreenReadOnly: boolean;
     fromGrid: boolean;
 
-    constructor(partGroupToCommonCriteriaService: PartGroupToCommonCriteriaService, dataService: DataService,
+    constructor(partGroupToCommonCriteriaService: PartGroupToCommonCriteriaService, angularDataService: AngularDataService,
         partgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCriteria", dataService, uiRouter, partgrouptocommonrelationdomain, tipSharedService);
+        super("partGroupToCommonCriteria", angularDataService, uiRouter, partgrouptocommonrelationdomain, tipSharedService);
 
         this.partGroupToCommonCriteriaService = partGroupToCommonCriteriaService;
         this.domain = partgrouptocommonrelationdomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.queryButton = false;
         this.partGroupToCommonCriteriaGridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_PART_GROUP_TO_COMMON_CRIT_GRID_CONTAINER;
@@ -109,7 +109,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         this.currentCriteriaRecord = {};
         this.gridClean = true;
         this.partGuoupToCommCritRelationGridConfig = this.partGroupToCommonCriteriaSetGridConfig();
-        this.partGuoupToCommCritRelationGridHelper = new GridHelper(this.dataService, this.partGroupToCommonCriteriaGridContainer, 
+        this.partGuoupToCommCritRelationGridHelper = new GridHelper(this.angularDataService, this.partGroupToCommonCriteriaGridContainer, 
                 this.partGroupToCommonCriteriaGenericName, this.dataGrid.getGridInstance());
         this.loadPartGroupCommonCriteriaList();
     }
@@ -353,7 +353,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .subscribe(response => {
+            .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.relationNewRecord) {
                         this.deleteRow(this.currentCriteriaRecord);

@@ -13,13 +13,13 @@
         <br/>
 
         <div>
-            <tip-grid-angular 
+            <tip-grid 
                 #caApprovalsGrid
                 [gridContainer]="caApprovalsGridContainer"
                 [gridConfig]="caApprovalsGridConfig"
                 [lang]="vari[0]"
                 [results]="caApprovalsGridData"
-            ></tip-grid-angular>
+            ></tip-grid>
         </div>
         <br/>
 
@@ -130,12 +130,12 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #forceLoginIdListGrid
+                        <tip-grid #forceLoginIdListGrid
                         [gridContainer]="loginIdContainer"
                         [gridConfig]="loginIdGridConfig"
                         [results]="loginIdGridData"
                         [lang]="vari[0]">
-                    </tip-grid-angular>
+                    </tip-grid>
                     </div>
                 </div>
             </div>
@@ -194,7 +194,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                         #forceLoginIdGrid
                         [gridContainer]="forceLoginIdApprContainer"
                         [gridConfig]="forceLoginIdApprGridConfig"
@@ -209,7 +209,7 @@
                                 templateName: 'prespDrillDown',
                                 template: prespDrillDown
                             }]"
-                    ></tip-grid-angular>
+                    ></tip-grid>
                     </div>
                 </div>
             </div>

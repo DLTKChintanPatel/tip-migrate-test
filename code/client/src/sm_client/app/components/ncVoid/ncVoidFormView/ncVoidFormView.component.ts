@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { NcVoidFormViewService } from './ncVoidFormView.service';
 import { NcVoidDomain } from '../ncVoid.domain';
@@ -26,7 +26,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasic
 })
 export class NcVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncVoidFormViewService: NcVoidFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: NcVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -46,14 +46,14 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     criticalView?: TipQaUiElement[];
     commentsText?: string;
     attachmentSettings?: TipAttachmentSettings;
-    constructor(ncVoidFormViewService: NcVoidFormViewService, dataService: DataService,
+    constructor(ncVoidFormViewService: NcVoidFormViewService, angularDataService: AngularDataService,
         ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncVoidFormView", dataService, uiRouter, ncVoidDomain, tipSharedService);
+        super("ncVoidFormView", angularDataService, uiRouter, ncVoidDomain, tipSharedService);
 
         this.ncVoidFormViewService = ncVoidFormViewService;
         this.domain = ncVoidDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 

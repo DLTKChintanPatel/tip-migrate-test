@@ -12,7 +12,7 @@ export class EventsCommonController extends BaseComponentController {
     uiRouter: UIRouter;
     domain: EventsDomain;
     constructor(name: string, eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, eventsDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, eventsDomain, tipSharedService);
         this.domain = eventsDomain;
         this.setAccess();
     }
@@ -47,7 +47,7 @@ export class EventsCommonController extends BaseComponentController {
     }
 
     showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     triggerSave() : void {
@@ -72,13 +72,13 @@ export class EventsCommonController extends BaseComponentController {
             .then( data => {
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE" ) {
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('DUPLICATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('DUPLICATE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             setTimeout(() => {
                                 $('#eventType').focus();
                             }, 100);
                         });
                     } else {
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     return false;
                 } else {

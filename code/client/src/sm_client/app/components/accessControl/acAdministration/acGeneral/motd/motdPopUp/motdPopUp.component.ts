@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ExtendedGMotd } from '../motd.domain';
@@ -15,7 +15,7 @@ import { map } from 'rxjs/operators';
 })
 export class MotdPopUp implements OnInit, AfterViewInit {
     motdList: ExtendedGMotd[];
-    dataService: DataService;
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
     vari: any[];
@@ -28,7 +28,7 @@ export class MotdPopUp implements OnInit, AfterViewInit {
     
 
     constructor(tipSharedService: TipSharedService) {
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.currMotd = {} as ExtendedGMotd;
@@ -39,8 +39,8 @@ export class MotdPopUp implements OnInit, AfterViewInit {
         this.motdList = [] as ExtendedGMotd[];
         this.currentRecordIndex = 0;
         this.currMotdText = "";
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
     
     ngAfterViewInit(): void {
@@ -52,7 +52,7 @@ export class MotdPopUp implements OnInit, AfterViewInit {
         this.currMotd = {} as ExtendedGMotd;
         this.currentRecordIndex = 0;
         this.currMotdText = "";
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.fillData();
     }
 
@@ -64,7 +64,7 @@ export class MotdPopUp implements OnInit, AfterViewInit {
 
     loadMotdMemo(motdData: ExtendedGMotd, index) {
         if (motdData) {
-            this.userData = this.dataService.getUser().getUserData();
+            this.userData = this.angularDataService.getUser().getUserData();
             let motdTextParams = {
                 "moduleType":   "G",
                 "rStatus":      "A",

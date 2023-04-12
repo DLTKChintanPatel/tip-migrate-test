@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PartGroupListService } from './partGroupList.service';
 import {PartGroupDomain, PartGroupDomainEventTypes} from '../partGroup.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -19,14 +19,14 @@ import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroup
 export class PartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     partGroupListService: PartGroupListService;
     domain: PartGroupDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<PartGroupDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(partGroupListService: PartGroupListService, 
             partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super("partGroupList", tipSharedService.dataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
+        super("partGroupList", tipSharedService.angularDataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
 
         this.partGroupListService = partGroupListService;
 
@@ -34,9 +34,9 @@ export class PartGroupList extends BaseComponentController implements OnInit, On
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PART_GROUP_LIST_GRID_GENERIC_NAME; 
 
         this.domain = partGroupDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -44,7 +44,7 @@ export class PartGroupList extends BaseComponentController implements OnInit, On
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<PartGroupDTO, PartGroupDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<PartGroupDTO, PartGroupDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.partGroupListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

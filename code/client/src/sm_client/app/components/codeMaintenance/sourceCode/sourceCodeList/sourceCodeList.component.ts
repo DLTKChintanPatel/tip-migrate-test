@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SourceCodeListService } from './sourceCodeList.service';
 import {SourceCodeDomain, SourceCodeDomainEventTypes} from '../sourceCode.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 export class SourceCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sourceCodeListService: SourceCodeListService;
     domain: SourceCodeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(sourceCodeListService: SourceCodeListService, dataService: DataService,
+    constructor(sourceCodeListService: SourceCodeListService, angularDataService: AngularDataService,
         sourceCodeDomain: SourceCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sourceCodeList", dataService, uiRouter, sourceCodeDomain, tipSharedService);
+        super("sourceCodeList", angularDataService, uiRouter, sourceCodeDomain, tipSharedService);
 
         this.sourceCodeListService = sourceCodeListService;
 
@@ -38,9 +38,9 @@ export class SourceCodeList extends BaseComponentController implements OnInit, O
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_CODE_GRID_GENERIC_NAME;
 
         this.domain = sourceCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class SourceCodeList extends BaseComponentController implements OnInit, O
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, SourceCodeDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, SourceCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.sourceCodeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

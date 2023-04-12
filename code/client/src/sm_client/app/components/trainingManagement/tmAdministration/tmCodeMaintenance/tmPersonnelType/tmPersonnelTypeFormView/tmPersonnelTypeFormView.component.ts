@@ -5,7 +5,7 @@ import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.contro
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TmPersonnelTypeFormViewService } from './tmPersonnelTypeFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
 import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateDetailed } from '../../../../../../utils/dateUtils';
 import {UIRouter} from '@uirouter/angular';
@@ -26,8 +26,8 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
     record: TmPersonnelType;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService, dataService: DataService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('tmPersonnelTypeFormView', dataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
+    constructor(tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super('tmPersonnelTypeFormView', uiRouter, tmPersonnelTypeDomain, tipSharedService);
       
         this.tmPersonnelTypeFormViewService = tmPersonnelTypeFormViewService;
         this.domain = tmPersonnelTypeDomain;

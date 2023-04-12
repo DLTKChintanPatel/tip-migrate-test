@@ -47,7 +47,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
    
     constructor(name, public receivingInspectionService: ReceivingMaintenanceService,
         public riMaintenanceDomain: RiMaintenanceDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, riMaintenanceDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riMaintenanceDomain, tipSharedService);
         this.domain= riMaintenanceDomain;
         this.riMaintenanceService= receivingInspectionService;
         this.currentKeyDataResults =  [];
@@ -82,7 +82,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     }
                 }
                 if (this.domain.riSetup.forceRiMaintCmnts == "T" && (!params.riRecord.riComment || (params.riRecord.riComment == this.domain.riCommentOld))) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.focusIdentificationField('riComment');
                         }, 100);
@@ -169,7 +169,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     deleteRecord () {
-        this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.doDeleteOrReactivateRecord(false);
             }
@@ -223,7 +223,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 } else {
                     this.warningMessage = message;
                 }
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                         reject(response);
                     }
@@ -258,7 +258,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     // If there are Errors, user cannot continue.
                     this.domain.savedDataConfirmMsgs = [];
                     this.warningMessage = errorMsg;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                             reject(response);
                         }
@@ -287,7 +287,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 let createWarningMessage = this.vari[0][ekey];
                 createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
                 this.confirmMessage = createWarningMessage;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                this.tipSharedService.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         reject(response);
                     } else {
@@ -305,7 +305,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     reactivateSelectedRecord () {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].RECEIVING_INSPECTION);
-        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.doDeleteOrReactivateRecord(true);
             }
@@ -322,7 +322,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             this.riMaintenanceService.deleteOrReactivateRiRecord(params).subscribe(data => {
                 if (data.message) {
                     let message = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let visibleIndex = this.domain.currentRiMaintenanceGridResults.indexOf(this.domain.currentSelectedRI);
                     let index = this.domain.riMaintenanceListData.indexOf(this.domain.currentSelectedRI);
@@ -368,7 +368,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                     
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK )
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK )
                         reject([]);
                     } else {
                         this.initializeRiRecordWithData(data);
@@ -472,27 +472,27 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     handleSaveError(data) {
         if (data.message == 'LOT_QUANTITY_CANNOT_BE_ZERO' || data.message == 'SUM_OF_QUANTITIES_MUST_EQUAL_LOT_QUANTITY') {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusIdentificationField('lotQty');
             });
         } else if (data.message == 'PLEASE_ENTER_A_RECEIVER_NUMBER' || data.message == 'DUPLICATE_INSPECTION_RECORD') {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusIdentificationField('receiverNum');
             });
         } else if (data.message == 'ENTER_VALID_PART_NUMBER') {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusIdentificationField('partNumber');
             });
         } else if (data.message == 'SUPPLIER_CAN_NOT_BE_LEFT_BLANK') {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusIdentificationField('supplier');
             });
         } else if (data.message == 'PLEASE_ENTER_A_DATE_RECEIVED_BEFORE_CONTINUING') {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusDateDetailField('dateRec');
             });
         } else if (data.message == 'PLEASE_ENTER_A_DATE_MRP_NEEDED_BEFORE_CONTINUING') {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.focusDateDetailField('dueDate');
             });
         } else {
@@ -517,7 +517,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             } else {
                 this.warningMessage = message;
             }
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.domain.focusId = "";
             this.validData = true;
@@ -555,7 +555,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 this.warningMessage = errorMsg;
                 
                 ($(this.domain.riinspwarningmodal.nativeElement) as any).modal('show');
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs.length !=0) {
@@ -640,7 +640,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
             
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
                     this.domain.previewCriteria = true;
@@ -654,7 +654,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 } else {
                     this.warningMessage = this.vari[0].NO_CRIT_FOUND;
                    
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });
@@ -678,7 +678,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             };
             this.riMaintenanceService.getRIIdent(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.keyDataOriginalData = data.transactList ? data.transactList : [];
                     this.loadKeyDataGrid();
@@ -711,9 +711,9 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         }
         if (fromHost) {
             this.warningMessage = this.vari[0].FROM_HOST_WARNING;
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res2 => {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res2 => {
                         if (res2 == this.enums.MESSAGE_DIALOG_BOX.OK) {
                             this.saveKeyDataToDb();
                             
@@ -722,7 +722,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 }
             });
         } else {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     this.saveKeyDataToDb();
                     
@@ -1048,7 +1048,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         };
         this.riMaintenanceService.riGetPurchasingDetail(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.clauseList = data.clauseList ? data.clauseList : [];
                 this.riPoLineItem = data.riPoLineItem;
@@ -1104,7 +1104,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 this.clauseIdNotesText = data;
             }, 0);
         }).catch(err => {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
         });
     }
 
@@ -1114,7 +1114,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 this.poLineText = data;
             }, 0);
         }).catch(err => {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
         });
     }
 
@@ -1124,7 +1124,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 this.poLineHeaderText = data;
             }, 0);
         }).catch(err => {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
         });
     }
 
@@ -1177,16 +1177,16 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
     clickReverseButton() {
         if (this.domain.currentSelectedRI.inspStatus == 'C') {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reverseInspection();
                 }
             });
         } else if (this.domain.currentSelectedRI.inspStatus == 'S') {
             if (this.domain.currentSelectedRI.qtyOpen != this.domain.currentSelectedRI.lotQty) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.reverseInspection();
                     }
@@ -1202,7 +1202,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         };
         this.riMaintenanceService.riReverseRiRecord(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.initializeRiRecord();
             }

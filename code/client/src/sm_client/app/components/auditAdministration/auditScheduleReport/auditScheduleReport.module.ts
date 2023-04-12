@@ -14,6 +14,7 @@ import { ProcessFindFormModule } from "../../common/findFormAngular/processFindF
 import { ProgramFindFormModule } from "../../common/findFormAngular/programFindForm/programFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
     imports: [
@@ -28,6 +29,7 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
         ProgramFindFormModule,
         ReassigneeFindFormModule,
         PartNumberFindFormModule,
+        TipDownloadFileModule,
         UIRouterModule.forChild({
             states: [
                 auditScheduleReportState

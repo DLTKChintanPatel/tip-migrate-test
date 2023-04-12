@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RskVoidQueryService } from './rskVoidQuery.service';
 import {RskVoidDomain} from '../rskVoid.domain';
@@ -23,7 +23,7 @@ import { PartNumberFindFormComponent } from '../../../common/findFormAngular/par
   })
 export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskVoidQueryService: RskVoidQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RskVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -36,16 +36,16 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     criticalView: TipQaUiElement[];
     lookUpUIElementById: any;
 
-    constructor(rskVoidQueryService: RskVoidQueryService, dataService: DataService, 
+    constructor(rskVoidQueryService: RskVoidQueryService, angularDataService: AngularDataService, 
         rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskVoidQuery", dataService, uiRouter, rskVoidDomain, tipSharedService);
+        super("rskVoidQuery", angularDataService, uiRouter, rskVoidDomain, tipSharedService);
         
         this.rskVoidQueryService = rskVoidQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = rskVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

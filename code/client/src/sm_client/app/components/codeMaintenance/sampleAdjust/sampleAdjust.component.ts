@@ -2,7 +2,7 @@
 'use strict';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {SampleAdjustService} from './sampleAdjust.service';
@@ -18,24 +18,24 @@ import $log from 'hlog';
   })
 export class SampleAdjust extends BaseComponentController implements OnInit, OnDestroy{
     sampleAdjustService: SampleAdjustService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: SampleAdjustDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(sampleAdjustService: SampleAdjustService, dataService: DataService,
+    constructor(sampleAdjustService: SampleAdjustService, angularDataService: AngularDataService,
         sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sampleAdjust", dataService, uiRouter, sampleAdjustDomain, tipSharedService);
+        super("sampleAdjust", angularDataService, uiRouter, sampleAdjustDomain, tipSharedService);
 
         this.domain = sampleAdjustDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.sampleAdjustService = sampleAdjustService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

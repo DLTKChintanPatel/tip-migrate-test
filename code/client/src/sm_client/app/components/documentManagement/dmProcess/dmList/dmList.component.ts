@@ -60,11 +60,11 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     ngOnInit(): void {
         super.onInit();
         this.dmListGridContainer = 'dmListGridContainer';
-        this.dmListGenericName = this.enums.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME;
+        this.dmListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DOCUMENT_MANAGMENT_LIST_GENERIC_NAME;
         this.qyeryButton = false;
         this.disObsoleteBtn(true);
-        this.pivotGridContainer = this.enums.DM_LIST_PIVOT_CONTAINER;
-        this.pivotGridGenericName = this.enums.DM_LIST_PIVOT_GENERIC_NAME;
+        this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_LIST_PIVOT_GENERIC_NAME;
         this.loadPivotGrid = true;
         this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.domain.sName = this.tipSharedService.uiRouter.globals.current.name;
@@ -85,8 +85,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         this.dmListGridData = this.domain.dmResults;
         this.domain.currentGridResults = lodash.cloneDeep(this.dmListGridData);
         if (!this.vari) {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
             });
         }
 
@@ -100,8 +100,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.dmListGridContainer, this.dmListGenericName, this.dataGrid.getGridInstance());
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.dmListGridContainer, this.dmListGenericName, this.dataGrid.getGridInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

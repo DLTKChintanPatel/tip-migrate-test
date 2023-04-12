@@ -5,7 +5,6 @@ import { CauseCodeQuery } from './causeCodeQuery.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
-import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
 import { CommonModule } from "@angular/common";
 
 @NgModule({
@@ -21,7 +20,6 @@ import { CommonModule } from "@angular/common";
     }),
   ],
   declarations: [CauseCodeQuery],
-  providers: [dataServiceProvider]
 })
 class CauseCodeQueryModule { }
 

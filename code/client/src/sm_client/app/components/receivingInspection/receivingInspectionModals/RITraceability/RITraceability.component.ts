@@ -11,7 +11,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
@@ -89,7 +89,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.riTraceabilityGridContainer, this.RIAddRemoveTraceabilityGridGenericNameSerialized, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.riTraceabilityGridContainer, this.RIAddRemoveTraceabilityGridGenericNameSerialized, this.dataGrid.getGridInstance());
     }
 
     populateGridIfMultipleShipment() {  //Populate the grid with host number so quantity gets delivered to host correctly, If user want to split the qty within a host order number then it can be done in RI Result screen
@@ -145,7 +145,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                         'receiverNum':  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                         'businessUnit': this.domain.modifiedRiIdentRec.riRecord.businessUnit
                     };
-                    promise = this.dataService.getRiTransactList(params).then(result => result.data).then(data => {
+                    promise = this.riTraceabilityService.getRiTransactList(params).subscribe(data => {
                         this.domain.modifiedRiIdentRec.transactList = data.riTransactList;
                         this.riTraceGridData = data.riTransactList;
                     });
@@ -293,7 +293,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             let decimalPercision = 0;
             for (let rowIndex = 0; rowIndex < this.riTraceGridData.length; rowIndex++) {
                 if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     qtySum += this.riTraceGridData[rowIndex].qtySn;
@@ -310,7 +310,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             }
             qtySum = qtySum.toFixed(decimalPercision);
             if (qtySum > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS.replace('%1%', qtySum).replace('%2%', this.domain.modifiedRiIdentRec.riRecord.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS.replace('%1%', qtySum).replace('%2%', this.domain.modifiedRiIdentRec.riRecord.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
         }
@@ -324,7 +324,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             let row = dataGrid.getSelectedRowsData();
             if (row[0].inventoryItemNumber != this.inventoryItemNumber) {
                 this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
         }
@@ -411,7 +411,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                     e.newData.inventoryItemNumber = null;
                     // Going to need to create a custom warning modal for this.
                     this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         };

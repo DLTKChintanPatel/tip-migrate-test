@@ -26,7 +26,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
     isScreenReadOnly: boolean;
     
     constructor(name: string, traceableBomService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
         this.traceableBOMService = traceableBomService;
         this.domain = domain;
@@ -35,8 +35,8 @@ export class TraceableBOMCommonController extends BaseComponentController {
     }
 
     initiate() {
-        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.domain.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.domain.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
 
         if (this.domain.snPwadmin == null) {
            this.getSnPwAdmin();

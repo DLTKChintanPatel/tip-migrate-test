@@ -1,7 +1,6 @@
 // LINT_TAG 5F634F4F6CC63956A61ED0A36A332DD212D8223CA272E1CEF4A6C151E9A02ADC
 'use strict';
 import $log from 'hlog';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../../attachmentBar/attachmentBar';
 import {Component,OnDestroy, OnInit} from "@angular/core";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";
@@ -29,7 +28,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
        super.onInit();
         this.getPwadmin();
         this.domain.allAttachmentBarSettings = [];
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.validateUnAuthorizedAccess('SNfrmSNInternal5');
     }
 
@@ -59,7 +58,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
             $log.info( "saveDataToDb" );
             if (this.domain.selectedListRow) {
                 if (this.domain.selectedListRow.customerNumber) {
-                    this.dataService.addMRUEntry('customerNumberMRU', this.domain.selectedListRow.customerNumber);
+                    this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.selectedListRow.customerNumber);
                 }
                 this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
                 let params = {

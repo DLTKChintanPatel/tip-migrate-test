@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AmSpecificCriteriaQueryService } from './amSpecificCriteriaQuery.service';
 import {AmSpecificCriteriaDomain} from '../amSpecificCriteria.domain';
@@ -22,7 +22,7 @@ import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.
 	templateUrl: './amSpecificCriteriaQuery.html'
   })
 export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AmSpecificCriteriaDomain;
     uiRouter: UIRouter;
@@ -33,18 +33,18 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
     siteCodeList: string[];
 
-    constructor(private amSpecificCriteriaQueryService: AmSpecificCriteriaQueryService, dataService: DataService, 
+    constructor(private amSpecificCriteriaQueryService: AmSpecificCriteriaQueryService, angularDataService: AngularDataService, 
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amSpecificCriteriaQuery", dataService, uiRouter, amSpecificCriteriaDomain, tipSharedService);
+        super("amSpecificCriteriaQuery", angularDataService, uiRouter, amSpecificCriteriaDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = amSpecificCriteriaDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
-        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.domain.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        this.domain.siteCodeMRUValues = this.dataService.getMRUList('siteCodeMRU');
+        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.domain.siteCodeMRUValues = this.angularDataService.getMRUList('siteCodeMRU');
     }
 
     ngOnInit(): void {
@@ -58,13 +58,13 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     queryData(){
         $log.info( 'query' );
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.supplierNumber) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.queryData.supplierNumber);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplierNumber);
         }
         if ( this.domain.queryData.siteCode ) {
-            this.dataService.addMRUEntry( "siteCodeMRU", this.domain.queryData.siteCode );
+            this.angularDataService.addMRUEntry( "siteCodeMRU", this.domain.queryData.siteCode );
         }
         let params = {
             "businessUnit": this.userData.businessUnit,

@@ -4,7 +4,7 @@ import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { ConsumableTransactionCommonController } from './consumableTransactionCommon.controller';
 import { ConsumableTransactionDomain } from './consumableTransaction.domain';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { ConsumableTransactionService } from './consumableTransaction.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { GtTypeGetRequestDTO } from '../../../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
@@ -31,13 +31,13 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(ConsumableInventoryFindFormComponent) consumableInventoryFindFormComponent: ConsumableInventoryFindFormComponent;
     
-    constructor(consumableTransactionDomain: ConsumableTransactionDomain, dataService: DataService, consumableTransactionService: ConsumableTransactionService,
+    constructor(consumableTransactionDomain: ConsumableTransactionDomain, angularDataService: AngularDataService, consumableTransactionService: ConsumableTransactionService,
         tipSharedService: TipSharedService) {
         super("consumableTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService);
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = consumableTransactionDomain;
-        this.vari = this.dataService.returnLanguage();
-        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.consumableTransactionService = consumableTransactionService;
         this.domain.stateChanging = false;
 
