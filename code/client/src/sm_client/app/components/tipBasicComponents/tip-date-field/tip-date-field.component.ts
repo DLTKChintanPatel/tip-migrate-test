@@ -100,7 +100,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
 
   ngOnDestroy(): void {
     if (this.toDeregister) {
-      this.toDeregister();
+      this.toDeregister.unsubscribe();
     }
   }
 
