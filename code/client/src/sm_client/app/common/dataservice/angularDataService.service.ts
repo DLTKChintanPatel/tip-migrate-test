@@ -2916,8 +2916,8 @@ export class AngularDataService {
     dateCalibration: number;
     user: User; 
     directoryHandle: any;
-    savedFiles: any[];
-    editedFiles: any[];
+    savedFiles: any[] = [];
+    editedFiles: any[] = [];
     lastUserActivityUpdated: number;
     vari: any;
     listDelimiters: any;
