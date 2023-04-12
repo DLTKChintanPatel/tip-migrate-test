@@ -3016,7 +3016,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     poModified(): void {
-        if (this.ncRecord.ncPo == "" && isNullOrEmpty(this.ncRecord.receiver)) {
+        if (this.ncRecord.ncPo == "" && (isNullOrEmpty(this.ncRecord.ncRecNum))) {
             this.ncRecord.ncLn = null;
             this.ncRecord.releaseNum = null;
             this.ncRecord.ncPo = "";
