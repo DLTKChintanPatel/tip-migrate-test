@@ -166,24 +166,6 @@ public class IpType  extends DomainBase {
 
      //one to one field
     private IpTypeExt ipTypeExt;
-    private String promptUserForCommentInputWhenReversing;
-    private String forceReversalComment;
-
-    public String getPromptUserForCommentInputWhenReversing() {
-        return promptUserForCommentInputWhenReversing;
-    }
-
-    public void setPromptUserForCommentInputWhenReversing(String promptUserForCommentInputWhenReversing) {
-        this.promptUserForCommentInputWhenReversing = promptUserForCommentInputWhenReversing;
-    }
-
-    public String getForceReversalComment() {
-        return forceReversalComment;
-    }
-
-    public void setForceReversalComment(String forceReversalComment) {
-        this.forceReversalComment = forceReversalComment;
-    }
 
     public IpType() {
     }

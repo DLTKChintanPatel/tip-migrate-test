@@ -9,6 +9,8 @@ public class IpTypeExt {
     private String typeCode;
     private String invokeTraceabilityControlIp;
 
+    private String promptUserForCommentInputWhenReversing;
+    private String forceReversalComment;
     public String getInvokeTraceabilityControlIp() {
         return invokeTraceabilityControlIp;
     }
@@ -59,5 +61,21 @@ public class IpTypeExt {
 
     public void setIpType(IpType ipType) {
         this.ipType = ipType;
+    }
+
+    public String getPromptUserForCommentInputWhenReversing() {
+        return promptUserForCommentInputWhenReversing;
+    }
+
+    public void setPromptUserForCommentInputWhenReversing(String promptUserForCommentInputWhenReversing) {
+        this.promptUserForCommentInputWhenReversing = promptUserForCommentInputWhenReversing;
+    }
+
+    public String getForceReversalComment() {
+        return forceReversalComment;
+    }
+
+    public void setForceReversalComment(String forceReversalComment) {
+        this.forceReversalComment = forceReversalComment;
     }
 }

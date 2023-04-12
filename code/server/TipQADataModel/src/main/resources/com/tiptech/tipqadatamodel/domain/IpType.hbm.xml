@@ -808,12 +808,6 @@
               <comment>IP Type Key (Global): This will be the same for all revs of a ipType</comment>
           </column>
       </property>
-      <property name="promptUserForCommentInputWhenReversing" type="string">
-          <column length="1" name="PROMPT_USER_FOR_COMMENT_INPUT_WHEN_REVERSING" default="'F'"/>
-      </property>
-      <property name="forceReversalComment" type="string">
-          <column length="1" name="FORCE_REVERSAL_COMMENT" default="'F'"/>
-      </property>
     <one-to-one name="ipTypeExt" cascade="all" />
   </class>
 

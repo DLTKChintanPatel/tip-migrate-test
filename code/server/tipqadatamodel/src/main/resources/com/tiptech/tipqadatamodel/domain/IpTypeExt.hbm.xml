@@ -33,6 +33,12 @@
                 </comment>
             </column>
         </property>
+        <property name="promptUserForCommentInputWhenReversing" type="string">
+            <column length="1" name="PROMPT_USER_FOR_COMMENT_INPUT_WHEN_REVERSING" not-null="true" default="'F'"/>
+        </property>
+        <property name="forceReversalComment" type="string">
+            <column length="1" name="FORCE_REVERSAL_COMMENT" not-null="true" default="'F'"/>
+        </property>
     </class>
 
     <database-object>
