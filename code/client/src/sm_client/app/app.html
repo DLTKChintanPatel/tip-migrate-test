@@ -24,7 +24,7 @@
         <div class="page-header-inner ng-scope" *ngIf="userData">
             <!-- BEGIN LOGO -->
             <div class="page-logo">
-                <a   *ngIf="!userData.dmViewerOnly" class="sidebar-toggler">
+                <a *ngIf="!userData.dmViewerOnly" class="sidebar-toggler" (click)="sideBarToggle()">
                     <span class="glyphicon glyphicon-menu-hamburger" title="{{vari?.[0]?.MAIN_MENU}}" ></span>
                 </a>
 
@@ -108,7 +108,7 @@
                                 <a   (click)="openApplicationHelp()">{{vari?.[0]?.APPLICATION_HELP}}</a>
                             </li>
                             <li>
-                                <a   data-toggle="modal" (click)="initiateChangeBU()">{{vari?.[0]?.CHANGE_BUSINESS_UNIT}}</a>
+                                <a data-toggle="modal" (click)="initiateChangeBU()">{{vari?.[0]?.CHANGE_BUSINESS_UNIT}}</a>
                             </li>
 
                             <li>
@@ -161,8 +161,8 @@
 
 
 
-                <ul id="sideBarMenu" class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="true" data-slide-speed="200">
-                     <!-- [ngClass]="{'page-sidebar-menu-closed': settings.layout.pageSidebarClosed}"> -->
+                <ul id="sideBarMenu" class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="true" data-slide-speed="200"
+                     [ngClass]="{'page-sidebar-menu-closed': sidebarClosed}">
                     <!-- DOC: To remove the search box from the sidebar you just need to completely remove the below "sidebar-search-wrapper" LI element -->
                     <li class="sidebar-search-wrapper">
                         <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
@@ -738,7 +738,7 @@
 <!--Enable language Modal-->
 <enable-language [scope]="context"></enable-language>
 <!--Change BU, New default BU Success, BU change faile Modal -->
-<business-unit [scope]="context"></business-unit>
+<business-unit *ngIf="vari && vari[0]" [scope]="context"></business-unit>
 <!-- Change password, Password Change Success, pw change failed Modal -->
 <password-mgmt [scope]="context"></password-mgmt>
 <!-- Session timeout / logout message and redirect to home.html -->

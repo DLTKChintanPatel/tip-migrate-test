@@ -14,6 +14,7 @@ import { ClockONOFFhandlerComponent } from "./sfe/clockONOFFhandler.component";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
+import { GridModule } from "../../components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
@@ -21,6 +22,7 @@ import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
         FormsModule,
         CommonModule,
         NgMultiSelectDropDownModule,
+        GridModule
     ],
     declarations: [
         ChangeLanguageComponent,

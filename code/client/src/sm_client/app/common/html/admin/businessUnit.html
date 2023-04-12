@@ -35,8 +35,18 @@
                 <div class="form-inline" id="staticDataHeader">
                     <div class="row" style="margin: 20px auto 10px;">
                         <div class='col-sm-12'>
-                            <div id="gridContainerBU" style="height:300px">
-                            </div>
+                        <tip-grid 
+                            #selectBuGrid
+                            [gridContainer]="selectBuGridContainer"
+                            [gridConfig]="selectBuGridConfig"
+                            [lang]="scope.vari[0]"
+                            [templates]="[
+                            {
+                                templateName: 'buDetailTemplate',
+                                template: buDetailTemplate
+                            }]"
+                            [results]="scope.selectBuGridData">
+                        </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -75,3 +85,15 @@
         </div>
     </div>
 </div>
+
+<ng-template #buDetailTemplate let-options="options">
+    <div class="internal-grid-container">
+        <tip-grid 
+            #detailGrid
+            [gridContainer]="detailBuGridContainer"
+            [gridConfig]="detailBuGridConfig"
+            [lang]="scope.vari[0]"
+            [results]="options.data.childBU">
+        </tip-grid>
+    </div>
+</ng-template>

@@ -2880,6 +2880,8 @@ import { ValidateGVendorsResponseDTO } from './dto/validateGVendorsResponseDTO.m
 import { WorkInstChangeEventResponseDTO } from './dto/WorkInstChangeEventResponseDTO.model';
 import { environment } from '../../../../environments/environment';
 import { isNullOrEmptyString } from '../../utils/objectUtils';
+import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
+import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
 
 
 const HTTP = new WeakMap();
@@ -13273,6 +13275,10 @@ saveOrUpdateAccessControlModule(params) {
 
     updateWorkOrderHoldStep(params: any) {
         return this.doPut<any>('wo/updateWorkOrderHoldStep', params);
+    }
+
+    getBUList(loginId: ChangeBURequestDTO) {
+        return this.doPut<ChangeBUResponseDTO>('changeBU', loginId).pipe(map(response => response.body));
     }
 }
 

@@ -30,6 +30,8 @@ import { environment } from 'src/environments/environment';
 import { map } from 'rxjs/operators';
 import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
 import { DomSanitizer } from "@angular/platform-browser";
+import { MasterBUDTO } from './common/dataservice/dto/masterBUDTO.model';
+import { BusinessUnitComponent } from './common/html/admin/businessUnit.component';
 
  let context1: AppComponent;
 @Component({
@@ -140,13 +142,16 @@ export default class AppComponent extends BaseComponentController implements OnI
     MRUData: any;
     dropdownSettings: IDropdownSettings;
     context: AppComponent = this;
+    selectBuGridData: MasterBUDTO[];
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
+    sidebarClosed: boolean = false;
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.tipSfeClockComponent.componentSetter(element);
     }
     @ViewChild("buHomeScreenAttach") buHomeScreenAttach: TipAttachmentBarComponent;
+    @ViewChild(BusinessUnitComponent) buComponent: BusinessUnitComponent;
     assetTypeStockRoomSelect = new LazyLoadedChildHelper<AssetTypeStockRoomSelectComponent>();
     deregisterTransitionOnSuccess: Function;
     @ViewChild(AssetTypeStockRoomSelectComponent) set assetTypeStockRoomSelectInit(element: AssetTypeStockRoomSelectComponent) {
@@ -905,180 +910,35 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     changeBU() {
-    //     this.updateBU(this.userData.businessUnit);
-    //     let gridConfig = new GridController().getGridDefaultConfig();
-    //     let customGridConfig = {
-    //         "dataSource": {
-    //             "store": {
-    //                 "type": "array",
-    //                 "key": "businessUnit",
-    //                 "data": []
-    //             }
-    //         },
-    //         "columnAutoWidth": false,
-    //         "height": 450,
-    //         "headerFilter": { "visible": false },
-    //         "wordWrapEnabled": false,
-    //         "onRowClick": (info) => {
-    //             if (info.isSelected) {
-    //                 if (gridDoubleClick(info)) {
-    //                     this.newBUSubmit();
-    //                 } else {
-    //                     this.updateBU(info.data.businessUnit);
-    //                     let detailGrids = $("#gridContainerBU").find(".internal-grid");
-    //                     for (let i = 0; i < detailGrids.length; i++) {
-    //                         let grid = $(detailGrids[i]).dxDataGrid('instance');
-    //                         grid.clearSelection();
-    //                     }
-    //                     console.log("CliCKED");
-    //                 }
-    //             }
-    //         },
-    //         /*"onInitialized": function (e) {
-    //             var parentKey = options.key;
-    //             var parentGrid = options.component;
-    //             if (parentGrid.isRowSelected(parentKey)) {
-    //                 e.component.selectAll();
-    //             }
-    //         },*/
-    //         "columns": [{
-    //             "dataField": "businessUnit",
-    //             "caption": "Business Unit"
-    //         },
-    //         {
-    //             "dataField": "parentBu",
-    //             "caption": "Parent Business Unit"
-    //         },
-    //         {
-    //             "dataField": "businessUnitDesc",
-    //             "caption": "Business Unit Description"
-    //         },
-    //         {
-    //             "dataField": "buIsMasterBu",
-    //             "caption": "Master Business Unit?"
-    //         },
-    //         {
-    //             "dataField": "defaultBU",
-    //             "caption": "Default BU ?"
-    //         }
-    //         ],
-    //         "onContentReady": (e) => {
-    //             $log.info("onContentReady up: ", e);
-    //             e.component.selectRows(self.userData.businessUnit);
-    //         },
-    //         "masterDetail": {
-    //             "enabled": true,
-    //             "template": function (container, options) {
-    //                 var ChildData = options.data;
+        this.updateBU(this.userData.businessUnit);
+            
 
-    //                 container.addClass("internal-grid-container");
+        this.angularDataService.getBUList({ "loginId": this.angularDataService.getUser().getUserData().loginId }).subscribe(result => {
+            let resultData = [];
+            console.log("Mbu Cbu List ", result);
+            if (result.masterBUList && result.masterBUList.length > 0) {
+                let userObject = this.angularDataService.getUser().getUserData();
+                let defaultBU = userObject.defaultBU;
+                let currentBU = userObject.businessUnit;
+                resultData = result.masterBUList;
+                this.selectBuGridData = resultData;
 
-    //                 $("<div>")
-    //                     .addClass("internal-grid")
-    //                     .dxDataGrid({
-    //                         "allowColumnReordering": true,
-    //                         //allowColumnResizing: true,
-    //                         "headerFilter": {
-    //                             "visible": false
-    //                         },
-    //                         "rowAlternationEnabled": true,
-    //                         "selection": {
-    //                             "mode": 'single'
-    //                         },
-    //                         "wordWrapEnabled": false,
-    //                         "columnAutoWidth": true,
-    //                         "onRowClick": (info) => {
-    //                             if (gridDoubleClick(info)) {
-    //                                 self.newBUSubmit();
-    //                             } else {
-    //                                 self.updateBU(info.data.childBU);
-    //                                 console.log(" CHILD CliCKED");
-    //                                 // this.isSelectedBU = true;
-    //                                 $("#gridContainerBU").dxDataGrid('instance').clearSelection();
-    //                                 info.jQueryEvent.stopPropagation();
-    //                             }
-    //                         },
-    //                         "onInitialized": (e) => {
-    //                             $log.info("onInitialized in: ", e);
-    //                             e.component.selectRows(self.userData.businessUnit, false);
-    //                         },
-    //                         "columns": [{
-    //                             "dataField": "childBU",
-    //                             "caption": "Business Unit"
-    //                         },
-    //                         {
-    //                             "dataField": "parentBu",
-    //                             "caption": "Parent Business Unit"
-    //                         },
-    //                         {
-    //                             "dataField": "businessUnitDesc",
-    //                             "caption": "Business Unit Description"
-    //                         },
-    //                         {
-    //                             "dataField": "buIsMasterBu",
-    //                             "caption": "Master Business Unit?"
-    //                         },
-    //                         {
-    //                             "dataField": "defaultBU",
-    //                             "caption": "Default BU?"
-    //                         }
-    //                         ],
-    //                         "dataSource": {
-    //                             "store": {
-    //                                 "type": "array",
-    //                                 "key": "childBU",
-    //                                 "data": ChildData.childBU
-    //                             }
-    //                         }
-    //                     }).appendTo(container);
-    //             }
-    //         }
-    //     };
-    //     this.myConfig = angular.merge({}, gridConfig, customGridConfig);
-    //     $("#gridContainerBU").dxDataGrid(this.myConfig);
-
-    //     this.angularDataService.getBUList({ "loginId": this.angularDataService.getUser().getUserData().loginId }).then(result => {
-    //         let resultData = [];
-    //         console.log("Mbu Cbu List ", result);
-    //         if (result.data.masterBUList && result.data.masterBUList.length > 0) {
-    //             let userObject = self.angularDataService.getUser().getUserData();
-    //             let defaultBU = userObject.defaultBU;
-    //             let currentBU = userObject.businessUnit;
-    //             resultData = result.data.masterBUList;
-
-    //             // for(var i=0;i<temp.length;i++){
-    //             //     if(temp[i].businessUnit == temp[i].parentBu || temp[i].parentBu == null || temp[i].parentBu == ""){
-    //             //         resultData.push(temp[i]);
-    //             //     }
-    //             // }
-
-    //             for (var i = 0; i < resultData.length; i++) {
-    //                 if (resultData[i].businessUnit == defaultBU/* DEFAULT BU*/) {
-    //                     // console.log(resultData[i].businessUnit);
-    //                     resultData[i].defaultBU = "Yes";
-    //                 }
-    //                 for (var j = 0; resultData[i].childBU && j < resultData[i].childBU.length; j++) {
-    //                     if (resultData[i].childBU[j].childBU == defaultBU) {
-    //                         resultData[i].childBU[j].defaultBU = "Yes";
-    //                     }
-    //                     if (resultData[i].childBU[j].childBU == currentBU) {
-    //                         $("#gridContainerBU").dxDataGrid('instance').expandRow(resultData[i].businessUnit);
-    //                     }
-    //                 }
-    //             }
-    //         } else {
-    //             resultData = [];
-    //         }
-    //         // console.log("GOT BULIST",resultData);
-    //         $("#gridContainerBU").dxDataGrid({
-    //             "dataSource": {
-    //                 "store": {
-    //                     "data": resultData
-    //                 }
-    //             }
-    //         });
-    //         angular.element("#selectBU").modal('show');
-    //     });
+                for (var i = 0; i < resultData.length; i++) {
+                    if (resultData[i].businessUnit == defaultBU/* DEFAULT BU*/) {
+                        // console.log(resultData[i].businessUnit);
+                        resultData[i].defaultBU = "Yes";
+                    }
+                    for (var j = 0; resultData[i].childBU && j < resultData[i].childBU.length; j++) {
+                        if (resultData[i].childBU[j].childBU == defaultBU) {
+                            resultData[i].childBU[j].defaultBU = "Yes";
+                        }
+                    }
+                }
+            } else {
+                resultData = [];
+            }
+        });
+        showModal("#selectBU");
     }
 
     checkNavigatePermissionToState(menuAccessMap, menuItem) {
@@ -6790,8 +6650,8 @@ export default class AppComponent extends BaseComponentController implements OnI
         return img;
     }
 
-    openItem(listItem): void {
-        this.uiRouter.stateService.go(listItem.url, { accessType: listItem.accessType, module: listItem.module })
+    sideBarToggle() {
+        this.sidebarClosed = !this.sidebarClosed;
     }
 }
 
