@@ -166,7 +166,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         this.lang = this.vari[0];
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         // this.siInspection = siInspection;
-        // this.labels = this.dataService.returnLanguage()[0];
+        // this.labels = this.angularDataService.returnLanguage()[0];
         if (!this.vari) {
             this.initLanguage();
         }
@@ -197,8 +197,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         super.activate();
 
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', (event, arg) => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.poDetailAttachSettings = {
@@ -363,7 +363,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             this.sourceInspectionService.getSupplierDefaultContacts(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.contactList.length > 0) {
                         this.defaultContacts[0] = data.contactList[0];
@@ -547,7 +547,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         } else {
             if (this.defaultContacts.length == 0) {
                 this.infoMessage = " ";  // previously it was this.vari[0].NO_INTERNAL_CONTACTS. but it is undefined.
-                this.tipSharedService.messageDialogBoxAngularService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     if(res == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.setDefaultTraceBySerial();
                     }
@@ -584,7 +584,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                 let promise;
                 if (data.message) {
                     if (data.message != 'SUPPLIER_STATUS_WARN') {
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         promise = Promise.resolve(data);
                     } else {
                         let supplierStatus = data.supplierStatus;
@@ -595,7 +595,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                         } else if (supplierStatus == 'U') {
                             supplierStatus = this.getVariMessage('AUD_UNAPPROVED');
                         }
-                        promise = this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message).replace('%1%', supplierStatus), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        promise = this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message).replace('%1%', supplierStatus), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 params.overrideWarn = true;
                                 return this.sourceInspectionService.setSICreateData(params);
@@ -639,7 +639,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             if (this.inspQty == null) {
                 this.requiredInspQty = true;
                 this.warningMessage = this.vari[0].INSP_QTY_REQ;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                   this.doFocus('#inspQty');
                 });
                 isValid = false;
@@ -650,7 +650,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             if ( this.invalidInput ) {
                 isValid = false;
                 let warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
-               this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+               this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             if (isValid && this.appliesToSiPoNumber && !this.siPoLock) {
                 if (this.poNumber && this.poLineNumber && (this.releaseNum || this.releaseNum == 0) && (this.poNumberValidate == "V" || this.poNumberValidate == "N")) {
@@ -797,7 +797,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
                 case "M":
                     this.infoMessage = this.vari[0].NON_SERIALIZED_WARN_MSG;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                     break;
             }
         }
@@ -997,7 +997,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     }
 
     constructDownloadForm() {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        this.API_BASE_URL = this.angularDataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'si/getReport';
         var form = document.createElement("form");
         form.method = "POST";
@@ -1115,7 +1115,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             this.sourceInspectionService.getPoClauseDetailData(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.setPoData(data);
                     this.poDetailGridData = data.poClauseDetailList;

@@ -5,7 +5,7 @@ import $log from 'hlog';
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridDataSource } from "../../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
 
 export class GenericCodeMaintenanceUtils {
@@ -66,17 +66,17 @@ export class GenericCodeMaintenanceUtils {
 
     /**
     * @param  gridInfo  CodeMaintenanceGridInfo, it contains the gridContainer and gridGenericName
-    * @param  dataService  injected DataService to the module
+    * @param  angularDataService  injected AngularDataService to the module
     * @param  domain  the domain of the module
     * @param  changeSelectedRow method which is to be called when row selection is changed
     * @param  columns  column list for the module grid
     * @param  navToTab  method which is used to navigate to a tab
     * @returns gridInfo which contains necessary info for a code maintenance grid
     */
-    static prepareDefaultCodeMaintenanceGrid<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, dataService: DataService, 
+    static prepareDefaultCodeMaintenanceGrid<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, angularDataService: AngularDataService, 
             domain: CodeMaintenanceDomainInterface<T, R>, changeSelectedRow: (record: T) => any, columns: TipGridColumn[], navToTab: Function) {
                 
-        gridInfo.gridHelper = new GridHelper(dataService, gridInfo.gridContainer, gridInfo.gridGenericName, domain.getDataGrid().getGridInstance());
+        gridInfo.gridHelper = new GridHelper(angularDataService, gridInfo.gridContainer, gridInfo.gridGenericName, domain.getDataGrid().getGridInstance());
         gridInfo.gridDataSource  = new TipGridDataSource(
             domain.getOriginalGridData.bind(domain),
             domain.getCurrentGridResults.bind(domain),

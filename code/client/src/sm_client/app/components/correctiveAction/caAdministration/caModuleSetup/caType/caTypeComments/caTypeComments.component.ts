@@ -1,14 +1,14 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeCommentsService } from './caTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 
 
@@ -20,9 +20,10 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 	caTypeCommentsService: CaTypeCommentsService;
 	caTypeService: CaTypeService;
 	domain: CaTypeDomain;
-	dataService: DataService;
+	angularDataService: AngularDataService;
 
 	@ViewChild("caTypeCommentsEditor") caTypeCommentsEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("caTypeCommentsAttachments") caTypeAttachment: TipAttachmentBarComponent;
 	caTypeAttachmentSettings: TipAttachmentSettings;
     loading: boolean;
 	suppressSave: any;
@@ -32,7 +33,7 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
 		super("catypecomments", caTypeService, caTypeDomain, uiRouter, tipSharedService);
 		this.caTypeCommentsService = caTypeCommentsService;
-		this.dataService = tipSharedService.dataService;
+		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;
 	}
 
@@ -75,7 +76,7 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
             "viewingDoc":          false
         };
         this.setupAttachBars(this.caTypeAttachmentSettings);
-        this.domain.allAttachmentBarSettings = [ this.caTypeAttachmentSettings ];
+        this.domain.allAttachmentBarSettings = [ this.caTypeAttachment ];
     }
 
 	saveCaTypeAttachment(attachmentGrp) {

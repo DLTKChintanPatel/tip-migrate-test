@@ -1,5 +1,5 @@
 import { UIRouter } from "@uirouter/angular";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { ChReportsDomain } from "./chReports.domain";
@@ -17,8 +17,8 @@ export class ChReports extends ChReportsCommonController implements OnInit, OnDe
 
     chReportsService: ChReportsService;
 
-    constructor(chReportsService: ChReportsService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain,tipSharedService: TipSharedService) {
-        super("chReports", dataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
+    constructor(chReportsService: ChReportsService, angularDataService: AngularDataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain,tipSharedService: TipSharedService) {
+        super("chReports", angularDataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
 
         this.chReportsService = chReportsService;
     }

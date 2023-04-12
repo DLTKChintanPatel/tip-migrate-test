@@ -1,5 +1,5 @@
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ExtendedGMotdExt, MotdDomain } from "./motd.domain";
@@ -9,7 +9,7 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 export class MotdCommonController extends BaseComponentController {
     domain: MotdDomain;
     constructor(name: string, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, motdDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, motdDomain, tipSharedService);
         this.domain = motdDomain;
     }
 

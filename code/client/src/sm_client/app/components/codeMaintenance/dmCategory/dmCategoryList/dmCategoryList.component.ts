@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/DmCategory.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -20,25 +20,25 @@ import { DmCategoryListService } from './dmCategoryList.service';
 export class DmCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmCategoryListService: DmCategoryListService;
     domain: DmCategoryDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<DmCategory> = {};
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(dmCategoryListService: DmCategoryListService, dataService: DataService,
+    constructor(dmCategoryListService: DmCategoryListService, angularDataService: AngularDataService,
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmCategoryList", dataService, uiRouter, dmCategoryDomain, tipSharedService);
+        super("dmCategoryList", angularDataService, uiRouter, dmCategoryDomain, tipSharedService);
 
         this.dmCategoryListService = dmCategoryListService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_CATEGORY_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_CATEGORY_GRID_GENERIC_NAME;
         this.domain = dmCategoryDomain;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -46,7 +46,7 @@ export class DmCategoryList extends BaseComponentController implements OnInit, O
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<DmCategory, DmCategoryDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<DmCategory, DmCategoryDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
             this.dmCategoryListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

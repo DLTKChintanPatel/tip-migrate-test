@@ -94,7 +94,7 @@ export class ExportLicenseFormViewService {
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang['DATE_REVISED'],
-                // "calculateCellValue": data => this.dataService.dateToFrmtDateDetailed(data.dateModified),
+                // "calculateCellValue": data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified),
                 "dataType":           'date'
             },
             {
@@ -156,7 +156,7 @@ export class ExportLicenseFormViewService {
                 "dataType":           'date',
                 "caption":            lang['DATE_REVISED'],
                 "allowEditing":       false,
-                // "calculateCellValue": data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                // "calculateCellValue": data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 "alignment":    'center',
@@ -204,7 +204,7 @@ export class ExportLicenseFormViewService {
                 "caption":            lang['DATE_REVISED'],
                 "dataType":           'date',
                 "cssClass":           'readonly',
-                // "calculateCellValue": data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                // "calculateCellValue": data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 "alignment":    'center',
@@ -246,7 +246,7 @@ export class ExportLicenseFormViewService {
                 "caption":            lang['DATE_REVISED'],
                 "dataType":           'date',
                 "cssClass":           'readonly',
-                // "calculateCellValue": data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                // "calculateCellValue": data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 "alignment":    'center',
@@ -288,7 +288,7 @@ export class ExportLicenseFormViewService {
                 "caption":            lang['DATE_REVISED'],
                 "dataType":           'date',
                 "cssClass":           'readonly',
-                // "calculateCellValue": data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                // "calculateCellValue": data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 "alignment":    'center',

@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {ReorderPointService} from './reorderPoint.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -54,9 +54,9 @@ export class ReorderPoint extends BaseComponentController implements OnInit, OnD
         }
     }
     
-    constructor(private reorderPointService: ReorderPointService, dataService: DataService, 
+    constructor(private reorderPointService: ReorderPointService, angularDataService: AngularDataService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("reorderPoint", dataService, uiRouter, null, tipSharedService);
+        super("reorderPoint", angularDataService, uiRouter, null, tipSharedService);
     }
 
     ngOnInit(): void {

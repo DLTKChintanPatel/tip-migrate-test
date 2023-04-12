@@ -16,6 +16,7 @@ import { GenericRelationTabUtils } from '../../../../../../common/genericRelatio
 import { CaTypeRelReportTypeService } from './caTypeRelReportType.service';
 import { CaTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/caTypeRptTypeRel.model';
 import { CaProcessReport } from 'src/sm_client/app/common/dataservice/domain/caProcessReport.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'ca-type-rel-report-type',
@@ -58,7 +59,7 @@ export class CaTypeRelReportType extends CaTypeCommonController implements OnIni
         this.gridData = [];
         this.selectedRelation = {};
         this.gridContainer = "caTypeRelReportType";
-        this.gridContainerGenericName = this.enums.CA_TYPE_REL_REPORT_TYPE_LIST_GENERIC_NAME;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_REPORT_TYPE_LIST_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
@@ -75,7 +76,7 @@ export class CaTypeRelReportType extends CaTypeCommonController implements OnIni
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.loadReportTypeList();
         this.loadGridData();
     }

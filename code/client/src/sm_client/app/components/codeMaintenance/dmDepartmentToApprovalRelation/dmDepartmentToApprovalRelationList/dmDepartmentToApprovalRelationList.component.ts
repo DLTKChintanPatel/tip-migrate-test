@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit,ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DmDepartmentToApprovalRelationListService } from './dmDepartmentToApprovalRelationList.service';
 import {DmDepartmentToApprovalRelationDomain, DmDepartmentToApprovalRelationDomainEventTypes} from '../dmDepartmentToApprovalRelation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,7 +22,7 @@ import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepar
 export class DmDepartmentToApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService;
     domain: DmDepartmentToApprovalRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GDepartments> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -30,7 +30,7 @@ export class DmDepartmentToApprovalRelationList extends BaseComponentController 
     constructor(dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService,
         dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmDepartmentToApprovalRelationList", tipSharedService.dataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
+        super("dmDepartmentToApprovalRelationList", tipSharedService.angularDataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
 
         this.dmDepartmentToApprovalRelationListService = dmDepartmentToApprovalRelationListService;
 
@@ -39,9 +39,9 @@ export class DmDepartmentToApprovalRelationList extends BaseComponentController 
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_DEPT_TO_APPROVAL_GRP_LIST_GENERIC_NAME;
 
         this.domain = dmDepartmentToApprovalRelationDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class DmDepartmentToApprovalRelationList extends BaseComponentController 
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GDepartments, DmDepartmentToApprovalRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GDepartments, DmDepartmentToApprovalRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.dmDepartmentToApprovalRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

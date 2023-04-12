@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {RskEscalationService} from './rskEscalation.service';
@@ -18,7 +18,7 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '.
   })
 export class RskEscalation extends BaseComponentController implements OnInit, OnDestroy{
     rskEscalationService: RskEscalationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RskEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -26,17 +26,17 @@ export class RskEscalation extends BaseComponentController implements OnInit, On
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     fromEscalation?: boolean = false;
-    constructor(rskEscalationService: RskEscalationService, dataService: DataService,
+    constructor(rskEscalationService: RskEscalationService, angularDataService: AngularDataService,
         rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskEscalation", dataService, uiRouter, rskEscalationDomain, tipSharedService);
+        super("rskEscalation", angularDataService, uiRouter, rskEscalationDomain, tipSharedService);
 
         this.domain = rskEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.rskEscalationService = rskEscalationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

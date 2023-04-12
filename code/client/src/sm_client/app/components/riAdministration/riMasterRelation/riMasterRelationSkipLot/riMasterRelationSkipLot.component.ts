@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiMasterRelationDomain } from '../riMasterRelation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -19,7 +19,7 @@ import { RiSkipLotHist } from 'src/sm_client/app/common/dataservice/domain/riSki
     templateUrl: './riMasterRelationSkipLot.html'
 })
 export class RiMasterRelationFormView extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiMasterRelationDomain;
     uiRouter: UIRouter;
     vari: any[];
@@ -39,7 +39,7 @@ export class RiMasterRelationFormView extends RiMasterRelationCommonController i
 
         this.domain = riMasterRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.auditRiMasterRelationSkipLotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SKIP_LOT_HISTORY_LIST_GRID_CONTAINER;
         this.auditRiMasterRelationSkipLotGridGenericeName = GRID_CONTAINERS_GENERIC_NAMES.SKIP_LOT_HISTORY_LIST_GENERIC_NAME;
     }
@@ -53,7 +53,7 @@ export class RiMasterRelationFormView extends RiMasterRelationCommonController i
     }
 
     ngAfterViewInit(): void {
-        this.auditRiMasterRelationListGridHelper = new GridHelper(this.dataService, this.auditRiMasterRelationSkipLotGridContainer, 
+        this.auditRiMasterRelationListGridHelper = new GridHelper(this.angularDataService, this.auditRiMasterRelationSkipLotGridContainer, 
             this.auditRiMasterRelationSkipLotGridGenericeName, this.historyDataGrid.getGridInstance());
     }
 

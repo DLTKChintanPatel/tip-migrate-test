@@ -4,7 +4,7 @@ import $log from 'hlog';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {ComplaintCodeDomain} from "../complaintCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
@@ -18,21 +18,21 @@ import lodash from "lodash";
 
 export class ComplaintCodeFormView extends ComplaintCodeCommonController implements OnInit, OnDestroy{
     complaintCodeFormViewService: ComplaintCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     record: any;
-    constructor( complaintCodeFormViewService: ComplaintCodeFormViewService, dataService: DataService,uiRouter : UIRouter,
+    constructor( complaintCodeFormViewService: ComplaintCodeFormViewService, angularDataService: AngularDataService,uiRouter : UIRouter,
                 tipSharedService: TipSharedService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("complaintCodeFormView", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+        super("complaintCodeFormView", angularDataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.complaintCodeFormViewService = complaintCodeFormViewService;
         this.domain = complaintCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);

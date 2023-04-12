@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
@@ -95,7 +95,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.setLanguageFromUiConfiguration();
         }
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         let self = this;
@@ -121,7 +121,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             this.populateCodes();
         } else {
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-                self.vari = self.dataService.returnLanguage();
+                self.vari = self.angularDataService.returnLanguage();
                 self.populateCodes();
             });
         }
@@ -227,7 +227,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     activate(): void {
         super.activate();
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.lookUp = {};
         this.smRecord = {};
         this.smReportSetupData = this.domain.getDomainData();

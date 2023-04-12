@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import BaseComponentController from '../../../baseComponent.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';;
 import { AssetInventoryListService } from './assetInventoryList.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {AssetInventoryDomain, AssetInventoryEventType} from '../assetInventory.domain';
 import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -28,7 +28,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
     assetInventoryListService: AssetInventoryListService;
     domain: AssetInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     firstLoad: boolean;
     gridListContainer: string;
@@ -44,13 +44,13 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     
-    constructor(assetInventoryListService: AssetInventoryListService, dataService: DataService, assetInventoryDomain: AssetInventoryDomain, 
+    constructor(assetInventoryListService: AssetInventoryListService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetInventoryList", dataService, uiRouter, assetInventoryDomain, tipSharedService);
+        super("assetInventoryList", angularDataService, uiRouter, assetInventoryDomain, tipSharedService);
         this.assetInventoryListService = assetInventoryListService;
         this.domain = assetInventoryDomain;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         
         if (this.domain.queryData.toolOptions === "E") {

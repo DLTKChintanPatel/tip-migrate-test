@@ -6,7 +6,7 @@ import {MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
 import { FindingCodeCommonController } from '../findingCodeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { FindingCodeDomain } from '../findingCode.domain';
@@ -19,20 +19,20 @@ import $log from 'hlog';
   })
 export class FindingCodeQuery extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeQueryService: FindingCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FindingCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    constructor(findingCodeQueryService: FindingCodeQueryService, dataService: DataService, 
+    constructor(findingCodeQueryService: FindingCodeQueryService, angularDataService: AngularDataService, 
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-            super("findingCodeQuery",findingCodeQueryService, dataService,messageDialogBoxService, uiRouter, findingCodeDomain, tipSharedService);
+            super("findingCodeQuery",findingCodeQueryService, angularDataService,messageDialogBoxService, uiRouter, findingCodeDomain, tipSharedService);
             this.findingCodeQueryService = findingCodeQueryService;
-            this.dataService = dataService;
+            this.angularDataService = angularDataService;
             this.domain = findingCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.uiRouter = uiRouter;
-            this.vari = this.dataService.languageObject;
+            this.vari = this.angularDataService.languageObject;
             this.setAccess();
     }
     ngOnInit(): void {

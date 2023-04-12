@@ -5,10 +5,9 @@ import { UIRouter } from "@uirouter/core";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { AcSecurityGroupSprTypeRelService } from './acSecurityGroupSprTypeRel.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -25,7 +24,6 @@ import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
     domain: AcSecurityGroupDomain;
     acSecurityGroupSprTypeRelService: AcSecurityGroupSprTypeRelService;
-    dataService: DataService;
     angularDataService: AngularDataService;
     secGrpToSprTypeRelationGridData: any[];
     gridDataCopyBeforeInserting: any[];
@@ -47,12 +45,11 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
     selectedRelationCopy: any;
     selectedRow: any;
 
-    constructor(acSecurityGroupSprTypeRelService : AcSecurityGroupSprTypeRelService, dataService: DataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupSprTypeRel", dataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
-        this.dataService = dataService;
+    constructor(acSecurityGroupSprTypeRelService : AcSecurityGroupSprTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupSprTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+        this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupSprTypeRelService = acSecurityGroupSprTypeRelService;
-        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.secGrpToSprTypeRelationGridData = [];

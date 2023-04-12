@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {RiMasterRelationDomain} from './riMasterRelation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -30,7 +30,7 @@ import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservi
 export class RiMasterRelation extends RiMasterRelationCommonController implements OnInit, OnDestroy{
     riMasterRelationService: RiMasterRelationService;
     messageDialogBoxService: MessageDialogBoxService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiMasterRelationDomain;
     uiRouter: UIRouter;
@@ -46,12 +46,12 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
         this.riMasterRelationService = riMasterRelationService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riMasterRelationDomain;
-        this.dataService = tipSharedService.dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
-        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.domain.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
     }
 
     ngOnInit(): void {

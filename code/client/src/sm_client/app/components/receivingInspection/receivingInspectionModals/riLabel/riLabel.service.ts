@@ -13,7 +13,7 @@ export class RiLabelService {
     constructor(public angularDataService: AngularDataService) {}
 
     downloadRiLabel( params ) {
-        //return this.dataService.downloadRiLabel(params);
+        //return this.angularDataService.downloadRiLabel(params);
         return this.angularDataService.getRiRecordAuditList(params).pipe(map(response => response.body));
     }
 

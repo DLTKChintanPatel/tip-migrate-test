@@ -7,7 +7,7 @@ import $log from 'hlog';
 import { GtProcessIdentService } from './gtProcessIdent.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import {  MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
@@ -17,7 +17,7 @@ import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui
 import { map } from 'rxjs/operators';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
@@ -27,7 +27,7 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy {
     gtProcessIdentService: GtProcessIdentService;
     domain: GtProcessDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     sro: boolean;
@@ -38,14 +38,14 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
     constructor(gtProcessIdentService: GtProcessIdentService, 
             gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService, gtProcessService: GtProcessService,public notificationService: NotificationService) {
-        super("gtProcessIdent", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
+        super("gtProcessIdent", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
 
         this.gtProcessIdentService = gtProcessIdentService;
 
         this.domain = gtProcessDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {

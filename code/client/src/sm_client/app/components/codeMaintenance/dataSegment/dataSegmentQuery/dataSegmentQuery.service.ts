@@ -10,18 +10,18 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
     providedIn: 'root',
 })
 export class DataSegmentQueryService {
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
 
-    constructor(dataService: AngularDataService) {
-        this.dataService = dataService;
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
     findCustomElement(params: FindCustomElementsRequestDTO) {
-        return this.dataService.findCustomElement(params); // pipe has already been used in the dataservice
+        return this.angularDataService.findCustomElement(params); // pipe has already been used in the dataservice
     }
 
     getCustomElementByPk(params: CustomElementGetByPkDTO) {
-        return this.dataService.getCustomElementByPk(params).pipe(
+        return this.angularDataService.getCustomElementByPk(params).pipe(
             map(result => result.body)
         );
     }

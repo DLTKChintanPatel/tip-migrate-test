@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
@@ -17,7 +17,7 @@ export class CaTypeVoidRevisionReassignment extends CaTypeCommonController imple
 	caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService;
 	caTypeService: CaTypeService;
 	domain: CaTypeDomain;
-	dataService: DataService;
+	angularDataService: AngularDataService;
 	nmpOptions: any[];
 	vari: any;
 
@@ -25,7 +25,7 @@ export class CaTypeVoidRevisionReassignment extends CaTypeCommonController imple
 		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
 		super("voidRevisionReassignment", caTypeService, caTypeDomain, uiRouter, tipSharedService);
 		this.caTypeVoidRevisionReassignmentService = caTypeVoidRevisionReassignmentService;
-		this.dataService = tipSharedService.dataService;
+		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;
 	}
 

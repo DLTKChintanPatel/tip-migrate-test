@@ -27,14 +27,14 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <tip-grid-angular #upperListGrid
+                        <tip-grid #upperListGrid
                             [gridContainer]="upperListGridContainer"
                             [gridConfig]="upperListGridConfig"
                             [stateGenericName]="upperListGenericName"
                             [gridHelper]="upperListGridHelper"
                             [results]="upperListGridData"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <ul class="nav nav-tabs margin-btn-rows" role="tablist">
@@ -51,7 +51,7 @@
                 <div id="smAuditTrailCommonTabContent">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
-                            <tip-grid-angular #lowerListGrid
+                            <tip-grid #lowerListGrid
                                 [gridContainer]="lowerListGridContainer"
                                 [gridConfig]="lowerListGridConfig"
                                 [stateGenericName]="lowerListGenericName"
@@ -61,7 +61,7 @@
                                 [templates]="[
                                     {templateName: 'filenameViewTemplate', template: filenameViewTemplate},
                                 ]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                         <div *ngIf="currentActiveTab.hasMemoAndAttachment" class="col-sm-12 margin-btn-rows">
                             <label>{{vari[0].COMMENTS}}</label>

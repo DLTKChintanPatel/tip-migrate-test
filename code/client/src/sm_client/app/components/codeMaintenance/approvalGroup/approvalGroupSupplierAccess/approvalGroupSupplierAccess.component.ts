@@ -75,10 +75,10 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
 
     }
     ngAfterViewInit(): void {
-        this.supplierAccessGridHelper = new GridHelper(this.tipSharedService.dataService, this.approvalGroupSupplierAccessGridContainer, this.approvalGroupSupplierAccessGenericName, this.supplierAccessGridComponent.getGridInstance());
+        this.supplierAccessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.approvalGroupSupplierAccessGridContainer, this.approvalGroupSupplierAccessGenericName, this.supplierAccessGridComponent.getGridInstance());
         this.approvalGroupSupplierAccessGridConfig = this.listGetGridConfig();
 
-        this.supplierHistoryGridHelper = new GridHelper(this.tipSharedService.dataService, this.supplierHistoryGridContainer, this.supplierHistoryGenericName, this.supplierHistoryGridComponent.getGridInstance());
+        this.supplierHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.supplierHistoryGridContainer, this.supplierHistoryGenericName, this.supplierHistoryGridComponent.getGridInstance());
 
 
     }
@@ -95,7 +95,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
         this.approvalGroupSupplierAccessGridData = [];
         this.supplierHistoryData = [];
         this.addOrDeleteSupplierAccessData = [];
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         this.loadApprovalGroupSupplierAccess();
 
@@ -236,7 +236,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
 
     supplierFindFormGridClickOK(rows: SupplierFindFormEvent) {
         let data = rows[0]
-        this.dataService.getCurrentDBTime().then(result => {
+        this.angularDataService.getCurrentDBTime().subscribe(result => {
             let isDuplicate = this.approvalGroupSupplierAccessGridData &&
                 this.approvalGroupSupplierAccessGridData.some(row => (row.supplierNumber === data.supplierNumber && row.siteCode === data.siteCode));
 
@@ -244,11 +244,11 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 let warningMessage = this.vari[0].DUPLICATE_SUPPLIER_FOR_APPROVAL_GROUP;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data && data.supplierNumber) {
-                let newSupplierAccess = {
+                let newSupplierAccess: any = {
                     "supplierNumber": data.supplierNumber,
                     "supplierName":   data.vName,
-                    "whoModified":    this.dataService.getUser().getUserData().loginId,
-                    "dateModified":   result.data.currentDate,
+                    "whoModified":    this.angularDataService.getUser().getUserData().loginId,
+                    "dateModified":   result.currentDate,
                     "siteCode":       this.activateBySiteCode ? data.siteCode : null,
                     "deleted":        false,
                     "approvalGroup":  this.domain.currentSelectedRecord.approvalGroup,

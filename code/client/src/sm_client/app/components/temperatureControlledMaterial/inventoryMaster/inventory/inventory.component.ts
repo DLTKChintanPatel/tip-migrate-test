@@ -107,9 +107,9 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.poNumChanged = false;
         this.receiverNumberList = null;
         this.gtLocationList = [];
-        this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList('partNumberMRU');
-        this.workOrderMRUValues = this.tipSharedService.dataService.getMRUList("workOrderMRU");
-        this.storageLocMRUValues = this.tipSharedService.dataService.getMRUList("storageLocMRU");
+        this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList('partNumberMRU');
+        this.workOrderMRUValues = this.tipSharedService.angularDataService.getMRUList("workOrderMRU");
+        this.storageLocMRUValues = this.tipSharedService.angularDataService.getMRUList("storageLocMRU");
     }
 
     ngOnInit(): void {
@@ -501,13 +501,13 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         }
 
         if (this.domain.newRecord && this.record.workOrder) {
-            this.tipSharedService.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+            this.tipSharedService.angularDataService.addMRUEntry('workOrderMRU', this.record.workOrder);
         }
         if (this.domain.newRecord && this.record.partNumber) {
-            this.tipSharedService.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+            this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
         if (this.domain.newRecord && this.record.toolNum) {
-            this.tipSharedService.dataService.addMRUEntry('storageLocMRU', this.record.toolNum);
+            this.tipSharedService.angularDataService.addMRUEntry('storageLocMRU', this.record.toolNum);
         }
 
         let params = {

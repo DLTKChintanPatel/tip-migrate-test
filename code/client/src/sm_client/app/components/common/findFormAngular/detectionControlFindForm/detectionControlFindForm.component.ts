@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FmeDetectionControl } from 'src/sm_client/app/common/dataservice/domain/fmeDetectionControl.model';
 
 @Component({
@@ -26,10 +25,10 @@ export class DetectionControlFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     detectionControlMRUValues: string[];
     
-	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.userData = dataService.getUser().getUserData();
-        this.detectionControlMRUValues = this.dataService.getMRUList("detectionControlMRU");
+        this.userData = angularDataService.getUser().getUserData();
+        this.detectionControlMRUValues = this.angularDataService.getMRUList("detectionControlMRU");
 	}
 
     ngOnInit(): void {
@@ -69,7 +68,7 @@ export class DetectionControlFindFormComponent implements OnInit {
 
     findDetectionControl() {
         if ( this.findFormData.detectionControl ) {
-            this.dataService.addMRUEntry( "detectionControlMRU", this.findFormData.detectionControl );
+            this.angularDataService.addMRUEntry( "detectionControlMRU", this.findFormData.detectionControl );
         }
         this.gridInfo.gridData = [];
         let params = {

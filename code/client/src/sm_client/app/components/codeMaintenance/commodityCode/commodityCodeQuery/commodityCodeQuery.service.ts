@@ -2,9 +2,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ListCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/listCommCodeRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({
   providedIn: 'root',
@@ -12,11 +11,9 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 
 export class CommodityCodeQueryService {
   angularDataService: AngularDataService;
-  dataService: DataService;
 
-  constructor(dataService: DataService, angularDataService: AngularDataService) {
+  constructor(angularDataService: AngularDataService) {
     this.angularDataService = angularDataService;
-    this.dataService = dataService;
   }
 
   listCommodityCodes( params: ListCommCodeRequestDTO ) {
@@ -26,11 +23,11 @@ export class CommodityCodeQueryService {
   }
 
   getMRUList(params: string) {
-    return this.dataService.getMRUList(params);
+    return this.angularDataService.getMRUList(params);
   }
 
   addMRUEntry(params: string, commRefNum: string) {
-    return this.dataService.addMRUEntry(params,commRefNum)
+    return this.angularDataService.addMRUEntry(params,commRefNum)
   }
 
 }

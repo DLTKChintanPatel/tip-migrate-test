@@ -520,7 +520,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         return data ? data : 0;
     }
 
-    async getMemoText(mtsn: number, businessUnit: string): Promise<string> {
+    async getMemoText(mtsn: number, businessUnit: string): Promise<any> {
         let params: MemoRequestDTO = {};
         params.moduleType = "TM";
         params.rStatus = "A";

@@ -6,7 +6,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
@@ -27,7 +27,6 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
     templateUrl: './caEscalationFormView.html'
 })
 export class CaEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
     domain: CaEscalationDomain;
     uiRouter: UIRouter;
     record: Correct;
@@ -49,21 +48,21 @@ export class CaEscalationFormView extends BaseComponentController implements OnI
     taskPlanGridHelper: GridHelper;
     taskPlanIndex: number;
 
-    constructor(private caEscalationFormViewService: CaEscalationFormViewService, dataService: DataService,
+    constructor(private caEscalationFormViewService: CaEscalationFormViewService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalationFormView", dataService, uiRouter, caEscalationDomain, tipSharedService)
+        super("caEscalationFormView", tipSharedService.angularDataService, uiRouter, caEscalationDomain, tipSharedService)
 
         
         this.taskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TASK_PLAN_GRID_CONTAINER;
         this.taskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TASK_PLAN_LIST_GENERIC_NAME;
         this.domain = caEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.record = {};
     }
 
     ngAfterViewInit(): void {
-        this.taskPlanGridHelper = new GridHelper(this.dataService, this.taskPlanGridContainer, this.taskPlanGridGenericName, this.dataGrid.getGridInstance());
+        this.taskPlanGridHelper = new GridHelper(this.angularDataService, this.taskPlanGridContainer, this.taskPlanGridGenericName, this.dataGrid.getGridInstance());
         this.taskPlanGridConfig = this.getTaskPlanGridConfig();
     }
 

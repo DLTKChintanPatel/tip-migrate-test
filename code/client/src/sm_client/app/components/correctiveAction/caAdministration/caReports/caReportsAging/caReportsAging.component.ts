@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {CaReportsAgingService} from './caReportsAging.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaReportsDomain } from '../caReports.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CaReportsService } from '../caReports.service';
@@ -50,7 +50,7 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
         reassignee?: boolean;
     } = {};
     caReportsAgingService: CaReportsAgingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -160,10 +160,10 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
 	
-    constructor(caReportsAgingService: CaReportsAgingService, dataService: DataService,
+    constructor(caReportsAgingService: CaReportsAgingService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsService: CaReportsService) {
-        super("caReportsAging", caReportsService, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        super("caReportsAging", caReportsService, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
         this.caReportsAgingService = caReportsAgingService;

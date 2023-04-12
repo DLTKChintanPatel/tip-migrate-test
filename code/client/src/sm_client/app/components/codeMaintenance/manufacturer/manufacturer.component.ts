@@ -6,7 +6,7 @@ import { UIRouter } from '@uirouter/core';
 
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ManufacturerCommonController } from './manufacturerCommon.controller';
 import { ManufacturerService } from './manufacturer.service';
@@ -20,23 +20,23 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 export class Manufacturer extends ManufacturerCommonController implements OnInit, OnDestroy {
     manufacturerService: ManufacturerService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     confirmDelete: any;
-    constructor(manufacturerService: ManufacturerService, dataService: DataService,
+    constructor(manufacturerService: ManufacturerService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('manufacturer', dataService, uiRouter, manufacturerDomain, tipSharedService);
+            super('manufacturer', angularDataService, uiRouter, manufacturerDomain, tipSharedService);
 
             this.manufacturerService = manufacturerService;
-            this.dataService = dataService;
+            this.angularDataService = angularDataService;
             this.domain = manufacturerDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.uiRouter = uiRouter;
-            this.vari = this.dataService.languageObject;
+            this.vari = this.angularDataService.languageObject;
 
             this.validateUnAuthorizedAccess("MDfrmManufacturer953", "NOT_AUTHORIZED");
             this.domain.screenReadOnly = this.userData.menuAccessMap.MDfrmManufacturer953.accessType == 'E' ? false : true;

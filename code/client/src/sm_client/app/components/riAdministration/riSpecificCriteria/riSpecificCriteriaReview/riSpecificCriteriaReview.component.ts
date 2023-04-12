@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiSpecificCriteriaReviewService } from './riSpecificCriteriaReview.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
@@ -16,7 +16,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
     templateUrl: './riSpecificCriteriaReview.html'
 })
 export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiSpecificCriteriaDomain;
     riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -32,7 +32,7 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
         this.riSpecificCriteriaReviewService = riSpecificCriteriaReviewService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riSpecificCriteriaDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.critRecord = {};
     }
 

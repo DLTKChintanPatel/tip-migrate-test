@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
 
 @Component({
@@ -26,10 +25,10 @@ export class ModelNumberFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     modelNumberMRUValues: string[];
     
-	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.userData = dataService.getUser().getUserData();
-        this.modelNumberMRUValues = this.dataService.getMRUList("modelNumberMRU");
+        this.userData = angularDataService.getUser().getUserData();
+        this.modelNumberMRUValues = this.angularDataService.getMRUList("modelNumberMRU");
 	}
 
     ngOnInit(): void {
@@ -74,7 +73,7 @@ export class ModelNumberFindFormComponent implements OnInit {
 
     findModelNumber() {
         if ( this.findFormData.modelNumber ) {
-            this.dataService.addMRUEntry( "modelNumberMRU", this.findFormData.modelNumber );
+            this.angularDataService.addMRUEntry( "modelNumberMRU", this.findFormData.modelNumber );
         }
         this.gridInfo.gridData = [];
         let params = {

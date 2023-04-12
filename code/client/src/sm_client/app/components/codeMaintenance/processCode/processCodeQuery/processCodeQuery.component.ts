@@ -6,7 +6,7 @@ import { ProcessCodeQueryService } from './processCodeQuery.service';
 import {ProcessCodeDomain} from '../processCode.domain';
 import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { UIRouter } from '@uirouter/core';
@@ -20,24 +20,24 @@ import { ProcessCodeListRequestDTO } from '../../../../common/dataservice/dto/pr
 
 export class ProcessCodeQuery extends ProcessCodeCommonController implements OnInit, OnDestroy {
     processCodeQueryService: ProcessCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(processCodeQueryService: ProcessCodeQueryService, dataService: DataService,
+    constructor(processCodeQueryService: ProcessCodeQueryService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('factoryCodeQuery', dataService, uiRouter, processCodeDomain, tipSharedService);
+        super('factoryCodeQuery', angularDataService, uiRouter, processCodeDomain, tipSharedService);
         
         this.processCodeQueryService = processCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = processCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
-        if(!tipSharedService.rootScope.previousState.includes('app.codemaintenance.processcode')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.processcode')) {
             this.domain.clear();
         }
     }

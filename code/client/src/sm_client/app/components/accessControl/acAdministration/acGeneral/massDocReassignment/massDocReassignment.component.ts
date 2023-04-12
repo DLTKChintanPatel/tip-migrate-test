@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {MassDocReassignmentService} from './massDocReassignment.service';
@@ -20,7 +20,7 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
   })
 export class MassDocReassignment extends BaseComponentController implements OnInit, OnDestroy{
     massDocReassignmentService: MassDocReassignmentService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: MassDocReassignmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,17 +29,17 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
     @ViewChild(ReassigneeFindFormComponent) approvalGroupFindForm: ReassigneeFindFormComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm: LoginIdFindFormComponent;
 
-    constructor(massDocReassignmentService: MassDocReassignmentService, dataService: DataService,
+    constructor(massDocReassignmentService: MassDocReassignmentService, angularDataService: AngularDataService,
         massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("massDocReassignment", dataService, uiRouter, massDocReassignmentDomain, tipSharedService);
+        super("massDocReassignment", angularDataService, uiRouter, massDocReassignmentDomain, tipSharedService);
 
         this.domain = massDocReassignmentDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.massDocReassignmentService = massDocReassignmentService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

@@ -1,4 +1,3 @@
-import GridController from "../../../../grid/grid.controller";
 import { GridComponent, gridDoubleClick } from "../../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../../tipBasicComponents/grid/grid.types";
 

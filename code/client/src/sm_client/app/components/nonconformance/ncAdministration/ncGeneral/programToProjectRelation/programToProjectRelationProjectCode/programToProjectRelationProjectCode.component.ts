@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProgramToProjectRelationProjectCodeService } from './programToProjectRelationProjectCode.service';
 import { ProgramToProjectRelationDomain } from '../programToProjectRelation.domain';
@@ -30,7 +30,7 @@ import { ProgramProjectRelSaveRequestDTO } from 'src/sm_client/app/common/datase
 })
 export class ProgramToProjectRelationProjectCode extends BaseComponentController implements OnInit, OnDestroy {
     programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProgramToProjectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -60,14 +60,14 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     programToProjectRelationProjectCodeGridGenericName: string;
 
 
-    constructor(programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService, dataService: DataService,
+    constructor(programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService, angularDataService: AngularDataService,
         programToProjectRelationDomain: ProgramToProjectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("programToProjectRelationProjectCode", dataService, uiRouter, programToProjectRelationDomain, tipSharedService);
+        super("programToProjectRelationProjectCode", angularDataService, uiRouter, programToProjectRelationDomain, tipSharedService);
 
         this.programToProjectRelationProjectCodeService = programToProjectRelationProjectCodeService;
         this.domain = programToProjectRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.programToProjectRelationProjectCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROGRAM_TO_PROJECT_RELATION_PROJECT_CODE_GRID_CONTAINER;
         this.programToProjectRelationProjectCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROGRAM_TO_PROJECT_RELATION_GRID_PROJECT_CODE_GENERIC_NAME;
@@ -95,7 +95,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
 
     ngAfterViewInit() {
         this.programToProjectRelationProjectCodeGridConfig = this.getListGridConfigs();
-        this.programToProjectRelationProjectCodeGridHelper = new GridHelper(this.dataService, this.programToProjectRelationProjectCodeGridContainer, 
+        this.programToProjectRelationProjectCodeGridHelper = new GridHelper(this.angularDataService, this.programToProjectRelationProjectCodeGridContainer, 
                 this.programToProjectRelationProjectCodeGridGenericName, this.dataGrid.getGridInstance());
         this.loadProgramToProjectData();
     }

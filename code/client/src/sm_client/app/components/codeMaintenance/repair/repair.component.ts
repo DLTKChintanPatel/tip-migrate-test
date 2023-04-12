@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {RepairService} from './repair.service';
@@ -18,7 +18,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
   })
 export class Repair extends BaseComponentController implements OnInit, OnDestroy{
     repairService: RepairService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -26,17 +26,17 @@ export class Repair extends BaseComponentController implements OnInit, OnDestroy
     statusFieldName: string;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(repairService: RepairService, dataService: DataService,
+    constructor(repairService: RepairService, angularDataService: AngularDataService,
         repairDomain: RepairDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("repair", dataService, uiRouter, repairDomain, tipSharedService);
+        super("repair", angularDataService, uiRouter, repairDomain, tipSharedService);
 
         this.domain = repairDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.repairService = repairService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
         this.statusFieldName = "status";
     }

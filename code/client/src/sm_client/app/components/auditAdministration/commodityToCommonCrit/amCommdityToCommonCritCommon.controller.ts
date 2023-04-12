@@ -11,7 +11,7 @@ export class AmCommodityToCommoncritCommonController extends BaseComponentContro
         commodityToCommonCritDomain: AmCommodityToCommonRealtionDomain,
         tipSharedService: TipSharedService
     ) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
         // this.domain = commodityToCommonCritDomain;
         this.uiRouter = tipSharedService.uiRouter;
     }

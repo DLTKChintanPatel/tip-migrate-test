@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ProcedureToCommonRelationFormViewService } from './procedureToCommonRelationFormView.service';
 import { ProcedureToCommonRelationDomain } from '../procedureToCommonRelation.domain';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
@@ -29,7 +29,7 @@ import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice
 })
 export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
     procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProcedureToCommonRelationDomain;
     newProcedureToCommonRelationRecord: any;
     readOnly: boolean;
@@ -81,7 +81,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     }
 
     ngAfterViewInit(): void {
-        this.procedureToCommCodeRelGridHelper = new GridHelper(this.dataService, this.procedureToCommonCodeRelGridContainer, 
+        this.procedureToCommCodeRelGridHelper = new GridHelper(this.angularDataService, this.procedureToCommonCodeRelGridContainer, 
                 this.procedureToCommonCodeRelGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }

@@ -25,13 +25,13 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riinventorymastermodal', { static: false }) riinventorymastermodal: ElementRef;
     constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService) {
-        super("RIInventoryMaster", tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super("RIInventoryMaster", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     
        
      
     }
     ngOnInit(): void {
-        this.riInventoryListGridContainer = this.enums.RI_INVENTORY_LIST_GRID_CONTAINER;
+        this.riInventoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_INVENTORY_LIST_GRID_CONTAINER;
     }
     ngOnDestroy(): void {
         super.onDestroy();

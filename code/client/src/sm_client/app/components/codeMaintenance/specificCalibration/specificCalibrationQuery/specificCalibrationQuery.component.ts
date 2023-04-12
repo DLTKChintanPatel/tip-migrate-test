@@ -44,8 +44,8 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         if (!lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477) && !lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType)) {
             this.domain.accessType = this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType;
         }
-        this.skillLevelMRUValues = this.dataService.getMRUList("skillLevelMRU");
-        this.defectLocationMRUValues = this.dataService.getMRUList("defectLocationMRU");
+        this.skillLevelMRUValues = this.angularDataService.getMRUList("skillLevelMRU");
+        this.defectLocationMRUValues = this.angularDataService.getMRUList("defectLocationMRU");
         this.domain.deleteDisable = true;
 
         if (this.domain.accessType != "E") {

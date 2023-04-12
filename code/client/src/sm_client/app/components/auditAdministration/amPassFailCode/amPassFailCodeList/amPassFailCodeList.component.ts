@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AmPassFailCodeListService } from './amPassFailCodeList.service';
 import {AmPassFailCodeDomain, AmPassFailCodeDomainEventTypes} from '../amPassFailCode.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { AmPfCodes } from '../../../../common/dataservice/domain/amPfCodes.model
 export class AmPassFailCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amPassFailCodeListService: AmPassFailCodeListService;
     domain: AmPassFailCodeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<AmPfCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(amPassFailCodeListService: AmPassFailCodeListService, dataService: DataService,
+    constructor(amPassFailCodeListService: AmPassFailCodeListService, angularDataService: AngularDataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amPassFailCodeList", dataService, uiRouter, amPassFailCodeDomain, tipSharedService);
+        super("amPassFailCodeList", angularDataService, uiRouter, amPassFailCodeDomain, tipSharedService);
 
         this.amPassFailCodeListService = amPassFailCodeListService;
 
@@ -39,9 +39,9 @@ export class AmPassFailCodeList extends BaseComponentController implements OnIni
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_PASS_FAIL_CODE_GRID_GENERIC_NAME;
 
         this.domain = amPassFailCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class AmPassFailCodeList extends BaseComponentController implements OnIni
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmPfCodes, AmPassFailCodeDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmPfCodes, AmPassFailCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.amPassFailCodeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

@@ -81,7 +81,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             if ( this.domain.currentRecord.personnelId && this.domain.currentRecord.personnelId.length > 0) {
                 if (this.domain.currentRecord.workCenter) {
-                    this.dataService.addMRUEntry('workCenterMRU', this.domain.currentRecord.workCenter);
+                    this.angularDataService.addMRUEntry('workCenterMRU', this.domain.currentRecord.workCenter);
                 }
                 this.saveData(this.domain.currentRecord);
                 this.domain.recordEdited = false;
