@@ -3,10 +3,9 @@
 import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty, isNullOrEmpty } from '../../../utils/objectUtils';
-import Enums from '../enums';
+import { Enums } from '../enums-angular';
 import { INFO_DRILLDOWN_TYPE } from "../enums-angular";
 import { InfoDrilldownRequestDTO } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { KeyValueDTO } from '../../../common/dataservice/dto/keyValueDTO.model';
@@ -22,7 +21,6 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
 	@Input() ignoreDrag: boolean = false;
 	@Input() ignoreResize: boolean = false;
 	@ViewChild('infoDrilldownModal', { static: false }) infoDrilldownModal: ElementRef;
-    dataService: DataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
@@ -30,11 +28,11 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
     formCaption: string;
     warningMessage: string;
 
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-		this.dataService = dataService;
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+		this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = dataService.getUser().getUserData();
+        this.userData = angularDataService.getUser().getUserData();
     }
 
 	ngAfterViewInit(): void {

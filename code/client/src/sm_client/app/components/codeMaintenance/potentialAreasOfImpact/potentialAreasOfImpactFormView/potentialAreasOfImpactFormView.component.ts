@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { PotentialAreasOfImpactFormViewService } from './potentialAreasOfImpactFormView.service';
 import { PotentialAreasOfImpactDomain } from '../potentialAreasOfImpact.domain';
@@ -19,7 +19,7 @@ import { PotentialAreasOfImpactSaveUpdateRequestDTO } from "../../../../common/d
 })
 export class PotentialAreasOfImpactFormView extends BaseComponentController implements OnInit, OnDestroy {
     potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PotentialAreasOfImpactDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -30,14 +30,14 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService, dataService: DataService,
+    constructor(potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService, angularDataService: AngularDataService,
         potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("potentialAreasOfImpactFormView", dataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
+        super("potentialAreasOfImpactFormView", angularDataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
 
         this.potentialAreasOfImpactFormViewService = potentialAreasOfImpactFormViewService;
         this.domain = potentialAreasOfImpactDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

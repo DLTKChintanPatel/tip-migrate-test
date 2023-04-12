@@ -5,18 +5,16 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ValueChangedEvent } from "devextreme/ui/filter_builder";
 import lodash from "lodash";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import DataService from "../../common/dataservice/dataService";
 import { ChType } from "../../common/dataservice/domain/ChType.model";
 import { GSubscriptionIdent } from "../../common/dataservice/domain/gSubscriptionIdent.model";
 import { ChProcessReportRequestDTO } from "../../common/dataservice/dto/chProcessReportRequestDTO.model";
 import { ChSubscriptionInfoDTO } from "../../common/dataservice/dto/chSubscriptionInfoDTO.model";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { StateInfoService } from "../../common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
-import { runClockOn } from "../common/sfeClock/sfeClock.controller";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
-import { showFirstPane, hideFirstPane } from "../splitter/splitter";
+// import { showFirstPane, hideFirstPane } from "../splitter/splitter";
 import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -53,6 +51,7 @@ import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.dom
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { StandardTextFindFormComponent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
+import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
 
 @Component({
     selector: 'complainthandling',
@@ -60,7 +59,6 @@ import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/link
 })
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    dataService: DataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
@@ -155,12 +153,12 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.domain.standardTextFindFormComponent.componentSetter(element);
     }
 
+    @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
     constructor(public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
         public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
 
         super("complainthandling", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
         this.angularDataService = tipSharedService.angularDataService;
-        this.dataService = tipSharedService.dataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.stateInfoService = tipSharedService.stateInfoService;
         this.domain.thisContext = this;
@@ -216,14 +214,15 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     ngAfterViewInit(): void {
         this.initializeGridHelpers();
         this.setEditorConfigReverseComm();
+        this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
     }
 
     initializeGridHelpers(): void {
-        this.chTypeListGridHelper = new GridHelper(this.dataService, this.chTypeListGridContainer, this.chTypeListGenericName, 
+        this.chTypeListGridHelper = new GridHelper(this.angularDataService, this.chTypeListGridContainer, this.chTypeListGenericName, 
             this.chTypeDataGrid.getGridInstance());
-        this.chSubscriptionGridHelper = new GridHelper(this.dataService, this.chSubscriptionGridContainer, this.chSubscriptionGridGenericName, 
+        this.chSubscriptionGridHelper = new GridHelper(this.angularDataService, this.chSubscriptionGridContainer, this.chSubscriptionGridGenericName, 
             this.chSubscriptionDataGrid.getGridInstance());
-        this.chKeyDataGridHelper = new GridHelper(this.dataService, this.keyDataGridContainer, this.keyDataGridGenericName, 
+        this.chKeyDataGridHelper = new GridHelper(this.angularDataService, this.keyDataGridContainer, this.keyDataGridGenericName, 
             this.chKeyDataGrid.getGridInstance());
     }
 
@@ -284,7 +283,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     //             "securityGroups": this.userData.securityGroups,
     //             "isChViewOnly":   row.isChViewOnly
     //         };
-    //         return this.dataService.getChRecord(request);
+    //         return this.angularDataService.getChRecord(request);
     //     }
     // }
 
@@ -499,7 +498,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     // }
 
     // constructDownloadForm() {
-    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
+    //     this.API_BASE_URL = this.angularDataService.API_BASE_URL;
     //     var url = this.API_BASE_URL + 'ch/getReport';
     //     var form = document.createElement("form");
     //     form.method = "POST";
@@ -950,14 +949,14 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             angular.element("#shopFloorUiTop").show();
             angular.element('#pageContent').removeClass("no-margin");
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfecomplainthandling")) {
-                showFirstPane("ShopFloorSplitter");
+                // showFirstPane("ShopFloorSplitter"); // need to work
             }
         } else {
             angular.element("#stickySidebar").hide();
             angular.element("#shopFloorUiTop").hide();
             angular.element('#pageContent').addClass("no-margin");
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfecomplainthandling")) {
-                hideFirstPane("ShopFloorSplitter");
+                // hideFirstPane("ShopFloorSplitter");
             }
         }
     }
@@ -982,7 +981,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     checkClockOn(): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
-            runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+            this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
                 $log.info("checkClockOn: ", result.clockedOn);
                 if (result.clockedOn) {
                     this.getClockState();

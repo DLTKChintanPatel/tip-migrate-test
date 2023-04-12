@@ -2,14 +2,13 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
-
 import {UIRouter} from '@uirouter/angular';
 import {TmReportsDomain} from './tmReports.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { TmReportsService } from './tmReports.service';
 import { TmReportsCommonController } from './tmReportsCommon.controller';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 
 @Component({
@@ -18,21 +17,21 @@ import { TmReportsCommonController } from './tmReportsCommon.controller';
   })
 export class TmReports extends TmReportsCommonController implements OnInit, OnDestroy{
     tmReportsService: any;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TmReportsDomain;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(tmReportsService: TmReportsService, dataService: DataService,
+    constructor(tmReportsService: TmReportsService,
         tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('tmReports',tmReportsService, dataService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
+        super('tmReports',tmReportsService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
 
         this.domain = tmReportsDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

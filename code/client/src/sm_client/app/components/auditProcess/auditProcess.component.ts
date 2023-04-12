@@ -13,7 +13,7 @@ import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.
 import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipDownloadFileComponent } from './../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipEmailReportComponent } from './../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { AuditListResponseDTO } from '../../common/dataservice/dto/auditListResponseDTO.model';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { AmType } from '../../common/dataservice/domain/amType.model';
@@ -51,15 +51,15 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             public tipSharedService: TipSharedService) {
         super('auditProcess', auditProcessService, domain, tipSharedService, notificationService);
         this.amTypeListGridContainer = 'amTypeListGridContainer';
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
 
         if (!this.vari) {
             this.initLanguage();
         }
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.domain.isAuditReadOnly = true;

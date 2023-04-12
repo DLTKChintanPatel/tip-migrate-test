@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ChangeClassificationQueryService } from './changeClassificationQuery.service';
 import {ChangeClassificationDomain} from '../changeClassification.domain';
@@ -19,7 +19,7 @@ import {ChangeClassificationListRequestDTO} from "../../../../common/dataservice
   })
 export class ChangeClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     changeClassificationQueryService: ChangeClassificationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -28,16 +28,16 @@ export class ChangeClassificationQuery extends BaseComponentController implement
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(changeClassificationQueryService: ChangeClassificationQueryService, dataService: DataService, 
+    constructor(changeClassificationQueryService: ChangeClassificationQueryService, angularDataService: AngularDataService, 
         changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeClassificationQuery", dataService, uiRouter, changeClassificationDomain, tipSharedService);
+        super("changeClassificationQuery", angularDataService, uiRouter, changeClassificationDomain, tipSharedService);
         
         this.changeClassificationQueryService = changeClassificationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = changeClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

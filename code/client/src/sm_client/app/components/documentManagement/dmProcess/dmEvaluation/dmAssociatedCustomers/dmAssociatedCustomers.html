@@ -30,7 +30,7 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid-angular #dmAssociatedCustomerGrid 
+            <tip-grid #dmAssociatedCustomerGrid 
                 [gridContainer]="gridContainer" 
                 [gridConfig]="gridConfig"
                 [results]="gridData" 
@@ -39,7 +39,7 @@
                     {templateName: 'customerViewTemplate', template: customerViewTemplate},
                     {templateName: 'customerEditTemplate', template: customerEditTemplate},
                 ]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>

@@ -5,7 +5,7 @@ import { GtIntervalResultRequestDTO } from "src/sm_client/app/common/dataservice
 import { SaveGtIntervalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveGtIntervalResultRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { MessageDialogBoxAngularService } from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import $log from 'hlog';
@@ -39,12 +39,12 @@ export class MaintenanceDetailsComponent implements OnInit {
     curInterval: number;
     fromPreventiveMaintenance: any;
     angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     maintenanceDetailsLowerGridData: GtIntervalResult[];
 
     constructor( tipSharedService: TipSharedService) {
         this.angularDataService = tipSharedService.angularDataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService
     }
 
     ngOnInit(): void {

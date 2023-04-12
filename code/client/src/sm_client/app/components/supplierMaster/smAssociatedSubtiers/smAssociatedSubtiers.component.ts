@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -135,7 +135,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     }
 
     ngAfterViewInit(): void {
-        this.smAssociatedSubtiersGridHelper = new GridHelper(this.dataService, this.smAssociatedSubtiersGridContainer, this.smAssociatedSubtiersGenericName, this.smAssociatedSubtiersGrid.getGridInstance());
+        this.smAssociatedSubtiersGridHelper = new GridHelper(this.angularDataService, this.smAssociatedSubtiersGridContainer, this.smAssociatedSubtiersGenericName, this.smAssociatedSubtiersGrid.getGridInstance());
         this.smAssociatedSubtiersGridConfig = this.getListGridConfig();
     }
 

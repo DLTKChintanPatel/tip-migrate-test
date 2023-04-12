@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ChPersonOrApprovalGroupService} from './chPersonOrApprovalGroup.service';
@@ -21,8 +21,8 @@ export class ChPersonOrApprovalGroup extends BaseComponentController implements 
     domain: ChPersonOrApprovalGroupDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(dataService: DataService, chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chPersonOrApprovalGroup", dataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
+    constructor(angularDataService: AngularDataService, chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("chPersonOrApprovalGroup", angularDataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
 
         this.domain = chPersonOrApprovalGroupDomain;
     }

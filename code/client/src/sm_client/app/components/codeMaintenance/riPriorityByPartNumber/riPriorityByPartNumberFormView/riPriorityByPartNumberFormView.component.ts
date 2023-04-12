@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiPriorityByPartNumberFormViewService } from './riPriorityByPartNumberFormView.service';
 import { RiPriorityByPartNumberDomain } from '../riPriorityByPartNumber.domain';
@@ -23,7 +23,7 @@ import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto
 })
 export class RiPriorityByPartNumberFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiPriorityByPartNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -38,17 +38,17 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
 
 
-    constructor(riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService, dataService: DataService,
+    constructor(riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService, angularDataService: AngularDataService,
         riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPartNumberFormView", dataService, uiRouter, riPriorityByPartNumberDomain, tipSharedService);
+        super("riPriorityByPartNumberFormView", angularDataService, uiRouter, riPriorityByPartNumberDomain, tipSharedService);
 
         this.riPriorityByPartNumberFormViewService = riPriorityByPartNumberFormViewService;
         this.domain = riPriorityByPartNumberDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
-        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
+        this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');
         this.priorityComboList = ['','0','1','2','3','4','5','6','7','8','9'];
     }
 
@@ -71,7 +71,7 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
 
     updateMRUs () {
         if (this.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
     }
 

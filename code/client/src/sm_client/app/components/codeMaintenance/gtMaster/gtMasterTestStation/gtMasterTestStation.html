@@ -29,7 +29,7 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid-angular
+            <tip-grid
                 [gridContainer]="gridTestStationListContainer" 
                 [gridConfig]="testStationListConfig" 
                 [results]="gtMasterTestStationListGridData"
@@ -40,7 +40,7 @@
                     {templateName: 'subToolNumViewTemplate', template: subToolNumViewTemplate},
                     {templateName: 'subToolNumEditTemplate', template: subToolNumEditTemplate},
                 ]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -95,14 +95,14 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-lg-12 col-sm-12">
-                        <tip-grid-angular
+                        <tip-grid
                             [gridContainer]="testStationAuditTrailGridContainer" 
                             [gridConfig]="testStationAuditTrailGridConfig" 
                             [results]="testStationAuditTrailData"
                             [stateGenericName]="testStationAuditTrailGenericName"
                             [gridHelper]="testStationAuditTrailGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

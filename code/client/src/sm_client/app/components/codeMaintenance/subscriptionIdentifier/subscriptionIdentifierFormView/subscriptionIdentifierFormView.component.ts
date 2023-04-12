@@ -4,7 +4,7 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -19,7 +19,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
   })
 export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: SubscriptionIdentifierDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -29,11 +29,11 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
     readOnly: boolean;
     tipDefault: boolean;
 
-    constructor(subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService, dataService: DataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
+    constructor(subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('subscriptionIdentifierFormView', dataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
+        super('subscriptionIdentifierFormView', angularDataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
         this.subscriptionIdentifierFormViewService = subscriptionIdentifierFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = subscriptionIdentifierDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

@@ -6,7 +6,7 @@ import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterStockRoomLocationService } from "./gtMasterStockRoomLocation.service";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GridComponent, getAllSortOptions } from '../../../tipBasicComponents/grid/grid.component';
@@ -79,8 +79,8 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.gridCanEdit = !this.domain.viewOnly;
         this.gridSettings = {};
         this.originalGridData = [];
-        this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
@@ -103,7 +103,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     }
     
     ngAfterViewInit(): void {
-        this.assetToStockRoomLocationGridHelper = new GridHelper(this.tipSharedService.dataService, this.assetToStockRoomLocationGridContainer, 
+        this.assetToStockRoomLocationGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.assetToStockRoomLocationGridContainer, 
             this.assetToStockRoomLocationGridGenericName, this.assetToStockRoomLocationGridComponent.getGridInstance());
         this.assetToStockRoomLocationGridConfig = this.getAssetToStockRoomLocationGridConfig();
     }

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {ExportClassificationDomain} from "../exportClassification.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -18,19 +18,19 @@ import {AcExportClassificationRequestDTO} from "../../../../common/dataservice/d
 
 export class ExportClassificationQuery extends ExportClassificationCommonController implements OnInit, OnDestroy{
     exportClassificationQueryService: ExportClassificationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(exportClassificationQueryService: ExportClassificationQueryService, dataService: DataService, uiRouter : UIRouter,
+    constructor(exportClassificationQueryService: ExportClassificationQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationQuery", dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+        super("exportClassificationQuery", angularDataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
         this.exportClassificationQueryService = exportClassificationQueryService;
         this.domain = exportClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject
     }
 
     ngOnInit(): void {

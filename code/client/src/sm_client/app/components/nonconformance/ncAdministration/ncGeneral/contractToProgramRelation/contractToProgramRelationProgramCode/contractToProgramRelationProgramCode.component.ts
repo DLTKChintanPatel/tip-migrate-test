@@ -7,7 +7,7 @@ import { ContractToProgramRelationDomain } from '../contractToProgramRelation.do
 import $log from 'hlog';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils'; 
 import { ContractProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/contractProgramRelDTO.model';
 import { ContractToProgramRelationCommonController } from '../contractToProgramRelationCommon.controller';
@@ -32,7 +32,7 @@ interface ProgramCodeToSave extends GProgramCode {
 })
 export class ContractToProgramRelationProgramCode extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
     contractToProgramRelationProgramCodeService: ContractToProgramRelationProgramCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ContractToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -60,14 +60,14 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
     
 
-    constructor(contractToProgramRelationProgramCodeService: ContractToProgramRelationProgramCodeService, dataService: DataService,
+    constructor(contractToProgramRelationProgramCodeService: ContractToProgramRelationProgramCodeService, angularDataService: AngularDataService,
         contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
-        super("contractToProgramRelationProgramCode", contractToProgramRelationService, dataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
+        super("contractToProgramRelationProgramCode", contractToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
 
         this.contractToProgramRelationProgramCodeService = contractToProgramRelationProgramCodeService;
         this.domain = contractToProgramRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
         this.contractToProgramRelGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_PROGRAM_RELATION_GRID_CONTAINER;
@@ -83,7 +83,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
     }
 
     ngAfterViewInit() {
-        this.contractToProgramRelGridHelper = new GridHelper(this.dataService, this.contractToProgramRelGridContainer, 
+        this.contractToProgramRelGridHelper = new GridHelper(this.angularDataService, this.contractToProgramRelGridContainer, 
                 this.contractToProgramRelGridGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }

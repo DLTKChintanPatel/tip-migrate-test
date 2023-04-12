@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { SourceCodeQueryService } from './sourceCodeQuery.service';
 import {SourceCodeDomain} from '../sourceCode.domain';
@@ -19,7 +19,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
   })
 export class SourceCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     sourceCodeQueryService: SourceCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: SourceCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -28,16 +28,16 @@ export class SourceCodeQuery extends BaseComponentController implements OnInit, 
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(sourceCodeQueryService: SourceCodeQueryService, dataService: DataService, 
+    constructor(sourceCodeQueryService: SourceCodeQueryService, angularDataService: AngularDataService, 
         sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sourceCodeQuery", dataService, uiRouter, sourceCodeDomain, tipSharedService);
+        super("sourceCodeQuery", angularDataService, uiRouter, sourceCodeDomain, tipSharedService);
         
         this.sourceCodeQueryService = sourceCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = sourceCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

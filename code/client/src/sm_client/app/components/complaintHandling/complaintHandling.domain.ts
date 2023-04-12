@@ -24,6 +24,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../common/findFo
 import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { ShopFloorWorkOrderItem, ShopFloorOperationInfo } from "../shopFloorExecution/shopFloorExecution.types";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution/shopFloorExecution.domain";
+import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
 
 export type ChDomaintEvents = "CH_RECORD_CHANGED" 
     | "CH_RECORD_SAVE" 
@@ -115,6 +116,7 @@ export class ComplaintHandlingDomain extends EventQueueService<ChDomaintEvents, 
     caPwadmin: CaPwadmin;
     ncPwadmin: NcPwadmin;
     causeCorrectiveActions: ChCca[];
+    tipSfeClockComponent: TipSfeClockComponent;
     headerInfo: {
         revision?: number;
         chStatus?: string;

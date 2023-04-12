@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { ProgramToPlanApprovalRelationDomain } from "./programToPlanApprovalRelation.domain";
@@ -10,18 +10,17 @@ import { ProgramToPlanApprovalRelationDomain } from "./programToPlanApprovalRela
     templateUrl: './programToPlanApprovalRelation.html'
   })
 export class ProgramToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
-    dataService: DataService;
     vari: any[];
     domain: ProgramToPlanApprovalRelationDomain;
 
-    constructor(dataService: DataService, programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain,
+    constructor(programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("programToPlanApprovalRelation", dataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        super("programToPlanApprovalRelation", tipSharedService.angularDataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
 
         this.domain = programToPlanApprovalRelationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

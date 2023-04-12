@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { IntervalTypeFormViewService } from './intervalTypeFormView.service';
 import { IntervalTypeDomain } from '../intervalType.domain';
@@ -18,7 +18,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 })
 export class IntervalTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     intervalTypeFormViewService: IntervalTypeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: IntervalTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -29,14 +29,14 @@ export class IntervalTypeFormView extends BaseComponentController implements OnI
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(intervalTypeFormViewService: IntervalTypeFormViewService, dataService: DataService,
+    constructor(intervalTypeFormViewService: IntervalTypeFormViewService, angularDataService: AngularDataService,
         intervalTypeDomain: IntervalTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("intervalTypeFormView", dataService, uiRouter, intervalTypeDomain, tipSharedService);
+        super("intervalTypeFormView", angularDataService, uiRouter, intervalTypeDomain, tipSharedService);
 
         this.intervalTypeFormViewService = intervalTypeFormViewService;
         this.domain = intervalTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { SpecificCriteriaQueryService } from './specificCriteriaQuery.service';
 import {SpecificCriteriaDomain} from '../specificCriteria.domain';
@@ -28,7 +28,7 @@ import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservi
 	templateUrl: './specificCriteriaQuery.html'
   })
 export class SpecificCriteriaQuery extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: SpecificCriteriaDomain;
     specificCriteriaQueryService: SpecificCriteriaQueryService;
@@ -72,12 +72,12 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         super("specificCriteriaQuery", specificCriteriaDomain, tipSharedService, specificCriteriaQueryService);
         this.specificCriteriaQueryService = specificCriteriaQueryService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = specificCriteriaDomain;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
-        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.domain.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.vari = this.angularDataService.languageObject;
+        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.critStatusArray = [ '', 'A', 'W', 'N' ];
         this.accountabilityArray = [ "", "C", "P", "F", "A" ];
     }
@@ -92,10 +92,10 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
 
     queryData(){
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.customer) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
         }
         let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDataCopy);

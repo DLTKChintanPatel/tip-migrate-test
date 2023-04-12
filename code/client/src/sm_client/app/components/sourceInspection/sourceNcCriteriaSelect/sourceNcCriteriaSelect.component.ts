@@ -16,6 +16,8 @@ import { NcCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservic
 import { Ncline } from "src/sm_client/app/common/dataservice/domain/ncline.model";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
 import { DefectDTO } from "src/sm_client/app/common/dataservice/dto/defectDTO.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 
 @Component({
@@ -57,10 +59,10 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     @ViewChild('ncTypeList') ncTypeListGridComponent: GridComponent;
    
 
-    constructor(public sourceNcCriteriaSelectService: SourceNcCriteriaSelectService, domain: SourceInspectionDomain,
+    constructor(public sourceNcCriteriaSelectService: SourceNcCriteriaSelectService, domain: SourceInspectionDomain, angularDataService: AngularDataService,
          tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
         super("sourceNcCriteriaSelect", sourceInspectionService, domain, tipSharedService);
-
+        this.angularDataService = angularDataService;
     }
 
 
@@ -98,7 +100,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         this.selectedCriteria = [];
         this.hasSelected = false;
         this.sourceNcgridCanEdit = true;
-        this.sourceNCGenericName = this.enums.SOURCE_NC_GENERIC_NAME;
+        this.sourceNCGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_NC_GENERIC_NAME;
         this.isSerialized = this.siRecordData.isSerialized; //view is not shown if isSerialized is false.
 
         this.gridConfiguration = this.getGridConfiguration();
@@ -107,8 +109,8 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.gridConfiguration = this.getGridConfiguration();
         } else {
            
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.gridConfiguration = this.getGridConfiguration();
             });
         }
@@ -320,7 +322,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.sourceNcCriteriaSelectService.getIPInstructionsTextList(insturctionsListRequest).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                     .then(() => {
                         this.clickHideWarning();
                     });
@@ -340,7 +342,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
             this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;
             this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
-            this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
+            this.angularDataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
         }
         let serials = [];
         this.selectedCriteria.forEach(row =>{
@@ -451,7 +453,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         };
         
         if (this.processMode == "update") {
-        //   super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.siRecordData.businessUnit, this.dataService.getUser().getLoginId(), this.siRecordData.ipsn, this.entryStateParams);  // During migration we did not find this method.
+        //   super.updateNC(defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.siRecordData.businessUnit, this.angularDataService.getUser().getLoginId(), this.siRecordData.ipsn, this.entryStateParams);  // During migration we did not find this method.
         } else {
             this.createNc();
            
@@ -634,7 +636,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                     if(!this.warningMessage) {
                         this.warningMessage = "";
                     }
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let reqParams = {
                         "ncnumber":       data.nonconformance.ncnumber,
@@ -649,9 +651,9 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                         .subscribe(ncData => {
                             if (ncData.message) {
                                 this.warningMessage = ncData.message;
-                                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
-                                this.dataService.setNcData(ncData);
+                                this.sourceNcCriteriaSelectService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
                                 this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncdiscrepancy');
                             }

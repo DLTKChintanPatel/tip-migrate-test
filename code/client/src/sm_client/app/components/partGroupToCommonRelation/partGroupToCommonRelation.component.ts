@@ -2,7 +2,7 @@
 
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {UIRouter} from '@uirouter/angular';
 import {PartGroupToCommonRelationService} from './partGroupToCommonRelation.service';
@@ -22,24 +22,24 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '.
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
 
     partGroupToCommonRelationService: PartGroupToCommonRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: PartGroupToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(partGroupToCommonRelationService: PartGroupToCommonRelationService, dataService: DataService,
+    constructor(partGroupToCommonRelationService: PartGroupToCommonRelationService, angularDataService: AngularDataService,
         partGroupToCommonRelationDomain: PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonRelation", dataService, uiRouter, partGroupToCommonRelationDomain, tipSharedService);
+        super("partGroupToCommonRelation", angularDataService, uiRouter, partGroupToCommonRelationDomain, tipSharedService);
 
         this.domain = partGroupToCommonRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.partGroupToCommonRelationService = partGroupToCommonRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

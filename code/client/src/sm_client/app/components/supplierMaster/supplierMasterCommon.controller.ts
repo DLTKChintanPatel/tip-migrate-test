@@ -1,8 +1,8 @@
 import lodash from "lodash";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
-import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "./supplierMasterNew.domain";
 import $log from 'hlog';
@@ -40,7 +40,7 @@ export interface SrCategoryList extends SrCategoryDTO {
 }
 
 export class SupplierMasterCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     currentSupplier: SupplierListResultDTOExt;
     activateBySiteCode: boolean;
     siteCodes: string[];
@@ -60,10 +60,10 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public supplierMasterService: SupplierMasterService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.dataService = tipSharedService.dataService;
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.angularDataService = tipSharedService.angularDataService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
         this.buildAccessMap();
         this.angularDataService = tipSharedService.angularDataService;
@@ -757,7 +757,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
     getSRCategoryList(): Promise<SrCategoryListResponseDTO> {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let request = {
             "businessUnit": userData.businessUnit,
             "loginId":      this.userData.loginId

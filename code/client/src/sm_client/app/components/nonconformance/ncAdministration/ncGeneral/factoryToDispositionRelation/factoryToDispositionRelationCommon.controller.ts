@@ -14,7 +14,7 @@ export class FactoryToDispositionRelationCommonController extends BaseComponentC
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, factoryToDispositionRelationDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, factoryToDispositionRelationDomain, tipSharedService);
         this.domain = factoryToDispositionRelationDomain;
         this.factoryToDispositionRelationService = factoryToDispositionRelationService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

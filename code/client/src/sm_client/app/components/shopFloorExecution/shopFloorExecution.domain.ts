@@ -23,12 +23,12 @@ import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumbe
 import { OperationFindFormComponent } from "../common/findFormAngular/operationFindForm/operationFindForm.component";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InventoryItemNumberFindFormComponent } from "../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component";
-import { MaterialExpirationWarningMessagesComponent } from "../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component";
+import { MaterialExpirationWarningMessagesComponent } from "../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component";
 import { AssetNumberFindFormComponent } from "../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
-import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
 import { GSerialAssign } from "../../common/dataservice/domain/gSerialAssign.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
@@ -60,6 +60,7 @@ import { SnSetupDTO } from "../../common/dataservice/dto/snSetupDTO.model";
 import { SfePwadmin } from "../../common/dataservice/domain/sfePwadmin.model";
 import { ImSetup } from "../../common/dataservice/domain/imSetup.model";
 import { SpecInstComponent } from "../tipCommonComponents/specInstComponent/specInstComponent.component";
+import { TipSfeMultiOpClockComponent } from "../common/tipSfeMultiOpClock/tipSfeMultiOpClock.component";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
@@ -94,7 +95,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     allowAlternateGrpInTheList: boolean;
     currentOperationInfo: ShopFloorOperationInfo;
     selectedWorkOrderData: ShopFloorWorkOrderItem;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     currentTestInspection: any;
     failedOpSerialNumbers: any;
     openNcSerialNumbers: any;
@@ -406,6 +407,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     customDataCalcDataGridsOnInstruction: GridComponent[];
     sfeTimeLapseInfoDataGridsOnInstruction: GridComponent[];
     specInstDispalyComponentForGroup: SpecInstComponent;
+    tipSfeMultiOpClockComponent: TipSfeMultiOpClockComponent;
 
     constructor() {
         super();

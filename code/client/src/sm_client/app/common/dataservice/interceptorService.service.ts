@@ -17,7 +17,9 @@ export class InterceptorService implements HttpInterceptor {
         "/sm/login",
         "/api/",
         "template/modal/backdrop.html",
-        "template/modal/window.html"
+        "template/modal/window.html",
+        "/",
+        "getCurrentDBDate"
     ];
 
     //np: reference taken from https://www.c-sharpcorner.com/blogs/encrypt-encrypt-payload-using-angular-11-and-asp-net-core
@@ -31,16 +33,16 @@ export class InterceptorService implements HttpInterceptor {
         let excludedURL = this.ExcludeURLList.filter(element => {
             return request.url.includes(element);
         });
-
+        excludedURL = ["a"];
        const modifiedHeader = this.getUpdatedHeaders(request.headers);
        const modifiedReq = this.getUpdatedBodyAndHeader(request, modifiedHeader, excludedURL);
 
         return next.handle(modifiedReq).pipe(
             map(res => {
-                if((res instanceof HttpResponse)
-                    && this.canBeDecrypted(request, excludedURL)){
-                    res = res.clone({body : this.responseSanityCheck(res)? JSON.parse(this.encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), res.body.Response.response)) : res.body})
-                }
+                // if((res instanceof HttpResponse) 
+                //     && this.canBeDecrypted(request, excludedURL)){
+                //     res = res.clone({body : this.responseSanityCheck(res)? JSON.parse(this.encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), res.body.Response.response)) : res.body})
+                // }
                 console.log("Passed through the interceptor in response");
                 return res
             }),
@@ -93,11 +95,11 @@ export class InterceptorService implements HttpInterceptor {
 
 
 
-        if (!(excludedURL && excludedURL.length > 0)) {
-                    if (body && body.length > 0) {
-                       body = this.encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"),body);
-                    }
-            }
+        // if (!(excludedURL && excludedURL.length > 0)) {
+        //             if (body && body.length > 0) {
+        //                body = this.encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"),body);
+        //             }
+        //     }
            const modifiedReqTemp =  request.clone({
                     headers: tempHeaders,
                     withCredentials: true,

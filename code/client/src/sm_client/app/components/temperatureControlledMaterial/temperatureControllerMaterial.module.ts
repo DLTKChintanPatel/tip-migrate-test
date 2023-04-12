@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { TcmNotificationTemplateModule } from '../temperatureControlledMaterial/tcmNotificationTemplate/tcmNotificationTemplate.module'
-import { ViewTransactionsModule } from "./viewTransactionsAngular/viewTransactions.module";
-import { TcmTransactionOutModule } from "./tcmTransactionOutAngular/tcmTransactionOut.module";
+import { ViewTransactionsModule } from "./viewTransactions/viewTransactions.module";
+import { TcmTransactionOutModule } from "./tcmTransactionOut/tcmTransactionOut.module";
 import { ViewAllocationsModule } from "./viewAllocations/viewAllocations.module";
 import { ImSetupModule } from "./imSetup/imSetup.module";
 import { InventoryMasterModule } from "./inventoryMaster/inventoryMaster.module";

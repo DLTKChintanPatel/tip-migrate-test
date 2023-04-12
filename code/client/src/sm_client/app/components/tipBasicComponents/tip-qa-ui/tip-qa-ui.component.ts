@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, Input, ViewChild} from '@angular/core';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 import { DxDataGridComponent } from 'devextreme-angular';
@@ -29,9 +29,9 @@ export class TipQaUiComponent implements AfterViewInit {
 
     tipSharedService: TipSharedService;
     
-    constructor(dataService: DataService, tipSharedService :TipSharedService) {
+    constructor(angularDataService: AngularDataService, tipSharedService :TipSharedService) {
         this.name = 'tipQaUi';
-        this.vari = dataService.returnLanguage();
+        this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
     }
 

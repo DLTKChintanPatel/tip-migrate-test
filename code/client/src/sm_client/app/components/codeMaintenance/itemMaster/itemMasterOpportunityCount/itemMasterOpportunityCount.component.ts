@@ -15,7 +15,7 @@ import {
     OperationFindFormComponent
 } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
 import {LoginIdFindFormComponent} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     GetPnToOpeationRelListRequestDTO
 } from "../../../../common/dataservice/dto/getPnToOpeationRelListRequestDTO.model";
@@ -35,7 +35,7 @@ import {ValueChangedEvent} from "devextreme/ui/text_box";
 })
 export class ItemMasterOpportunityCount extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     itemMasterOpportunityCountService: ItemMasterOpportunityCountService;
 
     opportunityCountListGridContainer: string;
@@ -88,7 +88,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         super("itemMasterOpportunityCount", itemMasterDomain, tipSharedService);
         this.itemMasterOpportunityCountService = itemMasterOpportunityCountService;
         this.domain = itemMasterDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -126,7 +126,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.opportunityCountListGridContainer, this.opportunityCountListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.opportunityCountListGridContainer, this.opportunityCountListGenericName, this.dataGrid.getGridInstance());
         this.opportunityCountListGridConfig = this.listGetGridConfig();
     }
 
@@ -505,7 +505,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

@@ -2,17 +2,16 @@
 'use strict';
 'use strict';
 import $log from 'hlog';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {WorkShiftDomain} from "../workShift.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {WorkShiftListService} from "./workShiftList.service";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
@@ -24,7 +23,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 
 export class WorkShiftList extends WorkShiftCommonController implements OnInit, OnDestroy, AfterViewInit {
     workShiftListService: WorkShiftListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
 	domain: WorkShiftDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -37,9 +36,9 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
     workShiftGridHelper: GridHelper;
     workShiftGridDataSource: TipGridDataSource<any>;
 
-    constructor(workShiftListService : WorkShiftListService, dataService: DataService, uiRouter : UIRouter,
+    constructor(workShiftListService : WorkShiftListService, angularDataService: AngularDataService, uiRouter : UIRouter,
             tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workShiftList", dataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
+        super("workShiftList", angularDataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftListService = workShiftListService;
         this.domain = workShiftDomain;
 
@@ -67,7 +66,7 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.workShiftGridHelper = new GridHelper(this.dataService, this.workShiftGridContainer, this.workShiftGenericName, this.dataGrid.getGridInstance());
+        this.workShiftGridHelper = new GridHelper(this.angularDataService, this.workShiftGridContainer, this.workShiftGenericName, this.dataGrid.getGridInstance());
         this.workShiftGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

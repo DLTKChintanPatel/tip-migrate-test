@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import lodash from 'lodash';
 import { PositionConfig } from 'devextreme/animation/position';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentSettings } from '../tip-attachment-bar.component';
 import { TipAttachmentBarService } from '../tip-attachment-bar.service';
 import { TipAttachmentBarFileInsertComponent } from './tip-attachment-bar-file-insert/tip-attachment-bar-file-insert.component';
@@ -36,15 +36,15 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>();
   @Output() deleteAttachment = new EventEmitter<ExtendedTipAttachment>();
 
-  constructor(dataService: DataService, private attachmentService: TipAttachmentBarService) {
+  constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService) {
     this.maintenanceType = "";
     this.popOverPosition = {
       my: 'left top',
       at: 'left bottom',
       collision: 'fit flip'
     }
-    if (dataService.getUser()) {
-      this.userData = dataService.getUser().getUserData();
+    if (angularDataService.getUser()) {
+      this.userData = angularDataService.getUser().getUserData();
       this.businessUnitObj = this.userData.businessUnitObj;
     }
   }

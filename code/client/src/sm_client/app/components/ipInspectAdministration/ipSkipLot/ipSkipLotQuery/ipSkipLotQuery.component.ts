@@ -47,7 +47,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         this.domain = ipSkipLotDomain;
         this.ipSkipLotQueryService = ipSkipLotQueryService;
         this.angularDataService = tipSharedService.angularDataService;
-        this.partNumberMRUValues = tipSharedService.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = tipSharedService.angularDataService.getMRUList("partNumberMRU");
     }
 
     ngOnInit(): void {
@@ -87,7 +87,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         });
 
         if (params.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', params.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', params.partNumber);
         }
 
         this.ipSkipLotQueryService.getIpSkipLotList(params)

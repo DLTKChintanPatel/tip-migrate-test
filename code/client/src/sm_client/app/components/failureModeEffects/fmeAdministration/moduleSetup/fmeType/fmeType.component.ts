@@ -86,7 +86,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
     }
 
     openDeleteConfirmModal() {
-        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("DELETE_TYPE_WITH_RELATIONS_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DELETE_TYPE_WITH_RELATIONS_CONFIRM"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();
             }
@@ -102,13 +102,13 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         this.fmeTypeService.deleteFmeType(params).subscribe(data => {
             if (data.message) {
                 if (data.message == 'NON_CLS_NON_VD_FME_RECORDS_BELONG_TO_FME_TYPE') {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('NON_CLS_NON_VD_FME_RECORDS_BELONG_TO_FME_TYPE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('NON_CLS_NON_VD_FME_RECORDS_BELONG_TO_FME_TYPE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                         if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.deleteSelectedRecord(true);
                         }
                     });
                 } else {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.removeFromGrid();
@@ -147,7 +147,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         };
         return firstValueFrom(this.fmeTypeService.getFmeTypeHistList(params)).then(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return null;
             } else {
                 let dateModifiedData = data.fmeTypeHistList.map(row => {
@@ -205,7 +205,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
                 this.fmeTypeService.saveOrUpdateFmeType(params).subscribe(data => {
                     if (data.message) {
                         if (data.message == 'FME_TYPE_ALREADY_EXISTS_IN_HISTORY') {
-                            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('FME_TYPE_ALREADY_EXISTS_IN_HISTORY'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('FME_TYPE_ALREADY_EXISTS_IN_HISTORY'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                                 if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.useRecordFromHistory();
                                 } else {
@@ -213,7 +213,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
                                 }
                             });
                         } else {
-                            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     } else {
                         this.record = lodash.cloneDeep(data.fmeType);
@@ -228,7 +228,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
                     }
                 });
             } else {
-                this.tipSharedService.messageDialogBoxAngularService.show("ENTER_FME_TYPE", this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show("ENTER_FME_TYPE", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -281,7 +281,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
                 };
                 this.fmeTypeService.getFmeTypeHistList(params).subscribe(data => {
                     if (data.message) {
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.showHistory = true;
                         this.domain.savedCurrentRecordIndex = this.domain.currentRecordIndex;

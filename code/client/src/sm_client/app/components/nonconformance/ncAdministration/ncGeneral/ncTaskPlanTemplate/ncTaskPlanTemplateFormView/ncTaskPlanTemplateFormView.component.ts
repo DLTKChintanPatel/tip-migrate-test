@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -38,7 +38,7 @@ import { SaveNcTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataser
 })
 export class NcTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: NcTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -77,14 +77,14 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     gridDataSource: TipGridDataSource<TaskPlanTemplateLowerDTO>;
     multiSelectFormViewFindForm: boolean;
 
-    constructor(ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService, dataService: DataService,
+    constructor(ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncTaskPlanTemplateFormView", dataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
+        super("ncTaskPlanTemplateFormView", angularDataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
 
         this.ncTaskPlanTemplateFormViewService = ncTaskPlanTemplateFormViewService;
         this.domain = ncTaskPlanTemplateDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationDataEdited = false;
         this.currentNcTaskPlanTemplateRelationGridData = [];
@@ -139,7 +139,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     ngAfterViewInit() {
-        this.ncTaskPlanTemplateLowerGridHelper = new GridHelper(this.dataService, this.ncTaskPlanTemplateLowerGridContainer, 
+        this.ncTaskPlanTemplateLowerGridHelper = new GridHelper(this.angularDataService, this.ncTaskPlanTemplateLowerGridContainer, 
                 this.ncTaskPlanTemplateLowerGridGenericName, this.dataGrid.getGridInstance());
         this.setGridDataSource();
         this.loadGridConfigAndData();

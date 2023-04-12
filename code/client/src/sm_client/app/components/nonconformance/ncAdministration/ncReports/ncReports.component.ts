@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {NcReportsService} from './ncReports.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { NcReportsCommonController} from './ncReportsCommon.controller';
@@ -19,7 +19,7 @@ import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-downlo
   })
 export class NcReports extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsService: NcReportsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,12 +27,12 @@ export class NcReports extends NcReportsCommonController implements OnInit, OnDe
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     
-    constructor(ncReportsService: NcReportsService, dataService: DataService,ncReportsDomain: NcReportsDomain,
+    constructor(ncReportsService: NcReportsService, angularDataService: AngularDataService,ncReportsDomain: NcReportsDomain,
          messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncReports", ncReportsService, dataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        super("ncReports", ncReportsService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
         this.ncReportsService = ncReportsService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.domain = ncReportsDomain;
     }
 

@@ -5,7 +5,7 @@ import { UIRouter } from '@uirouter/angular';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MachineCodeDomain } from '../machineCode.domain';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
@@ -19,20 +19,20 @@ import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular'
 
 export class MachineCodeFormView extends MachineCodeCommonController implements OnInit, OnDestroy{
     machineCodeFormViewService: MachineCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     record: any;
     vari: any[];
-    constructor(machineCodeFormViewService: MachineCodeFormViewService, dataService: DataService,
+    constructor(machineCodeFormViewService: MachineCodeFormViewService, angularDataService: AngularDataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('machineCodeFormView', dataService, uiRouter, machineCodeDomain, tipSharedService);
+        super('machineCodeFormView', angularDataService, uiRouter, machineCodeDomain, tipSharedService);
         
         this.machineCodeFormViewService = machineCodeFormViewService;
         this.domain = machineCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewMachineCodeRecord());
@@ -40,7 +40,7 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.uiRouter = uiRouter;
         this.messageDialogBoxService = messageDialogBoxService;
     }

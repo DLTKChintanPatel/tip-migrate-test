@@ -3,7 +3,7 @@ import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
@@ -63,7 +63,7 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
     }
 
     ngAfterViewInit(): void {
-        this.rskActionHistoryGridHelper = new GridHelper(this.dataService, this.rskActionHistoryGridContainer, this.rskActionHistoryGenericName, this.rskActionHistoryGrid.getGridInstance());
+        this.rskActionHistoryGridHelper = new GridHelper(this.angularDataService, this.rskActionHistoryGridContainer, this.rskActionHistoryGenericName, this.rskActionHistoryGrid.getGridInstance());
         this.rskActionHistoryGridConfig = this.getActionHistoryGridConfig();
         this.setEditorConfig();
         this.activate();

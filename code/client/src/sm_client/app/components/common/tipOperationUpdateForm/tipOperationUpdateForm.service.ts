@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
+import { OpenWOWithWaitingOperationRoutingRecordsUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWithWaitingOperationRoutingRecordsUpdateDTO.model';
 import { RouteCodeTemplateListUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
 
 @Injectable({
@@ -26,4 +27,8 @@ export class TipOperationUpdateFormService {
         map(response => response.body)
       );
   }
+
+  updateOpenWOWithOperationRoutingRecords ( params : OpenWOWithWaitingOperationRoutingRecordsUpdateDTO ) {
+    return this.angularDataService.updateOpenWOWithOperationRoutingRecords( params ).pipe( map(response => response.body ) );
+}
 }

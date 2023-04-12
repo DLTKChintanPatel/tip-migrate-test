@@ -51,7 +51,7 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
 
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.riCommonCommodityRelListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_COMMODITY_REL_LIST_GRID_CONTAINER;
         this.riCommonCommodityRelListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_COMMODITY_REL_LIST_GENERIC_NAME;
         this.riCommonCommodityRelList = [];
@@ -68,8 +68,8 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         this.clauseCodeListExpanded = false;
         
         if ( !this.vari ) {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY',() =>{
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
             } );
         }
         this.subscribeToEventQueueService(this.domain, 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
@@ -82,11 +82,11 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.riCommonCommodityUsageGridHelper = new GridHelper(this.dataService, this.riCommonCommodityRelListGridContainer, 
+        this.riCommonCommodityUsageGridHelper = new GridHelper(this.angularDataService, this.riCommonCommodityRelListGridContainer, 
                 this.riCommonCommodityRelListGenericName, this.riCommonCommodityUsageGrid.getGridInstance());
-        this.riCommonPartGroupUsageGridHelper = new GridHelper(this.dataService, this.riCommonPartGroupRelListGridContainer, 
+        this.riCommonPartGroupUsageGridHelper = new GridHelper(this.angularDataService, this.riCommonPartGroupRelListGridContainer, 
                 this.riCommonPartGroupRelListGenericName, this.riCommonPartGroupUsageGrid.getGridInstance());
-        this.riCommonClauseUsageGridHelper = new GridHelper(this.dataService, this.riCommonClauseRelListGridContainer, 
+        this.riCommonClauseUsageGridHelper = new GridHelper(this.angularDataService, this.riCommonClauseRelListGridContainer, 
                 this.riCommonClauseRelListGenericName, this.riCommonClauseUsageGrid.getGridInstance());
         this.riCommonCommodityUsageListGridConfig = this.getGridConfig(this.riCommonCommodityUsageGridHelper,
              this.riCommonCommodityRelListGridContainer, this.riCommonCriteriaUsageService.getCommodityCritUsageListGridColumns);

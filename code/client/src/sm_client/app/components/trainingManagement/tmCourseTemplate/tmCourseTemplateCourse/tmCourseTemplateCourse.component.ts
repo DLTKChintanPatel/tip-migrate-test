@@ -3,7 +3,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
 import { TmCourseTemplateCourseService } from "./tmCourseTemplateCourse.service";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
 import { TmCourseTemplateService } from "../tmCourseTemplate.service";
@@ -41,10 +41,11 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     @ViewChild("coursePurposeAttachment") coursePurposeAttachmentComponent: TipAttachmentBarComponent;
     coursePurposeAttachmentSettings: TipAttachmentSettings;
 
-    constructor(private tmCourseTemplateCourseService: TmCourseTemplateCourseService, public dataService: DataService,
+    constructor(private tmCourseTemplateCourseService: TmCourseTemplateCourseService,
         public uiRouter: UIRouter, public domain: TmCourseTemplateDomain, 
         public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplateCourse", dataService, uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        super("tmCourseTemplateCourse", uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        this.angularDataService = tipSharedService.angularDataService;
     }
 
     ngOnInit(): void {

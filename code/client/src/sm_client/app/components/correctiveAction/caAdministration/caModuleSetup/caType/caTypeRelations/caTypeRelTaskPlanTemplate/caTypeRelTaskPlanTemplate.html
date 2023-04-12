@@ -29,7 +29,7 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid-angular #caTypeRelTaskPlanTemplateGrid 
+            <tip-grid #caTypeRelTaskPlanTemplateGrid 
                 [gridContainer]="gridContainer"
                 [gridConfig]="gridConfig"
                 [results]="gridData"
@@ -38,7 +38,7 @@
                 [lang]="vari[0]"
                 [templates]="[{templateName: 'taskPlanTemplateViewTemplate', template: taskPlanTemplateViewTemplate},
                             {templateName: 'taskPlanTemplateEditTemplate', template: taskPlanTemplateEditTemplate},]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>

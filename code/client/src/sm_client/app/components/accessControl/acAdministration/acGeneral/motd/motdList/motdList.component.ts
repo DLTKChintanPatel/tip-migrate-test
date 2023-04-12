@@ -34,8 +34,8 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
     }
     ngOnInit(): void {
         super.onInit();
-        this.motdListGridContainer = this.enums.MOTD_LIST_GRID_CONTAINER;
-        this.motdListGridGenericName = this.enums.MOTD_LIST_GRID_GENERIC_NAME;
+        this.motdListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MOTD_LIST_GRID_CONTAINER;
+        this.motdListGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MOTD_LIST_GRID_GENERIC_NAME;
         this.motdListGridData = [];
         
         this.subscribeToEventQueueService(this.domain, "MOTD_RECORD_CHANGED", (event) => {
@@ -50,7 +50,7 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
     
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.dataService, this.motdListGridContainer, this.motdListGridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.motdListGridContainer, this.motdListGridGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentMotdGridResults.bind(this.domain),

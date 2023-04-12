@@ -114,10 +114,10 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         }
 
 
-        this.userData = this.dataService.getUser().getUserData();
-        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.customerNumberMRUValues = this.dataService.getMRUList('customerNumberMRU');
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList('customerNumberMRU');
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
 
@@ -252,13 +252,13 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
 
     queryApply(): void {
         if (this.dataObject.mdWorkOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.dataObject.mdWorkOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.dataObject.mdWorkOrder);
         }
         if (this.dataObject.mdPartNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.dataObject.mdPartNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.dataObject.mdPartNumber);
         }
         if (this.dataObject.mdCustomerNumber) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.dataObject.mdCustomerNumber);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.dataObject.mdCustomerNumber);
         }
         this.dataObject.mdWOStatus = this.selectedWOStatusList.length > 0 ? this.selectedWOStatusList : [];
         this.domain.queryData = this.dataObject;
@@ -396,7 +396,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
+            let userData = this.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,

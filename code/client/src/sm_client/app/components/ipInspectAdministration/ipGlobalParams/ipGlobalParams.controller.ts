@@ -30,7 +30,7 @@ export class IpGlobalParamsController extends BaseComponentController {
 
 
     constructor(name: string, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService | null ) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
         this.domain = domain;
         this.ipGlobalParamsService = ipGlobalParamsService;
