@@ -404,7 +404,8 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.languageArray = [];
         this.languageCodeArray = [];
         this.selectedLang = "";
-        this.angularDataService.getEnabledLanguages(this.userData.loginId).pipe(map(response => response.body)).subscribe(result => {
+        let loginIdObj = { "loginId": this.userData.loginId, "authenticated": !!this.angularDataService.getUser() };
+        this.angularDataService.getEnabledLanguages(loginIdObj).pipe(map(response => response.body)).subscribe(result => {
             console.log(result);
             this.languageListResponseDTO = result.langList;
             for (var i = 0; i < result.langList.length; i++) {
