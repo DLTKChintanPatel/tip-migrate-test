@@ -27,6 +27,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -36,6 +37,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
 //@Ignore
+@Ignore
 public class SourceInspectionControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">

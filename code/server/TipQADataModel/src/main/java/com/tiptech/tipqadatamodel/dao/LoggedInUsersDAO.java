@@ -174,6 +174,7 @@ public class LoggedInUsersDAO extends BaseDAO {
             sql.append(" WHERE DATE_HOUR >= :date -30 \n");
             sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
             sql.append(" GROUP BY to_char(DATE_HOUR, 'mm-dd-yyyy') \n");
+            sql.append(" ORDER BY to_char(DATE_HOUR, 'mm-dd-yyyy') \n");
         }
 
         Session session = sessionFactory.openSession();
