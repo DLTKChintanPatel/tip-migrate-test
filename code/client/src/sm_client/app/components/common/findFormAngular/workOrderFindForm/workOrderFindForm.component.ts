@@ -22,6 +22,7 @@ import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWor
 
 export class WorkOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
+    @Input() associatedWorkOrders?: string[]; // for filtering out the work orders that already exists in the parent component
     @Output() onOkClicked= new EventEmitter<WorkOrderFindFormEvent>();
     @Output() onOkClickedMultiple= new EventEmitter<WorkOrderFindFormListEvent>();
     @Output() onChildOkClicked= new EventEmitter<any>();
@@ -307,6 +308,16 @@ export class WorkOrderFindFormComponent implements OnInit {
                 }
             } else {
                 this.gridInfo.gridData = data.list;
+                if(this.associatedWorkOrders && this.associatedWorkOrders.length>0){
+                    /**
+                     * This block of code will filter out the WorkOrders that exists in the associatedWorkOrders list
+                     * from the query data list,
+                     * if associatedWorkOrders is passed from the parent
+                     */
+                    let tempList = this.gridInfo.gridData.filter(data=>
+                        this.associatedWorkOrders.every(wo=>data.workOrder!=wo));
+                    this.gridInfo.gridData = tempList;
+                }
                 this.findFormComponent.navigateToListTab();
                 if ( !this.gridInfo.gridData || !( this.gridInfo.gridData.length > 0 ) ) {
                     this.isOKDisabled = true;

@@ -288,6 +288,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     serialsAlreadyAssigned: boolean = false;
     hasDependency: boolean = true;
     workOrder: GWorkOrders = null;
+    associatedWorkOrders: string[];
     workOrderSerials: SerialNumberObjectType[] = [];
     ncIsOnHold: boolean = false;
     isPoValid: boolean = true;
@@ -5439,6 +5440,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openWorkOrderFindForm(): void {
         this.addingAssociatedWO = false;
+        this.associatedWorkOrders = [];
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
@@ -6335,7 +6337,26 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         return (this.assocWoCount > 0 && this.assocWoIndex < (this.assocWoCount - 1));
     }
 
+    /**
+     ** This function was added under TWJ-3629
+     * --------------------------------------------------
+     * This function creates a list of workOrders
+     * from the original work order that exists on the Identification Work Order field
+     * and any work order that have already been associated to the NC that already exist in the Associated Work Order List.
+     * This list is then passed to the WorOrderFindForm to filter out these WorkOrders.
+     */
+    getAssociatedWorkOrderStrings(): string[] {
+        let ascteWO = [];
+        ascteWO.push(this.ncRecord.workOrder);
+        for (let data of this.associatedWoListGridData){
+            ascteWO.push(data.workOrder);
+        }
+        return ascteWO;
+    }
+
     addAssocWO() {
+        this.addingAssociatedWO = true;
+        this.associatedWorkOrders = this.getAssociatedWorkOrderStrings();
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm(false, false, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn);
         });

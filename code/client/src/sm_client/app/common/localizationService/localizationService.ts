@@ -64,7 +64,7 @@ export class LocalizationService {
         if (!this.initialized || force) {
             this.initialized = true;
             this.setLang(this.angularDataService.returnLanguage()[0]);
-            let loginIdObj = { "loginId": this.userData.loginId };
+            let loginIdObj = { "loginId": this.userData.loginId, "authenticated": !!this.angularDataService.getUser() };
             return this.angularDataService.getLanguagePreferanceFromDB(loginIdObj)
             .pipe(map(response => response.body))
             .subscribe(result => {

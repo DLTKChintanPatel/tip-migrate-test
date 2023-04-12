@@ -10,12 +10,12 @@
                 <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.accessType != 'E' || domain.classAccessType != 'E'" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="domain.recordEdited || isScreenReadOnly()" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button> 
+                <button class="btn" title="New" [disabled]="domain.recordEdited || domain.accessType != 'E' || domain.classAccessType != 'E'" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" [disabled]="domain.recordEdited || isScreenReadOnly()" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord?.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="domain.saveDataDisable || (domain.newRecord == false && domain.currentSelectedRecord?.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord?.RStatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button> 
                 <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="trainingClassAudit()" [disabled]="trainingClassAuditDisabled()"><i class="fa fa-history"></i></button>
-                <button class="btn btn-primary" title="Reactivate" [disabled]="domain.currentSelectedRecord.businessUnit != userData.businessUnit || domain.viewOnly" [hidden]="domain.currentSelectedRecord.RStatus != 'I'" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>                  
+                <button class="btn btn-primary" title="Reactivate" [disabled]="domain.currentSelectedRecord?.businessUnit != userData.businessUnit || domain.viewOnly" [hidden]="domain.currentSelectedRecord?.RStatus != 'I'" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>                  
             </div>
         </div>
     </div>
@@ -23,14 +23,16 @@
         <div class="col-md-12 col-sm-12">
             <div class="col-md-3 col-sm-10">
                 <label class="wrap-lablel" attr.title="{{vari[0].CLASS_ID}}" >{{vari[0].CLASS_ID}}</label>
-                <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentSelectedRecord.trainingClassSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CLASS_ID, 'Class_ID', '87cbb363c1529e9f407c48c42266c22d5c850893d9cd1d2f255e41ab1b33592b:0')">
+                <input type="text" maxlength="10" class="form-control" [ngModel]="domain.currentSelectedRecord?.trainingClassSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CLASS_ID, 'Class_ID', '87cbb363c1529e9f407c48c42266c22d5c850893d9cd1d2f255e41ab1b33592b:0')">
             </div>
             <div class="col-md-6 col-sm-12">
-                <input type="text" maxlength="60" style="margin-top: 19px;" class="form-control" [(ngModel)]="domain.currentSelectedRecord.trainingClassDesc" [readonly]="domain.currentSelectedRecord.tmTrainingClassPk ? true : false" name="none" autocomplete="off">
+                <input type="text" maxlength="60" style="margin-top: 19px;" class="form-control" name="none" autocomplete="off"
+                [ngModel]="domain.currentSelectedRecord?.trainingClassDesc" (ngModelChange)="trainingClassDescChanged($event)"
+                [readonly]="domain.currentSelectedRecord?.tmTrainingClassPk ? true : false">
             </div>
             <div class="col-md-3 col-sm-12">
                 <label class="wrap-lablel" >{{vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" maxlength="3" class="form-control" [(ngModel)]="domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '87cbb363c1529e9f407c48c42266c22d5c850893d9cd1d2f255e41ab1b33592b:1')">
+                <input type="text" maxlength="3" class="form-control" [ngModel]="domain.currentSelectedRecord?.businessUnit" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '87cbb363c1529e9f407c48c42266c22d5c850893d9cd1d2f255e41ab1b33592b:1')">
             </div>
         </div>
     </div>
@@ -71,7 +73,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].CLASS_ID}}" >{{vari[0].CLASS_ID}}</label>
-                        <input type="text" maxlength="10" class="form-control" [(ngModel)]="domain.currentSelectedRecord.trainingClassSn" readonly>
+                        <input type="text" maxlength="10" class="form-control" [ngModel]="domain.currentSelectedRecord?.trainingClassSn" readonly>
                     </div>
                 </div>
                 <div class="row">
