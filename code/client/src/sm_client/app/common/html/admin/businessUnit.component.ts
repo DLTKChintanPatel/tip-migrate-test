@@ -4,6 +4,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
 import { MasterBUDTO } from '../../dataservice/dto/masterBUDTO.model';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { ChildBUDTO } from '../../dataservice/dto/childBUDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'business-unit',
@@ -16,6 +17,7 @@ export class BusinessUnitComponent implements OnInit {
     detailBuGridContainer: string = "detailBuGridContainer";
     selectBuGridConfig: TipGridConfig<MasterBUDTO>;
     detailBuGridConfig: TipGridConfig<ChildBUDTO>;
+    firstLoad: boolean = true;
 
     @ViewChild("selectBuGrid") selectBuGrid: GridComponent;
 
@@ -51,6 +53,10 @@ export class BusinessUnitComponent implements OnInit {
         };
         gridConfig.onContentReady = (e) => {
             e.component.selectRows([this.scope.userData.businessUnit], false);
+            if (this.firstLoad) {
+                this.firstLoad = false;
+                this.expandCurrentBu();
+            }
         };
         gridConfig.masterDetail = {
             "enabled": true,
@@ -59,8 +65,14 @@ export class BusinessUnitComponent implements OnInit {
         this.selectBuGridConfig = gridConfig;
     }
 
+    expandCurrentBu() {
+        if (!isNullOrEmpty(this.scope.userData.businessUnitObj.parentBu)) {
+            this.expandRow(this.scope.userData.businessUnitObj.parentBu);
+        }
+    }
+
     expandRow(businessUnit: string) {
-        // this.selectBuGrid.getGridInstance().expandRow(businessUnit);
+        this.selectBuGrid.getGridInstance().expandRow(businessUnit);
     }
 
     getGridColumns(): TipGridColumn[] {
