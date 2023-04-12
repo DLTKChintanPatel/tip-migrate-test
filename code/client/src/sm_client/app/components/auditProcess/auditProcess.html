@@ -29,6 +29,9 @@
         <div class="hidden-xs" style="display: inline-block;">
             <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         </div>
+        <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}">
+            <button [disabled]="!allowCopyToClipboard()" class="btn btn-link" (click)="copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
+        </div>
         <div class="pull-right">
             <button class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
             <button class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>

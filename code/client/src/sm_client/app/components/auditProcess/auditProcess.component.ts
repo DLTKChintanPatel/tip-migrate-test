@@ -685,4 +685,26 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             element.showAuditTrail('AM', this.domain.sequenceNumber, this.userData.businessUnit)
         });
     }
+
+    allowCopyToClipboard(): boolean {
+        return this.domain.getSelectedListRow() && this.domain.getSelectedListRow().amsn > 0;
+    }
+
+    copyToClipboard(): void {
+        let amRecord = this.domain.getSelectedListRow();
+        let link = window.location.href;
+        let split = link.split("/", 3);
+        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.auditprocess.auditidentification&amsn=%amsn%&businessUnit=%bu%";
+        clipboardLink = clipboardLink.replace("%http%", split[0]);
+        clipboardLink = clipboardLink.replace("%url%", split[2]);
+        clipboardLink = clipboardLink.replace("%amsn%", amRecord.amsn.toString());
+        clipboardLink = clipboardLink.replace("%bu%", amRecord.businessUnit);
+        var textArea = document.createElement("textarea");
+        document.body.appendChild(textArea);
+        textArea.value = clipboardLink;
+        textArea.focus();
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+    }
 }
