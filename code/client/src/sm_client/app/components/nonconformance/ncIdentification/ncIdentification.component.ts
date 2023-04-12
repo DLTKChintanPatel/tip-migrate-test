@@ -5449,7 +5449,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openWorkOrderFindForm(): void {
         this.addingAssociatedWO = false;
-        this.associatedWorkOrders = [];
+        this.associatedWorkOrders = this.getAssociatedWorkOrderStrings();
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         });
@@ -6356,9 +6356,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
      */
     getAssociatedWorkOrderStrings(): string[] {
         let ascteWO = [];
-        ascteWO.push(this.ncRecord.workOrder);
-        for (let data of this.associatedWoListGridData){
-            ascteWO.push(data.workOrder);
+        if(this.ncRecord.workOrder){
+            ascteWO.push(this.ncRecord.workOrder);
+        }
+        if(this.associatedWoListGridData){
+            for (let data of this.associatedWoListGridData){
+                ascteWO.push(data.workOrder);
+            }
         }
         return ascteWO;
     }
