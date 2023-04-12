@@ -142,6 +142,4 @@ export interface IpType extends DomainBase {
     isHeaderTextRevised?: string;
     isFooterTextRevised?: string;
     ipTypeExt?: IpTypeExt;
-    promptUserForCommentInputWhenReversing?: string;
-    forceReversalComment?: string;
 }

@@ -296,7 +296,7 @@
                                 </div>
                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                     <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
-                                    [(ngModel)]="domain.selectedListRow.promptUserForCommentInputWhenReversing"
+                                    [(ngModel)]="domain.selectedListRow.ipTypeExt.promptUserForCommentInputWhenReversing"
                                     (focus)="helpModalListener(vari[0].WHEN_REVERSING_IP_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Ip_Prompt_User_For_Comment_Input', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:24')" />
                                 </div>
                             </div>
@@ -306,8 +306,8 @@
                                 </div>
                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                     <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" [disabled]="!domain.setScreenAccess()"
-                                    [disabled]="domain.selectedListRow.promptUserForCommentInputWhenReversing === 'F'"
-                                    [(ngModel)]="domain.selectedListRow.forceReversalComment"
+                                    [disabled]="domain.selectedListRow.ipTypeExt.promptUserForCommentInputWhenReversing === 'F'"
+                                    [(ngModel)]="domain.selectedListRow.ipTypeExt.forceReversalComment"
                                     (focus)="helpModalListener(vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Comment', 'bce3cc140c2ee897ca77e4fb1b4d7bba65fa6736f50d449e2b50b5285fa3c315:25')" />
                                 </div>
                             </div>

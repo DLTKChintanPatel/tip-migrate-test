@@ -52,6 +52,8 @@ import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDT
 import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseRequestDTO.model';
 import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -119,6 +121,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     keyDataMapSource: DataSource;
     keyDataGridConfig: TipGridConfig<any>;
     ipTabUrlMap: Map<string, string> = new Map();
+    documentReversalAskComments: boolean;
+    documentReversalCommentModel: string;
+    documentReversalWarning: string;
+    @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
+    changeStatusTo: string;
+
 
 
     @ViewChild('historyModal') historyModal: ElementRef;
@@ -334,6 +342,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
         this.domain.ipSkipLotModal = this.ipSkipLotModal;
         this.domain.createElementComponentList = this.localCreateElementComponentList;
+        this.setEditorConfigDocRev();
     }
 
     ngOnDestroy(): void {
@@ -1480,11 +1489,17 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     reverseIP() {
         if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
             if (this.domain.inspectDetails.ipRec.inspStatus == "C") {
-                this.messageDialogBoxService.show("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.statusChange("S");
-                    }
-                });
+                if(this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForCommentInputWhenReversing === 'F') {
+                    this.messageDialogBoxService.show("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.statusChange("S");
+                        }
+                    });
+                } else {
+                    this.documentReversalWarning = this.getVariMessage("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS");
+                    this.changeStatusTo = "S";
+                    this.showCommentAndStatusChange();
+                }
                 return;
             } else if (this.domain.inspectDetails.ipRec.inspStatus == "S") {
                 if (this.domain.inspectDetails.ipRec.qtyAccepted > 0 || this.domain.inspectDetails.ipRec.qtyScrap > 0 || this.domain.inspectDetails.ipRec.qtyMrb > 0) {
@@ -1496,18 +1511,30 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                     return;
                 } else if (this.domain.inspectDetails.ipRec.qtyAccepted == 0 && this.domain.inspectDetails.ipRec.qtyScrap == 0 && this.domain.inspectDetails.ipRec.qtyMrb == 0) {
                     this.domain.ipInspectYesNoMessage = this.vari[0].REVERSE_TO_W_WARNING;
-                    this.messageDialogBoxService.show("REVERSE_TO_W_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.statusChange("W");
-                        }
-                    });
+                    if(this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForCommentInputWhenReversing === 'F') {
+                        this.messageDialogBoxService.show("REVERSE_TO_W_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.statusChange("W");
+                            }
+                        });
+                    } else {
+                        this.documentReversalWarning = this.getVariMessage("REVERSE_TO_W_WARNING");
+                        this.changeStatusTo = "W";
+                        this.showCommentAndStatusChange();
+                    }
                     return;
                 }
             }
         }
     }
 
-    statusChange(ipStatusChange) {
+    showCommentAndStatusChange() {
+        this.documentReversalCommentModel = "";
+        this.documentReversalAskComments = this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForCommentInputWhenReversing === 'T';
+        showModal('#ipDocumentReversalMess');
+    }
+
+    statusChange(ipStatusChange, reversalComment?: string) {
         if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
             let params: IpReverseRequestDTO= {
                 "ipRecordNewStatus": ipStatusChange,
@@ -2547,6 +2574,41 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.ipTabUrlMap.set("ipIdentification", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectident" : "app.ipinspect.ipinspectident"); 
         this.ipTabUrlMap.set("ipInspection", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" : "app.ipinspect.ipinspectinspect"); 
         this.ipTabUrlMap.set("ipResult", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" : "app.ipinspect.ipinspectresult"); 
+    }
+
+    documentReversalClickOk() {
+        let reversalComment = this.documentReversalCommentModel;
+        if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForCommentInputWhenReversing === 'T') {
+            if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.forceReversalComment === 'T' && reversalComment.trim() === '') {
+                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            } else {
+                hideModal('#ipDocumentReversalMess');
+            }
+        } else {
+            hideModal('#ipDocumentReversalMess');
+        }
+        this.statusChange(this.changeStatusTo, reversalComment);
+    }
+    
+    documentReversalClickRestore() {
+        this.documentReversalCommentModel = "";
+    }
+    
+    setEditorConfigDocRev(): void {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = false;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    //this.domain.isNcUpdating = true; //TODO
+                }
+            });
+        };
+        setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
 
 }

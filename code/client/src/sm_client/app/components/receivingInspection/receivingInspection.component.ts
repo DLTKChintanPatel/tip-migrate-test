@@ -76,7 +76,7 @@ receivingInspectionModifyKeyResultRowData: any[];
 documentReversalAskComments: boolean;
 documentReversalCommentModel: string;
 documentReversalWarning: string;
-@ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent; //TODO
+@ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
 @ViewChild('previewCriteria', { static: false }) previewCriteriaModal: ElementRef;
 @ViewChild('modifyKeyDataModal', { static: false }) modifyKeyDataModal: ElementRef;
 @ViewChild('purchasingDetails', { static: false }) purchasingDetails: ElementRef;

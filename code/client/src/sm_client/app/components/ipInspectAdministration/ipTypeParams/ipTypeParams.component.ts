@@ -248,8 +248,8 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
             this.domain.selectedListRow.commentsText = this.domain.selectedListRow.commentsText ? this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentsText ) : null;
             this.domain.selectedListRow.reportHeaderCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportHeaderCommentsText );
             this.domain.selectedListRow.reportFooterCommentsText = this.domain.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.reportFooterCommentsText );
-            if(this.domain.selectedListRow.promptUserForCommentInputWhenReversing === 'F') {
-                this.domain.selectedListRow.forceReversalComment = 'F';
+            if(this.domain.selectedListRow.ipTypeExt.promptUserForCommentInputWhenReversing === 'F') {
+                this.domain.selectedListRow.ipTypeExt.forceReversalComment = 'F';
             }
             let params: IpTypeSaveDeleteRequestDTO = {
                 "ipTypeRecord":   this.domain.selectedListRow,
