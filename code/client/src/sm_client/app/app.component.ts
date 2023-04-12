@@ -170,37 +170,36 @@ export default class AppComponent extends BaseComponentController implements OnI
     @HostListener('document:keydown', ['$event'])
     handleKeyboardEvent(event: KeyboardEvent) {
         let isEscape = false;
-        if (event.isComposing || event.keyCode === 229) {
+        if (event.isComposing) {
             return;
         }
         if ("Key" in event) {
             isEscape = (event.key === "Escape" || event.key === "Esc");
-        } else {
-            isEscape = (event.keyCode === 27);
-        }
+        } 
+
         if (isEscape) {
             console.log('Escape Pressed');
             this.angularDataService.forceHideLoadingModal();
             this.domain.dispatchEvent('ESCAPE_PRESSED_MODAL_CLOSED');
             console.log('Modal closing success');
         } else {
-            console.log('KeyCode : ' + event.keyCode);
-            switch (event.keyCode) {
-                case 116: //F5 button
+            console.log('Key : ' + event.key);
+            switch (event.key) {
+                case "F5": //F5 button
                 event.preventDefault();
                 event.stopPropagation();
                 break;
 
-                case 82: //R button
+                case "R": //R button
                     if (event.ctrlKey) {
                         event.preventDefault();
                         event.stopPropagation();
                         break;
                     }
-                case 46: //DEL Button
+                case "Delete": //DEL Button
                 this.domain.dispatchEvent('DEL_BUTTON_PRESSED');
                     break;
-                case 81:    //Q key
+                case "Q":    //Q key
                     if (event.altKey) {
                         if (event.target && event.target['helpName']) {
                             let helpName = event.target['helpName'];
