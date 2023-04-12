@@ -327,6 +327,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         if (row != null) {
             this.selectedRow = row;
             this.commentAttachSettings.attachmentGrp = this.selectedRow.attachmentGrp;
+        } else {
+            this.selectedRow = {};
         }
     }
 
