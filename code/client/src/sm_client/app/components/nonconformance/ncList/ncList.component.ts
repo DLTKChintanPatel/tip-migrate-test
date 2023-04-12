@@ -208,10 +208,12 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.ncListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncListGridContainer, this.ncListGenericName, this.ncListGrid.getGridInstance());
         if (this.vari) {
             this.ncListGridConfig = this.listGetGridConfig();
+            this.setGridOptions();
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                 this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.ncListGridConfig = this.listGetGridConfig();
+                this.setGridOptions();
             });
         }
 
