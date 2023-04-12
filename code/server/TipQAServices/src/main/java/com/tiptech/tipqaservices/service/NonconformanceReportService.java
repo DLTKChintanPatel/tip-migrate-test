@@ -265,6 +265,9 @@ public class NonconformanceReportService {
 
     @Autowired
     private WorkCenterDAO workCenterDAO;
+
+    @Autowired
+    private UiLayoutService uiLayoutService;
     
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
@@ -523,7 +526,7 @@ public class NonconformanceReportService {
 
         //NC Create/Predisp data
         ArrayList<NcCreatePreDispPrintDTO> ncPredispData = new ArrayList<>();
-        fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable());
+        fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList, ncType.getNcTypePk(), reportableStatusList.contains(ncRecord.getNcStatus()) && request.isCustomerReportable(), ncType);
          // OT - 39335 - Commented code 
 //        if(ncPredispData.isEmpty()) {
 //            ncProcessReport.setShowCreatePre("F");
@@ -1076,7 +1079,7 @@ public class NonconformanceReportService {
         return !isNull(customElementResponse) && !isNull(customElementResponse.getElements()) && customElementResponse.getElements().size() > 0;
     }
     
-    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList, long ncTypePk, boolean customerReportable) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList, long ncTypePk, boolean customerReportable, NcType ncType) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
         CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(
@@ -1084,6 +1087,10 @@ public class NonconformanceReportService {
                         "ncDiscrepancy", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
         List <DataSegmentForReportDTO> dataSegmentList = null;
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+
+        List<String> fields = new ArrayList<>(Arrays.asList("causeCode", "disposition"));
+        HashMap<String, Boolean> map = isFieldInDrawerView("ncDiscrepancy", ncType, ncRecord.getBusinessUnit(), fields);
+
         for(Ncline ncLine : nclines){
             if(selectedLetters != null && !selectedLetters.contains(ncLine.getNcLetter())) {
                 continue;
@@ -1103,9 +1110,13 @@ public class NonconformanceReportService {
             letter.setDefectCode(formatObjectToString(ncLine.getDefectCode()));
             letter.setDefectCodeDesc(getDefectCodeDesc(ncLine.getDefectCode(), buList));
             letter.setDefectQty(formatObjectToString(ncLine.getDefectQty()));
-            letter.setDisposition(formatObjectToString(ncLine.getDisposition()));
+            if(!map.get("disposition")) {
+                letter.setDisposition(formatObjectToString(ncLine.getDisposition()));
+            }
             letter.setDispositionDesc(getDispositionCodeDesc(ncLine.getDisposition(), buList));
-            letter.setCauseCode(formatObjectToString(ncLine.getCauseCode()));
+            if(!map.get("causeCode")) {
+                letter.setCauseCode(formatObjectToString(ncLine.getCauseCode()));
+            }
             letter.setCauseCodeDesc(getCauseCodeDesc(ncLine.getCauseCode(), buList));
             letter.setProcessCode(formatObjectToString(ncLine.getProcessCode()));
             letter.setProcessCodeDesc(getProcessCodeDesc(ncLine.getProcessCode(), buList));
@@ -1294,6 +1305,10 @@ public class NonconformanceReportService {
                          "ncDisposition", ncRecord.getNcsn(), ncRecord.getBusinessUnit()));
          List <DataSegmentForReportDTO> dataSegmentList = null;
          String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
+
+         List<String> fields = new ArrayList<>(Arrays.asList("causeCode", "disposition"));
+         HashMap<String, Boolean> map = isFieldInDrawerView("ncDisposition", ncType, ncRecord.getBusinessUnit(), fields);
+
          for(NclineD ncLineD : nclinesD){
             if((selectedLetters != null && !selectedLetters.contains(ncLineD.getNcLetter())) || (customerReportable && !"T".equals(ncLineD.getCustomerReportable()))) {
                 continue;
@@ -1303,8 +1318,12 @@ public class NonconformanceReportService {
             letter.setLetter(dispLetter);
             letter.setQuantity(ncLineD.getLineQty());
             letter.setDateRev(dateUtils.convertToBuTimeZone(ncLineD.getNdate(), buTimeZoneId));
-            letter.setDispositionCode(ncLineD.getDisposition());
-            letter.setCauseCode(ncLineD.getCauseCode());
+            if(!map.get("causeCode")) {
+                letter.setCauseCode(ncLineD.getCauseCode());
+            }
+            if(!map.get("disposition")) {
+                letter.setDispositionCode(ncLineD.getDisposition());
+            }
             letter.setDispositionDesc(getDispositionCodeDesc(ncLineD.getDisposition(), buList));
             letter.setCauseCodeDesc(getCauseCodeDesc(ncLineD.getCauseCode(), buList));
             letter.setRevisedBy(ncLineD.getLoginid()+"  "+getLoginIdFullName(ncLineD.getLoginid()));
@@ -1456,6 +1475,18 @@ public class NonconformanceReportService {
             }
             dispositionData.add(letter);
         }
+    }
+
+    HashMap<String, Boolean> isFieldInDrawerView(String screenName, NcType ncType, String businessUnit, List<String> fields) {
+        HashMap<String, Boolean> map = new HashMap<>();
+        LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(screenName, ncType.getTypeCode(),
+                ncType.getTypeRev(), businessUnit);
+        LayoutViewDTO view = layoutObject.getLayoutViewByName("NCDrawerView");
+        fields.forEach(field -> {
+            boolean item = view.getLayoutItemByKeyVal("id",field) == null ? false : true;
+            map.put(field, item);
+        });
+        return map;
     }
     
     private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List<Long> attachmentList, long ncTypePk, boolean customerReportable) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
