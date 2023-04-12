@@ -4,7 +4,7 @@ import BaseComponentController from "../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { FaiDomain } from "./fai.domain";
 import { FaiService } from "./fai.service";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 
@@ -25,7 +25,7 @@ export class FaiCommonController extends BaseComponentController {
         public domain: FaiDomain,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     setCurrentRecordFromSelected () {

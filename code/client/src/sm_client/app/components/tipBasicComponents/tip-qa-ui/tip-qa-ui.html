@@ -1463,13 +1463,13 @@
 				</div>
 				<div class="row">
 					<div class="col-sm-12">
-						<tip-grid-angular
+						<tip-grid
 							[gridContainer]="element.gridContainer"
 							[gridConfig]="element.gridConfig"
 							[results]="element.results"
 							[stateGenericName]="element.genericName"
 							[lang]="lang">
-						</tip-grid-angular>
+						</tip-grid>
 					</div>
 				</div>
 			</div>
@@ -1559,13 +1559,13 @@
 		<div class="row" [hidden]="!element.showSpcDataEntryGrid">
 			<div class="col-sm-12">
 				<div class="equal-margin" style="width: 100%;">
-					<tip-grid-angular
+					<tip-grid
 						[gridContainer]="element.spcDataEntryListContainer"
 						[gridConfig]="element.spcDataEntryListConfig"
 						[results]="element.spcDataEntryList"
 						[stateGenericName]="element.spcDataEntryGenericName"
 						[lang]="lang">
-					</tip-grid-angular>
+					</tip-grid>
 				</div>
 			</div>
 		</div>
@@ -1668,12 +1668,12 @@
 				(click)="element.addClickEvent() && element.addClickEvent($event, element)"><i class="glyphicon glyphicon-plus noMargin"></i></button>
 		</div>
 		<div class="col-sm-12">
-			<tip-grid-angular
+			<tip-grid
 				[gridContainer]="element.gridContainer"
 				[gridConfig]="element.gridConfig"
 				[results]="element.dataSource[element.bindValue]"
 				[lang]="lang">
-			</tip-grid-angular>
+			</tip-grid>
 		</div>
 	</div>
 </div>
@@ -2606,13 +2606,13 @@
 	<span style="margin-bottom: 10px; display: block;" [hidden]="!element.showSpcDataEntryGrid">
 		<span>
 			<span class="equal-margin" style="width: 100%;">
-				<tip-grid-angular
+				<tip-grid
 					[gridContainer]="element.spcDataEntryListContainer"
 					[gridConfig]="element.spcDataEntryListConfig"
 					[results]="element.spcDataEntryList"
 					[stateGenericName]="element.spcDataEntryGenericName"
 					[lang]="lang">
-				</tip-grid-angular>
+				</tip-grid>
 			</span>
 		</span>
 	</span>

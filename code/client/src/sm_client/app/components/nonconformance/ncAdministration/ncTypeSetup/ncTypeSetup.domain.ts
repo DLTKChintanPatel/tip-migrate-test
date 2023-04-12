@@ -7,7 +7,7 @@ import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service'
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncProcessReport.model'; 
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';

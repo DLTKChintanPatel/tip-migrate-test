@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ActionFormViewService } from './actionFormView.service';
 import { ActionDomain } from '../action.domain';
@@ -18,7 +18,7 @@ import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActio
 })
 export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
     actionFormViewService: ActionFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ActionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -29,14 +29,14 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(actionFormViewService: ActionFormViewService, dataService: DataService,
+    constructor(actionFormViewService: ActionFormViewService, angularDataService: AngularDataService,
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("actionFormView", dataService, uiRouter, actionDomain, tipSharedService);
+        super("actionFormView", angularDataService, uiRouter, actionDomain, tipSharedService);
 
         this.actionFormViewService = actionFormViewService;
         this.domain = actionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

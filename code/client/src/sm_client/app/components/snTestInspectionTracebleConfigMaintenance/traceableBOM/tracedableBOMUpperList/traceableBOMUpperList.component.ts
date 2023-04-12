@@ -61,7 +61,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
 
     ngAfterViewInit(): void {
 
-        this.gridHelper = new GridHelper(this.dataService, this.traceableBOMUpperListGridContainer, this.traceableBOMUpperListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.traceableBOMUpperListGridContainer, this.traceableBOMUpperListGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getTraceableBOMUpperListGridConfig();
         
     }

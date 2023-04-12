@@ -5,7 +5,7 @@ import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ApprRejectFormViewService } from './apprRejectFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
@@ -27,8 +27,8 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
     messageDialogBoxService: MessageDialogBoxService;
     
 
-    constructor(apprRejectFormViewService: ApprRejectFormViewService, dataService: DataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('apprRejectFormView', dataService, uiRouter, apprRejectDomain, tipSharedService);
+    constructor(apprRejectFormViewService: ApprRejectFormViewService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super('apprRejectFormView', angularDataService, uiRouter, apprRejectDomain, tipSharedService);
 
         this.apprRejectFormViewService = apprRejectFormViewService;
         this.domain = apprRejectDomain;

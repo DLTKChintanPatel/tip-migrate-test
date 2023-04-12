@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ExportLicenseFormViewService } from './exportLicenseFormView.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
@@ -36,7 +36,7 @@ import dxDataGrid from 'devextreme/ui/data_grid';
     templateUrl: './exportLicenseFormView.html'
 })
 export class ExportLicenseFormView extends ExportLicenseCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
     uiRouter: UIRouter;
     vari: any[];
@@ -95,7 +95,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
 
         this.domain = exportLicenseDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain.record = this.domain.getNewRecord(this.userData);
         
         this.auditExportLicenseGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_EXPORT_LICENSE_GRID_CONTAINER;
@@ -162,15 +162,15 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
             this.domain.recordEdited = true;
             this.domain.memoTextEdited = false;
         }
-        this.auditExportLicenseListGridHelper = new GridHelper(this.dataService, this.auditExportLicenseGridContainer, 
+        this.auditExportLicenseListGridHelper = new GridHelper(this.angularDataService, this.auditExportLicenseGridContainer, 
             this.auditExportLicenseGridGenericeName, this.dataGridExportLicense.getGridInstance());
-        this.auditLoginIdRelationListGridHelper = new GridHelper(this.dataService, this.auditLoginIdRelationListGridContainer, 
+        this.auditLoginIdRelationListGridHelper = new GridHelper(this.angularDataService, this.auditLoginIdRelationListGridContainer, 
             this.auditLoginIdRelationGridGenericeName, this.dataGridLoginIdRel.getGridInstance());
-        this.auditCountryCodeListGridHelper = new GridHelper(this.dataService, this.auditCountryCodeRelationListGridContainer, 
+        this.auditCountryCodeListGridHelper = new GridHelper(this.angularDataService, this.auditCountryCodeRelationListGridContainer, 
             this.auditCountryCodeRelationGridGenericeName, this.dataGridCountryCodeRel.getGridInstance());
-        this.auditUpperPartNumberListGridHelper = new GridHelper(this.dataService, this.auditUpperPartNumRelListGridContainer, 
+        this.auditUpperPartNumberListGridHelper = new GridHelper(this.angularDataService, this.auditUpperPartNumRelListGridContainer, 
             this.auditUpperLevelPartNumberGridGenericeName, this.dataGridUpperPartNumRel.getGridInstance());
-        this.auditLowerPartNumberListGridHelper = new GridHelper(this.dataService, this.auditLowerPartNumRelListGridContainer, 
+        this.auditLowerPartNumberListGridHelper = new GridHelper(this.angularDataService, this.auditLowerPartNumRelListGridContainer, 
             this.auditLowerLevelPartNumberGridGenericName, this.dataGridLowerPartNumRel.getGridInstance());
         this.setEditorConfig();
         this.setAuditEditorConfig();

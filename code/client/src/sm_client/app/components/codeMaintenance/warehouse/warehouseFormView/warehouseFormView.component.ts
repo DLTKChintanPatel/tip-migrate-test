@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
@@ -21,7 +21,7 @@ import { SaveWarehouseRecordRequestDTO } from "src/sm_client/app/common/dataserv
 
 export class WarehouseFormView extends WarehouseCommonController implements OnInit, OnDestroy{
     warehouseFormViewService: WarehouseFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,15 +33,15 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
 
     @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;
 
-    constructor(warehouseFormViewService: WarehouseFormViewService, dataService: DataService, warehouseDomain: WarehouseDomain,
+    constructor(warehouseFormViewService: WarehouseFormViewService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("warehouseFormView", dataService, uiRouter, warehouseDomain, tipSharedService);
+        super("warehouseFormView", angularDataService, uiRouter, warehouseDomain, tipSharedService);
         this.warehouseFormViewService = warehouseFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.isDELTEKMrp = false;
         this.isOracleMrp = false;

@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {StockroomService} from './stockroom.service';
@@ -21,24 +21,24 @@ import { GtStockRoomRequestDTO } from '../../../common/dataservice/dto/gtStockRo
   })
 export class Stockroom extends BaseComponentController implements OnInit, OnDestroy{
     stockroomService: StockroomService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: StockroomDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(stockroomService: StockroomService, dataService: DataService,
+    constructor(stockroomService: StockroomService, angularDataService: AngularDataService,
         stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockroom", dataService, uiRouter, stockroomDomain, tipSharedService);
+        super("stockroom", angularDataService, uiRouter, stockroomDomain, tipSharedService);
 
         this.domain = stockroomDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.stockroomService = stockroomService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

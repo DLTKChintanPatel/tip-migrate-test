@@ -8,6 +8,7 @@ import { CmPwadmin } from "src/sm_client/app/common/dataservice/domain/cmPwadmin
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { ChangeManagementModuleService } from "./changeManagementModule.service";
+import { MESSAGE_DIALOG_BOX } from "../../enums-angular";
 
 export type cmPwadminBooleanKeys = "modSpecificMotd" |
     "allowDocumentCreation" |
@@ -52,7 +53,7 @@ export class ChangeManagementModuleComponent {
     viewOnlyUser: boolean;
     name: string;
     parantScope: any;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     changeManagementModuleService: ChangeManagementModuleService;
     dataToConvert: string[];
     parentScope: any;
@@ -63,9 +64,9 @@ export class ChangeManagementModuleComponent {
         angularDataService: AngularDataService,
         messageDialogBoxService: MessageDialogBoxService) {
         this.name = 'changeManagementModule';
-        this.dataService = angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.changeManagementModuleService = changeManagementModuleService;
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
@@ -120,7 +121,7 @@ export class ChangeManagementModuleComponent {
             console.log('data: '+data);
             if (data) {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                    this.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     data = this.processDataFromResponse(data);
                     this.changeManagement = data.cmPwadmin;

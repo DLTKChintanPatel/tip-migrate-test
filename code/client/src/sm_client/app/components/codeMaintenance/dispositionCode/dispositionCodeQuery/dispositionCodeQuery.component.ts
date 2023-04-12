@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { DispositionCodeQueryService } from './dispositionCodeQuery.service';
 import {DispositionCodeDomain} from '../dispositionCode.domain';
@@ -17,20 +17,20 @@ import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/ap
 	templateUrl: './dispositionCodeQuery.html'
   })
 export class DispositionCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DispositionCodeDomain;
     uiRouter: UIRouter;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(private dispositionCodeQueryService: DispositionCodeQueryService, dataService: DataService, 
+    constructor(private dispositionCodeQueryService: DispositionCodeQueryService, angularDataService: AngularDataService, 
         dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dispositionCodeQuery", dataService, uiRouter, dispositionCodeDomain, tipSharedService);
+        super("dispositionCodeQuery", angularDataService, uiRouter, dispositionCodeDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = dispositionCodeDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

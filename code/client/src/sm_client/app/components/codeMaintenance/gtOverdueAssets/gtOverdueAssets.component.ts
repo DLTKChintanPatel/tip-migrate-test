@@ -7,7 +7,7 @@ import {GtOverdueAssetsService} from './gtOverdueAssets.service';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import BaseComponentController from '../../baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
 import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
@@ -64,9 +64,9 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
 
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
-    constructor(private gtOverdueAssetsService: GtOverdueAssetsService, dataService: DataService,
+    constructor(private gtOverdueAssetsService: GtOverdueAssetsService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtOverdueAssets", dataService, uiRouter, null, tipSharedService);
+        super("gtOverdueAssets", angularDataService, uiRouter, null, tipSharedService);
         this.record = {};
     }
 

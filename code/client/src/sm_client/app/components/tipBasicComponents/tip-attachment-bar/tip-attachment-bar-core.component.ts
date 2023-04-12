@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { AttachmentResponseDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentResponseDTO.model';
 import { TipDownloadFileComponent } from '../tip-download-file/tip-download-file.component';
@@ -67,10 +67,10 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
   private lastLoadingRequestId: number = 0;
   private loadedAttachmentCoreSettings: TipAttachmentCoreSetting;
   uniqueId: string;
-  constructor(private tipAttachmentBarService: TipAttachmentBarService, private dataService: DataService) {
+  constructor(private tipAttachmentBarService: TipAttachmentBarService, private angularDataService: AngularDataService) {
     this.uniqueId = "tip-attachment-bar-unique-" + TipAttachmentBarCoreComponent.numberOfAttachmentBar++;
-    if (dataService.getUser()) {
-      this.userData = dataService.getUser().getUserData();
+    if (angularDataService.getUser()) {
+      this.userData = angularDataService.getUser().getUserData();
     }
     this.loadedAttachmentCoreSettings = {
       businessUnit: "",

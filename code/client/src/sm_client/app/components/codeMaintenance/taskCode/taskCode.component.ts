@@ -1,18 +1,15 @@
 // LINT_TAG F367C5F444C2840AC0C5419113D0AFF34711104A84C22355E1A5F4D459B1CE05
 'use strict';
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { TaskCodeCommonController } from './taskCodeCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import  { TaskCodeService } from './taskCode.service'
 import  { TaskCodeDomain } from './taskCode.domain'
-import lodash from "lodash"
-import { saveAttachmentBars } from '../../attachmentBar/attachmentBar';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
 	selector: 'task-code',
@@ -21,29 +18,29 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
  export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
    
     domain: TaskCodeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     userData: any;
     taskCodeService: TaskCodeService;
    
-    constructor(taskCodeService: TaskCodeService, dataService: DataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+    constructor(taskCodeService: TaskCodeService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
        
-		super('taskCode', dataService, uiRouter, taskCodeDomain, tipSharedService);
+		super('taskCode', angularDataService, uiRouter, taskCodeDomain, tipSharedService);
         this.domain = taskCodeDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.taskCodeService = taskCodeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         super.activate();
         super.setAccess();
 
        
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

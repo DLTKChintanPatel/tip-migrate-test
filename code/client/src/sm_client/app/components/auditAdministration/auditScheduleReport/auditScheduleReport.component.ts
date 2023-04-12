@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -21,8 +21,8 @@ import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { AmTypeToCommCritAuditListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToCommCritAuditListRequestDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import moment from "moment";
-import { downloadFileFromServer } from "../../common/downloadFile/downloadFile.controller";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
+import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 
 @Component({
     selector: 'audit-schedule-report',
@@ -31,7 +31,7 @@ import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 
 export class AuditScheduleReport extends AuditScheduleReportCommonController implements OnInit, OnDestroy{
     auditScheduleReportService: AuditScheduleReportService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AuditScheduleReportDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -52,23 +52,24 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
     @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
     @ViewChild(ProcessFindFormComponent) processFindForm: ProcessFindFormComponent;
     @ViewChild(ProgramFindFormComponent) programFindForm: ProgramFindFormComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
-    constructor(auditScheduleReportService: AuditScheduleReportService, dataService: DataService, auditScheduleReportDomain: AuditScheduleReportDomain,
+    constructor(auditScheduleReportService: AuditScheduleReportService, angularDataService: AngularDataService, auditScheduleReportDomain: AuditScheduleReportDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("auditScheduleReport", dataService, uiRouter, auditScheduleReportDomain, tipSharedService);
+        super("auditScheduleReport", angularDataService, uiRouter, auditScheduleReportDomain, tipSharedService);
         
         this.auditScheduleReportService = auditScheduleReportService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = auditScheduleReportDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.validateUnAuthorizedAccess("AMfrmAuditScheduleReport406", "NOT_AUTHORIZED");
         this.domain.viewOnly = this.userData.menuAccessMap.AMfrmAuditScheduleReport406.accessType == 'E' ? false : true;
-        this.userData = this.dataService.getUser().getUserData();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.record = {};
         this.record.waitingAudit = true;
         this.record.startedAudit = false;
@@ -230,10 +231,10 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
             ok = true;
         }
         if (this.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
         if (this.record.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.record.supplier);
         }
         if (ok) {
             this.downloadReport();
@@ -280,7 +281,7 @@ export class AuditScheduleReport extends AuditScheduleReportCommonController imp
     }
 
     downloadReport () {
-        downloadFileFromServer('PUT', 'audit/auditScheduleReport', this.prepParamsForReport());
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'audit/auditScheduleReport', fields: this.prepParamsForReport()});
     }
 
     isValid(record) {

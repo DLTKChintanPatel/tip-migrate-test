@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../common/dataservice/dataService';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -59,8 +58,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
     additionalCondition: boolean;
     name: string;
 
-    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
-        super("MdManufacturingPlanRoutingOpStep", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
+        super("MdManufacturingPlanRoutingOpStep", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.mdManufacturingPlanRoutingOpStepService = mdManufacturingPlanRoutingOpStepService;
         this.domain = mdManufacturingPlanDomain;
         this.operationCodes = [];
@@ -147,7 +146,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
     }
 
     ngAfterViewInit(): void {
-        this.opStepListGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.opStepListGenericName, this.opStepListGridComponent.getGridInstance());
+        this.opStepListGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.opStepListGenericName, this.opStepListGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
     }
 

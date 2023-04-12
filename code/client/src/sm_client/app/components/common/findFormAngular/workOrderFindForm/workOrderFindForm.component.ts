@@ -1,14 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import $log from 'hlog';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { SfeFindWorkOrderListRequestDTO } from '../../../../common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
 import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
@@ -30,7 +29,6 @@ export class WorkOrderFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     context: string = null;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -55,16 +53,16 @@ export class WorkOrderFindFormComponent implements OnInit {
     lastRowCLickedId?: any;
     toggleBtn?: string;
     allOpenStatusSelected?: boolean;
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 
         this.isOKDisabled = true;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList( "workOrderMRU" );
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList( "workOrderMRU" );
         this.findFormData.workOrderStatus = ["REL", "WIP"]
         this.allOpenStatusSelected = true;
         this.getWorkOrderTypeList();
@@ -246,10 +244,10 @@ export class WorkOrderFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         if ( this.findFormData.workOrder ) {
-            this.dataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
+            this.angularDataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
         }
         if ( this.findFormData.partNumber ) {
-            this.dataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
+            this.angularDataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
         }
         let params : SfeFindWorkOrderListRequestDTO = {
             workOrder:                 this.findFormData.workOrder,

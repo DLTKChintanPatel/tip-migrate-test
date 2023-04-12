@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CriteriaStatusListService } from './criteriaStatusList.service';
 import { CriteriaStatusService } from '../criteriaStatus.service';
 import {CriteriaStatusDomain} from '../criteriaStatus.domain';
@@ -32,15 +32,15 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
     domain: CriteriaStatusDomain;
     criteriaStatusGridConfig: TipGridConfig<any>;
     criteriaStatusGridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(criteriaStatusListService: CriteriaStatusListService, dataService: DataService,
+    constructor(criteriaStatusListService: CriteriaStatusListService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, criteriaStatusService: CriteriaStatusService, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("criteriaStatusList", dataService, uiRouter, criteriaStatusDomain, tipSharedService);
+        super("criteriaStatusList", angularDataService, uiRouter, criteriaStatusDomain, tipSharedService);
 
         this.criteriaStatusListService = criteriaStatusListService;
         this.criteriaStatusService = criteriaStatusService;
@@ -51,9 +51,9 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
         this.domain = criteriaStatusDomain;
         this.criteriaStatusGridData = [];
         this.uiRouter = uiRouter;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -65,7 +65,7 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.criteriaStatusGridHelper = new GridHelper(this.dataService, this.criteriaStatusGridContainer, this.criteriaStatusGridGenericName, this.dataGrid.getGridInstance());
+        this.criteriaStatusGridHelper = new GridHelper(this.angularDataService, this.criteriaStatusGridContainer, this.criteriaStatusGridGenericName, this.dataGrid.getGridInstance());
         this.criteriaStatusGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentCriteriaStatusGridResults.bind(this.domain),

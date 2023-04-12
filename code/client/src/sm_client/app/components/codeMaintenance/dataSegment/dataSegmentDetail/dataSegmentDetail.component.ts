@@ -21,7 +21,7 @@ import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachmen
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
 import { CustomElementCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementCreateRequestDTO.model';
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CustomElementAuditTrailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementAuditTrailRequestDTO.model';
 import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
 import { GetCustomElementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCustomElementRequestDTO.model';
@@ -32,6 +32,7 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '.
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'data-segment-detail',
@@ -47,7 +48,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     domain: DataSegmentDomain;
     filteredReceiverIntefaceFieldList: string[];
     findFormLoaded: any;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     methods: string[];
     methodDesc: string;
     methodDescs: { '%': any; 'F': any; };
@@ -169,14 +170,14 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.dataSegmentDetailService = dataSegmentDetailService;
         this.dataSegmentService = dataSegmentService;
         this.domain = dataSegmentDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         });
         this.subscribeToEventQueueService(this.domain, 'SEGMENT_RECORD_CHANGED', ()=>{
@@ -206,28 +207,28 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.dataSegmentHistoryGridHelper   = new GridHelper(this.dataService, this.dataSegmentHistoryGridContainer, this.dataSegmentHistoryGenericName, this.dataSegmentHistoryGridComponent.getGridInstance());
+        this.dataSegmentHistoryGridHelper   = new GridHelper(this.angularDataService, this.dataSegmentHistoryGridContainer, this.dataSegmentHistoryGenericName, this.dataSegmentHistoryGridComponent.getGridInstance());
         this.configureGrids();
     }
     
     configureGrids(): void {
         if(this.customDataCalcGridComponent){
-            this.customDataCalGridHelper        = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalGridGenericName, this.customDataCalcGridComponent.getGridInstance());
+            this.customDataCalGridHelper        = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalGridGenericName, this.customDataCalcGridComponent.getGridInstance());
             this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
         }
         if(this.invItemNumberGridHelper){
-            this.invItemNumberGridHelper        = new GridHelper(this.dataService, this.invItemNumberGridContainer, this.invItemNumberGridGenericName, this.invItemNumberGridComponent.getGridInstance());
+            this.invItemNumberGridHelper        = new GridHelper(this.angularDataService, this.invItemNumberGridContainer, this.invItemNumberGridGenericName, this.invItemNumberGridComponent.getGridInstance());
             this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         }
         if(this.pieceLevelElementsGridHelper){
-            this.pieceLevelElementsGridHelper   = new GridHelper(this.dataService, this.pieceLevelDataCaptureGridContainer, this.pieceLevelElementsGridGenericName, this.pieceLevelElementsGridComponent.getGridInstance());
+            this.pieceLevelElementsGridHelper   = new GridHelper(this.angularDataService, this.pieceLevelDataCaptureGridContainer, this.pieceLevelElementsGridGenericName, this.pieceLevelElementsGridComponent.getGridInstance());
         }
         if(this.recordAssetGroupGridHelper){
-            this.recordAssetGroupGridHelper     = new GridHelper(this.dataService, this.recordAssetGroupsGridContainer, this.recordAssetGroupsGridGenericName, this.recordAssetGroupsGridComponent.getGridInstance());
+            this.recordAssetGroupGridHelper     = new GridHelper(this.angularDataService, this.recordAssetGroupsGridContainer, this.recordAssetGroupsGridGenericName, this.recordAssetGroupsGridComponent.getGridInstance());
             this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
         }
         if(this.timeLapseEventListGridHelper){
-            this.timeLapseEventListGridHelper   = new GridHelper(this.dataService, this.timeLapseEventListGridConainer, this.timeLapseEventListGenericName, this.timeLapseEventListGridComponent.getGridInstance());
+            this.timeLapseEventListGridHelper   = new GridHelper(this.angularDataService, this.timeLapseEventListGridConainer, this.timeLapseEventListGenericName, this.timeLapseEventListGridComponent.getGridInstance());
         }
 
         this.loadTimeLapseEventListGrid();
@@ -236,16 +237,16 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     initializeVariables(){
         this.customDataCalcGridContainer = "dataSegmentCustomDataGridContainer";
         this.editCustomDataRow = false;
-        this.dataSegmentHistoryGridContainer = this.enums.DATA_SEGMENT_HISTORY_GRID_CONTAINER;
-        this.dataSegmentHistoryGenericName = this.enums.DATA_SEGMENT_HISTORY_GENERIC_NAME;
-        this.invItemNumberGridContainer = this.enums.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
-        this.invItemNumberGridGenericName = this.enums.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
+        this.dataSegmentHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_HISTORY_GRID_CONTAINER;
+        this.dataSegmentHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_HISTORY_GENERIC_NAME;
+        this.invItemNumberGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_INVENTORY_GRID_CONTAINER;
+        this.invItemNumberGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_INVENTORY_GRID_GENERIC_NAME;
         this.invItemNumberGridData = [];
         this.currentInvItemNumberSelectedRecord = {};
         this.pieceLevelDataCaptureGridContainer = "pieceLevelDataCaptureGridContainer";
-        this.recordAssetGroupsGridContainer = this.enums.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
-        this.timeLapseEventListGridConainer = this.enums.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
-        this.timeLapseEventListGenericName = this.enums.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
+        this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
+        this.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
+        this.timeLapseEventListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
         this.timeLapseEventListData = [];
         
         this.submitData = { invItemNumber: '' };

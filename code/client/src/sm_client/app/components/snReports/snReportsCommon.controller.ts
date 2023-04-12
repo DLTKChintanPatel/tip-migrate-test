@@ -2,7 +2,7 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SnReportsDomain } from './snReports.domain';
 import BaseComponentController from '../baseComponent.controller';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
@@ -14,7 +14,7 @@ export class SnReportsCommonController extends BaseComponentController {
     domain: SnReportsDomain;
 
     constructor(name: string, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, uiRouter, null, tipSharedService);
     }
 }
 

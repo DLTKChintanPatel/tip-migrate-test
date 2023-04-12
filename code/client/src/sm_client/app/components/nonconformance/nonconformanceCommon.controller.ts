@@ -1,5 +1,5 @@
 import lodash from "lodash";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController, { AttachmentModuleName} from "../baseComponent.controller";
 import NonconformanceDomain from "./nonconformance.domain";
@@ -70,6 +70,7 @@ import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncW
 import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ReassignNcRequestDTO } from '../../common/dataservice/dto/reassignNcRequestDTO.model';
+import { map } from "rxjs/operators";
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -203,7 +204,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
 		public notificationService: NotificationService, public nonconformanceService: NonconformanceService) {
 		
-			super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+			super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
 	}
 
@@ -212,7 +213,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.getPwAdmin();
         
         if (!this.domain.startMs) {
-            this.domain.startMs = this.tipSharedService.dataService.getStartMs();
+            this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
         this.domain.allAttachmentBarComponents = [];
         this.domain.updateTcModalRecord = {};
@@ -670,11 +671,11 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.dataModified();
         }
         let params = { ...this.popup67Obj };
-        this.tipSharedService.dataService.updateNcCostPopupData(params)
-            .then(data => {
+        this.tipSharedService.angularDataService.updateNcCostPopupData(params).pipe(map(response => response.body))
+            .subscribe(data => {
                 $log.info('popUp75PnList: ', data);
-                if (data.data.message) {
-                    let warningMessage = data.data.message;
+                if (data.message) {
+                    let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -1716,7 +1717,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     async okClickedOnUpdateTcModal(): Promise<void> {
         if (this.isFieldsArePopulatedForAssociatedUpdateOptions()) {
             if (this.domain.updateTcModalRecord.replacePartNumber) {
-                this.tipSharedService.dataService.addMRUEntry('partNumberMRU', this.domain.updateTcModalRecord.replacePartNumber);
+                this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.domain.updateTcModalRecord.replacePartNumber);
             }
             let isSuccess = true;
             if (this.domain.updateTcModalRecord.updateOption != "doNotUpdate") {
@@ -1897,7 +1898,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     loadWoOperationsListIfWorkFlowUpdatedFromSFE(): void {
         this.ncWorkflowUpdated = false;
-        this.tipSharedService.rootScope.$broadCast("UPDATE_STEP_NC_STATUS");
+        this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
     }
 
     setCustomElementsReadOnlyLogic(isReadOnly: boolean): void {

@@ -3,12 +3,11 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { CmVoidQueryService } from './cmVoidQuery.service';
 import {CmVoidDomain} from '../cmVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -18,7 +17,6 @@ import $log from 'hlog';
 import { ChangeManagementFindFormComponent } from '../../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component';
 import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { PoNumberFindFormComponent } from '../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import Enums from '../../../common/enums';
 
 @Component({
 	selector: 'cm-void-query',
@@ -26,7 +24,7 @@ import Enums from '../../../common/enums';
   })
 export class CmVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     cmVoidQueryService: CmVoidQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -41,16 +39,16 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     lookUpUIElementById: any;
     criticalView: TipQaUiElement[];
 
-    constructor(cmVoidQueryService: CmVoidQueryService, dataService: DataService, 
+    constructor(cmVoidQueryService: CmVoidQueryService, angularDataService: AngularDataService, 
         cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmVoidQuery", dataService, uiRouter, cmVoidDomain, tipSharedService);
+        super("cmVoidQuery", angularDataService, uiRouter, cmVoidDomain, tipSharedService);
         
         this.cmVoidQueryService = cmVoidQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = cmVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -156,7 +154,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     runQuery() {
         if (this.query.cmStatus.length <= 0) {
             let warningMessage = this.vari[0].MUST_SELECT_STATUS;
-            this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         let params = {

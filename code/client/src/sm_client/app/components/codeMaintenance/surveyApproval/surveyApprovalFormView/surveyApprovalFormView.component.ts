@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { SurveyApprovalFormViewService } from './surveyApprovalFormView.service';
 import { SurveyApprovalDomain } from '../surveyApproval.domain';
@@ -20,7 +20,7 @@ import {CodeCreateRequestDTO} from "../../../../common/dataservice/dto/codeCreat
 })
 export class SurveyApprovalFormView extends BaseComponentController implements OnInit, OnDestroy {
     surveyApprovalFormViewService: SurveyApprovalFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SurveyApprovalDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(surveyApprovalFormViewService: SurveyApprovalFormViewService, dataService: DataService,
+    constructor(surveyApprovalFormViewService: SurveyApprovalFormViewService, angularDataService: AngularDataService,
         surveyApprovalDomain: SurveyApprovalDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("surveyApprovalFormView", dataService, uiRouter, surveyApprovalDomain, tipSharedService);
+        super("surveyApprovalFormView", angularDataService, uiRouter, surveyApprovalDomain, tipSharedService);
 
         this.surveyApprovalFormViewService = surveyApprovalFormViewService;
         this.domain = surveyApprovalDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

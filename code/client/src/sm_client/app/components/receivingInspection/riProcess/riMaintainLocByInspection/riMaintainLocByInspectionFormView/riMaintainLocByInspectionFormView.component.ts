@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiMaintainLocByInspectionFormViewService } from './riMaintainLocByInspectionFormView.service';
 import { RiMaintainLocByInspectionDomain } from '../riMaintainLocByInspection.domain';
@@ -21,7 +21,7 @@ import {RiRecordLocationUpdateRequestDTO} from "../../../../../common/dataservic
 })
 export class RiMaintainLocByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiMaintainLocByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -37,22 +37,22 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
     @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
     @ViewChild(WarehouseFindFormComponent) warehouseFindFormComponent: WarehouseFindFormComponent;
 
-    constructor(riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService, dataService: DataService,
+    constructor(riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService, angularDataService: AngularDataService,
         riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riMaintainLocByInspectionFormView", dataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
+        super("riMaintainLocByInspectionFormView", angularDataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
 
         this.riMaintainLocByInspectionFormViewService = riMaintainLocByInspectionFormViewService;
         this.domain = riMaintainLocByInspectionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.locationMRUValues = this.dataService.getMRUList('locationMRU');
-        this.warehouseMRUValues = this.dataService.getMRUList('warehouseMRU');
+        this.locationMRUValues = this.angularDataService.getMRUList('locationMRU');
+        this.warehouseMRUValues = this.angularDataService.getMRUList('warehouseMRU');
     }
 
     ngOnDestroy(): void {
@@ -82,10 +82,10 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
 
     updateMRUs () {
         if (this.domain.queryData.location) {
-            this.dataService.addMRUEntry('locationMRU', this.domain.queryData.location);
+            this.angularDataService.addMRUEntry('locationMRU', this.domain.queryData.location);
         }
         if (this.domain.queryData.warehouse) {
-            this.dataService.addMRUEntry('warehouseMRU', this.domain.queryData.warehouse);
+            this.angularDataService.addMRUEntry('warehouseMRU', this.domain.queryData.warehouse);
         }
     }
 

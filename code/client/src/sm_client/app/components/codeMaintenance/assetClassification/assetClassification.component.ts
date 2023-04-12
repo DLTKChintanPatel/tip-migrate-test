@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {AssetClassificationDomain} from './assetClassification.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -14,20 +14,20 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     templateUrl: './assetClassification.html'
   })
 export class AssetClassification extends BaseComponentController implements OnInit, OnDestroy{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AssetClassificationDomain;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(private assetClassificationService: AssetClassificationService, dataService: DataService,
+    constructor(private assetClassificationService: AssetClassificationService, angularDataService: AngularDataService,
         assetClassificationDomain: AssetClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetClassification", dataService, uiRouter, assetClassificationDomain, tipSharedService);
+        super("assetClassification", angularDataService, uiRouter, assetClassificationDomain, tipSharedService);
         this.domain = assetClassificationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

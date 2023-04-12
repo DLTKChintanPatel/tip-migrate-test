@@ -3,7 +3,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { WorkCenterDomain } from '../workCenter.domain';
 import { WorkCenterCommonController } from '../workCenterCommon.controller';
@@ -15,22 +15,22 @@ import { WorkCenterQueryService } from './workCenterQuery.service';
   })
 export class WorkCenterQuery extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterQueryService: WorkCenterQueryService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     workCenterMRUValues: any;
 
-    constructor(workCenterQueryService: WorkCenterQueryService, dataService: DataService, workCenterDomain: WorkCenterDomain,
+    constructor(workCenterQueryService: WorkCenterQueryService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('workCenterQuery', dataService, uiRouter, workCenterDomain, tipSharedService);
+        super('workCenterQuery', angularDataService, uiRouter, workCenterDomain, tipSharedService);
         this.workCenterQueryService = workCenterQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
     }
 
     ngOnInit(): void {
@@ -57,7 +57,7 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
     queryData() {
         $log.info( 'queryData' );
         if (this.domain.queryData.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
         let params = {
             "workCenter":   this.domain.queryData.workCenter,

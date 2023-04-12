@@ -19,7 +19,7 @@ export class SourceInspectionCommonController extends BaseComponentController {
 
     constructor(name: string,public sourceInspectionService: SourceInspectionService,public domain: SourceInspectionDomain,
         tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
 
     }

@@ -1,5 +1,4 @@
 import $log from 'hlog';
-import { getGridInstance } from '../../../grid/grid.controller';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -58,8 +57,8 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         this.stateName = this.uiRouter.globals.current.name;
         this.warningMessage = "";
         this.domain.sName = this.stateName;
-        this.dmActionHistoryGridContainer = this.enums.DM_ACTION_HISTORY_GRID_CONTAINER;
-        this.dmActionHistoryGenericName = this.enums.DM_ACTION_HISTORY_GENERIC_NAME;
+        this.dmActionHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_ACTION_HISTORY_GRID_CONTAINER;
+        this.dmActionHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_ACTION_HISTORY_GENERIC_NAME;
         this.dmActionHistoryData = [];
 
         this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
@@ -79,11 +78,11 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         this.currentActionHistoryComments = '';
         this.screenIsViewOnly = true;
         if ( this.userData.suppliers && this.userData.suppliers.length > 0 ) {
-            this.uiRouter.stateService.go( this.tipSharedService.rootScope.previousState  ); 
+            this.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getPreviousState() ); 
         } else {
             if ( !this.vari ) {
                this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY',  () => {
-                    this.vari = this.dataService.returnLanguage();
+                    this.vari = this.angularDataService.returnLanguage();
                     this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig();
                 } );
             }
@@ -101,13 +100,13 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.dmActionHistoryGridContainer, this.dmActionHistoryGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.dmActionHistoryGridContainer, this.dmActionHistoryGenericName, this.dataGrid.getGridInstance());
         if (listNullOrEmpty(this.userData.suppliers)) {
             if (this.vari) {
                 this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig();
             } else {
-                this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-                    this.vari = this.dataService.returnLanguage();
+                this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                    this.vari = this.angularDataService.returnLanguage();
                     this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig( );
                 } );
             }
@@ -162,7 +161,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
 
             if (this.dmActionHistoryData.length > 0 && this.firstLoad) {
                 this.firstLoad = false;
-                var dataGrid = getGridInstance(this.dmActionHistoryGridContainer);
+                var dataGrid = this.dataGrid.getGridInstance();
                 var lastSelectedRow = this.domain.getSelectedListRow();
                 var keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {

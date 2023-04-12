@@ -208,14 +208,14 @@
     <div class="row">
         <div class="col-sm-12">
             <!--<div id="gridContainer" dx-data-grid="gridConfiguration"></div>-->
-            <tip-grid-angular 
+            <tip-grid 
                 [gridContainer]="sourceResultsGridContainer" 
                 [gridConfig]="sourceResultsGridConfig" 
                 [results]="siCritGridData" 
                 [stateGenericName]= "sourceResultsGenericName"
                 [lang]= "vari[0]"
               >
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
     <div class="row" *ngIf="upper">
@@ -329,8 +329,8 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular [gridContainer]="standardTextGridContainer"
-                                 [gridConfig]="standardTextGridConfig" [results]="standardTextGridData"></tip-grid-angular>
+                                <tip-grid [gridContainer]="standardTextGridContainer"
+                                 [gridConfig]="standardTextGridConfig" [results]="standardTextGridData"></tip-grid>
                             </div>
                         </div>
                     </div>

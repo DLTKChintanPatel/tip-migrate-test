@@ -1,16 +1,15 @@
 // LINT_TAG 8DC2ED06BDC7D44DC4796E030BAA71C1E12301ADC00C600E1FC521533CF098DC
 'use strict';
 import $log from 'hlog';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import {ComplaintCodeListService} from "./complaintCodeList.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {ComplaintCodeDomain} from "../complaintCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";
@@ -23,7 +22,7 @@ import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource
 
 export class ComplaintCodeList extends ComplaintCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     complaintCodeListService: ComplaintCodeListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -36,15 +35,15 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
     complaintCodeGridHelper: GridHelper;
     complaintCodeGridDataSource: TipGridDataSource<any>;
 
-    constructor(complaintCodeListService: ComplaintCodeListService, dataService: DataService, complaintCodeDomain: ComplaintCodeDomain,
+    constructor(complaintCodeListService: ComplaintCodeListService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService,) {
-        super("complaintCodeList", dataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+        super("complaintCodeList", angularDataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.complaintCodeListService = complaintCodeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = complaintCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_COMPLAINT_CODE_LIST_GENERIC_NAME;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_COMPLAINT_CODE_LIST_GRID_CONTAINER;
@@ -69,7 +68,7 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.complaintCodeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.complaintCodeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.complaintCodeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

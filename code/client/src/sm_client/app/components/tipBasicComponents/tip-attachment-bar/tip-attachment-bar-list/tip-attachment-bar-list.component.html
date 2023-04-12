@@ -10,9 +10,9 @@
     style="display:none">
     <table>
         <tr>
-            <th class="smallText smallPadding">{{ vari[0].FILE_NAME}}
+            <th class="smallText smallPadding">{{ vari?.[0]?.FILE_NAME}}
             </th>
-            <th class="smallText smallPadding">{{ vari[0].PROPRIETARY}}
+            <th class="smallText smallPadding">{{ vari?.[0]?.PROPRIETARY}}
             </th>
         </tr>
         <tr *ngFor="let attachment of attachments">

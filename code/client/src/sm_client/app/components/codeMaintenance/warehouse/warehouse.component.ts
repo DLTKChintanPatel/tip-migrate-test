@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { WarehouseCommonController } from "./warehouseCommon.controller";
 import { WarehouseDomain } from "./warehouse.domain";
@@ -18,23 +18,23 @@ import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types"
 
 export class Warehouse extends WarehouseCommonController implements OnInit, OnDestroy{
     warehouseService: WarehouseService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     showPartNumberRelation: boolean;
 
-    constructor(warehouseService: WarehouseService, dataService: DataService, warehouseDomain: WarehouseDomain,
+    constructor(warehouseService: WarehouseService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("warehouse", dataService, uiRouter, warehouseDomain, tipSharedService);
+        super("warehouse", angularDataService, uiRouter, warehouseDomain, tipSharedService);
         
         this.warehouseService = warehouseService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.validateUnAuthorizedAccess("MDfrmWarehouse953", "NOT_AUTHORIZED");
         this.domain.readOnly = this.userData.menuAccessMap.MDfrmWarehouse953.accessType == 'E' ? false : true;

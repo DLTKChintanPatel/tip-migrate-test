@@ -47,7 +47,7 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
 
     ngAfterViewInit(): void {
 
-        this.woBOMGridHelper = new GridHelper(this.tipSharedService.dataService, this.woBOMGridContainer, this.woBOMGridGenericName, this.woBOMGridComponent.getGridInstance());
+        this.woBOMGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woBOMGridContainer, this.woBOMGridGenericName, this.woBOMGridComponent.getGridInstance());
         this.woBOMGridConfig = this.listGetGridConfig();
 
     }
@@ -65,8 +65,8 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
         if ( this.vari ) {
             this.woBOMGridConfig = this.listGetGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY',() => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.woBOMGridConfig = this.listGetGridConfig( );
             } );
         }

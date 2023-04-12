@@ -31,9 +31,9 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     viewOnly: boolean;
-    partNumberMRUValues: Map<string, string>;
-    supplierMRUValues: Map<string, string>;
-    siteCodeMRUValues: Map<string, string>;
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
+     siteCodeMRUValues: string[];
     siteCodeList: string[];
     memoText: string;
     memoTextEdited: boolean;

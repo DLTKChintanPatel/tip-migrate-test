@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import lodash from "lodash";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -32,9 +32,9 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(ipCommonCriteriaReviewService: IpCommonCriteriaReviewService, dataService: DataService, uiRouter:
+    constructor(ipCommonCriteriaReviewService: IpCommonCriteriaReviewService, angularDataService: AngularDataService, uiRouter:
         UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaReview",dataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService);
+        super("ipCommonCriteriaReview",angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService);
 
         this.ipCommonCriteriaReviewService = ipCommonCriteriaReviewService;
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;

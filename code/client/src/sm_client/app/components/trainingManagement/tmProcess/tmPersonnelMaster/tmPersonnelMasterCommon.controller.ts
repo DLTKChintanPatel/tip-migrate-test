@@ -17,7 +17,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
     isDeleteLoginIdRecords: boolean;
 
     constructor(name: string, tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, tmPersonnelMasterDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, tmPersonnelMasterDomain, tipSharedService);
         this.domain = tmPersonnelMasterDomain;
         this.tmPersonnelMasterService = tmPersonnelMasterService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

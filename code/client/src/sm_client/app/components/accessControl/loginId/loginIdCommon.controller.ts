@@ -30,14 +30,14 @@ export class LoginIdCommonController extends BaseComponentController {
     modifyPassModalPassFieldChanged: boolean;
 
     constructor(name: string, public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
         this.domain.isScreenReadOnly = false;
         this.domain.allAttachmentBarComponents = [];
         this.domain.cantAddNewLoginId = !(this.userCanEditPage('ACfrmLoginIdSetup318') && this.userCanEditPage('ACtsFormView319') && this.userCanEditPage('ACtsAccessControlPrivileges319') && this.userCanEditPage('ACtsSecurityGroups319'));
         this.hasSavedAttachmentBars = false;
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.loginIdService.returnLanguage();
         });
 
@@ -46,7 +46,7 @@ export class LoginIdCommonController extends BaseComponentController {
         }
 
 
-        tipSharedService.rootScope.$on('BUSINESS_UNIT_CHANGED', (event, arg) => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'BUSINESS_UNIT_CHANGED', () => {
             this.userData = this.loginIdService.getUser().getUserData();
             this.domain.onBusinessUnitUpdated(this.userData);
         });
@@ -402,7 +402,7 @@ export class LoginIdCommonController extends BaseComponentController {
             currentBusinessUnitToSave = lodash.cloneDeep(this.domain.currentBusinessUnitDetail);
 
             if (currentBusinessUnitToSave.restrictCustomer) {
-                this.dataService.addMRUEntry('customerNumberMRU', currentBusinessUnitToSave.restrictCustomer);
+                this.angularDataService.addMRUEntry('customerNumberMRU', currentBusinessUnitToSave.restrictCustomer);
             }
         }
 
@@ -872,8 +872,8 @@ export class LoginIdCommonController extends BaseComponentController {
                 window.open("../saml/login", '_blank');
                 showModal("#newuserDetectMessage");
             } else {
-                this.dataService.changeOtherPassword(this.modifyPassword).then(result => {
-                    let message = result.data.message;
+                this.angularDataService.changeOtherPassword(this.modifyPassword).subscribe(result => {
+                    let message = result.message;
                     console.log(message);
                     if (message == "SUCCESS") {
                         hideModal("#modifyPassword");

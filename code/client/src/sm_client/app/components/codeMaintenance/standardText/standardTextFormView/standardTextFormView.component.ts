@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { StandardTextFormViewService } from './standardTextFormView.service';
 import { StandardTextDomain } from '../standardText.domain';
@@ -24,7 +24,7 @@ import lodash from 'lodash';
 })
 export class StandardTextFormView extends StandardTextCommonController implements OnInit, OnDestroy, AfterViewInit {
     standardTextFormViewService: StandardTextFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: StandardTextDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -42,14 +42,14 @@ export class StandardTextFormView extends StandardTextCommonController implement
     @ViewChild("attachmentBar") attachmentBar: TipAttachmentBarComponent;
     @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;
 
-    constructor(standardTextFormViewService: StandardTextFormViewService, dataService: DataService,
+    constructor(standardTextFormViewService: StandardTextFormViewService, angularDataService: AngularDataService,
         standardTextDomain: StandardTextDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("standardTextFormView", dataService, uiRouter, standardTextDomain, tipSharedService);
+        super("standardTextFormView", angularDataService, uiRouter, standardTextDomain, tipSharedService);
 
         this.standardTextFormViewService = standardTextFormViewService;
         this.domain = standardTextDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 

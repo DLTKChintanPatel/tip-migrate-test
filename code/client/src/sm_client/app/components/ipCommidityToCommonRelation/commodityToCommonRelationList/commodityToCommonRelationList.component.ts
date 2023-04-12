@@ -7,7 +7,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -23,14 +23,14 @@ import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRel
 export class CommodityToCommonList extends IpCommodityToCommonRelationController implements OnInit, OnDestroy, AfterViewInit {
     commodityToCommonListService: CommodityToCommonListService;
     domain: IpCommodityToCommonRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     gridInfo: CodeMaintenanceGridInfo<GCommCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(commodityToCommonListService: CommodityToCommonListService, dataService: DataService,
+    constructor(commodityToCommonListService: CommodityToCommonListService, angularDataService: AngularDataService,
         commodityToCommonDomain: IpCommodityToCommonRelationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityToCommonList", null, dataService, uiRouter, commodityToCommonDomain, tipSharedService);
+        super("commodityToCommonList", null, angularDataService, uiRouter, commodityToCommonDomain, tipSharedService);
 
         this.commodityToCommonListService = commodityToCommonListService;
 
@@ -39,7 +39,7 @@ export class CommodityToCommonList extends IpCommodityToCommonRelationController
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMODITY_LIST_GENERIC_NAME;
 
         this.domain = commodityToCommonDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class CommodityToCommonList extends IpCommodityToCommonRelationController
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GCommCode, CommodityToCommonRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GCommCode, CommodityToCommonRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.commodityToCommonListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

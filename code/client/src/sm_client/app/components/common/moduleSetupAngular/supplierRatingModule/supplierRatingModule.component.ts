@@ -28,8 +28,8 @@ export class SupplierRatingModuleComponent {
 
     constructor(private supplierRatingModuleService: SupplierRatingModuleService, private tipSharedService: TipSharedService) {
         this.name = 'supplierRatingModule';
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
-        this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {

@@ -38,9 +38,9 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
         this.mapSource = null;
         this.tcmWorkOrderGridData = [];
         this.firstLoad = true;
-        this.domain.mode = this.enums.FROM_MODE_BROWSE;
-        this.gridListContainer = this.enums.WORK_ORDER_RELATION_GRID_CONTAINER;
-        this.gridListGenericName = this.enums.WORK_ORDER_RELATION_GRID_GENERIC_NAME;
+        this.domain.mode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WORK_ORDER_RELATION_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WORK_ORDER_RELATION_GRID_GENERIC_NAME;
 
         // CLEAR UNSAVED CHANGES ON PAGE CHANGE
         this.domain.currentInputField = {
@@ -71,7 +71,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
     }
 
     ngAfterViewInit(): void {
-        this.tcmWorkOrderRelationListGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.tcmWorkOrderRelationListGrid.getGridInstance());
+        this.tcmWorkOrderRelationListGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.tcmWorkOrderRelationListGrid.getGridInstance());
         this.gridListConfig = this.listGetGridConfig();
     }
 
@@ -122,7 +122,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
             "store":    this.domain.originalGridData,
             "paginate": false
         });
-        if (this.domain.mode == this.enums.FROM_MODE_BROWSE) {
+        if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE) {
             this.domain.setBrowseModeButtonState();
         }
     }
@@ -186,7 +186,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
+            if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW || this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
                 e.component.selectRows([this.domain.currentSelectedRecord], false);
             }
         };
@@ -194,7 +194,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (this.domain.mode == this.enums.FROM_MODE_NEW || this.domain.mode == this.enums.FROM_MODE_EDIT) {
+                if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW || this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
                     return;
                 }
                 this.domain.currentSelectedRecord = e.data;
@@ -203,7 +203,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
                 // update input field here because onSelectionChanged is fired before onRowClick.
                 this.updateInputField();
                 // selection change. So, update browse mode button state
-                if (this.domain.mode == this.enums.FROM_MODE_BROWSE) {
+                if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE) {
                     this.domain.setBrowseModeButtonState();
                 }
 

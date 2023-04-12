@@ -47,7 +47,7 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
         super.onDestroy();
     }
     ngAfterViewInit() {
-        this.specificCriteriaUsageGridHelper = new GridHelper(this.dataService, this.specificCriteriaUsageGridContainer, 
+        this.specificCriteriaUsageGridHelper = new GridHelper(this.angularDataService, this.specificCriteriaUsageGridContainer, 
             this.specificCriteriaUsageGenericName, this.dataGrid.getGridInstance());
         this.specificCriteriaUsageListGridConfig = this.getSpecificCriteriaUsageGridConfig();
         this.loadListData(this.domain.getCurrentSelectedRecord());

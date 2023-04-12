@@ -61,7 +61,7 @@ export class ReceivingDelivery extends ProcessMonthlyResultsCommonController imp
     }
 
     setupGrid() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.receivingDeliveryGridData.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.receivingDeliveryGridData.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
         this.gridConfigEarlyLate = this.listGridConfigEarlyLate();
     }

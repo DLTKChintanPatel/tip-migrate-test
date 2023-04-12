@@ -21,7 +21,7 @@ import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stat
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpInspectService } from '../ipInspect.service';
 import { ipInspectListService } from './ipInspectList.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { ItemMasterControlFindFormComponent } from '../../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
@@ -103,15 +103,15 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.selectedPartOnHold = false;
         this.results = null;
         this.disabledMessage = null;
-        this.pivotGridContainer = this.enums.IP_INSPECT_LIST_PIVOT_CONTAINER;
-        this.pivotGridGenericName = this.enums.IP_INSPECT_LIST_PIVOT_GENERIC_NAME;
+        this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_INSPECT_LIST_PIVOT_CONTAINER;
+        this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_INSPECT_LIST_PIVOT_GENERIC_NAME;
 
         if (this.tipSharedService.stateInfoService.stateInfo?.currentStateParams) {
             this.passedQuery = this.tipSharedService.stateInfoService.stateInfo.currentStateParams;
         }
 
-        this.gridContainer = this.enums.IP_LIST_GRID_CONTAINER;
-        this.ipListGenericName = this.enums.IP_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_CONTAINER;
+        this.ipListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_GENERIC_NAME;
         
         $log.info( "locus: ", this.domain.locus );
         if ( this.domain.isShopFloorIP ) {
@@ -151,7 +151,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         }
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
             this.getGridData();
         });
@@ -168,7 +168,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     ngAfterViewInit(): void {
         this.loadPivotGrid = true;
         this.domain.dataGrid = this.dataGrid;
-        this.ipInspectListGridHelper = new GridHelper(this.dataService, this.gridContainer, this.ipListGenericName, this.dataGrid.getGridInstance());
+        this.ipInspectListGridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.ipListGenericName, this.dataGrid.getGridInstance());
         this.domain.ipInspectListGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),
@@ -182,7 +182,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
         setTimeout(() => {
             this.loadPivotGrid = true;
-            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
             this.updatePivotDataSource();
             this.setPivotGridConfig();
         }, 100);

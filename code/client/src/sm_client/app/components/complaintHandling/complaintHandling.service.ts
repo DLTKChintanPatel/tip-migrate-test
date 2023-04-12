@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import DataService from "../../common/dataservice/dataService";
 import { GSubscriptionIdent } from "../../common/dataservice/domain/gSubscriptionIdent.model";
 import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { ChCustomDataGetRequestDTO } from "../../common/dataservice/dto/chCustomDataGetRequestDTO.model";
@@ -34,7 +33,7 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
     providedIn: "root"
 })
 export class ComplaintHandlingService {
-    constructor(private dataService: DataService, private angularDataService: AngularDataService) {   
+    constructor(private angularDataService: AngularDataService) {   
     }
 
     getChTypeList ( ) {

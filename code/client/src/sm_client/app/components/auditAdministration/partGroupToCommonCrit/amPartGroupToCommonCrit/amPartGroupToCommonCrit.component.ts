@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 
 import BaseComponentController from '../../../baseComponent.controller';
@@ -32,7 +32,7 @@ import { AmPartGroupToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/commo
 })
 export class PartGroupToCommonCritFormView extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PartGroupToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -64,14 +64,14 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     oldRecord: AmPgrpToCrit;
     mapSource: DataSource<AmPgrpToCrit, AmPgrpToCrit>;
 
-    constructor(partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService, dataService: DataService,
+    constructor(partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService, angularDataService: AngularDataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCritFormView", dataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
+        super("partGroupToCommonCritFormView", angularDataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
 
         this.partGroupToCommonCritFormViewService = partGroupToCommonCritFormViewService;
         this.domain = partGroupToCommonCritDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.originalGridData = [];
         this.amPartGroupToCommonCritListGridData = [];
@@ -100,7 +100,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
 
     ngAfterViewInit() {
         this.partGuoupToCommCritRelationGridConfig = this.getListGridConfigs();
-        this.partGuoupToCommCritRelationGridHelper = new GridHelper(this.dataService, this.partGuoupToCommCritRelationGridContainer, 
+        this.partGuoupToCommCritRelationGridHelper = new GridHelper(this.angularDataService, this.partGuoupToCommCritRelationGridContainer, 
                 this.partGuoupToCommCritRelationGridGenericName, this.dataGrid.getGridInstance());
         this.loadCommonCritList();
     }

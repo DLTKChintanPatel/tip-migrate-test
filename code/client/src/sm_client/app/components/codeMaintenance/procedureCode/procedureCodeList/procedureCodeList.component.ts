@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ProcedureCodeListService } from './procedureCodeList.service';
 import {ProcedureCodeDomain, ProcedureCodeDomainEventTypes} from '../procedureCode.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/g
 export class ProcedureCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     procedureCodeListService: ProcedureCodeListService;
     domain: ProcedureCodeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtCommCodeReponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(procedureCodeListService: ProcedureCodeListService, dataService: DataService,
+    constructor(procedureCodeListService: ProcedureCodeListService, angularDataService: AngularDataService,
         procedureCodeDomain: ProcedureCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureCodeList", dataService, uiRouter, procedureCodeDomain, tipSharedService);
+        super("procedureCodeList", angularDataService, uiRouter, procedureCodeDomain, tipSharedService);
 
         this.procedureCodeListService = procedureCodeListService;
 
@@ -40,9 +40,9 @@ export class ProcedureCodeList extends BaseComponentController implements OnInit
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROCEDURE_CODE_GRID_GENERIC_NAME;
 
         this.domain = procedureCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -51,7 +51,7 @@ export class ProcedureCodeList extends BaseComponentController implements OnInit
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtCommCodeReponseDTO, ProcedureCodeDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtCommCodeReponseDTO, ProcedureCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.procedureCodeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

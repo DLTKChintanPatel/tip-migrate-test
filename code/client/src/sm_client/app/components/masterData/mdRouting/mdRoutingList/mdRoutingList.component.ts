@@ -6,7 +6,6 @@ import { UIRouter } from '@uirouter/core';
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { getAllSortOptions, GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -36,12 +35,11 @@ export class MdRoutingListComponent extends BaseComponentController implements O
     gridListHelper: GridHelper;
     @ViewChild('gridListComponent') gridListComponent: GridComponent;
 
-    constructor(mdRoutingListService : MdRoutingListService, dataService: DataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
-        super("mdRoutingList", dataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingListService : MdRoutingListService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdRoutingComponent: MdRoutingComponent){
+        super("mdRoutingList", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         this.angularDataService = angularDataService;
         this.mdRoutingComponent = mdRoutingComponent;
-        this.dataService = dataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingListService = mdRoutingListService;
         this.vari = this.angularDataService.returnLanguage();
@@ -84,7 +82,7 @@ export class MdRoutingListComponent extends BaseComponentController implements O
     }
 
     ngAfterViewInit(): void{
-        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, this.routingListGenericName, this.gridListComponent.getGridInstance());
+        this.gridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.routingListGenericName, this.gridListComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs(this);
     }
 
