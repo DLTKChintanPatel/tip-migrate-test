@@ -648,10 +648,10 @@ public class NonconformanceListDAO extends BaseDAO {
                         "ASSIGN_TO", "TASK_COMPLETE", "T", siteCodeActivated, loginid, businessUnit));
                 sql.append(" OR ");
                 sql.append(getNoCauseCodeCheckSqlForNcList());
-                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' and NCLINE_C.CA_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T'))");
-                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' and NCLINE_D.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T'))");
-                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' and (NCLINE_D.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T')) ");
-                sql.append(" OR (NCLINE_C.CA_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T')))");
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'C' and NCLINE_C.CA_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T' AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList)))");
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'T' and NC_TYPE_HIST.SR_CAUSE_CODE_USED_FROM_TAB = 'D' and NCLINE_D.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T' AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList)))");
+                sql.append(" OR (NC_TYPE_HIST.TYPE_SR_RATE = 'F' and (NCLINE_D.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T' AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList))) ");
+                sql.append(" OR (NCLINE_C.CA_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T' AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList))))");
                 sql.append(" )\n");
                 sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "NONCONFORM", "NC_SUPPLIER", "SITE_CODE"));
             }
