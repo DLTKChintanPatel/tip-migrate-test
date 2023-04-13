@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiPriorityByInspectionFormViewService } from './riPriorityByInspectionFormView.service';
 import { RiPriorityByInspectionDomain } from '../riPriorityByInspection.domain';
@@ -19,7 +19,7 @@ import { RiRecordPriorityUpdateRequestDTO } from 'src/sm_client/app/common/datas
 })
 export class RiPriorityByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiPriorityByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class RiPriorityByInspectionFormView extends BaseComponentController impl
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     inspPriorities?: string[] = [ '', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
-    constructor(riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService, dataService: DataService,
+    constructor(riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService, angularDataService: AngularDataService,
         riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByInspectionFormView", dataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
+        super("riPriorityByInspectionFormView", angularDataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
 
         this.riPriorityByInspectionFormViewService = riPriorityByInspectionFormViewService;
         this.domain = riPriorityByInspectionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

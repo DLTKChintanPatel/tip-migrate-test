@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {EventLocationService} from './eventLocation.service';
@@ -20,24 +20,24 @@ import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
   })
 export class EventLocation extends BaseComponentController implements OnInit, OnDestroy{
     eventLocationService: EventLocationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: EventLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(eventLocationService: EventLocationService, dataService: DataService,
+    constructor(eventLocationService: EventLocationService, angularDataService: AngularDataService,
         eventLocationDomain: EventLocationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("eventLocation", dataService, uiRouter, eventLocationDomain, tipSharedService);
+        super("eventLocation", angularDataService, uiRouter, eventLocationDomain, tipSharedService);
 
         this.domain = eventLocationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.eventLocationService = eventLocationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

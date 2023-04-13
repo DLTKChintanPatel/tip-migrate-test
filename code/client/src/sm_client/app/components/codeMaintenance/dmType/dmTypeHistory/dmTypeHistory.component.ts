@@ -38,12 +38,12 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
     }
 	ngOnInit(): void {
 		super.onInit();
-		this.dmTypeHistoryListGridContainer = this.enums.DM_TYPE_HISTORY_LIST_GRID_CONTAINER;
-        this.dmTypeHistoryListGenericName = this.enums.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
+		this.dmTypeHistoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_HISTORY_LIST_GRID_CONTAINER;
+        this.dmTypeHistoryListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
 
         this.dmTypeHistoryList = [];
 		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
 			this.dmTypeHistoryListGridConfig = this.getHistoryGridConfig();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -59,7 +59,7 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
 	}
     
 	ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.dmTypeHistoryListGridContainer, this.dmTypeHistoryListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.dmTypeHistoryListGridContainer, this.dmTypeHistoryListGenericName, this.dataGrid.getGridInstance());
         this.dmTypeHistoryListGridConfig = this.getHistoryGridConfig();
 		this.setEditorConfig();
 		this.initAttachmentBars();

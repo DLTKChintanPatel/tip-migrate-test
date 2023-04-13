@@ -2,10 +2,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import dataService from 'src/sm_client/app/common/dataservice/dataService';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GetDmEscalationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getDmEscalationListRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({
   providedIn: 'root',
@@ -24,12 +22,12 @@ export class DmEscalationQueryService {
     )
   }
 
-  getMRUList(name: string, dataService: DataService) {
-    return dataService.getMRUList(name);
+  getMRUList(name: string, angularDataService: AngularDataService) {
+    return angularDataService.getMRUList(name);
   }
   
-  addMRUEntry(name: string, dmsn: number, dataService: DataService) {
-    return dataService.addMRUEntry(name, dmsn);
+  addMRUEntry(name: string, dmsn: number, angularDataService: AngularDataService) {
+    return angularDataService.addMRUEntry(name, dmsn);
   
   }
 

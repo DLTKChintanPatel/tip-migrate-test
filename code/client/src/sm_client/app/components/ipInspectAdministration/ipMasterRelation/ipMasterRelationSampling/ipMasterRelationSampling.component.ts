@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { IpMasterRelationSamplingService } from './ipMasterRelationSampling.service';
 import { ExtendedIpMaster, ExtendedIpSampLevel, IpMasterRelationDomain } from '../ipMasterRelation.domain';
@@ -30,7 +30,7 @@ import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/datase
 })
 export class IpMasterRelationSampling extends BaseComponentController implements OnInit, OnDestroy {
     ipMasterRelationSamplingService: IpMasterRelationSamplingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: IpMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -63,11 +63,11 @@ export class IpMasterRelationSampling extends BaseComponentController implements
 
     constructor(ipMasterRelationSamplingService: IpMasterRelationSamplingService,
             ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService) {
-        super("ipMasterRelationSampling", tipSharedService.dataService, tipSharedService.uiRouter, ipMasterRelationDomain, tipSharedService);
+        super("ipMasterRelationSampling", tipSharedService.angularDataService, tipSharedService.uiRouter, ipMasterRelationDomain, tipSharedService);
 
         this.ipMasterRelationSamplingService = ipMasterRelationSamplingService;
         this.domain = ipMasterRelationDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
@@ -96,9 +96,9 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     }
 
     ngAfterViewInit() {
-        this.samplingHistoryListGridHelper = new GridHelper(this.dataService, this.samplingHistoryListGridContainer, 
+        this.samplingHistoryListGridHelper = new GridHelper(this.angularDataService, this.samplingHistoryListGridContainer, 
             this.samplingHistoryListGenericName, this.histDataGrid.getGridInstance());
-        this.ipMasterRelationSamplingListGridHelper = new GridHelper(this.dataService, this.ipMasterRelationSamplingListGridContainer, 
+        this.ipMasterRelationSamplingListGridHelper = new GridHelper(this.angularDataService, this.ipMasterRelationSamplingListGridContainer, 
             this.ipMasterRelationSamplingListGenericName, this.dataGrid.getGridInstance());
         this.ipMasterRelationSamplingListGridConfig = this.ipSampleLevelGetGridConfig(this);
         this.ipMasterRelationSamplingHistListGridConfig = this.samplingHistoryListGetGridConfig();
@@ -472,7 +472,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
 
         if (!error) {
             if (this.domain.currentSelectedRecord.ipMasterPk == 0 && this.domain.currentSelectedRecord.partNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
             }
             let editedSamplingLevelList = this.ipMasterRelationSamplingList.filter(item => (item.isEdited == "T" || item.ipMasterPk == 0) );
             let params : IpSampLevelSaveUpdateRequestDTO = {

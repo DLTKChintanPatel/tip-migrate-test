@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { StockroomFormViewService } from './stockroomFormView.service';
 import { StockroomDomain } from '../stockroom.domain';
@@ -21,7 +21,7 @@ import { GtStockRoomRequestDTO } from '../../../../common/dataservice/dto/gtStoc
 })
 export class StockroomFormView extends BaseComponentController implements OnInit, OnDestroy {
     stockroomFormViewService: StockroomFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: StockroomDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -32,14 +32,14 @@ export class StockroomFormView extends BaseComponentController implements OnInit
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(stockroomFormViewService: StockroomFormViewService, dataService: DataService,
+    constructor(stockroomFormViewService: StockroomFormViewService, angularDataService: AngularDataService,
         stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("stockroomFormView", dataService, uiRouter, stockroomDomain, tipSharedService);
+        super("stockroomFormView", angularDataService, uiRouter, stockroomDomain, tipSharedService);
 
         this.stockroomFormViewService = stockroomFormViewService;
         this.domain = stockroomDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

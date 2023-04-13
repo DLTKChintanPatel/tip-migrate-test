@@ -13,7 +13,7 @@ import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelp
 import {
     DataSegmentFindFormComponent
 } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     SaveUpdateRelatedSegmentRequestDTO
 } from "../../../../common/dataservice/dto/saveUpdateRelatedSegmentRequestDTO.model";
@@ -49,7 +49,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     dataLoading: boolean;
     itemMasterRelatedSegmentsGridSetting: any;
 
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
@@ -63,7 +63,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
         super("itemMasterRelatedSegments", itemMasterDomain, tipSharedService);
         this.itemMasterRelatedSegmentsService = itemMasterRelatedSegmentsService;
         this.domain = itemMasterDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -104,7 +104,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.relatedSegmentListGridContainer, this.relatedSegmentListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.relatedSegmentListGridContainer, this.relatedSegmentListGenericName, this.dataGrid.getGridInstance());
         this.relatedSegmentListGridConfig = this.listGetGridConfig();
     }
 
@@ -537,7 +537,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     this.updateDomainItemMasterObjectOnTabChange();

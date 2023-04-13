@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CauseCodeFormViewService } from './causeCodeFormView.service';
 import { CauseCodeService } from '../causeCode.service';
@@ -22,7 +22,7 @@ import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseC
 export class CauseCodeFormView extends CauseCodeCommonController implements OnInit, OnDestroy {
     causeCodeFormViewService: CauseCodeFormViewService;
     causeCodeService: CauseCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CauseCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -30,17 +30,17 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
     record: GCauseCodes;
     vari: any[];
 
-    constructor(causeCodeFormViewService: CauseCodeFormViewService, dataService: DataService,
+    constructor(causeCodeFormViewService: CauseCodeFormViewService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, causeCodeService: CauseCodeService, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
 
-        super("causeCodeFormView", dataService, uiRouter, causeCodeDomain, tipSharedService);
+        super("causeCodeFormView", angularDataService, uiRouter, causeCodeDomain, tipSharedService);
         
         this.causeCodeFormViewService = causeCodeFormViewService;
         this.causeCodeService = causeCodeService;
         this.domain = causeCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {

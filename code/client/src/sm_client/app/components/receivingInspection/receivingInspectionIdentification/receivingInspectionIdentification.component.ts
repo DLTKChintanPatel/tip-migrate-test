@@ -10,12 +10,12 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import { ReceivingInspectionService } from '../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import { ReceivingInspectionIdentificationService } from './receivingInspectionIdentification.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
@@ -52,7 +52,7 @@ import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui
 export class ReceivingInspectionIdentification extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     isFieldsReadOnly: boolean;
     angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
     findFormLoaded: any;
     savedManufacturer: any;
@@ -149,7 +149,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         tipSharedService, !tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration'));
 
         this.angularDataService = tipSharedService.angularDataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
     }
@@ -166,7 +166,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || this.getInspStatus() == 'W' || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                                 (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
 
-        this.RIIdentDeliveryDateDetailGridContainer = this.enums.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
+        this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
         
 
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {

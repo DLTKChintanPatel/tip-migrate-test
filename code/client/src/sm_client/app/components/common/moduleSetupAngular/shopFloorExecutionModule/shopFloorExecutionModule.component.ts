@@ -32,8 +32,8 @@ export class ShopFloorExecutionModuleComponent {
     constructor(private shopFloorExecutionModuleService: ShopFloorExecutionModuleService, private tipSharedService: TipSharedService,
         private messageDialogBoxService: MessageDialogBoxService) {
         this.name = 'shopFloorExecutionModule';
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
-        this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {

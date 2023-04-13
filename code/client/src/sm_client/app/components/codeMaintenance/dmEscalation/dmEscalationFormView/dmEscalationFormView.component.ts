@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DmEscalationFormViewService } from './dmEscalationFormView.service';
 import { DmEscalationDomain } from '../dmEscalation.domain';
@@ -22,7 +22,7 @@ import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipI
 })
 export class DmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmEscalationFormViewService: DmEscalationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -35,14 +35,14 @@ export class DmEscalationFormView extends BaseComponentController implements OnI
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
-    constructor(dmEscalationFormViewService: DmEscalationFormViewService, dataService: DataService,
+    constructor(dmEscalationFormViewService: DmEscalationFormViewService, angularDataService: AngularDataService,
         dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmEscalationFormView", dataService, uiRouter, dmEscalationDomain, tipSharedService);
+        super("dmEscalationFormView", angularDataService, uiRouter, dmEscalationDomain, tipSharedService);
 
         this.dmEscalationFormViewService = dmEscalationFormViewService;
         this.domain = dmEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

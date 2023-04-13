@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ChangeDispositionListService } from './changeDispositionList.service';
 import {ChangeDispositionDomain, ChangeDispositionDomainEventTypes} from '../changeDisposition.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -19,15 +19,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 export class ChangeDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changeDispositionListService: ChangeDispositionListService;
     domain: ChangeDispositionDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<CmChangeDisposition> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(changeDispositionListService: ChangeDispositionListService, dataService: DataService,
+    constructor(changeDispositionListService: ChangeDispositionListService, angularDataService: AngularDataService,
         changeDispositionDomain: ChangeDispositionDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeDispositionList", dataService, uiRouter, changeDispositionDomain, tipSharedService);
+        super("changeDispositionList", angularDataService, uiRouter, changeDispositionDomain, tipSharedService);
 
         this.changeDispositionListService = changeDispositionListService;
 
@@ -35,9 +35,9 @@ export class ChangeDispositionList extends BaseComponentController implements On
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CM_CHANGE_DISPOSITION_LIST_GENERIC_NAME;
 
         this.domain = changeDispositionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -46,7 +46,7 @@ export class ChangeDispositionList extends BaseComponentController implements On
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<CmChangeDisposition, ChangeDispositionDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<CmChangeDisposition, ChangeDispositionDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.changeDispositionListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

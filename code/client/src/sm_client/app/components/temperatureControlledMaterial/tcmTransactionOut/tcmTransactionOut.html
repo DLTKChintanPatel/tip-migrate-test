@@ -1,12 +1,14 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].INVENTORY_OUT_TRANSACTION}}</h4>
+            <h4>{{ vari[0].INVENTORY_OUT_TRANSACTION}}</h4>
         </div>
         <div class="col-md-8 col-sm-8 text-right">
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.canSubmit() || vm.screenReadOnly === true"
-                ng-click="vm.submitTransactions()">{{vm.vari[0].SUBMIT}}</button>
-            <button type="button" class="btn btn-primary" ng-mousedown="vm.cancelTransactions()">{{vm.vari[0].CANCEL}}</button>
+            <button type="button" class="btn btn-primary" [disabled]="!canSubmit() || screenReadOnly === true"
+                (click)="submitTransactions()">{{vari[0].SUBMIT}}</button>
+            <button type="button" class="btn btn-primary" [disabled]="transactionGridData.length == 0"
+                (mousedown)="cancelTransactions()">{{vari[0].CANCEL}}</button>
         </div>
     </div>
 </div>
@@ -14,8 +16,8 @@
     <div class="row margin-btn-rows">
         <div class="col-md-10"></div>
         <div class="col-md-2">
-            <div ng-if="vm.currentRecord.transactionType != 'WorkOrder'" class="col-md-1">
-                <button ng-disabled="!vm.currentRecord || !vm.currentRecord.workOrder || vm.currentRecord.workOrder == ''" type="button" class="btn btn-primary" ng-click="vm.showLocateMaterialModal()">{{vm.vari[0].LOCATE_MATERIAL}}</button>
+            <div *ngIf="currentRecord.transactionType != 'WorkOrder'" class="col-md-1">
+                <button [disabled]="!currentRecord || !currentRecord.workOrder || currentRecord.workOrder == ''" type="button" class="btn btn-primary" (click)="showLocateMaterialModal()">{{vari[0].LOCATE_MATERIAL}}</button>
             </div>
         </div>
     </div>
@@ -24,22 +26,22 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRANSACTION_TYPE}}">
-                            {{vm.vari[0].TRANSACTION_TYPE}}</legend>
+                        <legend class="scheduler-border" title="{{vari[0].TRANSACTION_TYPE}}">
+                            {{vari[0].TRANSACTION_TYPE}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="Inventory"
-                                    ng-disabled="vm.transactionGridData.length || vm.domain.supplierRestricted"
-                                    ng-change="vm.valueChanged($event,'transactionType')" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY, 'Transaction_Type_TCM', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:0')"/>
-                                {{vm.vari[0].INVENTORY}}</label>
+                                <label><input type="radio" [(ngModel)]="currentRecord.transactionType" value="Inventory"
+                                    [disabled]="transactionGridData.length || domain.supplierRestricted"
+                                    (ngModelChange)="valueChanged('transactionType')" (focus)="helpModalListener(vari[0].INVENTORY, 'Transaction_Type_TCM', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:0')"/>
+                                {{vari[0].INVENTORY}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label><input type="radio" ng-model="vm.currentRecord.transactionType" value="WorkOrder"
-                                    ng-disabled="vm.transactionGridData.length || vm.domain.supplierRestricted"
-                                    ng-change="vm.valueChanged($event,'transactionType')" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:1')"/>
-                                {{vm.vari[0].WORK_ORDER}}</label>
+                                <label><input type="radio" [(ngModel)]="currentRecord.transactionType" value="WorkOrder"
+                                    [disabled]="transactionGridData.length || domain.supplierRestricted"
+                                    (ngModelChange)="valueChanged('transactionType')" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:1')"/>
+                                {{vari[0].WORK_ORDER}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -48,29 +50,30 @@
         </div>
         <div class="col-md-4">
             <div class="row no-gutters has-feedback">
-                <label class="ng-binding">{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
+                <!-- TODO: ng-binding class -->
+                <label class="ng-binding">{{vari[0].INVENTORY_ITEM_NUMBER}}</label> 
                 <div class="input-group">
-                    <input ng-disabled="vm.screenReadOnly || (vm.currentRecord && vm.currentRecord.workOrder && vm.currentRecord.workOrder != '') || vm.domain.supplierRestricted" type="text" id="tcm-itemnumber" ng-model="vm.currentRecord.inventoryItemNumber"
+                    <input [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '') || domain.supplierRestricted" type="text" id="tcm-itemnumber" [(ngModel)]="currentRecord.inventoryItemNumber"
                         class="form-control"
                         capitalize="true"
                         maxlength="160"
-                        ng-keydown="vm.keydown($event, 'inventoryItemNumber')"
-						ng-blur="vm.loadPn()"
-                        ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'" name="tcm-itemnumber" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:2)"/>
+                        (keydown)="keydown($event, 'inventoryItemNumber')"
+						(blur)="loadPn()"
+                        [disabled]="currentRecord.transactionType == 'WorkOrder'" name="tcm-itemnumber" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:2')"/>
                     <span class="input-group-btn">
-                        <button ng-disabled="vm.screenReadOnly || (vm.currentRecord && vm.currentRecord.workOrder && vm.currentRecord.workOrder != '')" type="button" ng-click="vm.openInventoryItemNumberFindForm()"
-                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
+                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="openInventoryItemNumberFindForm()"
+                            class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder'">
                             <i class="fa fa-ellipsis-v">
                             </i>
                         </button>
-                        <button ng-disabled="vm.screenReadOnly || (vm.currentRecord && vm.currentRecord.workOrder && vm.currentRecord.workOrder != '')" type="button" ng-click="vm.clearInventoryItemNumber()"
-                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder'">
+                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="clearInventoryItemNumber()"
+                            class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder'">
                             <i class="fa fa-eraser">
                             </i>
                         </button>
-                        <button ng-disabled="vm.screenReadOnly || (vm.currentRecord && vm.currentRecord.workOrder && vm.currentRecord.workOrder != '')" type="button" ng-click="vm.reloadForInventoryItemNumber()"
-                            class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || !vm.currentRecord.inventoryItemNumber">
+                        <button [disabled]="screenReadOnly || (currentRecord && currentRecord.workOrder && currentRecord.workOrder != '')" type="button" (click)="reloadForInventoryItemNumber()"
+                            class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder' || !currentRecord.inventoryItemNumber">
                             <i class="fa fa-refresh">
                             </i>
                         </button>
@@ -79,66 +82,63 @@
             </div>
         </div>
        <div class="col-md-4">
-            <label class="ng-binding">{{vm.vari[0].INVENTORY_STATUS}}</label><span>
+            <label class="ng-binding">{{vari[0].INVENTORY_STATUS}}</label><span>
                 <font color="red">*</font>
             </span>
-            <select class="form-control required-field" ng-change="vm.inventoryStatusChanged()"
-                ng-options="type for type in vm.inventoryStatusList"
-                ng-model="vm.currentRecord.inventoryStatus"
-                ng-disabled="vm.screenReadOnly === true"
-                ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_STATUS, 'Inventory_Status', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
+            <select class="form-control required-field" (ngModelChange)="inventoryStatusChanged()"
+                [(ngModel)]="currentRecord.inventoryStatus"
+                [disabled]="screenReadOnly === true"
+                (focus)="helpModalListener(vari[0].INVENTORY_STATUS, 'Inventory_Status', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
+                <option *ngFor="let x of inventoryStatusList" value="{{x}}">{{x}}</option>
             </select>
         </div>
 	</div>
 	<div class="row margin-btn-rows">
         <div class="col-md-offset-4 col-md-4">
-            <label class="ng-binding" >{{vm.vari[0].PART_NUMBER}}</label><span>
+            <label class="ng-binding" >{{vari[0].PART_NUMBER}}</label><span>
             </span>
             <select class="form-control" id="partNumberFld"
-                ng-options="type for type in vm.pnList"
-                ng-model="vm.currentRecord.partNumber"
-                ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:4')">
+                [(ngModel)]="currentRecord.partNumber"
+                [disabled]="currentRecord.transactionType == 'WorkOrder' || screenReadOnly" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:4')">
+                <option *ngFor="let x of pnList" value="{{x}}">{{x}}</option>
             </select>
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="equal-margin">
-                <label >{{vm.vari[0].LOCATION_CODE}}</label>
-                <select class="form-control" id="locationCodeld"
-                    ng-options="type for type in vm.locationCodeDropDownList"
-                    ng-model="vm.currentRecord.locationCode"
-                    ng-change="vm.valueChanged($event,'locationCode')"
-                    ng-class="{'required-field': vm.isValidationRequired()}"
-                    ng-disabled="vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')">
-                </select>
+                <label >{{vari[0].LOCATION_CODE}}</label>
+                <input id="locationCode" type="text" class="form-control" [(ngModel)]="currentRecord.locationCode"
+                    [disabled]="screenReadOnly"
+                    (ngModelChange)="valueChanged('locationCode')"  name="none" autocomplete="off"
+                    [ngClass]="{'required-field': isValidationRequired()}" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="row no-gutters has-feedback">
-                <label class="ng-binding" >{{vm.vari[0].WORK_ORDER}}</label>
+                <label class="ng-binding" >{{vari[0].WORK_ORDER}}</label>
                 <div class="input-group">
-                    <input type="text" id="tcm-workorder" ng-model="vm.currentRecord.workOrder"
+                    <input type="text" id="tcm-workorder" [(ngModel)]="currentRecord.workOrder"
                         class="form-control"
                         capitalize="true"
-                        ng-keyup="vm.keydown($event, 'workOrder')"
-                        ng-disabled="vm.screenReadOnly" list="workOrderMRUList" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')">
-                        <datalist id="workOrderMRUList" ng-disabled="vm.screenReadOnly">
-                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                        (keydown)="keydown($event, 'workOrder')"
+                        [disabled]="screenReadOnly" list="workOrderMRUList" name="tcm-workorder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')">
+                        <datalist id="workOrderMRUList">
+                            <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workCenterMRUData}}"></option>
                         </datalist>   
                     <span class="input-group-btn">
-                        <button type="button" ng-click="vm.openWorkOrderFindForm()" class="btn btn-default"
-                            style="line-height: inherit" ng-disabled="vm.screenReadOnly">
+                        <button type="button" (click)="openWorkOrderFindForm()" class="btn btn-default"
+                            style="line-height: inherit" [disabled]="screenReadOnly">
                             <i class="fa fa-ellipsis-v">
                             </i>
                         </button>
-                        <button type="button" ng-click="vm.clearWorkOrder()" class="btn btn-default"
-                            style="line-height: inherit" ng-disabled="vm.screenReadOnly">
+                        <button type="button" (click)="clearWorkOrder()" class="btn btn-default"
+                            style="line-height: inherit" [disabled]="screenReadOnly">
                             <i class="fa fa-eraser">
                             </i>
                         </button>
-                        <button ng-hide="vm.hideWorkOrderRefresh" type="button" ng-click="vm.reloadForWorkOrder()" class="btn btn-default"
-                            style="line-height: inherit" ng-disabled="!vm.currentRecord.workOrder">
+                        <button [hidden]="hideWorkOrderRefresh" type="button" (click)="reloadForWorkOrder()" class="btn btn-default"
+                            style="line-height: inherit" [disabled]="!currentRecord.workOrder">
                             <i class="fa fa-refresh">
                             </i>
                         </button>
@@ -146,46 +146,52 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-4">
+            <label class="ng-binding">{{vari[0].ALLOCATION_STATUS}}</label><span>
+                <font [hidden]="currentRecord.transactionType == 'Inventory'" color="red">*</font>
+            </span>
+            <select class="form-control" [ngClass]="{'required-field': currentRecord.transactionType != 'Inventory'}"
+                [(ngModel)]="currentRecord.allocationStatus" [disabled]="currentRecord.transactionType == 'Inventory' || screenReadOnly"
+                (focus)="helpModalListener(vari[0].ALLOCATION_STATUS, 'Allocation_Status', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:7')">
+                <option *ngFor="let x of allocationStatusList" value="{{x}}">{{x}}</option>
+            </select>
+        </div>
     </div> 
     <div class="row" style="margin-top: 20px">
         <div class="col-md-4 col-sm--4">
             <label class="checkbox-inline">
-                <input type="checkbox" ng-model="vm.openContainerTransaction" ng-focus="vm.helpModalListener(vm.vari[0].OPEN_CONTAINER_TRANSACTION, 'Open_Container_Transaction', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
-                {{ vm.vari[0].OPEN_CONTAINER_TRANSACTION}}
+                <input type="checkbox" [(ngModel)]="openContainerTransaction" (focus)="helpModalListener(vari[0].OPEN_CONTAINER_TRANSACTION, 'Open_Container_Transaction', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
+                {{ vari[0].OPEN_CONTAINER_TRANSACTION}}
             </label>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i
                         class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i
                         class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i
                         class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i
+                <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i
                         class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.deleteRecord()"><i
+                <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteRecord()"><i
                         class="glyphicon glyphicon-minus noMargin"></i></button>
             </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class='col-xs-12'>
-            <tipgrid gridcontainer="vm.gridListContainer" 
-                     gridconfig="vm.gridListConfig"
-                     stategenericname="vm.gridListGenericName"
-                     selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
-                     results="vm.transactionGridData"
-                     lang="vm.vari[0]"
-                     securitygroups= "vm.securityGroups"
-                     savestate="vm.saveGridConfigOkClick"
-                     deletestate="vm.onGridConfigDeleteClick"
-                     pagescope="vm"></tipgrid>
+            <tip-grid 
+                [gridContainer]="tcmTransactionOutGridContainer" 
+                [gridConfig]="tcmTransactionOutGridConfig"
+                [results]="transactionGridData" 
+                [lang]="vari[0]">
+            </tip-grid>
         </div>
     </div>
 </div>
 
-<div style="display: none">
+<!-- <div style="display: none">
     <style>
         #bonding-material-label {
             width: 768px;
@@ -273,114 +279,117 @@
     <div>
         <div id="bonding-material-label">
             <div class="heading">
-                <span class="title">{{vm.vari[0].BONDING_MATERIAL_LABEL}}</span>
-                <span class="print-date">{{vm.vari[0].PRINTED_ON}}
-                    {{vm.dateToFrmtDate(vm.labelData.currentDate)}}</span>
+                <span class="title">{{vari[0].BONDING_MATERIAL_LABEL}}</span>
+                <span class="print-date">{{vari[0].PRINTED_ON}}
+                    {{dateToFrmtDate(labelData.currentDate)}}</span>
             </div>
             <img id="bonding-material-barcode">
 
             <table id="material-table">
                 <tr>
-                    <th colspan="2" class="col-3">{{vm.vari[0].PART_DESC}}</th>
-                    <th colspan="2" class="col-3">{{vm.vari[0].SUPPLIER_SITE_CODE}}</th>
-                    <th colspan="2" class="col-3">{{vm.vari[0].DATE_OF_INVENTORY}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].PART_DESC}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].SUPPLIER_SITE_CODE}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].DATE_OF_INVENTORY}}</th>
                 </tr>
                 <tr>
-                    <td colspan="2" class="col-3">{{vm.labelData.partDesc}}</td>
-                    <td colspan="2" class="col-3">{{vm.labelData.concatenatedSupplierSiteCode}}</td>
-                    <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailed(vm.labelData.dateOfInventory)}}</td>
+                    <td colspan="2" class="col-3">{{labelData.partDesc}}</td>
+                    <td colspan="2" class="col-3">{{labelData.concatenatedSupplierSiteCode}}</td>
+                    <td colspan="2" class="col-3">{{dateToFrmtDateDetailed(labelData.dateOfInventory)}}</td>
                 </tr>
                 <tr>
-                    <th colspan="2" class="col-3">{{vm.vari[0].PART_NUMBER}}</th>
-                    <th colspan="2" class="col-3">{{vm.vari[0].SUPPLIER_LOT_CODE}}</th>
-                    <th colspan="2" class="col-3">{{vm.vari[0].CONTAINER}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].PART_NUMBER}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].SUPPLIER_LOT_CODE}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].CONTAINER}}</th>
                 </tr>
                 <tr>
-                    <td colspan="2" class="col-3">{{vm.labelData.partNumber}}</td>
-                    <td colspan="2" class="col-3"><b>{{vm.labelData.lotCode}}</b></td>
-                    <td colspan="2" class="col-3">{{vm.labelData.container}}</td>
+                    <td colspan="2" class="col-3">{{labelData.partNumber}}</td>
+                    <td colspan="2" class="col-3"><b>{{labelData.lotCode}}</b></td>
+                    <td colspan="2" class="col-3">{{labelData.container}}</td>
                 </tr>
                 <tr>
-                    <th colspan="2" class="col-3">{{vm.vari[0].RECEIVING_INSPECTION_DISPOSITION}}</th>
-                    <th colspan="2" class="col-3">{{vm.vari[0].INSPECTION_COMPLETION_DATE}}</th>
-                    <th colspan="2" class="col-3">{{vm.vari[0].INSPECTION_COMPLETED_BY}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].RECEIVING_INSPECTION_DISPOSITION}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].INSPECTION_COMPLETION_DATE}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].INSPECTION_COMPLETED_BY}}</th>
                 </tr>
                 <tr>
-                    <td colspan="2" class="col-3">{{vm.labelData.receiverDisposition}}</td>
-                    <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.dateReceiverCompleted)}}</td>
-                    <td colspan="2" class="col-3">{{vm.labelData.inspectedBy}}</td>
+                    <td colspan="2" class="col-3">{{labelData.receiverDisposition}}</td>
+                    <td colspan="2" class="col-3">{{dateToFrmtDateDetailedWithoutAmPm(labelData.dateReceiverCompleted)}}</td>
+                    <td colspan="2" class="col-3">{{labelData.inspectedBy}}</td>
                 </tr>
                 <tr>
-                    <th colspan="2" class="col-3">{{vm.vari[0].IN_DATE}}</th>
-                    <th colspan="2" class="col-3">{{vm.vari[0].OUT_DATE}}</th>
-                    <th colspan="2" class="col-3">{{vm.vari[0].CERT_NUMBER}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].IN_DATE}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].OUT_DATE}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].CERT_NUMBER}}</th>
                 </tr>
                 <tr>
-                    <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.inDate)}}</td>
-                    <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.outDate)}}</td>
-                    <td colspan="2" class="col-3">{{vm.labelData.certificateNumber}}</td>
+                    <td colspan="2" class="col-3">{{dateToFrmtDateDetailedWithoutAmPm(labelData.inDate)}}</td>
+                    <td colspan="2" class="col-3">{{dateToFrmtDateDetailedWithoutAmPm(labelData.outDate)}}</td>
+                    <td colspan="2" class="col-3">{{labelData.certificateNumber}}</td>
                 </tr>
                 <tr>
-                    <th colspan="2" class="col-3">{{vm.vari[0].SHELF_EXPIRATION_DATE}}</th>
-                    <th colspan="2" class="col-3">{{vm.vari[0].ROOM_TEMP_EXPIRATION_DATE}}</th>
-                    <th colspan="2" class="col-3">{{vm.vari[0].PRE_RELEASE_NUM}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].SHELF_EXPIRATION_DATE}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].ROOM_TEMP_EXPIRATION_DATE}}</th>
+                    <th colspan="2" class="col-3">{{vari[0].PRE_RELEASE_NUM}}</th>
                 </tr>
                 <tr>
-                    <td colspan="2" class="col-3">{{vm.dateToFrmtDate(vm.labelData.shelfLifeExpirationDate)}}</td>
-                    <td colspan="2" class="col-3">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.roomTemperatureExpirationDate)}}</td>
-                    <td colspan="2" class="col-3">{{vm.labelData.preReleaseNumber}}</td>
+                    <td colspan="2" class="col-3">{{dateToFrmtDate(labelData.shelfLifeExpirationDate)}}</td>
+                    <td colspan="2" class="col-3">{{dateToFrmtDateDetailedWithoutAmPm(labelData.roomTemperatureExpirationDate)}}</td>
+                    <td colspan="2" class="col-3">{{labelData.preReleaseNumber}}</td>
                 </tr>
                 <tr>
-                    <th colspan="6" class="col-1">{{vm.vari[0].EXPIRATION_DATE}}</th>
+                    <th colspan="6" class="col-1">{{vari[0].EXPIRATION_DATE}}</th>
                 </tr>
                 <tr>
-                    <td colspan="6" class="col-1">{{vm.dateToFrmtDateDetailedWithoutAmPm(vm.labelData.expirationTime)}}</td>
+                    <td colspan="6" class="col-1">{{dateToFrmtDateDetailedWithoutAmPm(labelData.expirationTime)}}</td>
                 </tr>
             </table>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- Expired Material Authorization Override Modal -->
 <div class="modal" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE}}</h5>
+                <h5 class="modal-title">{{vari[0].EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE}}</h5>
             </div>
             <div class="modal-body">
-                <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.getVariMessage(vm.authenticateWarningMessage) }}</span></div>
+                <div *ngIf="errorMessageShow" style="color: red"><span>{{ getVariMessage(authenticateWarningMessage) }}</span></div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label >{{ vm.vari[0].LOGIN_ID }}</label>
+                        <label >{{ vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id="loginIdInput" type="text" ng-model="vm.supervisorLoginId" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
-                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                        <input id="loginIdInput" type="text" [(ngModel)]="supervisorLoginId" class="form-control" (focus)="helpModalListener(vari[0].LOGIN_ID, 'Login_ID', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrillDown(supervisorLoginId, vari[0].LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
-                        <label >{{ vm.vari[0].PASSWORD }}</label>
+                        <label >{{ vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id="passwordInput" type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:4')">
+                        <input id="passwordInput" type="password" [(ngModel)]="supervisorPassword" class="form-control" (focus)="helpModalListener(vari[0].PASSWORD, 'Password', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:4')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class=" col-sm-offset-9 col-sm-2">
-                        <button id="authenticateSupervisor" type="button" class="btn btn-sm btn-primary" ng-click="vm.validateSupervisor()">{{vm.vari[0].AUTHENTICATE }}</button>
+                        <button id="authenticateSupervisor" type="button" class="btn btn-sm btn-primary" (click)="validateSupervisor()">{{vari[0].AUTHENTICATE }}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
-                        <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].OVERRIDE_COMMENTS}}">{{vm.vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                        <textarea  class="form-control" rows="6" ng-model="vm.overrideComments" ng-disabled="!vm.supervisorAuthenticateSuccess" ng-change="vm.updateResultText()" ng-class="{'required-field': vm.drawRedBorder}"></textarea>
-                        <attachmentbar class="dropdown" settings="vm.resultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
+                        <label class="wrap-lablel" style="width:80px;" title="{{vari[0].OVERRIDE_COMMENTS}}">{{vari[0].OVERRIDE_COMMENTS}}</label><span class="required">*</span>
+                        <textarea class="form-control" rows="6" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" [ngClass]="{'required-field': drawRedBorder}"></textarea>
+                        <tip-attachment-bar #resultsAttachment
+                            [vari]="vari"
+                            [(settings)]="resultsAttachSettings">
+                        </tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelOverride()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.supervisorAuthenticateSuccess" ng-click="vm.performOverride()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="cancelOverride()">{{vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -391,7 +400,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:1140px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].TCM_FILTERED_WORK_ORDER_BOM}}</h5>
+                <h5 class="modal-title">{{vari[0].TCM_FILTERED_WORK_ORDER_BOM}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -399,64 +408,64 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
                                 <label class="wrap-lablel"
-                                    ng-attr-title="{{vm.vari[0].WORK_ORDER}}" >{{vm.vari[0].WORK_ORDER}}</label>
+                                    title="{{vari[0].WORK_ORDER}}" >{{vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.workOrder" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.workOrder" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
                                 <label class="wrap-lablel"
-                                    ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
+                                    title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.partNumber" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')"/>
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
                                 <label class="wrap-lablel"
-                                    ng-attr-title="{{vm.vari[0].PART_DESCRIPTION}}">{{vm.vari[0].PART_DESCRIPTION}}</label>
+                                    title="{{vari[0].PART_DESCRIPTION}}">{{vari[0].PART_DESCRIPTION}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.partDesc" />
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.partDesc" />
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-4 col-md-4">
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" >{{vm.vari[0].PROJECT}}</label>
+                                <label class="wrap-lablel" title="{{vari[0].PROJECT}}" >{{vari[0].PROJECT}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.project" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:7')"/>
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.project" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:7')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK}}">{{vm.vari[0].TASK}}</label>
+                                <label class="wrap-lablel" title="{{vari[0].TASK}}">{{vari[0].TASK}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.task" />
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.task" />
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-4 col-md-4">
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUIRED_QUANTITY}}">{{vm.vari[0].REQUIRED_QUANTITY}}</label>
+                                <label class="wrap-lablel" title="{{vari[0].REQUIRED_QUANTITY}}">{{vari[0].REQUIRED_QUANTITY}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.requiredQty" />
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.requiredQty" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AVAILABLE_QUANTITY}}">{{vm.vari[0].AVAILABLE_QUANTITY}}</label>
+                                <label class="wrap-lablel" title="{{vari[0].AVAILABLE_QUANTITY}}">{{vari[0].AVAILABLE_QUANTITY}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.availableQuantity" />
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedTcmBomRecord.availableQuantity" />
                             </div>
                         </div>
                     </div>
@@ -464,19 +473,18 @@
                 <br>
                 <div class="row">
                     <div class="col-xs-12">
-                        <tipgrid
-                            gridcontainer="vm.tcmFilteredWorkOrderBomGridContainer"
-                            gridconfig="vm.tcmFilteredWorkOrderBomGridConfig"
-                            results="vm.tcmFilteredWorkOrderBomList"
-                            lang="vm.vari[0]"
-                            pagescope="vm">
-                        </tipgrid>
+                        <tip-grid
+                            [gridContainer]="tcmFilteredWorkOrderBomGridContainer"
+                            [gridConfig]="tcmFilteredWorkOrderBomGridConfig"
+                            [results]="tcmFilteredWorkOrderBomList"
+                            [lang]="vari[0]">
+                        </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary"
-                    ng-click="vm.hideLocateMaterialModal()">{{vm.vari[0].UPPER_OK}}</button>
+                    (click)="hideLocateMaterialModal()">{{vari[0].UPPER_OK}}</button>
             </div>
         </div>
     </div>
@@ -487,7 +495,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:1140px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vm.vari[0].AVAILABLE_MATERIAL}}</h5>
+                <h5 class="modal-title">{{vari[0].AVAILABLE_MATERIAL}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -495,55 +503,55 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
                                 <label class="wrap-lablel"
-                                    ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
+                                    title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.partNumber" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.partNumber" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
                                 <label class="wrap-lablel"
-                                    ng-attr-title="{{vm.vari[0].PART_DESCRIPTION}}">{{vm.vari[0].PART_DESCRIPTION}}</label>
+                                    title="{{vari[0].PART_DESCRIPTION}}">{{vari[0].PART_DESCRIPTION}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.partDesc" />
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.partDesc" />
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-4 col-md-4">
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" >{{vm.vari[0].PROJECT}}</label>
+                                <label class="wrap-lablel" title="{{vari[0].PROJECT}}" >{{vari[0].PROJECT}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.project" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:9')"/>
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.project" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:9')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK}}">{{vm.vari[0].TASK}}</label>
+                                <label class="wrap-lablel" title="{{vari[0].TASK}}">{{vari[0].TASK}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.task" />
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.task" />
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-4 col-md-4">
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUIRED_QUANTITY}}">{{vm.vari[0].REQUIRED_QUANTITY}}</label>
+                                <label class="wrap-lablel" title="{{vari[0].REQUIRED_QUANTITY}}">{{vari[0].REQUIRED_QUANTITY}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.transactionQty" />
+                                <input class="form-control" [disabled]="true" [(ngModel)]="currentSelectedAvailableMaterialRecord.transactionQty" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AVAILABLE_QUANTITY}}">{{vm.vari[0].AVAILABLE_QUANTITY}}</label>
+                                <label class="wrap-lablel" title="{{vari[0].AVAILABLE_QUANTITY}}">{{vari[0].AVAILABLE_QUANTITY}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.availableMaterialAvailableQty" />
+                                <input class="form-control" [disabled]="true" [(ngModel)]="availableMaterialAvailableQty" />
                             </div>
                         </div>
                     </div>
@@ -551,24 +559,29 @@
                 <br>
                 <div class="row">
                     <div class="col-xs-12">
-                        <tipgrid
-                            gridcontainer="vm.availableMaterialGridContainer"
-                            gridconfig="vm.availableMaterialGridConfig"
-                            results="vm.availableMaterialList"
-                            lang="vm.vari[0]"
-                            pagescope="vm">
-                        </tipgrid>
+                        <tip-grid
+                            [gridContainer]="availableMaterialGridContainer"
+                            [gridConfig]="availableMaterialGridConfig"
+                            [results]="availableMaterialList"
+                            [lang]="vari[0]">
+                        </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary"
-                    ng-click="vm.hideAvailableMaterialModal()">{{vm.vari[0].UPPER_OK}}</button>
+                    (click)="hideAvailableMaterialModal()">{{vari[0].UPPER_OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipWorkOrderFindForm"></tipworkorderfindform>
-<tipinventoryitemnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipInventoryItemNumberFindForm"></tipinventoryitemnumberfindform>
-<tiptransactioninandoutwarning lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tiptransactioninandoutwarning"></tiptransactioninandoutwarning>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFindClickOK($event)"></tip-work-order-find-form>
+<tip-inventory-item-number-find-form [lang]="vari[0]" *ngIf="inventoryItemNumberFindForm.componentLoaded" (onOkClicked)="selectInventoryItemNumberFindClickOK($event)"></tip-inventory-item-number-find-form>
+<tip-material-expiration-warning-messages [lang]="vari[0]" 
+    *ngIf="materialExpirationWarningMessageComponent.componentLoaded" 
+    (onOverrideClicked)="openMaterialExpirSupervisorOverrideModal($event)"
+    (onCancelClicked)="cancelClickedFromWarnModal($event)">
+</tip-material-expiration-warning-messages>
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
+<tip-download-file [vari]="vari[0]"></tip-download-file>

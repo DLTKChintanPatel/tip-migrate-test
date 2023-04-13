@@ -5,7 +5,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
@@ -18,6 +18,7 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'apq-type-list',
@@ -33,7 +34,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     domain: ApqTypeDomain;
     apqTypeListCurrentGridConfig: TipGridConfig<any>;
     apqTypeGridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[];
     userData: any;
@@ -44,16 +45,16 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
         apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("apqTypeList", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
         this.apqTypeListService = apqTypeListService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.dataService.getUser().getUserData();
-        this.apqTypeListGridContainer = this.enums.APQ_TYPE_LIST_GRID_CONTAINER;
-        this.apqTypeListGenericName = this.enums.APQ_TYPE_LIST_GRID_GENERIC_NAME;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.apqTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TYPE_LIST_GRID_CONTAINER;
+        this.apqTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_TYPE_LIST_GRID_GENERIC_NAME;
         
         this.subscribeToEventQueueService(this.domain, "APQ_TYPE_RECORD_CHANGED", () => {
             this.changeSelectedRow();
@@ -68,7 +69,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.apqTypeGridHelper = new GridHelper(this.dataService, this.apqTypeListGridContainer, this.apqTypeListGenericName, this.dataGrid.getGridInstance());
+        this.apqTypeGridHelper = new GridHelper(this.angularDataService, this.apqTypeListGridContainer, this.apqTypeListGenericName, this.dataGrid.getGridInstance());
         this.domain.apqTypeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentApqTypeGridResults.bind(this.domain),

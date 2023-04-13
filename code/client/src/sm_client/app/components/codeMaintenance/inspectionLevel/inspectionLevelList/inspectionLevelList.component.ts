@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { InspectionLevelListService } from './inspectionLevelList.service';
 import {InspectionLevelDomain, InspectionLevelDomainEventTypes} from '../inspectionLevel.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -24,16 +24,16 @@ import { GSampleLevelsDTO } from 'src/sm_client/app/common/dataservice/domain/gS
 export class InspectionLevelList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     inspectionLevelListService: InspectionLevelListService;
     domain: InspectionLevelDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: CodeMaintenanceGridInfo<GSampleLevelsDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(inspectionLevelListService: InspectionLevelListService, dataService: DataService,
+    constructor(inspectionLevelListService: InspectionLevelListService, angularDataService: AngularDataService,
         inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionLevelList", dataService, uiRouter, inspectionLevelDomain, tipSharedService);
+        super("inspectionLevelList", angularDataService, uiRouter, inspectionLevelDomain, tipSharedService);
 
         this.inspectionLevelListService = inspectionLevelListService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -43,9 +43,9 @@ export class InspectionLevelList extends BaseComponentController implements OnIn
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_LEVEL_GRID_GENERIC_NAME;
 
         this.domain = inspectionLevelDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     loadData() {
@@ -79,7 +79,7 @@ export class InspectionLevelList extends BaseComponentController implements OnIn
     }
 
     prepareGridInfo() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSampleLevelsDTO, InspectionLevelDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSampleLevelsDTO, InspectionLevelDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.inspectionLevelListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent)); 

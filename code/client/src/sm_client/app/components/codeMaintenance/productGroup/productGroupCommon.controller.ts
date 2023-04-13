@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { ProductGroupDomain } from './productGroup.domain'
@@ -9,8 +9,8 @@ export class ProductGroupCommonController extends BaseComponentController {
 
     domain: ProductGroupDomain;
 
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, productGroupDomain: ProductGroupDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, productGroupDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, productGroupDomain: ProductGroupDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, productGroupDomain, tipSharedService);
         this.domain = productGroupDomain;
     }
 

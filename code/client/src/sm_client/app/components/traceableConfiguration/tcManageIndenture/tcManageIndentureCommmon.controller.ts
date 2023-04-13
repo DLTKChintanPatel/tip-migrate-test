@@ -8,7 +8,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
     uiRouter: UIRouter;
 
     constructor(name: string, traceableConfigurationDomain: TraceableConfigurationDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, traceableConfigurationDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, traceableConfigurationDomain, tipSharedService);
         this.domain = traceableConfigurationDomain;
         this.uiRouter = tipSharedService.uiRouter;
 
@@ -35,7 +35,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
     }
 
     showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     moveToRelatedScreenOnGridClick(recordSn, moduleName) : void {

@@ -6,7 +6,7 @@ import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { ProjectCommonController } from '../projectCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ProjectDomain } from '../project.domain';
@@ -20,20 +20,20 @@ import { showModal } from '../../../../utils/htmlComponentUtils';
   })
 export class ProjectQuery extends ProjectCommonController implements OnInit, OnDestroy {
     projectQueryService: ProjectQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    constructor(projectQueryService: ProjectQueryService, dataService: DataService, 
+    constructor(projectQueryService: ProjectQueryService, angularDataService: AngularDataService, 
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-            super("projectQuery",projectQueryService, dataService,messageDialogBoxService, uiRouter, projectDomain, tipSharedService);
+            super("projectQuery",projectQueryService, angularDataService,messageDialogBoxService, uiRouter, projectDomain, tipSharedService);
             this.projectQueryService = projectQueryService;
-            this.dataService = dataService;
+            this.angularDataService = angularDataService;
             this.domain = projectDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.uiRouter = uiRouter;
-            this.vari = this.dataService.languageObject;
+            this.vari = this.angularDataService.languageObject;
     }
 
     clearQuery() {

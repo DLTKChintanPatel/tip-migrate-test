@@ -19,7 +19,7 @@ import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilld
 import { TipZoomMemoFormModule } from "../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { InventoryItemNumberFindFormModule } from "../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
 import { ItemMasterControlFindFormModule } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.module";
-import { MaterialExpirationWarningMessagesModule } from "../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.module";
+import { MaterialExpirationWarningMessagesModule } from "../common/materialExpirationWarningMessages/materialExpirationWarningMessages.module";
 import { AssetNumberFindFormModule } from "../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { TipRiTraceSelectModule } from "../common/tipRiTraceSelect/tipRiTraceSelect.module";
 import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
@@ -37,6 +37,8 @@ import { SfeTraceableElementTransactionsModule } from "./sfeTransactions/sfeTrac
 import { SpecInstComponentModule } from "../tipCommonComponents/specInstComponent/specInstComponent.module";
 import { SfeIpInspectModule } from "./sfeIPInspect/sfeIpInspect.module";
 import { SfeTraceableConfigurationModule } from "./sfeTraceableConfiguration/sfeTraceableConfiguration.module";
+import { TipZoomZoomImageModule } from "../common/tipZoomZoomImage/tipZoomZoomImage.module";
+import { TipSfeMultiOpClockModule } from "../common/tipSfeMultiOpClock/tipSfeMultiOpClock.module";
 
 @NgModule({
     imports: [
@@ -75,6 +77,8 @@ import { SfeTraceableConfigurationModule } from "./sfeTraceableConfiguration/sfe
         SpecInstComponentModule,
         SfeIpInspectModule,
         SfeTraceableConfigurationModule,
+        TipZoomZoomImageModule,
+        TipSfeMultiOpClockModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState

@@ -43,7 +43,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
     }
 
     onConstructor(): void {
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.domain.allAttachmentBarComponents = [];
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
             this.domain.isBUOracleERPIntegrated = data;

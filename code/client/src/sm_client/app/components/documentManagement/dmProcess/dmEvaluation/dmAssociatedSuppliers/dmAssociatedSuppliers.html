@@ -1,9 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk" id="repor">
     <div class="row ">
-        <div class="col-md-8 col-xs-12">
-            <label>{{vari[0].ASSOCIATE_SUPPLIER_CAN_ONLY_BE_ADDED_AT_A_STATUS_OF_WE_WAITING_EVALUATION}}</label>
-        </div>
+       
         <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn" attr.title="{{vari[0].NEW}}"
@@ -30,7 +28,7 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid-angular #dmAssociatedSuppliersGrid 
+            <tip-grid #dmAssociatedSuppliersGrid 
                 [gridContainer]="gridContainer" 
                 [gridConfig]="gridConfig"
                 [results]="gridData" 
@@ -39,7 +37,7 @@
                     {templateName: 'supplierViewTemplate', template: supplierViewTemplate},
                     {templateName: 'supplierEditTemplate', template: supplierEditTemplate},
                 ]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>

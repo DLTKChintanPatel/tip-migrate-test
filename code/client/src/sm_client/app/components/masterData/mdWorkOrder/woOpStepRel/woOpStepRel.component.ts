@@ -107,7 +107,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         
     }
     ngAfterViewInit(): void {
-        this.workOrderStepGridHelper = new GridHelper(this.tipSharedService.dataService, this.workOrderStepGridContainer, this.workOrderStepGridGenericName, this.woOpStepGridComponent.getGridInstance());
+        this.workOrderStepGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.workOrderStepGridContainer, this.workOrderStepGridGenericName, this.woOpStepGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
         this.domain.allAttachmentBarComponents = [ this.stepOrderAttachComponent];
     }

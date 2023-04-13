@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DetectionControlFormViewService } from './detectionControlFormView.service';
 import { DetectionControlDomain } from '../detectionControl.domain';
@@ -19,7 +19,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 })
 export class DetectionControlFormView extends BaseComponentController implements OnInit, OnDestroy {
     detectionControlFormViewService: DetectionControlFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DetectionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -30,14 +30,14 @@ export class DetectionControlFormView extends BaseComponentController implements
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(detectionControlFormViewService: DetectionControlFormViewService, dataService: DataService,
+    constructor(detectionControlFormViewService: DetectionControlFormViewService, angularDataService: AngularDataService,
         detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("detectionControlFormView", dataService, uiRouter, detectionControlDomain, tipSharedService);
+        super("detectionControlFormView", angularDataService, uiRouter, detectionControlDomain, tipSharedService);
 
         this.detectionControlFormViewService = detectionControlFormViewService;
         this.domain = detectionControlDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
         if (this.domain.recordEdited) {
@@ -75,7 +75,7 @@ export class DetectionControlFormView extends BaseComponentController implements
     saveData() {
         if (this.validationCheck()) {
             if (this.domain.newRecord && this.record.detectionControl) {
-                this.dataService.addMRUEntry('detectionControlMRU', this.record.detectionControl);
+                this.angularDataService.addMRUEntry('detectionControlMRU', this.record.detectionControl);
             }
             if (this.domain.newRecord) {
                 this.record.businessUnit = this.userData.businessUnit;

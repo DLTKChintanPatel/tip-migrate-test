@@ -129,8 +129,8 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.itemMasterControlListGridContainer, this.itemMasterControlListGenericName, this.itemMasterControlDataGrid.getGridInstance());
-        this.auditTrailGridHelper = new GridHelper(this.dataService, this.itemMasterControlAuditListGridContainer, this.itemMasterControlAuditListGenericName, this.auditTrailDataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.itemMasterControlListGridContainer, this.itemMasterControlListGenericName, this.itemMasterControlDataGrid.getGridInstance());
+        this.auditTrailGridHelper = new GridHelper(this.angularDataService, this.itemMasterControlAuditListGridContainer, this.itemMasterControlAuditListGenericName, this.auditTrailDataGrid.getGridInstance());
         this.loadGridConfigs();
     }
 

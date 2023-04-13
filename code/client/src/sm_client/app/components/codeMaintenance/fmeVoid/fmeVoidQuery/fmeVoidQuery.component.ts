@@ -3,18 +3,16 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { FmeVoidQueryService } from './fmeVoidQuery.service';
 import {FmeVoidDomain} from '../fmeVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import $log from 'hlog';
-import Enums from '../../../common/enums';
 
 @Component({
 	selector: 'fme-void-query',
@@ -22,7 +20,7 @@ import Enums from '../../../common/enums';
   })
 export class FmeVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     fmeVoidQueryService: FmeVoidQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FmeVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -34,16 +32,16 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     lookUpUIElementById: any;
     criticalView: TipQaUiElement[];
 
-    constructor(fmeVoidQueryService: FmeVoidQueryService, dataService: DataService, 
+    constructor(fmeVoidQueryService: FmeVoidQueryService, angularDataService: AngularDataService, 
         fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeVoidQuery", dataService, uiRouter, fmeVoidDomain, tipSharedService);
+        super("fmeVoidQuery", angularDataService, uiRouter, fmeVoidDomain, tipSharedService);
         
         this.fmeVoidQueryService = fmeVoidQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = fmeVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -162,7 +160,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
         let params = Object.assign({}, this.query, { "statusList": undefined });
         if (this.query.fmeStatus.length <= 0) {
             let warningMessage = this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING;
-            this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
@@ -171,7 +169,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
             $log.info("runQuery", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.list;
                 this.domain.currentRecordIndex = 0;

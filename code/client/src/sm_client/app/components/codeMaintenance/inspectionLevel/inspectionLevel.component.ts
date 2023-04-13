@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {InspectionLevelService} from './inspectionLevel.service';
@@ -19,24 +19,24 @@ import { InspectionLevelUpdateRequestDTO } from 'src/sm_client/app/common/datase
   })
 export class InspectionLevel extends BaseComponentController implements OnInit, OnDestroy{
     inspectionLevelService: InspectionLevelService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: InspectionLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(inspectionLevelService: InspectionLevelService, dataService: DataService,
+    constructor(inspectionLevelService: InspectionLevelService, angularDataService: AngularDataService,
         inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionLevel", dataService, uiRouter, inspectionLevelDomain, tipSharedService);
+        super("inspectionLevel", angularDataService, uiRouter, inspectionLevelDomain, tipSharedService);
 
         this.domain = inspectionLevelDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.inspectionLevelService = inspectionLevelService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

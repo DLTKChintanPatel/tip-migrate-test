@@ -97,15 +97,15 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
 
     }
     ngAfterViewInit(): void {
-        this.securityGroupListGridHelper = new GridHelper(this.tipSharedService.dataService, this.securityGroupListGridContainer, this.securityGroupListGenericName,
+        this.securityGroupListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.securityGroupListGridContainer, this.securityGroupListGenericName,
             this.securityGroupListDataGrid.getGridInstance());
 
         this.securityGroupListGridConfig = this.listGetGridConfig();    
 
-        this.auditTrailGridHelper = new GridHelper(this.tipSharedService.dataService, this.auditTrailGridContainer, this.auditTrailGenericName,
+        this.auditTrailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.auditTrailGridContainer, this.auditTrailGenericName,
             this.auditTrailDataGrid.getGridInstance());
 
-        this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.dataService, this.allBusinessUnitsGridContainer, this.allBusinessUnitsGridGenericName,
+        this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer, this.allBusinessUnitsGridGenericName,
             this.allBusinessUnitsDataGrid.getGridInstance());
     }
 

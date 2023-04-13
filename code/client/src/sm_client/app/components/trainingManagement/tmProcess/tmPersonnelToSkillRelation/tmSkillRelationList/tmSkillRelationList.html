@@ -42,7 +42,7 @@
     </div>
     <div class="row margin-btn-rows">   
         <div class="col-md-12 col-sm-12 col-xs-12">
-            <tip-grid-angular #tmSkillRelationListGrid
+            <tip-grid #tmSkillRelationListGrid
                 [gridContainer]="tmSkillRelationListGridContainer"
                 [gridConfig]="tmSkillRelationListGridConfig" 
                 [results]="tmSkillRelationListGridData" 
@@ -59,21 +59,21 @@
                         template: skillLevelEditTemplate
                     }
                 ]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
     <div class="row margin-btn-rows">   
         <div class="col-md-12 col-sm-12 col-xs-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].TEST_RESULTS}}">{{vari[0].TEST_RESULTS}}</legend>
-                <tip-grid-angular #tmTestResultListGrid
+                <tip-grid #tmTestResultListGrid
                     [gridContainer]="tmTestResultListGridContainer" 
                     [gridConfig]="tmTestResultListGridConfig" 
                     [results]="tmTestResultGridData" 
                     [stateGenericName]="tmTestResultListGenericName"
                     [gridHelper]="tmTestResultListGridHelper"
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </fieldset>
         </div>
     </div>
@@ -180,7 +180,7 @@
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tip-grid-angular #tmEmpToSkillHistListGrid
+                        <tip-grid #tmEmpToSkillHistListGrid
                             [gridContainer]="tmEmpToSkillHistListGridContainer" 
                             [gridConfig]="empToSkillHistoryListGridConfig" 
                             [results]="tmEmpToSkillHistList" 
@@ -197,7 +197,7 @@
                                     template: skillLevelEditTemplate
                                 }
                             ]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   

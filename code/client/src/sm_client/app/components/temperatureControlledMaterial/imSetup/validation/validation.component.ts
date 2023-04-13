@@ -73,7 +73,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
 
     setupGrid() {
         this.excludeLocationDataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.genericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.genericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
     }
 

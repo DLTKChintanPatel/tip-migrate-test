@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AuditObjectiveCommentsFormViewService } from './auditObjectiveCommentsFormView.service';
 import { AuditObjectiveCommentsDomain } from '../auditObjectiveComments.domain';
@@ -24,7 +24,7 @@ import { AmObjectiveCommentSaveRequestDTO } from '../../../../common/dataservice
 })
 export class AuditObjectiveCommentsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AuditObjectiveCommentsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -39,14 +39,14 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService, dataService: DataService,
+    constructor(auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService, angularDataService: AngularDataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("auditObjectiveCommentsFormView", dataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
+        super("auditObjectiveCommentsFormView", angularDataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
 
         this.auditObjectiveCommentsFormViewService = auditObjectiveCommentsFormViewService;
         this.domain = auditObjectiveCommentsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

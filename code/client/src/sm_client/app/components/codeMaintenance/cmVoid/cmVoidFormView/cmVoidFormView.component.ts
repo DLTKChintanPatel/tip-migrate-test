@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CmVoidFormViewService } from './cmVoidFormView.service';
 import { CmVoidDomain } from '../cmVoid.domain';
@@ -25,7 +25,7 @@ import lodash from 'lodash';
 })
 export class CmVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
     cmVoidFormViewService: CmVoidFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -40,14 +40,14 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
     query: any;
-    constructor(cmVoidFormViewService: CmVoidFormViewService, dataService: DataService,
+    constructor(cmVoidFormViewService: CmVoidFormViewService, angularDataService: AngularDataService,
         cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("cmVoidFormView", dataService, uiRouter, cmVoidDomain, tipSharedService);
+        super("cmVoidFormView", angularDataService, uiRouter, cmVoidDomain, tipSharedService);
 
         this.cmVoidFormViewService = cmVoidFormViewService;
         this.domain = cmVoidDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.query= {};
     }

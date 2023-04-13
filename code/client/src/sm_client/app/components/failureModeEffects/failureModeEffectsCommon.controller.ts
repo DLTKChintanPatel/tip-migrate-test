@@ -2,13 +2,13 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { firstValueFrom } from "../../utils/observableUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain, FmeData } from "./failureModeEffects.domain";
 import { FailureModeEffectsService } from "./failureModeEffects.service";
-import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { FailureModeEffectsRequestDTO } from '../../common/dataservice/dto/failureModeEffectsRequestDTO.model';
 import { frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
 import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
@@ -34,7 +34,7 @@ import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpec
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
     BROADCAST_MESSAGES: any;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     customElementData: any;
     adminDrawerView: TipQaUiElement[];
     hasCustomElement: boolean;
@@ -54,9 +54,9 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         public domain: FailureModeEffectsDomain,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.BROADCAST_MESSAGES = {
             "CREATE_FME":                       'FME_RECORD_CREATE',
             "SAVE_FME":                         'FME_RECORD_SAVE',

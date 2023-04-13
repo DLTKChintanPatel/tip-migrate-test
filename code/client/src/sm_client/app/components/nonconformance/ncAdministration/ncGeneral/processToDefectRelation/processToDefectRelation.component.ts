@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ProcessToDefectRelationService} from './processToDefectRelation.service';
@@ -18,25 +18,25 @@ import { ProcessToDefectRelationCommonController } from './processToDefectRelati
   })
 export class ProcessToDefectRelation extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy{
     processToDefectRelationService: ProcessToDefectRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProcessToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(processToDefectRelationService: ProcessToDefectRelationService, dataService: DataService,
+    constructor(processToDefectRelationService: ProcessToDefectRelationService, angularDataService: AngularDataService,
         processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToDefectRelation", processToDefectRelationService, dataService, messageDialogBoxService, 
+        super("processToDefectRelation", processToDefectRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, processToDefectRelationDomain, tipSharedService);
 
         this.domain = processToDefectRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.processToDefectRelationService = processToDefectRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

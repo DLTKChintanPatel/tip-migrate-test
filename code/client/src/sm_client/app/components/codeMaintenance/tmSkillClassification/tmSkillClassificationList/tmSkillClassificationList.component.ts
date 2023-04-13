@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmSkillClassificationListService } from './tmSkillClassificationList.service';
 import {TmSkillClassificationDomain, TmSkillClassificationDomainEventTypes} from '../tmSkillClassification.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 export class TmSkillClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillClassificationListService: TmSkillClassificationListService;
     domain: TmSkillClassificationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(tmSkillClassificationListService: TmSkillClassificationListService, dataService: DataService,
+    constructor(tmSkillClassificationListService: TmSkillClassificationListService, angularDataService: AngularDataService,
         tmSkillClassificationDomain: TmSkillClassificationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmSkillClassificationList", dataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
+        super("tmSkillClassificationList", angularDataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
 
         this.tmSkillClassificationListService = tmSkillClassificationListService;
 
@@ -39,9 +39,9 @@ export class TmSkillClassificationList extends BaseComponentController implement
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_SKILL_CLASSIFICATION_GRID_GENERIC_NAME;
 
         this.domain = tmSkillClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class TmSkillClassificationList extends BaseComponentController implement
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GInspSkillClass, TmSkillClassificationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GInspSkillClass, TmSkillClassificationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.tmSkillClassificationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

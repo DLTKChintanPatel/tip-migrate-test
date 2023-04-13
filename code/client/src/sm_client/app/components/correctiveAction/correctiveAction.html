@@ -192,10 +192,10 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <tip-grid-angular #caTypeGrid [gridContainer]="caTypeListGridContainer"
+                                    <tip-grid #caTypeGrid [gridContainer]="caTypeListGridContainer"
                                         [stateGenericName]="caTypeListConfigGenericName"
                                         [gridConfig]="caTypeListGridConfig" [gridHelper]="caTypeListGridHelper"
-                                        [lang]="vari[0]" [results]="caTypeListGridData"></tip-grid-angular>
+                                        [lang]="vari[0]" [results]="caTypeListGridData"></tip-grid>
 
                                 </div>
                             </div>
@@ -281,14 +281,14 @@
                     </div>
                 </div>
                 <div class="row">
-                <tip-grid-angular #caSubscriptionGrid [gridContainer]="caSubscriptionGridContainer" [gridConfig]="caSubscriptionGridConfig"
+                <tip-grid #caSubscriptionGrid [gridContainer]="caSubscriptionGridContainer" [gridConfig]="caSubscriptionGridConfig"
                     [results]="caSubscriptionGridData" [stateGenericName]="caSubscriptionGridGenericName" [gridHelper]="caSubscriptionListGridHelper"
                     [templates]="[
                             {templateName: 'loginViewTemplate', template: loginViewTemplate},
                             {templateName: 'loginEditTemplate', template: loginEditTemplate},
                         ]"
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
 
                 </div>
             </div>

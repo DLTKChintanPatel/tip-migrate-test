@@ -444,7 +444,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         if ( this.siIdentificationData.message ) {
             this.warningMessage = this.siIdentificationData.message;
         
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -608,7 +608,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                         if ( this.siConfigData.checkDupPnSn == "M" ) {
                             this.invalidInput = false;
                             this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
-                            this.tipSharedService.messageDialogBoxAngularService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(
+                            this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(
                                 (res) => {
                                     if(res === this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.reinspectRecord();
@@ -619,7 +619,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                         if ( this.siConfigData.checkDupPnSn == "P" ) {
                             this.invalidInput = true;
                             this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
-                            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                         break;
                     case 5:
@@ -671,7 +671,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         if ( this.siConfigData.dfltContact2 ) {
             this.errorMessage = this.errorMessage + " " + this.siConfigData.dfltContact2;
         }
-        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     drilldownStartedBy() {
@@ -691,7 +691,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
+            let userData = this.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,

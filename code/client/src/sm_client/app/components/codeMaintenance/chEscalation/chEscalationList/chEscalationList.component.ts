@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ChEscalationListService } from './chEscalationList.service';
 import {ChEscalationDomain, ChEscalationDomainEventTypes} from '../chEscalation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/Ch
 export class ChEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chEscalationListService: ChEscalationListService;
     domain: ChEscalationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ChIdentification> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(chEscalationListService: ChEscalationListService, dataService: DataService,
+    constructor(chEscalationListService: ChEscalationListService, angularDataService: AngularDataService,
         chEscalationDomain: ChEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chEscalationList", dataService, uiRouter, chEscalationDomain, tipSharedService);
+        super("chEscalationList", angularDataService, uiRouter, chEscalationDomain, tipSharedService);
 
         this.chEscalationListService = chEscalationListService;
 
@@ -38,9 +38,9 @@ export class ChEscalationList extends BaseComponentController implements OnInit,
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_ESCALATION_GRID_GENERIC_NAME;
 
         this.domain = chEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class ChEscalationList extends BaseComponentController implements OnInit,
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ChIdentification, ChEscalationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ChIdentification, ChEscalationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.chEscalationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

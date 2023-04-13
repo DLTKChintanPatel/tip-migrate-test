@@ -7,15 +7,14 @@ import { FmeProcessReportTypeListService } from './fmeProcessReportTypeList.serv
 import {FmeProcessReportTypeDomain} from '../fmeProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, getGridInstance, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import {FmeProcessReportTypeCommonController} from "../fmeProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import $log from "hlog";
-import {gridDoubleClick} from "../../../../../grid/grid.controller";
 import {BaseRequestDTO} from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
 import lodash from "lodash";
 
@@ -26,7 +25,7 @@ import lodash from "lodash";
 export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeProcessReportTypeListService: FmeProcessReportTypeListService;
     domain: FmeProcessReportTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[]
 
@@ -37,17 +36,17 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
     fmeProcessReportTypeGridHelper: GridHelper;
     fmeProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
-    constructor(fmeProcessReportTypeListService: FmeProcessReportTypeListService, dataService: DataService,
+    constructor(fmeProcessReportTypeListService: FmeProcessReportTypeListService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeProcessReportTypeList", dataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("fmeProcessReportTypeList", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.fmeProcessReportTypeListService = fmeProcessReportTypeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = fmeProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -62,7 +61,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.fmeProcessReportTypeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.fmeProcessReportTypeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.getFmeProcessReportTypeList();
     }
 

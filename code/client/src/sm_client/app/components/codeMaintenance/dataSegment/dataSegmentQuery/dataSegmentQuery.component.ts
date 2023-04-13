@@ -72,7 +72,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
-            this.vari = this.dataSegmentQueryService.dataService.returnLanguage();
+            this.vari = this.dataSegmentQueryService.angularDataService.returnLanguage();
             this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.vari[0]);
             this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         });
