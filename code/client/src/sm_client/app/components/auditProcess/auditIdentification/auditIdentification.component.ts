@@ -45,7 +45,7 @@ import { CriteriaDetailsResponseDTO } from 'src/sm_client/app/common/dataservice
 import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model';
 import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';
@@ -61,6 +61,8 @@ import { AmAuditToProcessCodeSaveOrDeleteRequestDTO } from 'src/sm_client/app/co
 import { AuditInitiateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditInitiateRequestDTO.model';
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
 import { AmAuditToPartNumberSaveOrDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amAuditToPartNumberSaveOrDeleteRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 type SetParamsType = {
     supplier?: string,
@@ -234,10 +236,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             public auditProcessService: AuditProcessService,
             public domain: AuditProcessDomain,
             public amTypeDomain: AmTypeDomain,
+            public angularDataService: AngularDataService,
             public tipSharedService: TipSharedService,
             public notificationService: NotificationService) {
         super('auditIdentification', auditProcessService, domain, tipSharedService, notificationService);
 
+        this.angularDataService = angularDataService;
         this.name = 'auditIdentification';
     }
 
@@ -302,8 +306,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (this.domain.getAuditIdentificationParams().auditTypeCode) {
             this.loadUILayoutIdentification(this.domain.getAuditIdentificationParams().auditTypeCode, this.domain.getAuditIdentificationParams().auditTypeRev);
         }
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         this.loadAndPopulateCodesInDomain();
@@ -427,7 +431,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.setCommodityCodeListGridAndData();
         this.setPartGroupListGridAndData();
         this.setPartNumberListGridAndData();
-        this.supplierMRUValues = this.tipSharedService.dataService.getMRUList("supplierMRU");
+        this.supplierMRUValues = this.tipSharedService.angularDataService.getMRUList("supplierMRU");
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
@@ -1614,9 +1618,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     setProcessCodeListGridAndData() {
-        this.gridContainerForProcessCodeList = this.enums.AUDIT_PROCESS_CODE_GRID_CONTAINER;
-        this.processCodeListGenericName = this.enums.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
-        this.processCodeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.processCodeListGridComponent.getGridInstance());
+        this.gridContainerForProcessCodeList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PROCESS_CODE_GRID_CONTAINER;
+        this.processCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
+        this.processCodeListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.processCodeListGridComponent.getGridInstance());
         this.gridConfigForProcessCodeList = GridComponent.getGridDefaultConfig(this.gridContainerForProcessCodeList);
         this.gridConfigForProcessCodeList.selection = { "mode": "multiple" };
         this.gridConfigForProcessCodeList.columns = this.auditIdentificationService.getProcessCodeListGridColumns(this.vari[0]);
@@ -1625,9 +1629,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     setCommodityCodeListGridAndData() {
-        this.gridContainerForCommodityCodeList = this.enums.AUDIT_COMMODITY_CODE_GRID_CONTAINER;
-        this.commodityCodeListGenericName = this.enums.AUDIT_COMMODITY_CODE_GRID_GENERIC_NAME;
-        this.commodityCodeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName, this.commodityCodeListGridComponent.getGridInstance());
+        this.gridContainerForCommodityCodeList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_COMMODITY_CODE_GRID_CONTAINER;
+        this.commodityCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_COMMODITY_CODE_GRID_GENERIC_NAME;
+        this.commodityCodeListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName, this.commodityCodeListGridComponent.getGridInstance());
         this.gridConfigForCommodityCodeList = GridComponent.getGridDefaultConfig(this.gridContainerForCommodityCodeList);
         this.gridConfigForCommodityCodeList.selection = { "mode": "multiple" };
         this.gridConfigForCommodityCodeList.columns = this.auditIdentificationService.getCommodityCodeListGridColumns(this.vari[0]);
@@ -1636,9 +1640,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     setPartGroupListGridAndData() {
-        this.gridContainerForPartGroupList = this.enums.AUDIT_PART_GROUP_GRID_CONTAINER;
-        this.partGroupListGenericName = this.enums.AUDIT_PART_GROUP_GRID_GENERIC_NAME;
-        this.partGroupListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainerForPartGroupList, this.partGroupListGenericName, this.partGroupListGridComponent.getGridInstance());
+        this.gridContainerForPartGroupList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_GROUP_GRID_CONTAINER;
+        this.partGroupListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_GROUP_GRID_GENERIC_NAME;
+        this.partGroupListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForPartGroupList, this.partGroupListGenericName, this.partGroupListGridComponent.getGridInstance());
         this.gridConfigForPartGroupList = GridComponent.getGridDefaultConfig(this.gridContainerForPartGroupList);
         this.gridConfigForPartGroupList.selection = { "mode": "multiple" };
         this.gridConfigForPartGroupList.columns = this.auditIdentificationService.getPartGroupListGridColumns(this.vari[0]);
@@ -1647,9 +1651,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     setPartNumberListGridAndData() {
-        this.gridContainerForPartNumberList = this.enums.AUDIT_PART_NUMBER_GRID_CONTAINER;
-        this.partNumberListGenericName = this.enums.AUDIT_PART_NUMBER_GRID_GENERIC_NAME;
-        this.partNumberListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.partNumberListGridComponent.getGridInstance());
+        this.gridContainerForPartNumberList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_NUMBER_GRID_CONTAINER;
+        this.partNumberListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_NUMBER_GRID_GENERIC_NAME;
+        this.partNumberListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.partNumberListGridComponent.getGridInstance());
         this.gridConfigForPartNumberList = GridComponent.getGridDefaultConfig(this.gridContainerForPartNumberList);
         this.gridConfigForPartNumberList.selection = { "mode": "multiple" };
         this.gridConfigForPartNumberList.columns = this.auditIdentificationService.getPartNumberListGridColumns(this.vari[0]);
@@ -2627,7 +2631,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
 
         if (this.setParams.supplier) {
-            this.tipSharedService.dataService.addMRUEntry('supplierMRU', this.setParams.supplier);
+            this.tipSharedService.angularDataService.addMRUEntry('supplierMRU', this.setParams.supplier);
         }
         let params: AuditInitiateRequestDTO = {
             "amsn":         this.auditIdentificationData.amRecord.amsn,

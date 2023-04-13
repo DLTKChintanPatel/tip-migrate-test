@@ -59,16 +59,16 @@ export class CorrectiveActionModuleComponent {
     viewOnlyUser: boolean;
     name: string;
     parentScope: any;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     correctiveActionModuleService: CorrectiveActionModuleService;
     correctiveAction: caPwadminEXtended;
 
     constructor(correctiveActionModuleService: CorrectiveActionModuleService,
         angularDataService: AngularDataService) {
         this.name = 'correctiveActionModule';
-        this.dataService = angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.correctiveActionModuleService = correctiveActionModuleService;
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;

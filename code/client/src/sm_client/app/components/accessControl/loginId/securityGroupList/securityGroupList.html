@@ -12,7 +12,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12">
-            <tip-grid-angular
+            <tip-grid
             [gridContainer]="securityGroupListGridContainer"
             [gridConfig]="securityGroupListGridConfig"
             [results]="domain.securityGroupGridData"
@@ -21,7 +21,7 @@
             [gridHelper]="securityGroupListGridHelper"
             >
 
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -35,7 +35,7 @@
             </div>
             <div class="modal-body">
               
-                <tip-grid-angular
+                <tip-grid
                 [gridContainer]="allBusinessUnitsGridContainer"
                 [gridConfig]="allBusinessUnitsGridConfig"
                 [results]="allBusinessUnitsData"
@@ -44,7 +44,7 @@
                 [gridHelper]="allBusinessUnitsGridHelper"
                 >
     
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
@@ -73,7 +73,7 @@
                 <div class="row">
                     <div class="col-lg-12 col-sm-12">
                      
-                        <tip-grid-angular
+                        <tip-grid
                         [gridContainer]="auditTrailGridContainer"
                         [gridConfig]="auditTrailGridConfig"
                         [results]="auditTrailData"
@@ -82,7 +82,7 @@
                         [gridHelper]="auditTrailGridHelper"
                         >
             
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

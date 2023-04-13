@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ChangePriorityQueryService } from './changePriorityQuery.service';
 import {ChangePriorityDomain} from '../changePriority.domain';
@@ -19,7 +19,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
   })
 export class ChangePriorityQuery extends BaseComponentController implements OnInit, OnDestroy {
     changePriorityQueryService: ChangePriorityQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ChangePriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -28,16 +28,16 @@ export class ChangePriorityQuery extends BaseComponentController implements OnIn
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(changePriorityQueryService: ChangePriorityQueryService, dataService: DataService, 
+    constructor(changePriorityQueryService: ChangePriorityQueryService, angularDataService: AngularDataService, 
         changePriorityDomain: ChangePriorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changePriorityQuery", dataService, uiRouter, changePriorityDomain, tipSharedService);
+        super("changePriorityQuery", angularDataService, uiRouter, changePriorityDomain, tipSharedService);
         
         this.changePriorityQueryService = changePriorityQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = changePriorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

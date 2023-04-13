@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { SourceCodeFormViewService } from './sourceCodeFormView.service';
 import { SourceCodeDomain } from '../sourceCode.domain';
@@ -20,7 +20,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 })
 export class SourceCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     sourceCodeFormViewService: SourceCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SourceCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class SourceCodeFormView extends BaseComponentController implements OnIni
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(sourceCodeFormViewService: SourceCodeFormViewService, dataService: DataService,
+    constructor(sourceCodeFormViewService: SourceCodeFormViewService, angularDataService: AngularDataService,
         sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("sourceCodeFormView", dataService, uiRouter, sourceCodeDomain, tipSharedService)
+        super("sourceCodeFormView", angularDataService, uiRouter, sourceCodeDomain, tipSharedService)
 
         this.sourceCodeFormViewService = sourceCodeFormViewService;
         this.domain = sourceCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

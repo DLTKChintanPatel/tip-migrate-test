@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../common/dataservice/dataService';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
@@ -20,17 +19,15 @@ import { MdManufacturingPlanRoutingApprovalsService } from './mdManufacturingPla
 })
 export class MdManufacturingPlanRoutingApprovalsComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
-    dataService: DataService;
     angularDataService: AngularDataService;
     isScreenReadOnly: boolean;
     continueWithoutSaving: any;
     mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent;
     messageDialogBoxService: MessageDialogBoxService;
     
-    constructor(mdManufacturingPlanRoutingApprovalsService : MdManufacturingPlanRoutingApprovalsService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
-        super("routingApprovals", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanRoutingApprovalsService : MdManufacturingPlanRoutingApprovalsService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
+        super("routingApprovals", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
-        this.dataService = dataService;
         this.angularDataService = angularDataService;
         this.mdManufactruingPlanRoutingComponent = mdManufactruingPlanRoutingComponent;
         super.activate();

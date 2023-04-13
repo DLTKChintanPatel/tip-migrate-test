@@ -1,5 +1,5 @@
 import BaseComponentController from "../../../../baseComponent.controller";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {ChProcessReportTypeDomain} from "./chProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
@@ -10,15 +10,15 @@ import lodash from "lodash";
 import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
 
 export class ChProcessReportTypeCommonController extends BaseComponentController {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ChProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(name, dataService: DataService, chProcessReportTypeDomain: ChProcessReportTypeDomain,
+    constructor(name, angularDataService: AngularDataService, chProcessReportTypeDomain: ChProcessReportTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, chProcessReportTypeDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, chProcessReportTypeDomain, tipSharedService);
 
         this.domain = chProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;

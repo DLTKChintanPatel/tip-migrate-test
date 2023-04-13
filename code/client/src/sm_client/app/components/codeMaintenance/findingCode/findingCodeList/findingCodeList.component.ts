@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindingCodeDomain } from '../findingCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -35,22 +35,22 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
     domain: FindingCodeDomain;
     findingCodeListGridConfig: TipGridConfig<any>;
     findingCodeGridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(findingCodeListService: FindingCodeListService, dataService: DataService,
+    constructor(findingCodeListService: FindingCodeListService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("findingCodeList", findingCodeListService,dataService, messageDialogBoxService,uiRouter, findingCodeDomain, tipSharedService);
+        super("findingCodeList", findingCodeListService,angularDataService, messageDialogBoxService,uiRouter, findingCodeDomain, tipSharedService);
         this.findingCodeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FINDING_CODE_GRID_CONTAINER;
         this.findingCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.FINDING_CODE_GRID_GENERIC_NAME;
         this.findingCodeListService = findingCodeListService;
         this.originalGridData = [];
         this.domain = findingCodeDomain;
         this.uiRouter = uiRouter;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
 
         this.setAccess();
     }
@@ -66,7 +66,7 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
     }
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.findingCodeGridHelper = new GridHelper(this.dataService, this.findingCodeListGridContainer, this.findingCodeListGenericName, this.dataGrid.getGridInstance());
+        this.findingCodeGridHelper = new GridHelper(this.angularDataService, this.findingCodeListGridContainer, this.findingCodeListGenericName, this.dataGrid.getGridInstance());
         this.originalGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

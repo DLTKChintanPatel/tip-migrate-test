@@ -30,16 +30,16 @@ export class MasterDataModuleComponent {
     viewOnlyUser: boolean;
     name: string;
     parentScope: any;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     masterDataModuleService: MasterDataModuleService;
     accessControl: mdPwadminExtended;
 
     constructor(angularDataService: AngularDataService,
         masterDataModuleService: MasterDataModuleService) {
         this.name = 'masterDataModule';
-        this.dataService = angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.masterDataModuleService = masterDataModuleService;
     }
 

@@ -49,13 +49,13 @@
                 <h4 class="modal-title">{{vari[0].EVENT_TYPE}}</h4>
             </div>
             <div class="modal-body">
-                <tip-grid-angular
+                <tip-grid
                     [gridContainer]="eventTypeListGridContainer"
                     [gridConfig]="eventTypeListGridConfig"
                     [results]="eventTypeListGridData"
                     [stateGenericName]="eventTypeListGenericName"
                     [lang]= "vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal">{{vari[0].CANCEL}}</button>

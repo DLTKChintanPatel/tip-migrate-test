@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {ExportLicenseDomain} from './exportLicense.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -19,7 +19,7 @@ import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acE
 export class ExportLicense extends ExportLicenseCommonController implements OnInit, OnDestroy{
     exportLicenseService: ExportLicenseService;
     messageDialogBoxService: MessageDialogBoxService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ExportLicenseDomain;
     uiRouter: UIRouter;
@@ -30,9 +30,9 @@ export class ExportLicense extends ExportLicenseCommonController implements OnIn
         this.exportLicenseService = exportLicenseService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
-        this.dataService = tipSharedService.dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 

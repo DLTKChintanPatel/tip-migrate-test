@@ -1,6 +1,6 @@
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ComplaintCodeDomain} from './complaintCode.domain';
@@ -10,9 +10,9 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 export class ComplaintCodeCommonController extends BaseComponentController {
     domain: ComplaintCodeDomain;
     uiRouter: UIRouter;
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, complaintCodeDomain: ComplaintCodeDomain,
+    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, complaintCodeDomain: ComplaintCodeDomain,
                  messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, complaintCodeDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, complaintCodeDomain, tipSharedService);
         this.domain = complaintCodeDomain;
         this.uiRouter = uiRouter;
     }

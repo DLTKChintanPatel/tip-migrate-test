@@ -86,7 +86,7 @@
                         <div class="tipitem margin-betn-divs">
                             <label class="section-font-size-header" (focus)="helpModalListener(vari[0].TASK_PLANNING, 'Task_Planning_GB', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:9')" >{{ vari[0].TASK_PLANNING }}</label>
                             <div class="tipitem margin-betn-divs">
-                                <tip-grid-angular 
+                                <tip-grid 
                                     [gridContainer]="taskPlanGridContainer"
                                     [gridConfig]="taskPlanGridConfig"
                                     [results]="orignalCaTaskPlanGridData"
@@ -97,7 +97,7 @@
                                         {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
                                     ]"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>

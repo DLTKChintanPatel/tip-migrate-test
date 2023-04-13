@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiSkipLotGeneralFormViewService } from './riSkipLotGeneralFormView.service';
 import { RiSkipLotGeneralDomain } from '../riSkipLotGeneral.domain';
@@ -20,7 +20,7 @@ import { PartGroupFindFormComponent } from '../../../common/findFormAngular/part
 })
 export class RiSkipLotGeneralFormView extends BaseComponentController implements OnInit, OnDestroy {
     riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiSkipLotGeneralDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,14 +33,14 @@ export class RiSkipLotGeneralFormView extends BaseComponentController implements
     @ViewChild(PartGroupFindFormComponent) partGroupFindFormComponent: PartGroupFindFormComponent;
 
 
-    constructor(riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService, dataService: DataService,
+    constructor(riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService, angularDataService: AngularDataService,
         riSkipLotGeneralDomain: RiSkipLotGeneralDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riSkipLotGeneralFormView", dataService, uiRouter, riSkipLotGeneralDomain, tipSharedService);
+        super("riSkipLotGeneralFormView", angularDataService, uiRouter, riSkipLotGeneralDomain, tipSharedService);
 
         this.riSkipLotGeneralFormViewService = riSkipLotGeneralFormViewService;
         this.domain = riSkipLotGeneralDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

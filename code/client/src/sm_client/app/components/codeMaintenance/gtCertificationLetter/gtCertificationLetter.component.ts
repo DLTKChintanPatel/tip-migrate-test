@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {GtCertificationLetterService} from './gtCertificationLetter.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -23,9 +23,9 @@ export class GtCertificationLetter extends BaseComponentController implements On
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
     reportType: ReportType = {};
 	
-    constructor(private gtCertificationLetterService: GtCertificationLetterService, dataService: DataService,
+    constructor(private gtCertificationLetterService: GtCertificationLetterService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtCertificationLetter", dataService, uiRouter, null, tipSharedService);
+        super("gtCertificationLetter", angularDataService, uiRouter, null, tipSharedService);
     }
 
     ngOnInit(): void {

@@ -1,7 +1,7 @@
 // LINT_TAG D521509A705AB4A988B0F5A9D888853C4488C0F8AF807507EDFC6EE88B57FCAB
 'use strict';
 import {RiPartGroupQueryService} from "./riPartGroupQuery.service";
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -16,22 +16,22 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
  export class RiPartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
 
     riPartGroupQueryService: RiPartGroupQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PartGroupToCommonRelationDomain;
     partGroupDesc:string;
     partGroup:string;
 
     constructor(riPartGroupQueryService: RiPartGroupQueryService,
                 ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super("riPartGroupQuery",tipSharedService.tipHelpModalService.dataService,
+        super("riPartGroupQuery",tipSharedService.tipHelpModalService.angularDataService,
             tipSharedService.uiRouter, ripartgrouptocommonrelationdomain, tipSharedService);
-        this.dataService = tipSharedService.tipHelpModalService.dataService;
+        this.angularDataService = tipSharedService.tipHelpModalService.angularDataService;
         this.riPartGroupQueryService = riPartGroupQueryService;
         this.domain = ripartgrouptocommonrelationdomain;
     }
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.domain.isPartGroupRelationActive = true;
         this.domain.accessType = this.userData?.menuAccessMap?.RIfrmRiPgrpToCrit70?.accessType;
         this.domain.dispatchEvent( 'STATE_LOADED' );

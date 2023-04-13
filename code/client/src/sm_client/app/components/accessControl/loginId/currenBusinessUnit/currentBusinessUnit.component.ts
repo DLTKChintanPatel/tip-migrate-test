@@ -82,7 +82,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
         super("currentBusinessUnit", loginIdService, domain, tipSharedService);
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.loginIdService.returnLanguage();
         });
 
@@ -109,10 +109,10 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
 
     ngAfterViewInit(): void {
 
-        this.currentBusinessUnitAuditTrailListGridHelper = new GridHelper(this.tipSharedService.dataService, this.currentBusinessUnitAuditTrailListGridContainer,
+        this.currentBusinessUnitAuditTrailListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.currentBusinessUnitAuditTrailListGridContainer,
              this.currentBusinessUnitAuditTrailListGenericName, this.currentBusinessUnitAuditTrailDataGrid.getGridInstance());
         
-        this.allBusinessUnitGridHelper = new GridHelper(this.tipSharedService.dataService,this.allBusinessUnitListGridContainer,
+        this.allBusinessUnitGridHelper = new GridHelper(this.tipSharedService.angularDataService,this.allBusinessUnitListGridContainer,
              this.allBusinessUnitListGridGenericName, this.allBusinessUnitDataGrid.getGridInstance());
        
     }
@@ -132,7 +132,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         } else {
             this.isScreenReadOnly = true;
         }
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loadLoginIdDetails();
         }

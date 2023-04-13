@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {FindingCodeDomain} from './findingCode.domain';
@@ -13,8 +13,8 @@ export class FindingCodeCommonController extends BaseComponentController {
     findingCodeService: any;
     domain: FindingCodeDomain;
  
-    constructor(name: string,findingCodeService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, findingCodeDomain: FindingCodeDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, findingCodeDomain, tipSharedService);
+    constructor(name: string,findingCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, findingCodeDomain: FindingCodeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, findingCodeDomain, tipSharedService);
         this.domain = findingCodeDomain;
         this.findingCodeService = findingCodeService;
         this.messageDialogBoxService = messageDialogBoxService;

@@ -4,7 +4,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PlanningTypeDomain } from './planningType.domain';
 import {PlanningTypeService} from './planningType.service';
@@ -19,16 +19,16 @@ import { GPlanningTypeUpdateRequestDTO } from '../../../../common/dataservice/dt
 
 export class PlanningType extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeService: PlanningTypeService;
-    dataService: DataService;
     vari: any[];
     domain: PlanningTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
-    constructor(planningTypeService: PlanningTypeService, dataService: DataService,
+    constructor(planningTypeService: PlanningTypeService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("planningType", planningTypeService,dataService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
+        super("planningType", planningTypeService,messageDialogBoxService, uiRouter, planningTypeDomain, tipSharedService);
+        this.angularDataService = tipSharedService.angularDataService;
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -36,8 +36,8 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

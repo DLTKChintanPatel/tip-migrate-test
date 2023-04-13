@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -38,7 +38,7 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
 })
 export class CaTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CaTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -77,14 +77,14 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     multiSelectFormViewFindForm: boolean;
     memoLoading: boolean;
 
-    constructor(caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService, dataService: DataService,
+    constructor(caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caTaskPlanTemplateFormView", dataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
+        super("caTaskPlanTemplateFormView", angularDataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
 
         this.caTaskPlanTemplateFormViewService = caTaskPlanTemplateFormViewService;
         this.domain = caTaskPlanTemplateDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationDataEdited = false;
         this.currentCaTaskPlanTemplateRelationGridData = [];
@@ -138,7 +138,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     ngAfterViewInit() {
-        this.caTaskPlanTemplateLowerGridHelper = new GridHelper(this.dataService, this.caTaskPlanTemplateLowerGridContainer, 
+        this.caTaskPlanTemplateLowerGridHelper = new GridHelper(this.angularDataService, this.caTaskPlanTemplateLowerGridContainer, 
                 this.caTaskPlanTemplateLowerGridGenericName, this.dataGrid.getGridInstance());
         this.setGridDataSource();
         this.loadGridConfigAndData();

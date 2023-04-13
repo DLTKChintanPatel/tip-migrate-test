@@ -7,7 +7,7 @@ import $log from 'hlog';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import {CaReportsService} from "./caReports.service";
 import {CaReportsDomain} from "./caReports.domain";
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
@@ -19,9 +19,9 @@ export class CaReportsCommonController extends BaseComponentController {
     caReportsService: CaReportsService;
     domain: CaReportsDomain;
 
-    constructor(name: string, caReportsService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService,
+    constructor(name: string, caReportsService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, caReportsDomain: CaReportsDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, caReportsDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, caReportsDomain, tipSharedService);
         this.domain = caReportsDomain;
         this.caReportsService = caReportsService;
         this.messageDialogBoxService = messageDialogBoxService;

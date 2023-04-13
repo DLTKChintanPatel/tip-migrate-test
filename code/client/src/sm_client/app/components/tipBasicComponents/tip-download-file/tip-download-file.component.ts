@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Component, Input, OnInit } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import Enums from '../../common/enums';
+import { Enums } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 type SUPPORTED_METHOD = "POST" | "PUT";
@@ -165,7 +165,7 @@ export class TipDownloadFileComponent implements OnInit {
 
       // promise = this.$http({
       //   "method": method,
-      //   "url": this.dataService.API_BASE_URL + name,
+      //   "url": this.angularDataService.API_BASE_URL + name,
       //   "data": this.convertFieldsIntoString(fields),
       //   "headers": {
       //     'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',

@@ -4,7 +4,7 @@ import { BinLocationCommonController } from '../binLocationCommon.controller';
 import {  Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { BinLocationListService } from './binLocationList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -36,9 +36,9 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
     
     
 
-    constructor(binLocationListService: BinLocationListService, dataService: DataService, 
+    constructor(binLocationListService: BinLocationListService, angularDataService: AngularDataService, 
         binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("binLocationList", dataService, uiRouter, binLocationDomain, tipSharedService);
+        super("binLocationList", angularDataService, uiRouter, binLocationDomain, tipSharedService);
         
         this.binLocationListService = binLocationListService;
         this.domain = binLocationDomain;
@@ -66,7 +66,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.binLocationGridHelper = new GridHelper(this.dataService, this.binLocationGridContainer, this.binLocationListGridGenericName, this.dataGrid.getGridInstance());
+        this.binLocationGridHelper = new GridHelper(this.angularDataService, this.binLocationGridContainer, this.binLocationListGridGenericName, this.dataGrid.getGridInstance());
         this.binLocationGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

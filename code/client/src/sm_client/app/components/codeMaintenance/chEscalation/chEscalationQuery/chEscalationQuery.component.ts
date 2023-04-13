@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ChEscalationQueryService } from './chEscalationQuery.service';
 import {ChEscalationDomain} from '../chEscalation.domain';
@@ -21,7 +21,7 @@ import { ComplaintFindFormComponent } from '../../../common/findFormAngular/comp
   })
 export class ChEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     chEscalationQueryService: ChEscalationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ChEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,18 +33,18 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
     @ViewChild(ComplaintFindFormComponent) complaintFindFormComponent: ComplaintFindFormComponent;
 
 
-    constructor(chEscalationQueryService: ChEscalationQueryService, dataService: DataService, 
+    constructor(chEscalationQueryService: ChEscalationQueryService, angularDataService: AngularDataService, 
         chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chEscalationQuery", dataService, uiRouter, chEscalationDomain, tipSharedService);
+        super("chEscalationQuery", angularDataService, uiRouter, chEscalationDomain, tipSharedService);
         
         this.chEscalationQueryService = chEscalationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = chEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
-        // this.chNumberMRUList = this.dataService.getMRUList("chNumberMRU");
-        this.chNumberMRUList = this.chEscalationQueryService.getMRUList("chNumberMRU", dataService);
+        this.vari = this.angularDataService.languageObject;
+        // this.chNumberMRUList = this.angularDataService.getMRUList("chNumberMRU");
+        this.chNumberMRUList = this.chEscalationQueryService.getMRUList("chNumberMRU", angularDataService);
 
     }
 
@@ -117,7 +117,7 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         } else {
             if (this.domain.queryData.chnumber) {
-                this.chEscalationQueryService.addMRUEntry('chNumberMRU', this.domain.queryData.chnumber, this.dataService);
+                this.chEscalationQueryService.addMRUEntry('chNumberMRU', this.domain.queryData.chnumber, this.angularDataService);
             }
             let params = {
                 "chType":           this.domain.queryData.chType,

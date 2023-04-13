@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmSkillClassificationFormViewService } from './tmSkillClassificationFormView.service';
 import { TmSkillClassificationDomain } from '../tmSkillClassification.domain';
@@ -22,7 +22,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 })
 export class TmSkillClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmSkillClassificationFormViewService: TmSkillClassificationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: TmSkillClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,14 +33,14 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(tmSkillClassificationFormViewService: TmSkillClassificationFormViewService, dataService: DataService,
+    constructor(tmSkillClassificationFormViewService: TmSkillClassificationFormViewService, angularDataService: AngularDataService,
         tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmSkillClassificationFormView", dataService, uiRouter, tmSkillClassificationDomain, tipSharedService)
+        super("tmSkillClassificationFormView", angularDataService, uiRouter, tmSkillClassificationDomain, tipSharedService)
 
         this.tmSkillClassificationFormViewService = tmSkillClassificationFormViewService;
         this.domain = tmSkillClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
         

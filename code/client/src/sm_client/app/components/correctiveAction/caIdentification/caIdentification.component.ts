@@ -5,7 +5,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaIdentificationService } from "./caIdentification.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
@@ -22,7 +22,7 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { isNullOrEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
@@ -50,7 +50,6 @@ import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.m
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { gridDoubleClick } from "../../grid/grid.controller";
 import { CaType } from "../../../common/dataservice/domain/caType.model";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
@@ -70,6 +69,8 @@ import NonconformanceDomain from "../../nonconformance/nonconformance.domain";
 import { firstValueFrom } from "../../../utils/observableUtils";
 import { ComplaintHandlingDomain } from "../../complaintHandling/complaintHandling.domain";
 import { ChangeManagementDomain } from "../../changeManagement/changeManagement.domain";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { map } from "rxjs/operators";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -97,10 +98,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	associatedPartNumbersListConfigGenericName: string = "associatedPartList";
 	caTypeListGridContainer: string = "caTypeListGridContainer";
 	caTypeListConfigGenericName: string = 'catypelist';
-	associatedPartNumbersListContainer: string = this.enums.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER;
-	associatedPartNumbersListGenericName: string = this.enums.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME;
-	caLinkedDocumentGridContainer = this.enums.CA_LINKED_DOCUMENT_GRID_CONTAINER;
-	caLinkedDocumentGridGenericName = this.enums.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME;
+	associatedPartNumbersListContainer: string = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER;
+	associatedPartNumbersListGenericName: string = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME;
+	caLinkedDocumentGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_LINKED_DOCUMENT_GRID_CONTAINER;
+	caLinkedDocumentGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME;
 	associatedPartNumbersList: CaAssociatedPartsDTO[] = [];
 	associatedPartNumbersListBeforeInsert: CaAssociatedPartsDTO[] = [];
 	associatedPartNumbersListResult: CaAssociatedPartsDTO[];
@@ -362,12 +363,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	ngAfterViewInit(): void {
-		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
-		this.associatedPartNumbersGridHelper = new GridHelper(this.tipSharedService.dataService, this.associatedPartNumbersListContainer, this.associatedPartNumbersListConfigGenericName, this.associatedPartListGrid.getGridInstance());
+		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
+		this.associatedPartNumbersGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.associatedPartNumbersListContainer, this.associatedPartNumbersListConfigGenericName, this.associatedPartListGrid.getGridInstance());
 		if (!this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
-			this.caLinkedDocumentGridHelper = new GridHelper(this.tipSharedService.dataService, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName, this.caLinkedDocumentGrid.getGridInstance());
+			this.caLinkedDocumentGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName, this.caLinkedDocumentGrid.getGridInstance());
 		}
-		this.associatedNcLetterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.associatedNcLetterListGridContainer, this.associatedNcLetterListConfigGenericName, this.associatedNcLetterListGrid.getGridInstance());
+		this.associatedNcLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.associatedNcLetterListGridContainer, this.associatedNcLetterListConfigGenericName, this.associatedNcLetterListGrid.getGridInstance());
 		this.activate();
 		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
 			let displayAdminPane = false;
@@ -377,7 +378,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	activate(): void {
 		super.activate();
-		this.userData = this.dataService.getUser().getUserData();
+		this.userData = this.angularDataService.getUser().getUserData();
 		this.loadDataBasedOnPreviousState();
 		this.lookUp = {};
 		this.caRecord = {};
@@ -3531,8 +3532,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openAssociatedPartNumbersModal() {
 		this.addingAssociatedPN = false;
-		this.associatedPartNumbersListContainer = this.enums.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER;
-		this.associatedPartNumbersListGenericName = this.enums.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME;
+		this.associatedPartNumbersListContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER;
+		this.associatedPartNumbersListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME;
 		this.associatedPartNumbersGridConfig = this.getAssociatedPartNumbersGridConfig();
 		let params = {
 			"casn": this.caRecord.casn,
@@ -4030,18 +4031,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	updateDataBasedOnCaType(caType: CaType, caLineDList: CalineD[]) {
         let defer = $.Deferred();
-        this.tipSharedService.dataService.getCurrentDBTime().then(data => {
-            data = data.data;
+        this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(data => {
             if (data.currentDate) {
                 if (caType.defaultContainDays) {
-                    let params = {
+                    let params: any = {
                         "businessUnit": this.userData.businessUnit,
                         "indexDate":    data.currentDate,
                         "offset":       caType.defaultContainDays
                     };
-                    this.tipSharedService.dataService.getNextDateInRange( params )
-                        .then( data => {
-                            data = data.data;
+                    this.tipSharedService.angularDataService.getNextDateInRange( params ).pipe(map(response => response.body))
+                        .subscribe( data => {
                             this.updateContainementDate(data.nextDateInRange, caLineDList);
                             defer.resolve();
                         } );

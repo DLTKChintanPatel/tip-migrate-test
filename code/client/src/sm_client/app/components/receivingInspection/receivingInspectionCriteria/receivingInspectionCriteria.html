@@ -3,7 +3,7 @@
     <div id="receivingInspectionCriteria" class="white-bk" style="margin-bottom: 40px">
         <div class="row" [hidden]="instructionsExpanded">
             <div class="col-xs-12">
-                <tip-grid-angular
+                <tip-grid
                     #receivingInspectionCriteriaGrid
                     [gridContainer]= "receivingInspectionCriteriaGridContainer"
                     [gridConfig]= "receivingInspectionCriteriaGridConfig"
@@ -19,7 +19,7 @@
                         {templateName: 'gdtPrimaryTemplate', template: gdtPrimaryTemplate},
                     ]"
                     >
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
         <div style="display: flex; justify-content: center;" [hidden]="instructionsExpanded">
@@ -260,14 +260,14 @@
                         </div>
                     </div>
                     <div class="col-md-12" ng-if="domain.currentSelectedRI.isSerialized == 'T' || domain.currentSelectedRI.isLotSerial == 'T'">
-                        <tip-grid-angular
+                        <tip-grid
                             #faiDetailGrid
                             [gridContainer]= "riFaiDetailGridContainer"
                             [gridConfig]= "riFaiDetailGridConfig"
                             [results]= "domain.riFirstArticleTransact"
                             [lang]= "vari[0]"
                             >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <br />
@@ -472,13 +472,13 @@
                 </div>
             </div>
             <div class="modal-body">
-                <tip-grid-angular
+                <tip-grid
                      #customDataCalcGrid
                      [gridContainer]="customDataCalcGridContainer"
                      [gridConfig]="customDataCalcGridConfig"
                      [results]="customDataCalcGridData"
                      [lang]= "vari[0]"
-                 ></tip-grid-angular>
+                 ></tip-grid>
             </div>
             <div class="modal-footer"></div>
         </div>

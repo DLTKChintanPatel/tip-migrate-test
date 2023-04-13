@@ -6,7 +6,7 @@ import { RskProcessReportTypeBodyAndClosingService } from './rskProcessReportTyp
 import { RskProcessReportTypeDomain } from '../rskProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {RskProcessReportTypeCommonController} from "../rskProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -21,7 +21,7 @@ import {
 })
 export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RskProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) closeZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
-    constructor(rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService, dataService: DataService,
+    constructor(rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("rskProcessReportTypeBodyAndClosing", dataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("rskProcessReportTypeBodyAndClosing", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.rskProcessReportTypeBodyAndClosingService = rskProcessReportTypeBodyAndClosingService;
         this.domain = rskProcessReportTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
 

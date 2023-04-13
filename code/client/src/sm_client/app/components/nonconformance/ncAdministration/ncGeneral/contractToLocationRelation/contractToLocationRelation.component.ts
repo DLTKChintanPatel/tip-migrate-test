@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {ContractToLocationRelationService} from './contractToLocationRelation.service';
 import {ContractToLocationRelationDomain} from './contractToLocationRelation.domain';
@@ -17,23 +17,23 @@ import lodash from 'lodash';
   })
 export class ContractToLocationRelation extends ContractToLocationRelationCommonController implements OnInit, OnDestroy{
     contractToLocationRelationService: ContractToLocationRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(contractToLocationRelationService: ContractToLocationRelationService, dataService: DataService,
+    constructor(contractToLocationRelationService: ContractToLocationRelationService, angularDataService: AngularDataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("contractToLocationRelation", contractToLocationRelationService, dataService, messageDialogBoxService, uiRouter, contractToLocationRelationDomain, tipSharedService);
+        super("contractToLocationRelation", contractToLocationRelationService, angularDataService, messageDialogBoxService, uiRouter, contractToLocationRelationDomain, tipSharedService);
 
         this.domain = contractToLocationRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.contractToLocationRelationService = contractToLocationRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

@@ -1,5 +1,5 @@
 import lodash from "lodash";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import {IpInspectDomain} from "./ipInspect.domain";
@@ -34,6 +34,7 @@ import { IpCustomData } from "../../common/dataservice/domain/ipCustomData.model
 import { AttachmentCopyRequestDTO } from "../../common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
 import { SaveInspectionRowRequestDTO } from "../../common/dataservice/dto/saveInspectionRowRequestDTO.model";
+import { map } from "rxjs/operators";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -107,7 +108,7 @@ export class IpInspectCommonController extends BaseComponentController {
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
 
-		super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+		super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         
         this.newRec = {};
         if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
@@ -801,7 +802,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
-    lockRecord ( lockSn ) {
+    lockRecord ( lockSn? ) {
         if (lockSn) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -809,20 +810,20 @@ export class IpInspectCommonController extends BaseComponentController {
                 "lockSN":       lockSn,
                 "moduleCode":   "IP"
             };
-            return this.dataService.lockRecord(params).then( result => {
-                if (result && result.data && result.data.lockStatus) {
-                    if (result.data.lockStatus.lockedBy == this.userData.loginId) {
-                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+            return firstValueFrom(this.ipInspectService.lockRecord(params)).then( result => {
+                    if (result && result && result.lockStatus) {
+                    if (result.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
+                        if (result.lockStatus.lockedInOtherSession === 'T') {
                             return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     return this.updateRecordLockWithNewSession("IP", lockSn).then(() => {
-                                        return result.data.lockStatus;
+                                        return result.lockStatus;
                                     });
                                 } else {
                                     this.updateLockStatus(0, true);
                                 }
-                                return result.data.lockStatus;
+                                return result.lockStatus;
                             });
                         } else {
                             this.updateLockStatus(lockSn, false);
@@ -830,7 +831,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     } else {
                         this.updateLockStatus(0, true);
                     }
-                    return result.data.lockStatus;
+                    return result.lockStatus;
                 }
                 return null;
             });

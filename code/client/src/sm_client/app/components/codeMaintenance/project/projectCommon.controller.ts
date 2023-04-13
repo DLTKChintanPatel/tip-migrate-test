@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ProjectDomain} from './Project.domain';
@@ -14,8 +14,8 @@ export class ProjectCommonController extends BaseComponentController {
     projectService: any;
     domain: ProjectDomain;
  
-    constructor(name: string,ProjectService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, ProjectDomain: ProjectDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, ProjectDomain, tipSharedService);
+    constructor(name: string,ProjectService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, ProjectDomain: ProjectDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, ProjectDomain, tipSharedService);
         this.domain = ProjectDomain;
         this.projectService = ProjectService;
         this.messageDialogBoxService = messageDialogBoxService;

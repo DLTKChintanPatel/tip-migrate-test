@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {AmSpecificCriteriaDomain} from './amSpecificCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -24,7 +24,7 @@ import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
     templateUrl: './amSpecificCriteria.html'
   })
 export class AmSpecificCriteria extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AmSpecificCriteriaDomain;
     uiRouter: UIRouter;
@@ -35,14 +35,14 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
 	@ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
 
-    constructor(private amSpecificCriteriaService: AmSpecificCriteriaService, dataService: DataService,
+    constructor(private amSpecificCriteriaService: AmSpecificCriteriaService, angularDataService: AngularDataService,
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amSpecificCriteria", dataService, uiRouter, amSpecificCriteriaDomain, tipSharedService);
+        super("amSpecificCriteria", angularDataService, uiRouter, amSpecificCriteriaDomain, tipSharedService);
         this.domain = amSpecificCriteriaDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

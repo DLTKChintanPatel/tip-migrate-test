@@ -136,9 +136,9 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     onConstructor(): void {
       
         this.workOrderData = {};
-        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
-        this.customerNumberMRUValues = this.dataService.getMRUList('customerNumberMRU');
-        this.workOrderMRUValues = this.dataService.getMRUList('workOrderMRU');
+        this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');
+        this.customerNumberMRUValues = this.angularDataService.getMRUList('customerNumberMRU');
+        this.workOrderMRUValues = this.angularDataService.getMRUList('workOrderMRU');
 
         this.loadWorkOrder();
         let partNumTemp = document.getElementById("partNumber");
@@ -296,13 +296,13 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                 "priority":             this.workOrderData.priority
             };
             if (this.domain.newRecord && this.workOrderData.workOrder) {
-                this.dataService.addMRUEntry('workOrderMRU', this.workOrderData.workOrder);
+                this.angularDataService.addMRUEntry('workOrderMRU', this.workOrderData.workOrder);
             }
             if (this.workOrderData.partNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.workOrderData.partNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.workOrderData.partNumber);
             }
             if (this.workOrderData.customerId) {
-                this.dataService.addMRUEntry('customerNumberMRU', this.workOrderData.customerId);
+                this.angularDataService.addMRUEntry('customerNumberMRU', this.workOrderData.customerId);
             }
             this.workOrderService.saveOrUpdateWorkOrderData(params).subscribe(data => {
                 $log.info('woList: ', data);
@@ -762,7 +762,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
+            let userData = this.angularDataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,

@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/angular";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 
@@ -13,8 +13,8 @@ export class TcmNotificationTemplate extends BaseComponentController implements 
     viewOnly: boolean;
     moduleType: string;
 
-    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('tcmNotificationScreen', dataService, uiRouter, null, tipSharedService );
+    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('tcmNotificationScreen', angularDataService, uiRouter, null, tipSharedService );
     }
 
     ngOnInit(): void {

@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {StockRoomLocationService} from './stockRoomLocation.service';
@@ -20,24 +20,24 @@ import { GtLocationRequestDTO } from '../../../common/dataservice/dto/gtLocation
   })
 export class StockRoomLocation extends BaseComponentController implements OnInit, OnDestroy{
     stockRoomLocationService: StockRoomLocationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: StockRoomLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(stockRoomLocationService: StockRoomLocationService, dataService: DataService,
+    constructor(stockRoomLocationService: StockRoomLocationService, angularDataService: AngularDataService,
         stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockRoomLocation", dataService, uiRouter, stockRoomLocationDomain, tipSharedService);
+        super("stockRoomLocation", angularDataService, uiRouter, stockRoomLocationDomain, tipSharedService);
 
         this.domain = stockRoomLocationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.stockRoomLocationService = stockRoomLocationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

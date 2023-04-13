@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import BaseComponentController from '../../../../baseComponent.controller';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { IssuedToUpdateService } from './issuedToUpdate.service';
 import { FindFormLoginIdRequestDTO } from '../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
@@ -34,7 +34,7 @@ import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoReques
 
 export class IssuedToUpdate extends BaseComponentController implements OnInit, OnDestroy{
     issuedToUpdateService: IssuedToUpdateService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
@@ -57,16 +57,16 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     @ViewChild(ProgramFindFormComponent) programFindFormComponent : ProgramFindFormComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(issuedToUpdateService: IssuedToUpdateService, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, 
+    constructor(issuedToUpdateService: IssuedToUpdateService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('issuedToUpdate', dataService, uiRouter, null, tipSharedService);
+        super('issuedToUpdate', angularDataService, uiRouter, null, tipSharedService);
 
         this.issuedToUpdateService = issuedToUpdateService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
-        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.angularDataService.languageObject;
+        this.userData = this.angularDataService.getUser().getUserData();
     }
 
     ngOnInit(): void {
@@ -87,8 +87,8 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         if ( this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233 && this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233.accessType != "E") {
             this.viewOnly = true;
         }
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
         this.init();
         this.domain.requestingEmployee = {
             ...this.domain.header
@@ -121,7 +121,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     checkStockRoom(userData) {
         if (!userData) {
-            userData = this.dataService.getUser().getUserData();
+            userData = this.angularDataService.getUser().getUserData();
         }
         if (userData.gtData && !userData.gtData.gtAccessMap) {
             this.uiRouter.stateService.go('app.dashboard');
@@ -182,10 +182,10 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     saveData(warningAccepted: string[] = []) {
         if (this.domain.queryData.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
         }
         if (this.domain.queryData.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
         let params: GtIssuedToUpdateRequestDTO = {
             "transactionList": [ this.domain.queryData ],

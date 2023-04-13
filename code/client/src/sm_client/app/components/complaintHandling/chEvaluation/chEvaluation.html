@@ -63,7 +63,7 @@
         </div>
         <div class="row">
             <div class="col-md-3" *ngIf="!isChNonTraceable">
-                <tip-grid-angular #serialAssignGrid
+                <tip-grid #serialAssignGrid
                     [gridContainer]="serialAssignGridContainer" 
                     [gridConfig]="serialAssignGridConfig"
                     [results]="serialAssignGridData" 
@@ -73,7 +73,7 @@
                     ]"
                     [gridHelper]="serialAssignGridHelper"
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div [ngClass]="{'col-md-12' : isChNonTraceable, 'col-md-9' : !isChNonTraceable}">
                 <tip-ui-sortable
@@ -199,14 +199,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #loginIdGrid
+                        <tip-grid #loginIdGrid
                             [gridContainer]="loginIdContainer" 
                             [gridConfig]="loginIdGridConfig"
                             [results]="loginIdGridData" 
                             [stateGenericName]="loginIdGridGenericName" 
                             [gridHelper]="loginIdGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -230,14 +230,14 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular #standardDispGrid
+                                <tip-grid #standardDispGrid
                                     [gridContainer]="standardDispoGridContainer" 
                                     [gridConfig]="standardDispoGridConfig"
                                     [results]="standardDispoGridData" 
                                     [stateGenericName]="standardDispGridGenericName" 
                                     [gridHelper]="standardDispGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -287,14 +287,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #letterListGrid
+                        <tip-grid #letterListGrid
                             [gridContainer]="letterListGridContainer" 
                             [gridConfig]="letterListGridConfig"
                             [results]="letterListGridData" 
                             [stateGenericName]="letterListGridGenericName" 
                             [gridHelper]="letterListGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

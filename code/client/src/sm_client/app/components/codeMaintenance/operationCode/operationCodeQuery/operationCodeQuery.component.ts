@@ -4,7 +4,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {any, UIRouter} from '@uirouter/angular';
 
@@ -15,7 +15,6 @@ import { OperationCodeDomain } from '../operationCode.domain';
 import { OperationCodeQueryService } from './operationCodeQuery.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RouteCodeFindFormComponent } from '../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -30,7 +29,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 export class OperationCodeQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
 
     operationCodeQueryService : OperationCodeQueryService;
-    dataService : DataService;
+    angularDataService : AngularDataService;
     vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
@@ -75,7 +74,6 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     userData: any;
     approvalGrpField: any;
     drawRedBorder: boolean;
-    angularDataService: AngularDataService;
     fromModule: string;
     isReadOnly: boolean;
     parentScope: OperationCodeQueryComponent;
@@ -95,8 +93,8 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     nmpOptions: { id: string; name: any; }[];
     
 
-    constructor(operationCodeQueryService : OperationCodeQueryService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService : AngularDataService ) {
-        super("operationCodeQuery", dataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(operationCodeQueryService : OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("operationCodeQuery", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
         super.activate();
         this.operationCodeQueryService = operationCodeQueryService;
       //  this.dataSegmentService = datasegmentservice;

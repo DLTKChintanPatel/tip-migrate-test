@@ -6,7 +6,7 @@ import { ApqProcessReportTypeGeneralService } from './apqProcessReportTypeGenera
 import { ApqProcessReportTypeDomain } from '../apqProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {ApqProcessReportTypeCommonController} from "../apqProcessReportTypeCommon.controller";
 
 @Component({
@@ -22,10 +22,10 @@ export class ApqProcessReportTypeGeneral extends ApqProcessReportTypeCommonContr
     record: any;
     vari: any[];
 
-    constructor(apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService, dataService: DataService,
+    constructor(apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("apqProcessReportTypeGeneral", dataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("apqProcessReportTypeGeneral", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.apqProcessReportTypeGeneralService = apqProcessReportTypeGeneralService;
         this.domain = apqProcessReportTypeDomain;

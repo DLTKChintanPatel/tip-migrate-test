@@ -3,7 +3,7 @@ import { UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import lodash from "lodash";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqAppr } from "src/sm_client/app/common/dataservice/domain/apqAppr.model";
 import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadmin.model";
 import { ApqTypeHist } from "src/sm_client/app/common/dataservice/domain/apqTypeHist.model";
@@ -14,12 +14,13 @@ import { ApqApprovalsListSaveRequestDTO } from "src/sm_client/app/common/dataser
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -75,14 +76,14 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     }
 
     @ViewChild(GridComponent) apqApprovalsGrid: GridComponent;
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
         private apqApprovalsService: ApqApprovalsService) {
-        super( 'apqApproval', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
-        this.apqApprovalsGridContainer = this.enums.APQ_APPROVALS_GRID_CONTAINER;
-        this.apqApprovalsGridGenericName = this.enums.APQ_APPROVALS_GRID_GENERIC_NAME;
+        super( 'apqApproval', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        this.apqApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_APPROVALS_GRID_CONTAINER;
+        this.apqApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_APPROVALS_GRID_GENERIC_NAME;
 
         this.domain.currentTab = this.name;
         this.thisContext = this;
@@ -103,7 +104,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     }
 
     ngAfterViewInit(): void {
-        this.apqApprovalsGridHelper = new GridHelper(this.dataService, this.apqApprovalsGridContainer, this.apqApprovalsGridGenericName, this.apqApprovalsGrid.getGridInstance());
+        this.apqApprovalsGridHelper = new GridHelper(this.angularDataService, this.apqApprovalsGridContainer, this.apqApprovalsGridGenericName, this.apqApprovalsGrid.getGridInstance());
         this.apqApprovalsGridConfig = this.getApprovalsGridConfig();
         this.setEditorConfigForComments(this.instructionsMemo)
         this.setEditorConfigForComments(this.instructionsMemoForModal)

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, Input } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {GridComponent, TipGridDxTemplates} from '../../../tipBasicComponents/grid/grid.component';
 import {UIRouter} from '@uirouter/angular';
 
@@ -26,16 +26,16 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
 
     gridDataSource: TipGridDataSource<any>;
     gridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("genericList", dataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("genericList", angularDataService, uiRouter, tipSharedService);
 
         this.uiRouter = uiRouter;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
     }
     
     ngOnInit(): void {

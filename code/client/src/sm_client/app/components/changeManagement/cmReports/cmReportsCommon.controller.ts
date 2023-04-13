@@ -12,7 +12,7 @@ export class CmReportsCommonController extends BaseComponentController {
     domain: CmReportsDomain;
     supplierRestricted: boolean;
     constructor(name: string, private cmReportsService: CmReportsService, uiRouter: UIRouter, cmReportsDomain: CmReportsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, uiRouter, cmReportsDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, uiRouter, cmReportsDomain, tipSharedService);
 
         this.domain = cmReportsDomain;
         this.supplierRestricted = this.getSupplierRestrictionInformation().supplierRestricted;
