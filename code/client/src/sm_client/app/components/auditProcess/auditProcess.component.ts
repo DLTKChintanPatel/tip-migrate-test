@@ -156,8 +156,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (!this.domain.recordChanged) {
             return false;
         }
-        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T" && this.canEditThisRecord) { //TWJ-9568
-            if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly) {
+        if (this.uiRouter.globals.current.name == 'app.auditprocess.auditresult' || 
+            (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T")) {
+            if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly  && this.canEditThisRecord) { //TWJ-9568
                 if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
                     if (this.domain.auditCriteriaAndDetails) {
                         res = true;
