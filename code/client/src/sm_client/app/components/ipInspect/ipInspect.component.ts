@@ -1500,7 +1500,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             let params: IpReverseRequestDTO= {
                 "ipRecordNewStatus": ipStatusChange,
                 "ipsn":              this.domain.inspectDetails.ipRec.ipsn,
-                "businessUnit":      this.domain.inspectDetails.ipRec.businessUnit
+                "businessUnit":      this.domain.inspectDetails.ipRec.businessUnit,
+                "reversalComment":   reversalComment
             };
         
             this.ipInspectService.reverseInspectionRecord(params).subscribe(data =>{
