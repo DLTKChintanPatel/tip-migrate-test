@@ -4837,6 +4837,14 @@ public class NonconformanceService {
             }
         }
 
+        if(TipUtils.isApprovalGroup(fetched.getNcWhoResp())) {
+            fetched.setNcDeptResp(null); // approval groups don't have a dept num.
+        } else {
+            AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(fetched.getNcWhoResp(), fetched.getBusinessUnit());
+            String ncDeptResp = (acIdsBum != null) ? acIdsBum.getDeptNum() : null;
+            fetched.setNcDeptResp(ncDeptResp);
+        }
+
         nonconformanceDAO.updateNonconformance(fetched);
 
         if (!previousStatus.equals(fetched.getNcStatus()) || !previousResp.equals(fetched.getNcWhoResp())) {
