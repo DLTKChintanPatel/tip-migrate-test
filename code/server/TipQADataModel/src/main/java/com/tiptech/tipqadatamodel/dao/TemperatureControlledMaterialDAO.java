@@ -627,6 +627,10 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("    TCM_INVENTORY.COMMENT_MTSN, ");
         sql.append("    TCM_INVENTORY.REQUALIFICATION_LIMIT, ");
         sql.append("    TCM_INVENTORY.REQUALIFICATION_PERFORMED ");
+        sql.append("    TCM_INVENTORY.INVENTORY_STATUS ");
+        sql.append("    TCM_INVENTORY.ALLOCATION_STATUS ");
+        sql.append("    TCM_INV_STAT.DESCRIPTION ");
+        sql.append("    TCM_ALLOC_STAT.DESCRIPTION ");
         sql.append(" FROM TCM_TRANSACTION  ");
         sql.append(" JOIN TCM_INVENTORY ON  ");
         sql.append(" 	TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
@@ -648,6 +652,20 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append(" 	TCM_INVENTORY.RECEIVER_NUMBER = RI_RECORD.RECEIVER_NUM ");
         sql.append(" 	AND RI_RECORD.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
+
+
+        sql.append(" LEFT JOIN TCM_INV_STAT ON ( ");
+        sql.append(" 	TCM_TRANSACTION.RECEIVER_NUMBER = TCM_INV_STAT.RECEIVER_NUM ");
+        sql.append(" 	AND TCM_INV_STAT.BUSINESS_UNIT IN ( :withParentBuList ) ");
+        sql.append(" ) ");
+
+        sql.append(" LEFT JOIN TCM_ALLOC_STAT ON ( ");
+        sql.append(" 	TCM_TRANSACTION.ALLOCATION_STATUS = TCM_ALLOC_STAT.ALLOCATION_STATUS ");
+        sql.append(" 	AND TCM_ALLOC_STAT.BUSINESS_UNIT IN ( :withParentBuList ) ");
+        sql.append(" ) ");
+
+
+
         sql.append(" WHERE TCM_TRANSACTION.TRANSACTION_SN = :transactionSn ");
         sql.append(" AND TCM_TRANSACTION.PART_NUMBER = TCM_INVENTORY.PART_NUMBER ");
         sql.append(" AND TCM_INVENTORY.BUSINESS_UNIT IN ( :buList ) ");

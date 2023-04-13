@@ -2072,6 +2072,9 @@ public class TCMInventoryMasterService {
         MaterialLabel label = new MaterialLabel();
 
         label.setLotCode(isNullorEmpty(request.getSupplierLotCode()) ? "-" : request.getSupplierLotCode());
+        label.setInventoryStatus(request.getInventoryStatus());
+        label.setAllocationStatus(request.getAllocationStatus());
+        label.setComments("arman");
         if(isNullorEmpty(request.getSupplier())) {
             label.setManufacturer(request.getBusinessUnit());
         }
