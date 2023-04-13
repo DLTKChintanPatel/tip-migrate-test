@@ -1572,7 +1572,9 @@ public class NonconformanceController {
               //njp: removed validation since it was not valid for this service
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null) {
-                    response = nonconformanceService.validateAssignToData(request.getLoginId());
+                    response = nonconformanceService.validateAssignToData(request.getLoginId(),
+                            request.getSupplier() != null ? request.getSupplier() : "",
+                            request.getSiteCode() != null ? request.getSiteCode() : "");
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");
