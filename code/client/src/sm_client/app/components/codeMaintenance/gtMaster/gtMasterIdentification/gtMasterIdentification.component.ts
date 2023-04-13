@@ -781,7 +781,6 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         } else {
             this.setElementState("toolNum", "T", "O", "T");
         }
-        this.setElementState("stockRoom", "F", gtType.locValidate, "F");
         this.setElementState("location", "F", gtType.locValidate, "F");
         this.setElementState("category", "F", gtType.categoryValidate, "F");
         this.setElementState("fedSupplyCode", "F", gtType.fedSupplyCodeValidate, "F");
