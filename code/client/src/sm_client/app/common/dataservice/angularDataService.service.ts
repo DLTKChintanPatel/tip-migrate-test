@@ -2883,6 +2883,7 @@ import { isNullOrEmptyString } from '../../utils/objectUtils';
 import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
 
+import { TCMTransactionUpdateLocationCodeDTO } from './dto/tCMTransactionUpdateLocationCodeDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -7416,8 +7417,8 @@ export class AngularDataService {
         return this.doPut<TmCourseTemplateSaveUpdateResponseDTO>('tm/saveUpdateTmCourseTemplate', params);
     }
 
-    getInventoryRecordForTransactionOut(params: GetInventoryRecordForTransactionOutRequestDTO) {
-        return this.doPut<GetInventoryRecordForTransactionOutResponseDTO>("tcm/getInventoryRecordForTransactionOut", params);
+    getInventoryRecordForTransactionOut(params: GetInventoryRecordListForTransactionRequestDTO) {
+        return this.doPut<GetInventoryRecordListForTransactionResponseDTO>("tcm/getInventoryRecordForTransactionOut", params);
     }
 
     saveTcmTransactionOutRecord(params: GetInventoryRecordForTransactionOutResponseDTO) {
@@ -13279,6 +13280,10 @@ saveOrUpdateAccessControlModule(params) {
 
     getBUList(loginId: ChangeBURequestDTO) {
         return this.doPut<ChangeBUResponseDTO>('changeBU', loginId).pipe(map(response => response.body));
+    }
+
+    updateLocationCodeForOutTransaction(params: TCMTransactionUpdateLocationCodeDTO) {
+        return this.doPut<BaseDTO>('tcm/cm/inventoryStatus/updateLocationCodeForOutTransaction', params);
     }
 }
 

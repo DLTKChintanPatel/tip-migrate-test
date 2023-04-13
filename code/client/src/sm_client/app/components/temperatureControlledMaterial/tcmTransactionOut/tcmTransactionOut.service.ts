@@ -3,13 +3,13 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
-import { GetInventoryRecordForTransactionOutRequestDTO } from "src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model";
 import { GetInventoryRecordForTransactionOutResponseDTO } from "src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutResponseDTO.model";
 import { TCMAllocationStatusListRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmAllocationStatusListRequestDTO.model";
 import { TcmFilteredWorkOrderBomRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmFilteredWorkOrderBomRequestDTO.model";
 import { TcmInventoryBaseReqDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryBaseReqDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { GetInventoryRecordListForTransactionRequestDTO } from "src/sm_client/app/common/dataservice/dto/getInventoryRecordListForTransactionRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'
@@ -23,7 +23,7 @@ export class TcmTransactionOutService {
         );
     }
 
-    getInventoryRecordForTransactionOut(params: GetInventoryRecordForTransactionOutRequestDTO) {
+    getInventoryRecordForTransactionOut(params: GetInventoryRecordListForTransactionRequestDTO) {
         return this.angularDataService.getInventoryRecordForTransactionOut(params).pipe(
             map(response => response.body)
         );

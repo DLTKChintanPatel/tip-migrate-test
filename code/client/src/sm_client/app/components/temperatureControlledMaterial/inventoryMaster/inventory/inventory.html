@@ -582,10 +582,13 @@
                 <label>{{vari[0].LOCATION_CODE}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" [disabled]="true"
-                         class="form-control" type="text"
-                        [(ngModel)]="record.locationCode"
-                        style="width:80%" name="none" autocomplete="off">
+                <select id="locationCode" class="form-control" [(ngModel)]="record.locationCode" 
+                    [disabled]="record.statusType != 'OUT' && domain.pwAdmin.limitChangeInventoryStatusOnly == 'F'"
+                    (ngModelChange)="locationCodeChanged()" style="width:80%">
+                    <option *ngFor="let location of locationList" value="{{location}}">
+                        {{location}}
+                    </option>
+                </select>
             </div>
         </div>
         <div class="col-xs-4">
