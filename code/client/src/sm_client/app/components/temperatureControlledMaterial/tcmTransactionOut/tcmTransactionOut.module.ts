@@ -11,6 +11,7 @@ import { MaterialExpirationWarningMessagesModule } from "../../common/materialEx
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TransactionInAndOutWarningModule } from "../../common/transactionInAndOutWarning/transactionInAndOutWarning.module";
 
 @NgModule({
     imports:[
@@ -28,6 +29,7 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         WorkOrderFindFormModule,
         InventoryItemNumberFindFormModule,
         MaterialExpirationWarningMessagesModule,
+        TransactionInAndOutWarningModule,
     ],
     declarations: [TcmTransactionOutComponent],
     entryComponents: []
