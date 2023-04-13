@@ -611,7 +611,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                     }
                                     this.inventoryService.updateLocationCodeForOutTransaction(updateParams).subscribe(data => {
                                         if(data.message) {
-                                            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                                         }
                                     });
                                     this.locationCodeEdited = false;
@@ -1545,7 +1545,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         };
         this.inventoryService.getLocationCodeList(params).subscribe(data => {
             if(data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else if ( lodash.size(data.locationCodesList) > 0 ) {
                 this.locationList = data.locationCodesList.map(item => item.locateCode);
             }
