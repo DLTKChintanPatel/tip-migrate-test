@@ -136,10 +136,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             } );
         }
         this.conditionFormatComponent.setupConditionFormat();
-        this.initViewOverrideAttachmentBar();
-        this.setMassUpdateEditorConfig();
-        this.setChangeCommentsEditorConfig();
-        this.initViewAllocAttachmentBar();
+        this.setCommentsEditorConfig();
+        this.initAttachmentBars();
     }
 
     printTransactionReport() {
@@ -216,7 +214,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         dataGrid.getSelectedRowsData();
         this.getMemo();
-        this.initViewAllocAttachmentBar();
+        this.viewAllocChangeAttachmentSettings.attachmentGrp = this.domain.currentSelectedRecord? this.domain.currentSelectedRecord.attachmentGrp : 0;
     }
 
     getSelectedRowsForViewAllocationGrid() {
@@ -250,8 +248,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                 this.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                 this.domain.currentGridResults = e.component.getDataSource().items();
                 this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(this.domain.currentSelectedRecord);
-                this.getMemo();
-                this.initViewAllocAttachmentBar();
+                this.updateGridRow();
             }
             
         };
@@ -270,8 +267,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-                this.getMemo();
-                this.initViewAllocAttachmentBar();
+                this.updateGridRow();
             }
         };
 
@@ -308,19 +304,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         } );
     }
 
-    initViewAllocAttachmentBar() {
-        this.viewAllocMassUpdateAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "TCM",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
-        };
-
+    initAttachmentBars() {
         this.viewAllocChangeAttachmentSettings = {
             "isViewOnly":          true,
             "moduleType":          "TCM",
@@ -333,12 +317,6 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             "viewingDoc":          false
         };
 
-        this.setupAttachBars(this.viewAllocMassUpdateAttachmentSettings);
-        this.setupAttachBars(this.viewAllocChangeAttachmentSettings);
-    }
-
-
-    initViewOverrideAttachmentBar() {
         this.viewOverrideAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "G",
@@ -350,8 +328,26 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
-
+        
+        this.setupAttachBars(this.viewAllocChangeAttachmentSettings);
         this.setupAttachBars(this.viewOverrideAttachSettings);
+    }
+    
+    initMassUpdateAttachmentBar() {
+
+        this.viewAllocMassUpdateAttachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "TCM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars(this.viewAllocMassUpdateAttachmentSettings);
     }
 
     getMaterialExpirViewOverrideGridConfig(self): TipGridConfig<MaterialExpirSupOverride> {
@@ -455,6 +451,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.newRemainingCoolerMinutes = null;
         this.massAttachmentGrp = 0;
         this.massCommentsText = "";
+        this.initMassUpdateAttachmentBar();
     }
 
     allowMassUpdate () {
@@ -525,20 +522,15 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     viewAllocMassUpdateAttachSaveEvent(massAttachmentGrp: number): void {
         this.massAttachmentGrp = massAttachmentGrp;
     }
-
-    setMassUpdateEditorConfig(): void  {
+    
+    setCommentsEditorConfig(): void  {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         setHtmlConfigToComponent(this.massCommentsEditorComponent, editorConfig);
-    }
-
-    setChangeCommentsEditorConfig(): void  {
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
         setHtmlConfigToComponent(this.changeCommentsContainerComponent, editorConfig);
     }
 
-    getMemo() {
+    getMemo(): void {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commentMtsn && this.domain.currentSelectedRecord.commentMtsn > 0) {
             let params: MemoRequestDTO = {
                 "rStatus":      'A',
