@@ -2,27 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-// TODO: Add the missing module type components when they are migrated.
-// import { openAccessControlModule } from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller';
-// import { openNonConformanceModule } from "../../../common/moduleSetup/nonConformanceModule/nonConformanceModule.controller";
-// import { openReceivingInspectionModule } from '../../../common/moduleSetup/receivingInspectionModule/receivingInspectionModule.controller';
-// import { openCorrectiveActionModule } from '../../../common/moduleSetup/correctiveActionModule/correctiveActionModule.controller';
-// import { openComplaintHandlingModule } from '../../../common/moduleSetup/complaintHandlingModule/complaintHandlingModule.controller';
-// import { openAuditManagementModule } from '../../../common/moduleSetup/auditManagementModule/auditManagementModule.controller';
-// import { openDocumentManagementModule } from '../../../common/moduleSetup/documentManagementModule/documentManagementModule.controller';
-// import { openSupplierRatingModule } from '../../../common/moduleSetup/supplierRatingModule/supplierRatingModule.controller';
-// import { openTrainingManagementModule } from '../../../common/moduleSetup/trainingManagementModule/trainingManagementModule.controller';
-// import { openSerialNumberModule } from '../../../common/moduleSetup/serialNumberModule/serialNumberModule.controller';
-// import { openInProcessInspectionModule } from '../../../common/moduleSetup/inProcessInspectionModule/inProcessInspectionModule.controller';
-// import { openStatisticalProcessControlModule } from '../../../common/moduleSetup/statisticalProcessControlModule/statisticalProcessControlModule.controller';
-// import { openGageAndToolModule } from '../../../common/moduleSetup/gageAndToolModule/gageAndToolModule.controller';
-// import { openShopFloorExecutionModule } from '../../../common/moduleSetup/shopFloorExecutionModule/shopFloorExecutionModule.controller';
-// import { openTemperatureControlledInventoryModule } from '../../../common/moduleSetup/temperatureControlledInventoryModule/temperatureControlledInventoryModule.controller';
-// import { openMasterDataModule } from '../../../common/moduleSetup/masterDataModule/masterDataModule.controller';
-// import { openAdvProductQualityModule } from '../../../common/moduleSetup/advProductQualityModule/advProductQualityModule.controller';
-// import { openRiskManagementModule } from '../../../common/moduleSetup/riskManagementModule/riskManagementModule.controller';
-// import { openFailureModeEffectsModule } from '../../../common/moduleSetup/failureModeEffectsModule/failureModeEffectsModule.controller';
-// import { openChangeManagementModule } from '../../../common/moduleSetup/changeManagementModule/changeManagementModule.controller';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { MenuItemAccessCommonController } from '../../menuItemAccess/menuItemAccessCommon.controller';
@@ -811,12 +790,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
     }
 
-    
-    
-
-
-
-    // TODO: Integrate when module setups are migrated
     openModuleSetup() {
           switch (this.domain.currentSelectedModule) {
              case "AC":
