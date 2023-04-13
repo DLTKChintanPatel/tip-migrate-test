@@ -441,6 +441,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         }
     }
 
+    viewPreviewCriteriaButton() {
+        return this.viewInitializeButton() && !this.isAmSchedulingDisabled;
+    }
+
     viewInitializeButton() {
         let canView = false;
         if (this.tipSharedService.stateInfoService.getCurrentState() != 'app.auditprocess.auditidentification') {
@@ -449,7 +453,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (
             (this.domain.amRecord.auditStatus == 'W'
             && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0
-            && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled
+            && !this.domain.isAuditReadOnly
             && !this.domain.lockedByOther
             && (this.domain.amRecord.assignedTo == this.userData.loginId || (this.domain.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'F'))))  {
             canView = true;

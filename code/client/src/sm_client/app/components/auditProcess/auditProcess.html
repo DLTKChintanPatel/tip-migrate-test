@@ -49,7 +49,7 @@
         <div class="div-display-inline" *ngIf="canClickDone()">
             <button class="btn btn-primary btn-md" type="button" name="button" (click)="onDoneClick()">{{vari[0].DONE}}</button>
         </div>
-        <div class="div-display-inline" [hidden]="!viewInitializeButton()">
+        <div class="div-display-inline" [hidden]="!viewPreviewCriteriaButton()">
             <button class="btn btn-primary btn-md" type="button" name="button" (click)="clickPreviewCrit()">{{vari[0].PREVIEW_CRITERIA}}</button>
         </div>
         <div class="div-display-inline" [hidden]="!viewInitializeButton()">
