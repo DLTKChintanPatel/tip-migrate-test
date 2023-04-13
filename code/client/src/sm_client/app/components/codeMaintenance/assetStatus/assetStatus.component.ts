@@ -23,6 +23,7 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
     domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
+    systemGeneratedAssetStatuses : string[] = ['IE', 'IS', 'L', 'NEW', 'N', 'OC', 'OS', 'TI', 'TO'];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(assetStatusService: AssetStatusService, angularDataService: AngularDataService,
@@ -60,7 +61,12 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
     }
 
     deleteSelectedRecord() {
-        this.deleteOrReactivateSelectedRecord(false);
+        if(this.systemGeneratedAssetStatuses.includes(this.domain.currentSelectedRecord.gtStatusCode)){
+            let warningMessage = 'The status code ' + this.domain.currentSelectedRecord.gtStatusCode +' is a system generated code. Unable to remove record';
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+        }else{
+            this.deleteOrReactivateSelectedRecord(false);
+        }
     }
             
 
