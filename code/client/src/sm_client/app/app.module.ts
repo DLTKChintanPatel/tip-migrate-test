@@ -56,7 +56,8 @@ import { appState } from './app-state/app.state';
     UIRouterModule.forRoot({
         states: [
             appState
-        ]
+        ],
+        useHash: true
       }),
   ],
   providers: [

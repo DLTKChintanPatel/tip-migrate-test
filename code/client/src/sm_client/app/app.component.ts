@@ -224,16 +224,13 @@ export default class AppComponent extends BaseComponentController implements OnI
         super("app", olddataService, uiRouter, appDomain, tipSharedService);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
-        this.userData = this.angularDataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
         this.vari = this.angularDataService.returnLanguage();
         this.domain = appDomain;
-        // context = this;
         this.context = this;
         context1 = this;
         this.vari = [];
         this.vari.push({});
-        // restService.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
-        // restService.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
     }
     ngOnInit(): void{
         this.module = [ "AC", "AM", "APQ", "CA", "CH", "DM", "FME", "GT", "IP", "MD", "NC", "RI", "RSK", "SN", "SPC", "SM", "TM", "TCM", "RSK", "CM" ];
@@ -354,7 +351,12 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     ngAfterContentInit(): void {
-        this.waitForUserData();
+        let url = new URL(window.location.href);
+        if (url.href.includes("app/unauthorizeddocumentviewer")) {
+            this.uiRouter.stateService.go("app.unauthorizeddocumentviewer.unauthorizeddocumentviewerquery")
+        } else {
+            this.waitForUserData();
+        }
         this.modalShowBsHandler();
     }
 
@@ -6652,6 +6654,11 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     sideBarToggle() {
         this.sidebarClosed = !this.sidebarClosed;
+        if (this.sidebarClosed) {
+            $('body').addClass("page-sidebar-closed");
+        } else {
+            $('body').removeClass("page-sidebar-closed");
+        }
     }
 }
 
