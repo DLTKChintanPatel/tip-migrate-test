@@ -95,6 +95,16 @@ public class IpRecord  extends DomainBase implements Cloneable{
      private String contract;
      private String usedIn1916Samp;
 
+    private Long reversalCommentMtsn;
+
+    public Long getReversalCommentMtsn() {
+        return reversalCommentMtsn;
+    }
+
+    public void setReversalCommentMtsn(Long reversalCommentMtsn) {
+        this.reversalCommentMtsn = reversalCommentMtsn;
+    }
+
     public IpRecord() {
     }
 

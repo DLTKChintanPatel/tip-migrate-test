@@ -5956,6 +5956,10 @@ public class InspectionService {
     public BaseDTO reverseInspectionRecord(IpReverseRequestDTO request) throws SQLException, Exception{
         BaseDTO response = new BaseDTO();
         IpRecord ipRecord = inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getIpsn());
+        if (!StringHelper.isNullorEmpty(request.getReversalComment())) {
+            long mtsn = memoService.saveMemo("IP", request.getBusinessUnit(), request.getReversalComment(), Long.valueOf(0));
+            ipRecord.setReversalCommentMtsn(mtsn);
+        }
         if(request.getIpRecordNewStatus().equals("S")){
             ipRecord.setInspStatus(request.getIpRecordNewStatus());
             ipRecord.setRevision(ipRecord.getRevision() + 1);

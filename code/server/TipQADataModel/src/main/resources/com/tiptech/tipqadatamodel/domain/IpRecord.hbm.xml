@@ -397,6 +397,9 @@
     <property name="usedIn1916Samp" type="string">
       <column length="1" name="USED_IN_1916_SAMP" not-null="true" default="'F'"/>
     </property>
+    <property name="reversalCommentMtsn" type="java.lang.Long">
+      <column name="REVERSAL_COMMENT_MTSN" precision="10" scale="0"/>
+    </property>
   </class>
 
   <database-object>
