@@ -38,8 +38,8 @@ import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/d
 import { GRID_CONTAINERS_GENERIC_NAMES, INVENTORY_STATUS_TYPES } from '../../common/enums-angular';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GetInventoryRecordListForTransactionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordListForTransactionRequestDTO.model';
-import { TransactionInAndOutWarningComponent, TransactionInAndOutWarningEvent } from '../../common/transactionInAndOutWarningAngular/transactionInAndOutWarning.component';
 import { Subscription } from 'rxjs';
+import { TransactionInAndOutWarningComponent, TransactionInAndOutWarningEvent } from '../../common/transactionInAndOutWarning/transactionInAndOutWarning.component';
 
 interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecordDTO {
     id?: number;
@@ -658,7 +658,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                             this.showWarningMessage(data.message, null);
                         } else {
                             if (data.transactionSnList && this.tcmSetup.autoGenLabel == 'T') {
-                                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE'), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if(response == MESSAGE_DIALOG_BOX.YES) {
                                         this.printSheetList(data.transactionSnList);
                                     } else {
