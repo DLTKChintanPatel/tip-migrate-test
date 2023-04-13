@@ -7573,10 +7573,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     tempCondition.columnValue = 165;
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    if (curType !== "SFE_WO") {
-                        this.domain.setQueryType("SFE_WO");
-                        this.saveSessionVars();
-                    }
+                    this.domain.setQueryType("SFE_WO");
+                    this.saveSessionVars();
                     break;
                 case 'PLN':
                     params.queryType = 'SFE_WO';
