@@ -154,7 +154,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.queryButton = false;
         
 
-        this.autoLoad = (!listNullOrEmpty(this.domain.getNcList()) || this.passedQuery || this.isLineItemUpdate());
+        this.autoLoad = (!listNullOrEmpty(this.domain.getNcList()) || this.passedQuery || this.isLineItemUpdate()) ? false : true;
         this.addCol = {
             "showLine": { "val": false, "display": "SHOW_LINE_DET" },
             "showTrace": {"val": false, "display": "SHOW_TRACE"},

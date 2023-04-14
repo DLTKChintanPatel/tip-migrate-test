@@ -2899,15 +2899,21 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         }
 
-        if ((groupManagementInfo && groupManagementInfo.stepSn) || this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
-            return this.getMinStepSn(groupManagementInfo).then(minStepSn => {
-                if (minStepSn) {
-                    return this.getSavedElementsDataByMinStepSn(minStepSn, elementIdList, snTransHistSn, groupManagementInfo); // ModuleSn
-                }
-            });
-        } else {
-            return Promise.resolve();
-        }
+        return new Promise((resolve, reject) => {
+            if ((groupManagementInfo && groupManagementInfo.stepSn) || this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+                this.getMinStepSn(groupManagementInfo).then(minStepSn => {
+                    if (minStepSn) {
+                        this.getSavedElementsDataByMinStepSn(minStepSn, elementIdList, snTransHistSn, groupManagementInfo).then(() => {
+                            resolve();
+                        }); // ModuleSn
+                    } else {
+                        resolve();
+                    }
+                });
+            } else {
+                resolve();
+            }
+        })
     }
 
     getMinStepSn(groupManagementInfo?: OperationStepBatchDTO): Promise<number> {
@@ -2996,10 +3002,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             this.setCurrentBatchSerialNumbers();
                         }
                         this.updateView(data.customElementsData, snTransHistSn, this.domain.currentSelectedBatch, false, groupManagementInfo);
-                        return this.getSerialsToDisplayPieceLevelData(data.customElementsData, groupManagementInfo);
+                        this.getSerialsToDisplayPieceLevelData(data.customElementsData, groupManagementInfo);
                     }
                 }
+                return;
             });
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -3033,6 +3042,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     return Promise.resolve();
                 }
             }
+        } else {
+            return Promise.resolve();
         }
     }
 
@@ -7562,10 +7573,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     tempCondition.columnValue = 165;
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
-                    if (curType !== "SFE_WO") {
-                        this.domain.setQueryType("SFE_WO");
-                        this.saveSessionVars();
-                    }
+                    this.domain.setQueryType("SFE_WO");
+                    this.saveSessionVars();
                     break;
                 case 'PLN':
                     params.queryType = 'SFE_WO';
