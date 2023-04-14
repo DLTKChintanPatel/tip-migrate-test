@@ -65,49 +65,7 @@ import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.domain.UserTimeZoneInfo;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CopyInventoryRecordDTO;
-import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
-import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
-import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
-import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
-import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialInfoResponseDTO;
-import com.tiptech.tipqadatamodel.dto.MaterialLabel;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RIIdentificationRecordDTO;
-import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
-import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
-import com.tiptech.tipqadatamodel.dto.StockRoomValidationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartDataDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPartResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryPoValidationDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventorySaveOrUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TcmInventoryListMassCompeletionRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TcmInventoryWorkOrderDataDTO;
-import com.tiptech.tipqadatamodel.dto.TcmLabelDTO;
-import com.tiptech.tipqadatamodel.dto.TcmReQualificationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TcmRequalificationRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ToolNumLookUpRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ValidateGLotTransRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ValidateGLotTransResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ViewAllocationDTO;
-import com.tiptech.tipqadatamodel.dto.ViewTransactionDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -2070,11 +2028,14 @@ public class TCMInventoryMasterService {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
         MaterialLabel label = new MaterialLabel();
-
-        label.setLotCode(isNullorEmpty(request.getSupplierLotCode()) ? "-" : request.getSupplierLotCode());
-        label.setInventoryStatus(request.getInventoryStatus());
-        label.setAllocationStatus(request.getAllocationStatus());
-        label.setComments("arman");
+       //String invStateDescription =  temperatureControlledMaterialDAO.getInvStatDesription(request.getInventoryStatus(), request.getBusinessUnit());
+        //String allocStateDescription =  temperatureControlledMaterialDAO.getallocStatDesription(request.getAllocationStatus(), request.getBusinessUnit());
+        InvStateAllocStatInfoDTO invStateAllocStatInfoDTO = temperatureControlledMaterialDAO.getStatusDescOfInvStatAndAllocStat(request.getInventoryItemNumber(),
+                                                           request.getPartNumber(), request.getBusinessUnit());
+       label.setLotCode(isNullorEmpty(request.getSupplierLotCode()) ? "-" : request.getSupplierLotCode());
+        label.setInventoryStatus((invStateAllocStatInfoDTO.getInventoryStatus() == null ? "-": invStateAllocStatInfoDTO.getInventoryStatus()) + "/"
+                + (invStateAllocStatInfoDTO.getInvStatDescription() == null ? "-" :  invStateAllocStatInfoDTO.getInvStatDescription()));
+        label.setAllocationStatus((invStateAllocStatInfoDTO.getAllocationStatus() == null ? "-": invStateAllocStatInfoDTO.getAllocationStatus()) + "/" + (invStateAllocStatInfoDTO.getAllocStatDescription() == null ? "-" : invStateAllocStatInfoDTO.getAllocStatDescription()));
         if(isNullorEmpty(request.getSupplier())) {
             label.setManufacturer(request.getBusinessUnit());
         }

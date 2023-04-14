@@ -9,13 +9,7 @@ import com.tiptech.tipqadatamodel.domain.TcmExcludedLocationCode;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
-import com.tiptech.tipqadatamodel.dto.AvailableMaterialRecordDTO;
-import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
-import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
-import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
-import com.tiptech.tipqadatamodel.dto.TcmFilteredWorkOrderBomDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -626,11 +620,11 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("    TCM_TRANSACTION.TRANSACTION_SN, ");
         sql.append("    TCM_INVENTORY.COMMENT_MTSN, ");
         sql.append("    TCM_INVENTORY.REQUALIFICATION_LIMIT, ");
-        sql.append("    TCM_INVENTORY.REQUALIFICATION_PERFORMED ");
-        sql.append("    TCM_INVENTORY.INVENTORY_STATUS ");
-        sql.append("    TCM_INVENTORY.ALLOCATION_STATUS ");
-        sql.append("    TCM_INV_STAT.DESCRIPTION ");
-        sql.append("    TCM_ALLOC_STAT.DESCRIPTION ");
+        sql.append("    TCM_INVENTORY.REQUALIFICATION_PERFORMED, ");
+        sql.append("    TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("    TCM_TRANSACTION.ALLOCATION_STATUS, ");
+        sql.append("    TCM_INV_STAT.DESCRIPTION as InvStatDesc, ");
+        sql.append("    TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc ");
         sql.append(" FROM TCM_TRANSACTION  ");
         sql.append(" JOIN TCM_INVENTORY ON  ");
         sql.append(" 	TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
@@ -655,7 +649,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
 
 
         sql.append(" LEFT JOIN TCM_INV_STAT ON ( ");
-        sql.append(" 	TCM_TRANSACTION.RECEIVER_NUMBER = TCM_INV_STAT.RECEIVER_NUM ");
+        sql.append(" 	TCM_TRANSACTION.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS ");
         sql.append(" 	AND TCM_INV_STAT.BUSINESS_UNIT IN ( :withParentBuList ) ");
         sql.append(" ) ");
 
@@ -841,5 +835,84 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             session.close();
         }
         return isSuccess;
+    }
+
+    public String getInvStatDesription(String invStat, String businessUnit){
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT DESCRIPTION FROM ");
+        sql.append("    TCM_INV_STAT WHERE ");
+        sql.append(" 	INVENTORY_STATUS= :invStat AND ");
+        sql.append("    AND BUSINESS_UNIT = :businessUnit");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("invStat", invStat);
+        query.setParameter("businessUnit", businessUnit);
+        List<String> records = query.list();
+
+        return (records.size() > 0) ? records.get(0) : null;
+    }
+
+    public String getallocStatDesription(String allocStat, String businessUnit){
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT DESCRIPTION FROM ");
+        sql.append("    TCM_ALLOC_STAT WHERE ");
+        sql.append(" 	ALLOCATION_STATUS= :allocStat AND ");
+        sql.append("    AND BUSINESS_UNIT = :businessUnit");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("allocStat", allocStat);
+        query.setParameter("businessUnit", businessUnit);
+        List<String> records = query.list();
+
+        return (records.size() > 0) ? records.get(0) : null;
+    }
+
+    public InvStateAllocStatInfoDTO getStatusDescOfInvStatAndAllocStat(String inventoryItemNumber, String partNumber, String businessUnit){
+
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT  ");
+        sql.append("    TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("    TCM_TRANSACTION.ALLOCATION_STATUS, ");
+        sql.append("    TCM_INV_STAT.DESCRIPTION as InvStatDesc, ");
+        sql.append("    TCM_ALLOC_STAT.DESCRIPTION as AllocStatDesc ");
+        sql.append(" FROM TCM_INVENTORY  ");
+
+        sql.append(" LEFT JOIN TCM_TRANSACTION ON ( ");
+        sql.append(" 	TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN");
+        sql.append(" 	AND TCM_TRANSACTION.BUSINESS_UNIT =  :businessUnit ");
+        sql.append(" ) ");
+
+        sql.append(" LEFT JOIN TCM_INV_STAT ON ( ");
+        sql.append(" 	TCM_INVENTORY.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS ");
+        sql.append(" 	AND TCM_INV_STAT.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" ) ");
+
+        sql.append(" LEFT JOIN TCM_ALLOC_STAT ON ( ");
+        sql.append(" 	TCM_TRANSACTION.ALLOCATION_STATUS = TCM_ALLOC_STAT.ALLOCATION_STATUS ");
+        sql.append(" 	AND TCM_ALLOC_STAT.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" ) ");
+
+        sql.append(" WHERE TCM_INVENTORY.INVENTORY_ITEM_NUMBER = :inventoryItemNumber ");
+        sql.append(" AND TCM_INVENTORY.PART_NUMBER = :partNumber ");
+        sql.append(" AND TCM_INVENTORY.BUSINESS_UNIT = :businessUnit  ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("inventoryItemNumber", inventoryItemNumber);
+        query.setParameter("partNumber", partNumber);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> records = query.list();
+        //Object record = records.get(0);
+        InvStateAllocStatInfoDTO response = new InvStateAllocStatInfoDTO();
+        for(Object item[] : records) {
+            response.setInventoryStatus((String)item[0]);
+            response.setAllocationStatus(((String)item[1]));
+            response.setInvStatDescription((String)item[2]);
+            response.setAllocStatDescription((String) item[3]);
+        }
+        return response;
+
     }
 }
