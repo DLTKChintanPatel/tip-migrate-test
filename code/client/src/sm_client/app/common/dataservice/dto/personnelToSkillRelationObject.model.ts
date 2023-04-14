@@ -10,4 +10,5 @@ export interface PersonnelToSkillRelationObject {
     supervisor?: string;
     deptNum?: string;
     inspStampId?: string;
+    rStatus?: string;
 }
