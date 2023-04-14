@@ -14,7 +14,8 @@ export class TmPersonnelToSkillRelationCommonController extends BaseComponentCon
 
     isTmSkillRelationByPersonnelViewOnly() {
         let isViewOnly = false;
-        if (this.domain.accessType != 'E' || objectIsEmpty(this.domain.selectedListRow) || this.domain.selectedListRow.businessUnit != this.userData.businessUnit) {
+        if (this.domain.accessType != 'E' || objectIsEmpty(this.domain.selectedListRow) || 
+        this.domain.selectedListRow.businessUnit != this.userData.businessUnit || this.domain.selectedListRow.rStatus == 'I') {
             isViewOnly = true;
         }
         return isViewOnly;
