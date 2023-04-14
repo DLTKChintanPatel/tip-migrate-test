@@ -602,7 +602,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                     }
                                 });
 
-                                if(this.locationCodeEdited) {
+                                /* if(this.locationCodeEdited) {
                                     let updateParams: TCMTransactionUpdateLocationCodeDTO = {
                                         'businessUnit': this.record.businessUnit,
                                         'itemNumber': this.record.inventoryItemNumber,
@@ -615,7 +615,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         }
                                     });
                                     this.locationCodeEdited = false;
-                                }
+                                } */
                             }
                         });
                     } else {
