@@ -11635,3 +11635,4 @@ ACTIVE_LOGIN_ID=Active Login ID
 REPRINT_OUT_TIME_MATERIAL_LABEL_WITH_THE_UPDATED_LOCATION_CODE = Do you wish to reprint the Out Time Material Label with the updated Location Code
 APPROVAL_GRP_RELATED_RELATED_TO_DIFF_SUPPLIER_AND_SITECODE=The Approval Group Selected is related to a different Supplier and does contain a Supplier relation for the currently selected Record's Supplier value
 SEND_ESCALATION_TO_LOCATION_CODE_CONTACTS=Send Escalation To Location Code Contacts
+STARTING_AND_ENDING_SERIAL_NUMBERS_NEED_TO_BE_THE_SAME_LENGTH=Starting and Ending Serial Numbers need to be the same length
