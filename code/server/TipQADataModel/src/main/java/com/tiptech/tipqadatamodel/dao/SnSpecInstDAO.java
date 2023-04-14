@@ -56,7 +56,7 @@ public class SnSpecInstDAO extends BaseDAO {
     public List<SnSpecInstructions> getSnSpecInstructionsForSnTransHist(long snsn, String businessUnit, long revision) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(
-                "  SELECT SI.*\n" + "    FROM SN_TRANS_SPEC_INST_REL SREL\n" + "         LEFT JOIN " +
+                "  SELECT DISTINCT SI.*\n" + "    FROM SN_TRANS_SPEC_INST_REL SREL\n" + "         LEFT JOIN " +
                         "SN_SPEC_INSTRUCTIONS SI\n" + "             ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN\n" +
                         "                 AND SI.SPEC_INST_REV = SREL.SPEC_INST_REV\n" + "                 AND SI" +
                         ".BUSINESS_UNIT = SREL.ORG_BUSINESS_UNIT)\n" + "   WHERE SREL.SNSN = :snsn AND SREL.REVISION = " +

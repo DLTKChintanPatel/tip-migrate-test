@@ -179,6 +179,18 @@ public class StgWoPickListDAO {
         return gWoPickList;
     }
 
+    public GWorkOrdersPickList getGWoPickListByWOSenNumAndBU(String workOrder, long picklistSeqNo, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        BigDecimal seqNo = new BigDecimal(picklistSeqNo);
+        cr.add(Restrictions.eq("picklistSeqNo", seqNo));
+
+        return (GWorkOrdersPickList) cr.uniqueResult();
+    }
+
     public GWorkOrdersPickList getGWoPickList(String workOrder, long picklistSeqNo, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -288,7 +300,7 @@ public class StgWoPickListDAO {
     }
 
 
-    public Boolean saveGWoPickList(GWorkOrdersPickList gWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
+    public Boolean saveGWoPickList(GWorkOrdersPickList gWoPickList, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
 
@@ -296,14 +308,11 @@ public class StgWoPickListDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-
-            if (isNewRecord) {
-                session.save(gWoPickList);
+            GWorkOrdersPickList gWorkOrdersPickList = getGWoPickListByWOSenNumAndBU(gWoPickList.getWorkOrder(), gWoPickList.getPicklistSeqNo().longValue(), gWoPickList.getBusinessUnit() );
+            if(gWorkOrdersPickList != null) {
+                gWoPickList.setGWorkOrdersPickListPk(gWorkOrdersPickList.getGWorkOrdersPickListPk());
             }
-            else{
-                session.update(gWoPickList);
-            }
-
+            session.saveOrUpdate(gWoPickList);
             tx.commit();
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Saved work order: " + gWoPickList.getWorkOrder(), logs);
