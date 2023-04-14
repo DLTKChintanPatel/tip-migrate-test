@@ -58,8 +58,9 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
         if (!this.domain.addCol) {
             this.domain.addCol = {};
 
-            this.domain.addCol.active = {
-                "display": 'ACTIVE',
+            this.domain.addCol.activeNullOption = {
+                "display": true,
+                "label":   'ACTIVE',
                 "val":     true
             };
         }

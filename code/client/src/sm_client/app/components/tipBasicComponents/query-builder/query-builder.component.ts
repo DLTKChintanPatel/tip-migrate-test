@@ -56,6 +56,8 @@ import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/f
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+
 
 @Component({
   selector: 'tip-query-builder',
@@ -896,6 +898,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             }
             if ( this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
                 params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
+            }
+            if ( this.queryBuilderConfig.addCol["activeNullOption"] && this.queryBuilderConfig.addCol["activeNullOption"].display ) {
+                if (this.queryBuilderConfig.addCol["activeNullOption"].val == true || this.queryBuilderConfig.addCol["activeNullOption"].val == false) {
+                    params.rStatus = this.queryBuilderConfig.addCol["activeNullOption"].val ? 'A' : 'I';
+                }
             }
         }
     }
@@ -2198,5 +2205,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (this.queryBuilderConfig.queryType) {
             this.getSetup();
         }
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 }
