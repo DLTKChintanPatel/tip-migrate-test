@@ -445,7 +445,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": this.allowUpdatingPlanRouting(),
+            "allowUpdating": true,
         };
         
         let superOnContentReady = gridConfig.onContentReady;
@@ -695,11 +695,13 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
 
-            e.editorOptions.onFocusIn = function(args) {
-                args.element.find("input").select();
-            };
-
             if ( e.parentType == 'dataRow' ) {
+                if (!this.allowUpdatingPlanRouting()) {
+                    e.editorOptions.disabled = true;
+                } else {
+                    e.editorOptions.disabled = false;
+               
+                }
                 let canOpEditSpecInst = self.canEditOpStep(e.row?.data);
                 if ( e.dataField == 'launchExternalType' ) {
                     e.editorElement.classList.add( "uppercase" );
@@ -974,10 +976,10 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
         this.opRecordedEdited = true;
     }
 
-    openOperationFindForm(selectedRowPk) {
+    openOperationFindForm(rowIndex) {
         if (this.allowUpdatingPlanRouting()) {
             let datagrid = this.opStepListGridComponent.getGridInstance();
-            this.gridKey = this.getGridKeyForSelectedRow(selectedRowPk);
+            this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
             if (this.opRecordedEdited) {
                 if (this.selectedStep !== this.gridKey) {
                     return;
@@ -989,7 +991,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
             this.selectedStep = this.gridKey;
             this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
-            datagrid.selectRows(this.selectedStep, false);
+            datagrid.selectRows([this.selectedStep], false);
             this.findFormLoaded.operationFindForm = true;
             let params = {
                 "appliesTo": [
