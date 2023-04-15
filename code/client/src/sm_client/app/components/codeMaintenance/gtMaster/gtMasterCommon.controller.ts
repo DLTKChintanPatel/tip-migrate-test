@@ -165,6 +165,8 @@ export class GtMasterCommonController extends BaseComponentController  {
         }
 
         if (this.domain.newRecord || this.domain.recordEdited || cleanup) {
+            this.updateDateFreqChanged();
+
             let gtMasterParams = lodash.cloneDeep(this.domain.gtMaster) as GtMasterRequestDTO;
             this.changeDateFormatForSaving(gtMasterParams);
             gtMasterParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
@@ -1223,5 +1225,11 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     dataModified(self) {
         // placeholder method
+    }
+
+    updateDateFreqChanged() {
+        if (this.userAcceptedAllWarnings && this.domain.gtMaster.frequency !== this.domain.currentSelectedRecord.frequency) {
+            this.domain.gtMaster.freqChangeDate = this.getCurrentDate();
+        }
     }
 }
