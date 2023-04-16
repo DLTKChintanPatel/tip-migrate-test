@@ -242,7 +242,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
 
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_SAVE', () => {
-            this.saveData();
+            this.saveDataAfterValidation();
         });
 
         
@@ -454,17 +454,90 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         }
     }
 
-    saveData(): void {
+    saveDataAfterValidation(): void {
         if (this.validateRequiredFields()) {
-            if (this.domain.isChCreating && !this.serialsAlreadyAssigned) {
-                if (this.isSfeLinkedSerializedCh()) {
-                    this.handleLinkedSerializedAssignment();
-                } else {
-                    this.popUpTracebilityModal();
+            let lookupValidationResult = this.validateLookupFields();
+            if(lookupValidationResult.isValidationSuccesfull){
+                this.saveData();
+            } else{
+                if(lookupValidationResult.validatingElement.validationType=='L'){
+                    this.warningMessage = lookupValidationResult.validatingElement.displayLabelID+" value is invalid. Do you wish to continue?";
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response=>{
+                        if(response==MESSAGE_DIALOG_BOX.YES){
+                            this.saveData();
+                        }
+                    });
+                } else if(lookupValidationResult.validatingElement.validationType=='V'){
+                    this.warningMessage = lookupValidationResult.validatingElement.displayLabelID+" value is invalid.";
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                } else{
+                    this.saveData();
                 }
-            } else {
-                this.saveChDataToDb();
             }
+        }
+    }
+    
+    saveData(): void {
+        if (this.domain.isChCreating && !this.serialsAlreadyAssigned) {
+            if (this.isSfeLinkedSerializedCh()) {
+                this.handleLinkedSerializedAssignment();
+            } else {
+                this.popUpTracebilityModal();
+            }
+        } else {
+            this.saveChDataToDb();
+        }
+    }
+
+    validateLookupFields(): { isValidationSuccesfull: boolean; validatingElement: TipQaUiElement;} {
+        for(const element of this.customerIdentificationView){
+            if(!this.isLookupValid(element)){
+                return {
+                    isValidationSuccesfull: false,
+                    validatingElement: element,
+                };
+            }
+        }
+
+        return {
+            isValidationSuccesfull: true,
+            validatingElement: null,
+        };
+    }
+
+    isLookupValid(element: TipQaUiElement): boolean {
+        if(element.id==='institution'){
+            if(!this.validateInstitution()){
+                return false;
+            }
+        }
+        return true;
+    }
+
+    validateInstitution(): boolean {
+        if(this.chRecord.customerNumber){
+            let params: CustomerRequestDTO = {
+                "customerNumber": this.chRecord.customerNumber,
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.chIdentificationService.getCustomerData(params).subscribe(data=>{
+                if(data.message){
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    //! show server message?
+                    return false;
+                } else{
+                    let customerSite: GCustomerSites = data.customerSite ? data.customerSite : {};
+                    if(customerSite.institution && customerSite.institution!=this.chRecord.institution){
+                        return false;
+                    } else{
+                        //* institution can not be validated if customer has no institution saved in db
+                        return true;
+                    }
+                }
+            });
+        } else{
+            //* institution can not be validated if customer number is not selected
+            return true;
         }
     }
 
@@ -2531,7 +2604,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     }
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
-                    // this.saveData();
+                    // this.saveDataAfterValidation();
                     if ((!transitionInfo.goingToState.includes("app.complainthandling") || transitionInfo.goingToState.includes("app.complainthandling.chlist")) && this.chRecord && this.chRecord.chsn > 0) {
                         super.unlockCh(this.chRecord.chsn);
                         this.domain.stateToReturn = null;
