@@ -5,13 +5,11 @@ import { UIRouter } from "@uirouter/angular";
 import $log from 'hlog';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 import { DesignAuthorityListService } from './designAuthorityList.service';
-import GridController from './../../../grid/grid.controller';
-import { getToolBarConfig, initGridStateStoring, getAllSortOptions, gridDoubleClick } from './../../../grid/grid.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityDomain } from '../designAuthority.domain';
-import { GridComponent } from './../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from './../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
@@ -24,7 +22,7 @@ import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gD
 })
 export class DesignAuthorityList extends DesignAuthorityCommonController implements OnInit, OnDestroy, AfterViewInit {
     designAuthorityListService: DesignAuthorityListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -37,17 +35,17 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
     designAuthorityGridDataSource: TipGridDataSource<GDesignAuthority>;
     designAuthorityGridData: GDesignAuthority [];
 
-    constructor(designAuthorityListService: DesignAuthorityListService, dataService: DataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('designAuthorityList', dataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityListService: DesignAuthorityListService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('designAuthorityList', angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
         this.designAuthorityListService = designAuthorityListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     
-        this.gridListGenericName = this.enums.MD_DESIGN_AUTHORITY_LIST_GENERIC_NAME;
-        this.gridListContainer = this.enums.MD_DESIGN_AUTHORITY_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_DESIGN_AUTHORITY_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_DESIGN_AUTHORITY_LIST_GRID_CONTAINER;
         this.designAuthorityGridData = [];
         this.activate();
     }
@@ -70,7 +68,7 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.designAuthorityGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.designAuthorityGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.designAuthorityGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentDesignAuthorityGridResults.bind(this.domain),

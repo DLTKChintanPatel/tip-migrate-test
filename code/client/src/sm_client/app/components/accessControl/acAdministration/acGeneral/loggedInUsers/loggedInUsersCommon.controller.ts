@@ -6,7 +6,7 @@ export class LoggedInUsersCommonController extends BaseComponentController{
     domain: LoggedInUsersDomain;
 
     constructor(name: string, loggedInUsersDomain:LoggedInUsersDomain , tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, loggedInUsersDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, loggedInUsersDomain, tipSharedService);
         this.domain = loggedInUsersDomain;
     }
 
@@ -15,6 +15,6 @@ export class LoggedInUsersCommonController extends BaseComponentController{
     }
 
     showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }

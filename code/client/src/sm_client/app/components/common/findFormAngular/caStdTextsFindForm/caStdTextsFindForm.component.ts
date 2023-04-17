@@ -1,12 +1,11 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef} from '@angular/core';
 import { TipGridColumn} from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { StandardTextListRequestDTO } from "../../../../common/dataservice/dto/standardTextListRequestDTO.model";
 import { GStandardText } from "../../../../common/dataservice/domain/gStandardText.model";
 import { TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -24,7 +23,6 @@ export class CaStdTextsFindFormComponent implements OnInit{
     @Output() onOkClicked= new EventEmitter<GStandardText[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -37,10 +35,10 @@ export class CaStdTextsFindFormComponent implements OnInit{
     currentStdTextCode: string;
     caStdTextCommentsModel: string;
     caStdTextAttachmentSettings: TipAttachmentSettings;
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 	}

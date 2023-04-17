@@ -60,7 +60,7 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
 
     setupGrid() {
         this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

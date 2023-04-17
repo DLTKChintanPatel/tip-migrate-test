@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
@@ -18,13 +18,13 @@ export class CaTypeIntegration extends CaTypeCommonController implements OnInit,
     caTypeIntegrationService: CaTypeIntegrationService;
     caTypeService: CaTypeService;
     domain: CaTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
 
     constructor(caTypeIntegrationService: CaTypeIntegrationService, 
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("integration", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.caTypeIntegrationService = caTypeIntegrationService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;
         
     }

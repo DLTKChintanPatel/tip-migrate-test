@@ -5,7 +5,7 @@ import { CriteriaClassificationCommonController } from '../criteriaClassificatio
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {  CriteriaClassificationQueryService } from './criteriaClassificationQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -23,8 +23,8 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
     messageDialogBoxService: MessageDialogBoxService;
    
    
-    constructor(criteriaClassificationQueryService: CriteriaClassificationQueryService, dataService: DataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {        
-        super("criteriaClassificationQuery", dataService, uiRouter, criteriaClassificationDomain, tipSharedService);
+    constructor(criteriaClassificationQueryService: CriteriaClassificationQueryService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {        
+        super("criteriaClassificationQuery", angularDataService, uiRouter, criteriaClassificationDomain, tipSharedService);
      
         this.criteriaClassificationQueryService = criteriaClassificationQueryService;
         this.domain = criteriaClassificationDomain;

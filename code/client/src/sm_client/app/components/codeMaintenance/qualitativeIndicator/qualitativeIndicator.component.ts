@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {QualitativeIndicatorService} from './qualitativeIndicator.service';
@@ -19,24 +19,24 @@ import {CodeUpdateRequestDTO} from "../../../common/dataservice/dto/codeUpdateRe
   })
 export class QualitativeIndicator extends BaseComponentController implements OnInit, OnDestroy{
     qualitativeIndicatorService: QualitativeIndicatorService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: QualitativeIndicatorDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(qualitativeIndicatorService: QualitativeIndicatorService, dataService: DataService,
+    constructor(qualitativeIndicatorService: QualitativeIndicatorService, angularDataService: AngularDataService,
         qualitativeIndicatorDomain: QualitativeIndicatorDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("qualitativeIndicator", dataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
+        super("qualitativeIndicator", angularDataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
 
         this.domain = qualitativeIndicatorDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.qualitativeIndicatorService = qualitativeIndicatorService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

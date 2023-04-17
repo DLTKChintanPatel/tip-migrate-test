@@ -15,6 +15,7 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 @Component({
     selector: 'nc-type-setup-ca-type',
     templateUrl: './ncTypeSetupCaTypeRelation.html'
@@ -50,8 +51,8 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
         super.onInit();
         this.gridData = [];
         this.selectedRelation = {};
-        this.gridContainer = this.enums.CA_TYPE_NC_TYPE_LIST_GRID_CONTAINER;
-        this.gridContainerGenericName = this.enums.CA_TYPE_NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_NC_TYPE_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.selectedRelationIndex = 0;
         this.isCreatingNewRelation = false;
         this.domain.relationDataEdited = false;
@@ -69,7 +70,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }

@@ -1,4 +1,4 @@
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -12,8 +12,8 @@ import { map } from "rxjs/operators";
 export class PurchasingDetailCommonController extends BaseComponentController {
     domain: PurchasingDetailDomain;
     purchasingDetailService: PurchasingDetailService;
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, purchasingDetailDomain: PurchasingDetailDomain, tipSharedService: TipSharedService, purchasingDetailService: PurchasingDetailService) {
-        super(name, dataService, uiRouter, purchasingDetailDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, purchasingDetailDomain: PurchasingDetailDomain, tipSharedService: TipSharedService, purchasingDetailService: PurchasingDetailService) {
+        super(name, angularDataService, uiRouter, purchasingDetailDomain, tipSharedService);
         this.domain = purchasingDetailDomain;
         this.purchasingDetailService = purchasingDetailService;
     }

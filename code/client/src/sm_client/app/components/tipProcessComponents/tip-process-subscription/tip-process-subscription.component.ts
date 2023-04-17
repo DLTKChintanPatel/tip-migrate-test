@@ -2,8 +2,7 @@ import { Component, Input, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import lodash from "lodash";
 import $log from 'hlog';
-import DataService from "src/sm_client/app/common/dataservice/dataService";
-import Enums from "../../common/enums";
+import  { Enums } from "../../common/enums-angular";;
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
@@ -77,10 +76,11 @@ export class TipProcessSubscriptionComponent implements OnInit {
     loginIdRowIndex: any;
     loginIdRecords: any[];
     subscriptionIdentifierLoaded: Promise<void>;
-    constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService,
+    constructor(private messageDialogBoxService: MessageDialogBoxService,
         private angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
     }
 
     ngOnInit(): void {
@@ -89,7 +89,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
 
     setGridHelper() {
         if(this.processSubscriptionGrid && !this.processSubscriptionGridHelper) {
-            this.processSubscriptionGridHelper = new GridHelper(this.dataService,
+            this.processSubscriptionGridHelper = new GridHelper(this.angularDataService,
                 this.gridContainer, this.gridGenericName,
                 this.processSubscriptionGrid.getGridInstance());
         }

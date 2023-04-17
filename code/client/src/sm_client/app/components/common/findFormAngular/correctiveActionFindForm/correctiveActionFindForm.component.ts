@@ -1,14 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { ReceiverFindFormComponent } from '../receiverFindForm/receiverFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../workOrderFindForm/workOrderFindForm.component';
@@ -34,7 +32,6 @@ export class CorrectiveActionFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<CorrectiveActionFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -64,21 +61,21 @@ export class CorrectiveActionFindFormComponent implements OnInit {
     supplierMRUValues?: string[];
     commodityCodeMRUValues?: string[];
     customerMRUValues?: string[];
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 
         this.moduleType = 'CA';
-        this.caNumberMRUValues = this.dataService.getMRUList("caNumberMRU");
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
-        this.customerMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.caNumberMRUValues = this.angularDataService.getMRUList("caNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.receiverNumberMRUValues = this.angularDataService.getMRUList("receiverNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
+        this.customerMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
 	}
 
     ngOnInit(): void {
@@ -199,25 +196,25 @@ export class CorrectiveActionFindFormComponent implements OnInit {
     queryFindFormData() {
         // Add query method here
         if (this.findFormData.caNumber) {
-            this.dataService.addMRUEntry("caNumberMRU", this.findFormData.caNumber);
+            this.angularDataService.addMRUEntry("caNumberMRU", this.findFormData.caNumber);
         }
         if (this.findFormData.partNumber) {
-            this.dataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
+            this.angularDataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
         }
         if (this.findFormData.receiverNumber) {
-            this.dataService.addMRUEntry("receiverNumberMRU", this.findFormData.receiverNumber);
+            this.angularDataService.addMRUEntry("receiverNumberMRU", this.findFormData.receiverNumber);
         }
         if (this.findFormData.workOrder) {
-            this.dataService.addMRUEntry("workOrderMRU", this.findFormData.workOrder);
+            this.angularDataService.addMRUEntry("workOrderMRU", this.findFormData.workOrder);
         }
         if (this.findFormData.supplier) {
-            this.dataService.addMRUEntry("supplierMRU", this.findFormData.supplier);
+            this.angularDataService.addMRUEntry("supplierMRU", this.findFormData.supplier);
         }
         if (this.findFormData.commodityCode) {
-            this.dataService.addMRUEntry("commodityCodeMRU", this.findFormData.commodityCode);
+            this.angularDataService.addMRUEntry("commodityCodeMRU", this.findFormData.commodityCode);
         }
         if (this.findFormData.customer) {
-            this.dataService.addMRUEntry("customerNumberMRU", this.findFormData.customer);
+            this.angularDataService.addMRUEntry("customerNumberMRU", this.findFormData.customer);
         }
 
         this.gridInfo.gridData = [];

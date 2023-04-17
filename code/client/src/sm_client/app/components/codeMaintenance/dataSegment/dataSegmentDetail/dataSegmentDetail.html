@@ -436,7 +436,7 @@
             </div>
             <div class="row" [hidden]="!showRecordAssetGroupGrid">
                 <div class="col-sm-12">
-                    <tip-grid-angular #recordAssetGroupsGrid12
+                    <tip-grid #recordAssetGroupsGrid12
                         [gridContainer]="recordAssetGroupsGridContainer"
                         [gridConfig]="recordAssetGroupsGridConfig"
                         [results]="domain.recordAssetGroupsGridData"
@@ -449,7 +449,7 @@
                             {templateName: 'recordAssetGroupsAssetFamilyViewTemplate', template: recordAssetGroupsAssetFamilyViewTemplate},
                             {templateName: 'recordAssetGroupsAssetFamilyEditTemplate', template: recordAssetGroupsAssetFamilyEditTemplate},
                         ]"
-                    ></tip-grid-angular>
+                    ></tip-grid>
                 </div>
             </div>
         </div>
@@ -476,14 +476,14 @@
                                 </button>
                             </div>
                             <div class='col-xs-12 margin-btn-rows'>
-                                <tip-grid-angular #timeLapseEventListGrid
+                                <tip-grid #timeLapseEventListGrid
                                     [gridContainer]="timeLapseEventListGridConainer"
                                     [gridConfig]="timeLapseEventListGridConfig"
                                     [results]="timeLapseEventListData"
                                     [stateGenericName]="timeLapseEventListGenericName"
                                     [gridHelper]="timeLapseEventListGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </fieldset>
@@ -551,14 +551,14 @@
                                             </div>
                                             <div class="row margin-btn-rows">
                                                 <div class='col-xs-12'>
-                                                    <tip-grid-angular #invItemNumberGrid
+                                                    <tip-grid #invItemNumberGrid
                                                         [gridContainer]="invItemNumberGridContainer"
                                                         [gridConfig]="invItemNumberGridConfig"
                                                         [results]="invItemNumberGridData"
                                                         [stateGenericName]="invItemNumberGridGenericName"
                                                         [gridHelper]="invItemNumberGridHelper"
                                                         [lang]="vari[0]">
-                                                    </tip-grid-angular>
+                                                    </tip-grid>
                                                 </div>
                                             </div>
                                         </div>
@@ -584,7 +584,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class='col-xs-12'>
-                                <tip-grid-angular #customDataCalcGrid
+                                <tip-grid #customDataCalcGrid
                                     [gridContainer]="customDataCalcGridContainer"
                                     [gridConfig]="customDataCalcGridConfig"
                                     [results]="domain.customDataCalcGridData"
@@ -592,20 +592,20 @@
                                     [gridHelper]="customDataCalGridHelper"
                                     [lang]="vari[0]"
                                     [templates]="[{ templateName: 'customDataCalcTestNameEditTemplate', template: customDataCalcTestNameEditTemplate }]"
-                                ></tip-grid-angular>
+                                ></tip-grid>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin" *ngIf="selectedElementType?.id != 'spcDataEntry' && segmentRecord?.dataCaptureLevel == 'P'">
-                    <tip-grid-angular #pieceLevelDataCaptureGrid
+                    <tip-grid #pieceLevelDataCaptureGrid
                         [gridContainer]="pieceLevelDataCaptureGridContainer"
                         [gridConfig]="pieceLevelElementsGridConfig"
                         [results]="pieceLevelElementsGridData"
                         [stateGenericName]="pieceLevelElementsGridGenericName"
                         [gridHelper]="pieceLevelElementsGridHelper"
                         [lang]="vari[0]">
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
                 <div class="row equal-margin" *ngIf="selectedElementType?.id == 'spcDataEntry'">
                     <label class="col-xs-12 col-sm-12 col-md-12">{{vari[0].SAMPLING}}</label>
@@ -697,14 +697,14 @@
                 {{vari[0].AUDIT_TRAIL}}
             </div>
             <div class="modal-body">
-                <tip-grid-angular #dataSegmentHistoryGrid
+                <tip-grid #dataSegmentHistoryGrid
                     [gridContainer]="dataSegmentHistoryGridContainer"
                     [gridConfig]="dataSegmentHistoryGridConfig"
                     [results]="dataSegmentHistoryData"
                     [stateGenericName]="dataSegmentHistoryGenericName"
                     [gridHelper]="dataSegmentHistoryGridHelper"
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>

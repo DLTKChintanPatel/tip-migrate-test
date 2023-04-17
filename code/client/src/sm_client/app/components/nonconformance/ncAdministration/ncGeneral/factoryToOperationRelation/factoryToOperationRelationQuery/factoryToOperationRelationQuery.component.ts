@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
 import { FactoryToOperationRelationQueryService } from './factoryToOperationRelationQuery.service';
@@ -21,7 +21,7 @@ import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/fi
   })
 export class FactoryToOperationRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FactoryToOperationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -31,16 +31,16 @@ export class FactoryToOperationRelationQuery extends BaseComponentController imp
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(FactoryFindFormComponent) factoryFindForm: FactoryFindFormComponent;
 
-    constructor(factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService, dataService: DataService, 
+    constructor(factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService, angularDataService: AngularDataService, 
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelationQuery", dataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
+        super("factoryToOperationRelationQuery", angularDataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
         
         this.factoryToOperationRelationQueryService = factoryToOperationRelationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = factoryToOperationRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

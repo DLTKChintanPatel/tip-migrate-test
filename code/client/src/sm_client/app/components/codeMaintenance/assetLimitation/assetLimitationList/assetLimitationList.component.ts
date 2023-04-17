@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetLimitationListService } from './assetLimitationList.service';
 import {AssetLimitationDomain, AssetLimitationDomainEventTypes} from '../assetLimitation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 export class AssetLimitationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetLimitationListService: AssetLimitationListService;
     domain: AssetLimitationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(assetLimitationListService: AssetLimitationListService, dataService: DataService,
+    constructor(assetLimitationListService: AssetLimitationListService, angularDataService: AngularDataService,
         assetLimitationDomain: AssetLimitationDomain, 
         uiRouter : UIRouter,tipSharedService: TipSharedService) {
-        super("assetLimitationList", dataService, uiRouter, assetLimitationDomain, tipSharedService);
+        super("assetLimitationList", angularDataService, uiRouter, assetLimitationDomain, tipSharedService);
 
         this.assetLimitationListService = assetLimitationListService;
 
@@ -39,9 +39,9 @@ export class AssetLimitationList extends BaseComponentController implements OnIn
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_LIMITATION_GRID_GENERIC_NAME;
 
         this.domain = assetLimitationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class AssetLimitationList extends BaseComponentController implements OnIn
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, AssetLimitationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, AssetLimitationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.assetLimitationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

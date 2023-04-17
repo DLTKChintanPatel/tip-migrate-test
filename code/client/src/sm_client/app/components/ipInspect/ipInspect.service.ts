@@ -250,7 +250,6 @@ export class IpInspectService {
         return this.angularDataService.createIpRecord(params).pipe(map(response => response.body));
     }
 
-    
     getModifyKeyDataColumns(lang: any) {
         let columns: TipGridColumn[] = [ {
             "alignment":    "center",

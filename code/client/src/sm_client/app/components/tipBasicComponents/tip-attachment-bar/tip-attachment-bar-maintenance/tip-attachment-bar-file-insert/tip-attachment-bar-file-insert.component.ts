@@ -1,5 +1,5 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import Enums from 'src/sm_client/app/components/common/enums';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
 import { TipAttachmentBarService } from '../../tip-attachment-bar.service';

@@ -53,7 +53,7 @@ export class PoDelivery extends ProcessMonthlyResultsCommonController implements
     }
 
     setupGrid() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.poDeliveryGridData.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.poDeliveryGridData.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
         this.gridConfigEarlyLate = this.listGridConfigEarlyLate();
     }

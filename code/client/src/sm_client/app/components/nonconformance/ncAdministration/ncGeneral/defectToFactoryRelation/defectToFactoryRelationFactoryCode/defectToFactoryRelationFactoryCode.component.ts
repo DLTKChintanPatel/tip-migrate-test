@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../../../../../app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DefectToFactoryRelationFactoryCodeService } from './defectToFactoryRelationFactoryCode.service';
 import { DefectToFactoryRelationDomain } from '../defectToFactoryRelation.domain';
@@ -29,7 +29,7 @@ import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/datas
 })
 export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy {
     defectToFactoryRelationFactoryCodeService: DefectToFactoryRelationFactoryCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DefectToFactoryRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -56,14 +56,14 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
     selectedRelationCopy: NcGeneralDefectDataDTO;
     multiSelectProgramFindForm: boolean;
 
-    constructor(defectToFactoryRelationFactoryCodeService: DefectToFactoryRelationFactoryCodeService, dataService: DataService,
+    constructor(defectToFactoryRelationFactoryCodeService: DefectToFactoryRelationFactoryCodeService, angularDataService: AngularDataService,
         defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("defectToFactoryRelationFactoryCode",defectToFactoryRelationFactoryCodeService, dataService, messageDialogBoxService,uiRouter, defectToFactoryRelationDomain, tipSharedService);
+        super("defectToFactoryRelationFactoryCode",defectToFactoryRelationFactoryCodeService, angularDataService, messageDialogBoxService,uiRouter, defectToFactoryRelationDomain, tipSharedService);
 
         this.defectToFactoryRelationFactoryCodeService = defectToFactoryRelationFactoryCodeService;
         this.domain = defectToFactoryRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.defectToFactoryRelationFactoryCodeGridContainer = 'defectToFactoryRelationFactoryCodeGridContainer';
         this.defectToFactoryRelationFactoryCodeGridGenericName = 'defectToFactoryRelationFactoryCodeGridGenericName';
@@ -105,7 +105,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
 
     ngAfterViewInit() {
         this.defectToFactoryRelationFactoryCodeGridConfig = this.getListGridConfigs();
-        this.defectToFactoryRelationFactoryCodeGridHelper = new GridHelper(this.dataService, this.defectToFactoryRelationFactoryCodeGridContainer, 
+        this.defectToFactoryRelationFactoryCodeGridHelper = new GridHelper(this.angularDataService, this.defectToFactoryRelationFactoryCodeGridContainer, 
                 this.defectToFactoryRelationFactoryCodeGridGenericName, this.dataGrid.getGridInstance());
         this.loadDefectToFactoryData();
     }

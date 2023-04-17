@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
 import NonconformanceService from './nonconformance.service';
@@ -228,13 +228,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         public nonconformanceService: NonconformanceService) {
 		super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService);
 
-        this.vari = this.tipSharedService.dataService.returnLanguage();
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.updateNcTabUrls();
 
         this.notificationService = notificationService;
-        this.ncTypeListGridContainer = this.enums.NC_TYPE_LIST_GRID_CONTAINER;
-        this.ncTypeListGenericName = this.enums.NC_TYPE_LIST_GRID_GENERIC_NAME;
+        this.ncTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_CONTAINER;
+        this.ncTypeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_GENERIC_NAME;
         this.ncCaTypeGridContainer = "ncCaTypeGridContainer";
         this.ncSubscriptionGridContainer = 'ncSubscriptionGridContainer';
         this.keyDataGridContainer = 'keyDataGridContainer';
@@ -267,9 +267,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.updateNcTabUrls(true);
         }
 
-        this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
-		this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 		this.subscribeToEventQueueService(this.domain, "CUSTOM_DATE_TIME_MODIFIED", () => {
 			this.dataModified();
@@ -288,19 +288,19 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.clearProcessReportTypeLists();
         }
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
-        this.tipSharedService.rootScope.$on('CUSTOM_DATE_TIME_MODIFIED', () => {
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'CUSTOM_DATE_TIME_MODIFIED', () => {
             this.dataModified();
         });
     }
     
     ngAfterViewInit() {
-        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeGrid.getGridInstance());
-        this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.dataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
-        this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
+        this.ncTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncTypeListGridContainer, this.ncTypeListGenericName, this.ncTypeGrid.getGridInstance());
+        this.purchasingDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.purchasingDetailGridContainer, this.purchasingDetailGenericName, this.purchasingDetailGrid.getGridInstance());
+        this.ncLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ncLetterListGridContainer, this.ncLetterListGenericName, this.ncLetterListGrid.getGridInstance());
         this.setEditorConfigDocRev();
     }
 
@@ -1020,8 +1020,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     childNcCreationDone() {
-        this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
-        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.dataService.nonconformSavedData.previousState);
+        this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
+        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.angularDataService.nonconformSavedData.previousState);
     }
 
     setRecord(record): void {
@@ -2403,7 +2403,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     
     saveNcType(): Promise<boolean> {
         let params = this.ncTypeSetupDomain.getSaveNcTypeReqDto();
-        return this.tipSharedService.dataService.saveOrUpdateNcType(params).then(data => {
+        return firstValueFrom(this.nonconformanceService.saveOrUpdateNcType(params)).then(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
@@ -2525,8 +2525,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncDispInst = "";
         this.ncLetterListGridData = [];
         this.currentSelectedNcLetter = null;
-        this.ncLetterListGridContainer = this.enums.NCLETTER_LIST_CONTAINER;
-        this.ncLetterListGenericName = this.enums.NCLETTER_LIST_GENERIC_NAME;
+        this.ncLetterListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NCLETTER_LIST_CONTAINER;
+        this.ncLetterListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NCLETTER_LIST_GENERIC_NAME;
         this.ncLetterListGridConfig = this.getNcLetterListGridConfig();
         this.setNcLetterModalEditorConfig();
         if (this.domain.ncData) {
@@ -2893,8 +2893,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     loadPurchasingDetailGrid() {
-        this.purchasingDetailGridContainer = this.enums.PURCHASING_DETAILS_FOR_NC_CONTAINER;
-        this.purchasingDetailGenericName = this.enums.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME;
+        this.purchasingDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_CONTAINER;
+        this.purchasingDetailGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PURCHASING_DETAILS_FOR_NC_GENERIC_NAME;
         this.purchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
     }
 
@@ -3054,8 +3054,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (element.elementType == 'datetimewithstamp') {
             if (!element.dataSource[element.bindValue]) {
                 //Stamp
-                this.tipSharedService.dataService.getCurrentDBTime().then(result => {
-                    element.dataSource[element.bindValue] = frmtDateToDate(result.data.currentDate, true);
+                this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
+                    element.dataSource[element.bindValue] = frmtDateToDate(result.currentDate, true);
                     this.domain.dispatchEvent('CUSTOM_DATE_TIME_MODIFIED');
                 });
             } else {

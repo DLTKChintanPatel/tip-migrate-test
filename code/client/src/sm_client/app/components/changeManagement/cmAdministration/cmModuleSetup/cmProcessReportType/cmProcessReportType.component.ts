@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {CmProcessReportTypeService} from './cmProcessReportType.service';
 import {CmProcessReportTypeDomain} from './cmProcessReportType.domain';
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import $log from "hlog";
 import {CmProcessReportTypeCommonController} from "./cmProcessReportTypeCommon.controller";
@@ -19,7 +19,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
   })
 export class CmProcessReportType extends CmProcessReportTypeCommonController implements OnInit, OnDestroy{
     cmProcessReportTypeService: CmProcessReportTypeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CmProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,17 +27,17 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
 
     booleanFields: string[]
 
-    constructor(cmProcessReportTypeService: CmProcessReportTypeService, dataService: DataService,
+    constructor(cmProcessReportTypeService: CmProcessReportTypeService, angularDataService: AngularDataService,
         cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmProcessReportType", dataService, cmProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("cmProcessReportType", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.domain = cmProcessReportTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.cmProcessReportTypeService = cmProcessReportTypeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

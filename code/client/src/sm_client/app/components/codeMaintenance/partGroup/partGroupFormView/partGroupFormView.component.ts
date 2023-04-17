@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { PartGroupFormViewService } from './partGroupFormView.service';
 import { PartGroupDomain } from '../partGroup.domain';
@@ -22,7 +22,7 @@ import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroup
 })
 export class PartGroupFormView extends BaseComponentController implements OnInit, OnDestroy {
     partGroupFormViewService: PartGroupFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -37,11 +37,11 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
 
     constructor(partGroupFormViewService: PartGroupFormViewService,
             partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super("partGroupFormView", tipSharedService.dataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
+        super("partGroupFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
 
         this.partGroupFormViewService = partGroupFormViewService;
         this.domain = partGroupDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
         this.warningMessOkClickAction = null;

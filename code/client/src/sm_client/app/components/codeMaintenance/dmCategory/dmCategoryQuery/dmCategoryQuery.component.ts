@@ -5,7 +5,7 @@ import {UIRouter} from '@uirouter/angular';
 import { DmCategoryQueryService } from './dmCategoryQuery.service';
 import {DmCategoryDomain} from '../dmCategory.domain';
 import lodash from 'lodash';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -18,22 +18,22 @@ import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/d
   })
 export class DmCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmCategoryQueryService: DmCategoryQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DmCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(dmCategoryQueryService: DmCategoryQueryService, dataService: DataService, 
+    constructor(dmCategoryQueryService: DmCategoryQueryService, angularDataService: AngularDataService, 
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("dmCategoryQuery", dataService, uiRouter, dmCategoryDomain, tipSharedService);
+        super("dmCategoryQuery", angularDataService, uiRouter, dmCategoryDomain, tipSharedService);
         this.dmCategoryQueryService = dmCategoryQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = dmCategoryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

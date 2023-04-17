@@ -1,7 +1,7 @@
 // LINT_TAG 914BF7B959D5DC06AFD6B1D6EFCE57E1754B669D1709B98C27DB3C209F83967C
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -25,7 +25,7 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
 
     logEventsListService : LogEventsListService;
     domain : LogEventsDomain;
-    dataService : DataService;
+    angularDataService : AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SnLogEventSummaryDTO> = {};
 
@@ -41,8 +41,8 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
 
         this.logEventsListService = logEventsListService;
         this.domain = logEventsDomain;
-        this.dataService = tipSharedService.dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_GRID_GENERIC_NAME;
@@ -53,7 +53,7 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
     }
 
     ngAfterViewInit() : void {
-       this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SnLogEventSummaryDTO, LogEventsDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+       this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SnLogEventSummaryDTO, LogEventsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
            this.changeSelectedRow.bind(this.codeMaintenanceListComponent),
            this.logEventsListService.getListGridColumns(this.vari[0]),
            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

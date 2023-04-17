@@ -3,7 +3,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { CAResponsePendingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cAResponsePendingRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -155,10 +155,10 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
     
-    constructor(private caResponsePendingService: CaResponsePendingService, dataService: DataService,
+    constructor(private caResponsePendingService: CaResponsePendingService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsService: CaReportsService) {
-        super("caResponsePending",caReportsService, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        super("caResponsePending",caReportsService, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
     }

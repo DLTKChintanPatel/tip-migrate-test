@@ -6,7 +6,7 @@ import { UIRouter } from "@uirouter/angular";
 import { DesignAuthorityCommonController } from './designAuthorityCommon.controller';
 import { DesignAuthorityService } from './designAuthority.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DesignAuthorityDomain } from './designAuthority.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
@@ -18,23 +18,23 @@ import { DesignAuthorityUpdateRequestDTO } from 'src/sm_client/app/common/datase
 })
 export class DesignAuthority extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityService: DesignAuthorityService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     userData: any;
 
-    constructor(designAuthorityService: DesignAuthorityService, dataService: DataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('designAuthority', dataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityService: DesignAuthorityService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('designAuthority', angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
 
         this.designAuthorityService = designAuthorityService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.returnLanguage();
-        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmDesignAuthority953.accessType == 'E' ? false : true;
         this.domain.businessUnit = this.userData.businessUnit;

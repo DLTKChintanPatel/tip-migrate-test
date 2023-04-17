@@ -11,7 +11,7 @@ export class DataSegmentCommonController extends BaseComponentController {
         tipSharedService: TipSharedService,
         domain: DataSegmentDomain
     ) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.uiRouter = tipSharedService.uiRouter;
     }
 

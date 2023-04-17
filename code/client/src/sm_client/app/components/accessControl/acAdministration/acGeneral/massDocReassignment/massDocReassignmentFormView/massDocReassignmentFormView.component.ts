@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { MassDocReassignmentFormViewService } from './massDocReassignmentFormView.service';
 import { MassDocReassignmentDomain } from '../massDocReassignment.domain';
@@ -18,7 +18,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
 })
 export class MassDocReassignmentFormView extends BaseComponentController implements OnInit, OnDestroy {
     massDocReassignmentFormViewService: MassDocReassignmentFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: MassDocReassignmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -29,14 +29,14 @@ export class MassDocReassignmentFormView extends BaseComponentController impleme
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(massDocReassignmentFormViewService: MassDocReassignmentFormViewService, dataService: DataService,
+    constructor(massDocReassignmentFormViewService: MassDocReassignmentFormViewService, angularDataService: AngularDataService,
         massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("massDocReassignmentFormView", dataService, uiRouter, massDocReassignmentDomain, tipSharedService);
+        super("massDocReassignmentFormView", angularDataService, uiRouter, massDocReassignmentDomain, tipSharedService);
 
         this.massDocReassignmentFormViewService = massDocReassignmentFormViewService;
         this.domain = massDocReassignmentDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

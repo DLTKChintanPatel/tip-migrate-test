@@ -5,7 +5,7 @@ import lodash from "lodash";
 import moment from "moment";
 import { CmEngChngReqRelDTO } from "src/sm_client/app/common/dataservice/domain/cmEngChngReqRelDTO.model";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
@@ -1396,7 +1396,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     initCmProcessingGrid(): void {
         if (this.showCmProcessingGrid()) {
-            this.cmProcessingGridHelper = new GridHelper(this.dataService, this.cmProcessingGridContainer, this.cmProcessingGridGenericName, this.cmProcessingGrid.getGridInstance());
+            this.cmProcessingGridHelper = new GridHelper(this.angularDataService, this.cmProcessingGridContainer, this.cmProcessingGridGenericName, this.cmProcessingGrid.getGridInstance());
             this.cmProcessingGridConfig = this.getCmProcessingGridConfig();
             this.cmProcessingGridData = [];
             this.clearGridSelection();

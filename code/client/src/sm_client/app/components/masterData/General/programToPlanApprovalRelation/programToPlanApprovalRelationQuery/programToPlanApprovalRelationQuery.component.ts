@@ -5,7 +5,7 @@ import {UIRouter} from '@uirouter/angular';
 import { ProgramToPlanApprovalRelationQueryService } from './programToPlanApprovalRelationQuery.service';
 import {ProgramToPlanApprovalRelationDomain} from '../programToPlanApprovalRelation.domain';
 import lodash from 'lodash';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -20,7 +20,6 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
   })
 export class ProgramToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService;
-    dataService: DataService;
     vari: any[];
     domain: ProgramToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,15 +28,15 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
     @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
-    constructor(programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService, dataService: DataService, 
+    constructor(programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService, angularDataService: AngularDataService, 
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("programToPlanApprovalRelationQuery", dataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        super("programToPlanApprovalRelationQuery", angularDataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
         this.programToPlanApprovalRelationQueryService = programToPlanApprovalRelationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = programToPlanApprovalRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RiSkipLotGeneralListService } from './riSkipLotGeneralList.service';
 import {RiSkipLotGeneralDomain, RiSkipLotGeneralDomainEventTypes} from '../riSkipLotGeneral.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { RiSkipLotTmpl } from 'src/sm_client/app/common/dataservice/domain/RiSki
 export class RiSkipLotGeneralList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riSkipLotGeneralListService: RiSkipLotGeneralListService;
     domain: RiSkipLotGeneralDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RiSkipLotTmpl> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(riSkipLotGeneralListService: RiSkipLotGeneralListService, dataService: DataService,
+    constructor(riSkipLotGeneralListService: RiSkipLotGeneralListService, angularDataService: AngularDataService,
         riSkipLotGeneralDomain: RiSkipLotGeneralDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riSkipLotGeneralList", dataService, uiRouter, riSkipLotGeneralDomain, tipSharedService);
+        super("riSkipLotGeneralList", angularDataService, uiRouter, riSkipLotGeneralDomain, tipSharedService);
 
         this.riSkipLotGeneralListService = riSkipLotGeneralListService;
 
@@ -38,9 +38,9 @@ export class RiSkipLotGeneralList extends BaseComponentController implements OnI
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_SKIP_LOT_GENERAL_GRID_GENERIC_NAME;
 
         this.domain = riSkipLotGeneralDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class RiSkipLotGeneralList extends BaseComponentController implements OnI
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiSkipLotTmpl, RiSkipLotGeneralDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiSkipLotTmpl, RiSkipLotGeneralDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.riSkipLotGeneralListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

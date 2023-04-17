@@ -1,7 +1,6 @@
 // LINT_TAG B1857D4B5884A095754A5AF52E562D577E0E0B7308FBB457A4106F4124950527
 'use strict';
 import $log from 'hlog';
-import { gridDoubleClick } from '../../grid/grid.controller';
 import BaseComponentController from "../../baseComponent.controller";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {Component, AfterViewInit, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -10,7 +9,7 @@ import {OperationToCommonRelationDomain} from "../operationToCommonRelation.doma
 import {GOperation} from "../../../common/dataservice/domain/gOperation.model";
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../tipBasicComponents/grid/grid.component";
 import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../common/enums-angular";
 @Component({
@@ -32,7 +31,7 @@ export class OperationToCommonList extends BaseComponentController implements On
     operationToCommonListGridConfig:  TipGridConfig<GOperation>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor ( operationToCommonListService:OperationToCommonListService , operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super( 'operationToCommonList', tipSharedService.tipHelpModalService.dataService,
+        super( 'operationToCommonList', tipSharedService.tipHelpModalService.angularDataService,
               tipSharedService.uiRouter, operationtocommonrelationdomain, tipSharedService);
         super.activate();
         this.operationToCommonListService = operationToCommonListService;
@@ -61,7 +60,7 @@ export class OperationToCommonList extends BaseComponentController implements On
 
     ngAfterViewInit(): void {
 
-        this.ipOperationToCommRelGridHelper = new GridHelper(this.dataService,this.operationToCommonListGridContainer, this.operationToCommonListGenericName, this.dataGrid.getGridInstance());
+        this.ipOperationToCommRelGridHelper = new GridHelper(this.angularDataService,this.operationToCommonListGridContainer, this.operationToCommonListGenericName, this.dataGrid.getGridInstance());
         this.ipOperationToCommRelGridDataSource = new TipGridDataSource(
             this.domain.getOriginalOperationToCommonGridList.bind(this.domain),
             this.domain.getCurrentOperationToCommonGridList.bind(this.domain),

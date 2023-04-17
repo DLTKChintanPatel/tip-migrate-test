@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {FmeReportsService} from './fmeReports.service';
 import {FmeReportsDomain} from './fmeReports.domain';
@@ -18,9 +18,9 @@ import { FmeReportsCommonController } from './fmeReportsCommon.controller';
 export class FmeReports extends FmeReportsCommonController implements OnInit, OnDestroy{
     domain: FmeReportsDomain;
     
-    constructor(fmeReportsService: FmeReportsService, dataService: DataService,
+    constructor(fmeReportsService: FmeReportsService, angularDataService: AngularDataService,
         fmeReportsDomain: FmeReportsDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeReports", fmeReportsService, dataService, uiRouter, fmeReportsDomain, tipSharedService);
+        super("fmeReports", fmeReportsService, angularDataService, uiRouter, fmeReportsDomain, tipSharedService);
 
         this.domain = fmeReportsDomain;
     }

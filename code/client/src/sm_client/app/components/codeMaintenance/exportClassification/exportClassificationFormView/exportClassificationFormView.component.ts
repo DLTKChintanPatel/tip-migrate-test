@@ -4,7 +4,7 @@ import $log from 'hlog';
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {ExportClassificationDomain} from "../exportClassification.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -18,21 +18,21 @@ import lodash from "lodash";
 
 export class ExportClassificationFormView extends ExportClassificationCommonController implements OnInit, OnDestroy{
     exportClassificationFormViewService: ExportClassificationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     record: any;
-    constructor(exportClassificationFormViewService: ExportClassificationFormViewService,dataService: DataService, uiRouter : UIRouter,
+    constructor(exportClassificationFormViewService: ExportClassificationFormViewService,angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("exportClassificationFormView", dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+        super("exportClassificationFormView", angularDataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
 
         this.exportClassificationFormViewService = exportClassificationFormViewService;
         this.domain = exportClassificationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

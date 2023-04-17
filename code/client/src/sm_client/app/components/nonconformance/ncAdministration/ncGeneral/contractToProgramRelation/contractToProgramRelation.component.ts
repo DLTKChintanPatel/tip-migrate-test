@@ -6,7 +6,7 @@ import {UIRouter} from '@uirouter/angular';
 import {ContractToProgramRelationService} from './contractToProgramRelation.service';
 import {ContractToProgramRelationDomain} from './contractToProgramRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {GenericCodeMaintenanceHeaderButtonRowComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import { DOMAIN_EVENT_TYPES } from "../../../../common/enums-angular";
 import { ContractToProgramRelationCommonController } from './contractToProgramRelationCommon.controller';
@@ -18,24 +18,24 @@ import { ContractToProgramRelationCommonController } from './contractToProgramRe
   })
 export class ContractToProgramRelation extends ContractToProgramRelationCommonController implements OnInit, OnDestroy{
     contractToProgramRelationService: ContractToProgramRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ContractToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(contractToProgramRelationService: ContractToProgramRelationService, dataService: DataService,
+    constructor(contractToProgramRelationService: ContractToProgramRelationService, angularDataService: AngularDataService,
         contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("contractToProgramRelation", contractToProgramRelationService, dataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
+        super("contractToProgramRelation", contractToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
 
         this.domain = contractToProgramRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.contractToProgramRelationService = contractToProgramRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { IntervalTypeQueryService } from './intervalTypeQuery.service';
 import {IntervalTypeDomain} from '../intervalType.domain';
@@ -20,7 +20,7 @@ import $log from 'hlog'
   })
 export class IntervalTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     intervalTypeQueryService: IntervalTypeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: IntervalTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,16 +29,16 @@ export class IntervalTypeQuery extends BaseComponentController implements OnInit
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(intervalTypeQueryService: IntervalTypeQueryService, dataService: DataService, 
+    constructor(intervalTypeQueryService: IntervalTypeQueryService, angularDataService: AngularDataService, 
         intervalTypeDomain: IntervalTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("intervalTypeQuery", dataService, uiRouter, intervalTypeDomain, tipSharedService);
+        super("intervalTypeQuery", angularDataService, uiRouter, intervalTypeDomain, tipSharedService);
         
         this.intervalTypeQueryService = intervalTypeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = intervalTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

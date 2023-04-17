@@ -527,7 +527,7 @@
             <div class="modal-body" >
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tip-grid-angular #historyListDataGrid
+                        <tip-grid #historyListDataGrid
                             [gridContainer]= "historyListGridContainer" 
                             [gridConfig]= "traceElementTransHistoryListGridConfig" 
                             [results]= "historyList" 
@@ -535,7 +535,7 @@
                             [lang]= "vari[0]"
                             [gridHelper]="historyListGridHelper"
                         >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   
@@ -582,11 +582,11 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-12" style="height: 300px">
-                    <tip-grid-angular #shopToolsDataGrid
+                    <tip-grid #shopToolsDataGrid
                         [gridContainer]="shopToolsGridContainer" 
                         [gridConfig]="shopToolsGridConfig" 
                         [results]="shopToolsGridData">
-                    </tip-grid-angular> 
+                    </tip-grid> 
                 </div>
             </div>
         </div>

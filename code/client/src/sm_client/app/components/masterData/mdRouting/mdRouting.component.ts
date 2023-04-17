@@ -5,11 +5,10 @@ import lodash from 'lodash';
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MdRoutingService } from './mdRouting.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MdRoutingDomain } from './mdRouting.domain';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
@@ -51,13 +50,13 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
     historyGridRouteHelper: GridHelper;
     historyGridOpStepHelper: GridHelper;
 
-    constructor(mdRoutingService : MdRoutingService, dataService: DataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("mdRouting", dataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super("mdRouting", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
    
         this.domain = mdRoutingDomain;
         this.angularDataService = angularDataService;
         // this.$stateParams = $stateParams;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingService = mdRoutingService;
         this.vari = this.angularDataService.returnLanguage();
@@ -102,8 +101,8 @@ export class MdRoutingComponent extends BaseComponentController implements OnIni
     }
 
     ngAfterViewInit(): void{
-        this.historyGridRouteHelper = new GridHelper(this.dataService, this.historyRouteCodeGridContainer, this.historyRouteCodeGenericName, this.historyRouteCodeGridComponent.getGridInstance());
-        this.historyGridOpStepHelper = new GridHelper(this.dataService, this.historyOpStepsGridContainer, this.historyOpStepsGenericName, this.historyOpStepGridComponent.getGridInstance());
+        this.historyGridRouteHelper = new GridHelper(this.angularDataService, this.historyRouteCodeGridContainer, this.historyRouteCodeGenericName, this.historyRouteCodeGridComponent.getGridInstance());
+        this.historyGridOpStepHelper = new GridHelper(this.angularDataService, this.historyOpStepsGridContainer, this.historyOpStepsGenericName, this.historyOpStepGridComponent.getGridInstance());
     }
 
 

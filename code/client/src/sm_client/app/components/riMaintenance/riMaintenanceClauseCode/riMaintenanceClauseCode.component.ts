@@ -53,8 +53,8 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
        this.warningMessage = "";
        this.firstLoad = false;
        this.queryButton = false;
-       this.riMaintenanceClauseCodeListGridContainer = this.enums.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER;
-       this.riMaintenanceClauseCodeListGenericName = this.enums.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME;
+       this.riMaintenanceClauseCodeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_CLAUSE_CODE_LIST_GRID_CONTAINER;
+       this.riMaintenanceClauseCodeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_CLAUSE_CODE_LIST_GENERIC_NAME;
        this.domain.riMaintenanceClauseCodeListData = [];
        this.new = false;
        this.selectedKey = null;
@@ -68,7 +68,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
        let self_ = this;
        
        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-           self_.vari = this.tipSharedService.dataService.returnLanguage();
+           self_.vari = this.tipSharedService.angularDataService.returnLanguage();
        });
       
        this.subscribeToEventQueueService(this.domain, "RI_MAINTENANCE_RECORD_CHANGED", (event) => {
@@ -83,7 +83,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     ngAfterViewInit(): void {
         this.initializeAttachment();
         this.getEditorConfig();
-        this.gridHelper = new GridHelper(this.dataService, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.riMaintenanceClauseCodeListGridContainer, this.riMaintenanceClauseCodeListGenericName, this.dataGrid.getGridInstance());
         this.domain.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalClauseCodeGridData.bind(this.domain),
             this.domain.getCurrentClauseCodeGridResults.bind(this.domain),
@@ -267,7 +267,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     // angular.element( "#riMaintenanceClauseCodeWarningModal" ).modal( "show" );
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     this.domain.currentClauseCodeIndex = 0;
                     if ( data.relationList ) {

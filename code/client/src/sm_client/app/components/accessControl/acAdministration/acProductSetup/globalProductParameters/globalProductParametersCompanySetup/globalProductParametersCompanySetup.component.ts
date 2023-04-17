@@ -48,7 +48,7 @@ export class GlobalProductParametersCompanySetupComponent extends GlobalProductP
 	}
 
 	setupGrid() : void {
-		this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+		this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
 		this.gridConfig = this.getListGridConfig();
 	}
 

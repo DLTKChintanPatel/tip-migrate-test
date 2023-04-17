@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {AllocationStatusService} from './allocationStatus.service';
@@ -20,24 +20,24 @@ import { TCMAllocationStatus } from 'src/sm_client/app/common/dataservice/domain
   })
 export class AllocationStatus extends BaseComponentController implements OnInit, OnDestroy{
     allocationStatusService: AllocationStatusService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AllocationStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(allocationStatusService: AllocationStatusService, dataService: DataService,
+    constructor(allocationStatusService: AllocationStatusService, angularDataService: AngularDataService,
         allocationStatusDomain: AllocationStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("allocationStatus", dataService, uiRouter, allocationStatusDomain, tipSharedService);
+        super("allocationStatus", angularDataService, uiRouter, allocationStatusDomain, tipSharedService);
 
         this.domain = allocationStatusDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.allocationStatusService = allocationStatusService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

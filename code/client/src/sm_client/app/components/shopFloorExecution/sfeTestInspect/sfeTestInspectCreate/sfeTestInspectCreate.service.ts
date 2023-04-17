@@ -42,7 +42,9 @@ export class SfeTestInspectCreateService {
                     let tempResponseData: SfeTestInspCreateSetup = lodash.cloneDeep(result);
                     tempResponseData.selectedSerials = this.angularDataService.getUser().getUserData().serials;  //initial all serial numbers as selected
                     tempResponseData.isSerialized = this.angularDataService.getUser().getIsSerialized();
-                    tempResponseData.orderNum = this.angularDataService.getUser().getUserData().orderNum;
+                    // There is no orderNum field in userData such that commenting out below code.
+                    // tempResponseData.orderNum = this.angularDataService.getUser().getUserData().orderNum;  
+                    tempResponseData.orderNum = null;
                     tempResponseData.partNumber = tempResponseData.gWorkOrders.partNumber;
                     tempResponseData.isPass = true;
                     tempResponseData.isSingleOrMultipleDefect = 'single';
@@ -197,7 +199,7 @@ export class SfeTestInspectCreateService {
     // misc functions from controller
     setRetestReinspect(serials: any, setRetstReinspct: string, dataObj: SfeTestInspCreateSetup, currentOperationInfo: ShopFloorWorkOrderStep): Promise<boolean> {
         return new Promise<boolean>(resolve => {
-            let userData = this.angularDataService.getUser().getUserData();
+            let userData: any = this.angularDataService.getUser().getUserData();
             if (setRetstReinspct === 'T') {
                 let parms: SerialReworkRequestDTO = {
                     "serialNums":   serials,

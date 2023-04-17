@@ -8,7 +8,7 @@ export class SupplierCommAdminCommonController extends BaseComponentController {
     domain: SupplierCommAdminDomain;
 
     constructor(name: string, supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, supplierCommAdminDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, supplierCommAdminDomain, tipSharedService);
         this.domain = supplierCommAdminDomain;
         this.setAccess();
     }

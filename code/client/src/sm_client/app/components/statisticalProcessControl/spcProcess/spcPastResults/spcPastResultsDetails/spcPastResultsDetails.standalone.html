@@ -1,114 +1,213 @@
+  <!-- --ignore-html-conversion -->
 <div class="modal3" id="standalonewSpcPartResultsDetails" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px; width: 1200px; height: 600px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].SPC_PAST_RESULTS}}</h5>
+                <h5 class="modal-title text-center">{{vari[0].SPC_PAST_RESULTS}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row pull-right">
-                            <div class="col-sm-1 text-right" ng-if="vm.showWorkCenter">
-                                <label >{{vm.vari[0].WORK_CENTER}}</label>
+                            <div class="col-sm-1 text-right" *ngIf="showWorkCenter">
+                                <label >{{vari[0].WORK_CENTER}}</label>
                             </div>
-                            <div class="col-sm-3" ng-if="vm.showWorkCenter" >
-                                <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off">
+                            <div class="col-sm-3" *ngIf="showWorkCenter" >
+                                <input type="text" class="form-control"  [(ngModel)]="domain.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off">
                             </div>
-                            <div  ng-class="{'text-right col-sm-1 ': vm.showWorkCenter, 'text-right col-sm-3': !vm.showWorkCenter}">
-                                <label>{{vm.vari[0].CRITERIA_CODE}}</label>
+                            <div  [ngClass]="{'text-right col-sm-1 ': showWorkCenter, 'text-right col-sm-3': !showWorkCenter}">
+                                <label>{{vari[0].CRITERIA_CODE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
+                                <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
                             </div>
-                            <div  ng-class="{'col-sm-4': vm.showWorkCenter, 'col-sm-6': !vm.showWorkCenter}">
-                                <button class="btn" title="Beginning" ng-disabled="!vm.allowFirstRecord()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                                <button class="btn" title="Back" ng-disabled="!vm.allowPrevRecord()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                                <button class="btn" title="Forward" ng-disabled="!vm.allowNextRecord()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                                <button class="btn" title="End" ng-disabled="!vm.allowLastRecord()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                                <button type="button" class="btn btn-default" id="standaloneClose" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                            <div  [ngClass]="{'col-sm-4': showWorkCenter, 'col-sm-6': !showWorkCenter}">
+                                <button class="btn" title="Beginning" [disabled]="!allowFirstRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                                <button class="btn" title="Back" [disabled]="!allowPrevRecord()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                <button class="btn" title="Forward" [disabled]="!allowNextRecord()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                                <button class="btn" title="End" [disabled]="!allowLastRecord()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                                <button type="button" class="btn btn-default" id="standaloneClose" data-dismiss="modal">{{vari[0].OK}}</button>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-6" ng-show="!vm.xbarChartIsExpanded && !vm.histogramChartIsExpanded && !vm.rangeChartIsExpanded && !vm.runChartIsExpanded">
-                        <div id="xbarChart"></div>
+                    <div class="col-sm-6" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
+                        <dx-chart #xbarChart
+                        [dataSource]="xbarData" id="xbarChart"
+                        [commonSeriesSettings]="commonSeriesSettingsXbarData" 
+                        [legend]="legendXbarData" 
+                        [series]="seriesXbarData"
+                        [argumentAxis]="argumentAxisXbarData"
+                        [valueAxis]="valueAxisXbarData"
+                        (onPointClick)="onPointClickXbarData($event)"
+                        [customizePoint]="customizePointXbarData"
+                        [adaptiveLayout]="adaptiveLayoutXbarData"
+                        [zoomAndPan]="zoomAndPanXbar">
+                        <dxo-title
+                        text="{{vari[0].XBAR_CHART}}">
+                        </dxo-title>
+                        </dx-chart>
                         <div class="pull-right">
                             <div class="row">
-                                <button type="button" class="btn btn-default" id="xbarSigmaZones" ng-click="vm.toggleXbarSigmaZones()">{{vm.showingXbarSigmaZones
-                                    ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
-                                <button type="button" class="btn btn-default" id="xbarChartExpand" ng-click="vm.toggleXbarChartExpand()"><i
+                                <button type="button" class="btn btn-default" id="xbarSigmaZones" (click)="toggleXbarSigmaZones()">{{showingXbarSigmaZones
+                                    ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                                <button type="button" class="btn btn-default" id="xbarChartExpand" (click)="toggleXbarChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-6" ng-show="!vm.xbarChartIsExpanded && !vm.histogramChartIsExpanded && !vm.rangeChartIsExpanded && !vm.runChartIsExpanded">
-                        <div id="histogramChart"></div>
+                    <div class="col-sm-6" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
+                        <dx-chart #histogramChart id="histogramChart"
+                        [dataSource]="histogramBins" 
+                        [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
+                        [legend]="legendHistogramBins" 
+                        [series]="seriesHistogramBins"
+                        [argumentAxis]="argumentAxisHistogramBins"
+                        [valueAxis]="valueAxisHistogramBins"
+                        [adaptiveLayout]="adaptiveLayoutHistogramBins"
+                        >
+                        <dxo-title
+                        text="{{vari[0].HISTOGRAM_CHART}}">
+                        </dxo-title>
+                        </dx-chart>
                         <div class="pull-right">
                             <div class="row">
-                                <label>{{vm.vari[0].CP}}</label>: {{vm.cpk}} <label>{{vm.vari[0].CPK}}</label>: {{vm.cp}} <button type="button" class="btn btn-default" id="histogramChartExpand" ng-click="vm.toggleHistogramChartExpand()"><i
+                                <label>{{vari[0].CP}}</label>: {{cpk}} <label>{{vari[0].CPK}}</label>: {{cp}} <button type="button" class="btn btn-default" id="histogramChartExpand" (click)="toggleHistogramChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-12" ng-show="vm.xbarChartIsExpanded">
-                        <div id="xbarChartExpanded"></div>
+                    <div class="col-sm-12" [hidden]="!xbarChartIsExpanded">
+                        <dx-chart #xbarChartExpanded [dataSource]="xbarData" id="xbarChartExpanded"
+                        [commonSeriesSettings]="commonSeriesSettingsXbarData" 
+                        [legend]="legendXbarData" 
+                        [series]="seriesXbarData"
+                        [argumentAxis]="argumentAxisXbarData"
+                        [valueAxis]="valueAxisXbarData"
+                        (onPointClick)="onPointClickXbarData($event)"
+                        [customizePoint]="customizePointXbarData"
+                        [adaptiveLayout]="adaptiveLayoutXbarDataExtended"
+                        [zoomAndPan]="zoomAndPanXbar"></dx-chart>
                         <div class="pull-right">
                             <div class="row">
-                                <button type="button" class="btn btn-default" id="xbarSigmaZonesExpanded" ng-click="vm.toggleXbarSigmaZones()">{{vm.showingXbarSigmaZones
-                                    ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
-                                <button type="button" class="btn btn-primary" id="xbarChartShrink" ng-click="vm.toggleXbarChartExpand()"><i
+                                <button type="button" class="btn btn-default" id="xbarSigmaZonesExpanded" (click)="toggleXbarSigmaZones()">{{showingXbarSigmaZones
+                                    ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                                <button type="button" class="btn btn-primary" id="xbarChartShrink" (click)="toggleXbarChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-12" ng-show="vm.histogramChartIsExpanded">
-                        <div id="histogramChartExpanded"></div>
+                    <div class="col-sm-12" [hidden]="!histogramChartIsExpanded">
+                        <dx-chart #histogramChartExpanded id="histogramChartExpanded"
+                            [dataSource]="histogramBins" 
+                            [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
+                            [legend]="legendHistogramBins" 
+                            [series]="seriesHistogramBins"
+                            [argumentAxis]="argumentAxisHistogramBins"
+                            [valueAxis]="valueAxisHistogramBins"
+                            [adaptiveLayout]="adaptiveLayoutHistogramBinsExpanded">
+                            <dxo-title
+                            text="{{vari[0].HISTOGRAM_CHART}}">
+                            </dxo-title>
+                        </dx-chart>
                         <div class="pull-right">
                             <div class="row">
-                                <label>{{vm.vari[0].CP}}</label>: {{vm.cpk}} <label>{{vm.vari[0].CPK}}</label>: {{vm.cp}} <button type="button" class="btn btn-primary" id="histogramChartShrink" ng-click="vm.toggleHistogramChartExpand()"><i
+                                <label>{{vari[0].CP}}</label>: {{cpk}} <label>{{vari[0].CPK}}</label>: {{cp}} <button type="button" class="btn btn-primary" id="histogramChartShrink" (click)="toggleHistogramChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-12" ng-show="vm.rangeChartIsExpanded">
-                        <div id="rangeChartExpanded"></div>
+                    <div class="col-sm-12" [hidden]="!rangeChartIsExpanded">
+                        <dx-chart #rangeChartExpanded id="rangeChartExpanded"
+                        [dataSource]="rangeData" 
+                        [commonSeriesSettings]="commonSeriesSettingsRangeData" 
+                        [legend]="legendRangeData" 
+                        [series]="seriesRangeData"
+                        [argumentAxis]="argumentAxisRangeData"
+                        [valueAxis]="valueAxisRangeData"
+                        (onPointClick)="onPointClickRangeData($event)"
+                        [customizePoint]="customizePointRangeData" [adaptiveLayout]="adaptiveLayoutRangeDataExpanded"
+                        [zoomAndPan]="zoomAndPanRangeChart">
+                        <dxo-title
+                        text="{{vari[0].RANGE_CHART}}">
+                        </dxo-title>
+                        </dx-chart>
                         <div class="pull-right">
                             <div class="row">
-                                <button type="button" class="btn btn-default" id="rangeSigmaZonesExpanded" ng-click="vm.toggleRangeSigmaZones()">{{vm.showingRangeSigmaZones
-                                    ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
-                                <button type="button" class="btn btn-primary" id="rangeChartShrink" ng-click="vm.toggleRangeChartExpand()"><i
+                                <button type="button" class="btn btn-default" id="rangeSigmaZonesExpanded" (click)="toggleRangeSigmaZones()">{{showingRangeSigmaZones
+                                    ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                                <button type="button" class="btn btn-primary" id="rangeChartShrink" (click)="toggleRangeChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-12" ng-show="vm.runChartIsExpanded">
-                        <div id="runChartExpanded"></div>
+                    <div class="col-sm-12" [hidden]="!runChartIsExpanded">
+                        <dx-chart #runChartExpanded id="runChartExpanded"
+                        [dataSource]="runData" 
+                        [commonSeriesSettings]="commonSeriesSettingsRunData" 
+                        [legend]="legendRunData" 
+                        [series]="seriesRunData"
+                        [argumentAxis]="argumentAxisRunData"
+                        [valueAxis]="valueAxisRunData"
+                        (onPointClick)="onPointClickRunData($event)"
+                        [customizePoint]="customizePointRunData" [adaptiveLayout]="adaptiveLayoutRunDataExpanded"
+                        [zoomAndPan]="zoomAndPanRunChart">
+                            <dxo-title
+                            text="{{vari[0].RUN_CHART}}">
+                            </dxo-title>
+                         </dx-chart>
                         <div class="pull-right">
                             <div class="row">
-                                <button type="button" class="btn btn-primary" id="runChartShrink" ng-click="vm.toggleRunChartExpand()"><i
+                                <button type="button" class="btn btn-primary" id="runChartShrink" (click)="toggleRunChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="row" ng-show="!vm.xbarChartIsExpanded && !vm.histogramChartIsExpanded && !vm.rangeChartIsExpanded && !vm.runChartIsExpanded">
+                <div class="row" [hidden]="xbarChartIsExpanded || histogramChartIsExpanded || rangeChartIsExpanded || runChartIsExpanded">
                     <div class="col-sm-6">
-                        <div id="rangeChart"></div>
+                        <dx-chart #rangeChart id="rangeChart"
+                        [dataSource]="rangeData" 
+                        [commonSeriesSettings]="commonSeriesSettingsRangeData" 
+                        [legend]="legendRangeData" 
+                        [series]="seriesRangeData"
+                        [argumentAxis]="argumentAxisRangeData"
+                        [valueAxis]="valueAxisRangeData"
+                        (onPointClick)="onPointClickRangeData($event)"
+                        [customizePoint]="customizePointRangeData" [adaptiveLayout]="adaptiveLayoutRangeData"
+                        [zoomAndPan]="zoomAndPanRangeChart">
+                        <dxo-title
+                        text="{{vari[0].RANGE_CHART}}">
+                        </dxo-title>
+                        </dx-chart>
                         <div class="pull-right">
                             <div class="row">
-                                <button type="button" class="btn btn-default" id="rangeSigmaZones" ng-click="vm.toggleRangeSigmaZones()">{{vm.showingRangeSigmaZones
-                                    ? vm.vari[0].HIDE_SIGMA_ZONES : vm.vari[0].SHOW_SIGMA_ZONES}}</button>
-                                <button type="button" class="btn btn-default" id="rangeChartExpand" ng-click="vm.toggleRangeChartExpand()"><i
+                                <button type="button" class="btn btn-default" id="rangeSigmaZones" (click)="toggleRangeSigmaZones()">{{showingRangeSigmaZones
+                                    ? vari[0].HIDE_SIGMA_ZONES : vari[0].SHOW_SIGMA_ZONES}}</button>
+                                <button type="button" class="btn btn-default" id="rangeChartExpand" (click)="toggleRangeChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-6">
-                        <div id="runChart"></div>
+                        <dx-chart #runChart id="runChart"
+                            [dataSource]="runData" 
+                            [commonSeriesSettings]="commonSeriesSettingsRunData" 
+                            [legend]="legendRunData" 
+                            [series]="seriesRunData"
+                            [argumentAxis]="argumentAxisRunData"
+                            [valueAxis]="valueAxisRunData"
+                            (onPointClick)="onPointClickRunData($event)"
+                            [customizePoint]="customizePointRunData" [adaptiveLayout]="adaptiveLayoutRunData"
+                            [zoomAndPan]="zoomAndPanRunChart">
+                        <dxo-title
+                        text="{{vari[0].RUN_CHART}}">
+                        </dxo-title>
+                        </dx-chart>
                         <div class="pull-right">
                             <div class="row">
-                                <button type="button" class="btn btn-default" id="runChartExpand" ng-click="vm.toggleRunChartExpand()"><i
+                                <button type="button" class="btn btn-default" id="runChartExpand" (click)="toggleRunChartExpand()"><i
                                         class="glyphicon glyphicon-fullscreen"></i></button>
                             </div>
                         </div>
@@ -126,48 +225,48 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedPointData.workOrder ? vm.selectedPointData.workOrder : ''}}
+                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedPointData.workOrder ? selectedPointData.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedPointData.operationCode ? vm.selectedPointData.operationCode : ''}}
+                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedPointData.operationCode ? selectedPointData.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedPointData.partNumber ? vm.selectedPointData.partNumber : ''}}
+                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedPointData.partNumber ? selectedPointData.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].MACHINE}}</label>: {{vm.selectedPointData.machine ? vm.selectedPointData.machine : ''}}
+                        <label>{{vari[0].MACHINE}}</label>: {{selectedPointData.machine ? selectedPointData.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].SESSION_NUMBER}}</label>: {{vm.selectedPointData.sessionSn ? vm.selectedPointData.sessionSn : ''}}
+                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedPointData.sessionSn ? selectedPointData.sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].REVISION}}</label>: {{vm.selectedPointData.sessionDate ? vm.selectedPointData.sessionDate : ''}}
+                        <label>{{vari[0].REVISION}}</label>: {{selectedPointData.sessionDate ? selectedPointData.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].EMPLOYEE}}</label>: {{vm.selectedPointData.employee ? vm.selectedPointData.employee : ''}}
+                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedPointData.employee ? selectedPointData.employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].MEASURE}}</label>: {{vm.selectedPointData.measure ? vm.selectedPointData.measure : ''}}
+                        <label>{{vari[0].MEASURE}}</label>: {{selectedPointData.measure ? selectedPointData.measure : ''}}
                     </div>
                 </div>
             </div>
@@ -182,53 +281,53 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : ''}}
+                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData.workOrder ? selectedSubgroupData.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : ''}}
+                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData.operationCode ? selectedSubgroupData.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : ''}}
+                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData.partNumber ? selectedSubgroupData.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : ''}}
+                        <label>{{vari[0].MACHINE}}</label>: {{selectedSubgroupData.machine ? selectedSubgroupData.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].SESSION_NUMBER}}</label>: {{vm.selectedSubgroupData.sessionSn ? vm.selectedSubgroupData.sessionSn : ''}}
+                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData.sessionSn ? selectedSubgroupData.sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : ''}}
+                        <label>{{vari[0].REVISION}}</label>: {{selectedSubgroupData.sessionDate ? selectedSubgroupData.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].EMPLOYEE}}</label>: {{vm.selectedSubgroupData.employee ? vm.selectedSubgroupData.employee : ''}}
+                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData.employee ? selectedSubgroupData.employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].XBAR}}</label>: {{vm.selectedSubgroupData.xbar ? vm.selectedSubgroupData.xbar : ''}}
+                        <label>{{vari[0].XBAR}}</label>: {{selectedSubgroupData.xbar ? selectedSubgroupData.xbar : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].XBARBAR}}</label>: {{vm.selectedSubgroupData.xbarBar ? vm.selectedSubgroupData.xbarBar : ''}}
+                        <label>{{vari[0].XBARBAR}}</label>: {{selectedSubgroupData.xbarBar ? selectedSubgroupData.xbarBar : ''}}
                     </div>
                 </div>
             </div>
@@ -243,53 +342,53 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].OK}}</button>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].WORK_ORDER}}</label>: {{vm.selectedSubgroupData.workOrder ? vm.selectedSubgroupData.workOrder : ''}}
+                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData.workOrder ? selectedSubgroupData.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].OPERATION_CODE}}</label>: {{vm.selectedSubgroupData.operationCode ? vm.selectedSubgroupData.operationCode : ''}}
+                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData.operationCode ? selectedSubgroupData.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].PART_NUMBER}}</label>: {{vm.selectedSubgroupData.partNumber ? vm.selectedSubgroupData.partNumber : ''}}
+                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData.partNumber ? selectedSubgroupData.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].MACHINE}}</label>: {{vm.selectedSubgroupData.machine ? vm.selectedSubgroupData.machine : ''}}
+                        <label>{{vari[0].MACHINE}}</label>: {{selectedSubgroupData.machine ? selectedSubgroupData.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].SESSION_NUMBER}}</label>: {{vm.selectedSubgroupData.sessionSn ? vm.selectedSubgroupData.sessionSn : ''}}
+                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData.sessionSn ? selectedSubgroupData.sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].REVISION}}</label>: {{vm.selectedSubgroupData.sessionDate ? vm.selectedSubgroupData.sessionDate : ''}}
+                        <label>{{vari[0].REVISION}}</label>: {{selectedSubgroupData.sessionDate ? selectedSubgroupData.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].EMPLOYEE}}</label>: {{vm.selectedSubgroupData.employee ? vm.selectedSubgroupData.employee : ''}}
+                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData.employee ? selectedSubgroupData.employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].RANGE}}</label>: {{vm.selectedSubgroupData.range ? vm.selectedSubgroupData.range : ''}}
+                        <label>{{vari[0].RANGE}}</label>: {{selectedSubgroupData.range ? selectedSubgroupData.range : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].RBAR}}</label>: {{vm.selectedSubgroupData.rbar ? vm.selectedSubgroupData.rbar : ''}}
+                        <label>{{vari[0].RBAR}}</label>: {{selectedSubgroupData.rbar ? selectedSubgroupData.rbar : ''}}
                     </div>
                 </div>
             </div>
