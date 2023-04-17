@@ -317,7 +317,6 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 e.cancel = true;
             } else {
                 e.component.selectRows([this.selectedRelation], false);
-                e.cancel = true;
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {

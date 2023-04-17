@@ -19,6 +19,7 @@ import { ExtendedDmData } from "./dmProcessCommon.controller";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 
 export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM";
 
@@ -60,6 +61,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     recordLockStatusMessage: string;
     startMs: number;
     qfQuery: QueryBuilderQueryType;
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -88,6 +90,7 @@ export class DmProcessDomain extends EventQueueService<DmDomainEvents,any> imple
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     relationDataEdited: boolean;
+    loginIdResolveFunc: Function;
     
     constructor() {
         super();
