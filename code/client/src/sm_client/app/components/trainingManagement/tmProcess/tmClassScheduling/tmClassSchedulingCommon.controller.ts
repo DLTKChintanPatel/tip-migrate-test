@@ -60,7 +60,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
 
     getInstructorsDeptNum(): void {
         this.domain.deptNumList = [];
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit) {
             let params: PersonnelToDeptNumRequestDTO = {
                 "personnelId":  this.domain.currentSelectedRecord.instructorId,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit,
