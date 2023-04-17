@@ -116,6 +116,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         if (selectedRows != null) {
             this.domain.outToSupplierInfo.supplier = selectedRows[0].supplierNumber;
             this.domain.supplierName = selectedRows[0].vName;
+            this.updateSiteCode();
         }
         hideModal('#supplierQuery');
     }
