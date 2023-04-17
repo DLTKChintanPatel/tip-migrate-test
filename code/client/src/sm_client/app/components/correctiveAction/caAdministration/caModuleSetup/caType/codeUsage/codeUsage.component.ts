@@ -3,7 +3,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import $log from 'hlog';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
@@ -32,7 +32,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	caTypeCodeUsageService: CaTypeCodeUsageService;
 	caTypeService: CaTypeService;
 	domain: CaTypeDomain;
-	dataService: DataService;
+	angularDataService: AngularDataService;
 	uiRouter: UIRouter;
 	standardTextGridContainer: string;
 	standardTextGenericName: string;
@@ -58,7 +58,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
 		super("codeUsage", caTypeService, caTypeDomain, uiRouter, tipSharedService);
 		this.caTypeCodeUsageService = caTypeCodeUsageService;
-		this.dataService = tipSharedService.dataService;
+		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;
 		this.caStdLineStandardTextRecordNumber = 0;
 		this.loadProcessCodeDescription();
@@ -74,7 +74,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	ngOnInit(): void {
 		super.onInit();
 		this.standardTextGridContainer = 'standardTextGridContainer';
-		this.userData = this.dataService.getUser().getUserData();
+		this.userData = this.angularDataService.getUser().getUserData();
 		this.subscribeToEventQueueService(this.domain, "CA_TYPE_RECORD_CHANGED", () => {
 			this.loadProcessCodeDescription();
 		});

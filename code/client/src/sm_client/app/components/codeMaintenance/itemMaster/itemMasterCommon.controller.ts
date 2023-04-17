@@ -15,7 +15,7 @@ export class ItemMasterCommonController extends BaseComponentController {
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
 
     constructor(name: string, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, itemMasterDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, itemMasterDomain, tipSharedService);
         this.domain = itemMasterDomain;
         this.setAccess();
     }
@@ -50,7 +50,7 @@ export class ItemMasterCommonController extends BaseComponentController {
     }
 
     showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     setRecord(record): void {

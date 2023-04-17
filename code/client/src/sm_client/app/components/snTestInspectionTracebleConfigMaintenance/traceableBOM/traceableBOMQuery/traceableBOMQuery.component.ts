@@ -76,13 +76,13 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
 
     performQuery() {
         if (this.domain.query.ulWorkOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.domain.query.ulWorkOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.query.ulWorkOrder);
         }
         if (this.domain.query.ulPartNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.query.ulPartNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.query.ulPartNumber);
         }
         if (this.domain.query.llPartNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.query.llPartNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.query.llPartNumber);
         }
         let params: TcBOMUpperQueryRequestDTO = {
             ...this.domain.query,

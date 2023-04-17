@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { ProductGroupCommonController } from './productGroupCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import  { ProductGroupService } from './productGroup.service'
@@ -20,27 +20,27 @@ import lodash from "lodash"
 export class ProductGroup extends ProductGroupCommonController implements OnInit, OnDestroy {
     
     domain: ProductGroupDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     userData: any;
     productGroupService: ProductGroupService;
    
-    constructor(productGroupService: ProductGroupService, dataService: DataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('productGroup', dataService, uiRouter, productGroupDomain, tipSharedService);
+    constructor(productGroupService: ProductGroupService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('productGroup', angularDataService, uiRouter, productGroupDomain, tipSharedService);
         this.domain = productGroupDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.productGroupService = productGroupService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         super.activate();
         super.setAccess();
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
 
       

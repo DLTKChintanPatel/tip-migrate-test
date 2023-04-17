@@ -21,7 +21,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 import { MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
@@ -35,7 +35,7 @@ import { CheckOutTransactionCommonController } from './checkOutTransactionCommon
     templateUrl: './checkOutTransaction.html',
 })
 export class CheckOutTransactionComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     checkOutDataResponse: GtTransactionOutResponseDTO;
     warningToolFailedMsg: string;
     newcalDueDate: string;
@@ -356,16 +356,16 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
         if (this.isScreenDataValid()) {
             if (this.domain.screenName == "OutByEmployee" &&  this.domain.outByEmployeeInfo.workOrder) {
-                this.dataService.addMRUEntry( "workOrderMRU", this.domain.outByEmployeeInfo.workOrder);
+                this.angularDataService.addMRUEntry( "workOrderMRU", this.domain.outByEmployeeInfo.workOrder);
             }
             if (this.domain.screenName == "OutByEmployee" &&  this.domain.outByEmployeeInfo.workCenter) {
-                this.dataService.addMRUEntry( "workCenterMRU", this.domain.outByEmployeeInfo.workCenter);
+                this.angularDataService.addMRUEntry( "workCenterMRU", this.domain.outByEmployeeInfo.workCenter);
             }
             if (this.domain.screenName == "OutToSupplier" &&  this.domain.outToSupplierInfo.supplier) {
-                this.dataService.addMRUEntry( "supplierMRU", this.domain.outToSupplierInfo.supplier);
+                this.angularDataService.addMRUEntry( "supplierMRU", this.domain.outToSupplierInfo.supplier);
             }
             if (this.domain.screenName == "OutToCustomer" &&  this.domain.outToCustomerInfo.customer) {
-                this.dataService.addMRUEntry( "customerNumberMRU", this.domain.outToCustomerInfo.customer);
+                this.angularDataService.addMRUEntry( "customerNumberMRU", this.domain.outToCustomerInfo.customer);
             }
             let params: SaveGtTransactionOutRequestDTO = {
                 "transactionToolList":     this.domain.selectedRows.map(row => row.toolNum),

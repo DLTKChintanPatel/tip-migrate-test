@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { ChVoidComplaintListService } from './chVoidComplaintList.service';
 import {ChVoidComplaintDomain, ChVoidComplaintDomainEventTypes} from '../chVoidComplaint.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { ChVoidComplaintResponseDTO } from 'src/sm_client/app/common/dataservice
 export class ChVoidComplaintList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chVoidComplaintListService: ChVoidComplaintListService;
     domain: ChVoidComplaintDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ChVoidComplaintResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(chVoidComplaintListService: ChVoidComplaintListService, dataService: DataService,
+    constructor(chVoidComplaintListService: ChVoidComplaintListService, angularDataService: AngularDataService,
         chVoidComplaintDomain: ChVoidComplaintDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chVoidComplaintList", dataService, uiRouter, chVoidComplaintDomain, tipSharedService);
+        super("chVoidComplaintList", angularDataService, uiRouter, chVoidComplaintDomain, tipSharedService);
 
         this.chVoidComplaintListService = chVoidComplaintListService;
 
@@ -39,9 +39,9 @@ export class ChVoidComplaintList extends BaseComponentController implements OnIn
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_VOID_COMPLAINT_GRID_GENERIC_NAME;
 
         this.domain = chVoidComplaintDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class ChVoidComplaintList extends BaseComponentController implements OnIn
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ChVoidComplaintResponseDTO, ChVoidComplaintDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ChVoidComplaintResponseDTO, ChVoidComplaintDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.chVoidComplaintListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

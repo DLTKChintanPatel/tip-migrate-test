@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { ChLetterTypeCommonController } from "../chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "../chLetterType.domain";
@@ -15,21 +15,21 @@ import { ChLetterTypeGeneralService } from "./chLetterTypeGeneral.service";
 
 export class ChLetterTypeGeneral extends ChLetterTypeCommonController implements OnInit, OnDestroy{
     chLetterTypeGeneralService: ChLetterTypeGeneralService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
 
-    constructor(chLetterTypeGeneralService: ChLetterTypeGeneralService, dataService: DataService, chLetterTypeDomain: ChLetterTypeDomain,
+    constructor(chLetterTypeGeneralService: ChLetterTypeGeneralService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chLetterTypeGeneral", dataService, uiRouter, chLetterTypeDomain, tipSharedService);
+        super("chLetterTypeGeneral", angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
         this.chLetterTypeGeneralService = chLetterTypeGeneralService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

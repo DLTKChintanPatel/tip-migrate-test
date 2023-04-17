@@ -6,11 +6,10 @@ import { PartGroupToCommonListService } from './partGroupToCommonList.service';
 import {PartGroupToCommonRelationDomain, PartGroupToCommonRelDomainEventTypes} from '../partGroupToCommonRelation.domain';
 import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "./../../common/enums-angular";
-import DataService from "./../../../common/dataservice/dataService";
+import { AngularDataService } from "./../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "./../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "./../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "./../../tipBasicComponents/grid/gridHelper.util";
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import {TipGridDataSource} from "./../../tipBasicComponents/grid/gridDataSource.util";
 
@@ -32,7 +31,7 @@ export class PartGroupToCommonList extends BaseComponentController implements On
    
     partGroupToCommonListService : PartGroupToCommonListService;
     domain : PartGroupToCommonRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GPartGroup> = {};
@@ -47,18 +46,18 @@ export class PartGroupToCommonList extends BaseComponentController implements On
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     partGroupToCommonListGridHelper : GridHelper;
-    constructor ( partGroupToCommonListService: PartGroupToCommonListService, dataService: DataService,
+    constructor ( partGroupToCommonListService: PartGroupToCommonListService, angularDataService: AngularDataService,
         partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
         
-        super('partGroupToCommonList', dataService, uiRouter, partGroupToCommonRelationDomain, tipSharedService);
+        super('partGroupToCommonList', angularDataService, uiRouter, partGroupToCommonRelationDomain, tipSharedService);
 
         this.partGroupToCommonListService = partGroupToCommonListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = partGroupToCommonRelationDomain;
        // this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
        // this.queryButton = false;
        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_PART_GROUP_TO_COMMON_LIST_GRID_CONTAINER;
        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_PART_GROUP_TO_COMMON_LIST_GENERIC_NAME;
@@ -75,7 +74,7 @@ export class PartGroupToCommonList extends BaseComponentController implements On
 
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GPartGroup, PartGroupToCommonRelDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GPartGroup, PartGroupToCommonRelDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.partGroupToCommonListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

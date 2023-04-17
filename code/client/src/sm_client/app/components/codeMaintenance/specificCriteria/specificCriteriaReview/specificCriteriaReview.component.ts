@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { SpecificCriteriaReviewService } from './specificCriteriaReview.service';
 import { SpecificCriteriaDomain } from '../specificCriteria.domain';
@@ -18,7 +18,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
     templateUrl: './specificCriteriaReview.html'
 })
 export class SpecificCriteriaReview extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SpecificCriteriaDomain;
     specificCriteriaReviewService: SpecificCriteriaReviewService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -34,7 +34,7 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
         this.specificCriteriaReviewService = specificCriteriaReviewService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = specificCriteriaDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.critRecord = {};
     }
 

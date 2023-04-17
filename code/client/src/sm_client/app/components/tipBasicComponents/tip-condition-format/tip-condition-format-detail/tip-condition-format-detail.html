@@ -47,7 +47,7 @@
             <div class="col-sm-12"><h4>{{ lang["EMAIL_RECIPIENTS"] }}</h4></div>
         </div>
         <div class="row">
-            <tip-grid-angular
+            <tip-grid
                 #conditionFormatEmailGrid
                 [gridContainer]="conditionFormatEmailGridContainer"
                 [stateGenericName]="conditionFormatEmailGridGenericName"
@@ -55,7 +55,7 @@
                 [gridConfig]="conditionFormatEmailGridConfig"
                 [lang]="lang"
                 [results]="emailRecipientList"
-            ></tip-grid-angular>
+            ></tip-grid>
         </div>
     </div>
     <div class="col-sm-12" [hidden]="showMessage">

@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RskEscalationFormViewService } from './rskEscalationFormView.service';
 import { RskEscalationDomain } from '../rskEscalation.domain';
@@ -23,7 +23,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 })
 export class RskEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     rskEscalationFormViewService: RskEscalationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RskEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -35,14 +35,14 @@ export class RskEscalationFormView extends BaseComponentController implements On
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
-    constructor(rskEscalationFormViewService: RskEscalationFormViewService, dataService: DataService,
+    constructor(rskEscalationFormViewService: RskEscalationFormViewService, angularDataService: AngularDataService,
         rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("rskEscalationFormView", dataService, uiRouter, rskEscalationDomain, tipSharedService);
+        super("rskEscalationFormView", angularDataService, uiRouter, rskEscalationDomain, tipSharedService);
 
         this.rskEscalationFormViewService = rskEscalationFormViewService;
         this.domain = rskEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

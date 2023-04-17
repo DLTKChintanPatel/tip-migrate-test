@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/angular";
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from "../../../baseComponent.controller";
 
@@ -14,8 +14,8 @@ export class SnNotificationTemplate extends BaseComponentController implements O
     viewOnly: boolean;
     moduleType: string;
 
-    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('snNotificationScreen', dataService, uiRouter, null, tipSharedService );
+    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('snNotificationScreen', angularDataService, uiRouter, null, tipSharedService );
     }
 
     ngOnInit(): void {

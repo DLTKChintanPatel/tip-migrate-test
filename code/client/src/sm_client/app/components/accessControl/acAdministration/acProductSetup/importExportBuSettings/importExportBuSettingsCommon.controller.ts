@@ -7,7 +7,7 @@ export class ImportExportbuSettingsCommonController extends BaseComponentControl
     
     constructor(name: string, public importExportBuSettingsService: ImportExportBuSettingsService,
         public domain: ImportExportBuSettingsDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     onInit(): void {

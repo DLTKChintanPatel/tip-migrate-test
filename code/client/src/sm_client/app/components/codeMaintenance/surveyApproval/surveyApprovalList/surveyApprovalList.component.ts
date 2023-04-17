@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SurveyApprovalListService } from './surveyApprovalList.service';
 import {SurveyApprovalDomain, SurveyApprovalDomainEventTypes} from '../surveyApproval.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { GAppClass } from 'src/sm_client/app/common/dataservice/domain/GAppClass
 export class SurveyApprovalList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     surveyApprovalListService: SurveyApprovalListService;
     domain: SurveyApprovalDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GAppClass> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(surveyApprovalListService: SurveyApprovalListService, dataService: DataService,
+    constructor(surveyApprovalListService: SurveyApprovalListService, angularDataService: AngularDataService,
         surveyApprovalDomain: SurveyApprovalDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("surveyApprovalList", dataService, uiRouter, surveyApprovalDomain, tipSharedService);
+        super("surveyApprovalList", angularDataService, uiRouter, surveyApprovalDomain, tipSharedService);
 
         this.surveyApprovalListService = surveyApprovalListService;
 
@@ -38,9 +38,9 @@ export class SurveyApprovalList extends BaseComponentController implements OnIni
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SURVEY_APPROVAL_GRID_GENERIC_NAME;
 
         this.domain = surveyApprovalDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class SurveyApprovalList extends BaseComponentController implements OnIni
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GAppClass, SurveyApprovalDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GAppClass, SurveyApprovalDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.surveyApprovalListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

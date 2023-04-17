@@ -4,7 +4,7 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 import {UIRouter} from '@uirouter/angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -22,8 +22,8 @@ export class NcReportsCommonController extends BaseComponentController {
     domain: NcReportsDomain;
     supplierRestricted: any;
 
-    constructor(name: string,ncReportsService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, ncReportsDomain: NcReportsDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, null, tipSharedService);
+    constructor(name: string,ncReportsService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, ncReportsDomain: NcReportsDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, null, tipSharedService);
         this.ncReportsService = ncReportsService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.supplierRestrictionObj = this.getSupplierRestrictionInformation();

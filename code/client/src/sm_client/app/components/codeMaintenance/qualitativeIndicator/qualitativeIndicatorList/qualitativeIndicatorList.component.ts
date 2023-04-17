@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { QualitativeIndicatorListService } from './qualitativeIndicatorList.service';
 import {QualitativeIndicatorDomain, QualitativeIndicatorDomainEventTypes} from '../qualitativeIndicator.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { SrQICCodes } from 'src/sm_client/app/common/dataservice/domain/SrQICCod
 export class QualitativeIndicatorList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     qualitativeIndicatorListService: QualitativeIndicatorListService;
     domain: QualitativeIndicatorDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SrQICCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(qualitativeIndicatorListService: QualitativeIndicatorListService, dataService: DataService,
+    constructor(qualitativeIndicatorListService: QualitativeIndicatorListService, angularDataService: AngularDataService,
         qualitativeIndicatorDomain: QualitativeIndicatorDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("qualitativeIndicatorList", dataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
+        super("qualitativeIndicatorList", angularDataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
 
         this.qualitativeIndicatorListService = qualitativeIndicatorListService;
 
@@ -38,9 +38,9 @@ export class QualitativeIndicatorList extends BaseComponentController implements
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.QUALITATIVE_INDICATOR_GRID_GENERIC_NAME;
 
         this.domain = qualitativeIndicatorDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class QualitativeIndicatorList extends BaseComponentController implements
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrQICCodes, QualitativeIndicatorDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrQICCodes, QualitativeIndicatorDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.qualitativeIndicatorListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

@@ -69,7 +69,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].YOU_HAVE_EDITED_A_HOST_INTEGRATION_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].YOU_HAVE_EDITED_A_HOST_INTEGRATION_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         let promises = [];
@@ -162,7 +162,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         this.maintainenceService.getAgentMaintenanceGridColumns(params).subscribe(data => {
             let message = data.message;
             if (message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.columns && data.columns.length > 0) {
                     let agentClasses = data.columns;
@@ -260,7 +260,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 if (index !== e.rowIndex) {
                     e.component.selectRowsByIndexes([index]);
                     let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
-                    this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
             } else {
@@ -871,7 +871,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         if (fromResend || fromPurge) {
             if (this.domain.recordEdited) {
                 let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
-                this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
         }
@@ -885,7 +885,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             let validationResult = this.getUpdatedRowsValidationResult(rowsToValidate);
             if (validationResult) {
                 let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%', validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
             if (fromResend || fromPurge) {
@@ -1062,7 +1062,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         this.maintainenceService.saveAgentMaintenanceGridData(params).subscribe(data => {
             let message = data.message;
             if (message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.refreshGrids();
                 this.domain.recordEdited = false;
@@ -1364,7 +1364,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         return firstValueFrom(this.maintainenceService.getAgentMaintenanceGridData(params)).then(data => {
             let message = data.message;
             if (message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return Promise.resolve({
                     "data":       [],
                     "totalCount": 0

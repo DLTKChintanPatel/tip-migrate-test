@@ -7,7 +7,7 @@ import { ProjectToProgramRelationDomain } from '../projectToProgramRelation.doma
 import $log from 'hlog';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
@@ -33,7 +33,7 @@ interface ProgramCodeToSave extends GProgramCode {
 })
 export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
     projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProjectToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -59,14 +59,14 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
 
     
-    constructor(projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService, dataService: DataService,
+    constructor(projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService, angularDataService: AngularDataService,
         projectToProgramRelationDomain: ProjectToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService, projectToProgramRelationService: ProjectToProgramRelationService) {
-        super("projectToProgramRelationProgramCode", projectToProgramRelationService, dataService, messageDialogBoxService, uiRouter, projectToProgramRelationDomain, tipSharedService);
+        super("projectToProgramRelationProgramCode", projectToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, projectToProgramRelationDomain, tipSharedService);
 
         this.projectToProgramRelationProgramCodeService = projectToProgramRelationProgramCodeService;
         this.domain = projectToProgramRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.projectToProgramRelGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_TO_PROGRAM_CODE_RELATION_GRID_CONTAINER;
         this.projectToProgramRelGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_TO_PROGRAM_CODE_RELATION_GRID_GENERIC_NAME;        
@@ -82,7 +82,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     }
 
     ngAfterViewInit() {
-        this.projectToProgramRelGridHelper = new GridHelper(this.dataService, this.projectToProgramRelGridContainer, 
+        this.projectToProgramRelGridHelper = new GridHelper(this.angularDataService, this.projectToProgramRelGridContainer, 
                 this.projectToProgramRelGridGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }

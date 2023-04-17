@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ManufacturerSiteListService } from './manufacturerSiteList.service';
 import {ManufacturerSiteDomain, ManufacturerSiteDomainEventTypes} from '../manufacturerSite.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 export class ManufacturerSiteList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     manufacturerSiteListService: ManufacturerSiteListService;
     domain: ManufacturerSiteDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ChManufacturerSite> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(manufacturerSiteListService: ManufacturerSiteListService, dataService: DataService,
+    constructor(manufacturerSiteListService: ManufacturerSiteListService, angularDataService: AngularDataService,
         manufacturerSiteDomain: ManufacturerSiteDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("manufacturerSiteList", dataService, uiRouter, manufacturerSiteDomain, tipSharedService);
+        super("manufacturerSiteList", angularDataService, uiRouter, manufacturerSiteDomain, tipSharedService);
 
         this.manufacturerSiteListService = manufacturerSiteListService;
 
@@ -38,9 +38,9 @@ export class ManufacturerSiteList extends BaseComponentController implements OnI
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MANUFACTURER_SITE_GRID_GENERIC_NAME;
 
         this.domain = manufacturerSiteDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class ManufacturerSiteList extends BaseComponentController implements OnI
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ChManufacturerSite, ManufacturerSiteDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ChManufacturerSite, ManufacturerSiteDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.manufacturerSiteListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

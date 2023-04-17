@@ -33,7 +33,7 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid-angular #dmAssociatedPartNumbersGrid 
+            <tip-grid #dmAssociatedPartNumbersGrid 
                 [gridContainer]="gridContainer" 
                 [gridConfig]="gridConfig"
                 [results]="gridData" 
@@ -44,7 +44,7 @@
                     {templateName: 'partNumberViewTemplate', template: partNumberViewTemplate},
                     {templateName: 'partNumberEditTemplate', template: partNumberEditTemplate},
                 ]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>

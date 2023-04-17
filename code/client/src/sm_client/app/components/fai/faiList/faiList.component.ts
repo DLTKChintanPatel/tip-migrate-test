@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import DataSource from 'devextreme/data/data_source';
@@ -33,8 +33,8 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
             public notificationService: NotificationService) {
         super('faiList', faiService, domain, tipSharedService, notificationService);
 
-        this.gridContainer = this.enums.FAI_LIST_GRID_CONTAINER;
-        this.faiListGridName = this.enums.FAI_LIST_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAI_LIST_GRID_CONTAINER;
+        this.faiListGridName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAI_LIST_GRID_GENERIC_NAME;
 
         this.domain.mapSource = new DataSource({
             "store":    this.domain.faiListData,
@@ -59,7 +59,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
 
     activate () {
         super.activate();
-        this.faiListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainer, this.faiListGridName, this.faiListGrid.getGridInstance());
+        this.faiListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.faiListGridName, this.faiListGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfig();
     }
 

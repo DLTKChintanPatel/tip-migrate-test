@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { frmtDateToDate } from '../../../utils/dateUtils';
 import { showModal } from '../../../utils/htmlComponentUtils';
@@ -19,17 +18,15 @@ import { AssetTransactionService } from './assetTransaction.service';
 })
 export class AssetTransactionComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AssetTransactionDomain;
-    dataService: DataService;
     angularDataService: AngularDataService;
     assetTransactionService: AssetTransactionService;
     uiRouter: UIRouter;
 
-    constructor(assetTransactionService: AssetTransactionService, dataService: DataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("assetTransaction", dataService, uiRouter, assetTransactionDomain,  tipSharedService);
+    constructor(assetTransactionService: AssetTransactionService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super("assetTransaction", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
         
         this.domain = assetTransactionDomain;
-        this.dataService = dataService;
-        this.angularDataService = angularDataService;
+           this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetTransactionService = assetTransactionService;
         this.vari = this.angularDataService.returnLanguage();
@@ -295,7 +292,7 @@ export class AssetTransactionComponent extends BaseComponentController implement
             d.resolve([]);
             return d.promise();
         
-       // return this.dataService.deleteAssetTransaction(params).then(result => result.data);
+       // return this.angularDataService.deleteAssetTransaction(params).then(result => result.data);
     }
 }
 

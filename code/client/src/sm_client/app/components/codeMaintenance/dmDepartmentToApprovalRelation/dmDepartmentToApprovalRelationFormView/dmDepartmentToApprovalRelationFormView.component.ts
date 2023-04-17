@@ -2,7 +2,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DmDepartmentToApprovalRelationFormViewService } from './dmDepartmentToApprovalRelationFormView.service';
 import { DmDepartmentToApprovalRelationDomain } from '../dmDepartmentToApprovalRelation.domain';
@@ -30,7 +30,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 })
 export class DmDepartmentToApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DmDepartmentToApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -53,11 +53,11 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     constructor(dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService, 
         dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmDepartmentToApprovalRelationFormView", tipSharedService.dataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
+        super("dmDepartmentToApprovalRelationFormView", tipSharedService.angularDataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
 
         this.dmDepartmentToApprovalRelationFormViewService = dmDepartmentToApprovalRelationFormViewService;
         this.domain = dmDepartmentToApprovalRelationDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
@@ -78,7 +78,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     }
 
     ngAfterViewInit() {
-        this.relationGridInfo.gridHelper = new GridHelper(this.dataService, this.relationGridInfo.gridContainer, this.relationGridInfo.gridGenericName, this.dataGrid.getGridInstance());
+        this.relationGridInfo.gridHelper = new GridHelper(this.angularDataService, this.relationGridInfo.gridContainer, this.relationGridInfo.gridGenericName, this.dataGrid.getGridInstance());
         this.relationGridInfo.gridConfig = this.getDmDeptToLoginRelGridConfig(this);
     }
 

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { ApqTypeCommentsService } from './apqTypeComments.service';
 import { ApqTypeService } from '../apqType.service';
 import { ApqTypeDomain } from '../apqType.domain';
@@ -11,7 +11,7 @@ import { UIRouter } from '@uirouter/angular';
 import ApqTypeCommonController from '../apqTypeCommonController';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../../../../../utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
 	selector: 'apq-type-comments',
@@ -21,16 +21,18 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
     apqTypeCommentsService: ApqTypeCommentsService;
     apqTypeService: ApqTypeService;
     domain: ApqTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     @ViewChild("apqTypeCommentsEditor") apqTypeCommentsEditorComponent: DxHtmlEditorComponent;
     apqTypeAttachmentSettings: TipAttachmentSettings;
     loading: boolean;
+
+    @ViewChild("apqTypeCommentsAttachments") apqTypeAttachment: TipAttachmentBarComponent;
 
     constructor(apqTypeCommentsService: ApqTypeCommentsService, 
         apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("apqTypeComments", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
         this.apqTypeCommentsService = apqTypeCommentsService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = apqTypeDomain;
     }
 
@@ -73,7 +75,7 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
             "viewingDoc":          false
         };
         this.setupAttachBars(this.apqTypeAttachmentSettings);
-        this.domain.allAttachmentBarSettings = [ this.apqTypeAttachmentSettings ];
+        this.domain.allAttachmentBarSettings = [ this.apqTypeAttachment ];
     }
 
     saveApqTypeAttachment(attachmentGrp) {

@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ViewConsumableTransactionsQueryService } from './viewConsumableTransactionsQuery.service';
 import {ViewConsumableTransactionsDomain} from '../viewConsumableTransactions.domain';
@@ -21,7 +21,7 @@ import { ConsumableInventoryFindFormComponent } from '../../../../common/findFor
   })
 export class ViewConsumableTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ViewConsumableTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,16 +33,16 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
     @ViewChild(ConsumableInventoryFindFormComponent) consumableInventoryFindForm : ConsumableInventoryFindFormComponent;
 
     workOrderMRUValues: string[];
-    constructor(viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService, dataService: DataService, 
+    constructor(viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService, angularDataService: AngularDataService, 
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactionsQuery", dataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+        super("viewConsumableTransactionsQuery", angularDataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
         
         this.viewConsumableTransactionsQueryService = viewConsumableTransactionsQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = viewConsumableTransactionsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -71,7 +71,7 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
 
     queryData(){
         if (this.domain.queryData.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
         }
         let params : GtInventoryTransListRequestDTO= {
             ...this.domain.queryData,

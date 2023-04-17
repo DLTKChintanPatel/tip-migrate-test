@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CauseCodeQueryService } from './causeCodeQuery.service';
 import { CauseCodeDomain } from '../causeCode.domain';
@@ -11,30 +11,28 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { CauseCodeCommonController } from '../causeCodeCommon.controller';
-import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
 import { CauseCodeListRequestDTO } from '../../../../common/dataservice/dto/causeCodeListRequestDTO.model';
 @Component({
 	selector: 'cause-code-query',
-	templateUrl: './causeCodeQuery.html',
-    providers: [dataServiceProvider]
+	templateUrl: './causeCodeQuery.html'
   })
 export class CauseCodeQuery extends CauseCodeCommonController implements OnInit, OnDestroy {
     causeCodeQueryService: CauseCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CauseCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(causeCodeQueryService: CauseCodeQueryService, dataService: DataService, 
+    constructor(causeCodeQueryService: CauseCodeQueryService, angularDataService: AngularDataService, 
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("causeCodeQuery", dataService, uiRouter, causeCodeDomain, tipSharedService);
+        super("causeCodeQuery", angularDataService, uiRouter, causeCodeDomain, tipSharedService);
 
         this.causeCodeQueryService = causeCodeQueryService;
         this.domain = causeCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

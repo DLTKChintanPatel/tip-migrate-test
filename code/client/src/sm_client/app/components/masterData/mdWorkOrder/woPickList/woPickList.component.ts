@@ -47,7 +47,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
 
     ngAfterViewInit(): void {
 
-        this.woPickListGridHelper = new GridHelper(this.tipSharedService.dataService, this.woPickListGridContainer, this.woPickListGridGenericName,
+        this.woPickListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woPickListGridContainer, this.woPickListGridGenericName,
             this.woPickListGridComponent.getGridInstance());
          this.woPickListGridConfig = this.listGetGridConfig();
     }
@@ -64,8 +64,8 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
         if ( this.vari ) {
             this.woPickListGridConfig = this.listGetGridConfig( );
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.woPickListGridConfig = this.listGetGridConfig();
             } );
         }

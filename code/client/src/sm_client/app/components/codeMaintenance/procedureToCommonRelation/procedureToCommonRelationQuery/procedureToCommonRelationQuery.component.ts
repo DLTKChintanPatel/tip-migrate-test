@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ProcedureToCommonRelationQueryService } from './procedureToCommonRelationQuery.service';
 import {ProcedureToCommonRelationDomain} from '../procedureToCommonRelation.domain';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -21,7 +21,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
   })
 export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
     procedureToCommonRelationQueryService: ProcedureToCommonRelationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProcedureToCommonRelationDomain;
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

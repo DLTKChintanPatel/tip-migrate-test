@@ -5,7 +5,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
@@ -17,6 +17,7 @@ import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeListService } from './caTypeList.service';
 import { CaTypeDomain } from '../caType.domain';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'ca-type-list',
@@ -32,7 +33,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
     domain: CaTypeDomain;
     caTypeListCurrentGridConfig: TipGridConfig<any>;
     caTypeGridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[];
     userData: any;
@@ -43,16 +44,16 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("caTypeList", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.caTypeListService = caTypeListService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.dataService.getUser().getUserData();
-        this.caTypeListGridContainer = this.enums.CA_TYPE_LIST_GRID_CONTAINER;
-        this.caTypeListGenericName = this.enums.CA_TYPE_LIST_GRID_GENERIC_NAME;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.caTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_LIST_GRID_CONTAINER;
+        this.caTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_LIST_GRID_GENERIC_NAME;
         
         this.subscribeToEventQueueService(this.domain, "CA_TYPE_RECORD_CHANGED", () => {
             this.changeSelectedRow();
@@ -67,7 +68,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.caTypeGridHelper = new GridHelper(this.dataService, this.caTypeListGridContainer, this.caTypeListGenericName, this.dataGrid.getGridInstance());
+        this.caTypeGridHelper = new GridHelper(this.angularDataService, this.caTypeListGridContainer, this.caTypeListGenericName, this.dataGrid.getGridInstance());
         this.domain.caTypeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentCaTypeGridResults.bind(this.domain),

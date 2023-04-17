@@ -6,7 +6,7 @@ import { SnProcessReportTypeGeneralService } from './snProcessReportTypeGeneral.
 import { SnProcessReportTypeDomain } from '../snProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {SnProcessReportTypeCommonController} from "../snProcessReportTypeCommon.controller";
 
 @Component({
@@ -21,10 +21,10 @@ export class SnProcessReportTypeGeneral extends SnProcessReportTypeCommonControl
     record: any;
     vari: any[];
 
-    constructor(snProcessReportTypeGeneralService: SnProcessReportTypeGeneralService, dataService: DataService,
+    constructor(snProcessReportTypeGeneralService: SnProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("snProcessReportTypeGeneral", dataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("snProcessReportTypeGeneral", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.snProcessReportTypeGeneralService = snProcessReportTypeGeneralService;
         this.domain = snProcessReportTypeDomain;

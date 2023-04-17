@@ -7,11 +7,14 @@ import { AcWorkDayModule } from "./acAdministration/acProductSetup/acWorkDay/acW
 import { ImportExportBuSettingsModule } from "./acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings.module";
 import { BusinessUnitSetupModule } from "./businessUnitSetup/businessUnitSetup.module";
 import { LoginIdModule } from "./loginId/loginId.module";
-import { MenuItemAccessModule } from "./menuItemAccessAngular/menuItemAccess.module";
+import { MenuItemAccessModule } from "./menuItemAccess/menuItemAccess.module";
 import {
     GlobalProductParametersModule
 } from "./acAdministration/acProductSetup/globalProductParameters/globalProductParameters.module";
 import { ServerLogMaintenanceModule } from "./acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.module";
+import { UIRouterModule } from "@uirouter/angular";
+import { accessControlState } from "./accessControl.state";
+import { AccessControlComponent } from "./accessControl.component";
 
 @NgModule({
     imports:[
@@ -25,8 +28,13 @@ import { ServerLogMaintenanceModule } from "./acAdministration/acGeneral/serverL
         GlobalProductParametersModule,
         ImportExportBuSettingsModule,
         ServerLogMaintenanceModule,
+        UIRouterModule.forChild({
+          states: [
+            accessControlState
+          ]
+      }),
     ],
-    declarations: [],
+    declarations: [AccessControlComponent],
 })
 
 export class AccessControlModule {};

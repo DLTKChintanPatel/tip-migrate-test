@@ -1,6 +1,6 @@
 // LINT_TAG AFE8BE37AB2F208FBCAC14EAEA4EDEFA5B2EE0F861730A25A124C449AB2BCA09
 'use strict';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import BaseComponentController from "../../baseComponent.controller";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -18,21 +18,21 @@ import {
 
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     domain: PartGroupToCommonRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     riPartGroupToCommmonRelationService: RiPartGroupToCommonRelationService;
     partGroupToCommonRelationDomainEventTypes: PartGroupToCommonRelationDomainEventTypes;
-    constructor ( dataService:DataService,uiRouter:UIRouter, ripartgrouptocommonrelationdomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super( 'partGroupToCommonRelation', dataService,uiRouter, ripartgrouptocommonrelationdomain, tipSharedService);
+    constructor ( angularDataService:AngularDataService,uiRouter:UIRouter, ripartgrouptocommonrelationdomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
+        super( 'partGroupToCommonRelation', angularDataService,uiRouter, ripartgrouptocommonrelationdomain, tipSharedService);
         this.domain = ripartgrouptocommonrelationdomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         super.activate();
     }
 
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.validateUnAuthorizedAccess("RIfrmRiPgrpToCrit70");
     }
     ngOnDestroy(): void {

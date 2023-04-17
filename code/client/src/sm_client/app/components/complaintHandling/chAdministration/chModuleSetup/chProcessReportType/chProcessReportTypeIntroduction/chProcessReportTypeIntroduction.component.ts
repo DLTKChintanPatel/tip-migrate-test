@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import { ChProcessReportTypeIntroductionService } from './chProcessReportTypeIntroduction.service';
 import {ChProcessReportTypeDomain} from '../chProcessReportType.domain';
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {ChProcessReportTypeCommonController} from "../chProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -23,7 +23,7 @@ import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
   })
 export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     chProcessReportTypeIntroductionService: ChProcessReportTypeIntroductionService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ChProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,16 +33,16 @@ export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonCo
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
-    constructor(chProcessReportTypeIntroductionService: ChProcessReportTypeIntroductionService, dataService: DataService,
+    constructor(chProcessReportTypeIntroductionService: ChProcessReportTypeIntroductionService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chProcessReportTypeIntroduction", dataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("chProcessReportTypeIntroduction", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
         
         this.chProcessReportTypeIntroductionService = chProcessReportTypeIntroductionService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = chProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

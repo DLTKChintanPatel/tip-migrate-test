@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {NcProcessReportTypeService} from './ncProcessReportType.service';
 import {NcProcessReportTypeDomain} from './ncProcessReportType.domain';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import $log from "hlog";
 import {NcProcessReportTypeCommonController} from "./ncProcessReportTypeCommon.controller";
@@ -17,23 +17,23 @@ import {NcProcessReportTypeRequestDTO} from "../../../../common/dataservice/dto/
   })
 export class NcProcessReportType extends NcProcessReportTypeCommonController implements OnInit, OnDestroy{
     ncProcessReportTypeService: NcProcessReportTypeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(ncProcessReportTypeService: NcProcessReportTypeService, dataService: DataService,
+    constructor(ncProcessReportTypeService: NcProcessReportTypeService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncProcessReportType", dataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("ncProcessReportType", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.domain = ncProcessReportTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.ncProcessReportTypeService = ncProcessReportTypeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

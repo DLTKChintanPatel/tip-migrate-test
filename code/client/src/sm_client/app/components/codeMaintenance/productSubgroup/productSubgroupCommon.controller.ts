@@ -2,7 +2,7 @@
 'use strict';
 import BaseComponentController from "../../baseComponent.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import { ProductSubgroupDomain } from "./productSubgroup.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/core";
@@ -10,9 +10,9 @@ import {UIRouter} from "@uirouter/core";
 export class ProductSubgroupCommonController extends BaseComponentController {
     uiRouter: UIRouter;
     domain: ProductSubgroupDomain;
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, productSubgroupDomain: ProductSubgroupDomain,
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, productSubgroupDomain: ProductSubgroupDomain,
                 messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, productSubgroupDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, productSubgroupDomain, tipSharedService);
         this.uiRouter = uiRouter;
         this.domain = productSubgroupDomain;
     }

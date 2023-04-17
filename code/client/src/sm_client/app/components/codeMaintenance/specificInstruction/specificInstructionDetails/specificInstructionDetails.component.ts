@@ -5,13 +5,12 @@ import lodash from 'lodash';
 import { Component, ElementRef, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { SpecificInstructionDetailsService } from './specificInstructionDetails.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SpecificInstructionDomain } from '../specificInstruction.domain';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SpecificInstructionComponent } from '../specificInstruction.component';
 import { StateOrName, UIRouter } from '@uirouter/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmpty } from '../../../../utils/objectUtils';
@@ -36,10 +35,9 @@ import DataSource from 'devextreme/data/data_source';
 })
 export class SpecificInstructionDetailsComponent extends BaseComponentController implements OnInit, OnDestroy {
     specificInstructionDetailsService: SpecificInstructionDetailsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SpecificInstructionDomain;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
-    angularDataService: AngularDataService;
     customDataCaptureView: any[];
     customElementData: any;
     buildElementsList: any;
@@ -116,13 +114,13 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     
     
 
-    constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, dataService: DataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, angularDataService: AngularDataService, specificInstructionComponent: SpecificInstructionComponent, renderer : Renderer2) {
-        super("specificinstructiondetails", dataService, uiRouter, specificInstructionDomain,  tipSharedService);
+    constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, specificInstructionComponent: SpecificInstructionComponent, renderer : Renderer2) {
+        super("specificinstructiondetails", angularDataService, uiRouter, specificInstructionDomain,  tipSharedService);
     
         super.activate();
         this.specificInstructionDetailsService = specificInstructionDetailsService;
         this.domain = specificInstructionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain.reactivateDisable = false;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.uiRouter = uiRouter;
@@ -254,8 +252,8 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     }
 
     ngAfterViewInit(): void{
-        this.specificInstructionAuditListHelper = new GridHelper(this.dataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
-        this.opCodeCustomDataCalcGridHelper = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
+        this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
+        this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
         this.initializeCustomVariable();
     }
 
@@ -1597,14 +1595,14 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
 		                <label>{{vari[0].REQUIRED}}</label>
                     </div>
                     <div class='col-xs-12' >
-                        <tip-grid-angular #customDataCalcGridComponent
+                        <tip-grid #customDataCalcGridComponent
                             [gridContainer]="customDataCalcGridContainer"
                             [gridconfig]="customDataCalcGridConfig"
                             [stateGenericName]="customDataCalcGridGenericName"
                             [results]="customDataCalcGridData[element.elementId]"
                             [lang]= "vari[0]"
                             >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -1617,14 +1615,14 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
                         <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
                     </div>
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tip-grid-angular #timeLapseEventListGridComponent
+                        <tip-grid #timeLapseEventListGridComponent
                             [gridContainer]= "element.timeLapseEventListGridConainer" 
                             [gridConfig]= "element.timeLapseEventListGridConfig" 
                             [results]= "element.attributes" 
                             [stateGenericName]= "element.timeLapseEventListGenericName"
                             [lang]= "vari[0]"
                             >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

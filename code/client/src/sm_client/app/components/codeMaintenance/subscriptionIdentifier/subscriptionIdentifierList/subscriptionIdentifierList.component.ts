@@ -3,16 +3,15 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { SubscriptionIdentifierDomain } from '../subscriptionIdentifier.domain';
 import { SubscriptionIdentifierCommonController } from '../subscriptionIdentifierCommon.controller';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import { SubscriptionIdentifierListService } from './subscriptionIdentifierList.service';
 
 @Component({
@@ -21,7 +20,7 @@ import { SubscriptionIdentifierListService } from './subscriptionIdentifierList.
 })
 export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy, AfterViewInit {
     subscriptionIdentifierListService: SubscriptionIdentifierListService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: SubscriptionIdentifierDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,16 +32,16 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
     subscriptionIdentifierGenericName: string;
     subscriptionIdentifierListData: GSubscriptionIdent [];
 
-    constructor(subscriptionIdentifierListService: SubscriptionIdentifierListService, dataService: DataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
+    constructor(subscriptionIdentifierListService: SubscriptionIdentifierListService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('subscriptionIdentifierList', dataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
+        super('subscriptionIdentifierList', angularDataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
         this.subscriptionIdentifierListService = subscriptionIdentifierListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = subscriptionIdentifierDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.subscriptionIdentifierGridContainer = this.enums.SUBSCRIPTION_IDENTIFIER_LIST_GRID_CONTAINER;
-        this.subscriptionIdentifierGenericName = this.enums.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME;
+        this.subscriptionIdentifierGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUBSCRIPTION_IDENTIFIER_LIST_GRID_CONTAINER;
+        this.subscriptionIdentifierGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUBSCRIPTION_IDENTIFIER_LIST_GENERIC_NAME;
     }
 
     ngOnInit(): void {
@@ -63,7 +62,7 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.subscriptionIdentifierGridHelper = new GridHelper(this.dataService, this.subscriptionIdentifierGridContainer, this.subscriptionIdentifierGenericName, this.dataGrid.getGridInstance());
+        this.subscriptionIdentifierGridHelper = new GridHelper(this.angularDataService, this.subscriptionIdentifierGridContainer, this.subscriptionIdentifierGenericName, this.dataGrid.getGridInstance());
         this.subscriptionIdentifierGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentSubscriptionIdentifierGridResults.bind(this.domain),

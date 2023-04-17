@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import BaseComponentController from '../../baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
@@ -36,8 +36,8 @@ export class GtInactiveTools extends BaseComponentController implements OnInit, 
 
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
-    constructor(dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtInactiveTools", dataService, uiRouter, null, tipSharedService);
+    constructor(angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("gtInactiveTools", angularDataService, uiRouter, null, tipSharedService);
         this.record = {};
     }
 

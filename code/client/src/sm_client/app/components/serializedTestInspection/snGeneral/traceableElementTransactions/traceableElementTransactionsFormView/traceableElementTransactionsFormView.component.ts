@@ -7,14 +7,14 @@ import { TraceableElementTransactionsDomain } from '../traceableElementTransacti
 import $log from 'hlog';
 import { StateParams } from "@uirouter/core";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
 import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { SnSpecInstructionsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/snSpecInstructionsResponseDTO.model';
 import { GUiCustomRecords } from 'src/sm_client/app/common/dataservice/domain/gUiCustomRecords.model';
 import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
@@ -60,9 +60,9 @@ import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: TraceableElementTransactionsDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     readOnly: boolean;
@@ -220,12 +220,12 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     
     constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService,
             traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain) {
-        super("traceableElementTransactionsFormView", tipSharedService.dataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
+        super("traceableElementTransactionsFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
 
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
         this.domain = traceableElementTransactionsDomain;
-        this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
         this.toolNumEntry = this.getToolNumEntry();
         this.sfeDomain = sfeDomain;
@@ -233,9 +233,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     ngAfterViewInit(): void {
         let self = this;
-        this.historyListGridHelper = new GridHelper(this.dataService, this.historyListGridContainer, this.historyListGenericName, this.historyListDataGrid.getGridInstance());
+        this.historyListGridHelper = new GridHelper(this.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.historyListDataGrid.getGridInstance());
         if(this.sfeTimeLapseInfoDataGrid) {
-            this.sfeTimeLapseInfoGridHelper = new GridHelper(this.dataService, this.sfeTimeLapseInfoGridContainer, this.sfeTimeLapseInfoGridGenericName, this.sfeTimeLapseInfoDataGrid.getGridInstance());
+            this.sfeTimeLapseInfoGridHelper = new GridHelper(this.angularDataService, this.sfeTimeLapseInfoGridContainer, this.sfeTimeLapseInfoGridGenericName, this.sfeTimeLapseInfoDataGrid.getGridInstance());
         }
 
         this.setEditorConfigSnComm();
@@ -260,10 +260,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         this.isFromSfe = this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetransaction");
 
-        this.historyListGridContainer = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER;
-        this.historyListGenericName = this.enums.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME;
-        this.sfeTimeLapseInfoGridContainer = this.enums.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
-        this.sfeTimeLapseInfoGridGenericName = this.enums.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
+        this.historyListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER;
+        this.historyListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME;
+        this.sfeTimeLapseInfoGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
+        this.sfeTimeLapseInfoGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
         this.shopToolsGridContainer = "shopToolsGridContainer";
         this.historyList = [];
         this.shopToolsGridData = [];
@@ -272,13 +272,13 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         if (!this.vari) {
             this.initLanguage();
         }
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         var self = this;
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain,  'RECORD_CHANGED', ()=> {
@@ -419,7 +419,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxAngularService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
@@ -545,7 +545,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             this.traceableElementTransactionsFormViewService.getSnSpecInstructionsForSnTransHist(params).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let specInsData = data ? data : null;
                     this.loadSnSpecInstructionsData(specInsData);
@@ -580,7 +580,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             this.traceableElementTransactionsFormViewService.getTraceElementTransactionsAuditTrail(params).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     showModal("#traceElementTransAuditModal");
                     this.commentsHistAttachSettings.attachmentGrp = 0;
@@ -956,8 +956,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                         element.sampleQty = sampleSize;
                     }
                     element.showSpcDataEntryGrid = element.showSpcDataEntryGrid || false;
-                    element.spcDataEntryListContainer = this.enums.SPC_DATA_ENTRY_LIST_CONTAINER + element.label;
-                    element.spcDataEntryGenericName = this.enums.SPC_DATA_ENTRY_GENERIC_NAME + element.label;
+                    element.spcDataEntryListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SPC_DATA_ENTRY_LIST_CONTAINER + element.label;
+                    element.spcDataEntryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SPC_DATA_ENTRY_GENERIC_NAME + element.label;
                     element.spcDataEntryList = element.spcDataEntryList || [];
                     element.spcDataEntryListConfig = GridComponent.getGridDefaultConfig(element.spcDataEntryListContainer);
                     element.spcDataEntryCanEdit = this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C';
@@ -1044,7 +1044,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     this.traceableElementTransactionsFormViewService.getGUiAssetSpecData(getAssetSpecParam).subscribe(data => {
                         if (data.message) {
                             let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            this.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.groupNoToAssetVal = [];
                             this.groupToRequiredAssetValMap = {};
@@ -1275,7 +1275,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             <div class="row" style="padding-top: 5px;">
                 <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                     <!--+ element.id-->
-                    <tip-grid-angular #sfeTimeLapseInfoDataGrid
+                    <tip-grid #sfeTimeLapseInfoDataGrid
                         [gridContainer]="sfeTimeLapseInfoGridContainer + element.id"
                         [gridConfig]="timeLapseInfoGridConfig"
                         [results]="timeLapseInfoGridDataCollection[element.id]" 
@@ -1283,7 +1283,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                         [lang]="vari[0]"
                         [gridHelper]="sfeTimeLapseInfoGridHelper"
                     >
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
             </div>
         </div>`;
@@ -1420,7 +1420,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     return data.stepSn;
                 }
@@ -1712,7 +1712,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     $log.info('get shopTools Data: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
-                        this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         showModal("#assetUsageModal");
                         if (data.sfeToolUsage) {
@@ -1764,7 +1764,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     this.modalYesEvent = this.saveToolNumEntered;
                     showModal('#warningMessYesNo');
                 } else {
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     this.toolNumEntry.toolNum = "";
                     this.toolNumEntry.toolNumDesc = "";
                 }

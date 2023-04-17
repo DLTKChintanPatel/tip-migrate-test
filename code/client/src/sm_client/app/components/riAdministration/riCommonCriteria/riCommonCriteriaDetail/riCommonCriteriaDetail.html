@@ -249,14 +249,14 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12 col-sm-12 col-xs-12">
-                                        <tip-grid-angular #requiredToolsGrid
+                                        <tip-grid #requiredToolsGrid
                                             [gridContainer]="requiredToolsGridContainer"
                                             [gridConfig]="requiredToolsGridConfig"
                                             [results]="domain.requiredToolsList"
                                             [stateGenericName]="requiredToolsGenericName"
                                             [templates]="[{templateName: 'assetNameEditTemplate', template: assetNameEditTemplate}]"
                                             [lang]="vari[0]">
-                                        </tip-grid-angular>    
+                                        </tip-grid>    
                                         
                                     </div>
                                 </div>
@@ -651,14 +651,14 @@
         <div class="modal-body" >
                 <div class="row">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tip-grid-angular #riCommonCritHistGrid
+                        <tip-grid #riCommonCritHistGrid
                             [gridContainer]="riCommonCriteriaHistoryListGridContainer"
                             [gridConfig]="riCommonCriteriaHistoryListGridConfig"
                             [results]="riCommonCriteriaHistoryList"
                             [gridHelper]="riCommonCritHistGridHelper"
                             [stateGenericName]="riCommonCriteriaHistoryListGenericName"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row">
@@ -842,12 +842,12 @@
         <div class="modal-body">
             <div class="row">
                     <div class='col-xs-12'>
-                        <tip-grid-angular #customDataCalcGrid
+                        <tip-grid #customDataCalcGrid
                             [gridContainer]="customDataCalcGridContainer"
                             [gridConfig]="customDataCalcGridConfig"
                             [results]="customDataCalcGridData"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
         </div>

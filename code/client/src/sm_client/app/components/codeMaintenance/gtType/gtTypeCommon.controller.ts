@@ -13,7 +13,7 @@ export class GtTypeCommonController extends BaseComponentController {
 
     constructor(public name: string, domain: GtTypeDomain, public tipSharedService: TipSharedService,
             gtTypeService: GtTypeService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.domain = domain;
         this.gtTypeService = gtTypeService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

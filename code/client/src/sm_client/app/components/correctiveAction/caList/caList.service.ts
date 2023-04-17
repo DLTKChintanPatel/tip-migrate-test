@@ -2,18 +2,17 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import DataService from "../../../common/dataservice/dataService";
 import { CorrectiveActionRequestDTO } from "../../../common/dataservice/dto/correctiveActionRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
 })
 export class CaListService {
-    constructor(private dataService: DataService, private angularDataService: AngularDataService) {
+    constructor(private angularDataService: AngularDataService) {
     }
 
     getCaData(data, hideLoadPanel) {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         if (data) {
             let request: CorrectiveActionRequestDTO = {
                 "businessUnit": userData.businessUnit,

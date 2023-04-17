@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ChPersonOrApprovalGroupQueryService } from './chPersonOrApprovalGroupQuery.service';
 import {ChPersonOrApprovalGroupDomain} from '../chPersonOrApprovalGroup.domain';
@@ -42,9 +42,9 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
         }
     }
 
-    constructor(chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService, dataService: DataService, 
+    constructor(chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService, angularDataService: AngularDataService, 
         chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chPersonOrApprovalGroupQuery", dataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
+        super("chPersonOrApprovalGroupQuery", angularDataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
         
         this.chPersonOrApprovalGroupQueryService = chPersonOrApprovalGroupQueryService;
         this.domain = chPersonOrApprovalGroupDomain;

@@ -1,8 +1,8 @@
-import BaseDto from "../dataTransferObject/baseDto";
 import { NcTaskCode } from "../domain/ncTaskCode.model";
+import { BaseDTO } from "./baseDTO.model";
 
 
 
-export interface TaskCodeUpdateResponseDTO extends BaseDto {
+export interface TaskCodeUpdateResponseDTO extends BaseDTO {
     taskRecord?: NcTaskCode;
 }

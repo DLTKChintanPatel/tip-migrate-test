@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { AmToCaRelationReportCommonController } from "./amToCaRelationReportCommon.controller";
 import { AmToCaRelationReportDomain } from "./amToCaRelationReport.domain";
@@ -11,7 +11,6 @@ import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { AmTypeToCommCritAuditListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToCommCritAuditListRequestDTO.model";
 import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
 import moment from "moment";
-import { downloadFileFromServer } from "../../common/downloadFile/downloadFile.controller";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
@@ -22,6 +21,7 @@ import { ProcessFindFormComponent } from "../../common/findFormAngular/processFi
 import { ProgramFindFormComponent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
 import { ProjectFindFormComponent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 
 @Component({
     selector: 'am-to-ca-relation-report',
@@ -30,7 +30,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 
 export class AmToCaRelationReport extends AmToCaRelationReportCommonController implements OnInit, OnDestroy{
     amToCaRelationReportService: AmToCaRelationReportService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AmToCaRelationReportDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -51,17 +51,18 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
     @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
     @ViewChild(ProcessFindFormComponent) processFindForm: ProcessFindFormComponent;
     @ViewChild(ProgramFindFormComponent) programFindForm: ProgramFindFormComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
-    constructor(amToCaRelationReportService: AmToCaRelationReportService, dataService: DataService, amToCaRelationReportDomain: AmToCaRelationReportDomain,
+    constructor(amToCaRelationReportService: AmToCaRelationReportService, angularDataService: AngularDataService, amToCaRelationReportDomain: AmToCaRelationReportDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amToCaRelationReport", dataService, uiRouter, amToCaRelationReportDomain, tipSharedService);
+        super("amToCaRelationReport", angularDataService, uiRouter, amToCaRelationReportDomain, tipSharedService);
         
         this.amToCaRelationReportService = amToCaRelationReportService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = amToCaRelationReportDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.record = {};
         this.record.statusSelection = "A";
@@ -70,9 +71,9 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
-        this.vari = this.dataService.returnLanguage();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.vari = this.angularDataService.returnLanguage();
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.activate();
         this.siteCodeList = [];
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
@@ -119,16 +120,16 @@ export class AmToCaRelationReport extends AmToCaRelationReportCommonController i
             return ;
         }
         if (this.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
         if (this.record.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.record.supplier);
         }
         this.downloadReport();
     }
 
     downloadReport () {
-        downloadFileFromServer('PUT', 'audit/amToCaRelationReport', this.prepParamsForReport());
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'audit/amToCaRelationReport', fields: this.prepParamsForReport()});
     }
 
     prepParamsForReport () {

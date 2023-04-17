@@ -4,7 +4,7 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { SubscriptionIdentifierDomain } from './subscriptionIdentifier.domain';
 import { SubscriptionIdentifierService } from './subscriptionIdentifier.service';
@@ -16,16 +16,16 @@ import { SubscriptionIdentifierCommonController } from './subscriptionIdentifier
   })
 export class SubscriptionIdentifier extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierService: SubscriptionIdentifierService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: SubscriptionIdentifierDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     
-    constructor(subscriptionIdentifierService: SubscriptionIdentifierService, dataService: DataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
+    constructor(subscriptionIdentifierService: SubscriptionIdentifierService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('subscriptionIdentifier', dataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
+        super('subscriptionIdentifier', angularDataService, uiRouter, subscriptionIdentifierDomain, tipSharedService);
         this.subscriptionIdentifierService = subscriptionIdentifierService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = subscriptionIdentifierDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

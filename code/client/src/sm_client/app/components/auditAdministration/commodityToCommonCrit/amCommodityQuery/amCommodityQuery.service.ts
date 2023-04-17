@@ -2,7 +2,6 @@
 
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { GetCommodityCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/getCommodityCodesRequestDTO.model";
 
 @Injectable({
@@ -10,17 +9,15 @@ import { GetCommodityCodesRequestDTO } from "src/sm_client/app/common/dataservic
 })
 export class AmCommodityQueryService {
     angularDataService: AngularDataService;
-    dataService: DataService;
 
-    constructor(dataService: DataService, angularDataService: AngularDataService) {
-        this.angularDataService = angularDataService;
-        this.dataService = dataService;
+    constructor(angularDataService: AngularDataService) {
+           this.angularDataService = angularDataService;
     }
 
     getCommodityListForCommToCommonRel(request: GetCommodityCodesRequestDTO) {
         return this.angularDataService.getCommodityList(request);
     }
     getCommodityCodeMRUList() {
-        return this.dataService.getMRUList("commodityCodeMRU");
+        return this.angularDataService.getMRUList("commodityCodeMRU");
     }
 }

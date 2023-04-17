@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { EventLocationQueryService } from './eventLocationQuery.service';
 import {EventLocationDomain} from '../eventLocation.domain';
@@ -19,7 +19,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
   })
 export class EventLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
     eventLocationQueryService: EventLocationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: EventLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -28,16 +28,16 @@ export class EventLocationQuery extends BaseComponentController implements OnIni
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(eventLocationQueryService: EventLocationQueryService, dataService: DataService, 
+    constructor(eventLocationQueryService: EventLocationQueryService, angularDataService: AngularDataService, 
         eventLocationDomain: EventLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("eventLocationQuery", dataService, uiRouter, eventLocationDomain, tipSharedService);
+        super("eventLocationQuery", angularDataService, uiRouter, eventLocationDomain, tipSharedService);
         
         this.eventLocationQueryService = eventLocationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = eventLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
