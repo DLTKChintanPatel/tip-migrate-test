@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiskAssessmentLevelDomain } from '../riskAssessmentLevel.domain';
 import { RiskAssessmentLevelCommonController } from '../riskAssessmentLevelCommon.controller';
@@ -16,16 +16,16 @@ import { RiskAssessmentLevelQueryService } from './riskAssessmentLevelQuery.serv
   })
 export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: RiskAssessmentLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService, dataService: DataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
+    constructor(riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevelQuery', dataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
+        super('riskAssessmentLevelQuery', angularDataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
         this.riskAssessmentLevelQueryService = riskAssessmentLevelQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

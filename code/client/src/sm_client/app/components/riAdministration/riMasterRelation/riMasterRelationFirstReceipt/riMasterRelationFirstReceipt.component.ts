@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiMasterRelationFirstReceiptService } from './riMasterRelationFirstReceipt.service';
 import { RiMasterRelationDomain } from '../riMasterRelation.domain';
@@ -19,7 +19,7 @@ import { RiFirstRcptHist } from 'src/sm_client/app/common/dataservice/domain/riF
     templateUrl: './riMasterRelationFirstReceipt.html'
 })
 export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiMasterRelationDomain;
     uiRouter: UIRouter;
     vari: any[];
@@ -37,7 +37,7 @@ export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonControll
 
         this.domain = riMasterRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.dataService = tipSharedService.dataService;        
+        this.angularDataService = tipSharedService.angularDataService;        
         this.auditRiMasterRelationFirstReceiptGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FIRST_RECEIPT_HISTORY_LIST_GRID_CONTAINER;
         this.auditRiMasterRelationFirstReceiptGridGenericeName = GRID_CONTAINERS_GENERIC_NAMES.FIRST_RECEIPT_HISTORY_LIST_GENERIC_NAME;
     }
@@ -55,7 +55,7 @@ export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonControll
             this.domain.recordEdited = true;
             this.domain.memoTextEdited = false;
         }
-        this.auditRiMasterRelationListGridHelper = new GridHelper(this.dataService, this.auditRiMasterRelationFirstReceiptGridContainer, 
+        this.auditRiMasterRelationListGridHelper = new GridHelper(this.angularDataService, this.auditRiMasterRelationFirstReceiptGridContainer, 
             this.auditRiMasterRelationFirstReceiptGridGenericeName, this.dataGridHist.getGridInstance());
     }
 

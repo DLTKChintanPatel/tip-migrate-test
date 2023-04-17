@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {FederalSupplyCodeDomain} from './federalSupplyCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -14,20 +14,20 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     templateUrl: './federalSupplyCode.html'
   })
 export class FederalSupplyCode extends BaseComponentController implements OnInit, OnDestroy{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FederalSupplyCodeDomain;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(private federalSupplyCodeService: FederalSupplyCodeService, dataService: DataService,
+    constructor(private federalSupplyCodeService: FederalSupplyCodeService, angularDataService: AngularDataService,
         federalSupplyCodeDomain: FederalSupplyCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("federalSupplyCode", dataService, uiRouter, federalSupplyCodeDomain, tipSharedService);
+        super("federalSupplyCode", angularDataService, uiRouter, federalSupplyCodeDomain, tipSharedService);
         this.domain = federalSupplyCodeDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

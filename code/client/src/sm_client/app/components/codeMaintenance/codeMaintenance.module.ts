@@ -125,9 +125,11 @@ import { AssetRepairModule } from './assetRepair/assetRepair.module';
 import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
 import { SpecificInstructionModule } from "./specificInstruction/specificInstruction.module";
-import { LoggedInUsersModule } from "../accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
 import { EventsModule } from "./events/events.module";
 import { DataSegmentModule } from "./dataSegment/dataSegment.module";
+import { codeMaintenanceState } from "./codeMaintenance.state";
+import { UIRouterModule } from "@uirouter/angular";
+import { CodeMaintenanceComponent } from "./codeMaintenance.component";
 
 @NgModule({
   imports: [
@@ -257,9 +259,15 @@ import { DataSegmentModule } from "./dataSegment/dataSegment.module";
     CustomerMasterModule,
     PartGroupModule,
     SpecificInstructionModule,
-    DataSegmentModule
+    DataSegmentModule,
+    UIRouterModule.forChild({
+      states: [
+          codeMaintenanceState
+      ]
+  }),
   ],
-  entryComponents: []
+  entryComponents: [],
+  declarations: [CodeMaintenanceComponent],
 })
 class CodeMaintenanceModule { }
 

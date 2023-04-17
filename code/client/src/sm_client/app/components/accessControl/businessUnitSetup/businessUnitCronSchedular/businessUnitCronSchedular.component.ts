@@ -30,7 +30,7 @@ export class BusinessUnitCronSchedularComponent extends BusinessUnitSetupCommonC
     }
 
     showLaborDataSyncTab() {
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         let sendLaborChargingDataExt = lodash.get(this.userData, 'businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt', null);
         return sendLaborChargingDataExt == 'T';
     }

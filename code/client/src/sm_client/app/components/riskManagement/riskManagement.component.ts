@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import lodash from "lodash";
 import $log from 'hlog';
 import { RskType } from "../../common/dataservice/domain/rskType.model";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
@@ -124,7 +124,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     ngAfterViewInit(): void {
-        this.rskTypeListGridHelper = new GridHelper(this.dataService, this.rskTypeListGridContainer, this.rskTypeListConfigGenericName, this.rskTypeGrid.getGridInstance());
+        this.rskTypeListGridHelper = new GridHelper(this.angularDataService, this.rskTypeListGridContainer, this.rskTypeListConfigGenericName, this.rskTypeGrid.getGridInstance());
         this.rskTypeListGridConfig = this.getRskTypeListGrid();
         this.setEditorConfigDocRev();
     }

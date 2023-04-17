@@ -2,8 +2,7 @@ import $log from 'hlog';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Injectable } from '@angular/core';
 import { isNullOrUndefined, isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
-import DataService from '../../../common/dataservice/dataService';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipHelpModalComponent } from './tipHelpModal.component';
 import { first } from 'rxjs/operators';
 import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -14,7 +13,6 @@ const NUMBER_OF_LINES = 3;
     providedIn: 'root'
   })
 export class TipHelpModalService {
-    dataService: DataService;
     angularDataService: AngularDataService;
     name: string;
     map: any;
@@ -32,10 +30,9 @@ export class TipHelpModalService {
     helpEventListener: any;
     helpEventListenerKeyup: any;
 
-    constructor(dataService: DataService, angularDataService: AngularDataService, 
+    constructor(angularDataService: AngularDataService, 
         private bsModalService: BsModalService) {
-		this.dataService = dataService;
-        this.angularDataService = angularDataService;
+		this.angularDataService = angularDataService;
         this.loadDefaultData();
 	}
 
@@ -49,10 +46,10 @@ export class TipHelpModalService {
         this.modalVisible = false;
         this.currentElement = "";
         if (!this.userData) {
-            this.userData = this.dataService.getUser() ? this.dataService.getUser().getUserData() : {};
+            this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : {};
         }
         if (!this.vari) {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         }
 
         this.helpEventListener = null;

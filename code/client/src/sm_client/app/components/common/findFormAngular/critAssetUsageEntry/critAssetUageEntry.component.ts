@@ -3,17 +3,18 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { of } from 'rxjs';
 import { map } from 'rxjs/operators';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
 import { RiCriteriaMultiReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaMultiReqToolListRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import BaseComponentController from '../../../baseComponent.controller';
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../enums-angular';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
 
@@ -26,8 +27,8 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     @Input() inspectionData: any;
     @Input() riToolUsageData: any;
     @Input() selectedCriteria: any;
-    dataService: DataService;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     tipSharedService: TipSharedService;
     critAssetUsageEntryService: CritAssetUsageEntryService
@@ -77,17 +78,17 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.assetNumberFindForm.componentSetter(e);
     }
 
-    constructor(dataService: DataService, messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter,
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter,
         tipSharedService: TipSharedService, critAssetUsageEntryService: CritAssetUsageEntryService) { 
-        super('assetUsageEntry', dataService, uiRouter, null, tipSharedService);
-        this.dataService = dataService;
+        super('assetUsageEntry', angularDataService, uiRouter, null, tipSharedService);
+        this.angularDataService = angularDataService;
         this.uiRouter = uiRouter;
         this.tipSharedService = tipSharedService;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.critAssetUsageEntryService = critAssetUsageEntryService;
         this.name = 'assetUsageEntry';
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -100,19 +101,19 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.newAssetRecordedData = [];
         this.deletedAssetRecordedData = [];
         this.requiredAssetListingData = [];
-        this.inspectionCriteriaGridContainer = this.enums.INSPECTION_CRITERIA_LIST_GRID_CONTAINER;
-        this.inspectionCriteriaGenericName = this.enums.INSPECTION_CRITERIA_LIST_GENERIC_NAME;
-        this.assetsListingGridContainer = this.enums.ASSETS_LISTING_LIST_GRID_CONTAINER;
-        this.assetsListingGenericName = this.enums.ASSETS_LISTING_LIST_GENERIC_NAME;
-        this.assetsRecordedGridContainer = this.enums.ASSETS_RECORDED_LIST_GRID_CONTAINER;
-        this.assetsRecordedGenericName = this.enums.ASSETS_RECORDED_LIST_GENERIC_NAME;
-        this.assetsRecordedHistoryGridContainer = this.enums.ASSETS_RECORDED_HISTORY_LIST_GRID_CONTAINER;
-        this.assetsRecordedHistoryGenericName = this.enums.ASSETS_RECORDED_HISTORY_LIST_GENERIC_NAME;
+        this.inspectionCriteriaGridContainer = GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_CRITERIA_LIST_GRID_CONTAINER;
+        this.inspectionCriteriaGenericName = GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_CRITERIA_LIST_GENERIC_NAME;
+        this.assetsListingGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_LISTING_LIST_GRID_CONTAINER;
+        this.assetsListingGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_LISTING_LIST_GENERIC_NAME;
+        this.assetsRecordedGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_RECORDED_LIST_GRID_CONTAINER;
+        this.assetsRecordedGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_RECORDED_LIST_GENERIC_NAME;
+        this.assetsRecordedHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_RECORDED_HISTORY_LIST_GRID_CONTAINER;
+        this.assetsRecordedHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSETS_RECORDED_HISTORY_LIST_GENERIC_NAME;
     }
 
     ngAfterViewInit(): void {
         this.setup();
-        this.assetsRecordedHistoryGridHelper = new GridHelper(this.dataService, this.assetsRecordedHistoryGridContainer, this.assetsRecordedHistoryGenericName, this.assetsRecordedHistoryDataGrid.getGridInstance());
+        this.assetsRecordedHistoryGridHelper = new GridHelper(this.angularDataService, this.assetsRecordedHistoryGridContainer, this.assetsRecordedHistoryGenericName, this.assetsRecordedHistoryDataGrid.getGridInstance());
 
     }
 
@@ -150,7 +151,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         return this.critAssetUsageEntryService.getRiMultiCriteriaReqToolList(params).pipe(map(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.requiredAssetListingAllData = data.riCritRequiredToolsList ? data.riCritRequiredToolsList : [];
             }
@@ -244,7 +245,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     clickApply() { //Validate entered Tool Number and save.
         if (this.isNullOrEmpty(this.toolNumEntry.toolNum) || this.selectedCriteriaList.length == 0) {
-            this.messageDialogBoxAngularService.show(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.validateAndSaveToolNumberEntry();
             this.reqToolSatisfied();
@@ -262,13 +263,13 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 this.toolNumEntry.toolBeingValidated = false;
                 this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
-                    this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                         if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.saveToolNumEntered(defaultAll);
                         }
                     });
                 } else {
-                    this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.toolNumEntry.toolNum = "";
                     this.toolNumEntry.toolNumDesc = "";
                 }
@@ -357,7 +358,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             this.saveDataForModulesInBD().subscribe((data: any) => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.newAssetRecordedData = [];
                 }
@@ -384,7 +385,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         let rows = this.assetsRecordedDataGrid.getGridInstance().getSelectedRowsData();
         let assetRow = rows[0];
         if (assetRow) {
-            this.messageDialogBoxAngularService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                 if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteToolUsage(assetRow);
                     this.reqToolSatisfied();
@@ -429,7 +430,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             this.deleteDataForModulesInBD().subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.deletedAssetRecordedData = [];
                 }
@@ -534,7 +535,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         params[this.inspectionSnKey] = this.inspectionSnValue;
         this.auditTrialForModulesInBD( params ).subscribe( (data: any) =>{
             if ( data.message ) {
-                this.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.assetsRecordedAuditTrailListGridConfig = this.listAuditTrailGetGridConfig();
                 this.assetsRecordedAuditTrailListGridData = this.getAuditDataForModule(data);

@@ -9,13 +9,13 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
     providedIn: "root"
 })
 export class PlanningApprovalTypeQueryService {
-    dataService: AngularDataService;
-    constructor ( dataService: AngularDataService ) {
-        this.dataService = dataService;
+    angularDataService: AngularDataService;
+    constructor ( angularDataService: AngularDataService ) {
+        this.angularDataService = angularDataService;
     }
 
     getPlanningApprovalTypeList(params) {
-        return this.dataService.getPlanningApprovalTypeList(params).pipe(
+        return this.angularDataService.getPlanningApprovalTypeList(params).pipe(
             map(r => r.body)
         );
     }

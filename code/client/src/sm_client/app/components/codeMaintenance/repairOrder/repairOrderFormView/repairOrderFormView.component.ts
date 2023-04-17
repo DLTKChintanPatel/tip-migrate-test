@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RepairOrderFormViewService } from './repairOrderFormView.service';
 import { RepairOrderDomain } from '../repairOrder.domain';
@@ -22,7 +22,7 @@ import lodash from 'lodash';
     templateUrl: './repairOrderFormView.html'
 })
 export class RepairOrderFormView extends RepairOrderCommonController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: RepairOrderDomain;
     uiRouter: UIRouter;
@@ -38,10 +38,10 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
 
         this.domain = repairOrderDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain.record = this.domain.getNewRecord(this.userData);
-        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.domain.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         if (this.domain.currentSelectedRecord && !this.domain.recordEdited) {
             this.setRecord();
         }
@@ -115,9 +115,9 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
             if (this.record.partNumber && this.record.partNumber != "") {
                 if (this.record.quantity !== null && this.record.quantity !== undefined && !isNullOrEmpty(this.record.quantity)) {
                     if (this.record.quantity > 0) {
-                        this.dataService.addMRUEntry( "partNumberMRU", this.record.partNumber );
+                        this.angularDataService.addMRUEntry( "partNumberMRU", this.record.partNumber );
                         if (this.record.customerNumber && this.record.customerNumber != "") {
-                            this.dataService.addMRUEntry( "customerNumberMRU", this.record.customerNumber );
+                            this.angularDataService.addMRUEntry( "customerNumberMRU", this.record.customerNumber );
                         }
                         this.saveData();
                     } else {

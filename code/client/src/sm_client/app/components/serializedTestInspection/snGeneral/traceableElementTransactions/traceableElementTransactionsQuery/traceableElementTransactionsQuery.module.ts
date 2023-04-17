@@ -13,7 +13,6 @@ import { OperationFindFormModule } from "src/sm_client/app/components/common/fin
 import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 import { WorkShiftFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workShiftFindForm/workShiftFindForm.module";
 import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
-import { openWorkCenterFindForm } from "src/sm_client/app/components/common/workCenterFind/workCenterFind.controller";
 import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { FactoryFindFormModule } from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.module";
 import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";

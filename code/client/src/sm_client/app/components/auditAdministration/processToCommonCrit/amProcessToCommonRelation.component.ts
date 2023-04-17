@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {AmProcessToCommonRelationService} from './amProcessToCommonRelation.service';
 import {AmProcessToCommonRelationDomain} from './amProcessToCommonRelation.domain';
@@ -16,24 +16,24 @@ import BaseComponentController from "../../baseComponent.controller";
   })
 export class ProcessToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     processToCommonRelationService: AmProcessToCommonRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AmProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(processToCommonRelationService: AmProcessToCommonRelationService, dataService: DataService,
+    constructor(processToCommonRelationService: AmProcessToCommonRelationService, angularDataService: AngularDataService,
                 processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelation", dataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+        super("processToCommonRelation", angularDataService, uiRouter, processToCommonRelationDomain, tipSharedService);
 
         this.domain = processToCommonRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.processToCommonRelationService = processToCommonRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

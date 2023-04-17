@@ -1,25 +1,24 @@
-<div id="comments" class=" white-bk" style="padding:20px">
-    <fieldset class="scheduler-border">
-        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-        <div class="row">
-            <div class="col-md-12 col-xs-12 col-sm-12">
-                <div id="snCommentsContainer" dx-html-editor="vm.getEditorConfig()" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global')"></div>
-                <attachmentbar id="attachmentGrpForSnParams" class="dropdown" settings="vm.snParamsAttachmentSettings" save-parent="vm.snParamsAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
-            </div>
-        </div>
-    </fieldset>
-</div>
-
-<!-- Warning Modal -->
-<div class="modal" id="snParamsCommentsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-            </div>
+<!-- --ignore-html-conversion -->
+<div class="container-fluid white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-sm-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                    <dx-html-editor #snParamsCommentsContainer
+                        [(value)]="snComments"
+                        [readOnly]="domain.screenIsViewOnly"
+                        [disabled]="false">
+                    </dx-html-editor>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <tip-attachment-bar #snParamsCommentsAttachment
+                                [vari]="vari"
+                                [(settings)]="snParamsAttachmentSettings"
+                                (saveAttachmentGrp)="snParamsAttachmentSaveEvent($event)">
+                            </tip-attachment-bar>
+                        </div>
+                    </div> 
+            </fieldset>
         </div>
     </div>
 </div>

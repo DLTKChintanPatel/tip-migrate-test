@@ -2,7 +2,7 @@ import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from "@ang
 import { UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import lodash from "lodash";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GNotificationTemplate } from "src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model";
 import { GetNotificationTemplateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model";
 import { SaveNotificationTemplateDTO } from "src/sm_client/app/common/dataservice/dto/saveNotificationTemplateDTO.model";
@@ -51,8 +51,8 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     @ViewChild("editTemplateModal", { static: false }) editTemplateModal: ElementRef;
     @ViewChild("intertFieldModal", { static: false }) insertFieldModal: ElementRef;
 
-    constructor(dataService: DataService,private genericNotificationTemplateService: GenericNotificationTemplateService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('genericNotificationTemplate', dataService, uiRouter, null, tipSharedService);
+    constructor(angularDataService: AngularDataService,private genericNotificationTemplateService: GenericNotificationTemplateService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('genericNotificationTemplate', angularDataService, uiRouter, null, tipSharedService);
     }
 
     ngOnInit(): void {

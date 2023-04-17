@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {AmAuditTypeToCommonRelationService} from './amAuditTypeToCommonRelation.service';
@@ -16,20 +16,20 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
   })
 export class AmAuditTypeToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AmAuditTypeToCommonRelationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService, dataService: DataService,
+    constructor(amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService, angularDataService: AngularDataService,
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeToCommonRelation", dataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        super("amAuditTypeToCommonRelation", angularDataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
 
         this.domain = amAuditTypeToCommonRelationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.amAuditTypeToCommonRelationService = amAuditTypeToCommonRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

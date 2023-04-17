@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import BaseComponentController from "../../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
 import {UIRouter} from "@uirouter/angular";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -19,7 +19,7 @@ import {
 })
 export class OperationToCommonQuery extends BaseComponentController implements OnInit, OnDestroy{
 
-    dataService: DataService;
+    angularDataService: AngularDataService;
     operationToCommonRelationService
     domain: OperationToCommonRelationDomain;
     uiRouter: UIRouter;
@@ -35,7 +35,7 @@ export class OperationToCommonQuery extends BaseComponentController implements O
         this.operationCodeFindForm.componentSetter(e);
     }
     constructor ( operationToCommonQueryService: OperationToCommonQueryService, operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super( 'operationToCommonQuery',  tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter, operationtocommonrelationdomain,tipSharedService);
+        super( 'operationToCommonQuery',  tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter, operationtocommonrelationdomain,tipSharedService);
         super.activate();
         this.operationToCommonQueryService = operationToCommonQueryService;
         this.domain = operationtocommonrelationdomain;
@@ -49,7 +49,7 @@ export class OperationToCommonQuery extends BaseComponentController implements O
         this.operationCode = "";
         this.operationDesc = "";
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
     }

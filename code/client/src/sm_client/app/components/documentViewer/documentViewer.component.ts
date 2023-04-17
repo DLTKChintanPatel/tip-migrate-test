@@ -2,16 +2,15 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
 import {DocumentViewerService} from './documentViewer.service';
 import {DocumentViewerDomain} from './documentViewer.domain';
 import BaseComponentController from '../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MessageDialogBoxAngularService } from '../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 @Component({
 	selector: 'document-viewer',
@@ -19,24 +18,22 @@ import { AngularDataService } from '../../common/dataservice/angularDataService.
   })
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
     documentViewerService: DocumentViewerService;
-    dataService: DataService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: DocumentViewerDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     userData: any;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(documentViewerService: DocumentViewerService,
         documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewer", tipSharedService.dataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
+        super("documentViewer", tipSharedService.angularDataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
 
         this.domain = documentViewerDomain;
-        this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.documentViewerService = documentViewerService;
-        this.vari = this.tipSharedService.angularDataService.getLanguage();
         if(lodash.isEmpty(this.vari)) {
             this.initLanguage();
         }
@@ -51,6 +48,10 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
             this.domain.onBusinessUnitUpdated(this.userData);
         }
         this.getPwadmin();
+
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        });
         if (!lodash.isEmpty(this.userData) && this.userData.dmViewerOnly) {
             $("#stickySidebar").hide();
             $('#pageContent').addClass("no-margin");

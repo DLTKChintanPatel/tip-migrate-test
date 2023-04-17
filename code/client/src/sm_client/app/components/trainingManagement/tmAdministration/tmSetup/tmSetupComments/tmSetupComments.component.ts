@@ -28,13 +28,14 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     
         this.tmSetupCommentsService = tmSetupCommentsService;
         this.domain = tmSetupDomain;
+        this.angularDataService = tipSharedService.angularDataService;
     }
     ngOnInit(): void {
         super.onInit();
         this.hasSavedAttachmentBars = false;
         if ( !this.vari ) {
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
             });
         }
 

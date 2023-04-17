@@ -5,11 +5,11 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { UIRouter } from "@uirouter/core";
 import lodash from 'lodash';
 import $log from 'hlog';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
 import { ApqCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
@@ -63,11 +63,11 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDownComponent.componentSetter(element);
     }
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqClosure', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqClosure', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }

@@ -30,9 +30,9 @@ export class LoggedInUsersComponent extends LoggedInUsersCommonController implem
         super("loggedInUsers", loggedInUsersDomain, tipSharedService);
         this.domain = loggedInUsersDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.loggedInUsersService = loggedInUsersService;
-        this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

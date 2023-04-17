@@ -1,6 +1,6 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {DefectLocationToDefectRelationDomain} from './defectLocationToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -18,9 +18,9 @@ export class DefectLocationToDefectRelationCommonController extends BaseComponen
     defectLocationToDefectRelationService: DefectLocationToDefectRelationService;
     domain: DefectLocationToDefectRelationDomain;
 
-    constructor(name: string, defectLocationToDefectRelationService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, 
+    constructor(name: string, defectLocationToDefectRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
         this.domain = defectLocationToDefectRelationDomain;
         this.defectLocationToDefectRelationService = defectLocationToDefectRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

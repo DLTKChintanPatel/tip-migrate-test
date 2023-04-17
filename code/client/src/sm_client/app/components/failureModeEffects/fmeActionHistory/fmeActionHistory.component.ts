@@ -9,7 +9,7 @@ import { FmeActionHistoryListRequestDTO } from "src/sm_client/app/common/dataser
 import { FindFormDepartmentListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model";
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -66,7 +66,7 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
     }
 
     ngAfterViewInit(): void {
-        this.fmeActionHistoryGridHelper = new GridHelper(this.dataService, this.fmeActionHistoryGridContainer, this.fmeActionHistoryGenericName, this.fmeActionHistoryGrid.getGridInstance());
+        this.fmeActionHistoryGridHelper = new GridHelper(this.angularDataService, this.fmeActionHistoryGridContainer, this.fmeActionHistoryGenericName, this.fmeActionHistoryGrid.getGridInstance());
         this.fmeActionHistoryGridConfig = this.getActionHistoryGridConfig();
         this.setEditorConfig();
 

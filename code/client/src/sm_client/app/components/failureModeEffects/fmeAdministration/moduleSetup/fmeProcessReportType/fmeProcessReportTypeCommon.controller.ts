@@ -1,5 +1,5 @@
 import BaseComponentController from "../../../../baseComponent.controller";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {FmeProcessReportTypeDomain} from "./fmeProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
@@ -10,15 +10,15 @@ import lodash from "lodash";
 import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
 
 export class FmeProcessReportTypeCommonController extends BaseComponentController {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(name, dataService: DataService, fmeProcessReportTypeDomain: FmeProcessReportTypeDomain,
+    constructor(name, angularDataService: AngularDataService, fmeProcessReportTypeDomain: FmeProcessReportTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, fmeProcessReportTypeDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, fmeProcessReportTypeDomain, tipSharedService);
 
         this.domain = fmeProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;

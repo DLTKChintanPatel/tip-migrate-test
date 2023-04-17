@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import lodash from "lodash";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { SupplierMasterService } from "./supplierMaster.svc";
@@ -33,12 +33,12 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
 
     ngOnInit(): void {
         super.onInit();
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage();
         }
         this.domain.allAttachmentBarSettings = [];
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         super.activate();
 
@@ -48,8 +48,8 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     ngAfterViewInit(): void {
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

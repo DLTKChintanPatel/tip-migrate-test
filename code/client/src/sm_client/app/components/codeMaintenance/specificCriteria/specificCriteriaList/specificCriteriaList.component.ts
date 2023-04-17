@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SpecificCriteriaListService } from './specificCriteriaList.service';
 import {SpecificCriteriaDomain, SpecificCriteriaDomainEventTypes} from '../specificCriteria.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
@@ -20,7 +20,7 @@ import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservi
 export class SpecificCriteriaList extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     specificCriteriaListService: SpecificCriteriaListService;
     domain: SpecificCriteriaDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<IpCriteria> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -32,8 +32,8 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CRITERIA_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CRITERIA_LIST_GENERIC_NAME;
         this.domain = specificCriteriaDomain;
-        this.dataService = tipSharedService.dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -42,7 +42,7 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<IpCriteria, SpecificCriteriaDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<IpCriteria, SpecificCriteriaDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.specificCriteriaListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

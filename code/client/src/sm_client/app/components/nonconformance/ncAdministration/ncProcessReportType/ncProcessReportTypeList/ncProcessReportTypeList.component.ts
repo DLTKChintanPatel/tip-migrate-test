@@ -7,15 +7,14 @@ import { NcProcessReportTypeListService } from './ncProcessReportTypeList.servic
 import {NcProcessReportTypeDomain} from '../ncProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../common/enums-angular";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../../tipBasicComponents/grid/gridDataSource.util";
 import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import $log from "hlog";
-import {gridDoubleClick} from "../../../../grid/grid.controller";
 import {BaseRequestDTO} from "../../../../../common/dataservice/dto/baseRequestDTO.model";
 import lodash from "lodash";
 
@@ -26,7 +25,7 @@ import lodash from "lodash";
 export class NcProcessReportTypeList extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeListService: NcProcessReportTypeListService;
     domain: NcProcessReportTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[]
 
@@ -37,17 +36,17 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
     ncProcessReportTypeGridHelper: GridHelper;
     ncProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
-    constructor(ncProcessReportTypeListService: NcProcessReportTypeListService, dataService: DataService,
+    constructor(ncProcessReportTypeListService: NcProcessReportTypeListService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncProcessReportTypeList", dataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("ncProcessReportTypeList", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.ncProcessReportTypeListService = ncProcessReportTypeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = ncProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -62,7 +61,7 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.ncProcessReportTypeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.ncProcessReportTypeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.getNcProcessReportTypeList();
     }
 

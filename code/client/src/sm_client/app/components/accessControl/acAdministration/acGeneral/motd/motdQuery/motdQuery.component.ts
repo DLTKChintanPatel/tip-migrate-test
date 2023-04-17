@@ -21,7 +21,7 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
     constructor(motdQueryService: MotdQueryService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
     super("motdQuery", motdDomain, tipSharedService);
     this.motdQueryService = motdQueryService;
-    this.dataService = tipSharedService.dataService;
+    this.angularDataService = tipSharedService.angularDataService;
     this.domain = motdDomain;
     this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 

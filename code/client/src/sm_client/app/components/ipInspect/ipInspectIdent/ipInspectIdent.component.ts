@@ -7,7 +7,7 @@ import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
 import {IpInspectDomain} from "../ipInspect.domain";
-import {NotificationService} from "../../../common/notification/notification.svc";
+import {NotificationService} from "../../../common/notification/notification.service";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {ProgramFindFormComponent} from "../../common/findFormAngular/programFindForm/programFindForm.component";
 import {LoginIdFindFormComponent} from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";

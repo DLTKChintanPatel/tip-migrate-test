@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {NcWorkOrderSpecificRouterService} from './ncWorkOrderSpecificRouter.service';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -22,7 +22,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
   })
 export class NcWorkOrderSpecificRouter extends NcReportsCommonController implements OnInit, OnDestroy{
     ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     findFormLoaded : {
         workOrder?: boolean,
@@ -39,24 +39,24 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
     workOrderMRUValues: string[];
     record: WorkOrderSpecificRouterRequestDTO;
     domain: NcReportsDomain;
-    constructor(ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService, dataService: DataService,ncReportsDomain: NcReportsDomain,
+    constructor(ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService, angularDataService: AngularDataService,ncReportsDomain: NcReportsDomain,
          messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncWorkOrderSpecificRouter",ncWorkOrderSpecificRouterService, dataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        super("ncWorkOrderSpecificRouter",ncWorkOrderSpecificRouterService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.ncWorkOrderSpecificRouterService = ncWorkOrderSpecificRouterService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
         this.record = {};
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.activate();
         this.resetFields();
     }
@@ -85,7 +85,7 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
 
     prepParamsForReport() {
         if (this.record.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.record.workOrder);
         }
         
         let params : WorkOrderSpecificRouterRequestDTO = {};

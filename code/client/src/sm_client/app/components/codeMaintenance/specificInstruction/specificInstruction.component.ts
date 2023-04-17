@@ -3,12 +3,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import DataService from '../../../common/dataservice/dataService';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
-import { UIRouter } from '@uirouter/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../common/enums-angular';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../baseComponent.controller';
 import { SpecificInstructionDomain } from './specificInstruction.domain';
@@ -22,6 +19,7 @@ import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNu
 import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { RouteCodeFindFormComponent } from '../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 export interface StateInfoObjectType  {
 	state: any;
@@ -36,7 +34,6 @@ export class SpecificInstructionComponent extends BaseComponentController implem
   mdManufacturingPlanDomain: MdManufacturingPlanDomain;
   messageDialogBoxService: any;
   tipSharedService: TipSharedService;
-  dataService: DataService;
   angularDataService: AngularDataService;
   domain: SpecificInstructionDomain;
   specificInstructionService: SpecificInstructionService;
@@ -62,13 +59,12 @@ export class SpecificInstructionComponent extends BaseComponentController implem
   @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent: WorkOrderFindFormComponent;
   @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
   
-  constructor(specificInstructionService: SpecificInstructionService, dataService: DataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufactruingPlanDomain : MdManufacturingPlanDomain ){
-    super("specificinstruction", dataService, uiRouter, specificInstructionDomain,  tipSharedService);
+  constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain ){
+    super("specificinstruction", angularDataService, uiRouter, specificInstructionDomain,  tipSharedService);
         this.domain = specificInstructionDomain;    
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
         this.tipSharedService = tipSharedService;
-        this.dataService = dataService;
-        this.angularDataService = angularDataService;
+           this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.specificInstructionService = specificInstructionService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -82,8 +78,8 @@ export class SpecificInstructionComponent extends BaseComponentController implem
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.uiRouter.stateService.go('error', { "data": this.warningMessage });
         }
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
 
         let currentAccessVariable = this.userData.moduleId === 'SFE'
             ? this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 : this.userData.menuAccessMap.SNfrmSnSpecInstruct218;// Needs to be checked when iFrame module is implemented
@@ -284,13 +280,13 @@ export class SpecificInstructionComponent extends BaseComponentController implem
     }
 
     saveData() {
-        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
           this.domain.dispatchEvent("SAVE_DATA");
         });
     }
 
     cancelData() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             if (this.isInMfgPlanSpecificInstruction()) {
                 this.displayDetail = false;
             }

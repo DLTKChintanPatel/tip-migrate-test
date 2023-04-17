@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { PartGroupQueryService } from './partGroupQuery.service';
 import {PartGroupDomain} from '../partGroup.domain';
@@ -20,7 +20,7 @@ import { PartGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dt
   })
 export class PartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupQueryService: PartGroupQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -30,14 +30,14 @@ export class PartGroupQuery extends BaseComponentController implements OnInit, O
 
     constructor(partGroupQueryService: PartGroupQueryService, 
             partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super("partGroupQuery", tipSharedService.dataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
+        super("partGroupQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
         
         this.partGroupQueryService = partGroupQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = partGroupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

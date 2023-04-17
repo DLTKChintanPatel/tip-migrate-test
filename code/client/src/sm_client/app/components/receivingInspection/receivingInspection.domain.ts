@@ -32,6 +32,7 @@ import { RISkipLot } from './receivingInspectionModals/RISkipLot/RISkipLot.compo
 import { RiNcHistory } from './receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.component';
 import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
+import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 
 export type ReceivingInspectionDomainEventTypes = 
 "CUSTOM_DATE_TIME_MODIFIED" 
@@ -103,6 +104,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     qfQuery: QueryBuilderQueryType;
     userData: any;
     allSelectedListRows: any[];
+    tipEmailReportComponent: TipEmailReportComponent;
 
     // non-traceable Result
     RINonTraceableResultData: ExtendedLinkedNcDTO[];

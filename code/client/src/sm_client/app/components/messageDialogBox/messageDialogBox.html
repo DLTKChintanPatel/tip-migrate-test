@@ -1,29 +1,30 @@
+<!-- --ignore-html-conversion -->
 <div class="modal-content">
-    <div class="modal-header" ng-if="vm.modalHeader">
-        <h4 class="modal-title">{{vm.modalHeader}}</h4>
+    <div class="modal-header" *ngIf="modalHeader">
+        <h4 class="modal-title">{{modalHeader}}</h4>
     </div>
     <div class="modal-body">
-        <div id="messageDialogBoxContent" ng-model="vm.message" class="messageDialogBoxContentEditable" style="white-space:pre-line;" contenteditable="false" ng-if="vm.isHtmlMessage"></div>
-        <div style="white-space:pre-line;" ng-if="!vm.isHtmlMessage">
-            {{vm.message}}
+        <div id="messageDialogBoxContent" [(ngModel)]="message" class="messageDialogBoxContentEditable" style="white-space:pre-line;" contenteditable="false" *ngIf="isHtmlMessage"></div>
+        <div style="white-space:pre-line;" *ngIf="!isHtmlMessage">
+            {{message}}
         </div>
     </div>
     <div class="modal-footer">
-        <button type="button" ng-if="vm.showNo" class="btn btn-primary" ng-mousedown="vm.cancel('NO')" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
-        <button type="button" ng-if="vm.showYes" class="btn btn-primary" ng-enter="vm.ok('YES')" ng-click="vm.ok('YES')" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
-        <button type="button" ng-if="vm.showCancel" class="btn btn-primary" ng-mousedown="vm.cancel('CANCEL')" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vm.vari[0].CANCEL}}</div></button>
-        <button type="button" ng-if="vm.showOk" class="btn btn-primary" ng-enter="vm.ok('OK')" ng-click="vm.ok('OK')" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
-        <button type="button" ng-if="vm.showWipe" class="btn btn-primary" 
-            ng-enter="vm.ok('WIPE')" 
-            ng-click="vm.ok('WIPE')" 
-            ng-attr-title="{{vm.vari[0].WIPE}}">
-            <div class="fixed-length" style="width: 40px;">{{vm.vari[0].WIPE}}</div>
+        <button type="button" *ngIf="showNo" class="btn btn-primary" (mousedown)="cancel('NO')" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
+        <button type="button" *ngIf="showYes" class="btn btn-primary" (keyup.enter)="ok('YES')" (click)="ok('YES')" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
+        <button type="button" *ngIf="showCancel" class="btn btn-primary" (mousedown)="cancel('CANCEL')" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vari[0].CANCEL}}</div></button>
+        <button type="button" *ngIf="showOk" class="btn btn-primary" (keyup.enter)="ok('OK')" (click)="ok('OK')" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+        <button type="button" *ngIf="showWipe" class="btn btn-primary" 
+            (keyup.enter)="ok('WIPE')" 
+            (click)="ok('WIPE')" 
+            attr.title="{{vari[0].WIPE}}">
+            <div class="fixed-length" style="width: 40px;">{{vari[0].WIPE}}</div>
         </button>
-        <button type="button" ng-if="vm.showKeep" class="btn btn-primary" 
-            ng-enter="vm.ok('KEEP')" 
-            ng-click="vm.ok('KEEP')" 
-            ng-attr-title="{{vm.vari[0].KEEP}}">
-            <div class="fixed-length" style="width: 40px;">{{vm.vari[0].KEEP}}</div>
+        <button type="button" *ngIf="showKeep" class="btn btn-primary" 
+            (keyup.enter)="ok('KEEP')" 
+            (click)="ok('KEEP')" 
+            attr.title="{{vari[0].KEEP}}">
+            <div class="fixed-length" style="width: 40px;">{{vari[0].KEEP}}</div>
         </button>
     </div>
 </div>

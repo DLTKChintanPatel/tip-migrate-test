@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { CountryCodeQueryService } from './countryCodeQuery.service';
 import {CountryCodeDomain} from '../countryCode.domain';
@@ -20,7 +20,7 @@ import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/co
   })
 export class CountryCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeQueryService: CountryCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -32,16 +32,16 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
 
     
 
-    constructor(countryCodeQueryService: CountryCodeQueryService, dataService: DataService, 
+    constructor(countryCodeQueryService: CountryCodeQueryService, angularDataService: AngularDataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("countryCodeQuery", dataService, uiRouter, countryCodeDomain, tipSharedService);
+        super("countryCodeQuery", angularDataService, uiRouter, countryCodeDomain, tipSharedService);
         
         this.countryCodeQueryService = countryCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = countryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

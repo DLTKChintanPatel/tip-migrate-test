@@ -6,7 +6,7 @@ import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/c
 import {IpTypeListService} from "./ipTypeList.service";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {NotificationService} from "../../../common/notification/notification.svc";
+import {NotificationService} from "../../../common/notification/notification.service";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectService} from "../ipInspect.service";
 import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";

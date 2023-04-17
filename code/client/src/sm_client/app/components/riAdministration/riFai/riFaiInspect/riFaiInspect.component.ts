@@ -81,7 +81,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.riFaiTraceListGridName, this.riFaiTraceListDataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.riFaiTraceListGridName, this.riFaiTraceListDataGrid.getGridInstance());
         this.activate();
         this.setEditorConfig();
     }
@@ -207,10 +207,10 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             $log.info( "saveRecord" );
 
             if (this.domain.isNewRecord && this.domain.currentRecord.partNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.domain.currentRecord.partNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentRecord.partNumber);
             }
             if (this.domain.isNewRecord && this.domain.currentRecord.vnumber) {
-                this.dataService.addMRUEntry('supplierMRU', this.domain.currentRecord.vnumber);
+                this.angularDataService.addMRUEntry('supplierMRU', this.domain.currentRecord.vnumber);
             }
 
             let param: RiFaiSaveUpdateDTO = lodash.cloneDeep(this.domain.currentRecord);

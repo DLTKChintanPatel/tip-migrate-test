@@ -6,7 +6,6 @@ import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import DataService from "../../../../common/dataservice/dataService";
 import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../../../utils/dateUtils";
 import { hideModal, showModal } from "../../../../utils/htmlComponentUtils";
@@ -30,12 +29,11 @@ export class MdRoutingRouteComponent extends BaseComponentController implements 
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent: MassUpdateWorkOrderComponent;
     isBUOracleERPIntegrated: Promise<boolean>;
 
-    constructor(mdRoutingRouteService : MdRoutingRouteService, dataService: DataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("mdRoutingRoute", dataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super("mdRoutingRoute", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
-        this.dataService = dataService;
-        this.angularDataService = angularDataService;
+           this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingRouteService = mdRoutingRouteService;
         this.vari = this.angularDataService.returnLanguage();

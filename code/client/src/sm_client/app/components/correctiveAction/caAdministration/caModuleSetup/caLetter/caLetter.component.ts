@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import $log from 'hlog';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -34,9 +34,9 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
   @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
   @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
   
-  constructor(private caLetterService: CaLetterService, dataService: DataService,
+  constructor(private caLetterService: CaLetterService, angularDataService: AngularDataService,
     uiRouter : UIRouter, tipSharedService: TipSharedService) {
-    super("caLetter", dataService, uiRouter, null, tipSharedService);
+    super("caLetter", angularDataService, uiRouter, null, tipSharedService);
     this.isScreenReadOnly =  !(this.userData.menuAccessMap.CAfrmCaLetter416 && this.userData.menuAccessMap.CAfrmCaLetter416.accessType == 'E');        
     this.currentSelectedRecordIndex = 0;
   }

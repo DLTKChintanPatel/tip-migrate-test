@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { CaVoidQueryService } from './caVoidQuery.service';
 import {CaVoidDomain} from '../caVoid.domain';
@@ -28,7 +28,7 @@ import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassi
   })
 export class CaVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     caVoidQueryService: CaVoidQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -45,16 +45,16 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
     criticalView?: TipQaUiElement[];
-    constructor(caVoidQueryService: CaVoidQueryService, dataService: DataService, 
+    constructor(caVoidQueryService: CaVoidQueryService, angularDataService: AngularDataService, 
         caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caVoidQuery", dataService, uiRouter, caVoidDomain, tipSharedService);
+        super("caVoidQuery", angularDataService, uiRouter, caVoidDomain, tipSharedService);
         
         this.caVoidQueryService = caVoidQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = caVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.defaultUiFields();
         this.domain.queryData.statusList = this.buildStatusList();

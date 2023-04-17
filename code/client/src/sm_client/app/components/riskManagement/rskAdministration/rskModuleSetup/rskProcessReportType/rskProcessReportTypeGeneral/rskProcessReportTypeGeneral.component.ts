@@ -6,7 +6,7 @@ import { RskProcessReportTypeGeneralService } from './rskProcessReportTypeGenera
 import { RskProcessReportTypeDomain } from '../rskProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {RskProcessReportTypeCommonController} from "../rskProcessReportTypeCommon.controller";
 
 @Component({
@@ -21,10 +21,10 @@ export class RskProcessReportTypeGeneral extends RskProcessReportTypeCommonContr
     record: any;
     vari: any[];
 
-    constructor(rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService, dataService: DataService,
+    constructor(rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("rskProcessReportTypeGeneral", dataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("rskProcessReportTypeGeneral", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.rskProcessReportTypeGeneralService = rskProcessReportTypeGeneralService;
         this.domain = rskProcessReportTypeDomain;

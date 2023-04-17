@@ -69,8 +69,8 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         this.fromState = this.stateParams.fromState;
         this.firstLoad = false;
         this.qyeryButton = false;
-        this.riMaintenanceTraceableCodesListGridContainer = this.enums.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GRID_CONTAINER;
-        this.riMaintenanceTraceableCodesListGenericName = this.enums.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GENERIC_NAME;
+        this.riMaintenanceTraceableCodesListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GRID_CONTAINER;
+        this.riMaintenanceTraceableCodesListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_TRACEABLE_CODE_LIST_GENERIC_NAME;
         this.domain.currentSelectedTraceableCode = null;
         this.domain.currentTraceableCodesIndex = 0;
         this.editedTraceableCode = null;
@@ -118,7 +118,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             this.activate();
         } else {
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
                 this.activate();
          });
         }
@@ -133,7 +133,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.riMaintenanceTraceableCodesListGridContainer, this.riMaintenanceTraceableCodesListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.riMaintenanceTraceableCodesListGridContainer, this.riMaintenanceTraceableCodesListGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalTraceableGridData.bind(this.domain),
             this.domain.getCurrentTraceableGridResults.bind(this.domain),

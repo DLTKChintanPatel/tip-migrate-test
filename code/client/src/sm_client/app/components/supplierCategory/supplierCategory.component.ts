@@ -16,8 +16,8 @@ import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/h
 import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
-import { LocalizationServiceType } from '../../common/localizationServiceAngular/localizationService.type';
-import { LocalizationService } from '../../common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from '../../common/localizationService/localizationService.type';
+import { LocalizationService } from '../../common/localizationService/localizationService';
 import { DuplicateSrCategoryResponseDTO } from '../../common/dataservice/dto/duplicateSrCategoryResponseDTO.model';
 import { SrCategoryRequestDTO } from '../../common/dataservice/dto/srCategoryRequestDTO.model';
 import { SrCategoryResponseDTO } from '../../common/dataservice/dto/srCategoryResponseDTO.model';
@@ -334,11 +334,11 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             this.loadListGrid();
         }
         this.updateCategoryListGridDataSource();
-        this.categoryListGridHelper = new GridHelper(this.dataService, this.categoryListGridContainer, this.categoryListGridGenericName, this.categoryListGrid.getGridInstance());
-        this.ncScaleGridHelper = new GridHelper(this.dataService, this.ncScaleGridContainer, this.ncScaleGridGenericName, this.ncScaleGrid.getGridInstance());
-        this.poDeliveryGridHelper = new GridHelper(this.dataService, this.poDeliveryGridContainer, this.poDeliveryGridGenericName, this.poDeliveryGrid.getGridInstance());
-        this.qicWeightsGridHelper = new GridHelper(this.dataService, this.qicWeightsGridContainer, this.qicWeightsGridGenericName, this.qicWeightsGrid.getGridInstance());
-        this.historyGridHelper = new GridHelper(this.dataService, this.historyGridContainer, this.historyGridGenericName, this.historyGrid.getGridInstance());
+        this.categoryListGridHelper = new GridHelper(this.angularDataService, this.categoryListGridContainer, this.categoryListGridGenericName, this.categoryListGrid.getGridInstance());
+        this.ncScaleGridHelper = new GridHelper(this.angularDataService, this.ncScaleGridContainer, this.ncScaleGridGenericName, this.ncScaleGrid.getGridInstance());
+        this.poDeliveryGridHelper = new GridHelper(this.angularDataService, this.poDeliveryGridContainer, this.poDeliveryGridGenericName, this.poDeliveryGrid.getGridInstance());
+        this.qicWeightsGridHelper = new GridHelper(this.angularDataService, this.qicWeightsGridContainer, this.qicWeightsGridGenericName, this.qicWeightsGrid.getGridInstance());
+        this.historyGridHelper = new GridHelper(this.angularDataService, this.historyGridContainer, this.historyGridGenericName, this.historyGrid.getGridInstance());
         this.categoryListGridConfig = this.listGetGridConfig();
         this.recDeliveryScaleGridConfig = this.getReceivingScaleFactorsGridConfig();
         this.ncScaleGridConfig = this.ncGetGridConfig();
@@ -1937,7 +1937,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     showMessageBox(msg: string, decision: string): Promise<string> {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), decision);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

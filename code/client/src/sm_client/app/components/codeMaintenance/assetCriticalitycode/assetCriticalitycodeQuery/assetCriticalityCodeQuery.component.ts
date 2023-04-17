@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AssetCriticalityCodeQueryService } from './assetCriticalityCodeQuery.service';
 import {AssetCriticalityCodeDomain} from '../assetCriticalityCode.domain';
@@ -17,20 +17,20 @@ import { prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckbo
 	templateUrl: './assetCriticalityCodeQuery.html'
   })
 export class AssetCriticalityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AssetCriticalityCodeDomain;
     uiRouter: UIRouter;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(private assetCriticalityCodeQueryService: AssetCriticalityCodeQueryService, dataService: DataService, 
+    constructor(private assetCriticalityCodeQueryService: AssetCriticalityCodeQueryService, angularDataService: AngularDataService, 
         assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetCriticalityCodeQuery", dataService, uiRouter, assetCriticalityCodeDomain, tipSharedService);
+        super("assetCriticalityCodeQuery", angularDataService, uiRouter, assetCriticalityCodeDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = assetCriticalityCodeDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

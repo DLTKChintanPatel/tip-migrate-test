@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {ProgramCodeDomain} from "../programCode.domain";
@@ -19,19 +19,19 @@ import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils
 
 export class ProgramCodeQuery extends ProgramCodeCommonController implements OnInit, OnDestroy{
     programCodeQueryService: ProgramCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(programCodeQueryService: ProgramCodeQueryService, dataService: DataService, uiRouter : UIRouter,
+    constructor(programCodeQueryService: ProgramCodeQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("programCodeQuery", dataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
+        super("programCodeQuery", angularDataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
         this.programCodeQueryService = programCodeQueryService;
         this.domain = programCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject
     }
 
     ngOnInit(): void {

@@ -4,7 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { UIRouter } from '@uirouter/angular';
 import { SnReportsDomain } from '../snReports.domain';
 import { SnReportsCommonController } from '../snReportsCommon.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MtbfReportingService } from './mtbfReporting.service';
@@ -28,7 +28,7 @@ import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/d
 })
 export class MtbfReporting extends SnReportsCommonController implements OnInit, OnDestroy {
     mtbfReportingService: MtbfReportingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SnReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -77,7 +77,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
 
         this.mtbfReportingService = mtbfReportingService;
         this.domain = snReportsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

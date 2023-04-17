@@ -3,34 +3,32 @@
 import $log from 'hlog';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CriteriaStatusQueryService } from './criteriaStatusQuery.service';
 import { CriteriaStatusDomain } from '../criteriaStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controller';
-import {dataServiceProvider} from '../../../../common/ajs-upgraded-providers';
 import { CriteriaStatusListRequestDTO } from '../../../../common/dataservice/dto/criteriaStatusListRequestDTO.model';
 import { GOperationStatus } from '../../../../common/dataservice/domain/gOperationStatus.model';
 
 @Component({
 	selector: 'criteria-status-query',
-	templateUrl: './criteriaStatusQuery.html',
-    providers: [dataServiceProvider]
+	templateUrl: './criteriaStatusQuery.html'
   })
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusQueryService: CriteriaStatusQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CriteriaStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(criteriaStatusQueryService: CriteriaStatusQueryService, dataService: DataService, 
+    constructor(criteriaStatusQueryService: CriteriaStatusQueryService, angularDataService: AngularDataService, 
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("criteriaStatusQuery", dataService, uiRouter, criteriaStatusDomain, tipSharedService);
+        super("criteriaStatusQuery", angularDataService, uiRouter, criteriaStatusDomain, tipSharedService);
 
         this.criteriaStatusQueryService = criteriaStatusQueryService;
         this.domain = criteriaStatusDomain;

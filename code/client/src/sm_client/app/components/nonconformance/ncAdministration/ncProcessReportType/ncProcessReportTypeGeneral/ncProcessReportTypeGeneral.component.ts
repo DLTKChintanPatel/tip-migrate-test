@@ -6,7 +6,7 @@ import { NcProcessReportTypeGeneralService } from './ncProcessReportTypeGeneral.
 import { NcProcessReportTypeDomain } from '../ncProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.controller";
 
 @Component({
@@ -21,10 +21,10 @@ export class NcProcessReportTypeGeneral extends NcProcessReportTypeCommonControl
     record: any;
     vari: any[];
 
-    constructor(ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService, dataService: DataService,
+    constructor(ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncProcessReportTypeGeneral", dataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("ncProcessReportTypeGeneral", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.ncProcessReportTypeGeneralService = ncProcessReportTypeGeneralService;
         this.domain = ncProcessReportTypeDomain;

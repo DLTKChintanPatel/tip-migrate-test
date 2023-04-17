@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FmePreventionControl } from 'src/sm_client/app/common/dataservice/domain/fmePreventionControl.model';
 
 @Component({
@@ -25,10 +24,10 @@ export class PreventionControlFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     preventionControlMRUValues: string[];
     
-	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.userData = dataService.getUser().getUserData();
-        this.preventionControlMRUValues = this.dataService.getMRUList("preventionControlMRU");
+        this.userData = angularDataService.getUser().getUserData();
+        this.preventionControlMRUValues = this.angularDataService.getMRUList("preventionControlMRU");
 	}
 
     ngOnInit(): void {
@@ -69,7 +68,7 @@ export class PreventionControlFindFormComponent implements OnInit {
     findPreventionControl() {
         this.gridInfo.gridData = [];
         if ( this.findFormData.preventionControl ) {
-            this.dataService.addMRUEntry( "preventionControlMRU", this.findFormData.preventionControl );
+            this.angularDataService.addMRUEntry( "preventionControlMRU", this.findFormData.preventionControl );
         }
         let params = {
             "preventionControl": this.findFormData.preventionControl,

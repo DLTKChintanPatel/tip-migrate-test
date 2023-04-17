@@ -2,12 +2,12 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "./purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "./purchasingDetail.domain";
 import { PurchasingDetailService } from "./purchasingDetail.service";
 import { TabInfo } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { MessageDialogBoxAngularService } from "../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
@@ -22,9 +22,9 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 })
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     purchasingDetailService: PurchasingDetailService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     hasOracleInterface: boolean;
@@ -38,24 +38,24 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     @ViewChild('poAuditTrailModal', { static: false }) poAuditTrailModal: ElementRef;
     gridHelper: GridHelper;
 
-    constructor(purchasingDetailService: PurchasingDetailService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("purchasingDetail", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+    constructor(purchasingDetailService: PurchasingDetailService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("purchasingDetail", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.purchasingDetailService = purchasingDetailService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
-        this.poAuditGridContainer = this.enums.PO_AUDIT_GRID_CONTAINER;
-        this.poAuditGenericName = this.enums.PO_AUDIT_GENERIC_NAME;
+        this.vari = this.angularDataService.languageObject;
+        this.poAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GRID_CONTAINER;
+        this.poAuditGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GENERIC_NAME;
         this.poAuditGridData = [];
         this.currentShipmentIndex = 0;
         this.purchaseData = this.purchasingDetailService.purchaseData;
         this.purchasingDetailService.allAttachmentBarSettings = [];
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', function() {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
             self.purchasingDetailService.vari = self.vari;
         });
         this.purchasingDetailService.shipFirst = false;
@@ -77,7 +77,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.poAuditGridContainer, this.poAuditGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.poAuditGridContainer, this.poAuditGenericName, this.dataGrid.getGridInstance());
         this.poAuditGridConfig = this.getPoAuditGridConfig();
     }
 
@@ -125,7 +125,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
     needToSaveOrCancel() {
         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-        this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     moveToFirst() {
@@ -246,7 +246,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deletePO();
@@ -286,7 +286,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     openReactivateConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PURCHASING_DETAIL);
-        this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reactivatePO();
@@ -320,7 +320,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             if (this.purchasingDetailService.opLineIndex > 0) {
                 this.purchasingDetailService.opLineIndex -= 1;
             } else {
-                if(this.tipSharedService.rootScope.currentState.indexOf('gridview') == -1) {
+                if(this.tipSharedService.stateInfoService.getCurrentState().indexOf('gridview') == -1) {
                     this.purchasingDetailService.sortedFilteredGpoLineList.splice(0, 1);
                 }
             }
@@ -335,7 +335,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             this.getPurchaseLineData(rowData);
             this.purchasingDetailService.origPoLine = lodash.cloneDeep(rowData);
             this.purchasingDetailService.currentPOLine = rowData;
-            if(this.tipSharedService.rootScope.currentState.indexOf('gridview') == -1) {
+            if(this.tipSharedService.stateInfoService.getCurrentState().indexOf('gridview') == -1) {
                 this.dataGrid.getGridInstance().selectRows(rowData, false);
             }
         } else {
@@ -358,7 +358,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     getInspectionPlan() {
         if (this.purchasingDetailService.currentPOLine.inspRequired == 'F') {
             this.warningMessage = this.vari[0].NO_PO_PREVIEW_CRITERIA;
-            this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let params = {
                 "businessUnit": this.purchasingDetailService.currentPOLine.businessUnit,
@@ -539,7 +539,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                 .subscribe(data => {
                     if (data.message) {
                         this.purchasingDetailService.warningMessage = this.getVariMessage(data.message);
-                        this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else if (data.purchasingDetailList && data.purchasingDetailList.length) {
                         this.purchasingDetailService.currentPOLine.transactionStatus = 'R';
                         this.purchasingDetailService.origPoLine.transactionStatus = 'R';

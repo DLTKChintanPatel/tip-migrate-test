@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { DefectToFactoryRelationListService } from './defectToFactoryRelationList.service';
 import {DefectToFactoryRelationDomain, DefectToFactoryRelationDomainEventTypes} from '../defectToFactoryRelation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -24,15 +24,15 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectToFactoryRelationListService: DefectToFactoryRelationListService;
     domain: DefectToFactoryRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(defectToFactoryRelationListService: DefectToFactoryRelationListService, dataService: DataService,
+    constructor(defectToFactoryRelationListService: DefectToFactoryRelationListService, angularDataService: AngularDataService,
         defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectToFactoryRelationList", defectToFactoryRelationListService,dataService, messageDialogBoxService, uiRouter, defectToFactoryRelationDomain, tipSharedService);
+        super("defectToFactoryRelationList", defectToFactoryRelationListService,angularDataService, messageDialogBoxService, uiRouter, defectToFactoryRelationDomain, tipSharedService);
 
         this.defectToFactoryRelationListService = defectToFactoryRelationListService;
 
@@ -41,9 +41,9 @@ export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonCo
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DEFECT_TO_FACTORY_REL_LIST_GRID_GENERIC_NAME;
 
         this.domain = defectToFactoryRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +52,7 @@ export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonCo
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, DefectToFactoryRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, DefectToFactoryRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.defectToFactoryRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

@@ -13,7 +13,7 @@ import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/m
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 
 import {fillUpFromToDatesIfNull} from '../../../../utils/tipElementUtils'
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
@@ -32,7 +32,7 @@ import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManu
   })
 export class RiFaiReport extends BaseComponentController implements OnInit, OnDestroy{
     riFaiReportService: RiFaiReportService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
 
     messageDialogBoxService: MessageDialogBoxService;
@@ -54,24 +54,24 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     params: RiFaiReportRequestDTO;
     siteCodeList: string[];
 
-    constructor(riFaiReportService: RiFaiReportService, dataService: DataService,
+    constructor(riFaiReportService: RiFaiReportService, angularDataService: AngularDataService,
         messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riFaiReport", dataService, uiRouter, null, tipSharedService);
+        super("riFaiReport", angularDataService, uiRouter, null, tipSharedService);
 
 
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.riFaiReportService = riFaiReportService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
 
         this.findFormLoaded = new Map();
         this.clearFields();
 
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
     }
 
     ngOnInit(): void {
@@ -106,10 +106,10 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
             this.params.firstDateTo = dateToFrmtDate(this.params.firstDateTo);
             if (this.validateFaiDateRange()) {
                 if (this.params.partNumber) {
-                    this.dataService.addMRUEntry('partNumberMRU', this.params.partNumber);
+                    this.angularDataService.addMRUEntry('partNumberMRU', this.params.partNumber);
                 }
                 if (this.params.vNumber) {
-                    this.dataService.addMRUEntry('supplierMRU', this.params.vNumber);
+                    this.angularDataService.addMRUEntry('supplierMRU', this.params.vNumber);
                 }
                 this.getFaiReport();
             }

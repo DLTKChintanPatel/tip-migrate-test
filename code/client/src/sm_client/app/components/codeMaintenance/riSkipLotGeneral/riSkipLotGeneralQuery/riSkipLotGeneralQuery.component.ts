@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiSkipLotGeneralQueryService } from './riSkipLotGeneralQuery.service';
 import {RiSkipLotGeneralDomain} from '../riSkipLotGeneral.domain';
@@ -21,7 +21,7 @@ import { PartGroupFindFormComponent } from '../../../common/findFormAngular/part
   })
 export class RiSkipLotGeneralQuery extends BaseComponentController implements OnInit, OnDestroy {
     riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiSkipLotGeneralDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -32,16 +32,16 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
     @ViewChild(PartGroupFindFormComponent) partGroupFindFormComponent: PartGroupFindFormComponent;
 
 
-    constructor(riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService, dataService: DataService, 
+    constructor(riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService, angularDataService: AngularDataService, 
         riSkipLotGeneralDomain: RiSkipLotGeneralDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riSkipLotGeneralQuery", dataService, uiRouter, riSkipLotGeneralDomain, tipSharedService);
+        super("riSkipLotGeneralQuery", angularDataService, uiRouter, riSkipLotGeneralDomain, tipSharedService);
         
         this.riSkipLotGeneralQueryService = riSkipLotGeneralQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = riSkipLotGeneralDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

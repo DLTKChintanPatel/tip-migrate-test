@@ -90,14 +90,14 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
     showWarningMessage(): void {
         if (this.domain.currentBuRecord.activateSnSpecialChars == 'T') {
             let warningMessage = this.vari[0].SPECIAL_CHARACTER_CHANGE_WARNING;
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     showSMWarningMessage(): void {
         if (this.domain.currentBuRecord.activateSupplierBySiteCode == 'T') {
             let warningYesNoMessage = this.vari[0].ACTIVATE_SUPPLIER_MANAGEMENT_WARNING;
-            this.tipSharedService.messageDialogBoxAngularService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).
+            this.tipSharedService.messageDialogBoxService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).
             then(res => {
                 if(res === this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.warningMessageClickYes();
@@ -159,7 +159,7 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

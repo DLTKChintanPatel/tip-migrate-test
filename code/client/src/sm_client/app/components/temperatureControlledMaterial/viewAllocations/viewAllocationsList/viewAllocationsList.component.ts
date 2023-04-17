@@ -120,17 +120,17 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     }
     
     ngAfterViewInit() {
-        this.viewAllocationsListGridHelper = new GridHelper(this.dataService, 
+        this.viewAllocationsListGridHelper = new GridHelper(this.angularDataService, 
             this.gridContainer, this.gridGenericName, this.viewAllocationsListGrid.getGridInstance());
         
-        this.viewAllocationsMassUpdateGridHelper = new GridHelper(this.dataService, 
+        this.viewAllocationsMassUpdateGridHelper = new GridHelper(this.angularDataService, 
                 this.viewAllocationsMassUpdateGridContainer, this.viewAllocationsMassUpdateGridGenericName, this.viewAllocationsMassUpdateGrid.getGridInstance());
         if ( this.vari ) {
             this.viewAllocationsGridConfig = this.getListGridConfig();
             this.matAllocOvrrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.viewAllocationsGridConfig = this.getListGridConfig();
                 this.matAllocOvrrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
             } );
