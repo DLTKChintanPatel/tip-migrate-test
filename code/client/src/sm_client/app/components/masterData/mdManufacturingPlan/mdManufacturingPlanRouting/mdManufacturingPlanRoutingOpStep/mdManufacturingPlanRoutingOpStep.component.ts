@@ -57,6 +57,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
     gridKey: GRouteOperationSteps;
     additionalCondition: boolean;
     name: string;
+    lookUpParams: any = {};
 
     constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
         super("MdManufacturingPlanRoutingOpStep", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
@@ -134,6 +135,17 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
             }
 
         });
+
+        this.lookUpParams = {
+            "appliesTo": [
+                'APPLIES_TO_MFG'
+            ],
+            "planNumber": null,
+            "launchExternalTypeList": [""]
+        };
+        if (this.domain.alwEditRouteInspStepOnly) {
+            this.lookUpParams.launchExternalTypeList = this.domain.allowedOpMethods;
+        }
 
     }
 
@@ -992,16 +1004,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
             this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
             datagrid.selectRows([this.selectedStep], false);
             this.findFormLoaded.operationFindForm = true;
-            let params = {
-                "appliesTo": [
-                    'APPLIES_TO_MFG'
-                ],
-                "planNumber": null,
-                "launchExternalTypeList": [""]
-            };
-            if (this.domain.alwEditRouteInspStepOnly) {
-                params.launchExternalTypeList = this.domain.allowedOpMethods;
-            }
             this.operationFindFormComponent.showFindForm(false);
             //openOperationFindForm(this, params, false);
         }
