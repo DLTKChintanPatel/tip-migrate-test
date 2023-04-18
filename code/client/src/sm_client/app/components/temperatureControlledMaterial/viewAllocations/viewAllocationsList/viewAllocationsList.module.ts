@@ -12,6 +12,7 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
 import { FormsModule } from "@angular/forms";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipConditionFormatModule } from "../../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
+import { DxHtmlEditorModule } from "devextreme-angular";
 
 @NgModule({
   imports: [
@@ -24,6 +25,7 @@ import { TipConditionFormatModule } from "../../../tipBasicComponents/tip-condit
     FormsModule,
     TipDownloadFileModule,
     TipConditionFormatModule,
+    DxHtmlEditorModule,
     UIRouterModule.forChild({
       states: [
         viewAllocationsListState
