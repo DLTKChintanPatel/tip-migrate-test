@@ -242,114 +242,114 @@ import static java.util.Objects.isNull;
 @Service(value = "AuditService")
 @Scope("singleton")
 public class AuditService {
-    
+
     final static Logger logger = LogManager.getLogger(AuditService.class);
-    
+
     @Autowired
     private AttachmentsDAO attachmentsDAO;
-    
+
     @Autowired
     private AuditDAO auditDAO;
-    
+
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
+
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private CaTypeDAO caTypeDAO;
 
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
-    
+
     @Autowired
     private CriteriaDAO criteriaDAO;
-    
+
     @Autowired
     private CustomerDAO customerDAO;
-    
+
     @Autowired
     private DateUtils dateUtils;
-    
+
     @Autowired
     private EmailService emailService;
-    
+
     @Autowired
     private ExportLicenseService exportLicenseSvc;
-    
+
     @Autowired
     private FactoryService factoryService;
-    
+
     @Autowired
     private FracasIdentifierService fracasIdentifierService;
-      
+
     @Autowired
     private GCommCodeDAO gCommCodeDAO;
-    
+
     @Autowired
     private GInspSkillLevelDAO gInspSkillLevelDAO;
-    
+
     @Autowired
     private GPartGroupDAO gPartGroupDAO;
-    
+
     @Autowired
     private GProcessCodesDAO gprocessCodesDAO;
-    
+
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
     @Autowired
     private GVendorDAO gVendorDAO;
-    
+
     @Autowired
     private ItemDAO itemDAO;
-    
+
     @Autowired
     private LocationDAO locationDAO;
-    
+
     @Autowired
     private LocationService locationServiceService;
-    
+
     @Autowired
     private MemosDAO memosDAO;
-    
+
     @Autowired
     private MemoService memoService;
-    
+
     @Autowired
     private NextDateInRange nextDateInRange;
 
     @Autowired
     private QueryService queryService;
-    
+
     @Autowired
     private SecurityDAO securityDAO;
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private SrSetupDAO srSetupDAO;
-    
+
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
-    
+
     @Autowired
     private TransactionManagementService transactionManagementService;
-    
+
     @Autowired
     private UserDAO userDao;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private UtilDAO utilDAO;
-    
+
     @Autowired
     private UtilService utilService;
-    
+
     @Autowired
     private ProjectAccess projectAccess;
 
@@ -469,46 +469,46 @@ public class AuditService {
             pgrpTabDataList = loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
             response.setAmAuditToPgrpTabDTO(pgrpTabDataList);
         }
-        
+
         if( response.getCommCodeTabVisible() != null && response.getCommCodeTabVisible() ){
             List<AmAuditToCommCodeTabDTO> commCodeTabDataList = null;
             List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(req.getAmSn(), req.getBusinessUnit());
             commCodeTabDataList = loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
             response.setAmAuditToCommCodeTabDTO(commCodeTabDataList);
         }
-        
+
         if( response.getPartNumTabVisible() != null && response.getPartNumTabVisible() ){
             List<AmAuditToPartNumTabDTO> partNumTabDataList = null;
             List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(req.getAmSn(), req.getBusinessUnit());
             partNumTabDataList = loadDataIntoPartNumTabDTO(tempPartNumTabDataList);
             response.setAmAuditToPartNumTabDTO(partNumTabDataList);
         }
-        
+
         if( response.getProcCodeTabVisible() != null && response.getProcCodeTabVisible() ){
             List<AmAuditToProcTabDTO> procCodeTabDataList = null;
             List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(req.getAmSn(), req.getBusinessUnit());
             procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
             response.setAmAuditToProcTabDTO(procCodeTabDataList);
         }
-        
+
         LocationCodeRequestDTO locationCodeRequestDTO = new LocationCodeRequestDTO();
         locationCodeRequestDTO.setAppliesToAm("T");
         locationCodeRequestDTO.setBusinessUnit(req.getBusinessUnit());
         LocationCodeResponseListDTO locationResponseDTO = locationServiceService.getLocationCodesBasedOnModule(locationCodeRequestDTO);
         response.setLocationCodesList(locationResponseDTO.getLocationCodesStringList());
-        
+
         FactoryCodeListRequestDTO fdactoryCodeRequestDTO = new FactoryCodeListRequestDTO();
         fdactoryCodeRequestDTO.setAppliesToAm("T");
         fdactoryCodeRequestDTO.setBusinessUnit(req.getBusinessUnit());
         FactoryCodeListResponseDTO factoryResponseDTO = factoryService.getFactoryCodesBasedOnModule(fdactoryCodeRequestDTO);
         response.setFactoryCodesList(factoryResponseDTO.getFactoryCodesStringList());
-        
+
         BaseRequestDTO baseRequestDTO = new BaseRequestDTO();
         baseRequestDTO.setrStatus("A");
         baseRequestDTO.setBusinessUnit(req.getBusinessUnit());
         FracasIdentifierListResponseDTO fracasResponseDTO = fracasIdentifierService.getActiveorDeactiveFracasIdentifiersList(baseRequestDTO);
         response.setFracasIdentifierList(fracasResponseDTO.getFracasIdentifierStringList());
-        
+
         //Do not lock if audit is readonly
 //        if(req.isLockRecord()){
 //            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getAmSn(), "AM", req.getLoginId(), req.getBusinessUnit(), false);
@@ -517,10 +517,10 @@ public class AuditService {
 //                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
 //            }
 //        }
-        
+
         return response;
     }
-    
+
     public CreateOrUpdateAuditRequestDTO createOrUpdateAudit(CreateOrUpdateAuditRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         CreateOrUpdateAuditRequestDTO request = req;
         boolean isCompleting = false;
@@ -550,7 +550,7 @@ public class AuditService {
                     request.getAmRecord().setRevision((amRecord.getRevision()+1));
                 }
             }else if(request.isIsAuditCreating()){
-                amRecord = new AmRecord(); 
+                amRecord = new AmRecord();
             }
             if(isNullorEmpty(request.getMessage())){
                 BeanUtils.copyProperties(request.getAmRecord(), amRecord, PropertyHelper.getNullPropertyNames(request.getAmRecord()));
@@ -567,10 +567,10 @@ public class AuditService {
                         amRecord.setWhoModified(userInfo.getLoginId());
                     }
                     if(!isNullorEmpty(amRecord.getIsTextRevised()) && amRecord.getIsTextRevised().equalsIgnoreCase("T")){
-                        amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));  
+                        amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));
                     }
                     if(!isNullorEmpty(amRecord.getIsAuditRemarkTextRevised()) && amRecord.getIsAuditRemarkTextRevised().equalsIgnoreCase("T")){
-                        amRecord.setInspMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getAuditRemarksText(), amRecord.getInspMtsn()));  
+                        amRecord.setInspMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getAuditRemarksText(), amRecord.getInspMtsn()));
                     }
                     amRecord.setIsTextRevised("F");
                     if(request.isIsAuditCreating()){
@@ -617,11 +617,11 @@ public class AuditService {
         }else{
             req.setMessage(PropertyUtil.getString("AM_TYPE_CAN_NOT_BE_LEFT_BLANK"));
             req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        } 
-        
+        }
+
         return req;
     }
-    
+
     private String isValidated(AmRecord amRecord, AmType amType, List<String> businessUnits, boolean userAcceptedWarnings) throws JsonProcessingException, SQLException {
         ResultAndMessage resultPair;
         List<ValidationResponse> fails = new ArrayList<>();
@@ -754,7 +754,7 @@ public class AuditService {
         boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
         return fail;
     }
-    
+
     private void initializeAuditRecord(CreateOrUpdateAuditRequestDTO request, AmRecord amRecord){
         if(request.isIsAuditCreating()){
             amRecord.setRevision(1);
@@ -763,10 +763,11 @@ public class AuditService {
             amRecord.setAuditedNotified("F");
             amRecord.setAuditApproved("F");
             amRecord.setRStatus("A");
-            amRecord.setAssignedTo(userInfo.getLoginId());
+            String assignedTo = isNullorEmpty(request.getAmRecord().getAssignedTo()) ? userInfo.getLoginId() : request.getAmRecord().getAssignedTo() ;
+            amRecord.setAssignedTo(assignedTo);
         }
     }
-    
+
     private void saveAttachedCodesList(CreateOrUpdateAuditRequestDTO request, AmRecord amRecord) throws SQLException{
         if(!isNull(request.getAmAuditToCommList()) && !request.getAmAuditToCommList().isEmpty()){
             AmAuditToCommSaveOrDeleteRequestDTO commCodeDTO = new AmAuditToCommSaveOrDeleteRequestDTO();
@@ -793,7 +794,7 @@ public class AuditService {
             saveAmAuditToProcessCode(procCodeDTO);
         }
     }
-    
+
     public MemoResponseDTO getMemoText(MemoRequestDTO memoRequestDTO, boolean useHistory) {
         memoRequestDTO.setrStatus("A");
         memoRequestDTO.setModuleType("AM");
@@ -811,7 +812,7 @@ public class AuditService {
         }
         return memoResponse;
     }
-    
+
     public void specialHandlingJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
         List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
@@ -892,7 +893,7 @@ public class AuditService {
         }
 
     }
-    
+
     public AuditListResponseDTO queryAuditList(QueryRequestDTO req) throws Throwable {
         AuditListResponseDTO response = new AuditListResponseDTO();
 
@@ -902,21 +903,21 @@ public class AuditService {
         if(max > 0) {
             maxplus = max + 1;
         }
-        
+
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
         if ( auditTypesToView == null || auditTypesToView.isEmpty() ) {
             throw new NullPointerException("No audit types are viewable");
         }
-         
+
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
-        
-        
+
+
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
-        
+
         //Project access
         String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
@@ -931,10 +932,10 @@ public class AuditService {
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
         }
         List<AuditListResultDTO> resultList = new ArrayList<>();
-        
+
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
-            
+
             List<String> partNumbers = auditDAO.getPartsByAudit(audit.getAmsn(), audit.getBusinessUnit());
             if(partNumbers.size()>0){
                 for(String partNumber: partNumbers){
@@ -944,26 +945,26 @@ public class AuditService {
                 }
             }
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(audit.getSupplier(), audit.getSiteCode());
-            
+
             if ( isAllowedToView && hasSite ) {
                 resultList.add(audit);
             }
         }
-        
+
         // Get set of those which are ONLY view
         Set<String> auditTypesAvailableToViewOnly = new HashSet<>();
         auditTypesAvailableToViewOnly.addAll(auditTypesToView);
         auditTypesAvailableToViewOnly.removeAll(auditTypesToEdit);
-        
+
         //rStatus of inactive
         boolean isQueryForInactive = false;
         if(!isNullorEmpty(req.getrStatus()) && req.getrStatus().equals("I")){
             isQueryForInactive = true;
         }
-        
+
         for(AuditListResultDTO audit : resultList){
             if ( auditTypesAvailableToViewOnly.contains(audit.getAuditType()) || isQueryForInactive) {
-                audit.setIsAuditViewOnly(Boolean.TRUE); 
+                audit.setIsAuditViewOnly(Boolean.TRUE);
             } else {
                 audit.setIsAuditViewOnly(Boolean.FALSE);
             }
@@ -971,11 +972,11 @@ public class AuditService {
         while (max > 0 && resultList.size() > max) {
             resultList.remove(max);
         }
-        response.setAuditResponseDTO(resultList); 
-        
+        response.setAuditResponseDTO(resultList);
+
         return response;
     }
-    
+
     // TODO Remove
     /*public AuditListResponseDTO getAuditList() throws Exception {
         AuditListResponseDTO response = new AuditListResponseDTO();
@@ -996,25 +997,25 @@ public class AuditService {
                         isAllowedToView = false;
                     }
                 }
-            } 
+            }
             boolean hasSite = utilService.hasSupplierSiteCodeAccess(audit.getSupplier(), audit.getSiteCode());
             if ( isAllowedToView && hasSite ) {
                 resultList.add(audit);
             }
         }
-        
+
         // get amPwadmin
         AmPwadmin amPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), AmPwadmin.class);
         boolean assignedToEditOnly = "T".equals(amPwadmin.getAlwAssignedToEditOnly());
-        
+
         // Get set of those which are ONLY view
         Set<String> auditTypesAvailableToViewOnly = new HashSet<>();
         auditTypesAvailableToViewOnly.addAll(auditTypesToView);
         auditTypesAvailableToViewOnly.removeAll(auditTypesToEdit);
-        
+
         for(AuditListResultDTO audit : resultList){
             if (auditTypesAvailableToViewOnly.contains(audit.getAuditType())) {
-                audit.setIsAuditViewOnly(Boolean.TRUE); 
+                audit.setIsAuditViewOnly(Boolean.TRUE);
             }else{
                 if ( assignedToEditOnly ) {
                     if ( userInfo.getLoginId().equals(audit.getAssignedTo()) ) {
@@ -1027,12 +1028,12 @@ public class AuditService {
                 }
             }
         }
-        response.setAuditResponseDTO(resultList); 
+        response.setAuditResponseDTO(resultList);
         return response;
     }*/
-    
+
     public AmTypeListResponseDTO getAvailableAmTypeForView(ViewableAuditTypeListRequestDTO req) {
-        
+
         AmTypeListResponseDTO response = new AmTypeListResponseDTO();
         try {
             List<AmType> amTypesResp = new ArrayList<>();
@@ -1049,7 +1050,7 @@ public class AuditService {
             List<String> amTypesToView = securityDAO.getUserAMTypesView(userInfo.getBusinessUnit(), buList, userInfo.getSecurityGroups());
             //Update the allow deny map in userInfo
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-            allowDenyMap.put("AMTypesView", amTypesToView);  
+            allowDenyMap.put("AMTypesView", amTypesToView);
             if (amTypesToView != null && !amTypesToView.isEmpty()) {
                 auditTypes = auditDAO.getAmTypeForViewing(buList, amTypesToView, req.getAuditTypeCode(), req.getTypeDesc());
             }
@@ -1064,9 +1065,9 @@ public class AuditService {
         }
         return response;
     }
-    
+
     public AmTypeListResponseDTO getAvailableAmTypeForEdit(String businessUnit) {
-        
+
         AmTypeListResponseDTO resposne = new AmTypeListResponseDTO();
         try {
             List<AmType> amTypesResp = new ArrayList<>();
@@ -1085,7 +1086,7 @@ public class AuditService {
                     AmTypeExt amTypeExt = new AmTypeExt();
                     amTypeDto.setAmTypeExt(amTypeExt);
                 }
-                amTypeDto.getAmTypeExt().setAmType(null);                            
+                amTypeDto.getAmTypeExt().setAmType(null);
                 amTypesResp.add(amTypeDto);
             }
             resposne.setAmTypes(amTypesResp);
@@ -1094,15 +1095,15 @@ public class AuditService {
         }
         return resposne;
     }
-    
+
     public AmTypeListResponseDTO getAuditTypeHistory(AuditTypeHistoryRequestDTO req){
         AmTypeListResponseDTO response = new AmTypeListResponseDTO();
         response.setAmTypes(auditDAO.getAmTypeHist(req.getAuditTypeCode(), req.getBusinessUnit()));
         return response;
     }
-    
+
     public List<AmAuditToPgrpTabDTO> loadDataIntoPgrpTabDTO(List<Object[]> req){
-        
+
         List<AmAuditToPgrpTabDTO> amAuditToPgrpTabObj = new ArrayList<>();
         for(Object[] temp : req){
             AmAuditToPgrpTabDTO tempAmAuditToPgrpObj =  new AmAuditToPgrpTabDTO();
@@ -1116,12 +1117,12 @@ public class AuditService {
             tempAmAuditToPgrpObj.setDescription((String)temp[7]);
             amAuditToPgrpTabObj.add(tempAmAuditToPgrpObj);
         }
-        
+
         return amAuditToPgrpTabObj;
     }
-    
+
     public List<AmAuditToCommCodeTabDTO> loadDataIntoCommCodeTabDTO(List<Object[]> req) {
-        
+
         List<AmAuditToCommCodeTabDTO> amAuditToCommCodeTabObj = new ArrayList<>();
         for (Object[] temp : req) {
             AmAuditToCommCodeTabDTO tempAmAuditToCommCodeObj = new AmAuditToCommCodeTabDTO();
@@ -1135,12 +1136,12 @@ public class AuditService {
             tempAmAuditToCommCodeObj.setDescription((String) temp[7]);
             amAuditToCommCodeTabObj.add(tempAmAuditToCommCodeObj);
         }
-        
+
         return amAuditToCommCodeTabObj;
     }
-    
+
     public List<AmAuditToPartNumTabDTO> loadDataIntoPartNumTabDTO(List<Object[]> req) {
-        
+
         List<AmAuditToPartNumTabDTO> amAuditToPartNumTabObj = new ArrayList<>();
         for (Object[] temp : req) {
             AmAuditToPartNumTabDTO tempAmAuditToPartNumObj = new AmAuditToPartNumTabDTO();
@@ -1155,11 +1156,11 @@ public class AuditService {
             tempAmAuditToPartNumObj.setDescription((String) temp[8]);
             amAuditToPartNumTabObj.add(tempAmAuditToPartNumObj);
         }
-        
+
         return amAuditToPartNumTabObj;
     }
-    
- 
+
+
     public List<AmAuditToProcTabDTO> loadDataIntoProcCodeTabDTO(List<Object[]> req) {
 
         List<AmAuditToProcTabDTO> amAuditToProcCodeTabObj = new ArrayList<>();
@@ -1178,7 +1179,7 @@ public class AuditService {
 
         return amAuditToProcCodeTabObj;
     }
-    
+
     private AmRecordAndDescriptionDTO setDataIntoAuditIdentificationDTO(Object[] temp){
 
         AmRecordAndDescriptionDTO amRecordAndDesc =  new AmRecordAndDescriptionDTO();
@@ -1260,35 +1261,35 @@ public class AuditService {
             logger.debug("Audit identification information fetched from database is null or empty.");
         }
         return amRecordAndDesc;
-    
+
     }
-    
+
     private List<PassFailCodesDTO> getPassFailCodes(List<String> businessUnits){
-        
+
         List<PassFailCodesDTO> response = auditDAO.getPassFailCodes(businessUnits);
-        
+
         return response;
-    }    
-    
+    }
+
     private List<AmResult> getSavedCriteria(long amsn, String businessUnit){
         List<AmResult> amResultList = auditDAO.getSavedCriteriaList(amsn, businessUnit);
         return amResultList;
     }
-    
+
     private CommonCriteriaQueryResponseDTO getAmCriteriaDetail(long critSn, String businessUnit, Long critRev, String critType){
         CommonCriteriaQueryResponseDTO amResultList = auditDAO.getAmCriteriaDetails(critSn, businessUnit, critRev, critType);
         return amResultList;
     }
-     
+
 //    private List<CriteriaRowOrderResponseDTO> getProcessByCriteria(String critCode, long amsn, List<String> businessUnits){
 //        return auditDAO.getProcessByCriteria(critCode, amsn, businessUnits);
 //    }
-    
+
     private AmResult getAmResultRecord(UpdateCriteriaRequestDTO request){
         AmResult amResult = auditDAO.getCriteriaByCritSn (request.getAmsn(), request.getCritSn(), request.getCritCode(), request.getCritType(), request.getBusinessUnit());
         return amResult;
     }
-    
+
     @Transactional
     public AuditSaveResponseDTO updateBlankResult(UpdateBlankResultRequestDTO req) throws Exception {
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
@@ -1348,14 +1349,14 @@ public class AuditService {
         } else {
             response.setSuccess(false);
         }
-        
+
         return response;
     }
-    
+
     public AuditSaveResponseDTO updateCriteria(UpdateCriteriaRequestDTO request, String remoteHost) throws UnknownHostException, Exception  {
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
         long resultMtsn = 0;
-    
+
         AmResult amResult = this.getAmResultRecord(request);
         AmResult originalAmResult = new AmResult(amResult);
         if(request.getResultMemoText() != null){
@@ -1367,7 +1368,7 @@ public class AuditService {
         };
         amResult.setResultAttachmentGrp(request.getResultAttachmentGrp());
         logger.debug("AMResult : " + amResult + ", and Request: " + request);
-        amResult.setCaRequired(((request.getCaRequired() == null) ? "F" : request.getCaRequired()));        
+        amResult.setCaRequired(((request.getCaRequired() == null) ? "F" : request.getCaRequired()));
         amResult.setPfCode(request.getPassFailCode());
         amResult.setScore(request.getScore());
         amResult.setOperationStatus(request.getOperationStatus());
@@ -1379,11 +1380,11 @@ public class AuditService {
             amResult.setCaNumber(request.getCaNumber());
         }
         String[] excludedProperties = {"amResultPk", "whoModified", "revisionDate", "revision", "isTextRevised", "revision"};
-        boolean canSave = (PropertyHelper.isModified(originalAmResult, amResult, false, excludedProperties) || 
+        boolean canSave = (PropertyHelper.isModified(originalAmResult, amResult, false, excludedProperties) ||
                     ("T".equalsIgnoreCase(amResult.getIsTextRevised())));
         if(canSave){
             Boolean isSuccess = auditDAO.updateAmResult(amResult, false);
-            response.setIsSuccess(isSuccess); 
+            response.setIsSuccess(isSuccess);
             if(isSuccess){
                 response.setAmResult(amResult);
                 transactionManagementService = transactionManagementService.getInstance();
@@ -1393,18 +1394,18 @@ public class AuditService {
 
         return response;
     }
-    
+
     @Transactional
     public CriteriaDetailsResponseDTO addAuditResult(AuditResultAddRequestDTO req) throws Exception {
         CriteriaDetailsResponseDTO response = new CriteriaDetailsResponseDTO();
-        
+
         Session session = sessionFactory.getCurrentSession();
         CommonCriteriaQueryResponseDTO commCrit = null;
         if ("Common".equals(req.getCritType())) {
             // get criteria
             commCrit = auditDAO.getAmCriteriaDetails(session, req.getCritSn(), req.getOrigBusinessUnit(), req.getCritRev(), "Common");
         }
-        
+
         AmResult amres = new AmResult();
         PropertyHelper.copyProperties(req, amres);
         if (commCrit != null && commCrit.getAttachmentGrp() > 0) {
@@ -1421,7 +1422,7 @@ public class AuditService {
         }
         Date now = utilDAO.getCurrentUTCDate();
         amres.setRevisionDate(now);
-        
+
         if(StringUtils.isNotEmpty(req.getBlankInstructions())) {
             //TODO
             long mtsn = memosDAO.updateMemo(session, "AM", req.getBlankInstructions(), req.getBusinessUnit(), 0);
@@ -1429,7 +1430,7 @@ public class AuditService {
         }
 
         auditDAO.updateAmResult(session, amres, true);
-        
+
         response.setAmResult(amres);
         if (commCrit != null) {
             PropertyHelper.copyProperties(commCrit, response);
@@ -1437,7 +1438,7 @@ public class AuditService {
         if ("X".equals(amres.getCritType()) ) {
             response.setCritDesc(amres.getBlankCritDesc());
         }
-        
+
         return response;
     }
     public SavedCriteriaListResponseDTO getCriteria(SavedCriteriaListRequestDTO request) throws Exception{
@@ -1479,7 +1480,7 @@ public class AuditService {
 
         //ToDo: Order List<AmResult> by Crit_Group_Order, Crit_Code_Order, crit_code, crit_sn.
         criteriaList = sortCriteria(new ArrayList<>(criteriaSet));
-        
+
         List<PassFailCodesDTO> pfCodes = this.getPassFailCodes(businessUnits);
         List<GOperationStatus> gOperationStatus = auditDAO.getGOperationStatus(businessUnits);
         List<GOperationStatusDTO> operationStatus = new ArrayList<>();
@@ -1496,26 +1497,26 @@ public class AuditService {
         CaPwadmin caPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), CaPwadmin.class);
         Long amsn = amRecord.getAmsn();
         List<Correct> caRecordsList = correctiveActionDAO.getListOfGeneratedLinkedCAsBasedOnModule("AM", amsn, userInfo.getBusinessUnit());
-        
+
         List<String> empSkillList = userDao.getSkillsForModule(userInfo.getLoginId(), userInfo.getBusinessUnit(), "AM");
         addRowOrderToCriteriaList(criteriaList);
         SavedCriteriaListResponseDTO response = new SavedCriteriaListResponseDTO();
-        response.setCriteriaDetailsResponseListDTO(criteriaList); 
+        response.setCriteriaDetailsResponseListDTO(criteriaList);
         response.setPassFailCodesListDTO(pfCodes);
         response.setgOperationStatusList(operationStatus);
-        response.setEmployeeSkills(empSkillList); 
+        response.setEmployeeSkills(empSkillList);
         response.setAuditRecord(amRecord);
         response.setCaPwadmin(caPwAdmin);
         response.setAmType(amTypeRecord);
         response.setCaRecordsList(caRecordsList);
-        
+
         AmTypeDTO amTypeDto = new AmTypeDTO();
         amTypeDto.setRequestPassFail(amTypeRecord.getReqPassFail());
         amTypeDto.setAuditTypeCode(amTypeRecord.getAuditTypeCode());
         amTypeDto.setTypeDesc(amTypeRecord.getTypeDesc());
         amTypeDto.setTypeRev(amTypeRecord.getTypeRev());
         response.setAuditSettings(amTypeDto);
-        
+
          //Do not lock if audit is readonly
 //        if(request.isLockRecord()){
 //            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getAmSn(), "AM", request.getLoginId(), request.getBusinessUnit(), false);
@@ -1526,7 +1527,7 @@ public class AuditService {
 //        }
         return response;
     }
-    
+
     private void addRowOrderToCriteriaList(List<CriteriaDetailsResponseDTO> criteriaList){
         long i = 0;
         for(CriteriaDetailsResponseDTO criteria: criteriaList){
@@ -1534,7 +1535,7 @@ public class AuditService {
             criteria.setRowOrder(i);
         }
     }
-    
+
     public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request, String remoteHost) throws Exception{
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBusinessUnit());
         //Todo : Check for updateRelation in memotext? and other fields.
@@ -1547,17 +1548,17 @@ public class AuditService {
         if(request.getAttachmentGrp() != 0){
            amRecord.setAttachmentGrp(request.getAttachmentGrp());
         }
-        
+
         amRecord.setAuditPerformedBy(request.getAuditPerformedBy());
         amRecord.setPassFail(request.getPassFailCode());
-        amRecord.setRevision(amRecord.getRevision() + 1);        
+        amRecord.setRevision(amRecord.getRevision() + 1);
         amRecord.setWhoModified(userInfo.getLoginId());
         Date currentDBDate = dateUtils.getCurrentUTCDate();
         amRecord.setDateModified(currentDBDate);
-        
+
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
         isSuccess = auditDAO.updateAmRecord(amRecord, false);
-        
+
         if(isSuccess){
             transactionManagementService = transactionManagementService.getInstance();
             transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditSave.toString(), remoteHost, 1);
@@ -1565,13 +1566,13 @@ public class AuditService {
         response.setIsSuccess(isSuccess);
         return response;
     }
-    
+
     public ReassignAuditResponseDTO reassignAudit(ReassignAuditRequestDTO req, String remoteHost) throws Exception{
         ReassignAuditResponseDTO response = new ReassignAuditResponseDTO();
         Boolean foundAssignTo = false;
         Boolean isSuccess = false;
-        
-        
+
+
         AmRecord amRecord = auditDAO.getAmRecord(req.getAmsn(), userInfo.getBusinessUnit());
         AmRecord oldAmRecord = new AmRecord();
         if (amRecord != null) {
@@ -1607,11 +1608,11 @@ public class AuditService {
                 }
             }
         }
-        
+
         String fullName = null;
         if ( foundAssignTo ) {
             // updateRelation audit record
-            amRecord.setRevision(amRecord.getRevision() + 1);        
+            amRecord.setRevision(amRecord.getRevision() + 1);
             amRecord.setWhoModified(userInfo.getLoginId());
             Date currentDBDate = dateUtils.getCurrentUTCDate();
             amRecord.setDateModified(currentDBDate);
@@ -1631,41 +1632,41 @@ public class AuditService {
 //                int escNotify = amType.getEscNotify().intValue();
 //                amRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotify, amRecord.getBusinessUnit())); // should not calculate with current date
 //            }
-            
-            isSuccess = auditDAO.updateAmRecord(amRecord, false);        
+
+            isSuccess = auditDAO.updateAmRecord(amRecord, false);
         }
-        
+
         if(isSuccess){
             //get assigned_to name
             fullName = utilService.loginOrGroup(amRecord.getAssignedTo(), amRecord.getBusinessUnit());
             // send Email?
-            
-            emailService.createEmailRecord(null,Long.toString(amRecord.getAmsn()), "AM", amRecord.getAssignedTo(), amRecord.getAuditStatus(), 
-                                  userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
+
+            emailService.createEmailRecord(null,Long.toString(amRecord.getAmsn()), "AM", amRecord.getAssignedTo(), amRecord.getAuditStatus(),
+                                  userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null,
                                   null, amRecord.getAmsn(), 0, null,  null,
                                   null, null,  false,
                                   false,"", "", "", null, null, null);
-            
+
             transactionManagementService = transactionManagementService.getInstance();
             transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
-        
+
             // escalation
             response.setWhoModified(amRecord.getWhoModified());
             response.setDateModified(amRecord.getDateModified());
             response.setRevision(amRecord.getRevision());
             response.setAssignedTo(amRecord.getAssignedTo());
             response.setAssignedToName(fullName);
-            
+
             List<String> buList = new ArrayList<>();
 //            buList.add(amRecord.getBusinessUnit());
             buList = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
             AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), buList);
 
             AmTypeExt amTypeExObj = amType.getAmTypeExt();
-            
-            if(amTypeExObj == null) {           
+
+            if(amTypeExObj == null) {
                 amTypeExObj = new AmTypeExt();
-            }       
+            }
 
             boolean result = notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false, "", "");
             logger.debug(result);
@@ -1677,9 +1678,9 @@ public class AuditService {
 //            }
         }
         response.setIsSuccess(isSuccess);
-         
+
         return response;
-    }     
+    }
 
     private List<CriteriaDetailsResponseDTO> sortCriteria(List<CriteriaDetailsResponseDTO> criteriaList) {
         Collections.sort(criteriaList, new Comparator() {
@@ -1732,7 +1733,7 @@ public class AuditService {
             });
         return criteriaList;
     }
-    
+
     public GetAuditCommonCriteriaListResponseDTO getAMCommonCriteria() {
         GetAuditCommonCriteriaListResponseDTO response = new GetAuditCommonCriteriaListResponseDTO();
         List<String> buList = new ArrayList<>();
@@ -1746,7 +1747,7 @@ public class AuditService {
         response.setAuditCommonCriteriaList(critList);
         return response;
     }
-    
+
     public GetCommodityCodesResponseDTO getCommodityCodeList(GetCommodityCodesRequestDTO request){
         GetCommodityCodesResponseDTO response = new GetCommodityCodesResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
@@ -1760,13 +1761,13 @@ public class AuditService {
         } else {
             businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        
+
         List<GCommCode> commCodeList = gCommCodeDAO.getCommodityCodeList(request.getCommodityCode(), request.getDescription(), businessUnitList);
         response.setCommodityCodeList(commCodeList);
         return response;
     }
 
-    
+
     public GetAmCommodityCodeToCommonCritListResponseDTO getActivatedAndOrDeactivatedCommodityToCommonCritRelList(GetAmCommodityCodeToCommonCritListRequestDTO request){
         GetAmCommodityCodeToCommonCritListResponseDTO response = new GetAmCommodityCodeToCommonCritListResponseDTO();
 
@@ -1786,7 +1787,7 @@ public class AuditService {
         response.setCommodityToCommonCritList(commodityToCommonCritList);
         return response;
     }
-    
+
     public GetAuditCommonCriteriaListResponseDTO getAmCommonCriteriaList(GetAuditCommonCriteriaListRequestDTO req){
         GetAuditCommonCriteriaListResponseDTO response = new GetAuditCommonCriteriaListResponseDTO();
         GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
@@ -1806,7 +1807,7 @@ public class AuditService {
         response.setAuditCommonCriteriaList(amCommonCritList);
         return response;
     }
-    
+
     public AuditCommonCriteriaUpdateResponseDTO updateAmCommonCriteria(AuditCommonCriteriaUpdateRequestDTO request) throws Exception{
         AuditCommonCriteriaUpdateResponseDTO response = new AuditCommonCriteriaUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
@@ -1842,7 +1843,7 @@ public class AuditService {
                         saveCrit.setWhoModified(userInfo.getLoginId());
                         saveCrit.setCritDate(dateUtils.getCurrentUTCDate());
                         auditDAO.updateCommonCriteria(saveCrit, false, false, amCrit);
-                        response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList)); 
+                        response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
                     }else{
                         AmCommCrit saveCrit = new AmCommCrit();
                         BeanUtils.copyProperties(request.getAuditCommonCriteria(), saveCrit);
@@ -1859,7 +1860,7 @@ public class AuditService {
                         response.setAuditCommonCriteria(auditDAO.getAmCommonCriteria(request.getAuditCommonCriteria().getCritCode(), businessUnitList));
                     }
                 }else{
-                   response.setMessage("USE_AM_COMM_HISTORY"); 
+                   response.setMessage("USE_AM_COMM_HISTORY");
                 }
             }
         }
@@ -1911,7 +1912,7 @@ public class AuditService {
         }
         return response;
     }
-    
+
     public AuditSpecificCriteriaUpdateResponseDTO updateAmSpecificCriteria(AuditSpecificCriteriaUpdateRequestDTO request) throws Exception{
         AuditSpecificCriteriaUpdateResponseDTO response = new AuditSpecificCriteriaUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
@@ -1973,7 +1974,7 @@ public class AuditService {
                                 request.getAmCriteria().getAuditType(), businessUnitList));
                         }
                     }else{
-                       response.setMessage("USE_AM_SPECIFIC_HISTORY"); 
+                       response.setMessage("USE_AM_SPECIFIC_HISTORY");
                     }
                 }
             }
@@ -2031,7 +2032,7 @@ public class AuditService {
         }
         return response;
     }
-    
+
     public String specificCriteriaValidation(String auditType, String location, String supplier, String siteCode, String partNumber, List<String> businessUnitList){
         String response = new String();
         if(!isNullorEmpty(auditType)){
@@ -2064,14 +2065,14 @@ public class AuditService {
         }
         return response;
     }
-    
+
     public GetAuditCommonCriteriaListResponseDTO getAmCommonCriteriaHist(AmCommonCriteriaHistRequestDTO req){
         GetAuditCommonCriteriaListResponseDTO response = new GetAuditCommonCriteriaListResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         response.setAuditCommonCriteriaList(auditDAO.getAmCommonCriteriaHist(req.getCritSn(), businessUnitList));
         return response;
     }
-    
+
     public AmCommToCritSaveOrUpdateRequestDTO amCommodityToCommonCritSaveOrUpdate(AmCommToCritSaveOrUpdateRequestDTO request) throws SQLException{
         AmCommToCritSaveOrUpdateRequestDTO response = new AmCommToCritSaveOrUpdateRequestDTO();
         List<AmCommToCrit> amCommToCommonCritList = request.getAuditCommodityCodeToCommonCritList();
@@ -2094,19 +2095,19 @@ public class AuditService {
             for(int i = 0; i < commodityToCommonCritListFromDb.size() && !found; i++) {
                 if (commodityToCommonCritListFromDb.get(i).getAmCommToCritPk() == amCommToCommonCritRecord.getAmCommToCritPk()) {
                     fectchedAmCommToCrit = commodityToCommonCritListFromDb.get(i);
-                    found = true; 
-                }   
+                    found = true;
+                }
             }
-            
+
             boolean isNew = isNull(fectchedAmCommToCrit);
             boolean canSave = false;
-            
+
             AmCommToCrit updatesAmCommToCrit = new AmCommToCrit();
             BeanUtils.copyProperties(amCommToCommonCritRecord, updatesAmCommToCrit,PropertyHelper.getNullPropertyNames(amCommToCommonCritRecord));
 
             if (isNew) {
                 canSave = true;
-                amCommToCritUpdate = updatesAmCommToCrit;    
+                amCommToCritUpdate = updatesAmCommToCrit;
             } else {
                 String[] excludedProperties = {"amCommToCritPk","critDesc","dateModified","whoModified"};
                 if(!request.isActivateCriterias()){
@@ -2136,13 +2137,13 @@ public class AuditService {
             criteriaDAO.writeAmCommToCrit(amCommToCritUpdate, isNew);
             updatedListOfCommodityToCommonCrit.add(amCommToCritUpdate);
         }
-        
+
         List<AmCommToCrit> resp = criteriaDAO.getAmCommToCritList(request.getCommRefNum(), businessUnitList);
         response.setAuditCommodityCodeToCommonCritList(resp);
         return response;
     }
-    
-    
+
+
     public GetAmProcessCodesToCommonCritListResponseDTO getActivatedAndOrDeactivatedProcessToCommonCritRelList(GetAmProcessCodesToCommonCritListRequestDTO request){
         GetAmProcessCodesToCommonCritListResponseDTO response = new GetAmProcessCodesToCommonCritListResponseDTO();
 
@@ -2160,12 +2161,12 @@ public class AuditService {
         else{
             processToCommonCritList = criteriaDAO.getAmProcessToCritList(request.getProcessCode(), businessUnitList);
         }
-        
+
         response.setProcessCodesToCommonCritList(processToCommonCritList);
         return response;
-    
+
     }
-    
+
     public AmProcessToCritSaveOrUpdateRequestDTO amProcessToCommonCritSaveOrUpdate(AmProcessToCritSaveOrUpdateRequestDTO request) throws SQLException{
         AmProcessToCritSaveOrUpdateRequestDTO response = new AmProcessToCritSaveOrUpdateRequestDTO();
         List<AmProcessToCrit> amProcessToCommonCritList = request.getAuditProcessCodeToCommonCritList();
@@ -2188,19 +2189,19 @@ public class AuditService {
             for(int i = 0; i < processToCommonCritListFromDb.size() && !found; i++) {
                 if (processToCommonCritListFromDb.get(i).getAmProcessToCritPk() == amProcessToCommonCritRecord.getAmProcessToCritPk()) {
                     fectchedAmProcessToCrit = processToCommonCritListFromDb.get(i);
-                    found = true; 
-                }   
+                    found = true;
+                }
             }
-            
+
             boolean isNew = isNull(fectchedAmProcessToCrit);
             boolean canSave = false;
-            
+
             AmProcessToCrit updatesProcessToCrit = new AmProcessToCrit();
             BeanUtils.copyProperties(amProcessToCommonCritRecord, updatesProcessToCrit,PropertyHelper.getNullPropertyNames(amProcessToCommonCritRecord));
-            
+
             if (isNew) {
                 canSave = true;
-                amProcessToCritUpdate = updatesProcessToCrit;    
+                amProcessToCritUpdate = updatesProcessToCrit;
             } else {
                 String[] excludedProperties = {"amProcessToCritPk","critDesc","dateModified","whoModified"};
                 if(!request.isActivateCriterias()){
@@ -2233,7 +2234,7 @@ public class AuditService {
         response.setAuditProcessCodeToCommonCritList(updatedListOfProcessToCommonCrit);
         return response;
     }
-    
+
     public AuditTypeCommonCritResponseDTO getActivatedAndOrDeactivatedAuditTypeToCommonCritRelList(AuditTypeCommonCritRequestDTO request) throws Exception {
         AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
         List<String> businessUnitList;
@@ -2252,7 +2253,7 @@ public class AuditService {
         response.setAuditTypeToCommonCritList(auditToCommonCritList);
         return response;
     }
-        
+
     public AuditTypeCommonCritResponseDTO amAuditTypeToCommonCritSaveOrUpdate(AuditTypeCommCritSaveRequestDTO request) throws Exception {
         AuditTypeCommonCritResponseDTO response = new AuditTypeCommonCritResponseDTO();
         List<AmAuditToCrit> amAuditToCommonCritList = request.getAuditAuditTypeToCommonCritList();
@@ -2275,19 +2276,19 @@ public class AuditService {
             for(int i = 0; i < auditTypeToCommonCritListFromDb.size() && !found; i++) {
                 if (auditTypeToCommonCritListFromDb.get(i).getAmAuditToCritPk() == amAuditTypeToCommonCritRecord.getAmAuditToCritPk()) {
                     fectchedAmAuditTypeToCrit = auditTypeToCommonCritListFromDb.get(i);
-                    found = true; 
-                }   
+                    found = true;
+                }
             }
-            
+
             boolean isNew = isNull(fectchedAmAuditTypeToCrit);
             boolean canSave = false;
-            
+
             AmAuditToCrit updatesAuditTypeToCrit = new AmAuditToCrit();
             BeanUtils.copyProperties(amAuditTypeToCommonCritRecord, updatesAuditTypeToCrit,PropertyHelper.getNullPropertyNames(amAuditTypeToCommonCritRecord));
-            
+
             if (isNew) {
                 canSave = true;
-                amAuditTypeToCritUpdate = updatesAuditTypeToCrit;    
+                amAuditTypeToCritUpdate = updatesAuditTypeToCrit;
             } else {
                 String[] excludedProperties = {"amAuditToCritPk","critDesc","dateModified","whoModified"};
                 if(!request.isActivateCriterias()){
@@ -2320,7 +2321,7 @@ public class AuditService {
         response.setAuditTypeToCommonCritList(updatedListOfAuditTypeToCommonCrit);
         return response;
     }
-    
+
     public GetPartGroupResponseDTO getPartGroupForPartGroupToCommonInAudit(GetPartGroupForAMRequestDTO request){
         GetPartGroupResponseDTO response = new GetPartGroupResponseDTO();
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
@@ -2364,12 +2365,12 @@ public class AuditService {
         else{
             partGroupToCommonCritList = criteriaDAO.getAmPartGroupToCritList(request.getPartGroup(), businessUnitList);
         }
-        
+
         response.setPartGroupToCommonCritList(partGroupToCommonCritList);
         return response;
     }
-    
-    
+
+
     public AmPartGroupToCritSaveOrUpdateRequestDTO amPartGroupToCommonCritSaveOrUpdate(AmPartGroupToCritSaveOrUpdateRequestDTO request) throws SQLException{
         AmPartGroupToCritSaveOrUpdateRequestDTO response = new AmPartGroupToCritSaveOrUpdateRequestDTO();
         List<AmPgrpToCrit> amPartGroupToCommonCritList = request.getAuditPgrpToCommonCritList();
@@ -2392,19 +2393,19 @@ public class AuditService {
             for(int i = 0; i < partGroupToCommonCritListFromDb.size() && !found; i++) {
                 if (partGroupToCommonCritListFromDb.get(i).getAmPgrpToCritPk() == amProcessToCommonCritRecord.getAmPgrpToCritPk()) {
                     fectchedAmPartGroupToCrit = partGroupToCommonCritListFromDb.get(i);
-                    found = true; 
-                }   
+                    found = true;
+                }
             }
-            
+
             boolean isNew = isNull(fectchedAmPartGroupToCrit);
             boolean canSave = false;
-            
+
             AmPgrpToCrit updatesPartGroupToCrit = new AmPgrpToCrit();
             BeanUtils.copyProperties(amProcessToCommonCritRecord, updatesPartGroupToCrit,PropertyHelper.getNullPropertyNames(amProcessToCommonCritRecord));
-            
+
             if (isNew) {
                 canSave = true;
-                amPartGroupToCritUpdate = updatesPartGroupToCrit;    
+                amPartGroupToCritUpdate = updatesPartGroupToCrit;
             } else {
                 String[] excludedProperties = {"amPgrpToCritPk","critDesc","dateModified","whoModified"};
                 if(!request.isActivateCriterias()){
@@ -2438,7 +2439,7 @@ public class AuditService {
         response.setAuditPgrpToCommonCritList(resp);
         return response;
     }
-    
+
     public AuditSchedulingQueryResponseDTO getAuditSchedulingList(AuditSchedulingQueryRequestDTO request){
         AuditSchedulingQueryResponseDTO response = new AuditSchedulingQueryResponseDTO();
 //        List<String> availableAuditTypes = auditDAO.getAvailableAuditTypes(request.getBusinessUnit());
@@ -2466,44 +2467,44 @@ public class AuditService {
 //            }
 //        }sdsdi,.lfnghs
 //        HashMap<String, String> auditTypesAvailableToViewOnly = new HashMap<>();
-//        
+//
 //        //AuditTypes which are available to view and/or edit
 //        for(String key: auditTypesToView){
 //            auditTypesAvailableToViewOnly.put(key, key);    //Key and value both are samejfggvybnyg
 //        }
-//        
+//
 //        //Keep AuditTypes which are available to view only(not available for edit)
 //        for(String key: auditTypesToEdit){
 //            auditTypesAvailableToViewOnly.remove(key);    //Key and value both are same
 //        }
 //        for(AuditListResultDTO audit : resultList){
 //            if (auditTypesAvailableToViewOnly.containsKey(audit.getAuditType())) {
-//                audit.setIsAuditViewOnly(Boolean.TRUE); 
+//                audit.setIsAuditViewOnly(Boolean.TRUE);
 //            }else{
 //                audit.setIsAuditViewOnly(Boolean.FALSE);
 //            }
 //        }
-        response.setAmRecordList(tempList); 
+        response.setAmRecordList(tempList);
         return response;
     }
 
     public List<AmType> getAuditSchedulingTypeSelect(AuditSchedulingTypeRequestDTO request) throws Exception {
-        
+
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<AcSecurityGroupDTO> securityGroupList = securityDAO.getSecurityGroups(request.getLoginID(), request.getBusinessUnit());
         List<String> securityGroup = new ArrayList();
 
-        for (AcSecurityGroupDTO securityGroupList1 : securityGroupList) {  
+        for (AcSecurityGroupDTO securityGroupList1 : securityGroupList) {
              securityGroup.add(securityGroupList1.getSecurityGroup());
         }
-        
+
         List<String> AMTypesToCreate = securityDAO.getUserAMTypesCreate(request.getBusinessUnit(), businessUnitList, securityGroup);
         List<AmType> response = auditDAO.getAmTypeForScheduling(businessUnitList, AMTypesToCreate);
-        
+
         return response;
     }
-   
-  
+
+
     public AmAuditToCommSaveOrDeleteRequestDTO saveAmAuditToComm(AmAuditToCommSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToCommSaveOrDeleteRequestDTO response = new AmAuditToCommSaveOrDeleteRequestDTO();
         List<AmAuditToComm> amAuditToCommList = request.getAmAuditToCommList();
@@ -2518,7 +2519,7 @@ public class AuditService {
                     response.setMessage("COMMODITY_CODE_NOT_FOUND");
                     return response;
                 }
-            } 
+            }
         }
         /**commodity validation ends*/
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
@@ -2532,19 +2533,19 @@ public class AuditService {
             for(int i = 0; i < amAuditToCommListFromDb.size() && !found; i++) {
                 if (amAuditToCommListFromDb.get(i).getCommRefNum().equals(amAuditToCommRecord.getCommRefNum())) {
                     fectchedAmAuditToComm = amAuditToCommListFromDb.get(i);
-                    found = true; 
-                }   
+                    found = true;
+                }
             }
-            
+
             boolean isNew = isNull(fectchedAmAuditToComm);
             boolean canSave = false;
-            
+
             AmAuditToComm updatesAmAuditToComm = new AmAuditToComm();
             BeanUtils.copyProperties(amAuditToCommRecord, updatesAmAuditToComm,PropertyHelper.getNullPropertyNames(amAuditToCommRecord));
-            
+
             if (isNew) {
                 canSave = true;
-                amAuditToCommUpdate = updatesAmAuditToComm;    
+                amAuditToCommUpdate = updatesAmAuditToComm;
             }
             if (!canSave) {
 //                updatedListOfAmAuditToComm.add(amAuditToCommUpdate);
@@ -2552,7 +2553,7 @@ public class AuditService {
             if (!canSave) {
                 continue;
             }
-            
+
             if (isNew){
                 amAuditToCommUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 amAuditToCommUpdate.setAmsn(request.getAmsn());
@@ -2565,7 +2566,7 @@ public class AuditService {
         response.setAmAuditToCommList(updatedAmAuditToCommListFromDb);
         return response;
     }
-    
+
     public AmAuditToCommSaveOrDeleteRequestDTO deleteAmAuditToComm(AmAuditToCommSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToCommSaveOrDeleteRequestDTO response = new AmAuditToCommSaveOrDeleteRequestDTO();
         List<AmAuditToComm> amAuditToCommList = request.getAmAuditToCommList();
@@ -2577,8 +2578,8 @@ public class AuditService {
         response.setAmAuditToCommList(amAuditToCommListFromDb);
         return response;
     }
-        
-    
+
+
     private List<AmAuditToComm> loadAmAuditToComm(List<Object[]> objectArrayList){
         List<AmAuditToComm> response = new ArrayList<>();
         for (Object[] temp : objectArrayList) {
@@ -2593,10 +2594,10 @@ public class AuditService {
             tempAmAuditToCommCodeObj.setDescription((String) temp[7]);
             response.add(tempAmAuditToCommCodeObj);
         }
-        
+
         return response;
     }
-    
+
     public AmPassFailCodesResponseDTO getAmPassFailCodes(AmPassFailCodesRequestDTO req) {
         AmPassFailCodesResponseDTO response = new AmPassFailCodesResponseDTO();
 
@@ -2615,7 +2616,7 @@ public class AuditService {
         }
 
         List<AmPfCodes> result = auditDAO.getAmPfCodes(req.getPfCode(), req.getPfCodeDesc(), req.getPfCodeStatus(), req.getrStatus(), buList);
-        
+
         int max = (int)gSetup.getMaxRecordCount();
         if(max > 0 && result.size() > max) {
             response.setAmPfCodes(result.subList(0, max));
@@ -2624,10 +2625,10 @@ public class AuditService {
             response.setAmPfCodes(result);
             response.setMaxExceeded(false);
         }
-        
+
         return response;
     }
-    
+
     public AmObjectiveCommentsResponseDTO getObjectiveComments(AmObjectiveCommentsRequestDTO req) {
         AmObjectiveCommentsResponseDTO response = new AmObjectiveCommentsResponseDTO();
 
@@ -2657,12 +2658,12 @@ public class AuditService {
 
         return response;
     }
-    
+
     @Transactional
     public AmPassFailCodeSaveResponseDTO saveAmPassFailCode(AmPassFailCodeSaveRequestDTO req) throws Exception {
         AmPassFailCodeSaveResponseDTO response = new AmPassFailCodeSaveResponseDTO();
         Session session = sessionFactory.getCurrentSession();
-        
+
         AmPfCodes rec = null;
         boolean newCode = req.getAmPfCodesPk() == 0;
         boolean isReactivate = req.isReactivate();
@@ -2709,16 +2710,16 @@ public class AuditService {
 
         return response;
     }
-    
+
     @Transactional
     public AmObjectiveCommentSaveResponseDTO saveAmObjectiveComment(AmObjectiveCommentSaveRequestDTO req) throws Throwable {
         AmObjectiveCommentSaveResponseDTO response = new AmObjectiveCommentSaveResponseDTO();
         Session session = sessionFactory.getCurrentSession();
-        
+
         AmObjComments rec = null;
         boolean newCode = req.getAmObjCommentsPk() == 0;
         boolean isReactivate = req.isReactivate();
-        
+
         if (req.getAmObjCommentsPk() > 0) {
             // get existing record
             rec = auditDAO.getObjectiveComment(session, req.getAmObjCommentsPk());
@@ -2737,7 +2738,7 @@ public class AuditService {
             rec.setRStatus("A");
             rec.setObjCommentMtsn(0L);
         }
-        
+
         if (newCode || isReactivate) {
             String duplicateCodeFoundMessage = codeMaintenanceUtilService.isDuplicateCodeFound(AmObjComments.class,
                     "shortDesc", req.getShortDesc(),
@@ -2772,14 +2773,14 @@ public class AuditService {
 
         return response;
     }
-    
+
     public AmAuditToPartNumberSaveOrDeleteRequestDTO saveAmAuditToPartNumber(AmAuditToPartNumberSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToPartNumberSaveOrDeleteRequestDTO response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
         List<AmAuditToPn> amAuditToPnList = request.getAmAuditToPnList();
 //        List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         List<Object[]> objectList = auditDAO.getAmAuditToPartNumTab(request.getAmsn(), userInfo.getBusinessUnit());
         List<AmAuditToPn> amAuditToPnListFromDb = loadAmAuditToPartNumber(objectList);
-        
+
         /**Part number validation starts*/
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), userInfo.getBusinessUnit());
         List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
@@ -2791,7 +2792,7 @@ public class AuditService {
                     response.setMessage("ENTERED_PART_NOT_FOUND");
                     return response;
                 }
-            } 
+            }
         }
         /**Part number validation ends*/
         for(AmAuditToPn amAuditToPnRecord : amAuditToPnList){
@@ -2801,24 +2802,24 @@ public class AuditService {
             for(int i = 0; i < amAuditToPnListFromDb.size() && !found; i++) {
                 if (amAuditToPnListFromDb.get(i).getPartNumber().equals(amAuditToPnRecord.getPartNumber())) {
                     fectchedAmAuditToPn = amAuditToPnListFromDb.get(i);
-                    found = true; 
-                }   
+                    found = true;
+                }
             }
-            
+
             boolean isNew = isNull(fectchedAmAuditToPn);
             boolean canSave = false;
-            
+
             AmAuditToPn updatesAmAuditToPn = new AmAuditToPn();
             BeanUtils.copyProperties(amAuditToPnRecord, updatesAmAuditToPn,PropertyHelper.getNullPropertyNames(amAuditToPnRecord));
-            
+
             if (isNew) {
                 canSave = true;
-                amAuditToPnUpdate = updatesAmAuditToPn;    
+                amAuditToPnUpdate = updatesAmAuditToPn;
             }
             if (!canSave) {
                 continue;
             }
-            
+
             if (isNew){
                 amAuditToPnUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 amAuditToPnUpdate.setAmsn(request.getAmsn());
@@ -2830,7 +2831,7 @@ public class AuditService {
         response.setAmAuditToPnList(updatedAmAuditToPnListFromDb);
         return response;
     }
-    
+
     private List<AmAuditToPn> loadAmAuditToPartNumber(List<Object[]> objectArrayList){
         List<AmAuditToPn> response = new ArrayList<>();
         for (Object[] temp : objectArrayList) {
@@ -2846,10 +2847,10 @@ public class AuditService {
             tempAmAuditToPartNumberObj.setDescription((String) temp[8]);
             response.add(tempAmAuditToPartNumberObj);
         }
-        
+
         return response;
     }
-    
+
     public AmAuditToPartNumberSaveOrDeleteRequestDTO deleteAmAuditToPartNumber(AmAuditToPartNumberSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToPartNumberSaveOrDeleteRequestDTO response = new AmAuditToPartNumberSaveOrDeleteRequestDTO();
         List<AmAuditToPn> amAuditToPnList = request.getAmAuditToPnList();
@@ -2861,7 +2862,7 @@ public class AuditService {
         response.setAmAuditToPnList(amAuditToPnListFromDb);
         return response;
     }
-    
+
     public AmAuditToPartGroupSaveOrDeleteRequestDTO saveAmAuditToPartGroup(AmAuditToPartGroupSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToPartGroupSaveOrDeleteRequestDTO response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
         List<AmAuditToPgrp> amAuditToPgrpList = request.getAmAuditToPartGrp();
@@ -2876,7 +2877,7 @@ public class AuditService {
                     response.setMessage("PART_GROUP_NOT_FOUND");
                     return response;
                 }
-            } 
+            }
         }
         /**Part number validation ends*/
         List<Object[]> objectList = auditDAO.getAmAuditToPgrpTab(request.getAmsn(), userInfo.getBusinessUnit());
@@ -2888,24 +2889,24 @@ public class AuditService {
             for(int i = 0; i < AmAuditToPgrpListFromDb.size() && !found; i++) {
                 if (AmAuditToPgrpListFromDb.get(i).getPartGroup().equals(amAuditToPgrpRecord.getPartGroup())) {
                     fectchedAmAuditToPgrp = AmAuditToPgrpListFromDb.get(i);
-                    found = true; 
-                }   
+                    found = true;
+                }
             }
-            
+
             boolean isNew = isNull(fectchedAmAuditToPgrp);
             boolean canSave = false;
-            
+
             AmAuditToPgrp updatesAmAuditToPgrp = new AmAuditToPgrp();
             BeanUtils.copyProperties(amAuditToPgrpRecord, updatesAmAuditToPgrp,PropertyHelper.getNullPropertyNames(amAuditToPgrpRecord));
-            
+
             if (isNew) {
                 canSave = true;
-                amAuditToPgrpUpdate = updatesAmAuditToPgrp;    
+                amAuditToPgrpUpdate = updatesAmAuditToPgrp;
             }
             if (!canSave) {
                 continue;
             }
-            
+
             if (isNew){
                 amAuditToPgrpUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 amAuditToPgrpUpdate.setAmsn(request.getAmsn());
@@ -2917,7 +2918,7 @@ public class AuditService {
         response.setAmAuditToPartGrp(updatedAmAuditToPgrpListFromDb);
         return response;
     }
-    
+
     private List<AmAuditToPgrp> loadAmAuditToPartGroup(List<Object[]> objectArrayList){
         List<AmAuditToPgrp> response = new ArrayList<>();
         for (Object[] temp : objectArrayList) {
@@ -2932,10 +2933,10 @@ public class AuditService {
             tempAmAuditToPartGroupObj.setDescription((String) temp[7]);
             response.add(tempAmAuditToPartGroupObj);
         }
-        
+
         return response;
     }
-    
+
     public AmAuditToPartGroupSaveOrDeleteRequestDTO deleteAmAuditToPartGroup(AmAuditToPartGroupSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToPartGroupSaveOrDeleteRequestDTO response = new AmAuditToPartGroupSaveOrDeleteRequestDTO();
         List<AmAuditToPgrp> amAuditToPgrpList = request.getAmAuditToPartGrp();
@@ -2945,10 +2946,10 @@ public class AuditService {
         List<Object[]> objectList = auditDAO.getAmAuditToPgrpTab(request.getAmsn(), userInfo.getBusinessUnit());
         List<AmAuditToPgrp> amAuditToPgrpListFromDb = loadAmAuditToPartGroup(objectList);
         response.setAmAuditToPartGrp(amAuditToPgrpListFromDb);
- 
+
         return response;
     }
-    
+
     public AmAuditToProcessCodeSaveOrDeleteRequestDTO saveAmAuditToProcessCode(AmAuditToProcessCodeSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToProcessCodeSaveOrDeleteRequestDTO response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
         List<AmAuditToProc> amAuditToProcList = request.getAmAuditToProcessCode();
@@ -2963,7 +2964,7 @@ public class AuditService {
                     response.setMessage("PROCESS_CODE_NOT_FOUND");
                     return response;
                 }
-            } 
+            }
         }
         /**Part number validation ends*/
         List<Object[]> objectList = auditDAO.getAmAuditToProcTab(request.getAmsn(), userInfo.getBusinessUnit());
@@ -2975,24 +2976,24 @@ public class AuditService {
             for(int i = 0; i < AmAuditToProcListFromDb.size() && !found; i++) {
                 if (AmAuditToProcListFromDb.get(i).getProcessCode().equals(amAuditToProcRecord.getProcessCode())) {
                     fectchedAmAuditToProc = AmAuditToProcListFromDb.get(i);
-                    found = true; 
-                }   
+                    found = true;
+                }
             }
-            
+
             boolean isNew = isNull(fectchedAmAuditToProc);
             boolean canSave = false;
-            
+
             AmAuditToProc updatesAmAuditToProc = new AmAuditToProc();
             BeanUtils.copyProperties(amAuditToProcRecord, updatesAmAuditToProc,PropertyHelper.getNullPropertyNames(amAuditToProcRecord));
-            
+
             if (isNew) {
                 canSave = true;
-                amAuditToProcUpdate = updatesAmAuditToProc;    
+                amAuditToProcUpdate = updatesAmAuditToProc;
             }
             if (!canSave) {
                 continue;
             }
-            
+
             if (isNew){
                 amAuditToProcUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 amAuditToProcUpdate.setAmsn(request.getAmsn());
@@ -3004,7 +3005,7 @@ public class AuditService {
         response.setAmAuditToProcessCode(updatedAmAuditToProcListFromDb);
         return response;
     }
-    
+
     private List<AmAuditToProc> loadAmAuditToProcessCode(List<Object[]> objectArrayList){
         List<AmAuditToProc> response = new ArrayList<>();
         for (Object[] temp : objectArrayList) {
@@ -3019,10 +3020,10 @@ public class AuditService {
             tempAmAuditToProcessObj.setDescription((String) temp[7]);
             response.add(tempAmAuditToProcessObj);
         }
-        
+
         return response;
     }
-    
+
     public AmAuditToProcessCodeSaveOrDeleteRequestDTO deleteAmAuditToProcessCode(AmAuditToProcessCodeSaveOrDeleteRequestDTO request) throws SQLException{
         AmAuditToProcessCodeSaveOrDeleteRequestDTO response = new AmAuditToProcessCodeSaveOrDeleteRequestDTO();
         List<AmAuditToProc> amAuditToProcList = request.getAmAuditToProcessCode();
@@ -3032,10 +3033,10 @@ public class AuditService {
         List<Object[]> objectList = auditDAO.getAmAuditToProcTab(request.getAmsn(), userInfo.getBusinessUnit());
         List<AmAuditToProc> amAuditToProcListFromDb = loadAmAuditToProcessCode(objectList);
         response.setAmAuditToProcessCode(amAuditToProcListFromDb);
- 
+
         return response;
     }
-    
+
     public AuditListResponseDTO deleteScheduledAudit(AmDeleteScheduledAuditRequestDTO request) throws Throwable {
         auditDAO.deleteScheduledAudit(request.getAmsn(), request.getBusinessUnit());
         QueryRequestDTO query = new QueryRequestDTO();
@@ -3044,7 +3045,7 @@ public class AuditService {
         AuditListResponseDTO response = queryAuditList(query);
         return response;
     }
-    
+
     public AuditListResponseDTO reactivateScheduledAudit(AmReactivateScheduledAuditRequestDTO request) throws Throwable {
         auditDAO.reactivateScheduledAudit(request.getAmsn(), request.getBusinessUnit());
         QueryRequestDTO query = new QueryRequestDTO();
@@ -3054,12 +3055,12 @@ public class AuditService {
         AuditListResponseDTO response = queryAuditList(query);
         return response;
     }
-    
+
     public AmPwadminDTO getAmPwadmin() throws Exception{
         AmPwadminDTO response = new AmPwadminDTO();
-        
+
         AmPwadmin amPwAdmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), AmPwadmin.class);
-        
+
         response.setPwadmin(amPwAdmin);
         return response;
     }
@@ -3069,7 +3070,7 @@ public class AuditService {
         AmReverseAuditResponseDTO response = new AmReverseAuditResponseDTO();
         AmRecord oldAmRecord = new AmRecord();
         Session session = sessionFactory.getCurrentSession();
-        
+
         AmRecord amRecord = auditDAO.getAmRecord(session, request.getAmsn(), request.getBusinessUnit());
         if (amRecord != null) {
             BeanUtils.copyProperties(amRecord, oldAmRecord);
@@ -3097,9 +3098,9 @@ public class AuditService {
                     amRecord.setDateApproved(null);
                     amRecord.setWhoApproved(null);
                 }
-                
+
                 auditDAO.updateAmRecord(session, amRecord, false);
-                
+
                 break;
             case "S":
                 amRecord.setDateStarted(null);
@@ -3114,7 +3115,7 @@ public class AuditService {
                 amRecord.setWhoModified(userInfo.getLoginId());
                 amRecord.setRevision(1);
                 amRecord.setEscsn((auditDAO.maxEscsn(session, request.getAmsn(), request.getBusinessUnit()) + 1));
-                
+
                 amRecord.setAuditApproved("F");
                 amRecord.setWhoApproved(null);
                 amRecord.setDateApproved(null);
@@ -3128,15 +3129,15 @@ public class AuditService {
                 auditDAO.deleteAmResultHistory(session, request.getAmsn(), request.getBusinessUnit());
 
                 auditDAO.updateAmRecord(session, amRecord, false);
-                
+
                 break;
             default:
                 response.setMessage("STATUS_NOT_BE_REVERSED");
                 return response;
         }
-        
+
         response.setAmRecord(amRecord);
-        
+
         return response;
     }
 
@@ -3146,10 +3147,10 @@ public class AuditService {
         List<AmCommCrit> pgrpToCommonCritList = new ArrayList();
         List<AmCommCrit> commodityToCommonCritList = new ArrayList();
         List<AmCommCrit> processToCommonCritList = new ArrayList();
-        
+
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         AmType amType = auditDAO.getAmType(request.getAuditType(), request.getTypeRev(), businessUnits);
-        
+
         String critType = "S";
         String criteriaAssociationType = "specific";
         List<AmAuditToPartNumTabDTO> partNumTabDataList;
@@ -3161,7 +3162,7 @@ public class AuditService {
         }
         List<AmCriteria> specificCriteriaList =  criteriaDAO.getSpecificCritForAudit(businessUnits, request.getSupplier(), request.getSiteCode(), request.getLocationCode(), request.getAuditType(), partNumberList);
         amResultCriteriaList.addAll(transformSpecificCriteriasInAmResultCriterias(specificCriteriaList, critType, request, amType, criteriaAssociationType));
-        
+
         List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(request.getAmsn(), request.getBusinessUnit());
         List<AmAuditToPgrpTabDTO> pgrpTabDataList = loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
         for(AmAuditToPgrpTabDTO pgrpTabData: pgrpTabDataList){
@@ -3171,11 +3172,11 @@ public class AuditService {
             }
              pgrpToCommonCritList.addAll(tempList);
         }
-        
+
         critType = "G";
         criteriaAssociationType = "partGroupCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(pgrpToCommonCritList, critType, request,amType, criteriaAssociationType));
-        
+
         List<AmAuditToCommCodeTabDTO> commodityTabDataList = null;
         List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(request.getAmsn(), request.getBusinessUnit());
         commodityTabDataList = loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
@@ -3186,11 +3187,11 @@ public class AuditService {
             }
             commodityToCommonCritList.addAll(tempList);
         }
-        
+
         critType = "C";
         criteriaAssociationType = "commodityCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(commodityToCommonCritList, critType, request, amType, criteriaAssociationType));
-        
+
         List<AmAuditToProcTabDTO> procCodeTabDataList = null;
         List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(request.getAmsn(), request.getBusinessUnit());
         procCodeTabDataList = loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
@@ -3201,16 +3202,16 @@ public class AuditService {
             }
             processToCommonCritList.addAll(tempList);
         }
-        
+
         critType = "P";
         criteriaAssociationType = "processCodeCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(processToCommonCritList, critType, request, amType, criteriaAssociationType));
-        
+
 //        List<AmAuditToCrit> auditTypeToCritDataList =  auditDAO.getAmAuditToCritTab(request.getBusinessUnit(), request.getAuditType());
 //        for(AmAuditToCrit auditTypeToCritData: auditTypeToCritDataList){
         List<AmCommCrit> auditTypeToCommonCritList = criteriaDAO.getCriteriaByAuditTypeForAudit(request.getAuditType(), businessUnits);
 //        }
-        
+
         critType = "A";
         criteriaAssociationType = "auditTypeCrit";
         amResultCriteriaList.addAll(transformCommonCriteriasInAmResultCriterias(auditTypeToCommonCritList, critType, request, amType, criteriaAssociationType));
@@ -3261,7 +3262,7 @@ public class AuditService {
                 response.setCriteriaDetailsResponseListDTO(criteriaList);
             }
         }
-        
+
         return response;
     }
     private void updateAmResultCriteria( List<AmResult> amResultCriteriaList, AmResultCriteriaDTO amResultCriteria){
@@ -3313,7 +3314,7 @@ public class AuditService {
         for(AmResult amResult : amResultCriteriaList){
             CriteriaDetailsResponseDTO criteriaDetail = new CriteriaDetailsResponseDTO();
             criteriaDetail.setAmResult(amResult);
-            
+
             CommonCriteriaQueryResponseDTO commonCrit = this.getAmCriteriaDetail(amResult.getCritSn(), amResult.getOrigBusinessUnit(), amResult.getCritRev(), amResult.getCritType());
             PropertyHelper.copyProperties(commonCrit, criteriaDetail);
 
@@ -3338,12 +3339,12 @@ public class AuditService {
 //        }
             criteriaList.add(criteriaDetail);
         }
-        
+
         criteriaList = sortCriteria(criteriaList);
         addRowOrderToCriteriaList(criteriaList);
         return criteriaList;
     }
-    
+
     private List<AmResult> removeDuplicatesCriterias(List<AmResult> duplicateList) {
         Map<String, AmResult> criteriaMap = new HashMap();
         for (AmResult amResult : duplicateList) {
@@ -3358,7 +3359,7 @@ public class AuditService {
         List<AmResult> cleanList = new ArrayList(criteriaMap.values());
         return cleanList;
     }
-    
+
     private List<AmResult> transformCommonCriteriasInAmResultCriterias(List<AmCommCrit> commonCritList, String critType, AuditInitiateRequestDTO request, AmType amType, String criteriaAssociationType) throws Exception{
        List<AmResult> response = new ArrayList<>();
        Long criteriaGroupOrd = getCriteriaGroupOrder(amType, criteriaAssociationType);
@@ -3378,7 +3379,7 @@ public class AuditService {
            amResult.setCaRequired("F");
 //           amResult.setCaNumber("");
            amResult.setCritCodeOrder((commonCrit.getCritCodeOrder() != null) ? commonCrit.getCritCodeOrder(): Long.valueOf(0));
-           
+
            amResult.setCritGroupOrder(criteriaGroupOrd);
 //           amResult.setOperationStatus(null);
            amResult.setBusinessUnit(request.getBusinessUnit());
@@ -3399,7 +3400,7 @@ public class AuditService {
        }
        return response;
     }
-    
+
     private List<AmResult> transformSpecificCriteriasInAmResultCriterias(List<AmCriteria> specificCritList, String critType, AuditInitiateRequestDTO request, AmType amType, String criteriaAssociationType) throws SQLException, Exception{
        List<AmResult> response = new ArrayList<>();
        Long criteriaGroupOrd = getCriteriaGroupOrder(amType, criteriaAssociationType);
@@ -3440,9 +3441,9 @@ public class AuditService {
        }
         return response;
     }
-    
+
     private void processDMTemplatesAndUpdateAmResultDTO(AmResult amResultDTO, String mbu) throws Exception {
-           
+
         AttachmentCopyRequestDTO attachmentCopyRequestDTO = null;
         AttachmentRequestDTO copyToRequestDTO = new AttachmentRequestDTO();
         AttachmentRequestDTO copyFromRequestDTO = new AttachmentRequestDTO();
@@ -3472,7 +3473,7 @@ public class AuditService {
             }
         }
     }
-       
+
     public long copyDMTemplatesToAm(
             AttachmentCopyRequestDTO request,
             String masterBusinessUnit,
@@ -3516,9 +3517,9 @@ public class AuditService {
                 updateRequest.setDmsnBusinessUnit("");
                 updateRequest.setDocRev("");
                 updateRequest.setDocViewed("F");
-        
+
                 AttachmentResponseDTO newInserted = attachmentsDAO.updateAttachment(updateRequest, attachGrp);
-                attachGrp = newInserted.getAttachmentGrp();  //First call to updateAttachment will get the new group and we will reuse that group for the next dm template. 
+                attachGrp = newInserted.getAttachmentGrp();  //First call to updateAttachment will get the new group and we will reuse that group for the next dm template.
             }
         } catch (Exception ex) {
             logger.error("Error occured while copying DM Templates to IP", ex);
@@ -3528,7 +3529,7 @@ public class AuditService {
 
         return attachGrp;
     }
-    
+
     private Long getCriteriaGroupOrder(AmType amType, String criteriaAssociationType){
         Long criteriaGroupOrd = new Long(0);
         switch(criteriaAssociationType)
@@ -3548,25 +3549,25 @@ public class AuditService {
            case "commodityCrit":
                criteriaGroupOrd = amType.getCommGrpOrder();
                break;
-               
+
            case "processCodeCrit":
                criteriaGroupOrd = amType.getProcGrpOrder();
                break;
-               
+
            case "auditTypeCrit":
                criteriaGroupOrd = amType.getAuditGrpOrder();
                break;
            // We can have any number of case statements
-           // below is default statement,used when none of the cases is true. 
+           // below is default statement,used when none of the cases is true.
            // No break is needed in the default case.
-           default : 
+           default :
               // Statements
         }
         return criteriaGroupOrd;
     }
-    
+
     public AmTypeToCommCritAuditListResponseDTO AmTypeToCommCritAuditList(AmTypeToCommCritAuditListRequestDTO req){
-        AmTypeToCommCritAuditListResponseDTO response = new AmTypeToCommCritAuditListResponseDTO();     
+        AmTypeToCommCritAuditListResponseDTO response = new AmTypeToCommCritAuditListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         try {
             List<AmType> auditTypes = new ArrayList<>();
@@ -3581,7 +3582,7 @@ public class AuditService {
         }
         return response;
     }
-    
+
     public AmTypeToCommCritListResponseDTO getAmTypeToCommCritList(AmTypeToCommCritListRequestDTO req){
         AmTypeToCommCritListResponseDTO response = new AmTypeToCommCritListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -3595,7 +3596,7 @@ public class AuditService {
         }
         return response;
     }
-    
+
     public AmTypeToCommCritListResponseDTO updateAmTypeToCommCrit(UpdateAmTypeToCommCritRequestDTO req) throws Exception{
         AmTypeToCommCritListResponseDTO response = new AmTypeToCommCritListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -3621,12 +3622,12 @@ public class AuditService {
             }
         }
         if(!isNullorEmpty(req.getMessage())){
-           response = getAmTypeToCommCritList(new AmTypeToCommCritListRequestDTO(req.getAuditType())); 
+           response = getAmTypeToCommCritList(new AmTypeToCommCritListRequestDTO(req.getAuditType()));
         }
-        
+
         return response;
     }
-    
+
     public GetAmProccessCodeListResponseDTO getAmProccessCodeListList(GetAmProccessCodeListRequestDTO req){
         GetAmProccessCodeListResponseDTO response = new GetAmProccessCodeListResponseDTO();
         GBusinessUnit gBusUnit = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
@@ -3645,7 +3646,7 @@ public class AuditService {
         response.setProcessCodeList(processCodeList);
         return response;
     }
-    
+
     public GetAmSpecificCriteriaListResponseDTO getAmSpecificCriteriaList(GetAmSpecificCriteriaListRequestDTO req){
         GetAmSpecificCriteriaListResponseDTO response = new GetAmSpecificCriteriaListResponseDTO();
         List<String> businessUnitList;
@@ -3658,7 +3659,7 @@ public class AuditService {
                 req.getLocation(), req.getAuditType(), req.getOrderBy(), req.getrStatus(), businessUnitList));
         return response;
     }
-    
+
     public GetAuditSpecificCriteriaListResponseDTO getAmSpecificCriteriaHist(AmSpecificCriteriaHistRequestDTO req){
         GetAuditSpecificCriteriaListResponseDTO response = new GetAuditSpecificCriteriaListResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
@@ -3670,14 +3671,14 @@ public class AuditService {
         response.setAmCriteriaList(auditDAO.getAmSpecificCriteriaHist(req.getCritSn(), businessUnitList));
         return response;
     }
-    
+
     public AuditCriteriaDropDownInfoResponseDTO getAmCriteriaDropDownInfo(){
         AuditCriteriaDropDownInfoResponseDTO response = new AuditCriteriaDropDownInfoResponseDTO();
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         response.setSkillLevelList(gInspSkillLevelDAO.getInspSkillLevelList("", "", "", "", "", "AM","T", businessUnitList));
         return response;
     }
-    
+
     public AmTypeFindFormResponseDTO amTypeFindForm(AmTypeFindFormRequestDTO req){
         AmTypeFindFormResponseDTO response = new AmTypeFindFormResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
@@ -3692,14 +3693,14 @@ public class AuditService {
         response.setAuditTypeList(auditDAO.getAmType(req.getAuditTypeCode(), req.getTypeDesc(), businessUnitList, editAllowedTypeList));
         return response;
     }
-    
+
     public AmTypeUpdateSaveResponseDTO updateSaveAmTypeRecord(AmTypeUpdateSaveRequestDTO request) throws Exception{
         AmTypeUpdateSaveResponseDTO response = new AmTypeUpdateSaveResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
         AmType amType = auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList);
         //is new
         if(request.getAmType().getAmTypePk()== 0){
-            
+
             List<AmType> histList = auditDAO.getAmTypeHist(request.getAmType().getAuditTypeCode(), request.getBusinessUnit());
             //if current record is active
             if(amType != null && amType.getRStatus().equals("A")){
@@ -3709,16 +3710,16 @@ public class AuditService {
             else if(histList.size() < 1){
                 AmType saveType = request.getAmType();
                 AmTypeExt amTypeExt = new AmTypeExt();
-                 
+
                 BeanUtils.copyProperties(request.getAmType(), saveType);
                 BeanUtils.copyProperties(request.getAmType().getAmTypeExt(), amTypeExt,  PropertyHelper.getNullPropertyNames(request.getAmType().getAmTypeExt()));
-                
+
                 saveType.setTypeRev(1);
                 saveType.setRStatus("A");
                 saveType.setBusinessUnit(request.getBusinessUnit());
                 saveType.setWhoModified(userInfo.getLoginId());
                 saveType.setRevDate(dateUtils.getCurrentUTCDate());
-                
+
                 amTypeExt.setAuditTypeCode(saveType.getAuditTypeCode());
                 amTypeExt.setTypeRev(saveType.getTypeRev());
 
@@ -3726,7 +3727,7 @@ public class AuditService {
                     long res = zGlobalIdDAO.getNextId("AM_TYPE_KEY");
                     saveType.setAmTypeKey(res);
                 }
-                
+
                 saveType.setAmTypeExt(amTypeExt);
                 if (request.isMemoTextEdited()) {
                     saveType.setCommentsMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveType.getCommentsMtsn()));
@@ -3746,22 +3747,22 @@ public class AuditService {
 
                         BeanUtils.copyProperties(histList.get(0), amType);
                         BeanUtils.copyProperties(histList.get(0).getAmTypeExt(), amTypeExt);
-                        
+
                         AmType saveType = new AmType();
                         BeanUtils.copyProperties(amType, saveType);
                         saveType.setTypeRev(saveType.getTypeRev() + 1);
                         saveType.setRStatus("A");
                         saveType.setWhoModified(userInfo.getLoginId());
                         saveType.setRevDate(dateUtils.getCurrentUTCDate());
-                        
+
                         amTypeExt.setTypeRev(saveType.getTypeRev());
                         saveType.setAmTypeExt(amTypeExt);
                         amTypeExt.setAmType(saveType);
-                        
+
                         auditDAO.updateAmType(saveType, false, false, amType);
                         response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
                         response.getAmType().setAmTypeExt(amTypeExt);
-                        
+
                     }else{
                         AmType saveType = new AmType();
                         amType = new AmType();
@@ -3775,10 +3776,10 @@ public class AuditService {
                         saveType.setBusinessUnit(request.getBusinessUnit());
                         saveType.setWhoModified(userInfo.getLoginId());
                         saveType.setRevDate(dateUtils.getCurrentUTCDate());
-                        
+
                         amTypeExt.setAuditTypeCode(saveType.getAuditTypeCode());
                         amTypeExt.setTypeRev(saveType.getTypeRev());
-                                        
+
                         if (request.isMemoTextEdited()) {
                             saveType.setCommentsMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveType.getCommentsMtsn()));
                         }
@@ -3789,7 +3790,7 @@ public class AuditService {
                         response.getAmType().setAmTypeExt(amTypeExt);
                     }
                 }else{
-                   response.setMessage("USE_AM_TYPE_HISTORY"); 
+                   response.setMessage("USE_AM_TYPE_HISTORY");
                    return response;
                 }
             }
@@ -3805,23 +3806,23 @@ public class AuditService {
             auditDAO.updateAmType(saveType, false, true, saveType);
         }
         else{
-            
+
             AmType saveType = new AmType();
             AmTypeExt amTypeExt = new AmTypeExt();
-                                 
+
             BeanUtils.copyProperties(request.getAmType(), saveType);
             BeanUtils.copyProperties(request.getAmType().getAmTypeExt(), amTypeExt,  PropertyHelper.getNullPropertyNames(request.getAmType().getAmTypeExt()));
-            
+
             saveType.setRStatus("A");
             saveType.setWhoModified(userInfo.getLoginId());
             saveType.setRevDate(dateUtils.getCurrentUTCDate());
             saveType.setTypeRev(amType.getTypeRev()+ 1);
-            
+
             amTypeExt.setAuditTypeCode(saveType.getAuditTypeCode());
             amTypeExt.setBusinessUnit(saveType.getBusinessUnit());
             amTypeExt.setTypeRev(saveType.getTypeRev());
-            saveType.setAmTypeExt(amTypeExt);          
-            
+            saveType.setAmTypeExt(amTypeExt);
+
             amTypeExt.setAmType(saveType);
             if (request.isMemoTextEdited()) {
                 saveType.setCommentsMtsn(memoService.saveMemoHtml("AM", request.getBusinessUnit(), request.getMemoText(), saveType.getCommentsMtsn()));
@@ -3831,13 +3832,13 @@ public class AuditService {
             response.setAmType(auditDAO.getAmType(request.getAmType().getAuditTypeCode(), 0, businessUnitList));
             response.getAmType().setAmTypeExt(amTypeExt);
         }
-        
+
         if ((response.getAmType() != null) && (response.getAmType().getAmTypeExt() != null) ) {
             response.getAmType().getAmTypeExt().setAmType(null);
         }
         return response;
     }
-    
+
     public AmTypeToCaTypeListResponseDTO getAmTypeToCaTypeList(AmTypeToCaTypeListRequestDTO req){
         AmTypeToCaTypeListResponseDTO response = new AmTypeToCaTypeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
@@ -3851,7 +3852,7 @@ public class AuditService {
         }
         return response;
     }
-    
+
     public AmTypeToCaTypeListResponseDTO updateAmTypeToCaType(UpdateAmTypeToCaTypeRequestDTO req) throws Exception{
         AmTypeToCaTypeListResponseDTO response = new AmTypeToCaTypeListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -3875,13 +3876,13 @@ public class AuditService {
         }
 
         response = getAmTypeToCaTypeList(new AmTypeToCaTypeListRequestDTO(req.getAuditType()));
-        
+
         return response;
     }
-    
+
     public AmEscalationListResponseDTO getEscalationList(AmEscalationListRequestDTO req) {
         AmEscalationListResponseDTO response = new AmEscalationListResponseDTO();
-        
+
         GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
 
         List<String> editAllowedTypeList = null;
@@ -3893,10 +3894,10 @@ public class AuditService {
                 return response;
             }
         }
-        
+
         List<AmEscalationDTO> result = auditDAO.getEscalationList(req.getBusinessUnit(), req.getAuditType(), req.getAmsn(),
                 req.getFromDate(), req.getToDate(), req.getSupplierSiteCodeMap(), editAllowedTypeList);
-        
+
         int max = (int)gSetup.getMaxRecordCount();
         if(max > 0 && result.size() > max) {
             response.setEscRecords(result.subList(0, max));
@@ -3905,16 +3906,16 @@ public class AuditService {
             response.setEscRecords(result);
             response.setMaxExceeded(false);
         }
-        
+
         return response;
     }
-    
+
     @Transactional
     public SuccessDTO updateEscalation(AmEscalationRequestDTO req) throws Exception {
         SuccessDTO response = new SuccessDTO();
-        
+
         Session session = sessionFactory.getCurrentSession();
-        
+
         if(StringUtils.isNotEmpty(req.getLastEscLoginid())) {
             // validate login
             AcIds user = userDao.getAcIds(req.getLastEscLoginid());
@@ -3923,7 +3924,7 @@ public class AuditService {
                 return response;
             }
         }
-        
+
         AmRecord rec = null;
         Long amRecordPk = req.getAmRecordPk();
         if(amRecordPk != null && amRecordPk > 0) {
@@ -3935,41 +3936,41 @@ public class AuditService {
             response.setSuccess(false);
             return response;
         }
-        
+
         rec.setNextEscDate(req.getNextEscDate());
         rec.setLastEscLoginid(req.getLastEscLoginid());
         rec.setRevision(rec.getRevision() + 1);
         rec.setWhoModified(userInfo.getLoginId());
         rec.setDateModified(utilDAO.getCurrentUTCDate());
-        
+
         boolean res = auditDAO.updateAmRecord(session, rec, false);
-        
+
         response.setSuccess(res);
-        
+
         return response;
     }
-    
+
     @Transactional
     public AmApprovalResponseDTO setAuditApproval(AmApprovalRequestDTO req) throws Exception {
         AmApprovalResponseDTO response = new AmApprovalResponseDTO();
-        
+
         Session session = sessionFactory.getCurrentSession();
-        
+
         AmRecord rec = auditDAO.getAmRecord(session, req.getAmsn(), req.getBusinessUnit());
-        
+
         if (rec == null) {
             response.setMessage("RECORD_NOT_FOUND");
             return response;
         }
-        
+
         Date now = utilDAO.getCurrentUTCDate();
-        
+
         rec.setWhoModified(userInfo.getLoginId());
         rec.setDateModified(now);
         rec.setRevision(rec.getRevision() + 1);
-        
+
         rec.setAuditApproved(req.getAuditApproved());
-        
+
         if("T".equals(req.getAuditApproved())) {
             String who = req.getWhoApproved();
             if(StringUtils.isEmpty(who)) {
@@ -3981,9 +3982,9 @@ public class AuditService {
             rec.setWhoApproved(null);
             rec.setDateApproved(null);
         }
-        
+
         auditDAO.updateAmRecord(session, rec, false);
-        
+
         response.setAmsn(rec.getAmsn());
         response.setBusinessUnit(rec.getBusinessUnit());
         response.setAuditApproved(rec.getAuditApproved());
@@ -3991,7 +3992,7 @@ public class AuditService {
         response.setDateApproved(rec.getDateApproved());
         response.setWhoModified(rec.getWhoModified());
         response.setDateModified(rec.getDateModified());
-        
+
         return response;
     }
 

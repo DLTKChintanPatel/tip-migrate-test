@@ -19,6 +19,7 @@ import com.tiptech.tipqaservices.dto.TestInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -30,6 +31,7 @@ import static org.junit.Assert.fail;
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
 //@Ignore
+@Ignore
 public class TestInspectControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">

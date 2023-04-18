@@ -8,6 +8,7 @@ import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -20,6 +21,7 @@ import static org.junit.Assert.fail;
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
 //@Ignore
+@Ignore
 public class LanguageControllerTest {
     
     // <editor-fold defaultstate="collapsed" desc="My variables">

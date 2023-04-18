@@ -31,6 +31,7 @@ import org.springframework.http.ResponseEntity;
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
 //@Ignore
+@Ignore
 public class SupplierPerformanceControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">

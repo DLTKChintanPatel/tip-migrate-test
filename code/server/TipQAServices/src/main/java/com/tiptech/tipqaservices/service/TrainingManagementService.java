@@ -1202,9 +1202,10 @@ public class TrainingManagementService {
             specialPtoSHandling(qOptions);
         }
 
-        String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
-
-        additionalCriteria.add(" AND TM_PERSONNEL.R_STATUS = '" + active + "' ");
+        if (StringUtils.isNotEmpty(req.getrStatus())) {
+            String active = req.getrStatus();
+            additionalCriteria.add(" AND TM_PERSONNEL.R_STATUS = '" + active + "' ");
+        }
 
         List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria, maxplus);
         if (!list.isEmpty() && max > 0 && list.size() > max) {

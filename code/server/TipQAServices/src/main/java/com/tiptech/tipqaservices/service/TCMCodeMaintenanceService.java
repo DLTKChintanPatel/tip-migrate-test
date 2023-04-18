@@ -7,16 +7,14 @@ import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
+import com.tiptech.tipqadatamodel.domain.TcmTransaction;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.TCMAllocationStatusListRequestDTO;
-import com.tiptech.tipqaservices.dto.TCMAllocationStatusResponseDTO;
-import com.tiptech.tipqaservices.dto.TCMInventoryStatusListRequestDTO;
-import com.tiptech.tipqaservices.dto.TCMInventoryStatusListResponseDTO;
-import com.tiptech.tipqaservices.dto.TCMInventoryStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -29,27 +27,27 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 @Service(value = "TCMCodeMaintenanceService")
 @Scope("singleton")
 public class TCMCodeMaintenanceService {
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private TCMAllocationStatusDAO TCMAllocationStatusDAO;
-    
+
     @Autowired
     private TCMInventoryStatusDAO TCMInventoryStatusDAO;
-    
+
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private DateUtils dateUtils;
 
     @Autowired
     private BusinessUnitDAO businessUnitDao;
-    
+
     // Inventory Status
-   
+
     public TCMInventoryStatusListResponseDTO getInventoryStatusList(TCMInventoryStatusListRequestDTO request) {
         TCMInventoryStatusListResponseDTO response = new TCMInventoryStatusListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -57,7 +55,7 @@ public class TCMCodeMaintenanceService {
         response.setTcmInventoryStatusList(tcmInventoryStatusList);
         return response;
     }
-    
+
     public TCMInventoryStatusResponseDTO createInventoryStatus(TCMInventoryStatusDTO request) throws Exception {
         TCMInventoryStatusResponseDTO response =  new TCMInventoryStatusResponseDTO();
 
@@ -77,11 +75,11 @@ public class TCMCodeMaintenanceService {
             return response;
         }
 
-        List<TCMInventoryStatus> changedRecords = new ArrayList<>();     
-        TCMInventoryStatus tcmInventoryStatus = new TCMInventoryStatus();       
+        List<TCMInventoryStatus> changedRecords = new ArrayList<>();
+        TCMInventoryStatus tcmInventoryStatus = new TCMInventoryStatus();
         if (!request.getTitle().isEmpty()) {
             tcmInventoryStatus.setTitle(request.getTitle());
-        }     
+        }
         if (!request.getDescription().isEmpty()) {
             tcmInventoryStatus.setDescription(request.getDescription());
         }
@@ -117,12 +115,12 @@ public class TCMCodeMaintenanceService {
         tcmInventoryStatus.setStatus(request.getStatus());
         if (!request.getInActive().isEmpty()) {
             tcmInventoryStatus.setInActive(request.getInActive());
-        }       
+        }
         if (!isNullorEmpty(request.getAlwTransAllocLabWorkOnly())) {
             tcmInventoryStatus.setAlwTransAllocLabWorkOnly(request.getAlwTransAllocLabWorkOnly());
         } else{
             tcmInventoryStatus.setAlwTransAllocLabWorkOnly("F");
-        }   
+        }
         if (!request.getDfltOpnCntnrTransVal().isEmpty()) {
             tcmInventoryStatus.setDfltOpnCntnrTransVal(request.getDfltOpnCntnrTransVal());
         }
@@ -138,7 +136,7 @@ public class TCMCodeMaintenanceService {
         response.setTcmInventoryStatus(tcmInventoryStatus);
         return response;
     }
-    
+
     public TCMInventoryStatusResponseDTO updateInventoryStatus(TCMInventoryStatusDTO request) throws Exception {
         TCMInventoryStatusResponseDTO response =  new TCMInventoryStatusResponseDTO();
         TCMInventoryStatus tcmInventoryStatus = TCMInventoryStatusDAO.getByPk(request.getTcmInvStatPk());
@@ -192,7 +190,7 @@ public class TCMCodeMaintenanceService {
         }
         if (!request.getInActive().isEmpty()) {
             tcmInventoryStatus.setInActive(request.getInActive());
-        }     
+        }
         if (!isNullorEmpty(request.getAlwTransAllocLabWorkOnly())) {
             tcmInventoryStatus.setAlwTransAllocLabWorkOnly(request.getAlwTransAllocLabWorkOnly());
         } else{
@@ -233,7 +231,7 @@ public class TCMCodeMaintenanceService {
         }
     }
 
-    
+
     public TCMInventoryStatusResponseDTO activateOrDeactivateInventoryStatus(TCMInventoryStatusDTO request) throws Exception {
         TCMInventoryStatusResponseDTO response =  new TCMInventoryStatusResponseDTO();
         TCMInventoryStatus tcmInventoryStatus = TCMInventoryStatusDAO.getByPk(request.getTcmInvStatPk());
@@ -247,9 +245,9 @@ public class TCMCodeMaintenanceService {
         response.setTcmInventoryStatus(tcmInventoryStatus);
         return response;
     }
-    
+
     // Allocation Status
-    
+
     public TCMAllocationStatusListResponseDTO getAllocationStatusList(TCMAllocationStatusListRequestDTO request) {
         TCMAllocationStatusListResponseDTO response = new TCMAllocationStatusListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -275,18 +273,18 @@ public class TCMCodeMaintenanceService {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<TCMAllocationStatus> existingAllocationStatusList = TCMAllocationStatusDAO.getTCMAllocationStatusList(request.getTitle(), businessUnitList);
         if (!existingAllocationStatusList.isEmpty()) {
-            if ("T".equals(request.getReactiveWhenDuplicate())) { 
+            if ("T".equals(request.getReactiveWhenDuplicate())) {
                 request.setTcmAllocStatPk(existingAllocationStatusList.get(0).getTcmAllocStatPk());
                 request.setDefaultForNewAlloc(existingAllocationStatusList.get(0).getDefaultForNewAllocation());
                 request.setPreventMaterialUsage(existingAllocationStatusList.get(0).getPreventMaterialUsage());
                 return activateOrDeactivateAllocationStatus(request);
             }
-            
+
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             if ("A".equals(existingAllocationStatusList.get(0).getActive())) {
-                response.setMessage("DUPLICATE_RECORD"); 
-            } else { 
-                response.setMessage("REACTIVATE_CONFIRMATION_MESSAGE"); 
+                response.setMessage("DUPLICATE_RECORD");
+            } else {
+                response.setMessage("REACTIVATE_CONFIRMATION_MESSAGE");
             }
             return response;
         }
@@ -351,8 +349,8 @@ public class TCMCodeMaintenanceService {
         }
         if (!request.getActive().isEmpty()) {
             tcmAllocationStatus.setActive(request.getActive());
-        }      
-        tcmAllocationStatus.setHostTransactionTypeId(request.getHostTransactionTypeId());      
+        }
+        tcmAllocationStatus.setHostTransactionTypeId(request.getHostTransactionTypeId());
         if (!request.getTransactionType().isEmpty()) {
             tcmAllocationStatus.setTransactionType(request.getTransactionType());
         }
@@ -383,7 +381,7 @@ public class TCMCodeMaintenanceService {
         response.setTcmAllocationStatusList(changedRecords);
         return response;
     }
-    
+
     public TCMAllocationStatusResponseDTO activateOrDeactivateAllocationStatus(TCMAllocationStatusDTO request) throws Exception {
         TCMAllocationStatusResponseDTO response =  new TCMAllocationStatusResponseDTO();
         TCMAllocationStatus tcmAllocationStatus = TCMAllocationStatusDAO.getByPk(request.getTcmAllocStatPk());

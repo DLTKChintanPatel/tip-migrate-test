@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
+import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -87,6 +88,7 @@ import com.tiptech.tipqadatamodel.domain.TSRLetterDistributionOptions;
 import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmSetup;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -289,6 +291,9 @@ public class InterfaceCronsService extends InterfaceERPService {
 
     @Autowired
     private AcIdsDAO acIdsDAO;
+
+    @Autowired
+    private GLocationCodeDAO gLocationCodeDAO;
 
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -1143,6 +1148,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 ccLoginIdList.add(aRecord.getAlternateGtLocationContact());
                             }
                         }
+                        getCCLoginIdListFromGLocationCode(record.getLocationCode(), buList, gtType, ccLoginIdList);
                     }
 
                     emailResponse = notificationTemplateService.writeEmailRecordForGt(record, pmRecord, escLoginid, templateDescription, null, true, true, ccLoginIdList);
@@ -1218,6 +1224,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 ccLoginIdList.add(aRecord.getAlternateGtLocationContact());
                             }
                         }
+                        getCCLoginIdListFromGLocationCode(record.getLocationCode(), buList, gtType, ccLoginIdList);
                     }
                     emailResponse = notificationTemplateService.writeEmailRecordForGt(record, pmRecord, escLoginid, templateDescription, null, true, false, ccLoginIdList);
                     if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -3570,6 +3577,21 @@ public class InterfaceCronsService extends InterfaceERPService {
 
             } else {
                 System.out.println("The Document is : "+responseDocument);
+            }
+        }
+    }
+
+    private void getCCLoginIdListFromGLocationCode(String locationCode, List<String> buList, GtType gtType, List<String> ccLoginIdList) {
+        GLocationCodes gLocationCodes = gLocationCodeDAO.getLocationCode(locationCode, buList);
+        if (gLocationCodes != null) {
+            if (!StringHelper.isNullorEmpty(gLocationCodes.getPrimaryLocationContact()) && "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact())) {
+                ccLoginIdList.add(gLocationCodes.getPrimaryLocationContact());
+            }
+            if (!StringHelper.isNullorEmpty(gLocationCodes.getSecondaryLocationContact()) && "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact())) {
+                ccLoginIdList.add(gLocationCodes.getSecondaryLocationContact());
+            }
+            if (!StringHelper.isNullorEmpty(gLocationCodes.getAlternateLocationContact()) && "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
+                ccLoginIdList.add(gLocationCodes.getAlternateLocationContact());
             }
         }
     }

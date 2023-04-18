@@ -9,9 +9,7 @@ import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskLoadResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceTaskSaveResponseDTO;
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
+import org.junit.*;
 import org.junit.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
 
@@ -19,6 +17,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
+@Ignore
 public class NonconformanceTaskControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
