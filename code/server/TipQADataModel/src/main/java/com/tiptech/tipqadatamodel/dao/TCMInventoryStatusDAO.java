@@ -94,32 +94,4 @@ public class TCMInventoryStatusDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(TCMInventoryStatus.class, conditions);
     }
-
-    public List<TcmTransaction> getTcmTransaction(List<String> businessUnitList, String itemNumber, String status) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", itemNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "statusType", status));
-        conditions.add(new QueryCondition(ConditionType.NULL, "workOrder", null));
-        return queryList(TcmTransaction.class, conditions);
-    }
-
-    public boolean updateLocationCodeForOutTransaction(String businessUnit, String itemNumber, String statusType, Long transactionSn, String newLocationCode) {
-        Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("UPDATE TCM_TRANSACTION ");
-        sql.append("SET LOCATION_CODE = :newLocationCode ");
-        sql.append("WHERE BUSINESS_UNIT = :businessUnit ");
-        sql.append("AND INVENTORY_ITEM_NUMBER = :itemNumber ");
-        sql.append("AND STATUS_TYPE = :statusType ");
-        sql.append("AND TRANSACTION_SN = :transactionSn");
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("itemNumber", itemNumber);
-        query.setParameter("statusType", statusType);
-        query.setParameter("transactionSn", transactionSn);
-        query.setParameter("newLocationCode", newLocationCode);
-        int result = query.executeUpdate();
-        return result > 0;
-    }
 }
