@@ -22,6 +22,7 @@ import { isNullOrEmptyString } from '../../../../../utils/objectUtils';
 import { OperationFindFormComponent } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { WorkCenterFindFormComponent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { DepartmentFindFormComponent } from '../../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 @Component({
 	selector: 'md-manufacturing-plan-routing-op-step',
     templateUrl: './mdManufacturingPlanRoutingOpStep.html'
@@ -45,7 +46,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
     selectedStep: any;
     opStepListGridHelper: GridHelper;
     @ViewChild('opStepListGridComponent') opStepListGridComponent: GridComponent;
-    @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
     @ViewChild(WorkCenterFindFormComponent)  workCenterFindFormComponent : WorkCenterFindFormComponent;
     @ViewChild(DepartmentFindFormComponent)  departmentFindFormComponent : DepartmentFindFormComponent;
     continueWithoutSaving: any;
@@ -58,6 +58,10 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
     additionalCondition: boolean;
     name: string;
     lookUpParams: any = {};
+    operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
+        this.operationFindFormComponent.componentSetter(element);
+    }
 
     constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
         super("MdManufacturingPlanRoutingOpStep", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
@@ -135,17 +139,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
             }
 
         });
-
-        this.lookUpParams = {
-            "appliesTo": [
-                'APPLIES_TO_MFG'
-            ],
-            "planNumber": null,
-            "launchExternalTypeList": [""]
-        };
-        if (this.domain.alwEditRouteInspStepOnly) {
-            this.lookUpParams.launchExternalTypeList = this.domain.allowedOpMethods;
-        }
 
     }
 
@@ -1004,7 +997,19 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
             this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
             datagrid.selectRows([this.selectedStep], false);
             this.findFormLoaded.operationFindForm = true;
-            this.operationFindFormComponent.showFindForm(false);
+            this.lookUpParams = {
+                "appliesTo": [
+                    'APPLIES_TO_MFG'
+                ],
+                "planNumber": null,
+                "launchExternalTypeList": []
+            };
+            if (this.domain.alwEditRouteInspStepOnly) {
+                this.lookUpParams.launchExternalTypeList = this.domain.allowedOpMethods;
+            }
+            this.operationFindFormComponent.loadComponent().then(element => {
+                element.showFindForm();
+            });
             //openOperationFindForm(this, params, false);
         }
     }
