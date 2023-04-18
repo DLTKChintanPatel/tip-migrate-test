@@ -451,6 +451,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                         this.closeWarning()
                     );
                 } else {
+                    this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
                     this.domain.clear();
                     this.domain.originalGridData = data.itemMasterList;
                     for (let item of this.domain.originalGridData) {
