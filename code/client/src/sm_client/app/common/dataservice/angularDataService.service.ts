@@ -13281,10 +13281,6 @@ saveOrUpdateAccessControlModule(params) {
     getBUList(loginId: ChangeBURequestDTO) {
         return this.doPut<ChangeBUResponseDTO>('changeBU', loginId).pipe(map(response => response.body));
     }
-
-    updateLocationCodeForOutTransaction(params: TCMTransactionUpdateLocationCodeDTO) {
-        return this.doPut<BaseDTO>('tcm/cm/inventoryStatus/updateLocationCodeForOutTransaction', params);
-    }
 }
 
 
