@@ -172,12 +172,19 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
         };
 
         // app controller is not yet migrated, hardcoding "coming from DM" until migration is complete.
+        this.setDefaultFieldValues(); 
+    }
+
+    setDefaultFieldValues() {
         if (this.fromModule == 'DM') {
             this.queryData.appliesToDM = true;
+            this.queryData.appliesToAPQ = undefined;
         } else if (this.fromModule == 'APQ') {
             this.queryData.appliesToAPQ = true;
-        } 
+            this.queryData.appliesToDM = undefined;
+        }
     }
+
 }
 
 type queryDataType = {
