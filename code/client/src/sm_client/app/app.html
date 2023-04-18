@@ -686,11 +686,11 @@
 <!-- Zoom Memo modal : from tipqaUI.html -->
 <div class="modal" id="businessUnitInfo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
+        <div class="modal-content" *ngIf="userData">
             <div class="modal-header">
                 <span>
                     <label class="wrap-lablel" style="width:80px;" attr.title="{{vari?.[0]?.BUSINESS_UNIT_INFO}}">{{vari?.[0]?.BUSINESS_UNIT_INFO}}</label>
-                    <img [hidden]="userData?.businessUnitObj?.reportHeaderImage == null || domain.currentBuRecord?.businessUnitObj == '' " class="img-responsive center-block" [src]="getImageHeader()" id="bu-header-image" style="max-height:100px;"/>
+                    <img *ngIf="userData?.businessUnitObj?.reportHeaderImage != null || domain.currentBuRecord?.businessUnitObj" class="img-responsive center-block" [src]="getImageHeader()" id="bu-header-image" style="max-height:100px;"/>
                 </span>
             </div>
             <div class="modal-body" style="height: calc(100% - 220px);">
@@ -734,27 +734,27 @@
 
  <!-- TO DO ANGULAR -->
 <!--Change language Modal-->
-<change-language [scope]="context"></change-language>
+<change-language *ngIf="userData && vari && vari[0]" [scope]="context"></change-language>
 <!--Enable language Modal-->
-<enable-language [scope]="context"></enable-language>
+<enable-language *ngIf="userData && vari && vari[0]" [scope]="context"></enable-language>
 <!--Change BU, New default BU Success, BU change faile Modal -->
-<business-unit *ngIf="vari && vari[0]" [scope]="context"></business-unit>
+<business-unit *ngIf="userData && vari && vari[0]"[scope]="context"></business-unit>
 <!-- Change password, Password Change Success, pw change failed Modal -->
-<password-mgmt [scope]="context"></password-mgmt>
+<password-mgmt *ngIf="userData && vari && vari[0]" [scope]="context"></password-mgmt>
 <!-- Session timeout / logout message and redirect to home.html -->
-<session-timeout-and-logout [scope]="context"></session-timeout-and-logout>
+<session-timeout-and-logout *ngIf="userData && vari && vari[0]" [scope]="context"></session-timeout-and-logout>
 <!--About Modal-->
-<about [scope]="context"></about>
+<about *ngIf="userData && vari && vari[0]" [scope]="context"></about>
 <!--User Preference Modal-->
-<user-preference [scope]="context"></user-preference>
+<user-preference *ngIf="userData && vari && vari[0]" [scope]="context"></user-preference>
 <!-- New session with different login id is detected / relogin message and redirect to home.html -->
-<new-user-detect-and-logout [scope]="context"></new-user-detect-and-logout>
+<new-user-detect-and-logout *ngIf="userData && vari && vari[0]" [scope]="context"></new-user-detect-and-logout>
 <!-- General warning modal -->
-<warning-message [scope]="context"></warning-message>
+<warning-message *ngIf="userData && vari && vari[0]" [scope]="context"></warning-message>
 <!-- License verification message modal -->
-<license-verification [scope]="context"></license-verification>
+<license-verification *ngIf="userData && vari && vari[0]" [scope]="context"></license-verification>
 <!-- Clock warning modal -->
-<clock-on-off-handler [scope]="context"></clock-on-off-handler>
+<clock-on-off-handler *ngIf="userData && vari && vari[0]" [scope]="context"></clock-on-off-handler>
 
 <!--commenting it out because popTheMotdPopUp is now migrated to angular.
 uncomment it when can use migrated popTheMotdPopUp. -->

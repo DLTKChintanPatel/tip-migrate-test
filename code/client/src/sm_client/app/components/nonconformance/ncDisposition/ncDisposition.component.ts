@@ -1939,10 +1939,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     };
                     return firstValueFrom(this.ncDispositionService.getConfirmationChildNcSaving(paramsForChildNc))
                         .then(data => {
+                            
                             if (data.message == "FORCE_TO_CREATE_CHILD_NC") {
-                                this.forceNavigate = true;
-                                this.setSavedDipositionData();
-                                this.processChildNc();
+                                this.saveDispositionData(autoDisplayPopup).then(() => {
+                                    this.forceNavigate = true;
+                                    this.setSavedDipositionData();
+                                    this.processChildNc();
+                                });
+                               
                             } else {
                                 if (!this.domain.saveDispositionCalled) {
                                     return this.saveDispositionData(autoDisplayPopup).then(() => {});

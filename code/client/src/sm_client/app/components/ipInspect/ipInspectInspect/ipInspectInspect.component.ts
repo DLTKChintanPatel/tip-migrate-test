@@ -1431,11 +1431,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.resultRemarksAttachSettings );
         this.setupAttachBars( this.instructionEditAttachSettings );
-        this.domain.allAttachmentBarSettings = [
-            this.faiAttachSettings,
-            this.instructionAttachSettings,
-            this.resultRemarksAttachSettings,
-            this.instructionEditAttachSettings
+        this.domain.allAttachmentBars = [
+            this.faiCommentsAttachment,
+            this.instructionsCommentsAttachment,
+            this.resultsCommentsAttachment,
+            this.instructionEditAttachment
         ];
     }
 
