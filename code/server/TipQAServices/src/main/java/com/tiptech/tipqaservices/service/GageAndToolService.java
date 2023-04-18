@@ -3569,6 +3569,21 @@ public class GageAndToolService {
                 }
             }
             else{
+                if (request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString()) && gtMaster.getCalStatus().equals("C")) {
+                    gtMaster.setLastCalDate(gtCalRecordFromReq.getCompleteDate());
+                    gtMaster.setLastCalBy(gtCalRecordFromReq.getEndLoginid());
+                } else if (request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.PREVENTIVE_MAINTENANCE.toString()) && gtMaster.getPmStatus().equals("C")) {
+                    List<GtPreventMaintenance> gtPreventMaintenanceList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtCalRecordFromReq.getBusinessUnit(),
+                            request.getGtCalRecordDTO().getToolNum(),
+                            request.getGtCalRecordDTO().getGtsn());
+                    for(GtPreventMaintenance gtPreventMaintenance: gtPreventMaintenanceList) {
+                        gtPreventMaintenance.setLastPmDate(gtCalRecordFromReq.getCompleteDate());
+                        gtPreventMaintenance.setDateModified(today);
+                        gtPreventMaintenance.setWhoModified(userInfo.getLoginId());
+                        gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(gtPreventMaintenance, false);
+                    }
+                    gtMaster.setLastPmBy(gtCalRecordFromReq.getEndLoginid());
+                }
 //              if(isLocationUpdated){
                     gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
                     gtMaster.setDateModified(today);
