@@ -401,28 +401,4 @@ public class TCMCodeMaintenanceService {
         response.setTcmAllocationStatus(tcmAllocationStatus);
         return response;
     }
-
-    public BaseDTO updateLocationCodeForOutTransaction(TCMTransactionUpdateLocationCodeDTO request) {
-        BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        if(businessUnitList.isEmpty()) {
-            businessUnitList.add(request.getBusinessUnit());
-        }
-        List<TcmTransaction> tcmTransactionList = TCMInventoryStatusDAO.getTcmTransaction(businessUnitList, request.getItemNumber(), request.getTransactionType());
-        TcmTransaction latestTcmTransaction = null;
-        Long maxSn = 0L;
-        for(TcmTransaction tcmTransaction: tcmTransactionList) {
-            if(tcmTransaction.getTransactionSn() >= maxSn) {
-                maxSn = tcmTransaction.getTransactionSn();
-                latestTcmTransaction = tcmTransaction;
-            }
-        }
-        boolean result = TCMInventoryStatusDAO.updateLocationCodeForOutTransaction(latestTcmTransaction.getBusinessUnit(), latestTcmTransaction.getInventoryItemNumber(), latestTcmTransaction.getStatusType(), latestTcmTransaction.getTransactionSn(), request.getLocationCode());
-        if(result) {
-            response.setMessage(null);
-        } else {
-            response.setMessage("Failed to update Location Code for the latest Out Transaction");
-        }
-        return response;
-    }
 }
