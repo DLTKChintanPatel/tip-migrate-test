@@ -167,7 +167,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.gridcanedit,
+            "allowUpdating":  false,
         };
         gridConfig.export = {
             "enabled": true
@@ -337,7 +337,12 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                     }
                 }
                 if (repeatCount <= 1) {
-                    this.savePersonnelToJobCodeRelation(params);
+                    if(!keyData.jobCode) {
+                        this.warningMessage = this.getVariMessage('ENTER_VALID_VARIABLE').replace("%1%", "Job Code");
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.savePersonnelToJobCodeRelation(params);
+                    }
                 } else {
                     this.warningMessage = this.getVariMessage('DUPLICATE_JOB_CODE_EXIST');
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
