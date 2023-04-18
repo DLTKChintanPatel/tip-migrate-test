@@ -5184,7 +5184,8 @@ public class InspectionService {
     @Transactional
     public FaiDTO saveFirstReceipt( FaiDTO req ) throws Exception {
         FaiDTO response = null;
-        if(req.getOperationCode() != null && (isNull(req.getIpsn()) || req.getIpsn()==0) ) {
+        IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
+        if(req.getOperationCode() != null && ipSetup.getDfltKeyValue() != req.getOperationCode() && (isNull(req.getIpsn()) || req.getIpsn()==0) ) {
             OperationCodeQueryRequestDTO opReq = new OperationCodeQueryRequestDTO();
             opReq.setOperationCode(req.getOperationCode());
             List<String> businessUnits = new ArrayList() {{
@@ -5198,7 +5199,6 @@ public class InspectionService {
             }
         }
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
-        IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
 
         if (req.getIpsn() != null && (req.getIpsn().compareTo(0L) != 0)
                 && (req.getTypeCode() == null || req.getTypeRev() == null || (req.getTypeRev().compareTo(0L) <= 0))) {
