@@ -21,4 +21,5 @@ export interface GetInventoryRecordForTransactionOutResponseDTO extends BaseRequ
     loginId?: string;
     inventoryRecord?: IMInventoryTransactionRecordDTO;
     dependsOnNextWarning?: boolean;
+    transactionType?: string;
 }

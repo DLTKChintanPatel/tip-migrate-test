@@ -18,7 +18,6 @@ export class IpMasterRelationCommonController extends BaseComponentController {
     domain: IpMasterRelationDomain;
     partNumberMRUValues: any;
     partNumberDisabled: any;
-    lookupParams: any = {};
 
     constructor(name: string,ipMasterRelationService: any,  ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, ipMasterRelationDomain, tipSharedService);

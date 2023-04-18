@@ -476,4 +476,8 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         let dataGrid = this.securityGroupListDataGrid.getGridInstance();
         dataGrid.selectRows([this.currentSelectedSecurityGroupRecord], false);
     }
+
+    canAddDeleteSecurityGroup() {
+        return this.domain.currentSelectedLoginIdRecord.loginid || this.domain.currentSelectedLoginIdDetail.loginid;
+    }
 }
