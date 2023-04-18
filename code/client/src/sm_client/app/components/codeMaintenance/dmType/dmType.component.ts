@@ -14,8 +14,8 @@ import { DmTypeHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import $log from 'hlog';
 import { DmTypePageHeaderRequestDTO } from "src/sm_client/app/common/dataservice/domain/dmTypePageHeaderRequestDTO.model";
-import { LocalizationServiceType } from "src/sm_client/app/common/localizationServiceAngular/localizationService.type";
-import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
+import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
+import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { DmTypeHist } from "src/sm_client/app/common/dataservice/domain/dmTypeHist.model";
 import { DmTypeExt } from "src/sm_client/app/common/dataservice/domain/dmTypeExt.model";
@@ -33,9 +33,9 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
         super("dmType", domain, tipSharedService, dmTypeService);
 
-        this.dataService = tipSharedService.dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.dmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_CONTAINER;
         this.dmTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_GENERIC_NAME;
         this.newDMType = false;

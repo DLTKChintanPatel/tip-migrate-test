@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SampleMethodListService } from './sampleMethodList.service';
 import {SampleMethodDomain, SampleMethodDomainEventTypes} from '../sampleMethod.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -25,16 +25,16 @@ import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSampl
 export class SampleMethodList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sampleMethodListService: SampleMethodListService;
     domain: SampleMethodDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GSamplePlansDTO> = {};
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(sampleMethodListService: SampleMethodListService, dataService: DataService,
+    constructor(sampleMethodListService: SampleMethodListService, angularDataService: AngularDataService,
         sampleMethodDomain: SampleMethodDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sampleMethodList", dataService, uiRouter, sampleMethodDomain, tipSharedService);
+        super("sampleMethodList", angularDataService, uiRouter, sampleMethodDomain, tipSharedService);
 
         this.sampleMethodListService = sampleMethodListService;
 
@@ -43,9 +43,9 @@ export class SampleMethodList extends BaseComponentController implements OnInit,
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_METHOD_GRID_GENERIC_NAME;
 
         this.domain = sampleMethodDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -55,7 +55,7 @@ export class SampleMethodList extends BaseComponentController implements OnInit,
     ngAfterViewInit() {
         let promise : Promise<string> = (!this.domain.loadData) ? Promise.resolve('') : this.loadData();
         promise.then(() => {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSamplePlansDTO, SampleMethodDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSamplePlansDTO, SampleMethodDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.sampleMethodListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

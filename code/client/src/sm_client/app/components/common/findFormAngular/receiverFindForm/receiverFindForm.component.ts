@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
@@ -24,7 +23,6 @@ export class ReceiverFindFormComponent implements OnInit {
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: ReceiverFindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -44,18 +42,18 @@ export class ReceiverFindFormComponent implements OnInit {
     customerNumberMRUValues?: string[];
     commodityCodeMRUValues?: string[];
     supplierMRUValues?: string[];
-    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
-        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.receiverNumberMRUValues = this.angularDataService.getMRUList("receiverNumberMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
 	}
 
     ngOnInit(): void {
@@ -195,19 +193,19 @@ export class ReceiverFindFormComponent implements OnInit {
     findReceiver() {
         // Add query method here
         if (this.findFormData.partNumber) {
-            this.dataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
+            this.angularDataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
         }
         if (this.findFormData.receiverNumber) {
-            this.dataService.addMRUEntry("receiverNumberMRU", this.findFormData.receiverNumber);
+            this.angularDataService.addMRUEntry("receiverNumberMRU", this.findFormData.receiverNumber);
         }
         if (this.findFormData.supplier) {
-            this.dataService.addMRUEntry("supplierMRU", this.findFormData.supplier);
+            this.angularDataService.addMRUEntry("supplierMRU", this.findFormData.supplier);
         }
         if (this.findFormData.commodityCode) {
-            this.dataService.addMRUEntry("commodityCodeMRU", this.findFormData.commodityCode);
+            this.angularDataService.addMRUEntry("commodityCodeMRU", this.findFormData.commodityCode);
         }
         if (this.findFormData.customer) {
-            this.dataService.addMRUEntry("customerNumberMRU", this.findFormData.customer);
+            this.angularDataService.addMRUEntry("customerNumberMRU", this.findFormData.customer);
         }
 
         this.gridInfo.gridData = [];
@@ -293,7 +291,7 @@ export class ReceiverFindFormComponent implements OnInit {
 
     viewInfoDrilldown ( value, caption, type ) {
         if ( !this.isNullOrEmpty( value ) && type != null ) {
-            let userData = this.dataService.getUser().getUserData();
+            let userData = this.angularDataService.getUser().getUserData();
             let params : InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,

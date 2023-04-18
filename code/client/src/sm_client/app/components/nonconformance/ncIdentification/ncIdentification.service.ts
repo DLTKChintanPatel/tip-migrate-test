@@ -39,6 +39,7 @@ import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 import { NcSerialListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialListRequestDTO.model";
+import { NclineListDTO } from "src/sm_client/app/common/dataservice/dto/nclineListDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -201,6 +202,10 @@ export class NcIdentificationService {
 
     getNcSerialList(request: NcSerialListRequestDTO) {
         return this.angularDataService.getNcSerialList(request).pipe(map(result => result.body));
+    }
+
+    saveNcDiscrepancy(request: NclineListDTO) {
+        return this.angularDataService.saveNcDiscrepancy(request).pipe(map(result => result.body));
     }
 
     getAssociatedReceiversGridColumns(lang: Map<string, string>): TipGridColumn[] {

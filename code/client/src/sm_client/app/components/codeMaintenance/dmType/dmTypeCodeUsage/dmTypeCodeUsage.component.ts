@@ -17,13 +17,13 @@ export class DmTypeCodeUsage extends DmTypeCommonController  implements OnInit, 
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
         private dmTypeCodeUsageService: DmTypeCodeUsageService, dmTypeService: DmTypeService) {
         super("dmTypeCodeUsage", domain, tipSharedService, dmTypeService);
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
     }
     ngOnInit(): void {
         super.onInit();
         this.manageScreenAccess();
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();

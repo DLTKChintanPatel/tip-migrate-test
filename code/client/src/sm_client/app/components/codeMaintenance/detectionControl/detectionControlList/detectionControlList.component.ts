@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DetectionControlListService } from './detectionControlList.service';
 import {DetectionControlDomain, DetectionControlDomainEventTypes} from '../detectionControl.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { FmeDetectionControl } from '../../../../common/dataservice/domain/fmeDe
 export class DetectionControlList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     detectionControlListService: DetectionControlListService;
     domain: DetectionControlDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<FmeDetectionControl> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(detectionControlListService: DetectionControlListService, dataService: DataService,
+    constructor(detectionControlListService: DetectionControlListService, angularDataService: AngularDataService,
         detectionControlDomain: DetectionControlDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("detectionControlList", dataService, uiRouter, detectionControlDomain, tipSharedService);
+        super("detectionControlList", angularDataService, uiRouter, detectionControlDomain, tipSharedService);
 
         this.detectionControlListService = detectionControlListService;
 
@@ -39,9 +39,9 @@ export class DetectionControlList extends BaseComponentController implements OnI
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DETECTION_CONTROL_LIST_GENERIC_NAME;
 
         this.domain = detectionControlDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class DetectionControlList extends BaseComponentController implements OnI
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<FmeDetectionControl, DetectionControlDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<FmeDetectionControl, DetectionControlDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.detectionControlListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

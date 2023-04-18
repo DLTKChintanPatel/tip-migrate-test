@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
 
 //possible moudleTypes (CA, IP, NC, RI, SFE)
@@ -23,7 +22,6 @@ export class DefectLocationFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<DefectLocationFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: DefectLocationFindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     defectLocationMRUValues: string[];
@@ -33,13 +31,13 @@ export class DefectLocationFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
     
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
-        this.defectLocationMRUValues = this.dataService.getMRUList("defectLocationMRU");
+        this.defectLocationMRUValues = this.angularDataService.getMRUList("defectLocationMRU");
 	}
 
     ngOnInit(): void {

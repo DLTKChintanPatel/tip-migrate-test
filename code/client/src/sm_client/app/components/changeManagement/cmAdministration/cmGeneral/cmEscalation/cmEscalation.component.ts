@@ -4,7 +4,7 @@ import {UIRouter} from '@uirouter/angular';
 import {CmEscalationDomain} from './cmEscalation.domain';
 import { CmEscalationService } from './cmEscalation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -14,19 +14,19 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
     templateUrl: './cmEscalation.html'
   })
 export class CmEscalation extends BaseComponentController implements OnInit, OnDestroy{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CmEscalationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(private cmEscalationService: CmEscalationService, dataService: DataService,
+    constructor(private cmEscalationService: CmEscalationService, angularDataService: AngularDataService,
         cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmEscalation", dataService, uiRouter, cmEscalationDomain, tipSharedService);
+        super("cmEscalation", angularDataService, uiRouter, cmEscalationDomain, tipSharedService);
         this.domain = cmEscalationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

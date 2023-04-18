@@ -4,9 +4,8 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupService } from './ncTypeSetup.service';
 import { NcTypeSetupDomain } from './ncTypeSetup.domain';
@@ -14,8 +13,8 @@ import { NcTypeSetupCommonController } from './ncTypeSetupCommonController';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
 import { NcTypeHistDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeHistDTO.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 
 @Component({
 	selector: 'nc-type-setup',
@@ -28,14 +27,12 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null;
     domain: NcTypeSetupDomain;
-    dataService: DataService;
     typeHist: NcTypeHistDTO;
 
     constructor(public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, 
             tipSharedService: TipSharedService) {
         super("ncTypeSetup", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
-        this.dataService = tipSharedService.dataService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
@@ -59,12 +56,12 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     activate() {
         super.activate();
         if (!this.uiRouter.globals.current.name.includes('app.nctypesetup.nctypesetupuiconfig')) {
-            this.domain.localizationService = this.createLocalizationService(this.dataService);
+            this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
     }
 
-    createLocalizationService(dataService) {
+    createLocalizationService(angularDataService) {
         let options: LocalizationServiceType = {
             "labelEditEnabled":     this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),

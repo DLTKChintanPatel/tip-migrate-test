@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FactoryToDefectRelationDefectCodeService } from './factoryToDefectRelationDefectCode.service';
 import { FactoryToDefectRelationDomain } from '../factoryToDefectRelation.domain';
@@ -27,7 +27,7 @@ import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefec
 })
 export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
     factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FactoryToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -50,15 +50,15 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     factoryToDefectCodeRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     factoryToDefectCodeRelGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
-    constructor(factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService, dataService: DataService,
+    constructor(factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService, angularDataService: AngularDataService,
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
-        super("factoryToDefectRelationDefectCode", factoryToDefectRelationService, dataService, messageDialogBoxService, 
+        super("factoryToDefectRelationDefectCode", factoryToDefectRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, factoryToDefectRelationDomain, tipSharedService);
 
         this.factoryToDefectRelationDefectCodeService = factoryToDefectRelationDefectCodeService;
         this.domain = factoryToDefectRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.multiSelectDefectCodeFindForm = false;
         this.relationDataEdited = false;
@@ -86,7 +86,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     }
 
     ngAfterViewInit() {
-        this.factoryToDefectCodeRelGridHelper = new GridHelper(this.dataService, this.factoryToDefectCodeRelGridContainer, 
+        this.factoryToDefectCodeRelGridHelper = new GridHelper(this.angularDataService, this.factoryToDefectCodeRelGridContainer, 
                 this.factoryToDefectCodeRelGridGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }

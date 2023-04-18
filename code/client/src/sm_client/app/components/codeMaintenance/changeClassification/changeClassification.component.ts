@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ChangeClassificationService} from './changeClassification.service';
@@ -19,24 +19,24 @@ import {ChangeClassificationUpdateRequestDTO} from "../../../common/dataservice/
   })
 export class ChangeClassification extends BaseComponentController implements OnInit, OnDestroy{
     changeClassificationService: ChangeClassificationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(changeClassificationService: ChangeClassificationService, dataService: DataService,
+    constructor(changeClassificationService: ChangeClassificationService, angularDataService: AngularDataService,
         changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeClassification", dataService, uiRouter, changeClassificationDomain, tipSharedService);
+        super("changeClassification", angularDataService, uiRouter, changeClassificationDomain, tipSharedService);
 
         this.domain = changeClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.changeClassificationService = changeClassificationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

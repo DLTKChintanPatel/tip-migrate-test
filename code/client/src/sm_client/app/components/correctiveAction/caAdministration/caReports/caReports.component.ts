@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {CaReportsService} from './caReports.service';
 import {CaReportsDomain} from './caReports.domain';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CaReportsCommonController} from "./caReportsCommon.controller";
 
@@ -16,24 +16,24 @@ import {CaReportsCommonController} from "./caReportsCommon.controller";
   })
 export class CaReports extends CaReportsCommonController implements OnInit, OnDestroy{
     caReportsService: CaReportsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     @ViewChild('downloadCommentsModel', { static: false }) downloadCommentsModel: ElementRef;
 
-    constructor(caReportsService: CaReportsService, dataService: DataService,
+    constructor(caReportsService: CaReportsService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caReports", caReportsService, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        super("caReports", caReportsService, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.caReportsService = caReportsService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
     }

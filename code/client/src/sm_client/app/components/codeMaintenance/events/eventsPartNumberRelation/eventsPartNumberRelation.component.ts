@@ -6,7 +6,7 @@ import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {EventsCommonController} from "../eventsCommon.controller";
 import {EventsPartNumberRelationService} from "./eventsPartNumberRelation.service";
 import {EventsDomain} from "../events.domain";
@@ -47,7 +47,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     dataLoading: boolean;
     eventsPartNumberRelationGridSetting: any;
 
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
 
@@ -61,7 +61,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
         super("eventsPartNumberRelation", eventsDomain, tipSharedService);
         this.eventsPartNumberRelationService = eventsPartNumberRelationService;
         this.domain = eventsDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -105,7 +105,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     }
 
     setupGrid(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.eventPartNumberRelListGridContainer, this.eventPartNumberRelListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.eventPartNumberRelListGridContainer, this.eventPartNumberRelListGenericName, this.dataGrid.getGridInstance());
         this.eventPartNumberRelListGridConfig = this.listGetGridConfig();
     }
 
@@ -331,7 +331,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { PreventionControlFormViewService } from './preventionControlFormView.service';
 import { PreventionControlDomain } from '../preventionControl.domain';
@@ -20,7 +20,7 @@ import { FmePreventionControl } from '../../../../common/dataservice/domain/fmeP
 })
 export class PreventionControlFormView extends BaseComponentController implements OnInit, OnDestroy {
     preventionControlFormViewService: PreventionControlFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class PreventionControlFormView extends BaseComponentController implement
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(preventionControlFormViewService: PreventionControlFormViewService, dataService: DataService,
+    constructor(preventionControlFormViewService: PreventionControlFormViewService, angularDataService: AngularDataService,
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("preventionControlFormView", dataService, uiRouter, preventionControlDomain, tipSharedService)
+        super("preventionControlFormView", angularDataService, uiRouter, preventionControlDomain, tipSharedService)
 
         this.preventionControlFormViewService = preventionControlFormViewService;
         this.domain = preventionControlDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }
@@ -75,7 +75,7 @@ export class PreventionControlFormView extends BaseComponentController implement
             };
 
             if (this.domain.newRecord && this.record.preventionControl) {
-                this.dataService.addMRUEntry('preventionControlMRU', this.record.preventionControl);
+                this.angularDataService.addMRUEntry('preventionControlMRU', this.record.preventionControl);
             }
 
             this.preventionControlFormViewService.saveUpdatePreventionControl(params)

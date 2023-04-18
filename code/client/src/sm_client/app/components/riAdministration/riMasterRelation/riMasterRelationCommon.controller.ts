@@ -18,7 +18,7 @@ export class RiMasterRelationCommonController extends BaseComponentController {
     dateTypes: string[];
 
     constructor(name: string, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService, riMasterRelationService: any) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
         this.riMasterRelationService = riMasterRelationService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riMasterRelationDomain;
@@ -70,10 +70,10 @@ export class RiMasterRelationCommonController extends BaseComponentController {
 
     saveData() {
         if (this.domain.record.riMasterPk == 0 && this.domain.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
         }
         if (this.domain.record.riMasterPk == 0 && this.domain.record.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.record.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.record.supplier);
         }
         
         let recordCopy: RiMasterQueryResultRecordDTO = lodash.cloneDeep(this.domain.record);

@@ -69,8 +69,8 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
 
 
     ngOnInit(): void {
-        this.dataService = this.tipSharedService.dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = this.tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.initializeGridContainerAndGenericNames();
         this.initializeGridData();
         this.showCurrentOperationSelected = false;
@@ -105,13 +105,13 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
 
 
     initializeGridHelpers(): void {
-        this.traceableConfigurationGridHelper = new GridHelper(this.tipSharedService.dataService, this.traceableConfigurationGridContainer, 
+        this.traceableConfigurationGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.traceableConfigurationGridContainer, 
             this.traceableConfigurationGridGenericName, this.traceableConfigurationDataGrid.getGridInstance());
-        this.nonconformanceGridHelper = new GridHelper(this.tipSharedService.dataService, this.nonconformanceGridContainer, this.nonconformanceGridGenericName, 
+        this.nonconformanceGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.nonconformanceGridContainer, this.nonconformanceGridGenericName, 
             this.nonconformanceDataGrid.getGridInstance());
-        this.testInspectRecordDetailGridHelper = new GridHelper(this.tipSharedService.dataService, this.testInspectRecordDetailGridContainer, this.testInspectRecordDetailGridGenericName,
+        this.testInspectRecordDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.testInspectRecordDetailGridContainer, this.testInspectRecordDetailGridGenericName,
             this.testInspectRecordDetailDataGrid.getGridInstance());
-        this.ipInspectRecordDetailGridHelper = new GridHelper(this.tipSharedService.dataService, this.ipInspectRecordDetailGridContainer, this.ipInspectRecordDetailGridGenericName,
+        this.ipInspectRecordDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ipInspectRecordDetailGridContainer, this.ipInspectRecordDetailGridGenericName,
             this.ipInspectRecordDetailDataGrid.getGridInstance());
     }
 

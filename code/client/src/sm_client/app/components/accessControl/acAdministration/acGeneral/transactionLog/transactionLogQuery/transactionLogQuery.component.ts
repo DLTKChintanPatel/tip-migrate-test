@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TransactionLogQueryService } from './transactionLogQuery.service';
 import {TransactionLogDomain} from '../transactionLog.domain';
@@ -20,7 +20,7 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
   })
 export class TransactionLogQuery extends BaseComponentController implements OnInit, OnDestroy {
     transactionLogQueryService: TransactionLogQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TransactionLogDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -31,16 +31,16 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm: LoginIdFindFormComponent;
 
-    constructor(transactionLogQueryService: TransactionLogQueryService, dataService: DataService, 
+    constructor(transactionLogQueryService: TransactionLogQueryService, angularDataService: AngularDataService, 
         transactionLogDomain: TransactionLogDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("transactionLogQuery", dataService, uiRouter, transactionLogDomain, tipSharedService);
+        super("transactionLogQuery", angularDataService, uiRouter, transactionLogDomain, tipSharedService);
         
         this.transactionLogQueryService = transactionLogQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = transactionLogDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.transactionType = ["", "Internal", "Supplier"];
     }
 

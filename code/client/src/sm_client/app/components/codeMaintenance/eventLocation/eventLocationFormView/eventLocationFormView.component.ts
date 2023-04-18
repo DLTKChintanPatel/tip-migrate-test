@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { EventLocationFormViewService } from './eventLocationFormView.service';
 import { EventLocationDomain } from '../eventLocation.domain';
@@ -20,7 +20,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 })
 export class EventLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
     eventLocationFormViewService: EventLocationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: EventLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class EventLocationFormView extends BaseComponentController implements On
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(eventLocationFormViewService: EventLocationFormViewService, dataService: DataService,
+    constructor(eventLocationFormViewService: EventLocationFormViewService, angularDataService: AngularDataService,
         eventLocationDomain: EventLocationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("eventLocationFormView", dataService, uiRouter, eventLocationDomain, tipSharedService)
+        super("eventLocationFormView", angularDataService, uiRouter, eventLocationDomain, tipSharedService)
 
         this.eventLocationFormViewService = eventLocationFormViewService;
         this.domain = eventLocationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

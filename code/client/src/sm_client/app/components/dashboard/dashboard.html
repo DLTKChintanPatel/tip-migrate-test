@@ -34,13 +34,13 @@
                 <div class="row">
                     <br>
                     <div class="col-sm-12">
-                        <tip-grid-angular #sfeDashboardGrid
+                        <tip-grid #sfeDashboardGrid
                             [gridContainer]="sfeDashboardGridContainer" 
                             [gridConfig]="sfeDashboardGridConfig"
                             [results]="sfeDashboardGridData" 
                             [stateGenericName]="domain.sfeDashboardGridGenericName"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                         <!-- gridcanedit="sfeDashboardGridCanDelete" -->
                     </div>
                 </div>
@@ -51,13 +51,13 @@
                         <label>{{vari[0].LOGIN_RECORDS}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <tip-grid-angular #actionCountGrid 
+                        <tip-grid #actionCountGrid 
                             [gridContainer]="actionCountGridContainter" 
                             [gridConfig]="actionCountGridConfig"
                             [results]="actionCountGridData" 
                             [stateGenericName]="actionCountGridGenericName"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                         <!-- gridcanedit="actionCountGridCanEdit" -->
                     </div>
                 </div>
@@ -69,13 +69,13 @@
                         <label>{{vari[0].WORK_ORDER_INSPECTION_CALLBOARD}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <tip-grid-angular #workOrderCallBoardGrid
+                        <tip-grid #workOrderCallBoardGrid
                             [gridContainer]="workOrderCallBoardGridContainer"
                             [gridConfig]="workOrderCallBoardGridConfig"
                             [results]="workOrderCallBoardGridData"
                             [stateGenericName]="workOrderCallBoardGridGenericName"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -86,13 +86,13 @@
                         <label>{{vari[0].APPROVAL_GROUP_RECORDS}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <tip-grid-angular #approvalGroupAssginedGrid
+                        <tip-grid #approvalGroupAssginedGrid
                             [gridContainer]="approvalGroupAssginedGridContainter"
                             [gridConfig]="approvalGroupAssginedGridConfig"
                             [results]="approvalGroupAssginedGridData"
                             [stateGenericName]="approvalGroupAssginedGridGenericName"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -114,13 +114,13 @@
                 <div class="row">
                     <br>
                     <div class="col-sm-12">
-                        <tip-grid-angular #trendGrid
+                        <tip-grid #trendGrid
                             [gridContainer]="trendGridContainter" 
                             [gridConfig]="trendGridConfig"
                             [results]="trendGridData"
                             [stateGenericName]="trendGridGenericName"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -560,11 +560,11 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #selectDashboardConfigGrid
+                        <tip-grid #selectDashboardConfigGrid
                             [gridContainer]="selectDashboardConfigGridContainer"
                             [gridConfig]="selectDashboardConfigGridConfig"
                             [results]="selectDashboardConfigGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row">
@@ -609,11 +609,11 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12" *ngIf="showTrendDrillDownGrid">
-                        <tip-grid-angular #trendDrillDownGrid
+                        <tip-grid #trendDrillDownGrid
                             [gridContainer]="trendDrillDownGridContainer"
                             [gridConfig]="trendDrillDownGridConfig"
                             [results]="trendDrillDownGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

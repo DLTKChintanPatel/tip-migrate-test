@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FederalSupplyClassificationListService } from './federalSupplyClassificationList.service';
 import {FederalSupplyClassificationDomain, FederalSupplyClassificationDomainEventTypes} from '../federalSupplyClassification.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 export class FederalSupplyClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     federalSupplyClassificationListService: FederalSupplyClassificationListService;
     domain: FederalSupplyClassificationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(federalSupplyClassificationListService: FederalSupplyClassificationListService, dataService: DataService,
+    constructor(federalSupplyClassificationListService: FederalSupplyClassificationListService, angularDataService: AngularDataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("federalSupplyClassificationList", dataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
+        super("federalSupplyClassificationList", angularDataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
 
         this.federalSupplyClassificationListService = federalSupplyClassificationListService;
 
@@ -39,9 +39,9 @@ export class FederalSupplyClassificationList extends BaseComponentController imp
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FEDERAL_SUPPLY_CLASSIFICATION_GRID_GENERIC_NAME;
 
         this.domain = federalSupplyClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class FederalSupplyClassificationList extends BaseComponentController imp
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, FederalSupplyClassificationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, FederalSupplyClassificationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.federalSupplyClassificationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="NCTaskPlanParentId" class="white-bk">
         <div class="tipitem margin-betn-divs">
-            <tip-grid-angular 
+            <tip-grid 
                 #dmTaskPlanGrid
                 [gridContainer]="dmTaskPlanGridContainer"
                 [gridConfig]="dmTaskPlanGridConfig"
@@ -27,7 +27,7 @@
                         templateName: 'taskCodeEditTemplate',
                         template: taskCodeEditTemplate
                     }]"
-            ></tip-grid-angular>
+            ></tip-grid>
         </div>
         <div class="tipitem margin-betn-divs">
             <div class="row">
@@ -120,13 +120,13 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #dmTaskCodesGrid
                                     [gridContainer]="dmTaskCodesGridContainer"
                                     [gridConfig]="dmTaskCodesGridConfig"
                                     [lang]="vari[0]"
                                     [results]="dmTaskCodesGridData"
-                                ></tip-grid-angular>
+                                ></tip-grid>
                             </div>
                             <div class="col-sm-12">
                                 <dx-html-editor #dmTaskCodeComments
@@ -166,22 +166,22 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #taskPlanTemplateUpperGrid
                                     [gridContainer]="taskPlanTemplateUpperGridContainer"
                                     [gridConfig]="taskPlanTemplateUpperGridConfig"
                                     [lang]="vari[0]"
                                     [results]="taskPlanTemplates"
-                                ></tip-grid-angular>
+                                ></tip-grid>
                              </div>
                             <div class="col-sm-12">
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #taskPlanTemplateLowerGrid
                                     [gridContainer]="taskPlanTemplateLowerGridContainer"
                                     [gridConfig]="taskPlanTemplateLowerGridConfig"
                                     [lang]="vari[0]"
                                     [results]="taskPlanTemplateLower"
-                                ></tip-grid-angular>
+                                ></tip-grid>
                             </div>
                             <div class="col-sm-12">
                                 <dx-html-editor #dmTaskTemplateComments

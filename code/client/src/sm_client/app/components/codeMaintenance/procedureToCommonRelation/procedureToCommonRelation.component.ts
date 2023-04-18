@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {ProcedureToCommonRelationService} from './procedureToCommonRelation.service';
 import {ProcedureToCommonRelationDomain} from './procedureToCommonRelation.domain';
@@ -16,7 +16,7 @@ import { ProcedureToCommonRelationCommonController } from './procedureToCommonRe
   })
 export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy{
     procedureToCommonRelationService: ProcedureToCommonRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProcedureToCommonRelationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

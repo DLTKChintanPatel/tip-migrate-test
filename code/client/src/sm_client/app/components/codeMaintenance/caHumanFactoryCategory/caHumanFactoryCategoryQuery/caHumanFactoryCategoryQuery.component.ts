@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { CaHumanFactoryCategoryQueryService } from './caHumanFactoryCategoryQuery.service';
 import {CaHumanFactoryCategoryDomain} from '../caHumanFactoryCategory.domain';
@@ -19,7 +19,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
   })
 export class CaHumanFactoryCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CaHumanFactoryCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -28,16 +28,16 @@ export class CaHumanFactoryCategoryQuery extends BaseComponentController impleme
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService, dataService: DataService, 
+    constructor(caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService, angularDataService: AngularDataService, 
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caHumanFactoryCategoryQuery", dataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService);
+        super("caHumanFactoryCategoryQuery", angularDataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService);
         
         this.caHumanFactoryCategoryQueryService = caHumanFactoryCategoryQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = caHumanFactoryCategoryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

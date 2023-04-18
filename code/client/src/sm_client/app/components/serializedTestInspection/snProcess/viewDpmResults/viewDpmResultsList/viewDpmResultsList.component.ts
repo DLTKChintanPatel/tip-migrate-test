@@ -8,7 +8,7 @@ import {ViewDpmResultsDomain, ViewDpmResultsDomainEventTypes} from '../viewDpmRe
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { ViewDpmResultsResponse } from 'src/sm_client/app/common/dataservice/dto/viewDpmResultsResponse.model';
@@ -20,14 +20,14 @@ import { ViewDpmResultsResponse } from 'src/sm_client/app/common/dataservice/dto
 export class ViewDpmResultsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewDpmResultsListService: ViewDpmResultsListService;
     domain: ViewDpmResultsDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ViewDpmResultsResponse> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(viewDpmResultsListService: ViewDpmResultsListService, 
             viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService) {
-        super("viewDpmResultsList", tipSharedService.dataService, tipSharedService.uiRouter, viewDpmResultsDomain, tipSharedService);
+        super("viewDpmResultsList", tipSharedService.angularDataService, tipSharedService.uiRouter, viewDpmResultsDomain, tipSharedService);
 
         this.viewDpmResultsListService = viewDpmResultsListService;
 
@@ -35,9 +35,9 @@ export class ViewDpmResultsList extends BaseComponentController implements OnIni
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.VIEW_DPM_RESULTS_GRID_GENERIC_NAME;
 
         this.domain = viewDpmResultsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -45,7 +45,7 @@ export class ViewDpmResultsList extends BaseComponentController implements OnIni
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ViewDpmResultsResponse, ViewDpmResultsDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ViewDpmResultsResponse, ViewDpmResultsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.viewDpmResultsListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

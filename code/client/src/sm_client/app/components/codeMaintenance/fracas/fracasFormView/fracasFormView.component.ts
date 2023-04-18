@@ -5,7 +5,7 @@ import {FracasCommonController} from "../fracasCommon.controller";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {FracasFormViewService} from "./fracasFormView.service";
 import {FracasDomain} from "../fracas.domain";
@@ -18,16 +18,16 @@ import lodash from "lodash";
 
 export class FracasFormView extends FracasCommonController implements OnInit, OnDestroy {
     fracasFormViewService: FracasFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     record: any;
-    constructor(fracasFormViewService: FracasFormViewService, dataService: DataService, fracasDomain: FracasDomain,
+    constructor(fracasFormViewService: FracasFormViewService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
 
-        super("fracasFormView", dataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
+        super("fracasFormView", angularDataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
         this.fracasFormViewService = fracasFormViewService;
         this.domain = fracasDomain;
 

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { ReceivingInspectionService } from './receivingInspection.service';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ReceivingInspectionCommonController } from './receivingInspectionCommonController';
 import lodash from 'lodash';
@@ -40,6 +40,7 @@ import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster
 import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreate.component';
+import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html'
@@ -80,6 +81,7 @@ receivingInspectionModifyKeyResultRowData: any[];
 @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
     this.domain.partNumberFindForm.componentSetter(element);
 }
+@ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
 
 @ViewChild(WarehouseFindFormComponent) set warehouseFindFormInit(element: WarehouseFindFormComponent) {
     this.domain.warehouseFindForm.componentSetter(element);
@@ -168,15 +170,15 @@ ngOnInit(): void {
 super.onInit();
     this.findFormLoaded = {};
     this.thisContext = this;
-    this.RIPurchasingDetailsGridContainer = this.enums.RI_PURCHASING_DETAILS_GRID_CONTAINER;
+    this.RIPurchasingDetailsGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_PURCHASING_DETAILS_GRID_CONTAINER;
     this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
-    this.keyDataGridContainer = this.enums.RI_MODIFY_KEY_DATA_GRID_CONTAINER;
+    this.keyDataGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MODIFY_KEY_DATA_GRID_CONTAINER;
 
     this.domain.currentKeyDataResults = [];
     this.domain.currentSelectedKeyDataIndex = 0;
     this.domain.currentSelectedKeyData = {};
     this.resolveInventoryPromise;
-    this.invalidInventoryListGridContainer = this.enums.INVALID_INVENTORY_LIST_GRID_CONTAINER;
+    this.invalidInventoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVALID_INVENTORY_LIST_GRID_CONTAINER;
     this.riSubTierAssociationsToSave = [];
     this.riSelectSIModalHasClosed = false;
     this.isModifyKeyDataOkClicked = false;
@@ -187,6 +189,7 @@ super.onInit();
 }
 
 ngAfterViewInit(): void {
+    this.domain.tipEmailReportComponent = this.tipEmailReportComponent;
     this.keyDataGridDataSource = new TipGridDataSource(
         this.domain.getOriginalKeyDataGridResult.bind(this.domain),
         this.domain.getCurrentKeyDataGridResult.bind(this.domain),
@@ -336,7 +339,7 @@ openInitiationModal() {
                     let data = result;
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
-                        this.tipShardService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let riRecord = data.riRecord;
                         // riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
@@ -361,7 +364,7 @@ openInitiationModal() {
                 element.openRIInitiationModal();
             })
         } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-            this.tipShardService.messageDialogBoxAngularService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipShardService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     });
 }
@@ -456,13 +459,13 @@ validateAndGroupInventories(selectedRows) {
 
     return new Promise((resolve, reject) => {
         if (qtySnError) {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].MORE_INVENTORY_RECORDS_SELECTED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].MORE_INVENTORY_RECORDS_SELECTED, this.enums.MESSAGE_DIALOG_BOX.OK);
         // } else if (invalidRows.length > 0) {
         //     self.invalidInventories = invalidRows;
         //     self.invalidInventoryGridConfig = new GridController().getGridDefaultConfig();
         //     angular.element('#riinvalidinventories').modal('show');
         } else if (lessInventoryWarning) {
-            self.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            self.tipSharedService.messageDialogBoxService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                         resolve(groupedInventories);
@@ -497,7 +500,7 @@ riInventoryMasterClickOk(selectedRows) {
                     if (data.message) {
                         self.warningMessage = self.getVariMessage(data.message);
                         //angular.element('#warningMessRiIdent').modal('show');
-                        this.tipShardService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         self.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(data.transactList);
                     }
@@ -588,7 +591,7 @@ selectSI () {
 
 doInitiation() {
     if (this.domain.initiationData.faiIncomplete == 'T') {
-        this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('FAI_ON_FILE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+        this.tipShardService.messageDialogBoxService.show(this.getVariMessage('FAI_ON_FILE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 this.domain.initiationData.faiIncomplete = 'F';
             }
@@ -627,7 +630,7 @@ actuallyDoInitiation (checkForAutomation) {
     return this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
         if (data.message) {
             if (data.message == 'RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART') {
-                this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                this.tipShardService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.actuallyDoInitiation(false);
                     } else {
@@ -639,7 +642,7 @@ actuallyDoInitiation (checkForAutomation) {
                 let sourceInspection = (this.selectedSIRecord && this.selectedSIRecord.receiverNum) ? this.selectedSIRecord.receiverNum : data.sourceInspection;
                 let message = this.getVariMessage(data.message);
                 message = message.replace("%1%", sourceInspection);
-                this.tipShardService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                this.tipShardService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.actuallyDoInitiation(false);
                     } else {
@@ -723,7 +726,7 @@ updateSiRecord() {
     };
     return firstValueFrom(this.receivingInspectionService.updateSiRecordTotalQty(params)).then(result => result).then(data => {
         if (data.message) {
-            this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipShardService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     });
 }
@@ -859,7 +862,7 @@ handlePreviewCriteria() {
         $log.info("previewCriteria results: ", data);
         if (data.message) {
             this.warningMessage = this.getVariMessage(data.message);
-            this.tipShardService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+            this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                 if(res.OK){
                     this.warningClickOk();
                 }
@@ -876,7 +879,7 @@ handlePreviewCriteria() {
                 }
             } else {
                 this.warningMessage = this.vari[0].NO_CRIT_FOUND;
-                this.tipShardService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                 if(res.OK){
                     this.warningClickOk();
                 }
@@ -906,7 +909,7 @@ showModifyKeyData() {
                 };
                 this.receivingInspectionService.getRIIdent(params).subscribe(data => {
                     if (data.message) {
-                        this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipShardService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.keyDataOriginalData = data.transactList ? data.transactList : [];
                         this.loadKeyDataGrid();
@@ -914,7 +917,7 @@ showModifyKeyData() {
                 });
             }
         } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-            this.tipShardService.messageDialogBoxAngularService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipShardService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     });
 }
@@ -960,9 +963,9 @@ modifyKeyDataClickOk() {
     }
     if (fromHost) {
         this.warningMessage = this.vari[0].FROM_HOST_WARNING;
-        this.tipShardService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+        this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.tipShardService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.tipShardService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.saveKeyDataToDb();
                 //angular.element('#modifyKeyDataModal').modal('hide');
                 });
@@ -971,7 +974,7 @@ modifyKeyDataClickOk() {
             }
         });
     } else {
-        this.tipShardService.messageDialogBoxAngularService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        this.tipShardService.messageDialogBoxService.show(this.vari[0].PLEASE_REVIEW_ANY_ADDITIONAL_RECORDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.saveKeyDataToDb();
             //angular.element('#modifyKeyDataModal').modal('hide');
         });
@@ -1246,7 +1249,7 @@ openPurchasingDetail() {
     };
     this.receivingInspectionService.riGetPurchasingDetail(params).subscribe(data => {
         if (data.message) {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.clauseList = data.clauseList ? data.clauseList : [];
             this.riPoLineItem = data.riPoLineItem;
@@ -1303,7 +1306,7 @@ loadClauseIdNotes(clause) {
                 this.clauseIdNotesText = data;
             }, 0);
         }).catch(err => {
-            this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipShardService.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.clauseIdNotesText = '';
         });
         this.clauseAttachSettings = {
@@ -1341,7 +1344,7 @@ loadPoLineNotes() {
                 this.poLineText = data;
             }, 0);
         }).catch(err => {
-            this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipShardService.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.poLineText = '';
         });
         this.poLineAttachSettings = {
@@ -1379,7 +1382,7 @@ loadPoHeaderNotes() {
                 this.poLineHeaderText = data;
             }, 0);
         }).catch(err => {
-            this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipShardService.messageDialogBoxService.show(this.getVariMessage(err), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.poLineHeaderText = '';
         });
     } else {
@@ -1427,7 +1430,7 @@ canReverse() {
 
 clickReverseButton() {
     if (this.getInspStatus() == 'C') {
-        this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+        this.tipShardService.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.reverseInspection();
             }
@@ -1436,9 +1439,9 @@ clickReverseButton() {
         let hasModifiedRiRecord = this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord ? true : false;
         let record = hasModifiedRiRecord ? this.domain.modifiedRiIdentRec.riRecord : this.domain.currentSelectedRI;
         if (record.qtyOpen != record.lotQty) {
-            this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipShardService.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            this.tipShardService.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reverseInspection();
                 }
@@ -1454,7 +1457,7 @@ reverseInspection() {
     };
     this.receivingInspectionService.riReverseRiRecord(params).subscribe(data => {
         if (data.message) {
-            this.tipShardService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipShardService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
         }

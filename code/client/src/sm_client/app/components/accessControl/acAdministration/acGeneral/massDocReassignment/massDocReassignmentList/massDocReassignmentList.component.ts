@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { MassDocReassignmentListService } from './massDocReassignmentList.service';
 import {MassDocReassignmentDomain, MassDocReassignmentDomainEventTypes} from '../massDocReassignment.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -16,7 +16,6 @@ import BaseComponentController from '../../../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MassDocumentReassignmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massDocumentReassignmentUpdateRequestDTO.model';
-import { getGridInstance } from 'src/sm_client/app/components/grid/grid.controller';
 
 @Component({
 	selector: 'mass-doc-reassignment-list',
@@ -25,16 +24,16 @@ import { getGridInstance } from 'src/sm_client/app/components/grid/grid.controll
 export class MassDocReassignmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     massDocReassignmentListService: MassDocReassignmentListService;
     domain: MassDocReassignmentDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     warningMessageYesNo: string;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(massDocReassignmentListService: MassDocReassignmentListService, dataService: DataService,
+    constructor(massDocReassignmentListService: MassDocReassignmentListService, angularDataService: AngularDataService,
         massDocReassignmentDomain: MassDocReassignmentDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("massDocReassignmentList", dataService, uiRouter, massDocReassignmentDomain, tipSharedService);
+        super("massDocReassignmentList", angularDataService, uiRouter, massDocReassignmentDomain, tipSharedService);
 
         this.massDocReassignmentListService = massDocReassignmentListService;
 
@@ -43,9 +42,9 @@ export class MassDocReassignmentList extends BaseComponentController implements 
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MASS_DOC_REASSIGNMENT_GRID_GENERIC_NAME;
 
         this.domain = massDocReassignmentDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -58,7 +57,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, MassDocReassignmentDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, MassDocReassignmentDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.massDocReassignmentListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

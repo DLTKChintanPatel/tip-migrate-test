@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="CAFollowUpParentId" class="white-bk">
         <div class="tipitem margin-betn-divs">
-            <tip-grid-angular 
+            <tip-grid 
             #caTaskPlanGrid
             [gridContainer]="caTaskPlanGridContainer"
             [gridConfig]="caTaskPlanGridConfig"
@@ -27,7 +27,7 @@
                     templateName: 'completeByEditTemplate',
                     template: completeByEditTemplate
                 }]"
-            ></tip-grid-angular>
+            ></tip-grid>
 
         </div>
         <div class="tipitem margin-betn-divs">
@@ -109,13 +109,13 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #caCodesGrid
                                     [gridContainer]="caCodesGridContainer"
                                     [gridConfig]="caCodesGridConfig"
                                     [lang]="vari[0]"
                                     [results]="caCodesGridData"
-                                ></tip-grid-angular>
+                                ></tip-grid>
                             </div>
                         </div>
                     </div>
@@ -140,22 +140,22 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #taskPlanTemplateUpperGrid
                                     [gridContainer]="taskPlanTemplateUpperGridContainer"
                                     [gridConfig]="taskPlanTemplateUpperGridConfig"
                                     [lang]="vari[0]"
                                     [results]="taskPlanTemplates"
-                                ></tip-grid-angular>
+                                ></tip-grid>
                             </div>
                             <div class="col-sm-12">
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #taskPlanTemplateLowerGrid
                                     [gridContainer]="taskPlanTemplateLowerGridContainer"
                                     [gridConfig]="taskPlanTemplateLowerGridConfig"
                                     [lang]="vari[0]"
                                     [results]="taskPlanTemplateLower"
-                                ></tip-grid-angular>
+                                ></tip-grid>
                             </div>
                         </div>
                     </div>

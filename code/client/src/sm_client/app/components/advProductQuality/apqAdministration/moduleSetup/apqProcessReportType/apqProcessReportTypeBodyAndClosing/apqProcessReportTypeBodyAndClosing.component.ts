@@ -6,7 +6,7 @@ import { ApqProcessReportTypeBodyAndClosingService } from './apqProcessReportTyp
 import { ApqProcessReportTypeDomain } from '../apqProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {ApqProcessReportTypeCommonController} from "../apqProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -21,7 +21,7 @@ import {
 })
 export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeBodyAndClosingService: ApqProcessReportTypeBodyAndClosingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -32,14 +32,14 @@ export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeComm
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) closeZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
-    constructor(apqProcessReportTypeBodyAndClosingService: ApqProcessReportTypeBodyAndClosingService, dataService: DataService,
+    constructor(apqProcessReportTypeBodyAndClosingService: ApqProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("apqProcessReportTypeBodyAndClosing", dataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("apqProcessReportTypeBodyAndClosing", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.apqProcessReportTypeBodyAndClosingService = apqProcessReportTypeBodyAndClosingService;
         this.domain = apqProcessReportTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
 

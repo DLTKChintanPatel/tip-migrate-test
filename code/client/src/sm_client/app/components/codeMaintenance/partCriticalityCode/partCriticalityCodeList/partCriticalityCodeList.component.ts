@@ -8,7 +8,7 @@ import { UIRouter } from '@uirouter/angular';
 import { PartCriticalityCodeListService } from './partCriticalityCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -23,7 +23,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 export class PartCriticalityCodeList extends PartCriticalityCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     partCriticalityCodeListService: PartCriticalityCodeListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PartCriticalityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -38,17 +38,17 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
     partCriticalityGridHelper: GridHelper;
     partCriticalityGridDataSource: TipGridDataSource<any>
 
-    constructor(partCriticalityCodeListService: PartCriticalityCodeListService, dataService: DataService, 
+    constructor(partCriticalityCodeListService: PartCriticalityCodeListService, angularDataService: AngularDataService, 
         partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partCriticalityCodeList", dataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
+        super("partCriticalityCodeList", angularDataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeListService = partCriticalityCodeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.partCriticalityCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PART_CRITICALITY_CODE_GRID_CONTAINER;
         this.partCriticalityCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PART_CRITICALITY_CODE_GRID_GENERIC_NAME;
@@ -68,7 +68,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.partCriticalityGridHelper = new GridHelper(this.dataService, this.partCriticalityCodeGridContainer, this.partCriticalityCodeGridGenericName, this.dataGrid.getGridInstance());
+        this.partCriticalityGridHelper = new GridHelper(this.angularDataService, this.partCriticalityCodeGridContainer, this.partCriticalityCodeGridGenericName, this.dataGrid.getGridInstance());
         this.partCriticalityGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

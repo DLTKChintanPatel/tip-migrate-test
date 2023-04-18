@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import { FmeProcessReportTypeIntroductionService } from './fmeProcessReportTypeIntroduction.service';
 import {FmeProcessReportTypeDomain} from '../fmeProcessReportType.domain';
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {FmeProcessReportTypeCommonController} from "../fmeProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -23,7 +23,7 @@ import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
   })
 export class FmeProcessReportTypeIntroduction extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeProcessReportTypeIntroductionService: FmeProcessReportTypeIntroductionService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,16 +33,16 @@ export class FmeProcessReportTypeIntroduction extends FmeProcessReportTypeCommon
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
-    constructor(fmeProcessReportTypeIntroductionService: FmeProcessReportTypeIntroductionService, dataService: DataService,
+    constructor(fmeProcessReportTypeIntroductionService: FmeProcessReportTypeIntroductionService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeProcessReportTypeIntroduction", dataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("fmeProcessReportTypeIntroduction", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
         
         this.fmeProcessReportTypeIntroductionService = fmeProcessReportTypeIntroductionService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = fmeProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

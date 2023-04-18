@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { GageRRCommonController } from "./gageRRCommon.controller";
 import { GageRRDomain } from "./gageRR.domain";
@@ -32,7 +32,7 @@ import { GageRrAnalysisReportRequestDTO } from "src/sm_client/app/common/dataser
 
 export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     gageRRService: GageRRService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: GageRRDomain;
     dialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -66,21 +66,21 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.assetFamilyFindForm.componentSetter(e);
     }
 
-    constructor(gageRRService: GageRRService, dataService: DataService, gageRRDomain: GageRRDomain,
+    constructor(gageRRService: GageRRService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("gageRR", dataService, uiRouter, gageRRDomain, tipSharedService);
+        super("gageRR", angularDataService, uiRouter, gageRRDomain, tipSharedService);
         
         this.gageRRService = gageRRService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = gageRRDomain;
         this.dialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.processReport = {};
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU"); 
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU"); 
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
 
-        if (!tipSharedService.rootScope.previousState.includes("app.gagerr")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.gagerr")) {
             this.domain.clear();
         }
 
@@ -97,7 +97,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         })
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', (event) => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         })
 
         this.subscribeToEventQueueService(this.domain,'tip:logout', ( ) => {
@@ -294,10 +294,10 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     saveDataToDb() {
         $log.info( "saveDataToDb" );
         if (this.domain.currentSelectedRecord.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
         }
         if (this.domain.currentSelectedRecord.customerName) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.currentSelectedRecord.customerName);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.currentSelectedRecord.customerName);
         }
         let params:GtRRValuesDTO = {};
         params.header = this.domain.currentSelectedRecord;

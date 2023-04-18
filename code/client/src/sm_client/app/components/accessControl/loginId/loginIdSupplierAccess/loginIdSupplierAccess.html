@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-12">
           
-            <tip-grid-angular
+            <tip-grid
             [gridContainer]="loginIdSupplierAccessGridContainer"
             [gridConfig]="loginIdSupplierAccessGridConfig"
             [results]="loginIdSupplierAccessGridData"
@@ -20,7 +20,7 @@
             [gridHelper]="loginIdSupplierAccessGridHelper"
             >
 
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -34,7 +34,7 @@
             </div>
             <div class="modal-body">
              
-                <tip-grid-angular
+                <tip-grid
                 [gridContainer]="supplierHistoryGridContainer"
                 [gridConfig]="supplierHistoryGridConfig"
                 [results]="supplierHistoryData"
@@ -42,7 +42,7 @@
                 [lang]="vari[0]"
                 [gridHelper]="supplierHistoryGridHelper"
                 >
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
@@ -59,7 +59,7 @@
                 {{vari[0].ALL_BUSINESS_UNITS}}
             </div>
             <div class="modal-body">
-                <tip-grid-angular
+                <tip-grid
                 [gridContainer]="allBusinessUnitsGridContainer"
                 [gridConfig]="allBusinessUnitsGridConfig"
                 [results]="allBusinessUnitsData"
@@ -67,7 +67,7 @@
                 [lang]="vari[0]"
                 [gridHelper]="allBusinessUnitsGridHelper"
                 >
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>

@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { DmVoidDocumentQueryService } from './dmVoidDocumentQuery.service';
 import {DmVoidDocumentDomain} from '../dmVoidDocument.domain';
@@ -27,7 +27,7 @@ import { GEscalationDocumentQueryRequestDTO } from '../../../../common/dataservi
   })
 export class DmVoidDocumentQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmVoidDocumentQueryService: DmVoidDocumentQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DmVoidDocumentDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -44,16 +44,16 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     @ViewChild(DmNumberFindFormComponent) dmNumberFindForm: DmNumberFindFormComponent;
     @ViewChild(DmCategoryFindFormComponent) dmCategoryFindForm: DmCategoryFindFormComponent;
 
-    constructor(dmVoidDocumentQueryService: DmVoidDocumentQueryService, dataService: DataService, 
+    constructor(dmVoidDocumentQueryService: DmVoidDocumentQueryService, angularDataService: AngularDataService, 
         dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmVoidDocumentQuery", dataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
+        super("dmVoidDocumentQuery", angularDataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
         
         this.dmVoidDocumentQueryService = dmVoidDocumentQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = dmVoidDocumentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
         if (!this.domain.dmTypeList || this.domain.dmTypeList.length == 0) {
@@ -75,7 +75,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     queryData(){
         if (this.domain.queryData.selectedStatus && this.domain.queryData.selectedStatus.length) {
             if (this.domain.queryData.dmsn) {
-                this.dataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn);
+                this.angularDataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn);
             }
             let params : GEscalationDocumentQueryRequestDTO = {
                 dmsn:                this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,

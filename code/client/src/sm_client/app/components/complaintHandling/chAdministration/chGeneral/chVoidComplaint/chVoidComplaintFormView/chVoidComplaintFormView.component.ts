@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ChVoidComplaintFormViewService } from './chVoidComplaintFormView.service';
 import { ChVoidComplaintDomain } from '../chVoidComplaint.domain';
@@ -23,7 +23,7 @@ import lodash from 'lodash';
 })
 export class ChVoidComplaintFormView extends BaseComponentController implements OnInit, OnDestroy {
     chVoidComplaintFormViewService: ChVoidComplaintFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ChVoidComplaintDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -39,14 +39,14 @@ export class ChVoidComplaintFormView extends BaseComponentController implements 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("attachmentsComponent") attachmentBarComponent: TipAttachmentBarComponent;
 
-    constructor(chVoidComplaintFormViewService: ChVoidComplaintFormViewService, dataService: DataService,
+    constructor(chVoidComplaintFormViewService: ChVoidComplaintFormViewService, angularDataService: AngularDataService,
         chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chVoidComplaintFormView", dataService, uiRouter, chVoidComplaintDomain, tipSharedService);
+        super("chVoidComplaintFormView", angularDataService, uiRouter, chVoidComplaintDomain, tipSharedService);
 
         this.chVoidComplaintFormViewService = chVoidComplaintFormViewService;
         this.domain = chVoidComplaintDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

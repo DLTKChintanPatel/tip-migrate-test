@@ -91,7 +91,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.authModes = [ "Password", "JWT Token" ];
         this.queryData = {};
         this.queryData.erpProperties = {};
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.interfaceProfiles = [];
         this.srCategoryList = [];
         this.ipTypeCodeList = [];
@@ -181,7 +181,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.businessUnitGeneralInterfaceService.getAcPwAdmin(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.acPwadmin = data.acPwadmin ? data.acPwadmin : null;
             }
@@ -196,7 +196,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.businessUnitGeneralInterfaceService.getInterFaceProfile(params).subscribe(data => {
             if (data.message) {
                  let warningMessage = data.message;
-                 this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             } else {
                 this.interfaceProfiles = data.interfaceProfileToBuDTO as InterfaceProfileToBuDTOExt[];
@@ -256,7 +256,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.businessUnitGeneralInterfaceService.getGSetup(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.gsetupSn) {
                     this.domain.currentSelectedRecord = data;
@@ -338,7 +338,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         }
         if (errorMessage) {
              let warningMessage = errorMessage;
-             this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             return false;
         }
@@ -374,11 +374,11 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             if (params.timeZoneInfo) {
                 params.timeZoneId = params.timeZoneInfo.zoneId;
             }
-            params.notifiTemplt = this.enums.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
+            params.notifiTemplt = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
             this.businessUnitGeneralInterfaceService.saveInterFaceProfile(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     hideModal("#interfaceProfileModal");
                     this.getInterfaceProfile();
@@ -386,7 +386,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             });
         } else {
              let warningMessage = this.vari[0].PROFILE_NAME;
-             this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
         }
     }
@@ -406,7 +406,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
                 this.businessUnitGeneralInterfaceService.deleteInterFaceProfile(params).subscribe(data => {
                     if (data.message) {
                          let warningMessage = data.message;
-                         this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                     } else {
                         hideModal("#interfaceProfileModal");
@@ -426,7 +426,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     }
 
     showDeleteWarningMessage(message) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO);
     }
 
     editProfile(query: InterfaceProfileToBuDTOExt) {
@@ -461,7 +461,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.businessUnitGeneralInterfaceService.testDbConnection(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             } else {
                 hideModal("#interfaceProfileModal");
@@ -595,7 +595,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             .then(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.deltekWebServiceConfigObject.outboundAgents = data.agentInfoList
                         ? data.agentInfoList
@@ -655,7 +655,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.deltekWebServiceConfigObject.outboundAgents = data.agentInfoList
                         ? data.agentInfoList
@@ -699,15 +699,15 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
                 if (data.message === "CONNECTION_SUCCESS_TO_SOAP" ) {
                     let warningMessage = this.vari[0].CONNECTION_SUCCESS_TO_SOAP;
-                     this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else if (data.message === "UNABLE_TO_CONNECT_TO_SOAP") {
                     let warningMessage = this.vari[0].UNABLE_TO_CONNECT_TO_SOAP;
-                     this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
                     let warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         }
@@ -738,7 +738,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             .then(data => {
                 if (data.message && data.messageType == "ERROR") {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
                     if (data.message && data.messageType == "INFO") {
@@ -813,7 +813,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.businessUnitGeneralInterfaceService.testRestConnection(params).subscribe(data => {
             if (data.message) {
                  let warningMessage = data.message;
-                 this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             } else {
                 hideModal("#interfaceProfileModal");
@@ -830,7 +830,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.businessUnitGeneralInterfaceService.testD365RestConnection(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
-                 this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             } else {
                 hideModal("#interfaceProfileModal");
@@ -867,7 +867,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             };
             this.businessUnitGeneralInterfaceService.saveInterFaceProfile(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         }
@@ -906,7 +906,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         });
         this.businessUnitGeneralInterfaceService.saveAgentsAdministrationInfo(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 hideModal("#agentAdministrationModal");
                 this.agentAdministrationUpdated = false;
@@ -928,7 +928,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             this.businessUnitGeneralInterfaceService.getVersionInfo().subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.costpointViewVersion = lodash.get(data, "costpointViewVersion", null);
                 }

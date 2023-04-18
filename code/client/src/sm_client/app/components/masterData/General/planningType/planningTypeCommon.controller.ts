@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {PlanningTypeDomain} from './planningType.domain';
@@ -15,8 +15,8 @@ export class PlanningTypeCommonController extends BaseComponentController {
     planningTypeService: any;
     domain: PlanningTypeDomain;
  
-    constructor(name: string,planningTypeService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, planningTypeDomain: PlanningTypeDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, planningTypeDomain, tipSharedService);
+    constructor(name: string,planningTypeService: any, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, planningTypeDomain: PlanningTypeDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.angularDataService, uiRouter, planningTypeDomain, tipSharedService);
         this.domain = planningTypeDomain;
         this.planningTypeService = planningTypeService;
         this.messageDialogBoxService = messageDialogBoxService;

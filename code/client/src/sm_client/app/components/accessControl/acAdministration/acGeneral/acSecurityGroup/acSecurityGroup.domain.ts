@@ -3,7 +3,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../../../../appEvent/event.queue.service";
 import $log from 'hlog';
-import { LocalizationService } from "../../../../../common/localizationServiceAngular/localizationService";
+import { LocalizationService } from "../../../../../common/localizationService/localizationService";
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 
 

@@ -6,7 +6,6 @@ import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
@@ -33,13 +32,12 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
     acSecurityGroupComponent: AcSecurityGroupComponent;
     securityGridHelper: GridHelper;
     
-    constructor(acSecurityGroupListService : AcSecurityGroupListService, dataService: DataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupList", dataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupListService : AcSecurityGroupListService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupList", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
 
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupListService = acSecurityGroupListService;
-        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         let self = this;
         this.securityGroupList = [];
@@ -69,7 +67,7 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
     }
 
     ngAfterViewInit(): void{
-        this.securityGridHelper = new GridHelper(this.dataService, this.gridSecurityGroupListContainer, this.gridSecurityGroupGenericName, this.gridSecurityGroupComponent.getGridInstance());
+        this.securityGridHelper = new GridHelper(this.angularDataService, this.gridSecurityGroupListContainer, this.gridSecurityGroupGenericName, this.gridSecurityGroupComponent.getGridInstance());
         this.gridSecurityGroupListConfig = this.getGridConfigs(this);
     }
 

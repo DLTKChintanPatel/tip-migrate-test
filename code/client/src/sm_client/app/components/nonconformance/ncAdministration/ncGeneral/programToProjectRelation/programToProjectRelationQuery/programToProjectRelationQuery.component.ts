@@ -11,7 +11,7 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/compo
 import BaseComponentController from '../../../../../baseComponent.controller';
 
 import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import lodash from 'lodash';
 import $log from 'hlog';
@@ -22,7 +22,7 @@ import $log from 'hlog';
   })
 export class ProgramToProjectRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToProjectRelationQueryService: ProgramToProjectRelationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProgramToProjectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -31,16 +31,16 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
     @ViewChild(ProgramFindFormComponent) programFindFormComponent : ProgramFindFormComponent;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(programToProjectRelationQueryService: ProgramToProjectRelationQueryService, dataService: DataService, 
+    constructor(programToProjectRelationQueryService: ProgramToProjectRelationQueryService, angularDataService: AngularDataService, 
         programToProjectRelationDomain: ProgramToProjectRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("programToProjectRelationQuery", dataService, uiRouter, programToProjectRelationDomain, tipSharedService);
+        super("programToProjectRelationQuery", angularDataService, uiRouter, programToProjectRelationDomain, tipSharedService);
         
         this.programToProjectRelationQueryService = programToProjectRelationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = programToProjectRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

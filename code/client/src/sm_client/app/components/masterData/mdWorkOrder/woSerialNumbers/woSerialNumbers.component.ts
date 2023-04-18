@@ -47,12 +47,12 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
     }
 
     ngAfterViewInit(): void {
-        this.woSerialNumbersGridHelper = new GridHelper(this.tipSharedService.dataService, this.woSerialNumbersGridContainer, this.woSerialNumbersGridGenericName, this.woSerialNumbersGridComponent.getGridInstance());
+        this.woSerialNumbersGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woSerialNumbersGridContainer, this.woSerialNumbersGridGenericName, this.woSerialNumbersGridComponent.getGridInstance());
         if ( this.vari ) {
             this.woSerialNumbersGridConfig = this.listGetGridConfig();
         } else {
-           this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+           this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.woSerialNumbersGridConfig = this.listGetGridConfig( );
             } );
         }

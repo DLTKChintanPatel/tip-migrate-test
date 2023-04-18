@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div #auditTrailGrid class="modal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
         <div class="modal-content">
@@ -17,13 +18,13 @@
                             </div>
                             <div id="auditTrailCollapse{{i}}" class="panel-collapse collapse">
                                 <div class="panel-body">
-                                    <tip-grid-angular
+                                    <tip-grid
                                         #auditGrid
                                         [gridContainer]="auditTrailGridContainers[i]"
                                         [gridConfig]="auditTrailGridConfigs[i]"
                                         [results]="auditTrailGridData[i]"
                                         [lang]="vari[0]"
-                                    ></tip-grid-angular>
+                                    ></tip-grid>
                                     <div class="col-md-12" *ngFor="let memo of auditTrailMemoAttach[i]">
                                         <div class="slimAttachmentBar">
                                             <div class="row">

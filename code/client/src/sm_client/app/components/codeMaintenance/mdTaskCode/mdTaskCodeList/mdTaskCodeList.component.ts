@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { MdTaskCodeListService } from './mdTaskCodeList.service';
 import {MdTaskCodeDomain, MdTaskCodeDomainEventTypes} from '../mdTaskCode.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { GTaskCode } from '../../../../common/dataservice/domain/gTaskCode.model
 export class MdTaskCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     mdTaskCodeListService: MdTaskCodeListService;
     domain: MdTaskCodeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GTaskCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(mdTaskCodeListService: MdTaskCodeListService, dataService: DataService,
+    constructor(mdTaskCodeListService: MdTaskCodeListService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdTaskCodeList", dataService, uiRouter, mdTaskCodeDomain, tipSharedService);
+        super("mdTaskCodeList", angularDataService, uiRouter, mdTaskCodeDomain, tipSharedService);
 
         this.mdTaskCodeListService = mdTaskCodeListService;
 
@@ -39,9 +39,9 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_TASK_CODE_GRID_GENERIC_NAME;
 
         this.domain = mdTaskCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GTaskCode, MdTaskCodeDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GTaskCode, MdTaskCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.mdTaskCodeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

@@ -57,8 +57,8 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     ngOnInit(): void {
         super.onInit();
         
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.domain.allAttachmentBarComponents = [];
         this.activate();
         this.domain.onBusinessUnitUpdated(this.userData);
