@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.dao.RiSkipLotTmplDAO;
 import com.tiptech.tipqadatamodel.dao.RiToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
+import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPartCertificationsDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
@@ -118,6 +119,7 @@ import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.SrPnCert;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
@@ -585,6 +587,12 @@ public class ReceivingInspectionService {
 
     @Autowired
     private TimeZoneConvertService timeZoneConvertService;
+
+    @Autowired
+    private SpcDAO spcDAO;
+
+    @Autowired
+    private SpcService spcService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -3894,6 +3902,12 @@ public class ReceivingInspectionService {
                 riCritRecord.setIsInstTextRevised("F");
                 //riCritRecord.setIsReviewTextRevised("F");
                 riCritRecord.setRStatus("A");
+
+                //add SPC criteria
+                if (riCritRecord.getSpcCritSn() != null) {
+                    createSpcCriteriaViaCopyWiz(riCritRecord);
+                }
+
                 riCriteriaDAO.saveUpdateRiSpecCriteria(riCritRecord, true, null);
                 riCritList.add(riCritRecord);
             }
@@ -10880,5 +10894,15 @@ public class ReceivingInspectionService {
             response = !"O".equals(rec.getIitype());
         }
         return response;
+    }
+
+    private void createSpcCriteriaViaCopyWiz(RiCriteria riCritRecord) {
+        SpcCriteria spcCriteria = spcDAO.getCriteria(riCritRecord.getBusinessUnit(), riCritRecord.getSpcCritSn());
+        if (spcCriteria != null) {
+            spcCriteria.setSpcCriteriaPk(0);
+            spcCriteria.setCritSn(0);
+            spcCriteria.setCritRev(1);
+            riCritRecord.setSpcCritSn(spcService.createRiSpcCriteria(spcCriteria, true));
+        }
     }
 }
