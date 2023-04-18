@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import BaseComponentController from '../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { getUserDecisionOnFromHostValue, MdManufacturingPlanRoutingService, getDefaultCopySetpsAsHostObj} from './mdManufacturingPlanRouting.service';
@@ -73,8 +72,8 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
 
-    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
-        super("mdmanufacturingplanrouting", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("mdmanufacturingplanrouting", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.mdManufacturingPlanRoutingService = mdManufacturingPlanRoutingService;
         this.domain = mdManufacturingPlanDomain;
         this.continueModelGen = [];
@@ -158,7 +157,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     }
 
     ngAfterViewInit(): void {
-        this.selectRouteStepGridHelper = new GridHelper(this.dataService, this.selectRouteStepsGridContainer, this.selectRouteStepsGridGenericName, this.selectRouteStepGrid.getGridInstance());
+        this.selectRouteStepGridHelper = new GridHelper(this.angularDataService, this.selectRouteStepsGridContainer, this.selectRouteStepsGridGenericName, this.selectRouteStepGrid.getGridInstance());
     }
 
     getManufacturingPlanRouteCodeData() {
@@ -812,7 +811,7 @@ export class MdManufacturingPlanRoutingComponent extends BaseComponentController
     }
 
     warnMismatchAlternate() {
-        let responsePromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.NO);
+        let responsePromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.NO);
         const planAlternate = lodash.get(this, 'domain.currentSelectedRecord.alternate', null);
         const routeAlternate = lodash.get(this, 'domain.routingData.gRouteCode.alternate', null);
         if (this.isNullOrEmptyString(routeAlternate)) {

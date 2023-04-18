@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmSurveyFollowUpFreqFormViewService } from './tmSurveyFollowUpFreqFormView.service';
 import { TmSurveyFollowUpFreqDomain } from '../tmSurveyFollowUpFreq.domain';
@@ -20,7 +20,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 })
 export class TmSurveyFollowUpFreqFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: TmSurveyFollowUpFreqDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -30,14 +30,14 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService, dataService: DataService,
+    constructor(tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService, angularDataService: AngularDataService,
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter,tipSharedService: TipSharedService) {
-        super("tmSurveyFollowUpFreqFormView", dataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService)
+        super("tmSurveyFollowUpFreqFormView", angularDataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService)
 
         this.tmSurveyFollowUpFreqFormViewService = tmSurveyFollowUpFreqFormViewService;
         this.domain = tmSurveyFollowUpFreqDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

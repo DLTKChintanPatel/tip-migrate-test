@@ -53,7 +53,7 @@ export class TcmHostInventoryList extends TcmHostInventoryCommonController imple
     }
     
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.gridListContainer,this.gridListGenericName,
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer,this.gridListGenericName,
             this.tcmHostInvListDataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),

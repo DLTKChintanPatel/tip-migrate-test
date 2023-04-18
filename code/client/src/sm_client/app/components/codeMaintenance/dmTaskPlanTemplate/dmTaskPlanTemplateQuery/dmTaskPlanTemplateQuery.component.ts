@@ -5,7 +5,7 @@ import {UIRouter} from '@uirouter/angular';
 import { DmTaskPlanTemplateQueryService } from './dmTaskPlanTemplateQuery.service';
 import {DmTaskPlanTemplateDomain} from '../dmTaskPlanTemplate.domain';
 import lodash from 'lodash';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -19,22 +19,22 @@ import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/datas
   })
 export class DmTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DmTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService, dataService: DataService, 
+    constructor(dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("dmTaskPlanTemplateQuery", dataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
+        super("dmTaskPlanTemplateQuery", angularDataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
         this.dmTaskPlanTemplateQueryService = dmTaskPlanTemplateQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = dmTaskPlanTemplateDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

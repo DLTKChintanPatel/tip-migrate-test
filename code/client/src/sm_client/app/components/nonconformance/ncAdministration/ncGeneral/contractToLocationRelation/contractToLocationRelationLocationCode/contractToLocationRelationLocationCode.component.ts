@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ContractToLocationRelationLocationCodeService } from './contractToLocationRelationLocationCode.service';
 import { ContractToLocationRelationDomain } from '../contractToLocationRelation.domain';
@@ -32,7 +32,7 @@ interface LocationCodeToSave extends GLocationCodes {
 })
 export class ContractToLocationRelationLocationCode extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
     contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ContractToLocationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -57,15 +57,15 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     @ViewChild(LocationFindFormComponent) locationFindFormComponent : LocationFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService, dataService: DataService,
+    constructor(contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService, angularDataService: AngularDataService,
         contractToLocationRelationDomain: ContractToLocationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService, contractToLocationRelationService: ContractToLocationRelationService) {
-        super("contractToLocationRelationLocationCode", contractToLocationRelationService, dataService, messageDialogBoxService, 
+        super("contractToLocationRelationLocationCode", contractToLocationRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, contractToLocationRelationDomain, tipSharedService);
 
         this.contractToLocationRelationLocationCodeService = contractToLocationRelationLocationCodeService;
         this.domain = contractToLocationRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.multiSelectLocationFindForm = false;
         this.relationDataEdited = false;
@@ -93,7 +93,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
     }
 
     ngAfterViewInit() {
-        this.contractToLocCodeRelGridHelper = new GridHelper(this.dataService, this.contractToLocCodeRelGridContainer, 
+        this.contractToLocCodeRelGridHelper = new GridHelper(this.angularDataService, this.contractToLocCodeRelGridContainer, 
                 this.contractToLocCodeRelGridGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmRoomSetupListService } from './tmRoomSetupList.service';
 import {TmRoomSetupDomain, TmRoomSetupDomainEventTypes} from '../tmRoomSetup.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { TmRoomSetup } from 'src/sm_client/app/common/dataservice/domain/TmRoomS
 export class TmRoomSetupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmRoomSetupListService: TmRoomSetupListService;
     domain: TmRoomSetupDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TmRoomSetup> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(tmRoomSetupListService: TmRoomSetupListService, dataService: DataService,
+    constructor(tmRoomSetupListService: TmRoomSetupListService, angularDataService: AngularDataService,
         tmRoomSetupDomain: TmRoomSetupDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmRoomSetupList", dataService, uiRouter, tmRoomSetupDomain, tipSharedService);
+        super("tmRoomSetupList", angularDataService, uiRouter, tmRoomSetupDomain, tipSharedService);
 
         this.tmRoomSetupListService = tmRoomSetupListService;
 
@@ -38,9 +38,9 @@ export class TmRoomSetupList extends BaseComponentController implements OnInit, 
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_ROOM_SETUP_GRID_GENERIC_NAME;
 
         this.domain = tmRoomSetupDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class TmRoomSetupList extends BaseComponentController implements OnInit, 
     
     ngAfterViewInit() {
 
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TmRoomSetup, TmRoomSetupDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TmRoomSetup, TmRoomSetupDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.tmRoomSetupListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -39,7 +39,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 })
 export class DmTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DmTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -77,14 +77,14 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     multiSelectFormViewFindForm: boolean;
     memoLoading: boolean;
 
-    constructor(dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService, dataService: DataService,
+    constructor(dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmTaskPlanTemplateFormView", dataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
+        super("dmTaskPlanTemplateFormView", angularDataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
 
         this.dmTaskPlanTemplateFormViewService = dmTaskPlanTemplateFormViewService;
         this.domain = dmTaskPlanTemplateDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationDataEdited = false;
         this.currentDmTaskPlanTemplateRelationGridData = [];
@@ -138,7 +138,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     ngAfterViewInit() {
-        this.dmTaskPlanTemplateLowerGridHelper = new GridHelper(this.dataService, this.dmTaskPlanTemplateLowerGridContainer, 
+        this.dmTaskPlanTemplateLowerGridHelper = new GridHelper(this.angularDataService, this.dmTaskPlanTemplateLowerGridContainer, 
                 this.dmTaskPlanTemplateLowerGridGenericName, this.dataGrid.getGridInstance());
         this.setGridDataSource();
         this.loadGridConfigAndData();
@@ -317,7 +317,6 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 e.cancel = true;
             } else {
                 e.component.selectRows([this.selectedRelation], false);
-                e.cancel = true;
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {

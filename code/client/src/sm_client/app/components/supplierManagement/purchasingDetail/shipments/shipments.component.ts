@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "../purchasingDetail.domain";
 import { ShipmentsService } from "./shipments.service";
@@ -18,7 +18,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 
 export class Shipments extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     shipmentsService: ShipmentsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,22 +31,22 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(shipmentsService: ShipmentsService, dataService: DataService, purchasingDetailDomain: PurchasingDetailDomain,
+    constructor(shipmentsService: ShipmentsService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
-        super("shipments", dataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        super("shipments", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.shipmentsService = shipmentsService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.shipmentsList = this. purchasingDetailService.currentPOLine ? this. purchasingDetailService.currentPOLine.shipments : [];
         this.gridContainer = 'gridContainer';
-        this.shipmentsGenericName = this.enums.SUPPLIER_PURCHASE_SHIPMENTS_GENERIC_NAME;
+        this.shipmentsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_PURCHASE_SHIPMENTS_GENERIC_NAME;
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, 'PO_RECORD_CHANGED', () => {
             setTimeout(() => {
@@ -64,13 +64,13 @@ export class Shipments extends PurchasingDetailCommonController implements OnIni
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.shipmentsGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.shipmentsGenericName, this.dataGrid.getGridInstance());
         let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig();
         } else {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                self.vari = self.dataService.returnLanguage();
+                self.vari = self.angularDataService.returnLanguage();
                 self.gridConfig = self.listGridConfig();
             });
         }

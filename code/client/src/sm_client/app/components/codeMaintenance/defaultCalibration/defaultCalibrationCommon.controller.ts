@@ -9,7 +9,7 @@ export class DefaultCalibrationCommonController extends BaseComponentController 
 
     constructor(public name: string, public domain: DefaultCalibrationDomain, 
         public tipSharedService: TipSharedService, public defaultCalibrationService: DefaultCalibrationService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
         this.domain.allAttachmentBarSettings = [];
     }

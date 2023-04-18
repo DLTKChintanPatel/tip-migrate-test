@@ -19,10 +19,10 @@ export class DmDepartmentToApprovalRelation extends BaseComponentController impl
 
     constructor(dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmDepartmentToApprovalRelation", tipSharedService.dataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
+        super("dmDepartmentToApprovalRelation", tipSharedService.angularDataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
         this.domain = dmDepartmentToApprovalRelationDomain;
-        this.dataService = tipSharedService.dataService;
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

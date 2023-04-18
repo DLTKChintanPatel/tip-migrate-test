@@ -6,14 +6,14 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { DocumentViewerListService } from './documentViewerList.service';
 import {DocumentViewerDomain, DocumentViewerDomainEventTypes} from '../documentViewer.domain';
 import BaseComponentController from '../../baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -40,8 +40,8 @@ type DmDocumentDownloadRequestDTO = {
 export class DocumentViewerList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     documentViewerListService: DocumentViewerListService;
     domain: DocumentViewerDomain;
-    dataService: DataService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<DmDocumentResultDTO> = {};
     chartWidth: string = "col-md-12";
@@ -61,19 +61,19 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
 
     constructor(documentViewerListService: DocumentViewerListService, 
             documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewerList", tipSharedService.dataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
+        super("documentViewerList", tipSharedService.angularDataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
 
         this.documentViewerListService = documentViewerListService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 
         // Add your grid container and generic name.
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.DV_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DV_LIST_GENERIC_NAME;
 
         this.domain = documentViewerDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -84,15 +84,15 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         if (this.vari) {
             this.initiateGrid();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.initiateGrid();
             });
         }
     }
 
     initiateGrid() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<DmDocumentResultDTO, DocumentViewerDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<DmDocumentResultDTO, DocumentViewerDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.documentViewerListService.getDmViewerListColumns(this.vari[0]), 
             this.validationBeforeDownload.bind(this));

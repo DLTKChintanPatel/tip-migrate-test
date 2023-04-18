@@ -13,7 +13,7 @@ import { DmPwadmin } from '../../common/dataservice/domain/dmPwadmin.model';
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
 import { BusinessUnitDTO } from '../../common/dataservice/dto/businessUnitDTO.model';
 
-export type DocumentViewerDomainEventTypes = DomainEventTypes;
+export type DocumentViewerDomainEventTypes = DomainEventTypes | 'LANGUAGE_READY';
 
 @Injectable({
   providedIn: 'root',

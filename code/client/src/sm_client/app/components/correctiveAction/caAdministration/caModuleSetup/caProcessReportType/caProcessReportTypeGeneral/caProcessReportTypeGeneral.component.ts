@@ -6,7 +6,7 @@ import { CaProcessReportTypeGeneralService } from './caProcessReportTypeGeneral.
 import { CaProcessReportTypeDomain } from '../caProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";
 
 @Component({
@@ -21,10 +21,10 @@ export class CaProcessReportTypeGeneral extends CaProcessReportTypeCommonControl
     record: any;
     vari: any[];
 
-    constructor(caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService, dataService: DataService,
+    constructor(caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caProcessReportTypeGeneral", dataService, caProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("caProcessReportTypeGeneral", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.caProcessReportTypeGeneralService = caProcessReportTypeGeneralService;
         this.domain = caProcessReportTypeDomain;

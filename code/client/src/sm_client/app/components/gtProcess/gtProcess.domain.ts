@@ -59,7 +59,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     listOfPreventStatusCode: string[];
     statusList:  GtStatus[];
     currentGtGridResults: GtProcessItemDTO[];
-    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarSettings: TipAttachmentBarComponent[];
     validationMap: Map<any, any>;
     commentUpdated: boolean;
     attachmentUpdated: boolean;

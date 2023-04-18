@@ -6,7 +6,7 @@ import { FmeProcessReportTypeBodyAndClosingService } from './fmeProcessReportTyp
 import { FmeProcessReportTypeDomain } from '../fmeProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {FmeProcessReportTypeCommonController} from "../fmeProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -21,7 +21,7 @@ import {
 })
 export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeProcessReportTypeBodyAndClosingService: FmeProcessReportTypeBodyAndClosingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FmeProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeComm
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) closeZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
-    constructor(fmeProcessReportTypeBodyAndClosingService: FmeProcessReportTypeBodyAndClosingService, dataService: DataService,
+    constructor(fmeProcessReportTypeBodyAndClosingService: FmeProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("fmeProcessReportTypeBodyAndClosing", dataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("fmeProcessReportTypeBodyAndClosing", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.fmeProcessReportTypeBodyAndClosingService = fmeProcessReportTypeBodyAndClosingService;
         this.domain = fmeProcessReportTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
 

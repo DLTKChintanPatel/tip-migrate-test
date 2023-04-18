@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { ConsumableInventoryListService } from './consumableInventoryList.service';
 import {ConsumableInventoryDomain, ConsumableInventoryDomainEventTypes} from '../consumableInventory.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { GtInventory } from '../../../../../common/dataservice/domain/gtInventor
 export class ConsumableInventoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableInventoryListService: ConsumableInventoryListService;
     domain: ConsumableInventoryDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtInventory> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(consumableInventoryListService: ConsumableInventoryListService, dataService: DataService,
+    constructor(consumableInventoryListService: ConsumableInventoryListService, angularDataService: AngularDataService,
         consumableInventoryDomain: ConsumableInventoryDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("consumableInventoryList", dataService, uiRouter, consumableInventoryDomain, tipSharedService);
+        super("consumableInventoryList", angularDataService, uiRouter, consumableInventoryDomain, tipSharedService);
 
         this.consumableInventoryListService = consumableInventoryListService;
 
@@ -39,9 +39,9 @@ export class ConsumableInventoryList extends BaseComponentController implements 
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CONSUMABLE_INVENTORY_GRID_GENERIC_NAME;
 
         this.domain = consumableInventoryDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class ConsumableInventoryList extends BaseComponentController implements 
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtInventory, ConsumableInventoryDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtInventory, ConsumableInventoryDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.consumableInventoryListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

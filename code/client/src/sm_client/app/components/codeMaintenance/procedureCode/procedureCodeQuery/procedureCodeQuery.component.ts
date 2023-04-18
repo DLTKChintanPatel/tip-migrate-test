@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ProcedureCodeQueryService } from './procedureCodeQuery.service';
 import {ProcedureCodeDomain} from '../procedureCode.domain';
@@ -11,7 +11,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 
 @Component({
@@ -20,26 +19,25 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
   })
 export class ProcedureCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     procedureCodeQueryService: ProcedureCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    angularDataService: AngularDataService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(procedureCodeQueryService: ProcedureCodeQueryService, dataService: DataService, 
-        procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService,angularDataService: AngularDataService) {
-        super("procedureCodeQuery", dataService, uiRouter, procedureCodeDomain, tipSharedService);
+    constructor(procedureCodeQueryService: ProcedureCodeQueryService, angularDataService: AngularDataService, 
+        procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("procedureCodeQuery", angularDataService, uiRouter, procedureCodeDomain, tipSharedService);
         
         this.procedureCodeQueryService = procedureCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = procedureCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.angularDataService = angularDataService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

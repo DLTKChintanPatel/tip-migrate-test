@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CostWorkTypeListService } from './costWorkTypeList.service';
 import {CostWorkTypeDomain, CostWorkTypeDomainEventTypes} from '../costWorkType.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 export class CostWorkTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     costWorkTypeListService: CostWorkTypeListService;
     domain: CostWorkTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(costWorkTypeListService: CostWorkTypeListService, dataService: DataService,
+    constructor(costWorkTypeListService: CostWorkTypeListService, angularDataService: AngularDataService,
         costWorkTypeDomain: CostWorkTypeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("costWorkTypeList", dataService, uiRouter, costWorkTypeDomain, tipSharedService);
+        super("costWorkTypeList", angularDataService, uiRouter, costWorkTypeDomain, tipSharedService);
 
         this.costWorkTypeListService = costWorkTypeListService;
 
@@ -39,9 +39,9 @@ export class CostWorkTypeList extends BaseComponentController implements OnInit,
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.COST_WORK_TYPE_GRID_GENERIC_NAME;
 
         this.domain = costWorkTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class CostWorkTypeList extends BaseComponentController implements OnInit,
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, CostWorkTypeDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, CostWorkTypeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.costWorkTypeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

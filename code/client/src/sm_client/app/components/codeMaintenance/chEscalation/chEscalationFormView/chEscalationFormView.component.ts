@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ChEscalationFormViewService } from './chEscalationFormView.service';
 import { ChEscalationDomain } from '../chEscalation.domain';
@@ -21,7 +21,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 })
 export class ChEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     chEscalationFormViewService: ChEscalationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ChEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -34,14 +34,14 @@ export class ChEscalationFormView extends BaseComponentController implements OnI
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
 
-    constructor(chEscalationFormViewService: ChEscalationFormViewService, dataService: DataService,
+    constructor(chEscalationFormViewService: ChEscalationFormViewService, angularDataService: AngularDataService,
         chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chEscalationFormView", dataService, uiRouter, chEscalationDomain, tipSharedService);
+        super("chEscalationFormView", angularDataService, uiRouter, chEscalationDomain, tipSharedService);
 
         this.chEscalationFormViewService = chEscalationFormViewService;
         this.domain = chEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

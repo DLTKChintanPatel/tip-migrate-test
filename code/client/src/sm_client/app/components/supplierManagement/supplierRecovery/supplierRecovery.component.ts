@@ -7,7 +7,6 @@ import DataSource from 'devextreme/data/data_source';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import $log from 'hlog';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService';
 import { InfoDrillDownType } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
@@ -22,8 +21,6 @@ import {SupplierMasterDomainNew} from '../../supplierMaster/supplierMasterNew.do
 import { getAllSortOptions, GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import SupplierManagementController from '../supplierManagement.controller';
-import SupplierManagementDomain from '../supplierManagement.domain';
 import { SupplierRecoveryDomain } from './supplierRecovery.domain';
 import { SupplierRecoveryService } from './supplierRecovery.service';
 
@@ -73,14 +70,13 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
     @ViewChild('specRemarkTextContainer') specRemarkTextContainer: DxHtmlEditorComponent;
 
-    constructor(supplierRecoveryService: SupplierRecoveryService, dataService: DataService, supplierRecoveryDomain: SupplierRecoveryDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, supplierMasterDomain: SupplierMasterDomainNew){
-        super("supplierRecovery", dataService, uiRouter, supplierRecoveryDomain,  tipSharedService);
+    constructor(supplierRecoveryService: SupplierRecoveryService, supplierRecoveryDomain: SupplierRecoveryDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, supplierMasterDomain: SupplierMasterDomainNew){
+        super("supplierRecovery", angularDataService, uiRouter, supplierRecoveryDomain,  tipSharedService);
         this.domain = supplierRecoveryDomain;
         this.supplierMasterDomain = supplierMasterDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
         this.supplierRecoveryService = supplierRecoveryService;
-        this.angularDataService = angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = uiRouter;
         this.vari = this.angularDataService.returnLanguage();
@@ -94,8 +90,8 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_RECOVERY_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_RECOVERY_GRID_GENERIC_NAME;
     
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        this.caNumberMRUValues = this.dataService.getMRUList("caNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.caNumberMRUValues = this.angularDataService.getMRUList("caNumberMRU");
         this.initializeGridData();
         this.activate();
 
@@ -163,7 +159,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
   
     ngAfterViewInit(): void{
-        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.gridDataComponent.getGridInstance());
+        this.gridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.gridDataComponent.getGridInstance());
         if (this.vari) {
             this.gridListConfig = this.getListGridConfigs(this);
         } else {
@@ -347,11 +343,11 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         let params = this.getParamBase();
         if (this.supplier.length > 0) {
             params.supplierList = [ this.supplier ];
-            this.dataService.addMRUEntry('supplierMRU', this.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.supplier);
         }
         if (this.canumber.length > 0) {
             params.caNumberList = [ this.canumber ];
-            this.dataService.addMRUEntry('caNumberMRU', this.canumber);
+            this.angularDataService.addMRUEntry('caNumberMRU', this.canumber);
         }
         if (this.refNumber.length > 0) {
             params.referenceDocumentList = [ this.refNumber ];
@@ -400,10 +396,10 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
 
     createDefaultDataLoad() {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         if ( userData.suppliers ) {
             let params = this.getParamBase();
-            params.supplierList =  userData.suppliers;
+            params.supplierList = [...userData.suppliers];
             this.loadData(params);
         }
     }
@@ -434,7 +430,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
 
     getParamBase() {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let paramBaseObject:paramBase = {};
         paramBaseObject.loginId = userData.loginId;
         paramBaseObject.businessUnit = userData.businessUnit;

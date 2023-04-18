@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {RiLotCertificationLetterService} from './riLotCertificationLetter.service';
 import BaseComponentController from '../../../baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ReceiverFindFormComponent, ReceiverFindFormEvent } from '../../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
@@ -20,7 +20,7 @@ import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riR
   })
 export class RiLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
     riLotCertificationLetterService: RiLotCertificationLetterService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,22 +31,22 @@ export class RiLotCertificationLetter extends BaseComponentController implements
         this.receiverFindFormComponent.componentSetter(element);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    constructor(riLotCertificationLetterService: RiLotCertificationLetterService, dataService: DataService,
+    constructor(riLotCertificationLetterService: RiLotCertificationLetterService, angularDataService: AngularDataService,
         messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riLotCertificationLetter", dataService, uiRouter, null, tipSharedService);
-        this.dataService = dataService;
+        super("riLotCertificationLetter", angularDataService, uiRouter, null, tipSharedService);
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.riLotCertificationLetterService = riLotCertificationLetterService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.clearFields();
-        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
+        this.receiverNumberMRUValues = this.angularDataService.getMRUList("receiverNumberMRU");
     }
 
     ngOnDestroy(): void {
@@ -100,7 +100,7 @@ export class RiLotCertificationLetter extends BaseComponentController implements
 
     getRiLotCertificationLetterReport() {
         if (this.lotCertLetterReportParam.receiverNumber) {
-            this.dataService.addMRUEntry('receiverNumberMRU', );
+            this.angularDataService.addMRUEntry('receiverNumberMRU', );
         }
         this.tipDownloadFileComponent
         .downloadFileFromServer({method: "PUT", name: 'ri/getRiLotCertificationLetterReport', fields: this.lotCertLetterReportParam});

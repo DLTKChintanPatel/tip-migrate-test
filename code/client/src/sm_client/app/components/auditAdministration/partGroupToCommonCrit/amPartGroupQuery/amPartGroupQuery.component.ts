@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,7 +23,7 @@ import { GetPartGroupForAMRequestDTO } from 'src/sm_client/app/common/dataservic
   })
 export class PartGroupToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: PartGroupToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -36,16 +36,16 @@ export class PartGroupToCommonCritQuery extends BaseComponentController implemen
     amPartGroupQueryService: any;
     $state: any;
 
-    constructor(partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService, dataService: DataService, 
+    constructor(partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService, angularDataService: AngularDataService, 
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCritQuery", dataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
+        super("partGroupToCommonCritQuery", angularDataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
         
         this.partGroupToCommonCritQueryService = partGroupToCommonCritQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = partGroupToCommonCritDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

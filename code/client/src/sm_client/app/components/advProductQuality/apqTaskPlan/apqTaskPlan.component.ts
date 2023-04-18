@@ -2,8 +2,8 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog';
-import DataService from "src/sm_client/app/common/dataservice/dataService";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -42,6 +42,7 @@ import { ApqTypeTaskPlanTempRelDTO } from "src/sm_client/app/common/dataservice/
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
@@ -122,18 +123,18 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     @ViewChild('taskDescriptionAttachmentComponent') taskDescriptionAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('taskResultAttachmentComponent') taskResultAttachmentComponent: TipAttachmentBarComponent;
     
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
         private apqTaskPlanService: ApqTaskPlanService) {
-        super( 'apqTaskPlan', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqTaskPlan', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
 
-        this.apqTaskPlanGridContainer = this.enums.APQ_TASK_PLAN_GRID_CONTAINER;
-        this.apqTaskPlanGridGenericName = this.enums.APQ_TASK_PLAN_GRID_GENERIC_NAME;
-        this.apqTaskCodeGridContainer = this.enums.APQ_TASK_CODE_GRID_CONTAINER;
-        this.taskPlanTemplateUpperGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
-        this.taskPlanTemplateLowerGridContainer = this.enums.APQ_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
+        this.apqTaskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_GRID_CONTAINER;
+        this.apqTaskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_GRID_GENERIC_NAME;
+        this.apqTaskCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_CODE_GRID_CONTAINER;
+        this.taskPlanTemplateUpperGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_TEMPLATE_UPPER_GRID_CONTAINER;
+        this.taskPlanTemplateLowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_TEMPLATE_LOWER_GRID_CONTAINER;
         this.taskPlanTemplateUpper = [];
         this.apqTypeTaskPlanTempRelList = [];
         this.currentSelectedRecordApqType = null;
@@ -172,7 +173,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     ngAfterViewInit(): void {
-        this.apqTaskPlanGridHelper = new GridHelper(this.dataService, this.apqTaskPlanGridContainer, this.apqTaskPlanGridGenericName, this.apqTaskPlanGrid.getGridInstance());
+        this.apqTaskPlanGridHelper = new GridHelper(this.angularDataService, this.apqTaskPlanGridContainer, this.apqTaskPlanGridGenericName, this.apqTaskPlanGrid.getGridInstance());
         this.setEditorConfigTaskCodeText();
         this.setEditorConfigTaskDescription();
         this.setEditorConfigForTaskResults();
@@ -1302,29 +1303,37 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     updateMemoText (row: ApqTaskPlanDTO) {
         this.taskDescText = '';
         this.taskResultsText = '';
-        this.getMemoText(row.taskPlanMtsn, false);
-        this.getMemoText(row.resultMtsn, true);
+        if (row) {
+            let taskDescReqDto = {
+                "moduleType": "APQ",
+                "rStatus": "A",
+                "mtsn": row.taskPlanMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            if (taskDescReqDto.mtsn != null && taskDescReqDto.mtsn != 0) {
+                return firstValueFrom(this.apqTaskPlanService.getMemoText(taskDescReqDto))
+                    .then(data => {
+                        this.taskDescText = data.text;
+                    });
+            }
+
+            let resultTextReqDto = {
+                "moduleType": "APQ",
+                "rStatus": "A",
+                "mtsn": row.resultMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
+                return firstValueFrom(this.apqTaskPlanService.getMemoText(resultTextReqDto))
+                    .then(data => {
+                        this.taskResultsText = data.text;
+
+                    });
+            }
+
+        }
         row.isTaskPlanTextRevised = 'F';
         row.isResultTextRevised = 'F';
-    }
-
-    getMemoText(mtsn, isResult) {
-        let resultTextReqDto = {
-            "moduleType":   "APQ",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
-            "businessUnit": this.userData.businessUnit
-        };
-        if ( resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0 ) {
-            return firstValueFrom(this.apqTaskPlanService.getMemoText( resultTextReqDto ))
-                .then( data => {
-                    if (isResult) {
-                        this.taskResultsText = data.text;
-                    } else {
-                        this.taskDescText = data.text;
-                    }
-                });
-        }
     }
 
     openDmTaskCodeFindForm(rowIndex) {

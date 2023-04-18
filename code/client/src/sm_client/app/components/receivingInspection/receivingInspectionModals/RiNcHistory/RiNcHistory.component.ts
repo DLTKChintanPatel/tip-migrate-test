@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiNcHistoryService } from './RiNcHistory.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
@@ -33,8 +33,8 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
     }
     ngOnInit(): void {
         super.onInit();
-        this.riHistoryListGridContainer = this.enums.RI_HISTORY_LIST_GRID_CONTAINER;
-        this.riNcHistoryListGridContainer = this.enums.RI_NC_HISTORY_LIST_GRID_CONTAINER;
+        this.riHistoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_HISTORY_LIST_GRID_CONTAINER;
+        this.riNcHistoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_NC_HISTORY_LIST_GRID_CONTAINER;
         this.showLimitedRecord = true;
     }
     ngOnDestroy(): void {
@@ -124,7 +124,7 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
 
     showWarningMessages(message) {
         message = this.vari[0][message] ? this.vari[0][message] : message;
-        return this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     openRiNcHistoryModal() {

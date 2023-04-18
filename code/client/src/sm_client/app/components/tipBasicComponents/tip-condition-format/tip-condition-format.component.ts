@@ -37,7 +37,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     @ViewChild(TipConditionFormatListComponent) conditionFormatListComponent: TipConditionFormatListComponent;
 
     constructor(private tipSharedService: TipSharedService) {
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
     }
 
 	ngAfterViewInit(): void {

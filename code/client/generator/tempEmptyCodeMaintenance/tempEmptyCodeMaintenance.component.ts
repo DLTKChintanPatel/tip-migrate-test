@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {TempEmptyCodeMaintenanceService} from './tempEmptyCodeMaintenance.service';
@@ -18,7 +18,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
   })
 export class TempEmptyCodeMaintenance extends BaseComponentController implements OnInit, OnDestroy{
     tempEmptyCodeMaintenanceService: TempEmptyCodeMaintenanceService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TempEmptyCodeMaintenanceDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,14 +27,14 @@ export class TempEmptyCodeMaintenance extends BaseComponentController implements
 
     constructor(tempEmptyCodeMaintenanceService: TempEmptyCodeMaintenanceService,
         tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, tipSharedService: TipSharedService) {
-        super("tempEmptyCodeMaintenance", tipSharedService.dataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
+        super("tempEmptyCodeMaintenance", tipSharedService.angularDataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
 
         this.domain = tempEmptyCodeMaintenanceDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.tempEmptyCodeMaintenanceService = tempEmptyCodeMaintenanceService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 

@@ -8,7 +8,7 @@ import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaActionHistoryService } from "./caActionHistory.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
 import { GenericHistory } from "../../tipTypeParameterComponents/genericHistory/genericHistory.component";
-import { NotificationService } from "../../../common/notification/notification.svc";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { CaAging } from "src/sm_client/app/common/dataservice/domain/caAging.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -17,6 +17,7 @@ import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 
 @Component({
 	selector: 'ca-action-history',
@@ -50,8 +51,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		private caActionHistoryService: CaActionHistoryService) {
 		super('caActionHistory', domain, tipSharedService, notificationService, correctiveActionService);
 
-		this.caActionHistoryGridContainer = this.enums.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER;
-		this.caActionHistoryGenericName = this.enums.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME;
+		this.caActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER;
+		this.caActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME;
 		this.caActionHistoryData = [];
 	}
 
@@ -121,8 +122,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		if (this.vari) {
 			this.caActionHistoryGridConfig = this.getActionHistoryGridConfig();
 		} else {
-			this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-				this.vari = this.tipSharedService.dataService.returnLanguage();
+			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+				this.vari = this.tipSharedService.angularDataService.returnLanguage();
 				this.caActionHistoryGridConfig = this.getActionHistoryGridConfig();
 			});
 		}

@@ -8,7 +8,7 @@ import { SupplierSiteCodesRequestDTO } from "src/sm_client/app/common/dataservic
 import { TestInspectionCSVGenerateRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectionCSVGenerateRequestDTO.model";
 import { TestInspectSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectSaveRequestDTO.model";
 import { TestInspectValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectValidationRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -856,7 +856,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     saveTestInspect(params: TestInspectSaveRequestDTO) {
         this.testInspectCreateService.saveTestInspect(params).subscribe(response => {
             response = response;
-            let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+            let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
             if (response && response && !isNullOrEmpty(response.woCloseVerificationMsg)) {
                 woCloseVerificationMsgPromise = this.messageDialogBoxService.show(response.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             }

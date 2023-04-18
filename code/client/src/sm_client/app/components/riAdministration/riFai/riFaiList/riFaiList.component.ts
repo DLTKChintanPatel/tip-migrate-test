@@ -43,7 +43,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.riFaiListGridName, this.riFaiListDataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.riFaiListGridName, this.riFaiListDataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

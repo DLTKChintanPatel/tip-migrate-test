@@ -4,7 +4,7 @@
 import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { MdTaskCodeQueryService } from './mdTaskCodeQuery.service';
 import {MdTaskCodeDomain} from '../mdTaskCode.domain';
@@ -21,7 +21,7 @@ import { GTaskCodeRequestDTO } from "../../../../common/dataservice/dto/gTaskCod
   })
 export class MdTaskCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     mdTaskCodeQueryService: MdTaskCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: MdTaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -30,20 +30,22 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(mdTaskCodeQueryService: MdTaskCodeQueryService, dataService: DataService, 
+    constructor(mdTaskCodeQueryService: MdTaskCodeQueryService, angularDataService: AngularDataService, 
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdTaskCodeQuery", dataService, uiRouter, mdTaskCodeDomain, tipSharedService);
+        super("mdTaskCodeQuery", angularDataService, uiRouter, mdTaskCodeDomain, tipSharedService);
         
         this.mdTaskCodeQueryService = mdTaskCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = mdTaskCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.fromModule = this.uiRouter.globals.params.module;
+        this.domain.setDefaultFieldValues();
     }
 
     ngOnDestroy(): void {

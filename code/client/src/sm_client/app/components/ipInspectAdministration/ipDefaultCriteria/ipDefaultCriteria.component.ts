@@ -87,7 +87,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
 
     constructor(ipDefaultCriteriaService: IpDefaultCriteriaService, ipDefaultCriteriaDomain: IpDefaultCriteriaDomain, tipSharedService: TipSharedService) {
 
-        super("ipDefaultCriteria", tipSharedService.dataService, tipSharedService.uiRouter, ipDefaultCriteriaDomain, tipSharedService);
+        super("ipDefaultCriteria", tipSharedService.angularDataService, tipSharedService.uiRouter, ipDefaultCriteriaDomain, tipSharedService);
 
         this.ipDefaultCriteriaDomain = ipDefaultCriteriaDomain;
         this.ipDefaultCriteriaService = ipDefaultCriteriaService;
@@ -108,8 +108,8 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         this.initAttachmentBars();
         this.activate();
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
 
     }

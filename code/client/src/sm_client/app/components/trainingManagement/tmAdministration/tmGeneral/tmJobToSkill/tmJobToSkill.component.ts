@@ -7,7 +7,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {TmJobToSkillService} from './tmJobToSkill.service';
 import {TmJobToSkillDomain} from './tmJobToSkill.domain';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
@@ -19,22 +19,21 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
   })
 export class TmJobToSkill extends BaseComponentController implements OnInit, OnDestroy{
     tmJobToSkillService: TmJobToSkillService;
-    dataService: DataService;
     vari: any[];
     domain: TmJobToSkillDomain;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(tmJobToSkillService: TmJobToSkillService, dataService: DataService,
+    constructor(tmJobToSkillService: TmJobToSkillService,
         tmJobToSkillDomain: TmJobToSkillDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkill", dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        super("tmJobToSkill", tipSharedService.angularDataService, uiRouter, tmJobToSkillDomain, tipSharedService);
 
         this.domain = tmJobToSkillDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.tmJobToSkillService = tmJobToSkillService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

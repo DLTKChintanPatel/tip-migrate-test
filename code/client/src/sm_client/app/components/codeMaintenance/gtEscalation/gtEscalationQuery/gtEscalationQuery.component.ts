@@ -6,7 +6,7 @@ import { GtEscalationQueryService } from './gtEscalationQuery.service';
 import {GtEscalationDomain} from '../gtEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -19,19 +19,19 @@ import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice
 	templateUrl: './gtEscalationQuery.html'
   })
 export class GtEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: GtEscalationDomain;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
 
-    constructor(private gtEscalationQueryService: GtEscalationQueryService, dataService: DataService, 
+    constructor(private gtEscalationQueryService: GtEscalationQueryService, angularDataService: AngularDataService, 
         gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtEscalationQuery", dataService, uiRouter, gtEscalationDomain, tipSharedService);
+        super("gtEscalationQuery", angularDataService, uiRouter, gtEscalationDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = gtEscalationDomain;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

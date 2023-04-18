@@ -53,7 +53,7 @@ export class DmTypeActivation extends DmTypeCommonController implements OnInit, 
         this.manageScreenAccess();
         this.loadHeaderList();
 		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();

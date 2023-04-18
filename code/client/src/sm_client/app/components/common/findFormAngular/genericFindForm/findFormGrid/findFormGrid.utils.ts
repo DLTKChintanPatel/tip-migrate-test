@@ -1,4 +1,3 @@
-import GridController from "../../../../grid/grid.controller";
 import { GridComponent, gridDoubleClick } from "../../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../../tipBasicComponents/grid/grid.types";
 
@@ -22,8 +21,8 @@ export class FindFormGridUtils {
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes([0]);
+            if (keys.length == 0 && !multiSelect) {
+                 e.component.selectRowsByIndexes([0]);
                 if (onRowSelected) {
                     let rowdata = e.component.getSelectedRowsData()[0];
                     if (rowdata) {

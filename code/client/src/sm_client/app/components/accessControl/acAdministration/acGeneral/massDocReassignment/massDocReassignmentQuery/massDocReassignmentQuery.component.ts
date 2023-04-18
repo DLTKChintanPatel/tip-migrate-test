@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter} from '@uirouter/angular';
 import { MassDocReassignmentQueryService } from './massDocReassignmentQuery.service';
 import {MassDocReassignmentDomain} from '../massDocReassignment.domain';
@@ -22,7 +22,7 @@ import { MassDocReassignQueryRequestDTO } from 'src/sm_client/app/common/dataser
   })
 export class MassDocReassignmentQuery extends BaseComponentController implements OnInit, OnDestroy {
     massDocReassignmentQueryService: MassDocReassignmentQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: MassDocReassignmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -35,16 +35,16 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     @ViewChild(LoginIdFindFormComponent) assignedToFindForm: LoginIdFindFormComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
-    constructor(massDocReassignmentQueryService: MassDocReassignmentQueryService, dataService: DataService, 
+    constructor(massDocReassignmentQueryService: MassDocReassignmentQueryService, angularDataService: AngularDataService, 
         massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("massDocReassignmentQuery", dataService, uiRouter, massDocReassignmentDomain, tipSharedService);
+        super("massDocReassignmentQuery", angularDataService, uiRouter, massDocReassignmentDomain, tipSharedService);
         
         this.massDocReassignmentQueryService = massDocReassignmentQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = massDocReassignmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.moduleListForAssignedTo = [
             { "value": 'AM', "text": this.vari[0].AM_MULTI_SELECT },
@@ -63,7 +63,7 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
         ];
 
         /** First entering this component */
-        if(!tipSharedService.rootScope.previousState.includes('massdocreassignment')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('massdocreassignment')) {
             this.initializeVariables();
         }
     }

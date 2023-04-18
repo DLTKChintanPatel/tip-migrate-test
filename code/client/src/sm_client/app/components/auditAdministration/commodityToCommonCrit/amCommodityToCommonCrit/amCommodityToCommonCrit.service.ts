@@ -11,10 +11,10 @@ import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
     providedIn: 'root',
 })
 export class AmCommodityToCommonCritService {
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
 
-    constructor(dataService: AngularDataService) {
-        this.dataService = dataService;
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
     getCommodityToCommonCritListGridColumns(lang: Map<string, string>){
@@ -69,10 +69,10 @@ export class AmCommodityToCommonCritService {
     }
 
     saveCommodityToCommonCritData(request: AmCommToCritSaveOrUpdateRequestDTO){
-        return this.dataService.saveCommodityToCommonCritData(request).pipe(map(result => result.body));
+        return this.angularDataService.saveCommodityToCommonCritData(request).pipe(map(result => result.body));
     }
 
     getCommodityToCommonCriteriaList(request: GetAmCommodityCodeToCommonCritListRequestDTO){
-        return this.dataService.getCommodityToCommonCriteriaList(request).pipe(map(result => result.body));
+        return this.angularDataService.getCommodityToCommonCriteriaList(request).pipe(map(result => result.body));
     }
 }

@@ -2,7 +2,7 @@
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import { TmReportsDomain} from './tmReports.domain';
@@ -19,8 +19,8 @@ export class TmReportsCommonController extends BaseComponentController {
     domain: TmReportsDomain;
     moduleType: string;
 
-    constructor(name: string,tmReportsService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmReportsDomain: TmReportsDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, tmReportsDomain, tipSharedService);
+    constructor(name: string,tmReportsService: any, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmReportsDomain: TmReportsDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.angularDataService, uiRouter, tmReportsDomain, tipSharedService);
         this.domain = tmReportsDomain;
         this.tmReportsService = tmReportsService;
         this.messageDialogBoxService = messageDialogBoxService;

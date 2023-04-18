@@ -137,7 +137,7 @@ export class NonConformanceModuleComponent {
     viewOnlyUser: boolean;
     name: string;
     parentScope: any;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     nonConformanceModuleService: NonConformanceModuleService;
     messageDialogBoxService: any;
     nonConformance: ncPwAdminExtended;
@@ -146,10 +146,10 @@ export class NonConformanceModuleComponent {
         nonConformanceModuleService: NonConformanceModuleService,
         messageDialogBoxService: MessageDialogBoxService) {
         this.name = 'nonConformanceModule';
-        this.dataService = angularDataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.nonConformanceModuleService = nonConformanceModuleService;
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;

@@ -1,6 +1,6 @@
 import { MotdService } from './motd.service';
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MotdCommonController } from './motdCommon.controller';
@@ -22,7 +22,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
 
     constructor(motdService: MotdService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
         super('motd', motdDomain, tipSharedService);
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = motdDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.motdService = motdService;
@@ -30,7 +30,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
     
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         // This check prevents multiple server call for loading the same data in MOTD screens.
         // Child Controllers send their own services when extending this controller.
         // Hence, only when navigating to MOTD screens from non-MOTD screens, the modtdService.getToolTypetoStockRoom definition is available.

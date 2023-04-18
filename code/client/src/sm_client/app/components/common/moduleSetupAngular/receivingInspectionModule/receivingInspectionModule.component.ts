@@ -30,8 +30,8 @@ export class ReceivingInspectionModuleComponent {
     constructor(private receivingInspectionModuleService: ReceivingInspectionModuleService,
         private tipSharedService: TipSharedService) {
         this.name = 'receivingInspectionModule';
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
-        this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
 
 
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
