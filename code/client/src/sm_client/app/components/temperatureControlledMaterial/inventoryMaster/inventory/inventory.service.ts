@@ -85,9 +85,4 @@ export class InventoryService {
         return this.angularDataService.getLocationList(params)
             .pipe(map(response => response));
     }
-
-    updateLocationCodeForOutTransaction(params: TCMTransactionUpdateLocationCodeDTO) {
-        return this.angularDataService.updateLocationCodeForOutTransaction(params)
-            .pipe(map(response => response.body));
-    }
 }
