@@ -3184,7 +3184,7 @@ public class NotificationTemplateService {
             if (!toId.equals(record.getStatusCodeLogin()) && !escalation) {
                 toId = record.getStatusCodeLogin();
                 AcIds toIdAcIds = businessUnitDAO.getAcIds(session, toId);
-                if (toIdAcIds != null && "T".equals(acIds.getReceiveGtEmail()) && StringUtils.isNotEmpty(toIdAcIds.getEmail())) {
+                if (toIdAcIds != null && "T".equals(toIdAcIds.getReceiveGtEmail()) && StringUtils.isNotEmpty(toIdAcIds.getEmail())) {
                     primaryLogins.add(toId);
                     emailByLogin.put(toId, toIdAcIds.getEmail());
                     String fullName = StringHelper.getConcatenatedString(toIdAcIds.getFirstname(),
@@ -3197,7 +3197,7 @@ public class NotificationTemplateService {
             for (String ccLoginId : ccLoginIdList) {
                 if (StringUtils.isNotEmpty(ccLoginId)) {
                     AcIds ccLoginIdAcId = businessUnitDAO.getAcIds(session, ccLoginId);
-                    if (ccLoginIdAcId != null && "T".equals(acIds.getReceiveGtEmail()) && StringUtils.isNotEmpty(ccLoginIdAcId.getEmail())) {
+                    if (ccLoginIdAcId != null && "T".equals(ccLoginIdAcId.getReceiveGtEmail()) && StringUtils.isNotEmpty(ccLoginIdAcId.getEmail())) {
                         ccLogins.add(ccLoginId);
                         emailByLogin.put(ccLoginId, ccLoginIdAcId.getEmail());
                         String fullName = StringHelper.getConcatenatedString(ccLoginIdAcId.getFirstname(),
@@ -3318,6 +3318,8 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields(forSubject, "CUSTOMER_NUMBER"),
                     (customerNumber == null ? "N/A" : customerNumber));
         }
+        text = text.replace(generateKeyForFields(forSubject, "LOCATION_CODE"),
+                record.getLocationCode() != null ? record.getLocationCode() :  "N/A");
 
         return text;
     }
