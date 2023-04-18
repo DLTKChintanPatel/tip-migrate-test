@@ -109,6 +109,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                 this.domain.dispatchEvent('CANCEL_DATA');
                 this.unlockGtMaster(this.domain.gtMaster.toolNum);
             }
+            this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
         });
     }
 
@@ -237,6 +238,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                     this.domain.saveCancel();
                     this.navToQueryTab();
                 }
+                this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
             });
     }
 
@@ -283,6 +285,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                     this.domain.saveCancel();
                     this.navToQueryTab();
                 }
+                this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
             });
     }
 
@@ -316,6 +319,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     setRecord(record: ExtendedGtMaster) {
         this.domain.currentSelectedRecord = record;
+        this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
         this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
         this.domain.dispatchEvent('RECORD_CHANGED');
     }
