@@ -84,17 +84,4 @@ public class TCMInventoryStatusController {
         }
         return response;
     }
-
-    @RequestMapping(value = "/tcm/cm/inventoryStatus/updateLocationCodeForOutTransaction", method = RequestMethod.PUT)
-    public BaseDTO updateLocationCodeForOutTransaction(@RequestBody TCMTransactionUpdateLocationCodeDTO request) {
-        BaseDTO response = null;
-        try {
-            response = TCMCodeMaintenanceService.updateLocationCodeForOutTransaction(request);
-        } catch (Exception e) {
-            response = new BaseDTO();
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
 }
