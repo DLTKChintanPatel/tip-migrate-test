@@ -155,6 +155,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         this.domain.loginIdFindFormOkMethod = this.loginIdFindFormGridClickOK.bind(this);
         super.activate();
+        this.subscribeToEventQueueService(this.domain,'PROCESS_DM', () => {
+            this.processDm();
+        });
     }
 
     ngOnDestroy(): void {
@@ -1084,7 +1087,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.assignToTemp = selectedRows[0].loginid;
         hideModal('#forceLoginIdModal');
         console.log("parent", this.assignToTemp);
-        this.loginIdResolveFunc(this.assignToTemp);
+        this.domain.loginIdResolveFunc(this.assignToTemp);
     }
 
     processDisable(): boolean {
