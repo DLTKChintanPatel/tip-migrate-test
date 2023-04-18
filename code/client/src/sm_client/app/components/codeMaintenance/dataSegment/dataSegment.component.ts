@@ -7,7 +7,7 @@ import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/commo
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DataSegmentDomain } from './dataSegment.domain';
 import { DataSegmentService } from './dataSegment.service';
 import { DataSegmentCommonController } from './dataSegmentCommon.controller';
@@ -19,7 +19,7 @@ import { DataSegmentCommonController } from './dataSegmentCommon.controller';
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
     dataSegmentService: DataSegmentService;
     domain: DataSegmentDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
 
     constructor(
         domain: DataSegmentDomain,
@@ -28,7 +28,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     ) {
         super('dataSegment', tipSharedService, domain);
         this.domain = domain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.dataSegmentService = dataSegmentService;
         
         // if ($stateParams && $stateParams.accessType) {
@@ -49,10 +49,10 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', ()=>{
-            this.vari = this.dataSegmentService.dataService.returnLanguage();
+            this.vari = this.dataSegmentService.angularDataService.returnLanguage();
         });
 
-        this.vari = this.dataSegmentService.dataService.returnLanguage();
+        this.vari = this.dataSegmentService.angularDataService.returnLanguage();
         this.domain.disableNavigation = true;
         this.domain.disableReactivate = true;
         this.domain.onBusinessUnitUpdated(this.userData);
@@ -73,7 +73,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && this.name != 'businessUnitAutoSamplingController') {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

@@ -40,7 +40,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
 
     constructor(private chartWizardService: ChartWizardService, tipSharedService: TipSharedService) {
-        super("chartWizard", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super("chartWizard", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
     }
 
     ngOnInit(): void {
@@ -53,7 +53,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     }
 
     onConstructor(): void {
-        // REST.set(this, dataService);
+        // REST.set(this, angularDataService);
         this.canSaveChart = false;
         this.addingChart = false;
 
@@ -64,9 +64,9 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
         this.setLanguage()
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', (event, arg) => {
-            this.vari = this.dataService.returnLanguage();
-        })
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
 
         Globalize.addCultureInfo("en", {
             "messages": {
@@ -81,8 +81,8 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             this.chartWizardGridConfig = this.getChartWizardGridConfig();
             this.lang = this.vari[0];
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', (event, arg) => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.chartWizardGridConfig = this.getChartWizardGridConfig();
             });
         }
@@ -101,7 +101,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
 
     setLanguage(): void {
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     getChartWizardGridConfig(): TipGridConfig<DashboardResponseDTO> {

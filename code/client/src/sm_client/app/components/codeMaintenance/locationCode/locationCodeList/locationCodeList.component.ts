@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { LocationCodeListService } from './locationCodeList.service';
 import {LocationCodeDomain, LocationCodeDomainEventTypes} from '../locationCode.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/G
 export class LocationCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     locationCodeListService: LocationCodeListService;
     domain: LocationCodeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GBinLocationCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(locationCodeListService: LocationCodeListService, dataService: DataService,
+    constructor(locationCodeListService: LocationCodeListService, angularDataService: AngularDataService,
         locationCodeDomain: LocationCodeDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("locationCodeList", dataService, uiRouter, locationCodeDomain, tipSharedService);
+        super("locationCodeList", angularDataService, uiRouter, locationCodeDomain, tipSharedService);
 
         this.locationCodeListService = locationCodeListService;
 
@@ -39,9 +39,9 @@ export class LocationCodeList extends BaseComponentController implements OnInit,
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_LOCATION_CODE_GRID_GENERIC_NAME;
 
         this.domain = locationCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class LocationCodeList extends BaseComponentController implements OnInit,
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GBinLocationCodes, LocationCodeDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GBinLocationCodes, LocationCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.locationCodeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

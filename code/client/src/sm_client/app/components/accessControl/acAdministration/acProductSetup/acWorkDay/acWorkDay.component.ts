@@ -2,7 +2,7 @@
 'use strict';
 import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {AcWorkDayService} from './acWorkDay.service';
@@ -24,7 +24,7 @@ import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/work
   })
 export class AcWorkDay extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
     acWorkDayService: AcWorkDayService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AcWorkDayDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -47,17 +47,17 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     fri: boolean = false;
     sat: boolean = false;
 
-    constructor(acWorkDayService: AcWorkDayService, dataService: DataService,
+    constructor(acWorkDayService: AcWorkDayService, angularDataService: AngularDataService,
         acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("acWorkDay", dataService, uiRouter, acWorkDayDomain, tipSharedService);
+        super("acWorkDay", angularDataService, uiRouter, acWorkDayDomain, tipSharedService);
 
         this.domain = acWorkDayDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.acWorkDayService = acWorkDayService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

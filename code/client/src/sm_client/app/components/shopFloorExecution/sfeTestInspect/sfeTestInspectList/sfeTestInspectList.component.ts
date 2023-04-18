@@ -75,7 +75,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 
 		if (!this.vari) {
 			this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-				this.vari = this.dataService.returnLanguage();
+				this.vari = this.angularDataService.returnLanguage();
 				this.sfeTestInspectionGridConfig = this.getListGridConfig();
 			});
 		}

@@ -4,7 +4,7 @@ import $log from 'hlog';
 import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
 import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentBarService } from '../../tip-attachment-bar.service';
 import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyDMTemplateRequestDTO.model';
@@ -34,8 +34,8 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     modalRef: BsModalRef;
     restoreTabIndex: Function;
 
-    constructor(dataService: DataService, private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
-        this.userData = dataService.getUser().getUserData()
+    constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
+        this.userData = angularDataService.getUser().getUserData()
     }
     ngOnDestroy(): void {
         if (this.restoreTabIndex) {

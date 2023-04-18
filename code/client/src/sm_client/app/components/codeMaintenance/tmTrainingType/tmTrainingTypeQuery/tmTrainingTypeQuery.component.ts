@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TmTrainingTypeQueryService } from './tmTrainingTypeQuery.service';
 import {TmTrainingTypeDomain} from '../tmTrainingType.domain';
@@ -20,7 +20,7 @@ import $log from 'hlog';
   })
 export class TmTrainingTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingTypeQueryService: TmTrainingTypeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TmTrainingTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,16 +29,16 @@ export class TmTrainingTypeQuery extends BaseComponentController implements OnIn
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(tmTrainingTypeQueryService: TmTrainingTypeQueryService, dataService: DataService, 
+    constructor(tmTrainingTypeQueryService: TmTrainingTypeQueryService, angularDataService: AngularDataService, 
         tmTrainingTypeDomain: TmTrainingTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmTrainingTypeQuery", dataService, uiRouter, tmTrainingTypeDomain, tipSharedService);
+        super("tmTrainingTypeQuery", angularDataService, uiRouter, tmTrainingTypeDomain, tipSharedService);
         
         this.tmTrainingTypeQueryService = tmTrainingTypeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = tmTrainingTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

@@ -71,7 +71,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
         this.currentSelectedRecord = {};
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToSupplier";
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.infoDrillDownSupplierType = INFO_DRILLDOWN_TYPE.SUPPLIER;
 
         this.subscribeToEventQueueService(this.domain, 'DATE_OF_EXPECTED_RETURN', () => {

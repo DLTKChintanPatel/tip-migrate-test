@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -149,8 +149,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     ngAfterViewInit(): void {
-        this.smQAGridHelper = new GridHelper(this.dataService, this.smQAGridContainer, this.smQAGenericName, this.smQAGrid.getGridInstance());
-        this.smQAAuditGridHelper = new GridHelper(this.dataService, this.smQAAuditGridContainer, this.smQAAuditGenericName, this.smQAAuditGrid.getGridInstance());
+        this.smQAGridHelper = new GridHelper(this.angularDataService, this.smQAGridContainer, this.smQAGenericName, this.smQAGrid.getGridInstance());
+        this.smQAAuditGridHelper = new GridHelper(this.angularDataService, this.smQAAuditGridContainer, this.smQAAuditGenericName, this.smQAAuditGrid.getGridInstance());
         this.smQAGridConfig = this.getListGridConfig();
     }
 
@@ -327,6 +327,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         if (row != null) {
             this.selectedRow = row;
             this.commentAttachSettings.attachmentGrp = this.selectedRow.attachmentGrp;
+        } else {
+            this.selectedRow = {};
         }
     }
 

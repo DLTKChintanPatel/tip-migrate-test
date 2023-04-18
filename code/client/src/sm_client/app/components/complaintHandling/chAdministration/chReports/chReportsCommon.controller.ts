@@ -1,5 +1,5 @@
 import { UIRouter } from "@uirouter/angular";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -12,8 +12,8 @@ export class ChReportsCommonController extends BaseComponentController {
     domain: ChReportsDomain;
     chReportsService: ChReportsService;
 
-    constructor(name: string, dataService: DataService, chReportsService: ChReportsService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, chReportsDomain, tipSharedService);  
+    constructor(name: string, angularDataService: AngularDataService, chReportsService: ChReportsService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, chReportsDomain, tipSharedService);  
         
         this.chReportsService = chReportsService;
         this.domain = chReportsDomain;

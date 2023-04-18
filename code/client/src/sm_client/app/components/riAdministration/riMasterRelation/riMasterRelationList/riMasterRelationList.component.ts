@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RiMasterRelationListService } from './riMasterRelationList.service';
 import {RiMasterRelationDomain, RiMasterRelationDomainEventTypes} from '../riMasterRelation.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -21,7 +21,7 @@ import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
   })
 export class RiMasterRelationList extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: RiMasterRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RiMasterQueryResultRecordDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -36,8 +36,8 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_MASTER_RELATION_LIST_GENERIC_NAME;
 
         this.domain = riMasterRelationDomain;
-        this.dataService = tipSharedService.dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.multipleSelection = false;
         this.riMasterRelationList = this.domain.currentGridResults ? this.domain.currentGridResults : [];
         this.setMassUpdateParams();
@@ -49,7 +49,7 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiMasterQueryResultRecordDTO, RiMasterRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiMasterQueryResultRecordDTO, RiMasterRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.riMasterRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

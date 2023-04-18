@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ViewConsumableTransactionsFormViewService } from './viewConsumableTransactionsFormView.service';
 import { ViewConsumableTransactionsDomain } from '../viewConsumableTransactions.domain';
@@ -21,7 +21,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 })
 export class ViewConsumableTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ViewConsumableTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -35,14 +35,14 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
     
     commentsText?: string;
     memoLoading?: boolean;
-    constructor(viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService, dataService: DataService,
+    constructor(viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService, angularDataService: AngularDataService,
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactionsFormView", dataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+        super("viewConsumableTransactionsFormView", angularDataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
 
         this.viewConsumableTransactionsFormViewService = viewConsumableTransactionsFormViewService;
         this.domain = viewConsumableTransactionsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 

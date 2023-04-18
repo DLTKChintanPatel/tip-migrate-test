@@ -8,7 +8,7 @@ import { ProcessToCommonRelationQueryService } from './processToCommonRelationQu
 import {ProcessToCommonRelationDomain} from '../processToCommonRelation.domain';
 import { GetProcessCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getProcessCodesRequestDTO.model';
 import lodash from 'lodash';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
@@ -20,7 +20,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
   })
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     processToCommonRelationQueryService: ProcessToCommonRelationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -31,14 +31,14 @@ export class ProcessToCommonRelationQuery extends BaseComponentController implem
 
     constructor(processToCommonRelationQueryService: ProcessToCommonRelationQueryService, 
         processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super("processToCommonRelationQuery", tipSharedService.dataService, tipSharedService.uiRouter, processToCommonRelationDomain, tipSharedService);
+        super("processToCommonRelationQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, processToCommonRelationDomain, tipSharedService);
         
         this.processToCommonRelationQueryService = processToCommonRelationQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = processToCommonRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

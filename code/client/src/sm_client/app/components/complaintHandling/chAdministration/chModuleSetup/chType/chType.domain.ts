@@ -4,7 +4,7 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import $log from 'hlog';
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
-import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
+import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";

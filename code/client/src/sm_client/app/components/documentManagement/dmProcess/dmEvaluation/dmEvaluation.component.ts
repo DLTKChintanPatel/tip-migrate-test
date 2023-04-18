@@ -3,7 +3,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { DmProcessDomain } from "../dmProcess.domain";
 import { DmProcessService } from "../dmProcess.service";
 import { DmProcessCommonController } from "../dmProcessCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 
 

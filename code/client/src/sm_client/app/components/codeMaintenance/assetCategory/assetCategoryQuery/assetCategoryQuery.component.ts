@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AssetCategoryQueryService } from './assetCategoryQuery.service';
 import {AssetCategoryDomain} from '../assetCategory.domain';
@@ -16,20 +16,20 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 	templateUrl: './assetCategoryQuery.html'
   })
 export class AssetCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AssetCategoryDomain;
     uiRouter: UIRouter;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(private assetCategoryQueryService: AssetCategoryQueryService, dataService: DataService, 
+    constructor(private assetCategoryQueryService: AssetCategoryQueryService, angularDataService: AngularDataService, 
         assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetCategoryQuery", dataService, uiRouter, assetCategoryDomain, tipSharedService);
+        super("assetCategoryQuery", angularDataService, uiRouter, assetCategoryDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = assetCategoryDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

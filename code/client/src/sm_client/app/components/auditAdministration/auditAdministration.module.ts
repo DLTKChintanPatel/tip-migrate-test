@@ -8,6 +8,9 @@ import { AuditScheduleCalendarReportModule } from "./auditScheduleCalendarReport
 import { AmToCaRelationReportModule } from "./amToCaRelationReport/amToCaRelationReport.module";
 import { AmTypeModule } from "./amType/amType.module";
 import { AmCommodityToCommonRealtionModule } from "./commodityToCommonCrit/amCommodityToCommonRelation.module";
+import { UIRouterModule } from "@uirouter/angular";
+import { AuditAdministrationState } from "./auditAdministration.state";
+import { AuditAdministrationComponent } from "./auditAdministration.component";
 
 
 @NgModule({
@@ -20,9 +23,15 @@ import { AmCommodityToCommonRealtionModule } from "./commodityToCommonCrit/amCom
     AuditScheduleCalendarReportModule,
     AmToCaRelationReportModule,
     AmTypeModule,
-    AmCommodityToCommonRealtionModule
+    AmCommodityToCommonRealtionModule,
+    UIRouterModule.forChild({
+      states: [
+          AuditAdministrationState
+      ]
+  }),
   ],
-  entryComponents: []
+  entryComponents: [],
+  declarations: [AuditAdministrationComponent],
 })
 class AuditAdministrationModule { }
 

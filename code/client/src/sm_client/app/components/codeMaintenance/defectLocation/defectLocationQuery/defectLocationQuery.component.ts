@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DefectLocationQueryService } from './defectLocationQuery.service';
 import { DefectLocationDomain } from '../defectLocation.domain';
@@ -19,22 +19,22 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
   })
 export class DefectLocationQuery extends DefectLocationCommonController implements OnInit, OnDestroy {
     defectLocationQueryService: DefectLocationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DefectLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(defectLocationQueryService: DefectLocationQueryService, dataService: DataService, 
+    constructor(defectLocationQueryService: DefectLocationQueryService, angularDataService: AngularDataService, 
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocationQuery", dataService, uiRouter, defectLocationDomain, tipSharedService);
+        super("defectLocationQuery", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
         
         this.defectLocationQueryService = defectLocationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = defectLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

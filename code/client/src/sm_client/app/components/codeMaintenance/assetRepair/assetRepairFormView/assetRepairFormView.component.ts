@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
 import { AssetRepairFormViewService } from './assetRepairFormView.service';
@@ -51,12 +51,12 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipLinkedNcCreationPromptComponent) linkedNcCreationPrompt: TipLinkedNcCreationPromptComponent;
 
-    constructor(assetRepairFormViewService: AssetRepairFormViewService, dataService: DataService, assetRepairDomain: AssetRepairDomain, 
+    constructor(assetRepairFormViewService: AssetRepairFormViewService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetRepairFormView", dataService, uiRouter, assetRepairDomain, tipSharedService);
+        super("assetRepairFormView", angularDataService, uiRouter, assetRepairDomain, tipSharedService);
         this.assetRepairFormViewService = assetRepairFormViewService;
         this.domain = assetRepairDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }
@@ -108,7 +108,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             this.domain.viewOnly = true;
         }
 
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
 
         this.getRepairCodeList();
     }
@@ -288,7 +288,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     saveData(record, warningAccepted = [], contDespiteFails = false) {
         if (this.record.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.record.workOrder);
         }
         let params: AssetRepairRequestDTO = {
             "isNew":                     this.domain.newRecord,

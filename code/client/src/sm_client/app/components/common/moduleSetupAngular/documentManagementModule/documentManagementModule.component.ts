@@ -59,7 +59,7 @@ export class DocumentManagementModuleComponent {
     viewOnlyUser: boolean;
     name: string;
     parentScope: any;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     documentManagementModuleService: DocumentManagementModuleService;
     dataToConvert: string[];
     documentManagement: dmPwadminExtended;
@@ -67,9 +67,9 @@ export class DocumentManagementModuleComponent {
     constructor(documentManagementModuleService: DocumentManagementModuleService,
         angularDataService: AngularDataService) {
         this.name = 'documentManagementModule';
-        this.dataService = angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.documentManagementModuleService = documentManagementModuleService;
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;

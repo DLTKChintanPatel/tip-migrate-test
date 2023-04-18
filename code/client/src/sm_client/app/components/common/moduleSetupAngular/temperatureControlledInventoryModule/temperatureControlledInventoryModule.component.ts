@@ -5,7 +5,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import Enums from "../../enums";
+import { Enums } from "../../enums-angular";
 import { TemperatureControlledInventoryModuleService } from "./temperatureControlledInventoryModule.service";
 import { TcmPwadmin } from "src/sm_client/app/common/dataservice/domain/tcmPwadmin.model";
 import { TcmPwAdminResponseDTO } from "src/sm_client/app/common/dataservice/dto/tcmPwAdminResponseDTO.model";
@@ -31,8 +31,8 @@ export class TemperatureControlledInventoryModuleComponent {
 
     constructor(private temperatureControlledInventoryModuleService: TemperatureControlledInventoryModuleService, private tipSharedService: TipSharedService) {
         this.name = 'temperatureControlledInventoryModule';
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
-        this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.enums = new Enums();
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
@@ -77,7 +77,7 @@ export class TemperatureControlledInventoryModuleComponent {
         if (this.vari[0][translatedi18nPropertyValue]) {
             translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
         }
-        this.tipSharedService.messageDialogBoxAngularService.show(translatedi18nPropertyValue, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxService.show(translatedi18nPropertyValue, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     performUpdate() {

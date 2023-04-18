@@ -17,6 +17,7 @@ import { GenericRelationTabUtils } from '../../../../../../common/genericRelatio
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelCauseCodeService } from './caTypeRelCauseCode.service';
 import { CauseCodeFindFormComponent } from '../../../../../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'ca-type-rel-cause-code',
@@ -57,8 +58,8 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 		this.parentScope = this;
 		this.gridData = [];
 		this.selectedRelation = {};
-		this.gridContainer = this.enums.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_CONTAINER;
-		this.gridContainerGenericName = this.enums.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_GENERIC_NAME;
+		this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_CONTAINER;
+		this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_GENERIC_NAME;
 		this.selectedRelationIndex = 0;
 		this.isCreatingNewRelation = false;
 		this.domain.relationDataEdited = false;
@@ -75,7 +76,7 @@ export class CaTypeRelCauseCode extends CaTypeCommonController implements OnInit
 	}
 
 	ngAfterViewInit() {
-		this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+		this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
 		this.loadGridData();
 	}
 

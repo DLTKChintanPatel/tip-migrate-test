@@ -2,7 +2,7 @@
 // var template = require('./countryCodeFormView.html');
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CountryCodeFormViewService } from './countryCodeFormView.service';
 import { CountryCodeDomain } from '../countryCode.domain';
@@ -22,7 +22,7 @@ import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCount
 })
 export class CountryCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeFormViewService: CountryCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,14 +33,14 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(countryCodeFormViewService: CountryCodeFormViewService, dataService: DataService,
+    constructor(countryCodeFormViewService: CountryCodeFormViewService, angularDataService: AngularDataService,
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("countryCodeFormView", dataService, uiRouter, countryCodeDomain, tipSharedService);
+        super("countryCodeFormView", angularDataService, uiRouter, countryCodeDomain, tipSharedService);
 
         this.countryCodeFormViewService = countryCodeFormViewService;
         this.domain = countryCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

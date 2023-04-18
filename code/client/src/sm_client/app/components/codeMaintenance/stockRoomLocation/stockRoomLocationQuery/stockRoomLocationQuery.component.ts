@@ -4,7 +4,7 @@
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { StockRoomLocationQueryService } from './stockRoomLocationQuery.service';
 import {StockRoomLocationDomain} from '../stockRoomLocation.domain';
@@ -21,7 +21,7 @@ import { GtLocationRequestDTO } from '../../../../common/dataservice/dto/gtLocat
   })
 export class StockRoomLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
     stockRoomLocationQueryService: StockRoomLocationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: StockRoomLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -31,16 +31,16 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent : GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm : LoginIdFindFormComponent;
     openedFindForm: string;
-    constructor(stockRoomLocationQueryService: StockRoomLocationQueryService, dataService: DataService, 
+    constructor(stockRoomLocationQueryService: StockRoomLocationQueryService, angularDataService: AngularDataService, 
         stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockRoomLocationQuery", dataService, uiRouter, stockRoomLocationDomain, tipSharedService);
+        super("stockRoomLocationQuery", angularDataService, uiRouter, stockRoomLocationDomain, tipSharedService);
         
         this.stockRoomLocationQueryService = stockRoomLocationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = stockRoomLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

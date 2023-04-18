@@ -1,14 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import $log from 'hlog';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { SfeFindWorkOrderListRequestDTO } from '../../../../common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
 import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
@@ -23,6 +22,7 @@ import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWor
 
 export class WorkOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
+    @Input() associatedWorkOrders?: string[]; // for filtering out the work orders that already exists in the parent component
     @Output() onOkClicked= new EventEmitter<WorkOrderFindFormEvent>();
     @Output() onOkClickedMultiple= new EventEmitter<WorkOrderFindFormListEvent>();
     @Output() onChildOkClicked= new EventEmitter<any>();
@@ -30,7 +30,6 @@ export class WorkOrderFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     context: string = null;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -55,16 +54,16 @@ export class WorkOrderFindFormComponent implements OnInit {
     lastRowCLickedId?: any;
     toggleBtn?: string;
     allOpenStatusSelected?: boolean;
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 
         this.isOKDisabled = true;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList( "workOrderMRU" );
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList( "workOrderMRU" );
         this.findFormData.workOrderStatus = ["REL", "WIP"]
         this.allOpenStatusSelected = true;
         this.getWorkOrderTypeList();
@@ -246,10 +245,10 @@ export class WorkOrderFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         if ( this.findFormData.workOrder ) {
-            this.dataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
+            this.angularDataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
         }
         if ( this.findFormData.partNumber ) {
-            this.dataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
+            this.angularDataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
         }
         let params : SfeFindWorkOrderListRequestDTO = {
             workOrder:                 this.findFormData.workOrder,
@@ -309,6 +308,16 @@ export class WorkOrderFindFormComponent implements OnInit {
                 }
             } else {
                 this.gridInfo.gridData = data.list;
+                if(this.associatedWorkOrders && this.associatedWorkOrders.length>0){
+                    /**
+                     * This block of code will filter out the WorkOrders that exists in the associatedWorkOrders list
+                     * from the query data list,
+                     * if associatedWorkOrders is passed from the parent
+                     */
+                    let tempList = this.gridInfo.gridData.filter(data=>
+                        this.associatedWorkOrders.every(wo=>data.workOrder!=wo));
+                    this.gridInfo.gridData = tempList;
+                }
                 this.findFormComponent.navigateToListTab();
                 if ( !this.gridInfo.gridData || !( this.gridInfo.gridData.length > 0 ) ) {
                     this.isOKDisabled = true;

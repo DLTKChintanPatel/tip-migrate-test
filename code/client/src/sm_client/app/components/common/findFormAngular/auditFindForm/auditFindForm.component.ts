@@ -1,15 +1,14 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import lodash from 'lodash';
 import moment from 'moment';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 import { LocationFindFormComponent } from '../locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent } from '../factoryFindForm/factoryFindForm.component';
@@ -34,7 +33,6 @@ export class AuditFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<AuditFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -52,16 +50,16 @@ export class AuditFindFormComponent implements OnInit {
     @ViewChild(PartNumberFindFormComponent) partNumberFindForm : PartNumberFindFormComponent;
     @ViewChild(CommodityFindFormComponent) commodityFindForm : CommodityFindFormComponent;
     
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 
-        this.findFormData.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
-        this.findFormData.commodityMRUValues = this.dataService.getMRUList('commodityCodeMRU');
-        this.findFormData.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
+        this.findFormData.supplierMRUValues = this.angularDataService.getMRUList('supplierMRU');
+        this.findFormData.commodityMRUValues = this.angularDataService.getMRUList('commodityCodeMRU');
+        this.findFormData.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');
 	}
 
     ngOnInit(): void {
@@ -142,13 +140,13 @@ export class AuditFindFormComponent implements OnInit {
     findAudits() {
         // Add query method here
         if (this.findFormData.partNumber) {
-            this.dataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
+            this.angularDataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
         }
         if (this.findFormData.commodityCode) {
-            this.dataService.addMRUEntry("commodityCodeMRU", this.findFormData.commodityCode);
+            this.angularDataService.addMRUEntry("commodityCodeMRU", this.findFormData.commodityCode);
         }
         if (this.findFormData.supplier) {
-            this.dataService.addMRUEntry("supplierMRU", this.findFormData.supplier);
+            this.angularDataService.addMRUEntry("supplierMRU", this.findFormData.supplier);
         }
         this.gridInfo.gridData = [];
 

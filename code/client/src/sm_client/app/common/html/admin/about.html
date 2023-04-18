@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <!--About Modal-->
 <div class="modal" id="aboutTipQA" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document" style="margin-top: 80px !important;">
@@ -5,8 +6,8 @@
                 <div class="modal-header">
                     <span> About TIPQA&reg;</span>
                     <div class="pull-right">
-                        <button type="button" ng-if="vm.userData.licenseInfo.sm && (vm.userData.moduleId != vm.enums.MODULE_NAME.SFE)" class="btn btn-default" ng-click="vm.getSqmUserGuide()">SQM User Guide</button>
-                        <button type="button" ng-if="vm.userData.licenseInfo.sfe && (vm.userData.moduleId == vm.enums.MODULE_NAME.SFE)" class="btn btn-default" ng-click="vm.getSfeUserGuide()">SFE User Guide</button>
+                        <button type="button" *ngIf="scope.userData.licenseInfo.sm && (scope.userData.moduleId != scope.enums.MODULE_NAME.SFE)" class="btn btn-default" (click)="scope.getSqmUserGuide()">SQM User Guide</button>
+                        <button type="button" *ngIf="scope.userData.licenseInfo.sfe && (scope.userData.moduleId == scope.enums.MODULE_NAME.SFE)" class="btn btn-default" (click)="scope.getSfeUserGuide()">SFE User Guide</button>
                     </div>
                 </div>
                 <div class="modal-body">
@@ -18,13 +19,13 @@
                     <div class="row"  style="margin-top: 20px">
                         <div class="text-center">
                             <span> <b>Software</b></span>
-                            <span><b>Version   : {{ vm.tipQaVersion }}</b></span>
+                            <span><b>Version   : {{ scope.tipQaVersion }}</b></span>
                         </div>
                         <div class="text-center">
-                            <span><b>Build Date : {{ vm.tipQaBuildDate }}</b></span>
+                            <span><b>Build Date : {{ scope.tipQaBuildDate }}</b></span>
                         </div>
                         <div class="text-center">
-                            <span><b>App Server : {{ vm.tipQAServerName }}</b></span>
+                            <span><b>App Server : {{ scope.tipQAServerName }}</b></span>
                         </div>
                         <div class="col-sm-12 "  style="margin-top: 20px">
                             <p>Copyright&copy; 2023 TIP Technologies, Inc. All rights reserved.

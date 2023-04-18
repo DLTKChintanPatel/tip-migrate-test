@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {ProgramCodeCommonController} from "./programCodeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
@@ -18,19 +18,19 @@ import {ProgramCodeUpdateRequestDTO} from "../../../common/dataservice/dto/progr
 
 export class ProgramCode extends ProgramCodeCommonController implements OnInit, OnDestroy{
     programCodeService: ProgramCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
-    constructor(programCodeService : ProgramCodeService, dataService: DataService, uiRouter : UIRouter,
+    constructor(programCodeService : ProgramCodeService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('programCode', dataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
+        super('programCode', angularDataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
         this.programCodeService = programCodeService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = programCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit() {

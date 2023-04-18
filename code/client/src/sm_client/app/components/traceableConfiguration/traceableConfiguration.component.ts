@@ -2,8 +2,6 @@
 'use strict';
 import $log from 'hlog';
 
-import { showFirstPane } from '../splitter/splitter';
-
 import lodash from 'lodash';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -56,7 +54,7 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
         this.domain.reportTypeList = [];
         this.findFormLoaded = {};
         this.getReportTypeList();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
 
     }
     ngOnDestroy(): void {

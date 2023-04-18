@@ -17,7 +17,6 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
-import DataService from '../../../../common/dataservice/dataService';
 import { OpCritRequiredTools } from '../../../../common/dataservice/domain/opCritRequiredTools.model';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { GOperation } from '../../../../common/dataservice/domain/gOperation.model';
@@ -106,8 +105,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     parentScope: OperationCodeDetailsComponent;
     moduleType: string;
 
-    constructor(operationCodeDetailsService : OperationCodeDetailsService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService : AngularDataService, mdManufacturingPlanDomain : MdManufacturingPlanDomain ) {
-        super("operationCodeDetails", dataService, uiRouter, operationcodedomain, tipSharedService);   
+    constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain ) {
+        super("operationCodeDetails", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
    
         super.activate();
         this.operationCodeDetailsService = operationCodeDetailsService;
@@ -189,8 +188,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     ngAfterViewInit(): void {
-      //  this.gridHelperAuditTrail = new GridHelper(this.dataService, this.operationCodeAuditTrailListGridContainer, this.operationCodeAuditTrailListGenericName, this.operationCodeAuditTrailListGrid.getGridInstance());
-        this.gridHelperRequiredTools = new GridHelper(this.dataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.operationCodeRequiredToolsGrid.getGridInstance());
+      //  this.gridHelperAuditTrail = new GridHelper(this.angularDataService, this.operationCodeAuditTrailListGridContainer, this.operationCodeAuditTrailListGenericName, this.operationCodeAuditTrailListGrid.getGridInstance());
+        this.gridHelperRequiredTools = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.operationCodeRequiredToolsGrid.getGridInstance());
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
        
     }
@@ -725,15 +724,15 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         if ( this.operationRecord && this.operationRecord.operationCode ) {
             if ( ( this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S" ) && this.operationRecord.opControlInspection != "T" ) {
                 this.warningMessage = this.vari[0].OPERATION_CODE_OPERATION_TYPE_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHOD;
-                this.messageDialogBoxService.show(this.warningMessage);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
               //  angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else if (this.operationRecord.opControlInspection === 'T' && !(this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S")) {
                 this.warningMessage = this.vari[0].OPERATION_CODE_WITH_OPERATION_CONTROL_SET_TO_INSPECTION_MUST_HAVE_DEFAULT_OPERATION_METHOD_I_OR_S;
-                this.messageDialogBoxService.show(this.warningMessage);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else if (this.operationRecord.opControlManufacturing === 'F' && this.operationRecord.launchExternalType == "N") {
                 this.warningMessage = this.vari[0].OPERATION_CODE_WITH_OPERATION_METHOD_SET_TO_MANUFACT_MUST_HAVE_DEFAULT_OPERATION_TYPE_MANU;
-                this.messageDialogBoxService.show(this.warningMessage);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else {
                 if ( this.isDataModified ) {
@@ -754,7 +753,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                             this.isDataModified = false;
                         } else if ( data.message ) {
                             this.warningMessage = this.getWarnMessage(data.message);
-                            this.messageDialogBoxService.show(this.warningMessage);
+                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                            // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
                         } else {
                             this.operationRecord = data.operationRecord;
@@ -780,7 +779,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         } else {
             if ( !this.operationRecord || !this.operationRecord.operationCode ) {
                 this.warningMessage = this.vari[0].ENTER_OPERATION_CODE;
-                this.messageDialogBoxService.show(this.warningMessage);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                // angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             }
         }
@@ -809,9 +808,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                     "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
                     "operationRecord":       operationRecord
                 };
-                this.dataService.updateRouteCodeTemplateList( params ).then( data =>{
-                    if ( data.data.message ) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.angularDataService.updateRouteCodeTemplateList( params ).pipe(map(response => response.body)).subscribe( data =>{
+                    if ( data.message ) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } );
             }

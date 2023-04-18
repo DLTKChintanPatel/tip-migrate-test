@@ -2,7 +2,6 @@
 'use strict';
 import $log from 'hlog';
 
-import GridController from '../../grid/grid.controller';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -52,7 +51,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
        let self = this;
        this.serialNumberParams = {};
        this.currentSelectedSNRecord = {};
-       this.RISerialGridContainer = this.enums.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
+       this.RISerialGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
        childScope = this;
       
        this.loadSerialGrid();

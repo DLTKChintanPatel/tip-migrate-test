@@ -124,7 +124,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     }
 
     ngAfterViewInit() {
-        this.tmBusinessUnitListGridListHelper = new GridHelper(this.dataService, this.tmBusinessUnitListGridContainer, this.tmBusinessUnitListGenericName, this.dataGrid.getGridInstance());
+        this.tmBusinessUnitListGridListHelper = new GridHelper(this.angularDataService, this.tmBusinessUnitListGridContainer, this.tmBusinessUnitListGenericName, this.dataGrid.getGridInstance());
         this.loadData();
     }
 

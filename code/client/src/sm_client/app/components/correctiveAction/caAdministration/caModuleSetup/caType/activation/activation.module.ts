@@ -7,6 +7,7 @@ import { caTypeActivationState } from "./activation.state";
 import { ReassigneeFindFormModule } from "../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { NotificationTemplateFindFormModule } from "../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { LoginIdFindFormModule } from "../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 
 @NgModule({
@@ -16,6 +17,7 @@ import { LoginIdFindFormModule } from "../../../../../common/findFormAngular/log
     LoginIdFindFormModule,
     ReassigneeFindFormModule,
     NotificationTemplateFindFormModule,
+    TipAttributeDirectivesModule,
     UIRouterModule.forChild({
       states: [
         caTypeActivationState

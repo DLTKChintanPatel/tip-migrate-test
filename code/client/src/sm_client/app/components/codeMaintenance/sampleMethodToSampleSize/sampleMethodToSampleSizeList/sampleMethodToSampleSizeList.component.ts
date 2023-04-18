@@ -52,7 +52,7 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
         this.sampleMethodGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GRID_CONTAINER;
         this.sampleMethodGenericName = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_METHOD_FOR_SAMPLE_SIZE_RELATION_LIST_GENERIC_NAME;
         this.sampleMethodDataGrid = this.sampleMethodDataGrid;
-        this.sampleMethodGridHelper = new GridHelper(this.tipSharedService.dataService, this.sampleMethodGridContainer, this.sampleMethodGenericName, this.sampleMethodDataGrid.getGridInstance());
+        this.sampleMethodGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.sampleMethodGridContainer, this.sampleMethodGenericName, this.sampleMethodDataGrid.getGridInstance());
         this.sampleMethodGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentSampleMethodListGridData.bind(this.domain),

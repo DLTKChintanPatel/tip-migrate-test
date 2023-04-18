@@ -3,7 +3,6 @@
 
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import DataService from "../../common/dataservice/dataService";
 import { map } from "rxjs/operators";
 import { NcTypeRequestDTO } from "../../common/dataservice/dto/ncTypeRequestDTO.model";
 import { NcReverseRequestDTO } from "../../common/dataservice/dto/ncReverseRequestDTO.model";
@@ -42,16 +41,17 @@ import { UpdateTraceableConfigurationFromNcRequestDTO } from "../../common/datas
 import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NCTypeTaskPLanTemplateRequestDTO } from "../../common/dataservice/dto/nCTypeTaskPLanTemplateRequestDTO.model";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
+import { NcTypeSaveRequestDTO } from "../../common/dataservice/dto/ncTypeSaveRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
 })
 export class NonconformanceService {
-    constructor(private dataService: DataService, private angularDataService: AngularDataService) {
+    constructor(private angularDataService: AngularDataService) {
     }
 
     getNcTypeList(modLinkFrom?: string, typeSrClass?: string) {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let request: NcTypeRequestDTO = {
             "businessUnit": userData.businessUnit,
             "modLinkFrom":  modLinkFrom ? modLinkFrom : "NC",
@@ -230,6 +230,11 @@ export class NonconformanceService {
 
     validateDocumentReassignmentUser(request: PortalRequestDTO) {
         return this.angularDataService.validateDocumentReassignmentUser(request);
+    }
+
+    saveOrUpdateNcType(params: NcTypeSaveRequestDTO) {
+        return this.angularDataService.saveOrUpdateNcType(params)
+            .pipe(map(response => response.body));
     }
 
     getNcSubscriptionGridColumns(lang): TipGridColumn[] {

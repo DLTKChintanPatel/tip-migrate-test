@@ -19,7 +19,7 @@
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
                 <tip-qa-ui-label *ngIf="dateRevisedLabelElement" [element]="revisionLabelElement" [lang]="vari[0]" parentSelector=".form-group" class="tipui-label"></tip-qa-ui-label>
-                <input type="text" validate-number class="form-control" readonly [(ngModel)]="domain.inspectDetails.ipRec.revision"
+                <input type="text" validate-number class="form-control" readonly name="none" [(ngModel)]="domain.inspectDetails.ipRec.revision"
                 (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:2')" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
@@ -149,11 +149,11 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                         <tip-grid-angular
+                         <tip-grid
                             [gridContainer]="inspectionIdentProcessCodeGridContainer"
                             [gridConfig]="inspectionIdentProcessCodeGridConfig"
                             [results]="inspectionIdentProcessCodeGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -174,11 +174,11 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                         <tip-grid-angular
+                         <tip-grid
                             [gridContainer]="inspectionIdentSerialGridContainer"
                             [gridConfig]="inspectionIdentSerialGridConfig"
                             [results]="inspectionIdentSerialGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

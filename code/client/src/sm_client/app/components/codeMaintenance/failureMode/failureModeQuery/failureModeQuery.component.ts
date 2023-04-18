@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { FailureModeQueryService } from './failureModeQuery.service';
 import {FailureModeDomain} from '../failureMode.domain';
@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
   })
 export class FailureModeQuery extends BaseComponentController implements OnInit, OnDestroy {
     failureModeQueryService: FailureModeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FailureModeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,16 +27,16 @@ export class FailureModeQuery extends BaseComponentController implements OnInit,
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(failureModeQueryService: FailureModeQueryService, dataService: DataService, 
+    constructor(failureModeQueryService: FailureModeQueryService, angularDataService: AngularDataService, 
         failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("failureModeQuery", dataService, uiRouter, failureModeDomain, tipSharedService);
+        super("failureModeQuery", angularDataService, uiRouter, failureModeDomain, tipSharedService);
         
         this.failureModeQueryService = failureModeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = failureModeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class FailureModeQuery extends BaseComponentController implements OnInit,
 
     queryData(){
         if (this.domain.queryData.failureMode) {
-            this.dataService.addMRUEntry('failureModeMRU', this.domain.queryData.failureMode);
+            this.angularDataService.addMRUEntry('failureModeMRU', this.domain.queryData.failureMode);
         }
         let params = {
             "failureMode":  this.domain.queryData.failureMode,

@@ -5,7 +5,7 @@ import { CmActionHistoryListRequestDTO } from "src/sm_client/app/common/dataserv
 import { FindFormDepartmentListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model";
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -65,7 +65,7 @@ export class CmActionHistoryComponent extends ChangemanagementCommonController i
     }
 
     ngAfterViewInit(): void {
-        this.cmActionHistoryGridHelper = new GridHelper(this.dataService, this.cmActionHistoryGridContainer, this.cmActionHistoryGenericName, this.cmActionHistoryGrid.getGridInstance());
+        this.cmActionHistoryGridHelper = new GridHelper(this.angularDataService, this.cmActionHistoryGridContainer, this.cmActionHistoryGenericName, this.cmActionHistoryGrid.getGridInstance());
         this.cmActionHistoryGridConfig = this.getActionHistoryGridConfig();
         this.setEditorConfig();
 

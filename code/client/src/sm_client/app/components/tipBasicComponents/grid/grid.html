@@ -104,8 +104,9 @@
     [showPageSizeSelector]="gridConfig.pager.showPageSizeSelector"
     [showInfo]="gridConfig.pager.showInfo"
     [showNavigationButtons]="gridConfig.pager.showNavigationButtons"
-  >
-  </dxo-pager>
+    >
+    </dxo-pager>
+    <dxo-master-detail *ngIf="gridConfig.masterDetail" [enabled]="gridConfig.masterDetail.enabled" [template]="gridConfig.masterDetail.template"></dxo-master-detail>
     <!-- <dxi-column *ngFor="let item of gridColumns" [alignment]="item.alignment"
                 [dataType]="item.dataType" [dataField]="item.dataField"></dxi-column> -->
     <ng-content></ng-content>

@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_fme_task_plan" style="margin-bottom: 100px">
     <div id="FMETaskPlan" class="white-bk">
         <div class="tipitem margin-betn-divs">
-            <tip-grid-angular #fmeTaskPlanGrid
+            <tip-grid #fmeTaskPlanGrid
                 [gridContainer]="fmeTaskPlanGridContainer"
                 [gridConfig]="fmeTaskPlanGridConfig"
                 [results]="fmeTaskPlanGridData"
@@ -19,7 +19,7 @@
                     {templateName: 'assignToEditTemplate', template: assignToEditTemplate}
                 ]"
                 [lang]="vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
         <div class="fixed-footer-button page-content-full-width text-right" style="right: 30px !important">
             <div class="div-display-inline">
@@ -60,14 +60,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #fmeTaskPlanRecordsForCaGrid
+                        <tip-grid #fmeTaskPlanRecordsForCaGrid
                             [gridContainer]="fmeTaskPlanRecordsForCaGridContainer"
                             [gridConfig]="fmeTaskPlanRecordsForCaGridConfig"
                             [results]="fmeTaskPlanRecordsForCaList"
                             [stateGenericName]="fmeTaskPlanRecordsForCaGridGenericName"
                             [gridHelper]="fmeTaskPlanRecordsForCaGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <label attr.title="{{vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}">{{vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}</label>

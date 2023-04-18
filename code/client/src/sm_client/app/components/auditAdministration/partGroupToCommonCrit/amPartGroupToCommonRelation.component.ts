@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
@@ -15,22 +15,22 @@ import { PartGroupToCommonCritService } from './amPartGroupToCommonRelation.serv
   })
 export class PartGroupToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     partGroupToCommonCritService: PartGroupToCommonCritService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: PartGroupToCommonCritDomain;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(partGroupToCommonCritService: PartGroupToCommonCritService, dataService: DataService,
+    constructor(partGroupToCommonCritService: PartGroupToCommonCritService, angularDataService: AngularDataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCrit", dataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
+        super("partGroupToCommonCrit", angularDataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
 
         this.domain = partGroupToCommonCritDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.partGroupToCommonCritService = partGroupToCommonCritService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

@@ -112,7 +112,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <tip-grid-angular #caLinkedDocumentGrid
+                            <tip-grid #caLinkedDocumentGrid
                                 [gridContainer]="caLinkedDocumentGridContainer"
                                 [gridConfig]="caLinkedDocumentGridConfig"
                                 [results]="caLinkedDocumentGridData"
@@ -123,7 +123,7 @@
                                 {templateName: 'linkedDocumentViewTemplate', template: linkedDocumentViewTemplate},
                                 {templateName: 'linkedDocumentEditTemplate', template: linkedDocumentEditTemplate},
                                 ]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </fieldset>
@@ -194,14 +194,14 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <tip-grid-angular #caTypeUpdateListGrid
+                                    <tip-grid #caTypeUpdateListGrid
                                         [gridContainer]="caTypeListGridContainer"
                                         [gridConfig]="caTypeListGridConfig"
                                         [results]="caTypeListGridData"
                                         [stateGenericName]="caTypeListConfigGenericName" 
                                         [gridHelper]="caTypeListGridHelper"
                                         [lang]="vari[0]">
-                                    </tip-grid-angular>
+                                    </tip-grid>
                                 </div>
                             </div>
                         </div>
@@ -227,7 +227,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #associatedNcLetterListGrid
                                     [gridContainer]="associatedNcLetterListGridContainer"
                                     [gridConfig]="associatedNcLetterListGridConfig"
@@ -235,7 +235,7 @@
                                     [stateGenericName]="associatedNcLetterListConfigGenericName" 
                                     [gridHelper]="associatedNcLetterListGridHelper"
                                     [results]="associatedNcLetterListGridData">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -279,7 +279,7 @@
                 </div>
                 <div role="tabpanel" class="tab-pane active">
                     <div class="white-bk">
-                        <tip-grid-angular 
+                        <tip-grid 
                         #associatedPartListGrid
                         [gridContainer]="associatedPartNumbersListContainer"
                         [gridConfig]="associatedPartNumbersGridConfig"
@@ -296,7 +296,7 @@
                             templateName: 'associatedPartNumberEditTemplate',
                             template: associatedPartNumberEditTemplate
                         },]">
-                    </tip-grid-angular>
+                    </tip-grid>
                     </div>
                 </div>
             </div>

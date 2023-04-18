@@ -27,7 +27,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     lookupObj: { partNumber: string; operationCode: string; processCode: string; supplier: string; manufacturer: string; };
 
     constructor(name: string, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, riSpecificCriteriaService: any) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
         this.domain = riSpecificCriteriaDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.riSpecificCriteriaService = riSpecificCriteriaService;
@@ -264,13 +264,13 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         }
         $log.info( "saveDataToDb" );
         if (this.domain.record.riCriteriaPk == 0 && this.domain.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
         }
         if (this.domain.record.riCriteriaPk == 0 && this.domain.record.customerNumber) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.record.customerNumber);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.record.customerNumber);
         }
         if ((!this.domain.record.riCriteriaPk || this.domain.record.riCriteriaPk == 0) && this.domain.record.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.record.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.record.supplier);
         }
         let recordCopy: RiCriteria = lodash.cloneDeep(this.domain.record);
         recordCopy.instText = this.domain.memoText;

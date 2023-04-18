@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmCategoryDeleteOrReactivateRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCategoryDeleteOrReactivateRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
@@ -15,19 +15,19 @@ import { DmCategoryService } from "./dmCategory.service";
     templateUrl: './dmCategory.html'
   })
 export class DmCategory extends BaseComponentController implements OnInit, OnDestroy{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DmCategoryDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(dataService: DataService, dmCategoryDomain: DmCategoryDomain, uiRouter : UIRouter,
+    constructor(angularDataService: AngularDataService, dmCategoryDomain: DmCategoryDomain, uiRouter : UIRouter,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private dmCategoryService: DmCategoryService) {
-        super("dmCategory", dataService, uiRouter, dmCategoryDomain, tipSharedService);
+        super("dmCategory", angularDataService, uiRouter, dmCategoryDomain, tipSharedService);
 
         this.domain = dmCategoryDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
