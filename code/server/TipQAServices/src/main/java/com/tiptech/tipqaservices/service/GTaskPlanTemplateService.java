@@ -289,7 +289,7 @@ public class GTaskPlanTemplateService {
     public long handleMemoTextForSaveOrUpdateTaskPlanLower(GTaskPlanTemplateLower lowerRecord, GTaskCode taskCode, GTaskPlanTemplateLowerListResponseDTO req) {
         long mtsn = 0;
         if(req.isMultipleInsert()) {
-            MemoRequestDTO memoRequestDTO = new MemoRequestDTO("G", "A", taskCode.getTaskPlanMtsn());
+            MemoRequestDTO memoRequestDTO = new MemoRequestDTO("G", "A", isNull(taskCode.getTaskPlanMtsn()) ? 0L : taskCode.getTaskPlanMtsn());
             memoRequestDTO.setBusinessUnit(taskCode.getBusinessUnit());
             String memoText = memoService.getMemoText(memoRequestDTO, taskCode.getBusinessUnit()).getText();
             mtsn = memoService.saveMemo("G", req.getBusinessUnit(), memoText, 0L);
