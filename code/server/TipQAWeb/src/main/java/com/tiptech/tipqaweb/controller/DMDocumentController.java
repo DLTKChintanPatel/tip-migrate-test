@@ -680,7 +680,7 @@ public class DMDocumentController {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
         try {
-            isDeleted = dmDocumentDAO.deleteDmChildDocument(request.getDmsn(),request.getChildDmsn());
+            isDeleted = dmDocumentDAO.deleteDmChildDocument(request);
             if (isDeleted) {
                 response.setSuccess(isDeleted);
                 response.setMessage("RECORD_DELETED");
