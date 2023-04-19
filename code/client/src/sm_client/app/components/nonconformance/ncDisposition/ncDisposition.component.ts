@@ -1939,10 +1939,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     };
                     return firstValueFrom(this.ncDispositionService.getConfirmationChildNcSaving(paramsForChildNc))
                         .then(data => {
+                            
                             if (data.message == "FORCE_TO_CREATE_CHILD_NC") {
-                                this.forceNavigate = true;
-                                this.setSavedDipositionData();
-                                this.processChildNc();
+                                this.saveDispositionData(autoDisplayPopup).then(() => {
+                                    this.forceNavigate = true;
+                                    this.setSavedDipositionData();
+                                    this.processChildNc();
+                                });
+                               
                             } else {
                                 if (!this.domain.saveDispositionCalled) {
                                     return this.saveDispositionData(autoDisplayPopup).then(() => {});
@@ -3692,12 +3696,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-        let subAssyView = uiLayoutUtils.getViewWithoutDataSources(this.subAssyView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView);
-        let childView = uiLayoutUtils.getViewWithoutDataSources(this.childView);
-        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let subAssyView = uiLayoutUtils.getViewWithoutDataSources(this.subAssyView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView, true);
+        let childView = uiLayoutUtils.getViewWithoutDataSources(this.childView, true);
+        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
         let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView, "childView": childView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

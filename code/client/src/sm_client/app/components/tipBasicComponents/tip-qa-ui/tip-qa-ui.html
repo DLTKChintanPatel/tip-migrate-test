@@ -1828,10 +1828,9 @@
 	</div>
 	<div [hidden]="!element.showCheckbox" class="row">
 		<div class="col-xs-12">
-			<label>
-				<tip-qa-ui-check-box [element]="element" [(value)]="element.bindCheckboxValue" [isDisabled]="element.isReadOnly || element.isDisabled">
-				</tip-qa-ui-check-box>
-			</label>
+			<tip-qa-ui-check-box [element]="element" [(value)]="element.bindCheckboxValue" [isDisabled]="element.isReadOnly || element.isDisabled">
+			</tip-qa-ui-check-box>
+			<label>{{lang[element.displayCheckBoxLabelID]}}</label>
 		</div>
 	</div>
 </div>

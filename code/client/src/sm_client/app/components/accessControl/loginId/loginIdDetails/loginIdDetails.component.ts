@@ -33,31 +33,31 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     loginIdCountryCodeListGridContainer: string;
     loginIdCountryCodeListGenericName: string;
     loginIdCountryCodeListGridHelper: GridHelper;
-    @ViewChild(GridComponent) countryCodeDataGrid: GridComponent;
+    @ViewChild('loginIdCountryCodeListGrid') countryCodeDataGrid: GridComponent;
     loginIdCountryCodeGridConfig: TipGridConfig<GCountryCode>;
 
     loginIdAssociationListGridContainer: string;
     loginIdAssociationListGenericName: string;
     loginIdAssociationListGridHelper: GridHelper;
-    @ViewChild(GridComponent) loginIdAssociationDataGrid: GridComponent;
+    @ViewChild('loginIdAssociationListGrid') loginIdAssociationDataGrid: GridComponent;
     loginIdAssociationGridConfig: TipGridConfig<AcIdAssociation>;
 
     loginIdCountryCodeAuditTrailListGridContainer: string;
     loginIdCountryCodeAuditTrailListGenericName: string;
     countryCodeAuditTrailListGridHelper: GridHelper;
-    @ViewChild(GridComponent) countryCodeAuditTrailDataGrid: GridComponent;
+    @ViewChild('loginIdCountryCodeAuditTrailListGrid') countryCodeAuditTrailDataGrid: GridComponent;
     loginIdCountryCodeAuditTrailListGridConfig: TipGridConfig<AcIdCountryCodeRelAuditDTO>;
 
     loginIdAuditTrailListGridContainer: string;
     loginIdAuditTrailListGenericName: string;
     loginIdAuditTrailGridHelper: GridHelper;
-    @ViewChild(GridComponent) loginIdAuditTrailDataGrid: GridComponent;
+    @ViewChild('loginIdAuditTrailListGrid') loginIdAuditTrailDataGrid: GridComponent;
     loginIdAuditTrailListGridConfig: TipGridConfig<AcIdsDTO>;
 
     loginIdAssociationAuditTrailListGridContainer: string;
     loginIdAssociationAuditTrailListGenericName: string;
     associationAuditTrailGridHelper: GridHelper;
-    @ViewChild(GridComponent) associationAuditTrailDataGrid: GridComponent;
+    @ViewChild('loginIdAssociationAuditTrailListGrid') associationAuditTrailDataGrid: GridComponent;
     loginIdAssociationAuditTrailListGridConfig: TipGridConfig<AcIdAssociationAudit>;
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();

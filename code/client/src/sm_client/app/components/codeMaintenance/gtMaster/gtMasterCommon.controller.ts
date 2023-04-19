@@ -185,10 +185,11 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 }
                             }
                         } else {
+                            this.domain.gtMaster = data;
                             this.saveCustomElementsData().then(() => {
                                 this.unlockGtMaster(this.domain.gtMaster.toolNum);
-                                this.domain.gtMaster = data;
                                 this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.gtMaster);
+                                this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
                                 this.domain.gtMasterOrig = lodash.cloneDeep(this.domain.gtMaster);
                                 if (!this.domain.gtDescriptionList) {
                                     this.domain.gtDescriptionList = [];
@@ -687,16 +688,16 @@ export class GtMasterCommonController extends BaseComponentController  {
             businessUnit = this.userData.businessUnit;
         }
 
+        this.clearCustomDataElementValues(elementIdList);
+
         //No need to call if there are no custom elements in screen
-        if (this.domain.gtMaster.toolNum && elementIdList.length > 0) {
+        if (this.domain.gtMaster.toolNum && elementIdList.length > 0 && !this.domain.newRecord) {
             let params: GtCustomDataGetRequestDTO = {
                 "elementId":    elementIdList,
                 "toolNum":      this.domain.gtMaster.toolNum,
                 "screenName":   this.currentScreenName,
                 "businessUnit": businessUnit
             };
-            /** Clear the custom data element values before loading them from DB and setting them. */
-            this.clearCustomDataElementValues(elementIdList);
             return this.gtMasterService.getSavedCustomElementDataForGt(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
