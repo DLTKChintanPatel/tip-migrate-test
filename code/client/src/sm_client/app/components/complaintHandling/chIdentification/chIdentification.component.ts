@@ -507,14 +507,14 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     isLookupValid(element: TipQaUiElement): boolean {
         if(element.id==='institution'){
-            if(!this.validateInstitution()){
+            if(!this.validateInstitution(element.dataSource['institution'])){
                 return false;
             }
         }
         return true;
     }
 
-    validateInstitution(): boolean {
+    validateInstitution(value: string): boolean {
         if(this.chRecord.customerNumber){
             let params: CustomerRequestDTO = {
                 "customerNumber": this.chRecord.customerNumber,
@@ -527,7 +527,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     return false;
                 } else{
                     let customerSite: GCustomerSites = data.customerSite ? data.customerSite : {};
-                    if(customerSite.institution && customerSite.institution!=this.chRecord.institution){
+                    if(customerSite.institution && customerSite.institution!=value){
+                        // this.chRecord.institution
                         return false;
                     } else{
                         //* institution can not be validated if customer has no institution saved in db
