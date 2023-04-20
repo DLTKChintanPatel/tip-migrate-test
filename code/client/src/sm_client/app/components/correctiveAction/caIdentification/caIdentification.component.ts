@@ -356,6 +356,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setLanguageFromUiConfiguration();
 		});
 
+		if (this.stateParams && this.stateParams.amIdentificationParams) {
+            this.domain.setAmIdentificationParams(this.stateParams.amIdentificationParams);
+        }
+
 	}
 
 	ngOnDestroy(): void {
@@ -447,7 +451,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	loadDataBasedOnPreviousState(): void {
-		if (this.tipSharedService.stateInfoService.getPreviousState().name == "app.auditprocess.auditresult" && !this.stateParams.casn) {    //Do not go inside if we have casn already
+		if (this.tipSharedService.stateInfoService.getPreviousState() == "app.auditprocess.auditresult" && !this.stateParams.casn) {    //Do not go inside if we have casn already
 			console.log("Generated Ca Info:", this.stateParams);
 			super.updateDomainData(this.stateParams.caParams);
 			this.insertAssociateDocRec("AM", this.stateParams.caParams.caResults.modLinkSn);

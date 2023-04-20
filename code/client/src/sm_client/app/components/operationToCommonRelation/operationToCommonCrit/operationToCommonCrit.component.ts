@@ -62,7 +62,6 @@ export class OperationToCommonCrit extends BaseComponentController implements On
         this.angularDataService = tipSharedService.angularDataService;
         this.operationToCommonCritService = operationToCommonCritService;
         this.domain = operationtocommonrelationdomain;
-        this.operationToCommonCritListGridConfig = this.getOperationToCommonCritGridConfig();
     }
 
     ngOnInit(): void {
@@ -79,7 +78,6 @@ export class OperationToCommonCrit extends BaseComponentController implements On
 
         this.gridcanupdate = !this.screenIsViewOnly;
         this.relationDataEdited = false;
-        this.loadOpToCritList();
         this.subscribeToEventQueueService(this.domain, "OPERATION_RECORD_CHANGED", (event) => {
             this.loadOpToCritList();
         });
@@ -102,6 +100,8 @@ export class OperationToCommonCrit extends BaseComponentController implements On
             this.domain.setCurrentOperationToCommonCritGridData.bind(this.domain),
             this.domain.setCurrentOperationToCommonCritRecordIndex.bind(this.domain)
         );
+        this.operationToCommonCritListGridConfig = this.getOperationToCommonCritGridConfig();
+        this.loadOpToCritList();
     }
 
     getActiveInactiveCriterias() {
@@ -133,6 +133,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
                         this.domain.operationToCriteriaCurrentRecord = this.domain.operationToCommonCritListGridData[0];
                         this.changeSelectedRow();
                     }
+                    this.operationToCommonCritGridDataSource.refreshMapSource();
                 }
             });
         }

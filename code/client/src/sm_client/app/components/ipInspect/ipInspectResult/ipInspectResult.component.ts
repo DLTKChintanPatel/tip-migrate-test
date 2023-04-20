@@ -2563,10 +2563,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.ncNumber = ncNumber;
         this.processMode = processMode;
         this.ncsn = ncsn;
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let selectedSerialNumber = selectedRows.map(row => row.serialNum);
         //If we are looping back from NC Create, exculde NCs already used.
         let unUsed = this.failedCriteria.filter( row =>{
-            return row.consumed === false;
+            return row.consumed === false && selectedSerialNumber.indexOf(row.serialNumber) != -1;
         } );
+      
         this.criteriaSelectGridData = unUsed;
         if ( this.traceableRecord && this.criteriaSelectGridData && this.criteriaSelectGridData.length > 1 ) {
             showModal(this.ipCriteriaSelectModal.nativeElement);
@@ -4037,7 +4041,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     getSelectedMrbSerials () {
         let serials = [];
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
         if (dataGrid) {
             let selectedSerials = dataGrid.getSelectedRowsData();
             for (let serial of selectedSerials) {

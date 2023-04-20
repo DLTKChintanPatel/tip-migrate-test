@@ -2,11 +2,15 @@
 <div id="reporting" class=" white-bk">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-            <button class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewSecurityGroup()" [disabled]="!domain.currentSelectedLoginIdRecord.loginid"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" [disabled]="domain.isScreenReadOnly" (click)="deleteSecurityGroup()" [disabled]="!domain.currentSelectedLoginIdRecord.loginid"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="openAuditTrails()" [disabled]="!domain.currentSelectedLoginIdRecord.loginid" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{
+            <button class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewSecurityGroup()"
+                [disabled]="!canAddDeleteSecurityGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" [disabled]="domain.isScreenReadOnly" (click)="deleteSecurityGroup()" 
+                [disabled]="!canAddDeleteSecurityGroup()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="openAuditTrails()" 
+                [disabled]="!domain.currentSelectedLoginIdRecord.loginid" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{
                 vari[0].AUDIT_TRAIL }}</button>
-            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}" (click)="openAllBusinessUnits()" [disabled]="!domain.currentSelectedLoginIdRecord.loginid">{{
+            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}" (click)="openAllBusinessUnits()" 
+                [disabled]="!domain.currentSelectedLoginIdRecord.loginid">{{
                 vari[0].ALL_BUSINESS_UNITS }}</button>
         </div>
     </div>
