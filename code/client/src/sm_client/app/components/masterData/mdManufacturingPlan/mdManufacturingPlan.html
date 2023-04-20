@@ -99,7 +99,7 @@
                 <div class="col-md-6">
                     <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label><span class="required">*</span>
                     <input type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.mrpRouteRev" capitalize="true"
-                        [disabled]="domain.isScreenReadOnly || !domain.newRecord"
+                        [disabled]="disableMfgPlanHeaderSelectedFields()"
                         (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:1')" >
                 </div>
             </div>
@@ -125,7 +125,7 @@
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" attr.title="{{vari[0].ALTERNATE}}">{{vari[0].ALTERNATE}}</label>
-            <input type="text" maxlength = "60" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.alternate" [disabled]="domain.isScreenReadOnly || !domain.newRecord"
+            <input type="text" maxlength = "60" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.alternate" [disabled]="disableMfgPlanHeaderSelectedFields()"
             (focus)="helpModalListener(vari[0].ALTERNATE, 'Alternate_Routing', '82cce06e9ebc6a30075a0df9f307b817002c3de5c81dc36aa1f9c21ae34647dc:5')" >
         </div>
         <div class="col-md-3">
