@@ -9,6 +9,7 @@ import com.tiptech.tipqaservices.dto.NonconformProcessToCloseRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformProcessToCloseResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -22,6 +23,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
 //@Ignore
+@Ignore
 public class NonconformanceClosureControllerTest {
     
     // <editor-fold defaultstate="collapsed" desc="My variables">

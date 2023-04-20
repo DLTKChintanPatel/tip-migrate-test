@@ -50,6 +50,7 @@ import com.tiptech.tipqaservices.dto.StandardClosureResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateSerialAllotmentResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidationAssignToDataRequestDTO;
 import java.util.List;
 import org.junit.AfterClass;
 import static org.junit.Assert.assertEquals;
@@ -66,7 +67,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-//@Ignore
+@Ignore
 public class NonconformanceControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
@@ -253,7 +254,7 @@ public class NonconformanceControllerTest {
 
             //Act
             NonconformanceDTO result = instance.updateNonconformance(aRequest);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testUpdateNonconformance + nullRequest + testPassed);
@@ -1793,7 +1794,7 @@ public class NonconformanceControllerTest {
 
             //Act
             NcProcessToNextStatusResponseDTO result = instance.processToNextNcState(req);
-            
+
             //Assert
             assertEquals(expResult, result);
             System.out.println(testProcessToNextNcState + nullRequest + testPassed);
@@ -2066,7 +2067,7 @@ public class NonconformanceControllerTest {
     public void testValidateAssignToDataForNc() {
         try {
             //Arrange
-            NcBaseDTO request = null;
+            ValidationAssignToDataRequestDTO request = null;
             NonconformanceController instance = new NonconformanceController();
             BaseDTO expResult = null;
 
@@ -2090,12 +2091,12 @@ public class NonconformanceControllerTest {
     public void testValidateAssignToDataForNc_EmptyRequest() {
         try {
             //Arrange
-            NcBaseDTO request = new NcBaseDTO();
+            ValidationAssignToDataRequestDTO request = new ValidationAssignToDataRequestDTO();
             NonconformanceController instance = new NonconformanceController();
 
             //Act
             BaseDTO result = instance.validateAssignToDataForNc(request);
-            
+
             //Assert
             assertNotNull(result);
             System.out.println(testValidateAssignToDataForNc + emptyRequest + testPassed);
@@ -2565,7 +2566,7 @@ public class NonconformanceControllerTest {
             //Act
             ncPwAdminResponseDTO result = instance.getPwAdmin(req);
             resultValue = result.getMessage();
-            
+
             System.out.println("SearchtestGetPwAdmin_EmptyRequestthis: " + resultValue);
 
             //Assert

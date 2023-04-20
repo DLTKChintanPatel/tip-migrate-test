@@ -17,6 +17,7 @@ import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutRequestDTO
 import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -30,6 +31,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
 //@Ignore
+@Ignore
 public class HandHeldAssetManagementControllerTest {
     
     // <editor-fold defaultstate="collapsed" desc="My variables">

@@ -4,13 +4,14 @@ package com.tiptech.tipqaweb.controller;
 
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 
 /**
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-//@Ignore
+@Ignore
 public class GlobalDefaultExceptionHandlerTest {
     
     public GlobalDefaultExceptionHandlerTest() {

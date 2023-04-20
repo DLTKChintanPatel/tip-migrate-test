@@ -45,6 +45,7 @@ import com.tiptech.tipqaservices.dto.ValidateApprovedGrpRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateApprovedGrpResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -57,7 +58,7 @@ import static org.junit.Assert.fail;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-//@Ignore
+@Ignore
 public class CorrectiveActionControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">

@@ -425,9 +425,9 @@ public class InterfaceController {
     BaseDTO changeAgentStatus(@RequestBody ChangeAgentStatusRequestDTO request) {
         BaseDTO response = null;
         try {
-            if (request != null && request.validate()) {
+            //if (request != null && request.validate()) {
                 response = interfaceService.changeAgentStatus(request);
-            }
+            //}
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

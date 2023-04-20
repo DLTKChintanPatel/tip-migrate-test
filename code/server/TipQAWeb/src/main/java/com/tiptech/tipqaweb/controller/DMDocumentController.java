@@ -821,7 +821,7 @@ public class DMDocumentController {
         String[] menuAccessMapValues = {"DMtsEvaluation659", "DMfrmDmProcess646"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                isDeleted = dmDocumentDAO.deleteDmChildDocument(request.getDmsn(), request.getChildDmsn());
+                isDeleted = dmDocumentDAO.deleteDmChildDocument(request);
                 if (isDeleted) {
                     response.setSuccess(isDeleted);
                     response.setMessage("RECORD_DELETED");

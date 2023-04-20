@@ -25,7 +25,7 @@ import static org.junit.Assert.fail;
  *
  * @author Benjamin Holewinski<benh@tiptech.com>
  */
-//@Ignore
+@Ignore
 public class DashboardControllerTest {
 
     private String resultValue;

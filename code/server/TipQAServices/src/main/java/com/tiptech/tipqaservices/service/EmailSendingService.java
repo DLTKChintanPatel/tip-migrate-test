@@ -116,7 +116,7 @@ public class EmailSendingService implements Callable<Boolean> {
             return sendIntefaceReportMail(
                     this.emailSession, this.emailInfoDto.getBytearray(), 
                     this.emailInfoDto.getTitle(), this.emailInfoDto.getToEmail(),
-                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getToday(), this.emailInfoDto.getEmailOptions(),
+                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getEmailOptions(),
                     this.emailInfoDto.getBody(), this.emailInfoDto.getSubject(), this.emailInfoDto.getFromEmail()
             );
         }
@@ -125,7 +125,7 @@ public class EmailSendingService implements Callable<Boolean> {
             return sendServerLogEmail(
                     this.emailSession, this.emailInfoDto.getBytearray(),
                     this.emailInfoDto.getTitle(), this.emailInfoDto.getToEmail(),
-                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getToday(), this.emailInfoDto.getEmailOptions(),
+                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getEmailOptions(),
                     this.emailInfoDto.getBody(), this.emailInfoDto.getSubject(), this.emailInfoDto.getFromEmail(),
                     this.emailInfoDto.getUserName()
             );
@@ -135,7 +135,7 @@ public class EmailSendingService implements Callable<Boolean> {
             return this.sendServerLogEmail(
                     this.emailSession, this.emailInfoDto.getBytearray(),
                     this.emailInfoDto.getTitle(), this.emailInfoDto.getToEmail(),
-                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getToday(), this.emailInfoDto.getEmailOptions(),
+                    this.emailInfoDto.getCcEmail(), this.emailInfoDto.getEmailOptions(),
                     this.emailInfoDto.getBody(), this.emailInfoDto.getSubject(), this.emailInfoDto.getFromEmail(),
                     this.emailInfoDto.getUserName()
             );
@@ -167,7 +167,7 @@ public class EmailSendingService implements Callable<Boolean> {
         
         try {
             sendEmail(emailSession, emailMsg.getFromEmail(), emailOptions.smtpUserName,
-                    toList, ccList, emailMsg.getSubject(), emailMsg.getContent(), today, isHtmlContent);
+                    toList, ccList, emailMsg.getSubject(), emailMsg.getContent(), isHtmlContent);
             emailMsg.setSentDate(today);
             emailMsg.setBothMessageText(successMessage);
             response = true;
@@ -248,10 +248,10 @@ public class EmailSendingService implements Callable<Boolean> {
     }
     
     public void sendEmail(javax.mail.Session emailSession, String fromEmail, String userName, String toEmail, String ccEmail, String subject, String body,
-                          Date sentDate, boolean isHtmlContent) throws Exception {
+                          boolean isHtmlContent) throws Exception {
         try {
 
-            MimeMessage msg = createBasicMimeMessageWithoutContentAndRecipient(emailSession, fromEmail, userName, sentDate, subject);
+            MimeMessage msg = createBasicMimeMessageWithoutContentAndRecipient(emailSession, fromEmail, userName, subject);
             
             if(isHtmlContent) {
                 msg.setContent(
@@ -279,23 +279,23 @@ public class EmailSendingService implements Callable<Boolean> {
     }
 
     public boolean sendIntefaceReportMail(javax.mail.Session emailSession, byte[] bytearray, String title,
-                                          String emailRecipients, String ccRecipients, Date currentDate,
+                                          String emailRecipients, String ccRecipients,
                                           TEmailOptions emailOptions, String bodyText, String subject,
                                           String fromEmail) throws Exception {
-        return sendEmailWithAttachment(emailSession, bytearray, title, emailRecipients, ccRecipients, currentDate,
+        return sendEmailWithAttachment(emailSession, bytearray, title, emailRecipients, ccRecipients,
                 emailOptions, bodyText, subject, fromEmail, fromEmail, false);
     }
 
     public boolean sendServerLogEmail(javax.mail.Session emailSession, byte[] bytearray, String title,
-                                          String emailRecipients, String ccRecipients, Date currentDate,
+                                          String emailRecipients, String ccRecipients,
                                           TEmailOptions emailOptions, String bodyText, String subject,
                                           String fromEmail, String userName) throws Exception {
-        return sendEmailWithAttachment(emailSession, bytearray, title, emailRecipients, ccRecipients, currentDate,
+        return sendEmailWithAttachment(emailSession, bytearray, title, emailRecipients, ccRecipients,
                 emailOptions, bodyText, subject, fromEmail, userName, true);
     }
 
     public boolean sendEmailWithAttachment(javax.mail.Session emailSession, byte[] bytearray, String title,
-                                           String emailRecipients, String ccRecipients, Date currentDate,
+                                           String emailRecipients, String ccRecipients,
                                            TEmailOptions emailOptions, String bodyText, String subject,
                                            String fromEmail, String userName, boolean isHtmlContent) throws Exception {
 
@@ -307,7 +307,7 @@ public class EmailSendingService implements Callable<Boolean> {
                     emailSession,
                     fromEmail,
                     userName,
-                    currentDate, subject
+                    subject
             );
             
             msg.setContent(multipart);
@@ -353,13 +353,13 @@ public class EmailSendingService implements Callable<Boolean> {
         return multipart;
     }
     
-    public MimeMessage createBasicMimeMessageWithoutContentAndRecipient(javax.mail.Session emailSession, String fromEmail, String username, Date today, String subject) throws Exception {
+    public MimeMessage createBasicMimeMessageWithoutContentAndRecipient(javax.mail.Session emailSession, String fromEmail, String username, String subject) throws Exception {
         MimeMessage msg = new MimeMessage(emailSession);
         msg.addHeader("format", "flowed");
         fromEmail = notificationService.getUpdatedFromEmail(fromEmail);
         msg.setFrom(isNullorEmpty(username) ? new InternetAddress(fromEmail) : new InternetAddress(fromEmail, username));
         msg.setSubject(subject, "UTF-8");
-        msg.setSentDate(today);
+        //msg.setSentDate(today);
         return msg;
     }
 }

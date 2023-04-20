@@ -2,6 +2,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
+import com.tiptech.tipqadatamodel.domain.TcmTransaction;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +17,7 @@ import java.util.List;
 @Repository(value = "TCMInventoryStatusDAO")
 @Transactional
 public class TCMInventoryStatusDAO extends BaseDAO {
-    
+
     @Autowired
     private SessionFactory factory;
 
@@ -52,7 +54,7 @@ public class TCMInventoryStatusDAO extends BaseDAO {
         getSession().update(e);
         return e;
     }
-    
+
     public List<TCMInventoryStatus> getInventoryStatusByStatusType(String statusType, List<String> businessUnitList) {
         List<QueryCondition> conditions = new ArrayList<>();
         if(statusType != null && !statusType.isEmpty()) {
@@ -62,7 +64,7 @@ public class TCMInventoryStatusDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(TCMInventoryStatus.class, conditions);
     }
-    
+
     public List<TCMInventoryStatus> getDefaultNewInventoryStatus(List<String> businessUnitList, String status) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "defaultForNew", "T"));

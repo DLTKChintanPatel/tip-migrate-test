@@ -1881,16 +1881,20 @@ public class DMDocumentDAO extends BaseDAO {
         return response;
     }
 
-    public Boolean deleteDmChildDocument(long dmsn,long chilDmsn) {
+    public Boolean deleteDmChildDocument(DmChildDocs request) throws Exception {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_CHILD_DOCS \n"
                 + "WHERE CHILD_DMSN = :CHILD_DMSN AND DMSN =:DMSN ");
         NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("CHILD_DMSN", chilDmsn);
-         query.setParameter("DMSN", dmsn);
+        query.setParameter("CHILD_DMSN", request.getChildDmsn());
+         query.setParameter("DMSN", request.getDmsn());
         query.executeUpdate();
+        //save the deletion to history
+        DmChildDocsHist childDocHist = new DmChildDocsHist();
+        org.apache.commons.beanutils.BeanUtils.copyProperties(childDocHist, request);
+        session.save(childDocHist);
         return true;
     }
 
