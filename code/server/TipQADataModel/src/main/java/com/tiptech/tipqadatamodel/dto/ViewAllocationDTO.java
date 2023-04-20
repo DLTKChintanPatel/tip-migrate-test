@@ -65,6 +65,8 @@ public class ViewAllocationDTO {
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date roomTemperatureExpirationDate;
     private String parentInventoryItemNumber;
+    private Long commentMtsn;
+    private Long attachmentGrp;
 
     //RI_PO_LINE_ITEM
     private String supplier;
@@ -177,5 +179,8 @@ public class ViewAllocationDTO {
         i++;
         this.inventoryItemNumber = (String)element[i++];
         this.parentInventoryItemNumber = (String)element[i++];
+        this.attachmentGrp = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.commentMtsn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
     }
 }

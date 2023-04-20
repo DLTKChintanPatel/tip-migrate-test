@@ -1556,8 +1556,10 @@ public class DMDocumentService {
                         dbChild.setDmsn(req.getDmsn());
                         dbChild.setChildDocRev(doc.getDocRev());
                         PropertyHelper.copyProperties(dmChildDoc, dbChild, exclude);
+                        dbChild.setReasonModified("I");
                     } else {
                         PropertyHelper.copyProperties(dmChildDoc, dbChild);
+                        dbChild.setReasonModified("U");
                     }
 
                     if(parentDmType.getEnableLinkedPc().equals("T")) {
