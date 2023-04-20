@@ -1097,18 +1097,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         } );
     }
 
-    // validateChEvaluationData (): Promise<any> {
-    //     return new Promise<any>((resolve, reject) => {
-    //         this.origIdx = this.currentNumber;
-    //         let promise1 = this.preloadAllMemos();
-    //         promise1.then( () => {
-    //             this.validateChEvaluationRequired( 0, resolve, reject );
-    //             this.validateComplaintCode(0, resolve, reject);
-    //         }, () => {
-    //             reject( "chEvaluation not valid" );
-    //         } );
-    //     });
-    // }
     validateChEvaluationData(): Promise<any> {
         return new Promise<any>((resolve, reject) => {
             this.origIdx = this.currentNumber;
