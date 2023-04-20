@@ -123,6 +123,11 @@ import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 /**
  *
  * @author Anand
@@ -161,11 +166,15 @@ public class DMDocumentController {
 
     @Autowired
     private PushNotificationService pushNotificationService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @LoggableList
     @RequestMapping(value = "/dv/dmDocumentList", method = RequestMethod.PUT)
     public @ResponseBody
     DmDocumentListResultDTO getDmDocumentList(@RequestBody DMDocumentQueryRequestDTO req) {
+        //No key available Module DM Viewer
         DmDocumentListResultDTO response = null;
         List<DmDocumentResultDTO> resultList = null;
         try {
@@ -185,6 +194,7 @@ public class DMDocumentController {
     @RequestMapping(value = "/getDmViewerBusinessUnitObjList", method = RequestMethod.PUT)
     public @ResponseBody
     DMViewerBUResponseDTO getDmViewerBusinessUnitObjList(@RequestBody DMDocumentQueryRequestDTO req) {
+        //No key available Module DM Viewer
         DMViewerBUResponseDTO response = null;
         try{
             response = dmDocumentService.getDmViewerBusinessUnitObjList(req);
@@ -202,9 +212,15 @@ public class DMDocumentController {
     public @ResponseBody
     dmPwAdminResponseDTO getDmadmin(@RequestBody pwAdminRequestDTO request) {
         dmPwAdminResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGMotd326", "DMfrmDmProcess646", "SRfrmSupplier3"};
         try {
-            if (request.validate()) {
-                response = dmDocumentService.getPwadmin(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = dmDocumentService.getPwadmin(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new dmPwAdminResponseDTO();
@@ -219,9 +235,15 @@ public class DMDocumentController {
     public @ResponseBody
     DMTypeResponseDTO getDmType(@RequestBody DmTypeRequestDTO request) {
         DMTypeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDMSessionVars646", "SRfrmSupplier3"};
         try {
-            if (request.validate()) {
-                response = dmDocumentService.getDmType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = dmDocumentService.getDmType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DMTypeResponseDTO();
@@ -235,9 +257,15 @@ public class DMDocumentController {
     public @ResponseBody
     DMTypeListResponseDTO getDmTypeList(@RequestBody DmTypeListRequestDTO request) {
         DMTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmVoid657", "SRfrmSupplier3"};
         try {
-            if (request.validate()) {
-                response = dmDocumentService.getDmTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = dmDocumentService.getDmTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DMTypeListResponseDTO();
@@ -250,9 +278,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/getDocumentFamilyView", method = RequestMethod.PUT)
     public DocumentFamilyViewResponseDTO getTraceableIndenturedView(@RequestBody DocumentFamilyViewRequestDTO req) throws Exception {
         DocumentFamilyViewResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsEvaluation659", "DMfrmDmProcess646"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.getDocumentFamilyView(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.getDocumentFamilyView(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -266,9 +300,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/getDocumentFamilyViewAll", method = RequestMethod.PUT)
     public DocumentFamilyViewResponseDTO getTraceableIndenturedViewAll(@RequestBody DocumentFamilyViewRequestDTO req) throws Exception {
         DocumentFamilyViewResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.getDocumentFamilyViewAll(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.getDocumentFamilyViewAll(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -283,6 +323,7 @@ public class DMDocumentController {
     public @ResponseBody
     ApplyDMTemplateResponseDTO applyDMTemplate(@RequestBody ApplyDMTemplateRequestDTO req) {
         ApplyDMTemplateResponseDTO response = null;
+        //this end-point is being called from find-form component tip-attachment-bar-dm-insert
         try {
             if(req != null && req.validate()) {
                 response = dmDocumentService.applyDMTemplate(req);
@@ -302,8 +343,14 @@ public class DMDocumentController {
     public DmTypeResponseDTO saveOrUpdateDmType(@RequestBody DmTypePageHeaderRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
         DmTypeResponseDTO dmType = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
-            dmType = dmDocumentService.saveOrUpdateDmType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                dmType = dmDocumentService.saveOrUpdateDmType(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ResultDTO();
@@ -316,6 +363,7 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/getDmVoidDocumentList", method = RequestMethod.PUT)
     public GEscalationResponseDTO getDmVoidDocumentList(@RequestBody GEscalationDocumentQueryRequestDTO req) throws Exception {
         GEscalationResponseDTO response = null;
+        //This end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = dmDocumentService.getDmVoidDocumentList(req);
@@ -332,9 +380,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/fetchDmVoidDocumentList", method = RequestMethod.PUT)
     public GEscalationResponseDTO fetchDmVoidDocumentList(@RequestBody GEscalationDocumentQueryRequestDTO req) throws Exception {
         GEscalationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmVoid657"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.fetchDmVoidDocumentList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.fetchDmVoidDocumentList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -348,9 +402,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/voidDocument", method = RequestMethod.PUT)
     public BaseDTO voidDocument(@RequestBody DMVoidDocumentRequestDTO req) throws Exception, Throwable {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmVoid657", "GTfrmGtMaintBase231"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.voidDocument(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.voidDocument(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -364,6 +424,7 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/getDmNumberVoidDocumentList", method = RequestMethod.PUT)
     public GEscalationResponseDTO getDmNumberVoidDocumentList(@RequestBody GEscalationDocumentQueryRequestDTO req) throws Exception {
         GEscalationResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = dmDocumentService.getDmNumberVoidDocumentList(req);
@@ -380,9 +441,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/getDmTypeDocumentList", method = RequestMethod.PUT)
     public DMTypeRespListResponseDTO getDmTypeDocumentList(@RequestBody DmTypeListRequestDTO req) throws Exception {
         DMTypeRespListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.getDMTypesToCreate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.getDMTypesToCreate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -396,6 +463,7 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/updateDmVoidDocument", method = RequestMethod.PUT)
     public ResultDTO updateDmVoidDocument(@RequestBody GEscalationDocumentQueryRequestDTO req) throws Exception, Throwable {
         ResultDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = dmDocumentService.updateVoidDocument(req);
@@ -412,10 +480,15 @@ public class DMDocumentController {
     @RequestMapping(value = "dm/deleteDmType", method = RequestMethod.PUT)
     public ResultDTO deleteDmType(@RequestBody DmTypeDeleteRequestDTO req) {
         ResultDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
-
-            if (req != null && req.validate()) {
-                response = dmDocumentService.deleteDmType(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.deleteDmType(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -429,8 +502,14 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/saveOrUpdateDmTypeToApprovals", method = RequestMethod.PUT)
     public ResultDTO saveOrUpdateDmTypeToApprovals(@RequestBody DmTypeToAprovalsRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
-            response = dmDocumentService.saveOrUpdateDmTypeToApprovals(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = dmDocumentService.saveOrUpdateDmTypeToApprovals(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ResultDTO();
@@ -444,15 +523,20 @@ public class DMDocumentController {
     public ResultDTO deleteDmTypeToApprovals(@RequestBody DmTypeToAprovals req) {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
-
-            if (req != null) {
-                isDeleted = dmTypeDAO.deleteDmTypeToApprovals(req.getApprovalGroup(), req.getBusinessUnit());
-                if (isDeleted) {
-                    response.setSuccess(isDeleted);
-                    response.setMessage("RECORD_DELETED");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    isDeleted = dmTypeDAO.deleteDmTypeToApprovals(req.getApprovalGroup(), req.getBusinessUnit());
+                    if (isDeleted) {
+                        response.setSuccess(isDeleted);
+                        response.setMessage("RECORD_DELETED");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -467,12 +551,18 @@ public class DMDocumentController {
     public DmTypeToAprovalsResponseDTO getDmTypeToAprovalsList(@RequestBody DmTypeRequestDTO req) throws Exception {
         DmTypeToAprovalsResponseDTO response = new DmTypeToAprovalsResponseDTO();
         List<DmTypeToAprovals> getDmTypeAprovals = new ArrayList<>();
-
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
-            if (req != null) {
-                getDmTypeAprovals = dmTypeDAO.getDmTypeAprovals(req.getBusinessUnit(), req.getDmType());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    getDmTypeAprovals = dmTypeDAO.getDmTypeAprovals(req.getBusinessUnit(), req.getDmType());
+                    response.setDmTypeToAprovalsList(getDmTypeAprovals);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-            response.setDmTypeToAprovalsList(getDmTypeAprovals);
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmTypeToAprovalsResponseDTO();
@@ -484,8 +574,14 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/saveOrUpdateDmTypeToCatRel", method = RequestMethod.PUT)
     public ResultDTO saveOrUpdateDmTypeToCatRel(@RequestBody DmTypeToCatRelRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
-            response = dmDocumentService.saveOrUpdateDmTypeToCatRel(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = dmDocumentService.saveOrUpdateDmTypeToCatRel(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ResultDTO();
@@ -499,15 +595,20 @@ public class DMDocumentController {
     public ResultDTO deleteDmTypeToCatRel(@RequestBody DmTypeToCatRel req) {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
-
-            if (req != null) {
-                isDeleted = dmTypeDAO.deleteDmTypeToCatRel(req.getDmCategory(), req.getBusinessUnit());
-                if (isDeleted) {
-                    response.setSuccess(isDeleted);
-                    response.setMessage("RECORD_DELETED");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    isDeleted = dmTypeDAO.deleteDmTypeToCatRel(req.getDmCategory(), req.getBusinessUnit());
+                    if (isDeleted) {
+                        response.setSuccess(isDeleted);
+                        response.setMessage("RECORD_DELETED");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -522,9 +623,15 @@ public class DMDocumentController {
     public List<DmTypeToCategoryRelRequestDTO> getDmTypeToCatRelList(@RequestBody DmTypeRequestDTO req) throws Exception {
         DmTypeToCatRelResponseDTO response = new DmTypeToCatRelResponseDTO();
         List<DmTypeToCategoryRelRequestDTO> dmTypeToCatRel = new ArrayList<>();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
-            if (req != null) {
-                dmTypeToCatRel = dmTypeDAO.getDmTypeToCatRelList(req.getBusinessUnit(), req.getDmType());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    dmTypeToCatRel = dmTypeDAO.getDmTypeToCatRelList(req.getBusinessUnit(), req.getDmType());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
            
         } catch (Exception e) { 
@@ -541,17 +648,23 @@ public class DMDocumentController {
         List<DmTypeHist> dmTypeHistList = new ArrayList<>();
         List<DmTypeExtHist> dmTypeExtHistList = new ArrayList<>();
         Long dmTypePk = 0L;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
-            if (req != null) {
-                dmTypeHistList = dmTypeDAO.getDmTypeHistoryList(req.getBusinessUnit(), req.getDmType());
-                if (!dmTypeHistList.isEmpty()) {
-                    dmTypePk = dmTypeHistList.get(0).getDmTypePk();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    dmTypeHistList = dmTypeDAO.getDmTypeHistoryList(req.getBusinessUnit(), req.getDmType());
+                    if (!dmTypeHistList.isEmpty()) {
+                        dmTypePk = dmTypeHistList.get(0).getDmTypePk();
+                    }
+                    dmTypeExtHistList = dmTypeDAO.getDmTypeExtHistoryList(req.getBusinessUnit(), dmTypePk);
                 }
-                dmTypeExtHistList = dmTypeDAO.getDmTypeExtHistoryList(req.getBusinessUnit(), dmTypePk);
-            }
 //            if(!req.isGetDmTypeFromHist()){
-            response.setDmTypeHistList(dmTypeHistList);
-            response.setDmTypeExtHistList(dmTypeExtHistList);
+                response.setDmTypeHistList(dmTypeHistList);
+                response.setDmTypeExtHistList(dmTypeExtHistList);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
 //            }else{
 //                DmType dmType = new DmType();
 //                PropertyHelper.copyProperties(dmTypeHistList.get(0), dmType);
@@ -575,6 +688,7 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/saveOrUpdateDmDocumentToKeyword", method = RequestMethod.PUT)
     public ResultDTO saveOrUpdateDmDocumentToKeyword(@RequestBody DmDocumentToKeywordRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
+        //this end-point is not in use
         try {
              if (request != null) {
             //response = dmDocumentService.saveOrUpdateDmDocumentToKeyword(request);
@@ -592,6 +706,7 @@ public class DMDocumentController {
     public ResultDTO deleteDmDocumentToKeyword(@RequestBody DmDocumentToKeyword request) throws Throwable {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
+        //this end-point is not being called from front-end
         try {
             isDeleted = dmDocumentDAO.deleteDmDocumentToKeyword(request.getKeyword(),request.getDmsn());
             if (isDeleted) {
@@ -611,8 +726,14 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/uploadDmDocument", method = RequestMethod.POST, consumes = {"multipart/form-data"})
     public DmCreateAttachmentWithoutContentDTO uploadDmDocument(@RequestParam(name = "file", required = false) MultipartFile file, @RequestParam(name = "documentStoredAs", required = false) String documentStoredAs, @RequestParam(name = "businessUnit", required = false) String businessUnit) {
         DmCreateAttachmentWithoutContentDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646", "DMtsEvaluation659", "DMfrmDmType651", "SRfrmSupplier3"};
         try {
-            response = dmDocumentService.uploadDmCreateAttachment(file, documentStoredAs, businessUnit);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = dmDocumentService.uploadDmCreateAttachment(file, documentStoredAs, businessUnit);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmCreateAttachmentWithoutContentDTO();
@@ -625,9 +746,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/saveOrUpdateDmDocument", method = RequestMethod.PUT)
     public DmDcoumentManagementResponseDTO saveOrUpdateDmDocument(@RequestBody DmDocumentManagementRequestDTO request) throws Throwable {
         DmDcoumentManagementResponseDTO dmDocument = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651", "DMfrmDmProcess646", "DMtsApprovals659", "DMtsEvaluation659", "DMtsRelease659"};
         try {
-            if (request != null) {
-                dmDocument = dmDocumentService.saveOrUpdateDmDocument(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    dmDocument = dmDocumentService.saveOrUpdateDmDocument(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -641,9 +768,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/checkInCheckOutDmDocument", method = RequestMethod.PUT)
     public DmDcoumentManagementResponseDTO checkInCheckOutDmDocument(@RequestBody DmDocumentCheckInOutRequestDTO request) throws Throwable {
         DmDcoumentManagementResponseDTO dmDocument = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsEvaluation659", "DMfrmDmProcess646"};
         try {
-            if (request != null) {
-                dmDocument = dmDocumentService.checkInCheckOutDmDocument(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    dmDocument = dmDocumentService.checkInCheckOutDmDocument(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -657,10 +790,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/saveOrUpdateDmChildDocument", method = RequestMethod.PUT)
     public DmChildListResponseDTO saveOrUpdateDmChildDocument(@RequestBody DmChildDocsRequestDTO req) throws Throwable {
         DmChildListResponseDTO response = null;
-
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsEvaluation659", "DMfrmDmProcess646"};
         try {
-            if (req != null) {
-                response = dmDocumentService.saveOrUpdateDmChildDocument(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = dmDocumentService.saveOrUpdateDmChildDocument(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -679,12 +817,18 @@ public class DMDocumentController {
     public ResultDTO deleteDmChildDocument(@RequestBody DmChildDocs request) throws Throwable {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsEvaluation659", "DMfrmDmProcess646"};
         try {
-            isDeleted = dmDocumentDAO.deleteDmChildDocument(request.getDmsn(),request.getChildDmsn());
-            if (isDeleted) {
-                response.setSuccess(isDeleted);
-                response.setMessage("RECORD_DELETED");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                isDeleted = dmDocumentDAO.deleteDmChildDocument(request.getDmsn(), request.getChildDmsn());
+                if (isDeleted) {
+                    response.setSuccess(isDeleted);
+                    response.setMessage("RECORD_DELETED");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -699,6 +843,7 @@ public class DMDocumentController {
     public List<DmChildDocsResponseDTO> getDmChildDocumentList(@RequestBody DmChildDocs req) throws Exception {
         ResultDTO response = new ResultDTO();
         List<DmChildDocsResponseDTO> dmChildDocs = new ArrayList<>();
+        //this end-point is not being called from front-end
         try {
             if (req != null) {
                 dmChildDocs = dmDocumentDAO.getDmChildDocsList(req.getDmsn(),req.getBusinessUnit());
@@ -715,6 +860,7 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/getDmNotifications", method = RequestMethod.PUT)
     public DmNotificationsListResponseDTO getDmNotifications(@RequestBody DmNotificationsRequestDTO req) {
          DmNotificationsListResponseDTO response = null;
+         //this end-point is not being called from front-end
         try {
            if (req != null) {
             response = dmDocumentService.getDmNotifications(req);
@@ -731,10 +877,16 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/saveOrUpdateDmNotifications", method = RequestMethod.PUT)
     public DmNotificationsResponseDTO saveOrUpdateDmNotifications(@RequestBody DmNotificationsRequestDTO request) throws Throwable {
         DmNotificationsResponseDTO response = new DmNotificationsResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsRelease659", "DMfrmDmType651", "DMfrmDmProcess646"};
         try {
-             if (request != null) {
-            response = dmDocumentService.saveOrUpdateDmNotifications(request);
-             }
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    response = dmDocumentService.saveOrUpdateDmNotifications(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmNotificationsResponseDTO();
@@ -748,6 +900,7 @@ public class DMDocumentController {
     public ResultDTO deleteDmNotications(@RequestBody DmNotifications request) throws Throwable {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
+        //this end-point is not being called from front-end
         try {
             isDeleted = dmNotificationsDAO.deleteDmNotifications(request.getDmsn(),request.getApprovalGroup(),request.getBusinessUnit());
             if (isDeleted) {
@@ -769,6 +922,7 @@ public class DMDocumentController {
          @RequestMapping(value = "/dm/getDmAppr", method = RequestMethod.PUT)
     public DmApprResponseListDTO getDmAppr(@RequestBody DmApprRequestDTO req) {
          DmApprResponseListDTO response = null;
+         //this end-point is not being called from front-end
         try {
            if (req != null) {
             response = dmDocumentService.getDmAppr(req);
@@ -785,8 +939,14 @@ public class DMDocumentController {
      @RequestMapping(value = "/dm/saveOrUpdateDmAppr", method = RequestMethod.PUT)
     public DmDocumentNextStatusResponseDTO saveOrUpdateDmAppr(@RequestBody DmApprRequestDTO request) throws Throwable {
         DmDocumentNextStatusResponseDTO response = new DmDocumentNextStatusResponseDTO();
+         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+         String[] menuAccessMapValues = {"DMtsApprovals659", "DMfrmDmType651", "DMfrmDmProcess646"};
         try {
-            response = dmDocumentService.saveOrUpdateDmAppr(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = dmDocumentService.saveOrUpdateDmAppr(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmDocumentNextStatusResponseDTO();
@@ -800,6 +960,7 @@ public class DMDocumentController {
     public ResultDTO deleteDmAppr(@RequestBody DmAppr request) throws Throwable {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
+        //this end-point is not being called from front-end
         try {
             isDeleted = dmApprDAO.deleteDmAppr(request.getDmsn(),request.getPresp(),request.getBusinessUnit());
             if (isDeleted) {
@@ -820,6 +981,7 @@ public class DMDocumentController {
     public List<DmChildDocsResponseDTO> getDmChildHistDocumentList(@RequestBody DmChildDocs req) throws Exception {
         ResultDTO response = new ResultDTO();
         List<DmChildDocsResponseDTO> dmChildDocsHist = new ArrayList<>();
+         //this end-point is not being called from front-end
         try {
             if (req != null) {
                 dmChildDocsHist = dmDocumentDAO.getDmChildDocsHistList(req.getDmsn(),req.getChildDmsn(),req.getBusinessUnit());
@@ -837,8 +999,14 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/documentLoadProcessedChildDocuments", method = RequestMethod.PUT)
     public DmLoadProcessedChildDocumentsResponseDTO documentLoadProcessedChildDocuments(@RequestBody DmLoadProcessedChildDocumentsRequestDTO req) throws Exception, Throwable {
         DmLoadProcessedChildDocumentsResponseDTO response = new DmLoadProcessedChildDocumentsResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
-            response = dmDocumentService.documentLoadProcessedChildDocuments(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = dmDocumentService.documentLoadProcessedChildDocuments(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmLoadProcessedChildDocumentsResponseDTO();
@@ -850,23 +1018,28 @@ public class DMDocumentController {
      @RequestMapping(value = "/dm/documentProcessToNextStatus", method = RequestMethod.PUT)
     public DmDocumentNextStatusResponseDTO documentProcessToNextStatus(@RequestBody DmDocumentRequestDTO req) throws Exception, Throwable {
         DmDocumentNextStatusResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646", "DMtsEvaluation659", "DMtsRelease659"};
         try {
-            if (req != null && req.validate()) {
-                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getDmsn(), "DM", userInfo.getLoginId(), req.getBusinessUnit(), false);
-                if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish("DM"+req.getDmsn()+req.getBusinessUnit(), lockRes.getLockStatus());
-                } else {
-                    response = new DmDocumentNextStatusResponseDTO();
-                    response.setMessage("UNABLE_TO_GET_LOCK");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getDmsn(), "DM", userInfo.getLoginId(), req.getBusinessUnit(), false);
+                    if (lockRes.isSuccess()) {
+                        pushNotificationService.publish("DM" + req.getDmsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                    } else {
+                        response = new DmDocumentNextStatusResponseDTO();
+                        response.setMessage("UNABLE_TO_GET_LOCK");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+
+                    response = dmDocumentService.documentProcessToNextStatus(req);
+
+                    lockRes = recordLockingService.unLockRecord(req.getDmsn(), "DM", userInfo.getLoginId(), req.getBusinessUnit());
                 }
-
-                response = dmDocumentService.documentProcessToNextStatus(req);
-
-                lockRes = recordLockingService.unLockRecord(req.getDmsn(), "DM", userInfo.getLoginId(), req.getBusinessUnit());
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmDocumentNextStatusResponseDTO();
@@ -878,9 +1051,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/reassignDmDocument", method = RequestMethod.PUT)
     public ReassignDmResponseDTO reassignDmDocument(@RequestBody ReassignDmRequestDTO req) throws Exception, Throwable {
         ReassignDmResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646", "DMfrmDmType651"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.reassignDmDocument(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.reassignDmDocument(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -894,6 +1073,7 @@ public class DMDocumentController {
     public @ResponseBody
     ReassignDmResponseDTO saveUpdateDmApprovalComments(@RequestBody DmApprovalCommentsRequestDTO req) throws Throwable {
         ReassignDmResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = dmDocumentService.saveUpdatedDmApprovalComments(req);
@@ -910,9 +1090,15 @@ public class DMDocumentController {
     public @ResponseBody
     BaseDTO sortDmApprovals(@RequestBody DmSortApprovalRequestDTO req) throws Throwable {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsApprovals659", "DMfrmDmProcess646"};
         try {
-            if (req != null && req.getDmApprList() != null) {
-                response = dmDocumentService.sortDmApprovals(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.getDmApprList() != null) {
+                    response = dmDocumentService.sortDmApprovals(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             response = new BaseDTO();
@@ -925,9 +1111,15 @@ public class DMDocumentController {
     public @ResponseBody
     DmApprovalsListResponseDTO getDmApprovalsList(@RequestBody DmApprovalsListRequestDTO req) throws Throwable {
         DmApprovalsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsApprovals659"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.getDmApprovalsList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.getDmApprovalsList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
            response = new DmApprovalsListResponseDTO();
@@ -941,13 +1133,19 @@ public class DMDocumentController {
  @RequestMapping(value = "/dm/queryDmDocList", method = RequestMethod.PUT)
     public @ResponseBody DmDocumentListResultDTO queryDmDocList(@RequestBody QueryRequestDTO req) {
         DmDocumentListResultDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646", "DMfrmDmType651"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.queryDmDocList(req);
-            } else {
-                response = new DmDocumentListResultDTO();
-                response.setMessage("Missing/Null parameters");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.queryDmDocList(req);
+                } else {
+                    response = new DmDocumentListResultDTO();
+                    response.setMessage("Missing/Null parameters");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -962,6 +1160,7 @@ public class DMDocumentController {
    @RequestMapping(value = "/dm/getDmDocumentReleasedList", method = RequestMethod.PUT)
  public DmDocumentHistoryResponseDTO getDmDocumentReleasedList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
+        //this end-point is not being called from front-end
         try {
             if (req != null) {
                 response = dmDocumentService.getDmDocumentReleasedList(req);
@@ -978,11 +1177,17 @@ public class DMDocumentController {
     public DmDocumentHistoryResponseDTO getDmDocumentActionList(@RequestBody DmDocumentManagementRequestDTO req) throws Exception, Throwable {
         DmDocumentHistoryResponseDTO response = new DmDocumentHistoryResponseDTO();
         List<DmAging> dmDocuActionList = new ArrayList<>();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
-            if (req != null) {
-                dmDocuActionList = dmDocumentDAO.getDmDocumentActionList(req.getBusinessUnit(), req.getDmsn());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    dmDocuActionList = dmDocumentDAO.getDmDocumentActionList(req.getBusinessUnit(), req.getDmsn());
+                }
+                response.setDmDocumentActionList(dmDocuActionList);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-            response.setDmDocumentActionList(dmDocuActionList);
         } catch (Exception e) { 
             logger.error(e.getMessage(), e);
             response = new DmDocumentHistoryResponseDTO();
@@ -994,9 +1199,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/getDmEscalationList", method = RequestMethod.PUT)
     public GetDmEscalationListResponseDTO getDmEscalationList(@RequestBody GetDmEscalationListRequestDTO req) throws Exception, Throwable {
         GetDmEscalationListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmEscalation657"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.getDmEscalationList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.getDmEscalationList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1009,9 +1220,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/updateDmEscalationRecord", method = RequestMethod.PUT)
     public UpdateDmEscalationResponseDTO dmEscalationUpdate(@RequestBody UpdateDmEscalationRequestDTO req) throws Exception, Throwable {
         UpdateDmEscalationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmEscalation657"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.dmEscalationUpdate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.dmEscalationUpdate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1025,9 +1242,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/get", method = RequestMethod.PUT)
     public DmRecordGetResponseDTO getDmRecord(@RequestBody DmRecordGetRequestDTO req) throws Exception, Throwable {
         DmRecordGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.getDmRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.getDmRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1040,9 +1263,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/validateFiles", method = RequestMethod.PUT)
     public BaseDTO validateFiles(@RequestBody DmValidateFilesRequestDTO req) throws Exception, Throwable {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.validateFiles(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.validateFiles(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1055,9 +1284,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/createMultipleDmDocuments", method = RequestMethod.PUT)
     public DmCreateMultipleResponseDTO createMultipleDmDocuments(@RequestBody DmCreateRequestDTO req) throws Exception, Throwable {
         DmCreateMultipleResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
-            if (req != null && req.validate()) {
-                response = dmDocumentService.createMultipleDmDocuments(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmDocumentService.createMultipleDmDocuments(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1070,9 +1305,15 @@ public class DMDocumentController {
     @RequestMapping(value = "dm/documentReverse", method = RequestMethod.PUT)
     public DmDocumentNextStatusResponseDTO documentReverse(@RequestBody DmDocumentReverseRequestDTO req) throws Exception, Throwable {
         DmDocumentNextStatusResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
-            if (req != null) {
-                response = dmDocumentService.documentReverse(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = dmDocumentService.documentReverse(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1085,9 +1326,15 @@ public class DMDocumentController {
     @RequestMapping(value = "dm/getDocumentSubscriptionRel", method = RequestMethod.PUT)
     public DmGetDocumentSubscriptionRelResponseDTO getDocumentSubscriptionRel(@RequestBody DmGetDocumentSubscriptionRelRequestDTO req) throws Exception, Throwable {
         DmGetDocumentSubscriptionRelResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "CMfrmCmProcess1130", "DMfrmDmProcess646", "FMEfrmFmeProcess", "NCfrmNcProcess65", "RSKfrmRskProcess1114"};
         try {
-            if (req != null) {
-                response = dmDocumentService.getDocumentSubscriptionRel(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = dmDocumentService.getDocumentSubscriptionRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1100,9 +1347,15 @@ public class DMDocumentController {
     @RequestMapping(value = "dm/updateDmSubscription", method = RequestMethod.PUT)
     public DmGetDocumentSubscriptionRelResponseDTO updateDmSubscription(@RequestBody DmUpdateSubscriptionRelRequestDTO req) throws Exception, Throwable {
         DmGetDocumentSubscriptionRelResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
-            if (req != null) {
-                response = dmDocumentService.updateDmSubscription(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = dmDocumentService.updateDmSubscription(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1115,9 +1368,15 @@ public class DMDocumentController {
     @RequestMapping(value = "/dm/updateSecondaryDmDocument", method = RequestMethod.PUT)
     public DmDcoumentManagementResponseDTO updateSecondaryDmDocument(@RequestBody DmDocumentSecondaryDocRequestDTO request) throws Throwable {
         DmDcoumentManagementResponseDTO dmDocument = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646", "DMtsEvaluation659"};
         try {
-            if (request != null) {
-                dmDocument = dmDocumentService.updateSecondaryDmDocument(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    dmDocument = dmDocumentService.updateSecondaryDmDocument(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1131,6 +1390,7 @@ public class DMDocumentController {
     @RequestMapping(value = "dm/lock", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO lockAudit(@RequestBody DmRecordGetRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = recordLockingService.lockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
@@ -1152,9 +1412,15 @@ public class DMDocumentController {
     @RequestMapping(value = "dm/unlock", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO unlockAudit(@RequestBody DmRecordGetRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646", "DMtsApprovals659", "DMtsEvaluation659", "DMtsRelease659", "DMfrmDmType651"};
         try {
-            if (aRequest != null && aRequest.validate() && aRequest.getDmsn() != null && aRequest.getDmsn().longValue() > 0L) {
-                return recordLockingService.unLockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate() && aRequest.getDmsn() != null && aRequest.getDmsn().longValue() > 0L) {
+                    return recordLockingService.unLockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1170,12 +1436,18 @@ public class DMDocumentController {
     @RequestMapping(value = "dm/unlockLogout", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO dmUnlockLogout(@RequestBody DmRecordGetRequestDTO aRequest, HttpServletRequest request) {
         RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646", "DMtsApprovals659", "DMtsEvaluation659", "DMtsRelease659", "DMfrmDmType651"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-                userLoginRequestDTO.setLoginId(aRequest.getLoginId());
-                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                    userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+                    userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                    userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1185,8 +1457,12 @@ public class DMDocumentController {
         }
 
         try {
-            if (aRequest != null && aRequest.validate() && aRequest.getDmsn() != null) {
-                recordLockingService.unLockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate() && aRequest.getDmsn() != null) {
+                    recordLockingService.unLockRecord(aRequest.getDmsn(), "DM", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1201,21 +1477,27 @@ public class DMDocumentController {
     @RequestMapping(value = "dm/printReportHeader", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> dmReportHeaderPrintFunction (@RequestBody DmReportHeaderPrintRequestDTO request) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646","DMtsEvaluation659"};
         try {
-            if(request != null && request.validate()) {
-                ReportResponseDTO attachment = dmDocumentService.generateDmHeaderReport(request);
-                byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    ReportResponseDTO attachment = dmDocumentService.generateDmHeaderReport(request);
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                .filename(filename)
-                .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1230,9 +1512,15 @@ public class DMDocumentController {
     @RequestMapping(value = "dm/linkDmAttachmentToRi", method = RequestMethod.PUT)
     public BaseDTO linkDmAttachmentToRi(@RequestBody DmAttachmentToRiLinkRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646","DMtsEvaluation659"};
         try {
-            if (request != null && request.validate()) {
-                response  = dmDocumentService.linkDmAttachmentToRi(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = dmDocumentService.linkDmAttachmentToRi(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

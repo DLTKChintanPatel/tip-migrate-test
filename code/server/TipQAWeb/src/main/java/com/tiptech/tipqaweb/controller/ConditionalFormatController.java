@@ -21,6 +21,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+
 /**
  *
  * @author Paul
@@ -32,10 +37,14 @@ public class ConditionalFormatController {
     
     @Autowired
     private ConditionalFormatService conditionalFormatService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "condformat/getList", method = RequestMethod.PUT)
     public ConditionalFormatListResultDTO getList(@RequestBody ConditionalFormatListRequestDTO request) {
         ConditionalFormatListResultDTO response;
+        //This end-point is being called from tip-condition-format find-form
         try {
             response = conditionalFormatService.getList(request);
         } catch (Throwable e) {
@@ -50,6 +59,7 @@ public class ConditionalFormatController {
     @RequestMapping(value = "condformat/save", method = RequestMethod.PUT)
     public ConditionalFormatListResultDTO save(@RequestBody ConditionalFormatSaveRequestDTO request) {
         ConditionalFormatListResultDTO response;
+        //This end-point is being called from tip-condition-format find-form
         try {
             response = conditionalFormatService.save(request);
         } catch (Throwable e) {
@@ -64,6 +74,7 @@ public class ConditionalFormatController {
     @RequestMapping(value = "condformat/delete", method = RequestMethod.PUT)
     public ConditionalFormatListResultDTO delete(@RequestBody ConditionalFormatDeleteRequestDTO request) {
         ConditionalFormatListResultDTO response;
+        //This end-point is being called from tip-condition-format find-form
         try {
             response = conditionalFormatService.delete(request);
         } catch (Throwable e) {
@@ -78,6 +89,7 @@ public class ConditionalFormatController {
     @RequestMapping(value = "condformat/getSetup", method = RequestMethod.PUT)
     public ConditionalFormatSetupResultDTO getSetup(@RequestBody ConditionalFormatListRequestDTO request) {
         ConditionalFormatSetupResultDTO response;
+        //This end-point is being called from tip-condition-format find-form
         try {
             response = conditionalFormatService.getSetup(request);
         } catch (Throwable e) {

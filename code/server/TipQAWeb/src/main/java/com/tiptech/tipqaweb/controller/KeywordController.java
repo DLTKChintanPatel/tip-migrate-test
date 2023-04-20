@@ -19,6 +19,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Ryali
@@ -31,6 +37,9 @@ public class KeywordController {
     
     @Autowired
     private KeywordService keywordService;
+
+    @Autowired
+    private HttpSession httpSession;
 
 //   @RequestMapping(value = "dm/getKeywordList", method = RequestMethod.PUT)
 //    public @ResponseBody KeywordResponseDTO getKeywordList(){
@@ -50,10 +59,16 @@ public class KeywordController {
      @RequestMapping(value = "dm/updateKeyword", method = RequestMethod.PUT)
     public KeywordResponseDTO updateKeyword(@RequestBody KeywordRequestDTO req) {
         KeywordResponseDTO response = new KeywordResponseDTO();
+         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+         String[] menuAccessMapValues = {"DMfrmGKeyword649"};
         try {
-            if(req != null && req.validate()) {
-                response = keywordService.updateKeyword(req);
-            }     
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = keywordService.updateKeyword(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new KeywordResponseDTO();
@@ -66,8 +81,14 @@ public class KeywordController {
     @RequestMapping(value = "dm/deleteKeywordRecord", method = RequestMethod.PUT)
     public @ResponseBody KeywordResponseDTO deleteKeywordRecord(@RequestBody KeywordRequestDTO request){
         KeywordResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmGKeyword649"};
         try {
-            response = keywordService.deleteGKeywordRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = keywordService.deleteGKeywordRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new KeywordResponseDTO();
@@ -81,10 +102,16 @@ public class KeywordController {
     @RequestMapping(value = "dm/getGKeyword", method = RequestMethod.PUT)
     public KeywordResponseDTO getGKeyword(@RequestBody KeywordRequestDTO req) {
         KeywordResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmGKeyword649"};
         try {
-            if(req != null && req.validate()) {
-                response = keywordService.getGKeyword(req);
-            } 
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = keywordService.getGKeyword(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new KeywordResponseDTO();
