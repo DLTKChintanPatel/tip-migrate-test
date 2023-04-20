@@ -33,6 +33,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     adminLoginId: string;
     agentServer: string;
     screenIsViewOnly: boolean;
+    enableEmailAgent: boolean;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -67,6 +68,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         } else {
             this.screenIsViewOnly = false;
         }
+        this.enableEmailAgent = this.TFtoBoolean(lodash.get(this.businessSetupDomain, 'currentBuRecord.gBusinessUnitExt.enableEmailAgent'));
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -93,7 +95,8 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                 "agentOptions":   agentOptionsString,
                 "updateSchedule": true,
                 "updateOptions":  false,
-                "agentServer":    this.agentInfoListEmail.agentServer
+                "agentServer":    this.agentInfoListEmail.agentServer,
+                "enableEmailAgent": this.enableEmailAgent ? "T" : "F"
             };
             this.emailIntegrationSmtpConfigurationService.saveAgentsInfo(params)
                 .subscribe(data => {
@@ -198,6 +201,11 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             .subscribe(data => {
                 this.showWarningMessage(data.message);
             });
+    }
+
+    toggleSwitchToEnableDisableEmailAgent() {
+        this.enableEmailAgent = !this.enableEmailAgent;
+        this.valueChanged();
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
