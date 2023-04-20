@@ -20,6 +20,11 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 /**
  *
  * @author Ryali
@@ -31,14 +36,23 @@ public class DmTaskCodeController {
     
     @Autowired
     private DmTaskCodeService dmTaskCodeService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     
     @RequestMapping(value = "dm/getDMTaskCode", method = RequestMethod.PUT)
     public DmTaskCodeResponseDTO getDMTaskCode(@RequestBody GTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmGTaskCodes953"};
         try {
-            if(req != null && req.validate()) {
-                response = dmTaskCodeService.getDmTaskCode(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmTaskCodeService.getDmTaskCode(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -53,9 +67,15 @@ public class DmTaskCodeController {
     @RequestMapping(value = "dm/updateDMTaskCode", method = RequestMethod.PUT)
     public SaveOrUpdateDmTaskCodeResponseDTO updateDMTaskCode(@RequestBody SaveOrUpdateDmTaskCodeRequestDTO request){
         SaveOrUpdateDmTaskCodeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmGTaskCodes953"};
         try {
-            if (request != null && request.validate()) {
-                response = dmTaskCodeService.updateDmTaskCode(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = dmTaskCodeService.updateDmTaskCode(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -69,9 +89,15 @@ public class DmTaskCodeController {
     @RequestMapping(value = "dm/getDmTaskCodeList", method = RequestMethod.PUT)
     public @ResponseBody DmTaskCodeResponseDTO getDmTaskCodeList(@RequestBody GTaskCodeRequestDTO req) {
         DmTaskCodeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "CMfrmCmProcess1130", "DMfrmDmProcess646", "RSKfrmRskProcess1114"};
         try {
-            if (req != null && req.validate()) {
-                response = dmTaskCodeService.getDmTaskCodeList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmTaskCodeService.getDmTaskCodeList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

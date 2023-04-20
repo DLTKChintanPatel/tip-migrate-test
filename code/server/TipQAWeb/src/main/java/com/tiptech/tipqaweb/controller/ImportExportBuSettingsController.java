@@ -31,6 +31,12 @@ import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 
 @RestController(value = "ImportExportBuSettingsController")
 public class ImportExportBuSettingsController {
@@ -40,11 +46,20 @@ public class ImportExportBuSettingsController {
     @Autowired
     ImportExportBuSettingsService importExportBuSettingsService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/importexportbusettings/typelists", method = RequestMethod.PUT)
     public ExportTypeListResponseDTO getCapabilityCodeList(@RequestBody BaseRequestDTO req) {
         ExportTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmImportExportBuSettings332"};
         try {
-            response = importExportBuSettingsService.getExportTypeLists(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = importExportBuSettingsService.getExportTypeLists(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new ExportTypeListResponseDTO();
@@ -57,18 +72,23 @@ public class ImportExportBuSettingsController {
     @RequestMapping(value = "/importexportbusettings/exportbusettings", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> exportBuSettings(@RequestBody ExportBuSettingsRequestDTO req) {
         ResponseEntity<byte[]> response = null;
-
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmImportExportBuSettings332"};
         try {
-            byte[] exportData = importExportBuSettingsService.exportBuSettings(req);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MMM-yyyy"));
-            String filename = req.getBusinessUnit() + "-TipTech-" + date + ".tip" ;
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(exportData, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                byte[] exportData = importExportBuSettingsService.exportBuSettings(req);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MMM-yyyy"));
+                String filename = req.getBusinessUnit() + "-TipTech-" + date + ".tip";
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(exportData, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -84,8 +104,14 @@ public class ImportExportBuSettingsController {
                                     @RequestParam(name = "overwriteSettings") boolean overwriteSettings,
                                     @RequestParam(name = "businessUnit") String businessUnit) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmImportExportBuSettings332"};
         try {
-            importExportBuSettingsService.importBuSettings(file, new ImportConfiguration(businessUnit, overwriteSettings));
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                importExportBuSettingsService.importBuSettings(file, new ImportConfiguration(businessUnit, overwriteSettings));
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new DmCreateAttachmentWithoutContentDTO();
@@ -99,9 +125,15 @@ public class ImportExportBuSettingsController {
     public @ResponseBody
     ExportImportLogsResponseDTO getExportImportLogs(@RequestBody BaseCursorRequestDTO request) {
         ExportImportLogsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmImportExportBuSettings332"};
         try {
-            if (request != null && request.validate()) {
-                response = importExportBuSettingsService.getExportImportLogs(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = importExportBuSettingsService.getExportImportLogs(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
