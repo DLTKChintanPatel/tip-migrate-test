@@ -49,6 +49,8 @@ import { GCustomerSites } from "src/sm_client/app/common/dataservice/domain/gCus
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { Observable, forkJoin, of } from "rxjs";
+import { map } from "rxjs/operators";
 
 interface TraceSerialGridRecod extends ChSerialMaster {
     serialNumber?: string
@@ -455,25 +457,27 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     saveDataAfterValidation(): void {
-        if (this.validateRequiredFields()) {
-            let lookupValidationResult = this.validateLookupFields();
-            if(lookupValidationResult.isValidationSuccesfull){
-                this.saveData();
-            } else{
-                if(lookupValidationResult.validatingElement.validationType=='L'){
-                    this.warningMessage = lookupValidationResult.validatingElement.displayLabelID+" value is invalid. Do you wish to continue?";
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response=>{
-                        if(response==MESSAGE_DIALOG_BOX.YES){
-                            this.saveData();
-                        }
-                    });
-                } else if(lookupValidationResult.validatingElement.validationType=='V'){
-                    this.warningMessage = lookupValidationResult.validatingElement.displayLabelID+" value is invalid.";
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                } else{
+        if (this.validateRequiredFields()) { //* add other validation criterias in this condition when necessary
+            this.validateLookupFields().subscribe(lookupValidationResult=>{
+                const failedValidation = lookupValidationResult.find(result => result.isValidationSuccesfull==false);
+                if(failedValidation){
+                    if(failedValidation.validatingElement.validationType=='L'){
+                        this.warningMessage = failedValidation.validatingElement.displayLabelID+" value is invalid. Do you wish to continue?";
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response=>{
+                            if(response==MESSAGE_DIALOG_BOX.YES){
+                                this.saveData();
+                            }
+                        });
+                    } else if(failedValidation.validatingElement.validationType=='V'){
+                        this.warningMessage = failedValidation.validatingElement.displayLabelID+" value is invalid.";
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.saveData();
+                    }
+                } else {
                     this.saveData();
                 }
-            }
+            });
         }
     }
     
@@ -489,38 +493,41 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         }
     }
 
-    validateLookupFields(): { isValidationSuccesfull: boolean; validatingElement: TipQaUiElement;} {
+    validateLookupFields(): Observable<{isValidationSuccesfull: boolean; validatingElement: TipQaUiElement;}[]> {
+        const validationObservables: Observable<{ isValidationSuccesfull: boolean; validatingElement: TipQaUiElement;}>[] = [];
+        //* add validation for other views here when necessary
         for(const element of this.customerIdentificationView){
-            if(!this.isLookupValid(element)){
-                return {
-                    isValidationSuccesfull: false,
-                    validatingElement: element,
-                };
-            }
+            validationObservables.push(
+                this.isLookupValid(element).pipe(map(isValid=>{
+                    return {
+                        isValidationSuccesfull: isValid,
+                        validatingElement: element,
+                    };
+                }))
+            );
         }
-
-        return {
-            isValidationSuccesfull: true,
-            validatingElement: null,
-        };
+        return forkJoin(validationObservables);
     }
 
-    isLookupValid(element: TipQaUiElement): boolean {
+    isLookupValid(element: TipQaUiElement): Observable<boolean> {
+        //* add validation for other fields here when necessary
         if(element.id==='institution'){
-            if(!this.validateInstitution(element.dataSource['institution'])){
-                return false;
-            }
+            return this.validateInstitution(element.dataSource['institution']).pipe(map(isValid=>{
+                if(!isValid){
+                    return false;
+                }
+            }));
         }
-        return true;
+        return of(true);
     }
 
-    validateInstitution(value: string): boolean {
+    validateInstitution(value: string): Observable<boolean> {
         if(this.chRecord.customerNumber){
             let params: CustomerRequestDTO = {
                 "customerNumber": this.chRecord.customerNumber,
                 "businessUnit":   this.userData.businessUnit
             };
-            this.chIdentificationService.getCustomerData(params).subscribe(data=>{
+            return this.chIdentificationService.getCustomerData(params).pipe(map(data=>{
                 if(data.message){
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     //! show server message?
@@ -528,17 +535,16 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 } else{
                     let customerSite: GCustomerSites = data.customerSite ? data.customerSite : {};
                     if(customerSite.institution && customerSite.institution!=value){
-                        // this.chRecord.institution
                         return false;
                     } else{
                         //* institution can not be validated if customer has no institution saved in db
                         return true;
                     }
                 }
-            });
+            }));
         } else{
             //* institution can not be validated if customer number is not selected
-            return true;
+            return of(true);
         }
     }
 
