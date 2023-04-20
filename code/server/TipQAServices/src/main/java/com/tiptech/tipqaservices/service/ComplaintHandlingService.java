@@ -611,6 +611,12 @@ public class ComplaintHandlingService {
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("customerType", validation.getText());
         }
+
+        validation = ValidationType.fromString(chType.getInstitutionValidate());
+        resultPair = validationService.validateInstitution(chRecord.getInstitution(), chRecord.getCustomerNumber(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("institution", validation.getText());
+        }
         
         validation = ValidationType.fromString(chType.getValidateFracasIdentifier());
         resultPair = validationService.validateFracasIdentifier(chRecord.getFracasIdentifier(), businessUnitList, validation);

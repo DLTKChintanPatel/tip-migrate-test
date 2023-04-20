@@ -16,6 +16,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "GTaskController")
 public class GTaskController {
 
@@ -24,12 +30,21 @@ public class GTaskController {
     @Autowired
     GTaskService gTaskService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/loadGTask", method = RequestMethod.PUT)
     public GTaskLoadResponseDTO loadGTask(@RequestBody GTaskLoadRequestDTO request) {
         GTaskLoadResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
-            if (request != null && request.validate()) {
-                response = gTaskService.loadGTask(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gTaskService.loadGTask(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -100,9 +115,15 @@ public class GTaskController {
     @RequestMapping(value = "/g/saveGTaskPlans", method = RequestMethod.PUT)
     public GTaskPlanListDTO saveGTaskPlans(@RequestBody GTaskPlanUpdateDTO request) {
         GTaskPlanListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
-            if (request != null && request.validate()) {
-                response = gTaskService.insertOrUpdateGTaskPlan(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gTaskService.insertOrUpdateGTaskPlan(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -116,9 +137,15 @@ public class GTaskController {
     @RequestMapping(value = "/g/completeOrReopenTasks", method = RequestMethod.PUT)
     public GTaskPlanListDTO completeOrReopenSelectedTasks(@RequestBody GTaskPlanUpdateDTO request) {
         GTaskPlanListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646"};
         try {
-            if (request != null && request.validate()) {
-                response = gTaskService.completeOrReopenSelectedTasks(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gTaskService.completeOrReopenSelectedTasks(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
