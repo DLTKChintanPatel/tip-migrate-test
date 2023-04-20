@@ -16,6 +16,8 @@ public class UpdateAgentStatusViewRequestDTO extends BaseRequestDTO{
     private String currentBusinessUnit;
     private String agentServer;
 
+    private String enableEmailAgent;
+
     public long getAgentStatusPk() {
         return agentStatusPk;
     }
@@ -99,4 +101,12 @@ public class UpdateAgentStatusViewRequestDTO extends BaseRequestDTO{
     public String getAgentServer() { return agentServer; }
 
     public void setAgentServer(String agentServer) { this.agentServer = agentServer; }
+
+    public String getEnableEmailAgent() {
+        return enableEmailAgent;
+    }
+
+    public void setEnableEmailAgent(String enableEmailAgent) {
+        this.enableEmailAgent = enableEmailAgent;
+    }
 }
