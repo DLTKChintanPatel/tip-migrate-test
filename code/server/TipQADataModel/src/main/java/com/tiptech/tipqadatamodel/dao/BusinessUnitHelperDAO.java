@@ -2120,8 +2120,6 @@ public class BusinessUnitHelperDAO {
 
     }
 
-
-    
     public void insertDefaultSapOutboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
 
@@ -2160,6 +2158,81 @@ public class BusinessUnitHelperDAO {
             this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
         }
         
+    }
+
+    public void insertDefaultD365InboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate ) throws SQLException {
+        StringBuilder sb = new StringBuilder(2000);
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.D365TOQA.getValue(), conn, creationDate);
+
+        String[] agentType= {"ItemMaster", "Vendor", "WorkOrder", "POLine",
+                "Receiver", "BOM", "Routing", "RepairOrder", "Contract", "WorkCenter", "Personnel", "Operation" };
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "D365", "D365TOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "D365");
+            query.setParameter("INTERFACE_TYPE", "D365TOQA");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+            query.executeUpdate();
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "D365", "D365TOQA", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
+
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
+        }
+
+    }
+
+    public void insertDefaultD365OutboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+
+        long interfaceOptionsPk = this.insertAgentOptions(session, EnumTypes.INTERFACE_TYPE.QATOD365.getValue(), conn, creationDate);
+
+        String[] agentType=
+                {"ReceiverOut", "Operation"};
+
+        sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
+                "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
+
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        for(int i = 0; i < agentType.length; i++){
+            GAgents agentSettings = this.getAgentSettings(session, businessUnit, "D365", "QATOD365", agentType[i]);
+            if(!isNull(agentSettings)){
+                continue;
+            }
+
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("SERVICE_TYPE", "D365");
+            query.setParameter("INTERFACE_TYPE", "QATOD365");
+            query.setParameter("AGENT_TYPE", agentType[i]);
+
+            query.executeUpdate();
+
+            long gAgentsPk = 0L;
+            long agentOptionsPk = 0L;
+
+            agentSettings = this.getAgentSettings(session, businessUnit, "D365", "QATOD365", agentType[i]);
+            if(!isNull(agentSettings)){
+                gAgentsPk = agentSettings.getAgentPk();
+            }
+
+            agentOptionsPk = this.insertAgentOptions(session, agentType[i], conn, creationDate);
+
+            this.insertAgentStatus(session, agentServerPk, gAgentsPk, interfaceOptionsPk, agentOptionsPk);
+        }
+
     }
 
     public void insertDefaultTipQaInboundAgents(Session session, String businessUnit, Long agentServerPk, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
@@ -2359,6 +2432,12 @@ public class BusinessUnitHelperDAO {
             case "saptoqa":
             case "qatosap":
                 agentOptions = "{\"TSAPOptions.Data\": {}}";
+                break;
+            case "d365toqa":
+                agentOptions = "{\"TD365ToQAOptions.Data\" :{\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
+                break;
+            case "qatod365":
+                agentOptions = "{\"TQAToD365Options.Data\" :{\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "skiplot":
                 agentOptions = "{\"TSkipLotOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";

@@ -937,6 +937,10 @@ public class BusinessUnitService {
                 businessUnitHelperDao.insertDefaultSapInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
                 businessUnitHelperDao.insertDefaultSapOutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
             }
+            if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.D365.getValue().equals(mrpType)) {
+                businessUnitHelperDao.insertDefaultD365InboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+                businessUnitHelperDao.insertDefaultD365OutboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
+            }
             if (isNullorEmpty(mrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(mrpType)) {
                 businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
             }

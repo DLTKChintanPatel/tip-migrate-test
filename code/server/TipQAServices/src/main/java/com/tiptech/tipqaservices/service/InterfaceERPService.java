@@ -154,7 +154,8 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         Boolean noNeedToTestConnection = (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()))
                 || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue()))
-                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue()));
+                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue()))
+                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.D365TOQA.getValue()));
 
         if (noNeedToTestConnection) {
             return true;
@@ -321,6 +322,9 @@ public class InterfaceERPService extends BaseBackgroundService {
             case "INFOR" :
                 mrpType = "IInfor";
                 break;
+            case "D365":
+                mrpType = "ID365";
+                break;
             default :
                 break;
         }
@@ -333,7 +337,9 @@ public class InterfaceERPService extends BaseBackgroundService {
         return response;
     }
     private Boolean isValidLicense(AgentInfoDTO agentInfo,LicenseResponseDTO licenseResponseDTO ) throws Exception {
-
+        if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.D365.getValue())) {
+            return true; // TODO : Complete License.
+        }
         if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())  && (!licenseResponseDTO.isiOracle() || licenseResponseDTO.getMessage()!=null)) {
             agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "This TIPQA Instance is not licensed for the ORACLE Interface. Please contact Tip Technologies Customer Support");
@@ -465,6 +471,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue());
         interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue());
         interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.INFORTOQA.getValue());
+        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.D365TOQA.getValue());
 
         if (interfaceToTipQAList.contains(interfaceType)) {
             logger.log(Level.DEBUG, "INTERFACE TO QA LIST CONTAINS interface type :"+interfaceType);

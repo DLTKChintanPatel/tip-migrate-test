@@ -362,7 +362,9 @@ public final class EnumTypes {
         REPORTS ("REPORTS"),
         CRONS ("CRONS"),
         MSDAXTOQA ("MSDAXTOQA"),
-        QATOMSDAX ("QATOMSDAX");
+        QATOMSDAX ("QATOMSDAX"),
+        D365TOQA("D365TOQA"),
+        QATOD365("QATOD365");
 
         private final String value;
         private INTERFACE_TYPE(String value) {

@@ -55,19 +55,7 @@ import com.tiptech.tipqaservices.dto.SmtpConnectionTestRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
-import com.tiptech.tipqaservices.service.InterfaceCronsService;
-import com.tiptech.tipqaservices.service.InterfaceDeltekToTipQaService;
-import com.tiptech.tipqaservices.service.InterfaceERPService;
-import com.tiptech.tipqaservices.service.InterfaceOracleToTipQaService;
-import com.tiptech.tipqaservices.service.InterfaceReportsService;
-import com.tiptech.tipqaservices.service.InterfaceSAPToTipQaService;
-import com.tiptech.tipqaservices.service.InterfaceService;
-import com.tiptech.tipqaservices.service.InterfaceTipQaToDeltekService;
-import com.tiptech.tipqaservices.service.InterfaceTipQaToOracleService;
-import com.tiptech.tipqaservices.service.InterfaceTipQaToSAPService;
-import com.tiptech.tipqaservices.service.InterfaceToTipQaService;
-import com.tiptech.tipqaservices.service.ProcessAgentService;
-import com.tiptech.tipqaservices.service.TipQaCommodityAgent;
+import com.tiptech.tipqaservices.service.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -124,6 +112,9 @@ public class InterfaceController {
 
     @Autowired
     InterfaceSAPToTipQaService interfaceSAPToTipQaService;
+
+    @Autowired
+    InterfaceD365ToTipQaService interfaceD365ToTipQaService;
 
     @Autowired
     InterfaceTipQaToSAPService interfaceTipQaToSAPService;
@@ -526,6 +517,9 @@ public class InterfaceController {
                 } else if(request.getMrpType().equals(EnumTypes.MRP_TYPE.SAP.getValue())
                         && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
                     processHandlerService = interfaceTipQaToSAPService;
+                } else if(request.getMrpType().equals(EnumTypes.MRP_TYPE.D365.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.D365TOQA.getValue())) {
+                    processHandlerService = interfaceD365ToTipQaService;
                 }
 
                 processAgentService.processAgentRunOnce(request, processHandlerService);
