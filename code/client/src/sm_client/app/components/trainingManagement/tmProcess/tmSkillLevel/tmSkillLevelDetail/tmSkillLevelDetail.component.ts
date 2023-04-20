@@ -52,6 +52,9 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
 
     ngOnInit(): void {
         super.onInit();
+        if(!this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord = {};
+        }
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadData();
         });

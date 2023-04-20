@@ -7,7 +7,7 @@ import BaseComponentController from './../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from '../../../utils/objectUtils';
 import { GenericCodeMaintenanceFormViewComponent } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './../../common/enums-angular';
 import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.service';
 import { PartGroupToCommonRelationDomain } from '../partGroupToCommonRelation.domain';
 import { PartGroupToCommonCriteriaService } from './partGroupToCommonCriteria.service';
@@ -94,6 +94,9 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
 
     ngOnInit(): void {
         super.onInit();
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.loadPartGroupCommonCriteriaList();
+        });
     }
 
     ngOnDestroy(): void {

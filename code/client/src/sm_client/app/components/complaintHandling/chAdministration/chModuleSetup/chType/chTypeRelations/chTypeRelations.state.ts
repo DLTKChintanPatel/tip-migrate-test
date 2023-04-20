@@ -4,5 +4,6 @@ import { ChTypeRelationsComponent } from "./chTypeRelations.component";
 export const chTypeRelationsState: Ng2StateDeclaration = {
     name: 'app.chtype.chtyperelations',
     url: '/chtyperelations',
-    component: ChTypeRelationsComponent
+    component: ChTypeRelationsComponent,
+    abstract: true
 }

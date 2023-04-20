@@ -1753,7 +1753,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             {
                 "id":                      "lineNumber",
                 "elementType":             "number",
-                "displayLabelID":          "PO_LINE",
+                "displayLabelID":          "PO_LINE_NUMBER",
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
@@ -2139,6 +2139,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 }
                 this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
             }
+            this.domain.headerToolNum = this.domain.gtMaster?.toolNum;
             this.domain.gtMaster.gtype = this.userData.gtData.gtype;
             this.domain.gtMaster.stockRoom = this.userData.gtData.stockRoom;
             this.domain.gtMaster.toolNumCost = 0;
