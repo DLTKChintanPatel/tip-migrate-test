@@ -92,6 +92,10 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
             case 'SAP':
                 this.inboundOptionsDataKey = 'TSAPOptions.Data';
                 break;
+            case 'D365':
+                this.inboundOptionsDataKey = 'TD365ToQAOptions.Data';
+                this.outboundOptionsDataKey = 'TQAToD365Options.Data';
+                break;
             default:
                 break;
         }
