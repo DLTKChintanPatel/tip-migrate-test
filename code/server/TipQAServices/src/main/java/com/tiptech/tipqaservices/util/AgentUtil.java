@@ -341,6 +341,10 @@ public class AgentUtil {
             message = "Started " + agentType + " ";
         } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
             message = "Started " + agentType + " ";
+        } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.D365TOQA.getValue())) {
+            message =  "Started " + agentType + " Interface to Staging " ;
+        }  else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOD365.getValue())) {
+            message =  "Started " + agentType + " TipQa to D365 Interface " ;
         }
         
         return message;
@@ -365,6 +369,10 @@ public class AgentUtil {
             message = "Completed " + agentType + " ";
         } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
             message = "Completed " + agentType + " ";
+        } else if(agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.D365TOQA.getValue())) {
+            message =  "Completed " + agentType + " Interface to Staging " ;
+        } else if(agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOD365.getValue())) {
+            message =  "Completed " + agentType + " TipQa to D365 Interface " ;
         }
         
         return message ;
