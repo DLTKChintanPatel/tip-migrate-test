@@ -82,7 +82,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 
-    clickTimer: number;
+    clickTimer: any;
     lastRowCLickedId: number;
     cotsItemArray: string[] = ["", "T", "F"];
 
@@ -216,20 +216,23 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             "pageSize": 10
         };
         gridConfig.grouping = {
-            "autoExpandAll": true,
-            "expandMode": "rowClick"
+            "autoExpandAll": true
+            //"expandMode": "rowClick"
         };
+        
         gridConfig.groupPanel = {
             "visible": true
         };
         gridConfig.selection = {"mode": 'multiple'};
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
+
+        
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
-            if (this.domain.originalGridData.length > 0) {
+            //if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
                     changeRecordSelection: this.changeSelectedRow.bind(this),
@@ -237,11 +240,13 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
                     changeRecordSelection: this.changeSelectedRow.bind(this),
                 });
-            }
-            this.setRecord(this.domain.currentSelectedRecord);
+            //}
+            //this.setRecord(this.domain.currentSelectedRecord);
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
-        };
+        }
+        ;
+        
 
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
@@ -255,6 +260,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             }
         };
 
+        /*
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -267,6 +273,58 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
                 }
             }
         };
+        */
+
+        gridConfig.onRowClick = (e) => {
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                $log.info('onRowClick', e);
+                // standard gridDoubleClick doesn't work, as we need both single & double click.
+                // the only difference is whether or not we navigate to the new page
+                let self = this;
+                if ((self.clickTimer && self.lastRowCLickedId === e.rowIndex)) {
+                    $log.info("rowIndex: ", e.rowIndex);
+                    clearTimeout(self.clickTimer);
+                    self.clickTimer = null;
+                    self.lastRowCLickedId = e.rowIndex;
+                    //self.getDataAndGo(e.data);
+                    this.navigateToDetailPage();
+                } else {
+                    self.lastRowCLickedId = e.rowIndex;
+                    $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
+                    self.clickTimer = setTimeout(function () {
+                        //single click
+                        $log.info("single");
+                        if (e.data) {
+                            //self.domain.setSelectedListRow(e.data);
+                            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                            self.domain.currentSelectedRecord = e.data;
+                            //self.caRowData.isCaViewOnly = true;
+                            /*
+                            let defer = self.getCA(self.caRowData, true);
+                            defer.then(data => {
+                                if (!data?.message || data.messageType === 'INFO') {
+                                    self.updateDomainData(data);
+                                }
+
+                                self.caRowData.isCaViewOnly = false;
+                                self.setCaTypeAllowEdit();
+                            });
+                            */
+                            self.changeSelectedRow();
+                        }
+                    }, 400);
+                }
+                self.lastRowCLickedId = e.rowIndex;
+            }
+        };
+        
+
+        gridConfig.onRowDblClick = (e) => {
+            $log.info('onRowDblClick', e);
+            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.navigateToDetailPage();
+            }
+        }
 
         return gridConfig;
     }
