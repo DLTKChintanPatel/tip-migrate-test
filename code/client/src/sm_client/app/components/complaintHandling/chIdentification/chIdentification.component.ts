@@ -242,7 +242,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
 
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_SAVE', () => {
-            this.saveData();
+            this.saveDataAfterValidation();
         });
 
         
@@ -454,17 +454,21 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         }
     }
 
+    saveDataAfterValidation(): void {
+        if (this.validateRequiredFields()){
+            this.saveData();
+        }
+    }
+    
     saveData(): void {
-        if (this.validateRequiredFields()) {
-            if (this.domain.isChCreating && !this.serialsAlreadyAssigned) {
-                if (this.isSfeLinkedSerializedCh()) {
-                    this.handleLinkedSerializedAssignment();
-                } else {
-                    this.popUpTracebilityModal();
-                }
+        if (this.domain.isChCreating && !this.serialsAlreadyAssigned) {
+            if (this.isSfeLinkedSerializedCh()) {
+                this.handleLinkedSerializedAssignment();
             } else {
-                this.saveChDataToDb();
+                this.popUpTracebilityModal();
             }
+        } else {
+            this.saveChDataToDb();
         }
     }
 
@@ -2570,7 +2574,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     }
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
-                    // this.saveData();
+                    // this.saveDataAfterValidation();
                     if ((!transitionInfo.goingToState.includes("app.complainthandling") || transitionInfo.goingToState.includes("app.complainthandling.chlist")) && this.chRecord && this.chRecord.chsn > 0) {
                         super.unlockCh(this.chRecord.chsn);
                         this.domain.stateToReturn = null;

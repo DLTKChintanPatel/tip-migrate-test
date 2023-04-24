@@ -94,7 +94,9 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     }
 
     closePageInput() {
-        this.modalRef.hide();
+        if (this.modalRef) {
+            this.modalRef.hide();
+        }
     }
 
     getPage() {
