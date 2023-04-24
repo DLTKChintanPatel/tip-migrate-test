@@ -20,6 +20,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Dhaivat
@@ -31,13 +37,22 @@ public class IpProductSetupController {
     
     @Autowired
     private IpGlobalParamsSetupService ipGlobalParamsSetupService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/ipsetup/getIpSetupHistoryList", method = RequestMethod.PUT)
     public @ResponseBody IpSetupListResponseDTO getIpSetupHistoryList(@RequestBody BaseRequestDTO req){
         IpSetupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpSetup478"};
         try {
-            if (req != null && req.validate()) {
-                return ipGlobalParamsSetupService.getIpSetupList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return ipGlobalParamsSetupService.getIpSetupList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -50,9 +65,15 @@ public class IpProductSetupController {
     @RequestMapping(value = "/ipsetup/saveUpdateIpSetup", method = RequestMethod.PUT)
     public @ResponseBody IpSetupUpdateRequestDTO saveUpdateIpSetup(@RequestBody IpSetupUpdateRequestDTO req){
         IpSetupUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpSetup478"};
         try {
-            if (req != null && req.validate()) {
-                return ipGlobalParamsSetupService.saveUpdateIpSetup(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return ipGlobalParamsSetupService.saveUpdateIpSetup(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -65,9 +86,15 @@ public class IpProductSetupController {
     @RequestMapping(value = "/ipsetup/getIpSetup", method = RequestMethod.PUT)
     public @ResponseBody IPSetupResponseDTO getIpGlobalSetupParam(@RequestBody BaseRequestDTO req) {
         IPSetupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpSkipLot121"};
         try {
-            if (req != null && req.validate()) {
-                return ipGlobalParamsSetupService.getIpGlobalSetupParam(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return ipGlobalParamsSetupService.getIpGlobalSetupParam(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);

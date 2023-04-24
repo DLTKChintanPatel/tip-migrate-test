@@ -24,6 +24,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author CSD5597
@@ -39,11 +45,20 @@ public class GDmVendorRelController {
      @Autowired
     private GDmVendorRelDAO gDmVendorRelDAO;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/dm/saveOrUpdateGDmVendorRel", method = RequestMethod.PUT)
     public GDmVendorRelResponseDTO saveOrUpdateGDmVendorRel(@RequestBody GDmVendorRelRequestDTO request) throws Throwable {
         GDmVendorRelResponseDTO response = new GDmVendorRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsEvaluation659"};
         try {
-            response = gDmVendorRelService.saveOrUpdateGDmVendorRel(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = gDmVendorRelService.saveOrUpdateGDmVendorRel(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GDmVendorRelResponseDTO();
@@ -56,11 +71,15 @@ public class GDmVendorRelController {
     @RequestMapping(value = "dm/deleteGDmVendorRel", method = RequestMethod.PUT)
     public ResultDTO deleteGDmVendorRel(@RequestBody GDmVendorRel req) {
         ResultDTO response = new ResultDTO();
-
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsEvaluation659"};
         try {
-
-            if (req != null) {
-                response = gDmVendorRelService.deleteGDmVendorRel(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = gDmVendorRelService.deleteGDmVendorRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -75,6 +94,7 @@ public class GDmVendorRelController {
     public List<GDmVendorRelationRequestDTO> getGDmVendorRelList(@RequestBody GDmVendorRelRequestDTO req) throws Exception {
         List<GDmVendorRelationRequestDTO> gDmVendorRelList = new ArrayList<>();
          ResultDTO response = new ResultDTO();
+         //this end-point is not being called from front-end
         try {
             if (req != null) {
                 gDmVendorRelList = gDmVendorRelDAO.getGDmVendorRelList(req.getBusinessUnit(), req.getDmsn());
@@ -91,6 +111,7 @@ public class GDmVendorRelController {
     public List<GDmVendorRelationRequestDTO> getGDmCustomVendorRelList(@RequestBody GDmVendorRelRequestDTO req) throws Exception {
         List<GDmVendorRelationRequestDTO> gDmVendorRelList = new ArrayList<>();
          ResultDTO response = new ResultDTO();
+         //this end-point is not being called from front-end
         try {
             if (req != null) {
                 gDmVendorRelList = gDmVendorRelDAO.getGDmCustomVendorRelList(req.getBusinessUnit(), req.getDmsn());

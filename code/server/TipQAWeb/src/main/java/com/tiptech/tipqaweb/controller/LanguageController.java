@@ -51,6 +51,7 @@ public class LanguageController {
     @RequestMapping(value = "/getLanguages", method = RequestMethod.PUT)
     public LanguageResponseDTO getLanguages() {
         LanguageResponseDTO response = null;
+        //this end-point is being called from the app.component
         try {
             response = langService.getAllLanguages();
         } catch (Exception e) {
@@ -65,6 +66,7 @@ public class LanguageController {
     @RequestMapping(value = "/updateLanguagePreferance", method = RequestMethod.PUT)
     public UpdateLanguagePreferanceResponseDTO updateLanguage(@RequestBody UpdateLanguagePreferanceRequestDTO req) {
         UpdateLanguagePreferanceResponseDTO response = null;
+        //this end-point is being called from the app.component
         try {
 
             boolean result = langService.setLanguagePreference(req);
@@ -85,6 +87,7 @@ public class LanguageController {
     @RequestMapping(value = "/getLanguagePreferance", method = RequestMethod.PUT)
     public LanguageResponseDTO getLanguagePreferance(@RequestBody GetLanguagePreferanceRequestDTO req
     ) {
+        //this end-point is being called from the app.component
         LanguageResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -104,6 +107,7 @@ public class LanguageController {
     @RequestMapping(value = "/setAvailableLanguages", method = RequestMethod.PUT)
     public UpdateLanguagePreferanceResponseDTO setAvailableLanguages(@RequestBody UpdateLanguagePreferanceRequestDTO req
     ) {
+        //this end-point is being called from the app.component
         UpdateLanguagePreferanceResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -126,6 +130,7 @@ public class LanguageController {
     @RequestMapping(value = "/getAvailableLanguages", method = RequestMethod.PUT)
     public GetLanguagePreferanceResponseDTO getAvailableLanguages() {
         GetLanguagePreferanceResponseDTO response = null;
+        //this end-point is not being called from the front-end
         try {
             response = langService.getAvailableLanguage();
         } catch (Exception e) {

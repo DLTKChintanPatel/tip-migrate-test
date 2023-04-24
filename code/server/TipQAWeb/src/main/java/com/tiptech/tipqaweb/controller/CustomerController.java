@@ -40,6 +40,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Paul
@@ -51,13 +57,22 @@ public class CustomerController {
     
     @Autowired
     private CustomerService customerService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "customer/getCustomer", method = RequestMethod.PUT)
     public @ResponseBody CustomerResponseDTO getCustomer(@RequestBody CustomerRequestDTO req){
         CustomerResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502" , "SNfrmSnConfiguration5"};
         try {
-            if (req != null && req.validate()) {
-                response = customerService.getCustomer(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = customerService.getCustomer(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(req.toString());
@@ -71,6 +86,7 @@ public class CustomerController {
     @RequestMapping(value = "customer/getCustomerDefaultSite", method = RequestMethod.PUT)
     public @ResponseBody DefaultCustomerSiteResponseDTO getCustomerDefaultSite(@RequestBody CustomerRequestDTO req){
         DefaultCustomerSiteResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = customerService.getDefaultCustomerSite(req);
@@ -87,8 +103,14 @@ public class CustomerController {
     @RequestMapping(value = "/cm/saveUpdateGeneralCustomerData", method = RequestMethod.PUT)
     public CustomerMasterSaveGeneralResponseDTO saveGeneralCustomerData(@RequestBody CustomerMasterSaveGeneralRequestDTO request) {
         CustomerMasterSaveGeneralResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDtsGCustGeneral964"};
         try {
-            response = customerService.saveGeneralCustomerData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = customerService.saveGeneralCustomerData(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CustomerMasterSaveGeneralResponseDTO();
@@ -101,8 +123,14 @@ public class CustomerController {
     @RequestMapping(value = "/cm/saveUpdateCustomerAddress", method = RequestMethod.PUT)
     public CustomerMasterSaveAddressResponseDTO saveUpdateCustomerAddress(@RequestBody CustomerMasterSaveAddressRequestDTO request) {
         CustomerMasterSaveAddressResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDtsGCustAddress964"};
         try {
-            response = customerService.saveUpdateCustomerAddress(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = customerService.saveUpdateCustomerAddress(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CustomerMasterSaveAddressResponseDTO();
@@ -115,8 +143,14 @@ public class CustomerController {
     @RequestMapping(value = "/cm/deleteCustomerAddress", method = RequestMethod.PUT)
     public CustomerMasterSaveAddressResponseDTO deleteCustomerAddress(@RequestBody CustomerMasterDeleteAddressRequestDTO request) {
         CustomerMasterSaveAddressResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDtsGCustAddress964"};
         try {
-            response = customerService.deleteCustomerAddress(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = customerService.deleteCustomerAddress(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CustomerMasterSaveAddressResponseDTO();
@@ -129,8 +163,14 @@ public class CustomerController {
     @RequestMapping(value = "/cm/getCustomerSiteContactData", method = RequestMethod.PUT)
     public CustomerSiteContactResponseDTO getCustomerSiteContactData(@RequestBody CustomerSiteContactRequestDTO request) {
         CustomerSiteContactResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDtsGCustContact964"};
         try {
-            response = customerService.getCustomerSiteContactData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = customerService.getCustomerSiteContactData(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CustomerSiteContactResponseDTO();
@@ -143,13 +183,19 @@ public class CustomerController {
     @RequestMapping(value = "/cm/deleteCustomerContact", method = RequestMethod.PUT)
     public SuccessDTO deleteCustomerContact(@RequestBody CustomerMasterDeleteContactRequestDTO request) {
         SuccessDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDtsGCustContact964"};
         try {
-            if(request != null && request.validate()) {
-                response = customerService.deleteCustomerContact(request);
-            } else if (request == null) {
-                response = new SuccessDTO();
-                response.setMessage("NO_DATA_PROVIDED_FOR_REQUEST");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customerService.deleteCustomerContact(request);
+                } else if (request == null) {
+                    response = new SuccessDTO();
+                    response.setMessage("NO_DATA_PROVIDED_FOR_REQUEST");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -163,13 +209,19 @@ public class CustomerController {
     @RequestMapping(value = "/cm/saveUpdateCustomerContact", method = RequestMethod.PUT)
     public CustomerSiteContactResponseDTO saveUpdateCustomerContact(@RequestBody CustomerMasterSaveContactRequestDTO request) {
         CustomerSiteContactResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDtsGCustContact964"};
         try {
-            if(request != null && request.validate()) {
-                response = customerService.saveUpdateCustomerContact(request);
-            } else {
-                response = new CustomerSiteContactResponseDTO();
-                response.setMessage("NO_DATA_PROVIDED_FOR_REQUEST");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customerService.saveUpdateCustomerContact(request);
+                } else {
+                    response = new CustomerSiteContactResponseDTO();
+                    response.setMessage("NO_DATA_PROVIDED_FOR_REQUEST");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -183,9 +235,15 @@ public class CustomerController {
     @RequestMapping(value = "customer/getCustomerPartRel", method = RequestMethod.PUT)
     public GCustomerPartResponseDTO getCustomerPartRel(@RequestBody GCustomerPartRequestDTO req) {
         GCustomerPartResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGSerialAssignments822"};
         try {
-            if (req != null && req.validate()) {
-                response = customerService.getCustomerPartRel(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = customerService.getCustomerPartRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -199,9 +257,15 @@ public class CustomerController {
     @RequestMapping(value = "/cm/saveUpdateCustomerPartRel", method = RequestMethod.PUT)
     public CustomerSitesResponseDTO saveUpdateCustomerPartRel(@RequestBody CustomerMasterSavePartNumberRelRequestDTO req) {
         CustomerSitesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDtsGCustPartRel964"};
         try {
-            if (req != null && req.validate()) {
-                response = customerService.saveUpdateCustomerPartRel(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = customerService.saveUpdateCustomerPartRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -215,8 +279,14 @@ public class CustomerController {
     @RequestMapping(value = "/cm/deleteCustomerPartRel", method = RequestMethod.PUT)
     public CustomerSitesResponseDTO deleteCustomerPartRel(@RequestBody CustomerMasterDeletePartNumberRelRequestDTO request) {
         CustomerSitesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDtsGCustPartRel964"};
         try {
-            response = customerService.deleteCustomerPartRel(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = customerService.deleteCustomerPartRel(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CustomerSitesResponseDTO();
@@ -229,8 +299,14 @@ public class CustomerController {
     @RequestMapping(value = "/cm/inactivateOrActiveCustomer", method = RequestMethod.PUT)
     public BaseDTO inactivateOrActiveCustomer(@RequestBody CustomerMasterInactivateCustomerRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmCustomerMaster953"};
         try {
-            customerService.inactivateOrActiveCustomer(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                customerService.inactivateOrActiveCustomer(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -243,8 +319,14 @@ public class CustomerController {
     @RequestMapping(value = "/cm/getCustomerMasterQueryResult", method = RequestMethod.PUT)
     public CustomerMasterQueryResponseDTO getCustomerMasterQueryResult(@RequestBody CustomerMasterQueryRequestDTO request) {
         CustomerMasterQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmCustomerMaster953"};
         try {
-            response = customerService.getCustomerMasterQueryResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = customerService.getCustomerMasterQueryResult(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CustomerMasterQueryResponseDTO();
@@ -257,8 +339,14 @@ public class CustomerController {
     @RequestMapping(value = "/cm/getCustomerSites", method = RequestMethod.PUT)
     public CustomerSitesResponseDTO getCustomerSites(@RequestBody CustomerSitesRequestDTO request) {
         CustomerSitesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmCustomerMaster953"};
         try {
-            response = customerService.getCustomerSites(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = customerService.getCustomerSites(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CustomerSitesResponseDTO();

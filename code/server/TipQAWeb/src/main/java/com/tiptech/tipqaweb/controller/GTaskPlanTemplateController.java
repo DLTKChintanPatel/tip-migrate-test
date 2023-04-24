@@ -25,6 +25,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Vinod Odapally
@@ -40,12 +46,21 @@ public class GTaskPlanTemplateController {
     @Autowired
     private GTaskPlanTemplateDAO gTaskPlanTemplateDAO;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "g/getGTaskPlanTemplates", method = RequestMethod.PUT)
     public GTaskPlanTemplatesResponseDTO getGTaskPlanTemplates(@RequestBody GTaskPLanTemplateListRequestDTO req) {
         GTaskPlanTemplatesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "CMfrmCmProcess1130", "DMfrmDmProcess646", "RSKfrmRskProcess1114"};
         try {
-            if (req != null && req.validate()) {
-                response = gTaskPlanTemplateService.getTaskPlanTemplate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = gTaskPlanTemplateService.getTaskPlanTemplate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GTaskPlanTemplatesResponseDTO();
@@ -59,9 +74,15 @@ public class GTaskPlanTemplateController {
     @RequestMapping(value = "g/getGTaskPlanTemplateUpperList", method = RequestMethod.PUT)
     public GTaskPlanTemplateListResponseDTO getGTaskPlanTemplateUpperList(@RequestBody GTaskPlanTemplateUpperRequestDTO req) {
         GTaskPlanTemplateListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmGTaskPlanTemplates657", "APQfrmApqTaskPlanTemplates1079", "CMfrmCmTaskPlanTemplate1134"};
         try {
-            if (req != null && req.validate()) {
-                response = gTaskPlanTemplateService.getGTaskPlanTemplateUpperList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = gTaskPlanTemplateService.getGTaskPlanTemplateUpperList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -75,9 +96,15 @@ public class GTaskPlanTemplateController {
     @RequestMapping(value = "g/getGTaskPlanTemplateLowerList", method = RequestMethod.PUT)
     public GTaskPlanTemplateLowerListResponseDTO getGTaskPlanTemplateLowerList(@RequestBody GTaskPlanTemplateUpperRequestDTO req) {
         GTaskPlanTemplateLowerListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmGTaskPlanTemplates657", "APQfrmApqTaskPlanTemplates1079", "CMfrmCmTaskPlanTemplate1134"};
         try {
-            if (req != null && req.validate()) {
-                response = gTaskPlanTemplateService.getGTaskPlanTemplateLowerList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = gTaskPlanTemplateService.getGTaskPlanTemplateLowerList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -91,10 +118,15 @@ public class GTaskPlanTemplateController {
     @RequestMapping(value = "g/SaveOrUpdateGTaskPlanTemplate", method = RequestMethod.PUT)
     public ResultDTO saveOrUpdateGTaskPlanTemplate(@RequestBody GTaskPlanTemplateUpperRequestDTO req) {
         ResultDTO response = new ResultDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmGTaskPlanTemplates657", "APQfrmApqTaskPlanTemplates1079", "CMfrmCmTaskPlanTemplate1134"};
         try {
-
-            if (req != null && req.validate()) {
-                response = gTaskPlanTemplateService.saveOrUpdateGTaskPlanTempalte(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = gTaskPlanTemplateService.saveOrUpdateGTaskPlanTempalte(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -108,10 +140,15 @@ public class GTaskPlanTemplateController {
     @RequestMapping(value = "g/saveOrUpdateGTaskPlanTemplateUpper", method = RequestMethod.PUT)
     public GTaskPlanTemplateUpperResponseDTO saveOrUpdateGTaskPlanTemplateUpper(@RequestBody GTaskPlanTemplateUpperResponseDTO req) {
         GTaskPlanTemplateUpperResponseDTO response = new GTaskPlanTemplateUpperResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmGTaskPlanTemplates657", "APQfrmApqTaskPlanTemplates1079", "CMfrmCmTaskPlanTemplate1134"};
         try {
-
-            if (req != null && req.validate()) {
-                response = gTaskPlanTemplateService.saveOrUpdateGTaskPlanTemplateUpper(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = gTaskPlanTemplateService.saveOrUpdateGTaskPlanTemplateUpper(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -125,10 +162,15 @@ public class GTaskPlanTemplateController {
     @RequestMapping(value = "g/saveOrUpdateOrDeleteGTaskPlanTemplateLowerList", method = RequestMethod.PUT)
     public GTaskPlanTemplateLowerListResponseDTO saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(@RequestBody GTaskPlanTemplateLowerListResponseDTO req) {
         GTaskPlanTemplateLowerListResponseDTO response = new GTaskPlanTemplateLowerListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmGTaskPlanTemplates657", "APQfrmApqTaskPlanTemplates1079", "CMfrmCmTaskPlanTemplate1134"};
         try {
-
-            if (req != null && req.validate()) {
-                response = gTaskPlanTemplateService.saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = gTaskPlanTemplateService.saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -143,6 +185,7 @@ public class GTaskPlanTemplateController {
     public ResultDTO deleteGTaskPlanTemplateLower(@RequestBody GTaskPlanTemplateLowerRequestDTO req) {
         ResultDTO response = new ResultDTO();
         boolean isDeleted = false;
+        //this end-point is not being called from front-end
         try {
 
             if (req != null) {

@@ -22,6 +22,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "IPInspectionListingController")
 public class IPInspectionListingController {
 
@@ -30,9 +36,13 @@ public class IPInspectionListingController {
     @Autowired
     IPInspectionListingService inspectionListingService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/IPInspectionListing", method = RequestMethod.PUT)
     public @ResponseBody InspectionListingResponseDTO ipInspectionListing(@RequestBody InspectionListingRequestDTO req){
         InspectionListingResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 //InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
@@ -61,11 +71,17 @@ public class IPInspectionListingController {
     @RequestMapping(value = "/IPInspectList", method = RequestMethod.PUT)
     public @ResponseBody InspectListResponseDTO ipInspectionList(@RequestBody InspectListRequestDTO req){
         InspectListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                //InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
-                response = inspectionListingService.getIPInspectList(req);
-                //return response;
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    //InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
+                    response = inspectionListingService.getIPInspectList(req);
+                    //return response;
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -80,11 +96,17 @@ public class IPInspectionListingController {
     @RequestMapping(value = "ip/getIPInspectListForPartNumber", method = RequestMethod.PUT)
     public @ResponseBody InspectListResponseDTO ipInspectionListForPartNumber(@RequestBody InspectListRequestForPartNumberDTO req) {
         InspectListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                //InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
-                response = inspectionListingService.getIPInspectListForPartNumber(req);
-                //return response;
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    //InspectionListingResponseDTO response = inspectionListingService.getIPInspectionListingRecords(
+                    response = inspectionListingService.getIPInspectListForPartNumber(req);
+                    //return response;
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -99,8 +121,14 @@ public class IPInspectionListingController {
     @RequestMapping(value = "/IPTypeList", method = RequestMethod.PUT)
     public @ResponseBody InspectTypeListResponseDTO ipTypeList(){
         InspectTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACtsAcBumInterface487", "IPfrmIpFirstReceipt121", "IPfrmIpInspect4", "IPfrmIpRecord121", "IPfrmIpType478"};
         try {
-            response = inspectionListingService.getIpTypeList();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = inspectionListingService.getIpTypeList();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             
@@ -116,12 +144,18 @@ public class IPInspectionListingController {
     @RequestMapping(value = "ip/queryIPInspectList", method = RequestMethod.PUT)
     public @ResponseBody InspectListResponseDTO queryIPInspectList(@RequestBody QueryRequestDTO req) {
         InspectListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpRecord121", "IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                response = inspectionListingService.queryIPInspectList(req);
-            }  else {
-                response = new InspectListResponseDTO();
-                response.setMessage("Missing/Null parameters");
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionListingService.queryIPInspectList(req);
+                } else {
+                    response = new InspectListResponseDTO();
+                    response.setMessage("Missing/Null parameters");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
