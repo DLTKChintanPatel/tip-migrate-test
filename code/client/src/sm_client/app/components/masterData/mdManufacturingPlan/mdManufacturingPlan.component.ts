@@ -809,6 +809,7 @@ cancelTravelerReport() {
         // Disable MRP Revision
         // Disable Alternate   
         return this.domain.isScreenReadOnly 
+        || !this.isMfgPlanFormView()
         || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'F' && !this.domain.newRecord) 
         || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T' 
         && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
