@@ -290,8 +290,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
 
-        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
+        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
         let uiLayout: any = { "adminDrawerView": adminDrawerView, "standardView": standardView };
         let uiLayoutString: string = JSON.stringify(uiLayout);
 

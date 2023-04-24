@@ -569,9 +569,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     updateRIIdentification(self) {
         console.log('updateRiIdentifciation');
-        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView);
-        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
+        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView, true);
+        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
 
         let uiLayout = {
             "RIDrawerView": RIDrawerView,

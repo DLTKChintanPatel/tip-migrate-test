@@ -4612,12 +4612,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
-        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView);
-        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView, true);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView, true);
+        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
         let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

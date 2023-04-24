@@ -734,9 +734,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     /** saveUILayout takes the current audit type and saves the 3 ui views to the server. */
     saveUIConfiguration(auditType: string, auditTypeRev: number) {
         //remove dataSource so the object is not saved in the json string in the database.
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
         //Create the layout object for persistence.
         let uiLayout = { "criticalView": criticalView, "standardView": standardView, "adminDrawerView": adminDrawerView };
         //Convert layout object to a string.

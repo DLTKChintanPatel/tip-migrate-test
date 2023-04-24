@@ -84,7 +84,7 @@ class UiLayoutUtils {
     generateUiLayoutString(allSections: Map<string, TipQaUiElement[]>) {
         let uiLayout = {};
         allSections.forEach((value: TipQaUiElement[], key: string) => {
-            uiLayout[key] = this.getViewWithoutDataSources(value);
+            uiLayout[key] = this.getViewWithoutDataSources(value, true);
         });
         let uiLayoutString = JSON.stringify(uiLayout); 
         return uiLayoutString;
