@@ -553,9 +553,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
-                
-                ($(this.domain.riinspwarningmodal.nativeElement) as any).modal('show');
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.warningClickOk());
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs.length !=0) {
