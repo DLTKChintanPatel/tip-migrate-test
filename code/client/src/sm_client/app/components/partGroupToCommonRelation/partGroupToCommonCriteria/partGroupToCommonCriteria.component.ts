@@ -312,7 +312,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             $log.info('Received: ', data);
             if (data.message) {
                 if (data.message == "No Operation Exists") {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                    this.warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_OPERATION");
                     //this.warningMessage = data.message; //update for vari[0] message;
                 } else {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -323,7 +323,8 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
                 // this.relationNewRecord = false;
                 // reject([]);
                 // angular.element("#pgrpToCommonRelWarningModal").modal("show");
-                showModal("#pgrpToCommonRelWarningModal");
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                // showModal("#pgrpToCommonRelWarningModal");
             } else {
                 // let params2 = {
                 //     "partGroup": this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
