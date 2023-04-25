@@ -219,6 +219,14 @@
                                         {{ vari[0].LIMIT_USER_TO_EDIT_OF_ROUTING_INSPECTION_STEPS_ONLY }}
                                     </label>
                                 </div>
+                                <div class="row equal-margin">
+                                    <label>
+                                        <dx-check-box (value)='false'
+                                            [(ngModel)]='shopFloorExecution.alwEditMfgPlanHeader'
+                                            [disabled]="viewOnlyUser"></dx-check-box>
+                                        {{ vari[0].ALLOW_USER_TO_EDIT_MANUFACTURING_PLAN_HEADER }}
+                                    </label>
+                                </div>
                             </div>
                         </div>
                     </fieldset>

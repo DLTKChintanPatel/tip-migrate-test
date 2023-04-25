@@ -20,9 +20,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService)
 
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.configurationinterface") && this.name == 'configurationInterface') {
-            this.domain.clear();
-        } 
+        
         this.domain.currentScreenName = this.name;
         if (this.tipSharedService.uiRouter.globals.params.listData) {
             this.domain.originalGridDataFromInterface = this.tipSharedService.uiRouter.globals.params.listData;
@@ -36,8 +34,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         })
-     
-        this.activate();
+
 
     }
 

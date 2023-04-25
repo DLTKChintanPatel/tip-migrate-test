@@ -325,9 +325,9 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
 
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView, "riskAssessmentView": riskAssessmentView };
         let uiLayoutString = JSON.stringify(uiLayout);
 

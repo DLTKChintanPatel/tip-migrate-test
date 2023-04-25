@@ -121,8 +121,8 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
             "whoModified":  userData.loginId,
             "businessUnit": userData.businessUnit,
             "rstatus":      "A",
-            "appliesToDm":       true,
-            "appliesToDmViewer": false
+            "appliesToDm":       "T",
+            "appliesToDmViewer": "F"
         };
     }
 
