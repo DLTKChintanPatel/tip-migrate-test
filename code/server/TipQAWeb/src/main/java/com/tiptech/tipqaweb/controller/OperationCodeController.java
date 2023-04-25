@@ -33,6 +33,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "OperationCodeController")
 public class OperationCodeController {
     
@@ -40,13 +46,22 @@ public class OperationCodeController {
     
     @Autowired
     private OperationCodeService operationCodeService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/getOperationCode", method = RequestMethod.PUT)
     public OperationCodeResponseDTO getOperationCode(@RequestBody OperationCodeRequestDTO request){
         OperationCodeResponseDTO operationCodeResponseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpRecord121", "NCfrmNcType372", "NCfrmNcProcess65", "SNfrmSnTestInsp5", "SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                operationCodeResponseDTO = operationCodeService.getOperationCode(request.getOperation(), request.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    operationCodeResponseDTO = operationCodeService.getOperationCode(request.getOperation(), request.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -60,8 +75,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/getOperationCodeQueryResult", method = RequestMethod.PUT)
     public OperationCodeQueryResponseDTO getOperationCodeQueryList(@RequestBody OperationCodeQueryRequestDTO request){
         OperationCodeQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmOperation953", "SFEfrmGOperation828", "SFEfrmManufacturingPlan822", "IPfrmIPCurrAutoLevel121", "IPfrmIpOperationToCrit121"};
         try {
-            response = operationCodeService.getOperationCodeQueryResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = operationCodeService.getOperationCodeQueryResult(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new OperationCodeQueryResponseDTO();
@@ -74,8 +95,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/getOperationSkillRelationList", method = RequestMethod.PUT)
     public OperationSkillRelationListResponseDTO getOperationSkillRelationListResponse(@RequestBody OperationSkillAndDefectRelationRequestDTO request){
         OperationSkillRelationListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822", "SFEfrmGOperation828", "MDfrmOperation953"};
         try {
-            response = operationCodeService.getOperationSkillRelationListResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = operationCodeService.getOperationSkillRelationListResult(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new OperationSkillRelationListResponseDTO();
@@ -88,8 +115,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/getOperationDefectRelationList", method = RequestMethod.PUT)
     public OperationDefectRelationListResponseDTO getOperationDefectRelationListResponse(@RequestBody OperationSkillAndDefectRelationRequestDTO request){
         OperationDefectRelationListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmOperation953", "SFEfrmGOperation828", "SFEfrmManufacturingPlan822"};
         try {
-            response = operationCodeService.getOperationDefectRelationListResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = operationCodeService.getOperationDefectRelationListResult(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new OperationDefectRelationListResponseDTO();
@@ -102,8 +135,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/getOperationCodeAuditTrail", method = RequestMethod.PUT)
     public OperationCodeAuditTrailResponseDTO getOperationDefectRelationListResponse(@RequestBody OperationCodeAuditTrailRequestDTO request){
         OperationCodeAuditTrailResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822","SFEfrmGOperation828", "MDfrmOperation953"};
         try {
-            response = operationCodeService.getOperationCodeAuditTrail(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = operationCodeService.getOperationCodeAuditTrail(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new OperationCodeAuditTrailResponseDTO();
@@ -116,8 +155,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/saveOrUpdateOperationCodeData", method = RequestMethod.PUT)
     public SaveOperationCodeResponseDTO saveOrUpdateOperationCodeData(@RequestBody SaveOperationCodeDataRequestDTO request){
         SaveOperationCodeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGOperation828", "MDfrmOperation953","SFEfrmManufacturingPlan822"};
         try {
-            response = operationCodeService.saveOrUpdateOperationCodeData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = operationCodeService.saveOrUpdateOperationCodeData(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOperationCodeResponseDTO();
@@ -131,9 +176,15 @@ public class OperationCodeController {
     @RequestMapping(value = "/getParentAndChildBuList", method = RequestMethod.PUT)
     public ParentChileBuListResponseDTO getParentAndChildBuList(@RequestBody BaseRequestDTO request){
         ParentChileBuListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGOperation828", "MDfrmOperation953", "SFEfrmManufacturingPlan822"};
         try {
-            if (request != null && request.validate()) {
-                response = operationCodeService.getParentAndChildBuList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = operationCodeService.getParentAndChildBuList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -147,8 +198,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/copyOperationCode", method = RequestMethod.PUT)
     public SaveOperationCodeResponseDTO copyOperationCodeData(@RequestBody CopyOperationCodeRequestDTO request){
         SaveOperationCodeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGOperation828", "MDfrmOperation953", "SFEfrmManufacturingPlan822"};
         try {
-            response = operationCodeService.copyOperationCodeData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = operationCodeService.copyOperationCodeData(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOperationCodeResponseDTO();
@@ -160,8 +217,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/getOperationToCommonCriteriaList", method = RequestMethod.PUT)
     public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(@RequestBody OperationCodeRequestDTO request){
         OperationCodeToCommonCriteriaResponseListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpOperationToCrit121"};
         try {
-            response = operationCodeService.getOperationToCommonCriteriaList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = operationCodeService.getOperationToCommonCriteriaList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new OperationCodeToCommonCriteriaResponseListDTO();
@@ -174,8 +237,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/getOperationToCommonCriteria", method = RequestMethod.PUT)
     public OperationCodeToCommonCriteriaResponseDTO getOperationToCommonCriteria(@RequestBody OperationToCommonCriteriaRequestDTO request){
         OperationCodeToCommonCriteriaResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpOperationToCrit121"};
         try {
-            response = operationCodeService.getOperationCodeToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = operationCodeService.getOperationCodeToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new OperationCodeToCommonCriteriaResponseDTO();
@@ -189,8 +258,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/createOrUpdateOperationToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO createOrUpdateOperationToCommonCriteria(@RequestBody OperationToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpOperationToCrit121"};
         try {
-            response = operationCodeService.createOrUpdateOperationCodeToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = operationCodeService.createOrUpdateOperationCodeToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -204,8 +279,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/insertMultipleOperationToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO insertMultipleOperationToCommonCriteria(@RequestBody OperationToCommonCriteriaListRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpOperationToCrit121"};
         try{
-            response = operationCodeService.createOrUpdateMultipleOpToCommonCriteria(request);            
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = operationCodeService.createOrUpdateMultipleOpToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         }catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -218,8 +299,14 @@ public class OperationCodeController {
     @RequestMapping(value = "/deleteOperationToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteOperationCodeToCommonCriteriaList(@RequestBody OperationToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpOperationToCrit121"};
         try {
-            response = operationCodeService.deleteOperationCodeToCommonCriteria( request );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = operationCodeService.deleteOperationCodeToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -233,9 +320,15 @@ public class OperationCodeController {
     @RequestMapping(value = "op/getOpCriteriaReqToolList", method = RequestMethod.PUT)
     public OpCriteriaReqToolListResponseDTO getOpCriteriaReqToolList(@RequestBody OpCriteriaReqToolListRequestDTO request){
         OpCriteriaReqToolListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822", "SFEfrmGOperation828", "MDfrmOperation953"};
         try{
-            if(request != null && request.validate()){
-                response = operationCodeService.getOpCriteriaReqToolList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = operationCodeService.getOpCriteriaReqToolList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e){
             logger.error("Exception Occured : " + e.getMessage(), e);

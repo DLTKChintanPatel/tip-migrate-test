@@ -4949,14 +4949,16 @@ public class TraceableConfigurationListService {
                     boolean validationPassed = true;
                     List<TraceableCustomData> upperLevelCustomData = ulsnToCustomData.getOrDefault(upperLevel.getUlsn(), new ArrayList<>());
                     Map<Long, TraceableCustomData> customDataMap = ListUtils.listToMap(upperLevelCustomData, TraceableCustomData::getElementId);
-                    for (Long elementId : request.getCustomElementIds()) {
-                        TraceableCustomData customData = customDataMap.getOrDefault(elementId, new TraceableCustomData());
-                        GUiRecordsToElements recToElem = recordsToElementsMap.get(customData.getElementId());
-                        if (!isNull(recToElem) && "T".equals(recToElem.getIsRequired()) && (isNull(customData) ||
-                                (isNullorEmpty(customData.getTextValue()) && isNull(customData.getDateValue()) && isNull(customData.getNumberValue())))) {
+                    if (request.getCustomElementIds() != null) {
+                        for (Long elementId : request.getCustomElementIds()) {
+                            TraceableCustomData customData = customDataMap.getOrDefault(elementId, new TraceableCustomData());
+                            GUiRecordsToElements recToElem = recordsToElementsMap.get(customData.getElementId());
+                            if (!isNull(recToElem) && "T".equals(recToElem.getIsRequired()) && (isNull(customData) ||
+                                    (isNullorEmpty(customData.getTextValue()) && isNull(customData.getDateValue()) && isNull(customData.getNumberValue())))) {
 
-                            validationPassed = false;
-                            break;
+                                validationPassed = false;
+                                break;
+                            }
                         }
                     }
                     if (!validationPassed) {

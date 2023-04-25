@@ -8,30 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BidCalculatorRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BidCalculatorResponseDTO;
-import com.tiptech.tipqadatamodel.dto.FullPurchasingDetailAuditTrailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GRouteCodeResponseDTO;
-import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailAuditTrailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseCreateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseDeleteRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseDeleteResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailMassUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PurchasingDetailUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.InspectionPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -43,10 +20,7 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -56,6 +30,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.tiptech.tipqaweb.controller.TCMInventoryMasterController.logger;
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 /**
@@ -429,6 +404,36 @@ public class SupplierManagementController {
             logger.error(e.getMessage(), e);
             response = new PurchasingDetailMassUpdateResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/printBidCalculator", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadBidCalculatorReport(@RequestBody BidCalculatorReportRequestDTO req){
+        ResponseEntity<byte[]> response = null;
+
+        try {
+            if (req != null) {
+                ReportResponseDTO attachment = bidCalculatorService.generateBidCalculatorReport(req);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }

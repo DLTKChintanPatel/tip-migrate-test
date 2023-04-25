@@ -49,6 +49,12 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import java.util.Map;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 //import com.tiptech.tipqaservices.service.SchedulerService;
 
 /**
@@ -75,6 +81,9 @@ public class DashboardController {
 
     @Autowired
     QueryDAO queryDAO;
+
+    @Autowired
+    private HttpSession httpSession;
 
     /*
         QUERY/DATA MANAGER END-POINTS

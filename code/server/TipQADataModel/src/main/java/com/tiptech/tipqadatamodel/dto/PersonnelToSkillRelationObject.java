@@ -21,6 +21,7 @@ public class PersonnelToSkillRelationObject {
     private String supervisor;
     private String deptNum;
     private String inspStampId;
+    private String rStatus;
 
     public PersonnelToSkillRelationObject(Object[] element) {
         this.pisn = element[0] != null? ((Number)element[0]).longValue() : 0;
@@ -33,6 +34,7 @@ public class PersonnelToSkillRelationObject {
         this.supervisor = (String)element[7];
         this.deptNum = (String)element[8];
         this.inspStampId = (String)element[9];
+        this.rStatus = (String)element[10];
     }
 
     public String getInspStampId() {
@@ -116,6 +118,12 @@ public class PersonnelToSkillRelationObject {
     public void setDeptNum(String deptNum) {
         this.deptNum = deptNum;
     }
-    
-    
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
 }

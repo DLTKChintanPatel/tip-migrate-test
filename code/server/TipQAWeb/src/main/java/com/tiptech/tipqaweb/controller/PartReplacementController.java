@@ -34,6 +34,7 @@ public class PartReplacementController {
     @RequestMapping(value = "/partReplacement/getSNParameter", method = RequestMethod.PUT)
     public PartReplacementSnParameterResponseDTO validateSnPrameter(@RequestBody PartReplacementSnParameterRequestDTO requestDTO) throws Exception {
         PartReplacementSnParameterResponseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (requestDTO != null && requestDTO.validate()) {
                 responseDTO = partReplacementService.getSNParameter(requestDTO);
@@ -49,6 +50,7 @@ public class PartReplacementController {
     @RequestMapping(value = "/partReplacement/getPartNumberBySn", method = RequestMethod.PUT)
     public PartReplacementPartNumberResponseDTO validateUlSn(@RequestBody PartReplacementPartNumberRequestDTO requestDTO) throws Exception {
         PartReplacementPartNumberResponseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (requestDTO != null && requestDTO.validate()) {
                 responseDTO = partReplacementService.getSNParameter(requestDTO);
@@ -64,6 +66,7 @@ public class PartReplacementController {
     @RequestMapping(value = "/partReplacement/getllPartNumberByllSn", method = RequestMethod.PUT)
     public PartReplacementPartNumberResponseDTO validateLlSn(@RequestBody PartReplacementPartNumberRequestDTO requestDTO) throws Exception {
         PartReplacementPartNumberResponseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (requestDTO != null && requestDTO.validate()) {
                 responseDTO = partReplacementService.getLlSNParameter(requestDTO);
@@ -79,6 +82,7 @@ public class PartReplacementController {
     @RequestMapping(value = "/partReplacement/getRrecordToChangePart", method = RequestMethod.PUT)
     public PartChangeResponseDTO getRecord(@RequestBody PartChangeRequestDTO requestDTO) throws Exception {
         PartChangeResponseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (requestDTO != null && requestDTO.validate()) {
                 responseDTO = partReplacementService.getRecordsToChangePart(requestDTO);
@@ -94,6 +98,7 @@ public class PartReplacementController {
     @RequestMapping(value = "/partReplacement/updateRrecordToChangePart", method = RequestMethod.PUT)
     public UpdatePartChangeResponseDTO updateRecord(@RequestBody UpdatePartChangeRequestDTO requestDTO) throws Exception {
         UpdatePartChangeResponseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (requestDTO != null && requestDTO.validate()) {
                 responseDTO = partReplacementService.updateRecordsToChangePart(requestDTO);
