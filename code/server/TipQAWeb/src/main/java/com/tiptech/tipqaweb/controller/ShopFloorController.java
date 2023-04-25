@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SerialNumberByStepRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SfeProductIdentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
@@ -262,10 +263,10 @@ public class ShopFloorController {
 
     @RequestMapping(value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT)
     public @ResponseBody
-    AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody WorkOrderRequestDTO req) {
+    AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody SerialNumberByStepRequestDTO req) {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
         try {
-            response = shopFloorService.getAssignedSerialNumberForWO(req);
+            response = shopFloorService.getAssignedSerialNumberForWOByStep(req);
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);

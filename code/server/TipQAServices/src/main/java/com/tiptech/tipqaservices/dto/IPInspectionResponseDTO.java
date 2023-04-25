@@ -22,6 +22,8 @@ import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -53,6 +55,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private String traceableWarningMessage;
     private IpSkipLot ipSkipLotRecord;
     private String isFromIpMainSerial;
+    private BigDecimal stepQty;
 
     //added for for grid of processCode's
     private List<IpRecordToProcDTO> processCodeRel;
@@ -280,5 +283,13 @@ public class IPInspectionResponseDTO extends BaseDTO {
 
     public void setIsFromIpMainSerial(String isFromIpMainSerial) {
         this.isFromIpMainSerial = isFromIpMainSerial;
+    }
+
+    public BigDecimal getStepQty() {
+        return stepQty;
+    }
+
+    public void setStepQty(BigDecimal stepQty) {
+        this.stepQty = stepQty;
     }
 }

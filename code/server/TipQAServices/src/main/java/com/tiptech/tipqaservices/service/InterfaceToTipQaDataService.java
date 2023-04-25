@@ -2884,17 +2884,21 @@ public class InterfaceToTipQaDataService {
             workOrder.setRouteReleased("T");
             workOrder.setTemplateRouteNumberUsed(0L);
             workOrder.setAdddate(dateUtils.getDate());
-            workOrder.setOrderQty(stgWorkOrder.getOrderQty());
             workOrder.setPlanApprovalStatus("APPROVED");
             workOrder.setRouteRev(1L);
             workOrder.setWorkOrderNoteMtsn(stgWorkOrderCopy.getWorkOrderNoteMtsn());
+        }
+        
+        if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())) {
+            workOrder.setOrderQty(stgWorkOrder.getOrderQty());
         }
 
         if (workOrder.getRouteRev() == null) {
             workOrder.setRouteRev(1L);
         }
 
-        applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), null);
+        String[] propertiesToSkip = {"orderQty"}; 
+        applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), propertiesToSkip);
         workOrder.setJobdate(dateUtils.convertToUTCTimezone(stgWorkOrder.getJobDate(), interfaceTimeZoneId));
         workOrder.setHostOrganization(isOracleERP ? stgWorkOrder.getWarehouse() : stgWorkOrder.getHostOrganization());
         workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
@@ -3682,13 +3686,28 @@ public class InterfaceToTipQaDataService {
                 ", Date Code: " + gWoPickList.getDateCode() +
                 ", Heat Code: " + gWoPickList.getHeatCode();
     }
+    
+    public void updateOperationSteps(GWorkOrders gWorkOrders) {
+        List<GWorkOrderOperationSteps> stepList = workOrderDAO.getGWorkOrderOperationSteps(gWorkOrders.getWorkOrder(), 
+                gWorkOrders.getBusinessUnit());
+        if (!stepList.isEmpty()) {
+            for (GWorkOrderOperationSteps gWorkOrderOperationSteps : stepList) {
+                gWorkOrderOperationSteps.setStepQty(gWorkOrders.getOrderQty());
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+            }
+        }
+        return;
+    }
 
 
     private void evaluateManufacture(GWorkOrders gWorkOrders, GItemMaster itemMaster, GItemMasterExt gItemMasterExt) throws SQLException {
         List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(gWorkOrders.getBusinessUnit());
 
         if(gWorkOrders.getPlanNumber() != 0 || !"REL".equals(gWorkOrders.getWorkOrderStatus())) {
-           return;
+            if ("REL".equals(gWorkOrders.getWorkOrderStatus())) {
+                updateOperationSteps(gWorkOrders);
+            }
+            return;
         }
         logger.debug("MFGDEBUG =>gItemMasterExt record is " + gItemMasterExt);
         if (itemMaster != null && gItemMasterExt != null && !isNullorEmpty(
@@ -3845,6 +3864,7 @@ public class InterfaceToTipQaDataService {
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
         Date now = dateUtils.getCurrentUTCDate();
         logger.debug("MFGDEBUG =>Adding WO Step Relation for GWorkOrder " + workOrder);
+        Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
         if (!isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
             GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits,
                     workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed(),
@@ -3883,8 +3903,12 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())) {
+                    gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
+                }
                 // GRouteOperationSteps does not have MfgPercentageCmplt field
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
+
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
@@ -3915,7 +3939,11 @@ public class InterfaceToTipQaDataService {
                 if (gWorkOrderOperationSteps.getQtyMfg() == null) {
                     gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
                 }
+                if (newRecord || "REL".equals(workOrder.getWorkOrderStatus())) {
+                    gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
+                }
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
+                
                 gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());

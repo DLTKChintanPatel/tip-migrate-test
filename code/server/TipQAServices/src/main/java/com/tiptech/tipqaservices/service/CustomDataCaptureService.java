@@ -1308,7 +1308,7 @@ public class CustomDataCaptureService {
         batchRecord.setSfeBatchRecordsPk(groupRecord.getSfeBatchRecordsPk());
         batchRecord.setBatchNumber(groupRecord.getBatchNumber() != null ? groupRecord.getBatchNumber() : "001");
         batchRecord.setBusinessUnit(groupRecord.getBusinessUnit());
-        batchRecord.setQuantity(groupRecord.getQuantity());
+        batchRecord.setQuantity(BigDecimal.valueOf(groupRecord.getQuantity()));
         batchRecord.setSnsn(groupRecord.getMinStepSn());
         batchRecord.setStatus(groupRecord.getStatus());
         batchRecord.setRevision(groupRecord.getBatchRevision());

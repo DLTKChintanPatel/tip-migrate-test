@@ -1819,8 +1819,9 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameter( "subStepOrder", subStepOrder );
         query.setParameter( "businessUnit", businessUnit );
 
-        long value = ( (Number) query.uniqueResult() ).longValue();
-        logger.error("TWJ-8760: End of getMinStepSn ");
+        Object result = query.uniqueResult();
+
+        long value = isNull(result) ? 0L : ((Number) query.uniqueResult()).longValue();
         return value;
     }
 
