@@ -6,7 +6,7 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent,
     SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
     RowValidatingEvent, DisposingEvent, RowRemovingEvent,InitializedEvent,
-    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, RowDblClickEvent } from "devextreme/ui/data_grid";
+    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 import DevExpress from "devextreme";
 

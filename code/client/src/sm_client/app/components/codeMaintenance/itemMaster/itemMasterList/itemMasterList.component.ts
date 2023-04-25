@@ -259,22 +259,6 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             }
         };
 
-        /*
-        // Double click not working ... 
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
-                    this.navigateToDetailPage();
-                } else {
-                    this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-                    this.changeSelectedRow();
-                }
-            }
-        };
-        */
-
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 $log.info('onRowClick', e);
