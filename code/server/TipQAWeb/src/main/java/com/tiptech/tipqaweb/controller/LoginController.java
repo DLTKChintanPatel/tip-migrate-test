@@ -279,8 +279,8 @@ public class LoginController {
                 HttpSession currentSession = request.getSession();
                 if(currentSession != null){
                     currentSession.setAttribute("passphrase", passphrase);
-                    currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
-                    currentSession.setAttribute("userLogin", response.getLoginId());
+//                    currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
+//                    currentSession.setAttribute("userLogin", response.getLoginId());
                     response.setPassPhrase(passphrase);
                 }
 
@@ -398,6 +398,12 @@ public class LoginController {
             System.out.println("userParams: " + userParams);
             if(!userParamsResp.isEmpty()) {
                 response.setUserParameters(userParamsResp);
+            }
+            // TWJ-9437 - Set menuAccessMap in getUser call such that SAML user will have menuAccessMap in currentSession.
+            HttpSession currentSession = request.getSession();
+            if(currentSession != null){
+                currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
+                currentSession.setAttribute("userLogin", response.getLoginId());
             }
 
             if (addTipInfoToAuth) {
