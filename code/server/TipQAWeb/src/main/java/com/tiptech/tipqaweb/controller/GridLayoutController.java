@@ -19,6 +19,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "GridLayoutController")
 public class GridLayoutController {
 
@@ -26,16 +32,25 @@ public class GridLayoutController {
     
     @Autowired
     private GridLayoutService gridLayoutService;
-    
+
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/getGridLayout", method = RequestMethod.PUT)
     public GridLayoutDTO getGridLayout(@RequestBody GetGridLayoutRequestDTO req){
         GridLayoutDTO response = null;
-        try {    
-            if (req != null && req.validate()) {
-            //GridLayoutDTO gridLayoutDTO = gridLayoutService.getGridLayout(req);
-            //return gridLayoutDTO;
-            response = gridLayoutService.getGridLayout(req);
-            return response;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    //GridLayoutDTO gridLayoutDTO = gridLayoutService.getGridLayout(req);
+                    //return gridLayoutDTO;
+                    response = gridLayoutService.getGridLayout(req);
+                    return response;
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(req.toString());
@@ -51,6 +66,7 @@ public class GridLayoutController {
     @RequestMapping(value = "/setGridLayout", method = RequestMethod.PUT)
     public SetGridLayoutResponseDTO setGridLayout(@RequestBody GridLayoutDTO layout){
         SetGridLayoutResponseDTO response = null;
+        //this end-point is being called from generic component tip-dx-list-helper
         try {
             if (layout != null && layout.validate()) {
                 //SetGridLayoutResponseDTO setGridLayoutResponseDTO = gridLayoutService.setGridLayout(layout);
@@ -71,6 +87,7 @@ public class GridLayoutController {
     @RequestMapping(value = "/getGridConfigList", method = RequestMethod.PUT)
     public GridConfigListDTO getGridConfigList(@RequestBody GetGridLayoutRequestDTO req){
         GridConfigListDTO response = null;
+        //this end-point is being called from generic component-tip-dx-list-helper, base-component, tip-find-form-save-query
         try {  
             if (req != null && req.validate()) {
                 //GridConfigListDTO gridConfigs = gridLayoutService.getGridConfigList(req);
@@ -90,6 +107,7 @@ public class GridLayoutController {
     @RequestMapping(value = "/deleteGridConfig", method = RequestMethod.PUT)
     public GridConfigDeleteResponseDTO deleteGridConfig(@RequestBody GridConfigDeleteRequestDTO req) {
         GridConfigDeleteResponseDTO response = null;
+        //this end-point is being called from generic component-tip-dx-list-helper, base-component, tip-find-form-save-query
         try {
             if (req != null && req.validate()) {
                 response = gridLayoutService.deleteGridConfig(req);
@@ -105,6 +123,7 @@ public class GridLayoutController {
     @RequestMapping(value = "/updateGridLayout", method = RequestMethod.PUT)
     public GridConfigUpdateResponseDTO updateGridLayout(@RequestBody GridConfigDTO request) {
         GridConfigUpdateResponseDTO response = null;
+        //this end-point is being called from tip-find-form-save-query and generic component-tip-dx-list-helper
         try {
             if (request != null && request.validate()) {
                 //GridConfigUpdateResponseDTO response = gridLayoutService.updateGridConfig(request);

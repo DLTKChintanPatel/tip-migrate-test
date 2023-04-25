@@ -162,6 +162,11 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+
 /**
  *
  * @author Anand
@@ -192,15 +197,24 @@ public class CorrectiveActionController {
     @Autowired
     private PushNotificationService pushNotificationService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     
     @LoggableList
     @RequestMapping(value = "/ca/queryCAList", method = RequestMethod.PUT)
     public @ResponseBody
     CaListResponseDTO queryCAList(@RequestBody QueryRequestDTO req) {
         CaListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.queryCAList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.queryCAList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -235,9 +249,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaApprovalsListResponseDTO getCAApprovalsList(@RequestBody CaApprovalsListRequestDTO req) {
         CaApprovalsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsApprovals336"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCAApprovalsList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCAApprovalsList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaApprovalsListResponseDTO();
@@ -253,9 +273,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CorrectiveActionResponseDTO getCA(@RequestBody CorrectiveActionRequestDTO req) {
         CorrectiveActionResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SPCfrmSpcPastResults302", "CAfrmCaProcess1", "CAtsClosure336"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCorrectiveAction(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCorrectiveAction(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CorrectiveActionResponseDTO();
@@ -270,6 +296,7 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaCategoryListResponseDTO getCaCategoryList(@RequestBody BaseRequestDTO req) {
         CaCategoryListResponseDTO response = null;
+        //this end-point is being called from the find-form component tip-asset-category-find-form
         try {
             if (req != null && req.validate()) {
                 response = correctiveActionService.getCaCategoryList(req);
@@ -287,9 +314,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaTypesResponseDTO getCaTypes(@RequestBody CaTypesRequestDTO req) {
         CaTypesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCaTypesToCreate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCaTypesToCreate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaTypesResponseDTO();
@@ -304,9 +337,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaTypesResponseDTO getCATypesToGenerateCAFromAM(@RequestBody CaTypesForAmRequestDTO req) {
         CaTypesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCATypesToGenerateCAFromAM(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCATypesToGenerateCAFromAM(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaTypesResponseDTO();
@@ -321,9 +360,16 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaTypesResponseDTO getCATypesToGenerateCAFromAM(@RequestBody BaseRequestDTO req) {
         CaTypesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SPCfrmSpcPastResults302"};
+
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCATypesToGenerateCAFromSPC(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCATypesToGenerateCAFromSPC(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaTypesResponseDTO();
@@ -338,9 +384,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaTaskPlanListDTO getCaTaskPlan(@RequestBody CaTaskPlanRequestDTO req) {
         CaTaskPlanListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaEscalation160", "CAfrmCaProcess1"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCaTaskPlan(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCaTaskPlan(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaTaskPlanListDTO();
@@ -357,12 +409,18 @@ public class CorrectiveActionController {
         //CaTaskPlanTemplateDTO response = new CaTaskPlanTemplateDTO();
         CaTaskPlanTemplateDTO response = null;
         //List<CaTaskPlanTemplateResponseDTO> taskPlans = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (req != null && req.validate()) {
-                List<CaTaskPlanTemplateResponseDTO> taskPlans;
-                taskPlans = correctiveActionService.getTaskPlanTemplate(req);
-                response = new CaTaskPlanTemplateDTO();
-                response.setTaskPlanTemplates(taskPlans);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    List<CaTaskPlanTemplateResponseDTO> taskPlans;
+                    taskPlans = correctiveActionService.getTaskPlanTemplate(req);
+                    response = new CaTaskPlanTemplateDTO();
+                    response.setTaskPlanTemplates(taskPlans);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaTaskPlanTemplateDTO();
@@ -379,6 +437,7 @@ public class CorrectiveActionController {
         //CaTaskPlanTemplateDTO response = new CaTaskPlanTemplateDTO();
         CaTaskPlanTemplateDTO response = null;
         //List<CaTaskPlanTemplateResponseDTO> taskPlans = null;
+        //This end-point is being called from find-form component tip-ca-task-plan-template-find-form
         try {
             if (req != null && req.validate()) {
                 List<CaTaskPlanTemplateResponseDTO> taskPlans;
@@ -399,9 +458,16 @@ public class CorrectiveActionController {
     public @ResponseBody
     PartNumberResponseDTO getCaPartNumber(@RequestBody PartNumberRequestDTO req) {
         PartNumberResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1", "NCfrmNcProcess65", "RIfrmRIInspect2"};
+        //
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getPartNumber(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getPartNumber(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new PartNumberResponseDTO();
@@ -416,9 +482,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaCreateOrUpdateResponseDTO createOrUpdate(@RequestBody CaCreateOrUpdateRequestDTO req) {
         CaCreateOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1", "CAtsClosure336", "CAtsFollowup336", "SPCfrmSpcPastResults302"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.createOrUpdate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.createOrUpdate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaCreateOrUpdateResponseDTO();
@@ -433,9 +505,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CalineDListDTO saveDiscrepancy(@RequestBody CalineDListDTO req) {
         CalineDListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsDiscrepancy336", "CAfrmCaProcess1", "SPCfrmSpcPastResults302"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.saveDiscrepancy(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.saveDiscrepancy(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CalineDListDTO();
@@ -450,9 +528,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CorrectHistListResponseDTO getCorrectHistList(@RequestBody CorrectHistListRequestDTO req) {
         CorrectHistListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsDiscrepancy336"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCorrectHistList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCorrectHistList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CorrectHistListResponseDTO();
@@ -467,9 +551,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaTaskPlanListDTO saveTaskPlans(@RequestBody CaTaskPlanUpdateDTO req) {
         CaTaskPlanListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCauseCorrect336", "CAfrmCaProcess1"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.updateCaTaskPlan(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.updateCaTaskPlan(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaTaskPlanListDTO();
@@ -484,9 +574,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CalineCaCoListDTO saveCauseCorrectiveAction(@RequestBody CalineCaCoListDTO req) {
         CalineCaCoListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCauseCorrect336"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.saveCauseCorrectiveAction(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.saveCauseCorrectiveAction(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CalineCaCoListDTO();
@@ -501,9 +597,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CalineClsListDTO saveClosure(@RequestBody CalineClsListDTO req) {
         CalineClsListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsClosure336"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.saveClosure(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.saveClosure(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CalineClsListDTO();
@@ -518,21 +620,27 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaProcessResponseDTO processToNextCaState(@RequestBody CaProcessRequestDTO req) {
         CaProcessResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1", "CAtsFollowup336", "CAtsDiscrepancy336", "CAtsClosure336", "CAtsCauseCorrect336", "CAtsApprovals336"};
         try {
-            if (req != null && req.validate()) {
-                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
-                if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish("CA"+req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
-                } else {
-                    response = new CaProcessResponseDTO();
-                    response.setMessage("UNABLE_TO_GET_LOCK");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
+                    if (lockRes.isSuccess()) {
+                        pushNotificationService.publish("CA" + req.getCasn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                    } else {
+                        response = new CaProcessResponseDTO();
+                        response.setMessage("UNABLE_TO_GET_LOCK");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+
+                    response = correctiveActionService.processToNextCaState(req);
+
+                    lockRes = recordLockingService.unLockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit());
                 }
-
-                response = correctiveActionService.processToNextCaState(req);
-
-                lockRes = recordLockingService.unLockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit());
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaProcessResponseDTO();
@@ -547,9 +655,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     ValidateApprovedGrpResponseDTO validateApprovedGrp(@RequestBody ValidateApprovedGrpRequestDTO req) {
         ValidateApprovedGrpResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "CMfrmCmProcess1130", "CHtsApprovals503", "CAtsApprovals336", "DMtsApprovals659", "FMEfrmFmeProcess", "SFEfrmManufacturingPlan822", "NCtsApprovals349", "NCfrmNcProcess65", "RSKfrmRskProcess1114"};
         try {
-            if (req != null && req.validate()) {
-                response = approvalGroupService.validateApprovedGrp(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = approvalGroupService.validateApprovedGrp(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new ValidateApprovedGrpResponseDTO();
@@ -564,9 +678,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaProcessResponseDTO createNewCAApproval(@RequestBody CaProcessRequestDTO req) {
         CaProcessResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsApprovals336"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.createNewCAApproval(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.createNewCAApproval(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaProcessResponseDTO();
@@ -581,9 +701,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     ReassignCaResponseDTO reassignCaRecord(@RequestBody ReassignCaRequestDTO request) {
         ReassignCaResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1", "CAtsCauseCorrect336", "CAtsDiscrepancy336"};
         try {
-            if (request != null && request.validate()) {
-                response = correctiveActionService.reassignCaRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = correctiveActionService.reassignCaRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -598,9 +724,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaStdLinesResponseDTO reassignCorrectiveAction(@RequestBody CaStdLinesRequestDTO req) {
         CaStdLinesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaType416", "CAtsDiscrepancy336", "CAtsFollowup336", "NCtsDisposition349"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getStandardText(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getStandardText(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaStdLinesResponseDTO();
@@ -615,9 +747,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CAApprovalCommentsResponseDTO saveUpdateApprovalComments(@RequestBody CAApprovalCommentsRequestDTO req) {
         CAApprovalCommentsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsApprovals336"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.saveUpdateApprovalComments(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.saveUpdateApprovalComments(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CAApprovalCommentsResponseDTO();
@@ -632,9 +770,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CASortApprovalResponseDTO sortApprovals(@RequestBody CASortApprovalRequestDTO req) {
         CASortApprovalResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsApprovals336"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.sortApprovals(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.sortApprovals(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CASortApprovalResponseDTO();
@@ -649,9 +793,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     RecordLockingResponseDTO unlockCorrectiveAction(@RequestBody RecordLockingRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1", "CAtsApprovals336", "CAtsCauseCorrect336", "CAtsClosure336", "CAtsDiscrepancy336", "CAtsFollowup336"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                return recordLockingService.unLockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    return recordLockingService.unLockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -668,12 +818,18 @@ public class CorrectiveActionController {
     public @ResponseBody
     RecordLockingResponseDTO lockCorrectiveAction(@RequestBody RecordLockingRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1" , "CAtsApprovals336" , "CAtsCauseCorrect336", "CAtsClosure336", "CAtsDiscrepancy336", "CAtsFollowup336"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
-                if(response.isSuccess()) {        
-                    pushNotificationService.publish("CA"+aRequest.getLockSN()+aRequest.getBusinessUnit(), response.getLockStatus());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+                    if (response.isSuccess()) {
+                        pushNotificationService.publish("CA" + aRequest.getLockSN() + aRequest.getBusinessUnit(), response.getLockStatus());
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -690,15 +846,18 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaCreateOrUpdateResponseDTO correctiveActionCleanup(@RequestBody CorrectiveActionCleanupRequestDTO aRequest, HttpServletRequest request) {
         CaCreateOrUpdateResponseDTO response = null;
-
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         //Do logout
+        if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
         try {
-            if (aRequest != null && aRequest.validate()) {
-                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-                userLoginRequestDTO.setLoginId(aRequest.getLoginId());
-                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
-            }
+                if (aRequest != null && aRequest.validate()) {
+                    UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                    userLoginRequestDTO.setLoginId(aRequest.getLoginId());
+                    userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                    userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+                }
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaCreateOrUpdateResponseDTO();
@@ -769,6 +928,9 @@ public class CorrectiveActionController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        }else{
+            throw new IllegalStateException("Unauthorized Access");
+        }
 
         return response;
     }
@@ -777,9 +939,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CorrectiveActionResponseDTO createLinkedCa(@RequestBody CreateLinkedCAFromAMRequestDTO req) {
         CorrectiveActionResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.createLinkedCA(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.createLinkedCA(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CorrectiveActionResponseDTO();
@@ -794,9 +962,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaFactoryCodeResponseDTO getFactoryCodeList(@RequestBody CaFactoryCodeRequestDTO req) {
         CaFactoryCodeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getFactoryCodeList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getFactoryCodeList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaFactoryCodeResponseDTO();
@@ -810,22 +984,27 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/getReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadReport(@ModelAttribute CaReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = correctiveActionReportService.generateCorrectiveActionReport(req);
 
-            ReportResponseDTO attachment = correctiveActionReportService.generateCorrectiveActionReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            headers.setContentDispositionFormData("attachment", filename);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            //ResponseEntity<byte[]> response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-
-            return response;
+                return response;
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -842,9 +1021,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     caPwAdminResponseDTO getPwadmin(@RequestBody pwAdminRequestDTO request) {
         caPwAdminResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGMotd326", "CHfrmChProcess502", "CAfrmCaProcess1", "NCfrmNcProcess65", "SPCfrmSpcPastResults302"};
         try {
-            if (request != null && request.validate()) {
-                response = correctiveActionService.getPwadmin(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = correctiveActionService.getPwadmin(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new caPwAdminResponseDTO();
@@ -859,9 +1044,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CorrectiveActionVerifyResponseDTO verifyCorrectiveAction(@RequestBody CorrectiveActionVerifyRequestDTO req) {
         CorrectiveActionVerifyResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsProduct503", "CHtsComplaint503", "CHtsEvaluation503", "NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349"};
         try {
-            if(req != null && req.validate()) {
-                response = correctiveActionService.verifyCorrectiveAction(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.verifyCorrectiveAction(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new CorrectiveActionVerifyResponseDTO();
@@ -875,9 +1066,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaLinkedDocumentInsertResponseDTO insertCaLinkedDocument(@RequestBody CaLinkedDocumentInsertRequestDTO req) {
         CaLinkedDocumentInsertResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349"};
         try {
-            if(req != null && req.validate()) {
-                response = correctiveActionService.insertCaLinkedDocument(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.insertCaLinkedDocument(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new CaLinkedDocumentInsertResponseDTO();
@@ -890,9 +1087,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/getCaActionHistoryList", method = RequestMethod.PUT)
     public @ResponseBody CaActionHistoryListResponseDTO getCaActionHistoryList(@RequestBody CaRequestDTO aRequest) {
         CaActionHistoryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = correctiveActionService.getCaActionHistoryList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = correctiveActionService.getCaActionHistoryList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -906,9 +1109,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/getCaProcessReportList", method = RequestMethod.PUT)
     public @ResponseBody CaProcessReportListResponseDTO getCaProcessReportList(@RequestBody CaProcessReportRequestDTO aRequest) {
         CaProcessReportListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1", "CAfrmCaProcessReport416"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = correctiveActionReportService.getCaProcessReportList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = correctiveActionReportService.getCaProcessReportList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -922,9 +1131,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/updateSaveCaProcessReportRecord", method = RequestMethod.PUT)
     public @ResponseBody CaProcessReportUpdateSaveResponseDTO updateSaveCaProcessReportRecord(@RequestBody CaProcessReportUpdateSaveRequestDTO aRequest) {
         CaProcessReportUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcessReport416"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = correctiveActionReportService.updateSaveCaProcessReportRecord(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = correctiveActionReportService.updateSaveCaProcessReportRecord(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -938,9 +1153,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/deleteCaProcessReportRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaProcessReportRecord(@RequestBody CaProcessReportRequestDTO aRequest) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcessReport416"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = correctiveActionReportService.deleteCaProcessReportRecord(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = correctiveActionReportService.deleteCaProcessReportRecord(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -954,9 +1175,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/getCaLetterList", method = RequestMethod.PUT)
     public @ResponseBody CaLetterListResponseDTO getCaLetterList(@RequestBody CaLetterRequestDTO aRequest) {
         CaLetterListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaLetter416"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = correctiveActionReportService.getCaLetterList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = correctiveActionReportService.getCaLetterList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -970,9 +1197,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/updateSaveCaLetterRecord", method = RequestMethod.PUT)
     public @ResponseBody CaLetterUpdateSaveResponseDTO updateSaveCaLetterRecord(@RequestBody CaLetterUpdateSaveRequestDTO aRequest) {
         CaLetterUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaLetter416"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = correctiveActionReportService.updateSaveCaLetterRecord(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = correctiveActionReportService.updateSaveCaLetterRecord(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -986,6 +1219,7 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/deleteCaLetterRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaLetterRecord(@RequestBody CaLetterRequestDTO aRequest) {
         BaseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = correctiveActionReportService.deleteCaLetterRecord(aRequest);
@@ -1002,9 +1236,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/getCaProcessCodeList", method = RequestMethod.PUT)
     public @ResponseBody ProcessCodeListResponseDTO getCaProcessCodeList(@RequestBody CaProcessCodeListRequestDTO aRequest) {
         ProcessCodeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaType416"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = correctiveActionService.getCaProcessCodeList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = correctiveActionService.getCaProcessCodeList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1018,6 +1258,7 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/getCaCodeList", method = RequestMethod.PUT)
     public @ResponseBody CaCodeListResponseDTO getCaCodeList(@RequestBody CaCodeListRequestDTO aRequest) {
         CaCodeListResponseDTO response = null;
+        //This end-point is being called from a find-form component
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = correctiveActionService.getCaCodeList(aRequest);
@@ -1034,20 +1275,26 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/pareto", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadParetoReport(@RequestBody CaParetoRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaParetoRpt112"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = correctiveActionReportService.generateParetoReport(req);
+                    ReportResponseDTO attachment = correctiveActionReportService.generateParetoReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1065,28 +1312,34 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/lateLetter", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadLateLetterReport(@RequestBody CaLateLetterRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaLateNoticeRpt112"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = correctiveActionReportService.generateLateLetterReport(req);
+                    ReportResponseDTO attachment = correctiveActionReportService.generateLateLetterReport(req);
 
-                byte[] contents = attachment.getAttachment();
-                String message = attachment.getMessage();
-                HttpHeaders headers = new HttpHeaders();
+                    byte[] contents = attachment.getAttachment();
+                    String message = attachment.getMessage();
+                    HttpHeaders headers = new HttpHeaders();
 
-                if (!isNullorEmpty(message)) {
-                    headers.add("Warning", message);
-                    headers.add("Access-Control-Expose-Headers", "Warning");
-                    headers.setContentDispositionFormData("", "");
-                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-                } else {
-                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                    String filename = attachment.getFilename();
-                    headers.setContentDispositionFormData("attachment", filename);
-                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    if (!isNullorEmpty(message)) {
+                        headers.add("Warning", message);
+                        headers.add("Access-Control-Expose-Headers", "Warning");
+                        headers.setContentDispositionFormData("", "");
+                        response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    } else {
+                        headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                        String filename = attachment.getFilename();
+                        headers.setContentDispositionFormData("attachment", filename);
+                        headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                        headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                        response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1105,20 +1358,26 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/agingReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadAgingReport(@RequestBody CaAgingReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaAgingRpt112"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = correctiveActionReportService.generateAgingReport(req);
+                    ReportResponseDTO attachment = correctiveActionReportService.generateAgingReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1137,20 +1396,26 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/listingReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadListingReport(@RequestBody CaListingReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaListCaRpt112"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = correctiveActionReportService.generateListingReport(req);
+                    ReportResponseDTO attachment = correctiveActionReportService.generateListingReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1169,20 +1434,26 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/caToChRelation", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadCaToChRelationReport(@RequestBody CAToCHRelationRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaRelaCaToChRpt112"};
         try {
-            ReportResponseDTO attachment = correctiveActionReportService.generateCaToChRelationReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = correctiveActionReportService.generateCaToChRelationReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -1199,9 +1470,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CorrectListResponseDTO getCaListForEsca(@RequestBody CaListEscalationRequestDTO req) {
         CorrectListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaEscalation160"};
         try {
-            if (req.getBusinessUnit() != null) {
-                response = correctiveActionService.getCaListForEsca(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getBusinessUnit() != null) {
+                    response = correctiveActionService.getCaListForEsca(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CorrectListResponseDTO();
@@ -1216,9 +1493,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CorrectListResponseDTO saveCaEscalationData(@RequestBody SaveCaEscalationDataRequestDTO req) {
         CorrectListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaEscalation160"};
         try {
-            if (!isNull(req.getCorrect())) {
-                response = correctiveActionService.saveCaEscalationData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (!isNull(req.getCorrect())) {
+                    response = correctiveActionService.saveCaEscalationData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CorrectListResponseDTO();
@@ -1233,6 +1516,7 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaCategoryListResponseDTO getCaCategoryList(@RequestBody CaCategoryListRequestDTO req) {
         CaCategoryListResponseDTO response = null;
+        //this end-point is being called from find-form component tip-asset-category-find-form
         try {
             if (req != null && req.validate()) {
                 response = correctiveActionService.getCaCategories(req);
@@ -1249,6 +1533,7 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/updateCaCategory", method = RequestMethod.PUT)
     public ResultDTO updateDMCategory(@RequestBody CACategorySaveUpdateRequestDTO req) {
         ResultDTO response = new ResultDTO();
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = correctiveActionService.saveUpdateCaCategoryData(req);
@@ -1266,9 +1551,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaHumanFactoryCategoryListResponseDTO getCaHumanFactoryCategoryListByQuery(@RequestBody CaHumanFactoryCategoryListRequestDTO req) {
         CaHumanFactoryCategoryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaHumanFactorCategory168"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCaHumanFactoryCategories(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCaHumanFactoryCategories(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaHumanFactoryCategoryListResponseDTO();
@@ -1282,9 +1573,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/updateCaHumanFactoryCategory", method = RequestMethod.PUT)
     public ResultDTO updateCaHumanFactoryCategory(@RequestBody CAHumanFactoryCategorySaveUpdateRequestDTO req) {
         ResultDTO response = new ResultDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaHumanFactorCategory168"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.saveUpdateCaHumanFactoryCategoryData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.saveUpdateCaHumanFactoryCategoryData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -1299,9 +1596,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     RiskAssessmentLevelListResponseDTO getRiskAssessmentLevelListByQuery(@RequestBody RiskAssessmentLevelListRequestDTO req) {
         RiskAssessmentLevelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqTracking1076", "CMfrmCmTracking1131", "MDfrmGRiskAssessmentLevel953"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getRiskAssessmentLevels(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getRiskAssessmentLevels(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RiskAssessmentLevelListResponseDTO();
@@ -1315,9 +1618,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/updateRiskAssessmentLevel", method = RequestMethod.PUT)
     public RiskAssessmentLevelSaveUpdateRequestDTO updateRiskAssessmentLevel(@RequestBody RiskAssessmentLevelSaveUpdateRequestDTO req) {
         RiskAssessmentLevelSaveUpdateRequestDTO response = new RiskAssessmentLevelSaveUpdateRequestDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmGRiskAssessmentLevel953"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.saveUpdateRiskAssessmentLevelData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.saveUpdateRiskAssessmentLevelData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -1332,9 +1641,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaTemplateNameListResponseDTO getTemplateNameList(@RequestBody CaTemplateNameListRequestDTO req) {
         CaTemplateNameListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaTaskPlanTemplates160"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getTemplateNameList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getTemplateNameList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaTemplateNameListResponseDTO();
@@ -1349,9 +1664,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaTaskPlanTemplateNameResponseDTO getCaTaskPlanTemplateNameData(@RequestBody CaTaskPlanTemplateNameRequestDTO req) {
         CaTaskPlanTemplateNameResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaTaskPlanTemplates160"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCaTaskPlanTemplateNameData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCaTaskPlanTemplateNameData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaTaskPlanTemplateNameResponseDTO();
@@ -1366,9 +1687,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaTaskPlanTemplateNameResponseDTO saveCaTaskPlanCaCodeTemplate(@RequestBody CaTaskPlanCaCodeTemplateSaveRequestDTO req) {
         CaTaskPlanTemplateNameResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaTaskPlanTemplates160"};
         try {
-            if (req.getTaskPlanTemplateLowerData() != null) {
-                response = correctiveActionService.saveCaTaskPlanCaCodeTemplate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getTaskPlanTemplateLowerData() != null) {
+                    response = correctiveActionService.saveCaTaskPlanCaCodeTemplate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaTaskPlanTemplateNameResponseDTO();
@@ -1383,8 +1710,14 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaTaskPlanTemplateNameResponseDTO deleteCaCodeTemplateData(@RequestBody CaTaskPlanCaCodeTemplateDeleteRequestDTO req) {
         CaTaskPlanTemplateNameResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaTaskPlanTemplates160"};
         try {
-            response = correctiveActionService.deleteCaCodeTemplateData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = correctiveActionService.deleteCaCodeTemplateData(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new CaTaskPlanTemplateNameResponseDTO();
             logger.error(e.getMessage(), e);
@@ -1398,9 +1731,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaTemplateNameListResponseDTO saveTaskPlanUpperData(@RequestBody SaveCaTaskPlanTemplateUpperDTO req) {
         CaTemplateNameListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaTaskPlanTemplates160"};
         try {
-            if (req.getTemplateName() != null) {
-                response = correctiveActionService.saveTaskPlanUpperData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.getTemplateName() != null) {
+                    response = correctiveActionService.saveTaskPlanUpperData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaTemplateNameListResponseDTO();
@@ -1414,15 +1753,27 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/caGeneral/deleteTaskPlanUpperData", method = RequestMethod.PUT)
     public @ResponseBody
     void deleteTaskPlanUpperData(@RequestBody CaTaskPlanTemplateNameDeleteRequestDTO req) {
-        correctiveActionService.deleteTaskPlanUpperData(req);
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaTaskPlanTemplates160"};
+        if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            correctiveActionService.deleteTaskPlanUpperData(req);
+        }else{
+            throw new IllegalStateException("Unauthorized Access");
+        }
     }
     
     @RequestMapping(value = "/ca/getCaVoidData", method = RequestMethod.PUT)
     public CaVoidDataResponseDTO getCaVoidData(@RequestBody CaVoidDataRequestDTO req) {
         CaVoidDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaVoid160"};
         try {
-            if (req != null) {
-                response = correctiveActionService.getCaVoidData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = correctiveActionService.getCaVoidData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -1436,13 +1787,19 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/voidCorrectiveAction", method = RequestMethod.PUT)
     public @ResponseBody ResultDTO voidCorrectiveAction(@RequestBody CaVoidDTO req) {
         ResultDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaVoid160"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.voidCorrectiveAction(req);
-            } else {
-                response = new ResultDTO();
-                response.setSuccess(false);
-                response.setMessage("REQUEST_PARAMS_INVALID");
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.voidCorrectiveAction(req);
+                } else {
+                    response = new ResultDTO();
+                    response.setSuccess(false);
+                    response.setMessage("REQUEST_PARAMS_INVALID");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ResultDTO();
@@ -1458,21 +1815,27 @@ public class CorrectiveActionController {
     public @ResponseBody
     BaseDTO reverseCa(@RequestBody CaReverseRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (req != null && req.validate()) {
-                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
-                if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish("CA"+req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
-                } else {
-                    response = new BaseDTO();
-                    response.setMessage("UNABLE_TO_GET_LOCK");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
+                    if (lockRes.isSuccess()) {
+                        pushNotificationService.publish("CA" + req.getCasn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                    } else {
+                        response = new BaseDTO();
+                        response.setMessage("UNABLE_TO_GET_LOCK");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+
+                    response = correctiveActionService.reverseCa(req);
+
+                    lockRes = recordLockingService.unLockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit());
                 }
-
-                response = correctiveActionService.reverseCa(req);
-
-                lockRes = recordLockingService.unLockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit());
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1486,9 +1849,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     CaLinkedDocumentListResponseDTO getCaLinkedDocumentList(@RequestBody CaLinkedDocumentListRequestDTO req) {
         CaLinkedDocumentListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCaLinkedDocumentList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCaLinkedDocumentList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaLinkedDocumentListResponseDTO();
@@ -1502,9 +1871,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     BaseDTO updateSaveCaLinkedDocument(@RequestBody CaLinkedDocumentUpdateRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsEvaluation503"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.updateSaveCaLinkedDocument(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.updateSaveCaLinkedDocument(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1518,6 +1893,7 @@ public class CorrectiveActionController {
     public @ResponseBody
     BaseDTO validateCaLinkedDocument(@RequestBody CaLinkedDocumentUpdateRequestDTO req) {
         BaseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = correctiveActionService.validateCaLinkedDocument(req);
@@ -1534,9 +1910,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     BaseDTO updateSaveCaLinkedDocument(@RequestBody CaLinkedDocumentDeleteRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsEvaluation503"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.deleteCaLinkedDocument(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.deleteCaLinkedDocument(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1550,9 +1932,15 @@ public class CorrectiveActionController {
     public @ResponseBody
     Correct getCaRecord(@RequestBody CorrectiveActionRequestDTO req) {
         Correct response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsEvaluation503"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCaRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCaRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new Correct();
@@ -1565,9 +1953,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/getClsLetter", method = RequestMethod.PUT)
     public @ResponseBody CaClsLetterResponseDTO getCaClsLetter(@RequestBody CaClsLetterRequestDTO req) {
         CaClsLetterResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsDiscrepancy336"};
         try {
-            if (req != null && req.validate()) {
-                response = correctiveActionService.getCaClsLetter(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionService.getCaClsLetter(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaClsLetterResponseDTO();
@@ -1580,8 +1974,14 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/isTaskPlansCompleted", method = RequestMethod.PUT)
     public @ResponseBody ResponseDTO isTaskPlansCompleted(@RequestBody Correct req) {
         ResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsFollowup336"};
         try {
-            response = correctiveActionService.isTaskPlansCompletedForCa(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = correctiveActionService.isTaskPlansCompletedForCa(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new ResponseDTO();
             response.setMessage(e.getMessage());
@@ -1593,6 +1993,7 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/getCa6MPopupData", method = RequestMethod.PUT)
     public @ResponseBody Ca6MPopupDataDTO getCa6MPopupData(@RequestBody CaClsLetterRequestDTO req) {
         Ca6MPopupDataDTO response = null;
+        //this end-point is being called from a find-form component tip-ca6m-popup
         try {
             response = correctiveActionService.getCa6MPopupData(req);
         } catch (Exception e) {
@@ -1606,6 +2007,7 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/saveCa6MPopupData", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO saveCa6MPopupData(@RequestBody Ca6MPopupDataDTO req) {
         BaseDTO response = null;
+        //this end-point is being called from a find-form component tip-ca6m-popup
         try {
             response = correctiveActionService.saveCa6MPopupData(req);
         } catch (Exception e) {
@@ -1619,8 +2021,14 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/getCaSupplierRecoveryDocumentTypes", method = RequestMethod.PUT)
     public @ResponseBody CaSupplierRecoveryDataDTO getCaSupplierRecoveryDocumentTypes(@RequestBody CaClsLetterRequestDTO req) {
         CaSupplierRecoveryDataDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCauseCorrect336", "CAtsDiscrepancy336"};
         try {
-            response = correctiveActionService.getCaSupplierRecoveryDocumentTypes(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = correctiveActionService.getCaSupplierRecoveryDocumentTypes(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new CaSupplierRecoveryDataDTO();
             response.setMessage(e.getMessage());
@@ -1632,8 +2040,14 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/getCaSupplierRecoveryPopupData", method = RequestMethod.PUT)
     public @ResponseBody CaSupplierRecoveryDataDTO getCaSupplierRecoveryPopupData(@RequestBody CaClsLetterRequestDTO req) {
         CaSupplierRecoveryDataDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            response = correctiveActionService.getCaSupplierRecoveryPopupData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = correctiveActionService.getCaSupplierRecoveryPopupData(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new CaSupplierRecoveryDataDTO();
             response.setMessage(e.getMessage());
@@ -1645,8 +2059,14 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/saveCaSupplierRecoveryPopupData", method = RequestMethod.PUT)
     public @ResponseBody CaSupplierRecoveryDataDTO saveCaSupplierRecoveryPopupData(@RequestBody caSupplierRecoverySaveRequestDTO req) {
         CaSupplierRecoveryDataDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            response = correctiveActionService.saveCaSupplierRecoveryPopupData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = correctiveActionService.saveCaSupplierRecoveryPopupData(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new CaSupplierRecoveryDataDTO();
             response.setMessage(e.getMessage());
@@ -1658,6 +2078,7 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/getCaProcessReportSetup", method = RequestMethod.PUT)
     public @ResponseBody CaProcessReportSetupResponse getCaProcessReportSetup(@RequestBody CaProcessReportSetupRequest req) {
         CaProcessReportSetupResponse response = null;
+        //This end-point is not being called from front-end
         try {
             response = correctiveActionReportService.getCaProcessReportSetup(req);
         } catch (Exception e) {
@@ -1671,20 +2092,26 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/CAtoNCRelation", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadCaToNcRelationReport(@RequestBody CAToNCRelationRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaRelaCaToNcRpt112"};
         try {
-            ReportResponseDTO attachment = correctiveActionReportService.generateCaToNcRelationReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = correctiveActionReportService.generateCaToNcRelationReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1698,20 +2125,26 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/report/history", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadCahistory(@RequestBody CaHistoryReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaHistoryRpt112"};
         try {
-            ReportResponseDTO attachment = correctiveActionReportService.generateCaHistoryReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = correctiveActionReportService.generateCaHistoryReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1725,8 +2158,10 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/caToAmRelation", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadNcToChRelationReport(@RequestBody CAToAMRelationRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaRelaCaToAmRpt112"};
         try {
-            
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 ReportResponseDTO attachment = correctiveActionReportService.generateCaToAmRelationReport(req);
                 byte[] contents = attachment.getAttachment();
 
@@ -1734,12 +2169,15 @@ public class CorrectiveActionController {
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                .filename(filename)
-                .build();
+                        .filename(filename)
+                        .build();
                 headers.setContentDisposition(contentDisposition);
                 headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
             
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1754,20 +2192,26 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/caResponsePending", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadCaResponsePendingReport(@RequestBody CAResponsePendingRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaRespPendRpt112"};
         try {
-            ReportResponseDTO attachment = correctiveActionReportService.generateCaResponsePendingReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = correctiveActionReportService.generateCaResponsePendingReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1781,9 +2225,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/getCaTypesForReport", method = RequestMethod.PUT)
     public @ResponseBody CaTypesForReportResponseDTO getCaTypesForReport(@RequestBody BaseRequestDTO req) {
         CaTypesForReportResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaActionPendRpt112", "CAfrmCaAgingRpt112", "CAfrmCaRespPendRpt112", "CAfrmCaHistoryRpt112", "CAfrmCaListCaRpt112", "CAfrmCaParetoRpt112"};
         try {
-            if(req != null && req.validate()) {
-                response = correctiveActionReportService.getCaTypesForReport(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = correctiveActionReportService.getCaTypesForReport(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaTypesForReportResponseDTO();
@@ -1797,20 +2247,26 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/report/actionPending", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadCaActionPending(@RequestBody CaReportsActionPendingRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaActionPendRpt112"};
         try {
-            ReportResponseDTO attachment = correctiveActionReportService.generateCaActionPendingReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = correctiveActionReportService.generateCaActionPendingReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1824,9 +2280,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/getCaAssociatedPartNumbersList", method = RequestMethod.PUT)
     public @ResponseBody CaAssociatedPartsListResponseDTO getCaAssociatedPartNumbersList(@RequestBody CaAssociatedPartsListRequestDTO request) {
         CaAssociatedPartsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (request != null && request.validate()) {
-                response = correctiveActionService.getCaAssociatedPartNumbersList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = correctiveActionService.getCaAssociatedPartNumbersList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaAssociatedPartsListResponseDTO();
@@ -1839,9 +2301,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/saveCaAssociatedPartNumber", method = RequestMethod.PUT)
     public @ResponseBody CaAssociatedPartsResponseDTO saveCaAssociatedPartNumber(@RequestBody CaAssociatedPartsRequestDTO request) {
         CaAssociatedPartsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (request != null && request.validate()) {
-                response = correctiveActionService.saveCaAssociatedPartNumber(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = correctiveActionService.saveCaAssociatedPartNumber(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CaAssociatedPartsResponseDTO();
@@ -1854,9 +2322,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "/ca/deleteCaAssociatedPartNumber", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaAssociatedPartNumber(@RequestBody CaAssociatedPartsRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (request != null && request.validate()) {
-                response = correctiveActionService.deleteCaAssociatedPartNumber(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = correctiveActionService.deleteCaAssociatedPartNumber(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1869,9 +2343,15 @@ public class CorrectiveActionController {
     @RequestMapping(value = "ca/updateActionHistory", method = RequestMethod.PUT)
     public @ResponseBody CaActionHistoryListResponseDTO updateActionHistory(@RequestBody CaActionHistoryRequestDTO request) {
         CaActionHistoryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (request != null && request.validate()) {
-                response = correctiveActionService.updateActionHistory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = correctiveActionService.updateActionHistory(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             response = new CaActionHistoryListResponseDTO();

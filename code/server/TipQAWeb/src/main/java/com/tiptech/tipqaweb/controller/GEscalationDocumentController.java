@@ -31,6 +31,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Ryali
@@ -43,12 +49,16 @@ public class GEscalationDocumentController {
     
     @Autowired
     private GEscalationDocumentService gEscalationDocumentService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     
     @RequestMapping(value = "ged/gEscalationDocumentList", method = RequestMethod.PUT)
     public @ResponseBody GEscalationDocumentListResultDTO gEscalationDocumentList(@RequestBody GEscalationDocumentQueryRequestDTO req) {
         GEscalationDocumentListResultDTO response = null;
         List<GEscalationDocumentResultDTO> resultList = null;
+        //this end-point is not being called from front-end
         try {
             if (req.validate()) {
                 response = new GEscalationDocumentListResultDTO();
@@ -68,6 +78,7 @@ public class GEscalationDocumentController {
     public @ResponseBody
     dmPwAdminResponseDTO getDmadmin(@RequestBody pwAdminRequestDTO request) {
         dmPwAdminResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request.validate()) {
                 response = gEscalationDocumentService.getPwadmin(request);
@@ -87,6 +98,7 @@ public class GEscalationDocumentController {
     public @ResponseBody
     DMTypeResponseDTO getDmType(@RequestBody DmTypeRequestDTO request) {
         DMTypeResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request.validate()) {
                 response = gEscalationDocumentService.getDmType(request);
@@ -103,6 +115,7 @@ public class GEscalationDocumentController {
     public @ResponseBody
     DMTypeListResponseDTO getDmTypeList(@RequestBody DmTypeListRequestDTO request) {
         DMTypeListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request.validate()) {
                 response = gEscalationDocumentService.getDmTypeList(request);
@@ -118,6 +131,7 @@ public class GEscalationDocumentController {
     @RequestMapping(value = "ged/getDocumentFamilyView", method = RequestMethod.PUT)
     public DocumentFamilyViewResponseDTO getTraceableIndenturedView(@RequestBody DocumentFamilyViewRequestDTO req) throws Exception {
         DocumentFamilyViewResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = gEscalationDocumentService.getDocumentFamilyView(req);
@@ -135,6 +149,7 @@ public class GEscalationDocumentController {
     public @ResponseBody
     ApplyDMTemplateResponseDTO applyDMTemplate(@RequestBody ApplyDMTemplateRequestDTO req) {
         ApplyDMTemplateResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if(req != null && req.validate()) {
                 response = gEscalationDocumentService.applyDMTemplate(req);

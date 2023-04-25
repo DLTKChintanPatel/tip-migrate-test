@@ -19,6 +19,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "GlobalProductSetupController")
 public class GlobalProductSetupController {
 
@@ -27,12 +33,21 @@ public class GlobalProductSetupController {
     @Autowired
     private GlobalProductSetupService globalProductSetupService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "gSetup/get", method = RequestMethod.PUT)
     public @ResponseBody
     GSetupDTO getGSetup(HttpServletRequest request) {
         GSetupDTO response;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326", "ACfrmGSetup332", "ACtsAcBumInterface487"};
         try {
-            response = globalProductSetupService.getGSetup(request.getRemoteHost(), request.getSession().getId());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = globalProductSetupService.getGSetup(request.getRemoteHost(), request.getSession().getId());
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new GSetupDTO();
@@ -45,8 +60,14 @@ public class GlobalProductSetupController {
     public @ResponseBody
     GSetupDTO updateGSetup(@RequestBody GSetupDTO request, HttpServletRequest hreq) {
         GSetupDTO response = new GSetupDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGSetup332"};
         try {
-            response = globalProductSetupService.updateGSetup(request, hreq.getRemoteHost(), hreq.getSession().getId());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = globalProductSetupService.updateGSetup(request, hreq.getRemoteHost(), hreq.getSession().getId());
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new GSetupDTO();
@@ -58,9 +79,15 @@ public class GlobalProductSetupController {
     @RequestMapping(value = "gSetup/hist", method = RequestMethod.PUT)
     public @ResponseBody GSetupHistDTO getGSetupHist(HttpServletRequest request) {
         GSetupHistDTO response;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGSetup332"};
         try {
 //            if (req != null && req.validate()) {
-            response = globalProductSetupService.getGSetupHist(request.getRemoteHost(), request.getSession().getId());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = globalProductSetupService.getGSetupHist(request.getRemoteHost(), request.getSession().getId());
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
 //            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

@@ -35,6 +35,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+
 @RestController(value = "CharManagementController")
 public class CharManagementController {
 
@@ -43,12 +48,21 @@ public class CharManagementController {
     @Autowired
     private CharManagementService charManagementService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/saveUpdateCharManagement", method = RequestMethod.PUT)
     public CharManagementSaveRequestDTO saveOrUpdateCharManagement(@RequestBody CharManagementSaveRequestDTO request) {
         CharManagementSaveRequestDTO response = new CharManagementSaveRequestDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
         try {
-            if (request != null && request.validate()) {
-                response = charManagementService.saveOrUpdateCharManagement(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = charManagementService.saveOrUpdateCharManagement(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -63,8 +77,14 @@ public class CharManagementController {
     public BaseDTO uploadDmDocument(@RequestParam(name = "file", required = false) MultipartFile file,
                                     @ModelAttribute CharManagementDrawingUploadRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
         try {
-            charManagementService.uploadCharManagementDrawing(file, request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                charManagementService.uploadCharManagementDrawing(file, request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -76,9 +96,15 @@ public class CharManagementController {
     @RequestMapping(value = "/queryCharManagement", method = RequestMethod.PUT)
     public CharManagementQueryResponseDTO getCharManagementList(@RequestBody CharManagementQueryRequestDTO request) {
         CharManagementQueryResponseDTO response = new CharManagementQueryResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
         try {
-            if (request != null && request.validate()) {
-                response = charManagementService.getCharManagementList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = charManagementService.getCharManagementList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -92,17 +118,23 @@ public class CharManagementController {
     @RequestMapping(value = "/getCharManagementDrawingFile", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getCharManagementDrawingFile(@RequestBody CharManagementDataRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
         try {
-            ReportResponseDTO result = charManagementService.getCharManagementDrawingFile(req);
-            byte[] contents = result.getAttachment();
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = result.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO result = charManagementService.getCharManagementDrawingFile(req);
+                byte[] contents = result.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = result.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -116,9 +148,15 @@ public class CharManagementController {
     @RequestMapping(value = "/getCharManagementBubbles", method = RequestMethod.PUT)
     public CharManagementBubblesDTO getCharManagementBubbleList(@RequestBody CharManagementDataRequestDTO request) {
         CharManagementBubblesDTO response = new CharManagementBubblesDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
         try {
-            if (request != null && request.validate()) {
-                response = charManagementService.getCharManagementBubbleList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = charManagementService.getCharManagementBubbleList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -131,9 +169,15 @@ public class CharManagementController {
     @RequestMapping(value = "/completeCharManagement", method = RequestMethod.PUT)
     public CharManagementCompleteResponseDTO completeCharManagement(@RequestBody CharManagementSaveRequestDTO request) {
         CharManagementCompleteResponseDTO response = new CharManagementCompleteResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
         try {
-            if (request != null && request.validate()) {
-                response = charManagementService.completeCharManagement(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = charManagementService.completeCharManagement(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -145,9 +189,15 @@ public class CharManagementController {
     @RequestMapping(value = "/getCharManagementPartNumbers", method = RequestMethod.PUT)
     public CharManagementPartNumbersDTO getCharManagementPartNumberRelList(@RequestBody CharManagementDataRequestDTO request) {
         CharManagementPartNumbersDTO response = new CharManagementPartNumbersDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
         try {
-            if (request != null && request.validate()) {
-                response = charManagementService.getCharManagementPartNumberRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = charManagementService.getCharManagementPartNumberRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -159,9 +209,15 @@ public class CharManagementController {
     @RequestMapping(value = "/getCharManagementActivePartNumRelList", method = RequestMethod.PUT)
     public CharManagementActivePartNumRelListResponseDTO getCharManagementPartNumberRelList(@RequestBody CharManagementActivePartNumRelListRequestDTO request) {
         CharManagementActivePartNumRelListResponseDTO response = new CharManagementActivePartNumRelListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
         try {
-            if (request != null && request.validate()) {
-                response = charManagementService.getActivePartNumberRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = charManagementService.getActivePartNumberRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -173,9 +229,15 @@ public class CharManagementController {
     @RequestMapping(value = "/getCharManagementAllBubbles", method = RequestMethod.PUT)
     public CharManagementBubblesDTO getCharManagementBubbleList(@RequestBody CharManagementAllBubblesRequestDTO request) {
         CharManagementBubblesDTO response = new CharManagementBubblesDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4"};
         try {
-            if (request != null && request.validate()) {
-                response = charManagementService.getCharManagementAllBubbleList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = charManagementService.getCharManagementAllBubbleList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -188,6 +250,7 @@ public class CharManagementController {
     @RequestMapping(value = "/getServerIp", method = RequestMethod.PUT)
     public ServerIpResponseDTO getServerIp(@RequestBody BaseRequestDTO request) {
         ServerIpResponseDTO response = new ServerIpResponseDTO();
+        //this end-point is being called from baseComponent.controller.ts
         try {
             if (request != null && request.validate()) {
                 response = charManagementService.getServerIp();

@@ -133,6 +133,12 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 //import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 
 @RestController(value = "IPInspectionController")
@@ -167,9 +173,13 @@ public class IPInspectionController {
     @Autowired
     private IpInspectionReportService ipInspectionReportService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "ip/ipSetup", method = RequestMethod.PUT)
     public IpSetupDTO getIpSetup() {
         IpSetupDTO response = null;
+        //this end-point is not being called from front-end
         try {
             response = inspectionService.getIpSetup();
         } catch (Throwable th) {
@@ -185,9 +195,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/inspectDetail", method = RequestMethod.PUT)
     public IPInspectionResponseDTO getIPInspectDetail(@RequestBody IPInspectDetailRequestDTO req) {
         IPInspectionResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpRecord121", "RIfrmRIInspect2"};
         try {
-            if (req != null && req.validate()) {
-                response = inspectionService.getIPInspectDetail(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.getIPInspectDetail(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             System.out.println(req.toString());
@@ -206,10 +222,17 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/setup", method = RequestMethod.PUT)
     public IPSetupResponseDTO getIPSetup(/* @RequestBody IPSetupRequestDTO req */) {
         IPSetupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4","IPfrmIpCommCrit121", "IPfrmIpCriteria121", "SFEfrmIpFirstReceipt827", "IPfrmIpInspect4", "IPfrmIpDefaultCriteria121",
+        "IPfrmIPCurrAutoLevel121"};
         try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
 //            if (req != null && req.validate()) {
                 response = inspectionService.getIPSetup();
 //            }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
 //            System.out.println(req.toString());
             logger.error("Exception Occured : " + th.getMessage(), th);
@@ -223,9 +246,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/findFaiRecord", method = RequestMethod.PUT)
     public IpFaiDetaillistResponseDTO findFaiIpRecord(@RequestBody IPFaiRecordRequestDTO req) {
         IpFaiDetaillistResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                response = inspectionService.findFaiIpRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.findFaiIpRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             System.out.println(req.toString());
@@ -240,6 +269,7 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection", method = RequestMethod.PUT)
     public InspectionResponseDTO ipInspection(@RequestBody InspectionListingRequestDTO req) {
         InspectionResponseDTO inspectionResponseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 inspectionResponseDTO = inspectionService.getInspectionDTO(req);
@@ -265,10 +295,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/woSerialList", method = RequestMethod.PUT)
     public SerialMapDTO getWorkOrderSerialList(@RequestBody IPWorkOrderSerialListRequestDTO req) {
         SerialMapDTO response = null;
-
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpRecord121"};
         try {
-            if (req != null && req.validate()) {
-                response = inspectionService.getWorkOrderSerialList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.getWorkOrderSerialList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             System.out.println(req.toString());
@@ -285,9 +320,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/memotext", method = RequestMethod.PUT)
     public MemoResponseDTO ipInspectionMemoText(@RequestBody InspectionMemoRequestDTO req) {
         MemoResponseDTO memoResponseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                memoResponseDTO = inspectionService.getMemoText(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    memoResponseDTO = inspectionService.getMemoText(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             System.out.println(req.toString());
@@ -302,9 +343,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/instructionslist", method = RequestMethod.PUT)
     public IPInstructionsListResponseDTO ipInspectionInstructionsList(@RequestBody IPInstructionsListRequestDTO req) {
         IPInstructionsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "RIfrmRIInspect2"};
         try {
-            if (req != null && req.validate()) {
-                response = inspectionService.getMemoTextlist(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.getMemoTextlist(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -317,9 +364,15 @@ public class IPInspectionController {
 
     @RequestMapping(value = "/IPInspection/delete", method = RequestMethod.PUT)
     public DeleteInspectionRowRequestDTO ipInspectionDelete(@RequestBody DeleteInspectionRowRequestDTO req) {
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                inspectionService.deleteInspectionRow(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    inspectionService.deleteInspectionRow(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             System.out.println(req.toString());
@@ -333,9 +386,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/create", method = RequestMethod.PUT)
     public IPInspectionResponseDTO createIpRecord(@RequestBody IPInspectionResponseDTO req) {
         IPInspectionResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpRecord121"};
         try {
-            if (req != null) {
-                response = inspectionService.createIpRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = inspectionService.createIpRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             th.printStackTrace();
@@ -351,9 +410,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/update", method = RequestMethod.PUT)
     public IPInspectionResponseDTO updateIpRecord(@RequestBody IPInspectionResponseDTO req) {
         IPInspectionResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpRecord121"};
         try {
-            if (req != null) {
-                response = inspectionService.updateIpRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = inspectionService.updateIpRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             response = new IPInspectionResponseDTO();
@@ -368,11 +433,17 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/save", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req) {
         SaveInspectionRowRequestDTO response;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                response = inspectionService.saveInspectionRow(req, false);
-            } else {
-                throw new Exception( "ipInspectionSave has no request parameters." );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.saveInspectionRow(req, false);
+                } else {
+                    throw new Exception("ipInspectionSave has no request parameters.");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
@@ -387,21 +458,27 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/deleteIpRecord", method = RequestMethod.PUT)
     public BaseDTO deleteIpRecord(@RequestBody IpRecordDeleteRequestDTO req) throws Exception {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpRecord121"};
         try {
-            if (req != null && req.validate()) {
-                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
-                if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish("IP" + req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
-                } else {
-                    response = new BaseDTO();
-                    response.setMessage("UNABLE_TO_GET_LOCK");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
+                    if (lockRes.isSuccess()) {
+                        pushNotificationService.publish("IP" + req.getIpsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                    } else {
+                        response = new BaseDTO();
+                        response.setMessage("UNABLE_TO_GET_LOCK");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+
+                    response = inspectionService.deleteIpRecord(req);
+
+                    lockRes = recordLockingService.unLockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit());
                 }
-
-                response = inspectionService.deleteIpRecord(req);
-
-                lockRes = recordLockingService.unLockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit());
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new BaseDTO();
@@ -414,6 +491,7 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/cleanup", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO ipInspectionCleanup(@RequestBody SaveInspectionRowRequestDTO req, HttpServletRequest request) {
         //logger.debug("ipInspectionCleanup");
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 //logger.debug("try logout");
@@ -447,32 +525,38 @@ public class IPInspectionController {
     public @ResponseBody
     RecordLockingResponseDTO unlockLogout(@RequestBody SaveInspectionRowRequestDTO aRequest, HttpServletRequest request) {
         RecordLockingResponseDTO response = null;
-        try {
-            if (aRequest != null && aRequest.validate()) {
-                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-                userLoginRequestDTO.setLoginId(userInfo.getLoginId());
-                userLoginRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
+        if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            try {
+                if (aRequest != null && aRequest.validate()) {
+                    UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                    userLoginRequestDTO.setLoginId(userInfo.getLoginId());
+                    userLoginRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
+                    userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+                }
+            } catch (Exception e) {
+                logger.error(e.getMessage(), e);
+                response = new RecordLockingResponseDTO();
+                response.setMessage(e.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new RecordLockingResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            return response;
-        }
-        try {
-            if (aRequest != null && aRequest.validate()) {
-                //logger.debug("Lock has been removed succesfully on closing the Browser.");
-                //return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
-                response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", userInfo.getLoginId(), aRequest.getBusinessUnit());
+            try {
+                if (aRequest != null && aRequest.validate()) {
+                    //logger.debug("Lock has been removed succesfully on closing the Browser.");
+                    //return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                    response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", userInfo.getLoginId(), aRequest.getBusinessUnit());
+                }
+            } catch (Exception th) {
+                logger.error(th.getMessage(), th);
+                //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+                response = new RecordLockingResponseDTO();
+                response.setMessage(th.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
-        } catch (Exception th) {
-            logger.error(th.getMessage(), th);
-            //RecordLockingResponseDTO response = new RecordLockingResponseDTO();
-            response = new RecordLockingResponseDTO();
-            response.setMessage(th.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }else{
+            throw new IllegalStateException("Unauthorized Access");
         }
         return response;
     }
@@ -481,11 +565,17 @@ public class IPInspectionController {
     public @ResponseBody
     RecordLockingResponseDTO unlockInspection(@RequestBody SaveInspectionRowRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                //logger.debug("Lock has been removed succesfully on closing the Browser.");
-                //return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
-                response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", userInfo.getLoginId(), aRequest.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    //logger.debug("Lock has been removed succesfully on closing the Browser.");
+                    //return recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                    response = recordLockingService.unLockRecord(aRequest.getIpsn(), "IP", userInfo.getLoginId(), aRequest.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception th) {
             logger.error(th.getMessage(), th);
@@ -500,9 +590,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ipInspection/addCommonCriteria", method = RequestMethod.PUT)
     public InsertCommonCriteriaResponseDTO addCommonCriteria( @RequestBody AddCommonCriteriaRequestDTO req ) {
         InsertCommonCriteriaResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                response = inspectionService.addCommonCriteria(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.addCommonCriteria(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -516,9 +612,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/insertcommoncriteria", method = RequestMethod.PUT)
     public InsertCommonCriteriaResponseDTO ipInspectionInsertCommonCriteria(@RequestBody InsertCommonCriteriaRequestDTO req) {
         InsertCommonCriteriaResponseDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                resp = inspectionService.insertCommonCriteria(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    resp = inspectionService.insertCommonCriteria(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -532,9 +634,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/saveTool", method = RequestMethod.PUT)
     public IpToolUsageSaveResponseDTO ipSaveTool(@RequestBody IpToolUsageDTO req) {
         IpToolUsageSaveResponseDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                resp = ipToolUsageService.saveTool(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    resp = ipToolUsageService.saveTool(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -548,6 +656,7 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/saveToolList", method = RequestMethod.PUT)
     public IpAssetUsageListResponseDTO ipSaveToolList(@RequestBody IpAssetUsageListSaveRequestDTO req) {
         IpAssetUsageListResponseDTO resp = null;
+        //this end-point is being called from a generic component crit-asset-usage-entry
         try {
             if (req != null) {
                 resp = ipToolUsageService.saveAssetList(req);
@@ -564,9 +673,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/deleteTool", method = RequestMethod.PUT)
     public BaseDTO ipDeleteTool(@RequestBody IpToolUsageDTO req) {
         BaseDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                ipToolUsageService.deleteTool(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    ipToolUsageService.deleteTool(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -580,6 +695,7 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/deleteToolList", method = RequestMethod.PUT)
     public BaseDTO ipDeleteToolList(@RequestBody DeleteAssetsListRequestDTO req) {
         BaseDTO resp = null;
+        //this end-point is being called from a generic component crit-asset-usage-entry
         try {
             if (req != null) {
                 ipToolUsageService.deleteToolList(req);
@@ -596,6 +712,7 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/assetsRecordedHistList", method = RequestMethod.PUT)
     public IpResultToolUsageHistResponseDTO getIpAssteRecordedHistList(@RequestBody IpResultToolUsageHistRequestDTO req) {
         IpResultToolUsageHistResponseDTO response = null;
+        //this end-point is being called from a generic component crit-asset-usage-entry
         try {
             if(req != null) {
                 response = ipToolUsageService.getGtAssteRecordedHistList(req);
@@ -614,8 +731,14 @@ public class IPInspectionController {
     public @ResponseBody
     IpPwAdminResponseDTO getPwAdmin() {
         IpPwAdminResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGMotd326", "IPfrmIpCriteria121", "SFEfrmIpFirstReceipt827", "IPfrmIpFirstReceipt121", "IPfrmIpInspect4", "IPfrmIPCurrAutoLevel121"};
         try {
-            response = inspectionService.getPwAdmin();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = inspectionService.getPwAdmin();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new IpPwAdminResponseDTO();
             logger.error(e.getMessage(), e);
@@ -627,9 +750,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/getIpFaiDetailList", method = RequestMethod.PUT)
     public IpFaiDetaillistResponseDTO getIpFaiDetailList(@RequestBody IpFaiDetaillistRequestDTO req) {
         IpFaiDetaillistResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                response = inspectionService.getIpFaiDetailList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.getIpFaiDetailList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -643,9 +772,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/IPInspection/getIpNcHistory", method = RequestMethod.PUT)
     public IpNcHistoryResponseDTO getIpNcHistory(@RequestBody IpNcHistoryRequestDTO req) {
         IpNcHistoryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                response = inspectionService.getIpNcHistory(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.getIpNcHistory(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -659,9 +794,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/ip/getAutoFillingInspectionProcessCodes", method = RequestMethod.PUT)
     public GetProcessCodesResponseDTO getAutoFillingInspectionProcessCodes(@RequestBody AutoFillInspectionProcessCodeRequestDTO request){
         GetProcessCodesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpRecord121"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.getAutoFillingInspectionProcessCodes(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getAutoFillingInspectionProcessCodes(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -675,9 +816,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/ipMaintenance/getIpSpecificCrit", method = RequestMethod.PUT)
     public IpSpecificCriteriaResponseDTO getIpSpecificCriteriaQueryResult(@RequestBody IpSpecificCriteriaRequestDTO request){
         IpSpecificCriteriaResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCriteria121", "RIfrmRICriteria70"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.getIpSpecificCriteriaQueryResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getIpSpecificCriteriaQueryResult(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -691,9 +838,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/ipMaintenance/getSpecCritDetailDropDownInfo", method = RequestMethod.PUT)
     public IpCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(@RequestBody DefaultListsForCriteriaRequestDTO request){
         IpCriteriaDetailDropDownInfoResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "GTfrmGtCommCrit477", "GTfrmGtDfltCrit477", "IPfrmIpCommCrit121", "GTfrmGtCalCrit477", "IPfrmIpSetup478", "RIfrmRICriteria70"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.getSpecCritDetailDropDownInfo(request.getAppliesToModule());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getSpecCritDetailDropDownInfo(request.getAppliesToModule());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -707,9 +860,15 @@ public class IPInspectionController {
     @RequestMapping(value = "fai/queryFai", method = RequestMethod.PUT)
     public FaiListDTO queryFai ( @RequestBody FaiDTO req ) {
         FaiListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmIpFirstReceipt827", "IPfrmIpFirstReceipt121"};
         try {
-            if ( req != null && req.validate() ) {
-                response = inspectionService.queryFai(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.queryFai(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -723,9 +882,15 @@ public class IPInspectionController {
     @RequestMapping(value = "fai/saveFirstReceipt", method = RequestMethod.PUT)
     public FaiDTO saveFirstReceipt( @RequestBody FaiDTO req ) {
         FaiDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmIpFirstReceipt827", "IPfrmIpFirstReceipt121"};
         try {
-            if ( req != null && req.validate() ) {
-                response = inspectionService.saveFirstReceipt(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.saveFirstReceipt(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -739,9 +904,15 @@ public class IPInspectionController {
     @RequestMapping(value = "fai/deleteFirstReceipt", method = RequestMethod.PUT)
     public FaiDTO deleteFirstReceipt( @RequestBody FaiDTO req ) {
         FaiDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmIpFirstReceipt827", "IPfrmIpFirstReceipt121"};
         try {
-            if ( req != null && req.validate() ) {
-                response = inspectionService.deleteFirstReceipt(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.deleteFirstReceipt(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -755,9 +926,16 @@ public class IPInspectionController {
     @RequestMapping(value = "/getAqlSampleList", method = RequestMethod.PUT)
     public GetAQLListResponseDTO getAqlSampleList( @RequestBody GetAQLListRequestDTO req ) {
         GetAQLListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "GTfrmGtCommCrit477", "IPfrmIpCommCrit121", "GTfrmGtDfltCrit477", "GTfrmGtCalCrit477", "IPfrmIpCriteria121", "IPfrmIpDefaultCriteria121",
+                "IPfrmIpSetup478", "RIfrmRICommCrit70", "RIfrmRiDefaultCriteria70","RIfrmRiSetup480", "RIfrmRICriteria70"};
         try {
-            if ( req != null && req.validate() ) {
-                response = inspectionService.getAqlSampleList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.getAqlSampleList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -771,9 +949,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ipMaintenance/saveIpCriteria", method = RequestMethod.PUT)
     public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(@RequestBody SaveIpCriteriaRequestDTO request) throws Throwable {
         SaveIpCriteriaRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCriteria121"};
         try {
-            if ( request != null && request.validate() ) {
-                response = inspectionService.saveIpCriteriaForMaintenanceScreen(request, false);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.saveIpCriteriaForMaintenanceScreen(request, false);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -787,9 +971,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ipMaintenance/createMultipleIpCriteriaFromCopyWiz", method = RequestMethod.PUT)
     public SaveMultipleIpSpecCritRequestDTO createMultipleIpCriteriaFromCopyWiz(@RequestBody SaveMultipleIpSpecCritRequestDTO request){
         SaveMultipleIpSpecCritRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCriteria121"};
         try {
-            if ( request != null && request.validate() ) {
-                response = inspectionService.saveMultipleIpSpecCritViaCopyWiz(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.saveMultipleIpSpecCritViaCopyWiz(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -803,9 +993,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ipMaintenance/validateIpSpecCritList", method = RequestMethod.PUT)
     public SaveMultipleIpSpecCritRequestDTO validateIpSpecCritList(@RequestBody SaveMultipleIpSpecCritRequestDTO request){
         SaveMultipleIpSpecCritRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCriteria121"};
         try {
-            if ( request != null && request.validate() ) {
-                response = inspectionService.validateIpSpecCritList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.validateIpSpecCritList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -820,9 +1016,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ipMaintenance/getIpCriteriaUsageList", method = RequestMethod.PUT)
     public CriteriaUsageListResponseDTO getIpCriteriaUsageList(@RequestBody CriteriaUsageListRequestDTO request){
         CriteriaUsageListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCriteria121"};
         try {
-            if ( request != null && request.validate() ) {
-                response = inspectionService.getIpCriteriaUsage(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getIpCriteriaUsage(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -837,9 +1039,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ipMaintenance/getIpCriteriaHistory", method = RequestMethod.PUT)
     public GetIpCriteriaHistAuditTrailResponseDTO getIpCriteriaHistory(@RequestBody IpCriteriaBaseRequestDTO request){
         GetIpCriteriaHistAuditTrailResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCriteria121"};
         try {
-            if ( request != null && request.validate() ) {
-                response = inspectionService.getIpCriteriaHistory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getIpCriteriaHistory(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -853,9 +1061,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ipMaintenance/getIpCommonCriteriaHistory", method = RequestMethod.PUT)
     public GetIpCommonCriteriaHistAuditTrailResponseDTO getIpCommonCriteriaHistory(@RequestBody IpCommonCriteriaBaseRequestDTO request){
         GetIpCommonCriteriaHistAuditTrailResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtCommCrit477", "IPfrmIpCommCrit121", "IPfrmIpCommCrit121"};
         try {
-            if ( request != null && request.validate() ) {
-                response = inspectionService.getIpCommonCriteriaHistory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getIpCommonCriteriaHistory(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -869,9 +1083,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ipMaintenance/saveIpCommonCriteria", method = RequestMethod.PUT)
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(@RequestBody SaveIpCommonCriteriaRequestDTO request)throws Throwable{
         SaveIpCommonCriteriaRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCommCrit121"};
         try {
-            if ( request != null && request.validate() ) {
-                response = inspectionService.saveIpCommonCriteriaForMaintenanceScreen(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.saveIpCommonCriteriaForMaintenanceScreen(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -885,9 +1105,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ipMaintenance/deleteIpCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteIpCriteria(@RequestBody IpCriteriaBaseRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCommCrit121"};
         try {
-            if ( request != null && request.validate() ) {
-                inspectionService.deleteIpCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    inspectionService.deleteIpCriteria(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -901,9 +1127,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ipMaintenance/deleteIpCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteIpCommonCriteria(@RequestBody IpCommonCriteriaBaseRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCommCrit121"};
         try {
-            if ( request != null && request.validate() ) {
-                response = inspectionService.deleteIpCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.deleteIpCommonCriteria(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -916,8 +1148,14 @@ public class IPInspectionController {
     @RequestMapping(value = "getIpProcessToCommonCriteriaList", method = RequestMethod.PUT)
     public IpProcessToCommonCriteriaListResponseDTO getIpProcessToCommonCriteriaList(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         IpProcessToCommonCriteriaListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpProcessToCrit121"};
         try {
-            response = processCodeService.getIpProcessToCommonCriteriaList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = processCodeService.getIpProcessToCommonCriteriaList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new IpProcessToCommonCriteriaListResponseDTO();
@@ -930,8 +1168,14 @@ public class IPInspectionController {
     @RequestMapping(value = "getIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public IpProcessToCommonCriteriaResponseDTO getIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         IpProcessToCommonCriteriaResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpProcessToCrit121"};
         try {
-            response = processCodeService.getIpProcessToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = processCodeService.getIpProcessToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new IpProcessToCommonCriteriaResponseDTO();
@@ -944,8 +1188,14 @@ public class IPInspectionController {
     @RequestMapping(value = "createOrUpdateIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO createOrUpdateIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpProcessToCrit121"};
         try {
-            response = processCodeService.createOrUpdateIpProcessToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = processCodeService.createOrUpdateIpProcessToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new BaseDTO();
@@ -958,8 +1208,14 @@ public class IPInspectionController {
     @RequestMapping(value = "insertMultipleIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO insertMultipleIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaListRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpProcessToCrit121"};
         try {
-            response = processCodeService.createOrUpdateMultipleIpProcessToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = processCodeService.createOrUpdateMultipleIpProcessToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new BaseDTO();
@@ -972,8 +1228,14 @@ public class IPInspectionController {
     @RequestMapping(value = "deleteIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpProcessToCrit121"};
         try {
-            response = processCodeService.deleteIpProcessToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = processCodeService.deleteIpProcessToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new BaseDTO();
@@ -986,9 +1248,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/ip/getDefaultCriteria", method = RequestMethod.PUT)
     public @ResponseBody IpGetDefaultCritResponseDTO getDefaultCriteria(@RequestBody GetDefaultCritRequestDTO aRequest) {
         IpGetDefaultCritResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "IPfrmIpDefaultCriteria121"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = inspectionService.getDefaultCriteria(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = inspectionService.getDefaultCriteria(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1002,8 +1270,14 @@ public class IPInspectionController {
     @RequestMapping(value = "/ip/getCommonCritDetailDropDownInfo", method = RequestMethod.PUT)
     public @ResponseBody CriteriaDetailDropDownInfoResponseDTO getRiCritDetailDropDownInfo(){
         CriteriaDetailDropDownInfoResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtCalCrit477", "IPfrmIpDefaultCriteria121"};
         try {
-            response = inspectionService.getIpCritDetailDropDownInfo();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = inspectionService.getIpCritDetailDropDownInfo();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CriteriaDetailDropDownInfoResponseDTO();
@@ -1016,9 +1290,15 @@ public class IPInspectionController {
     @RequestMapping(value = "/ip/updateIpDefaultCriteria", method = RequestMethod.PUT)
     public @ResponseBody IpGetDefaultCritResponseDTO updateRiDefaultCriteria(@RequestBody IpUpdateDefaultCritRequestDTO aRequest) {
         IpGetDefaultCritResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpDefaultCriteria121"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = inspectionService.updateDefaultCriteria(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = inspectionService.updateDefaultCriteria(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1032,21 +1312,26 @@ public class IPInspectionController {
     @RequestMapping(value = "/ip/reverseInspectionRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO reverseInspectionRecord(@RequestBody IpReverseRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpRecord121"};
         try {
-            RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
-            if (lockRes.isSuccess() ) {
-                pushNotificationService.publish("IP" + req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
-            } else {
-                response = new BaseDTO();
-                response.setMessage("UNABLE_TO_GET_LOCK");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                return response;
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
+                if (lockRes.isSuccess()) {
+                    pushNotificationService.publish("IP" + req.getIpsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                } else {
+                    response = new BaseDTO();
+                    response.setMessage("UNABLE_TO_GET_LOCK");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
+                response = inspectionService.reverseInspectionRecord(req);
+
+                lockRes = recordLockingService.unLockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit());
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
-            response = inspectionService.reverseInspectionRecord(req);
-
-            lockRes = recordLockingService.unLockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit());
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -1059,6 +1344,7 @@ public class IPInspectionController {
     @RequestMapping(value = "/ip/ipMaintenanceSave", method = RequestMethod.PUT)
     public IPInspectionResponseDTO ipMaintenanceSave(@RequestBody SaveIpMaintenanceRequestDTO req) {
         IPInspectionResponseDTO response;
+        //this end-point i snot being called from the front-end
         try {
             if (req != null && req.validate()) {
                 response = inspectionService.ipMaintenanceSave(req);
@@ -1078,11 +1364,17 @@ public class IPInspectionController {
     @RequestMapping(value = "sn/getIpRecordsByDpmSn", method = RequestMethod.PUT)
     public IpRecordListResponseDTO getInspectionRecordsByDpmSn(@RequestBody IpRecordsByDpmSnRequestDTO req) {
         IpRecordListResponseDTO response;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmViewDPMResults5"};
         try {
-            if (req != null && req.validate()) {
-                response = inspectionService.getIpRecordsList(req);
-            } else {
-                throw new Exception( "ipMaintenanceSave has no request parameters." );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.getIpRecordsList(req);
+                } else {
+                    throw new Exception("ipMaintenanceSave has no request parameters.");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
@@ -1097,6 +1389,7 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/getIpTraceableConfigurationSetup", method = RequestMethod.PUT)
     public IpTraceableConfigurationSetupResponseDTO getIpTraceableConfigurationSetup(@RequestBody IpTraceableConfigurationSetupRequestDTO request) {
         IpTraceableConfigurationSetupResponseDTO response;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = inspectionService.getIpTraceableConfigurationSetup(request);
@@ -1116,9 +1409,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/getTraceHistoryList", method = RequestMethod.PUT)
     public IPInspectionTraceHistListResponseDTO getTraceHistoryList(@RequestBody IPInspectionTraceHistRequestDTO request){
         IPInspectionTraceHistListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try{
-            if(request != null && request.validate()){
-                response = inspectionService.getTraceHistoryList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getTraceHistoryList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e){
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -1132,8 +1431,14 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/uploadIpCriteria", method = RequestMethod.PUT)
     public UploadIpCriteriaResponseDTO uploadIpCriteria (@RequestBody QIFUploadDTO request){
         UploadIpCriteriaResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCriteria121"};
         try {
-            response = inspectionService.uploadIpCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = inspectionService.uploadIpCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             response = new UploadIpCriteriaResponseDTO();
@@ -1146,6 +1451,7 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/uploadIpInspection", method = RequestMethod.PUT)
     public QIFUploadDTO uploadIpInspection (@RequestBody QIFUploadDTO request){
         QIFUploadDTO response = null;
+        //this end-point is not being called from front-end
         try {
             response = inspectionService.uploadIpInspection(request);
         } catch (Throwable th) {
@@ -1160,9 +1466,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/getIpCriteriaReqToolList", method = RequestMethod.PUT)
     public IpCriteriaReqToolListResponseDTO getIpCriteriaReqToolList(@RequestBody IpCriteriaReqToolListRequestDTO request){
         IpCriteriaReqToolListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCommCrit121", "IPfrmIpCriteria121"};
         try{
-            if(request != null && request.validate()){
-                response = inspectionService.getIpCriteriaReqToolList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getIpCriteriaReqToolList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e){
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -1176,8 +1488,14 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/uploadIpCriteriaResults", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO uploadIpCriteriaResults (@RequestBody QIFUploadDTO request){
         SaveInspectionRowRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            response = inspectionService.uploadIpCriteriaResults(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = inspectionService.uploadIpCriteriaResults(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             response = new SaveInspectionRowRequestDTO();
@@ -1190,9 +1508,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/getCustomDataCalcRunTimeData", method = RequestMethod.PUT)
     public GetCustomDataCalcRunTimeDataResponseDTO getCustomDataCalcRunTimeData(@RequestBody GetCustomDataCalcRunTimeDataRequestDTO request) {
         GetCustomDataCalcRunTimeDataResponseDTO response = new GetCustomDataCalcRunTimeDataResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "SFEfrmSfeProcess822"};
         try{
-            if(request != null && request.validate()){
-                response = inspectionService.getCustomDataCalcRunTimeData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getCustomDataCalcRunTimeData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Throwable e) {
             logger.error("Service failed due to unexpected exception: " + e.getMessage(), e);
@@ -1205,9 +1529,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/saveIpNumCustomDataCalcHist", method = RequestMethod.PUT)
     public SaveIpNumCustDataCalcHistResponseDTO saveIpNumCustDataCalcHist(@RequestBody SaveIpNumCustDataCalcHistRequestDTO request) {
         SaveIpNumCustDataCalcHistResponseDTO response = new SaveIpNumCustDataCalcHistResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try{
-            if(request != null && request.validate()) {
-                response = inspectionService.saveIpNumCustDataCalcHist(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.saveIpNumCustDataCalcHist(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Throwable e) {
             logger.error(e.getMessage(), e);
@@ -1220,9 +1550,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/modifyKeyData", method = RequestMethod.PUT)
     public SuccessDTO ipModifyKeyData(@RequestBody IpModifyKeyDataRequestDTO request) {
         SuccessDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try{
-            if(request != null && request.validate()) {
-                response = inspectionService.ipModifyKeyData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.ipModifyKeyData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Throwable e) {
             logger.error(e.getMessage(), e);
@@ -1240,6 +1576,7 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/offlineInspectDetailList", method = RequestMethod.PUT)
     public IPOfflineInspectionListResponseDTO getIPOfflineInspectDetailList(@RequestBody IPOfflineInspectDetailRequestDTO req) {
         IPOfflineInspectionListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = inspectionService.getIpOfflineInspectDetailList(req);
@@ -1257,20 +1594,26 @@ public class IPInspectionController {
     @RequestMapping(value = "/ip/generateReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadReport(@RequestBody IpReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if(req != null && req.validate()) {
-                ReportResponseDTO attachment = ipInspectionReportService.generateIpReportFormUI(req);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_PDF);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    ReportResponseDTO attachment = ipInspectionReportService.generateIpReportFormUI(req);
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_PDF);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error("Exception Occurred : " + e.getMessage(), e);
@@ -1285,9 +1628,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/getIpSkipLotList", method = RequestMethod.PUT)
     public IpSkipLotListResponseDTO getIpSkipLotList(@RequestBody IpSkipLotListRequestDTO request) {
         IpSkipLotListResponseDTO response = new IpSkipLotListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpSkipLot121"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.getIpSkipLotList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getIpSkipLotList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             System.out.println(request.toString());
@@ -1301,9 +1650,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/saveOrUpdateIpSkipLot", method = RequestMethod.PUT)
     public IpSkipLotSaveUpdateRequestResponseDTO saveOrUpdateIpSkipLot(@RequestBody IpSkipLotSaveUpdateRequestResponseDTO request) {
         IpSkipLotSaveUpdateRequestResponseDTO response = new IpSkipLotSaveUpdateRequestResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpSkipLot121"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.saveOrUpdateIpSkipLot(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.saveOrUpdateIpSkipLot(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             System.out.println(request.toString());
@@ -1317,9 +1672,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/ipCheckSkipLotRecord", method = RequestMethod.PUT)
     public IpSkipLotSaveUpdateRequestResponseDTO ipCheckSkipLotRecord(@RequestBody IpCheckSkipLotRecordRequestDTO request) {
         IpSkipLotSaveUpdateRequestResponseDTO response = new IpSkipLotSaveUpdateRequestResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.ipCheckSkipLotRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.ipCheckSkipLotRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             System.out.println(request.toString());
@@ -1333,9 +1694,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/getIpSkipLotAuditTrail", method = RequestMethod.PUT)
     public IpSkipLotAuditTrailResponseDTO getIpSkipLotAuditTrail(@RequestBody IpSkipLotAuditTrailRequestDTO request) {
         IpSkipLotAuditTrailResponseDTO response = new IpSkipLotAuditTrailResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpSkipLot121"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.getIpSkipLotAuditTrail(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getIpSkipLotAuditTrail(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             System.out.println(request.toString());
@@ -1349,10 +1716,16 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/modifyBlankIpCrit", method = RequestMethod.PUT)
     public IpCriteriaListResponseDTO modifyBlankIpCriteria(@RequestBody IpBlankCritRequestDTO req) {
         IpCriteriaListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (req != null && req.validate()) {
-                response = inspectionService.modifyBlankIpCriteria(req);
-			}
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = inspectionService.modifyBlankIpCriteria(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
 		} catch (Exception e) {
 		            System.out.println(req.toString());
 		            logger.error(e.getMessage(), e);
@@ -1366,20 +1739,26 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/getFaiReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getFaiReport(@RequestBody IpFaiReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpFirstArticleRpt1092"};
         try {
-            ReportResponseDTO attachment = inspectionService.getFaiReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = inspectionService.getFaiReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
@@ -1396,20 +1775,26 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/getFirstPassYieldReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getFirstPassYieldReport(@RequestBody IpFirstPassYieldReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpFirstPassYieldRpt1092"};
         try {
-            ReportResponseDTO attachment = inspectionService.getFirstPassYieldReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = inspectionService.getFirstPassYieldReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             String message = StringUtils.isNotBlank(e.getMessage()) ? e.getMessage() : e.getClass().getName();
@@ -1427,9 +1812,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/ipMasterRelationQuery", method = RequestMethod.PUT)
     public IpMasterRelationQueryResultDTO getIpMasterRelation(@RequestBody IpMasterRelationQueryDTO request) {
         IpMasterRelationQueryResultDTO response = new IpMasterRelationQueryResultDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIPCurrAutoLevel121"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.getIpMaster(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getIpMaster(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             System.out.println(request.toString());
@@ -1444,8 +1835,14 @@ public class IPInspectionController {
     public @ResponseBody
     IpSampleLevelListResponseDTO getIpSampleLevelHistoryList(@RequestBody IpSampLevelQueryRequestDTO request) {
         IpSampleLevelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIPCurrAutoLevel121"};
         try {
-            response = inspectionService.getIpSampleLevelHistList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = inspectionService.getIpSampleLevelHistList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
             response = new IpSampleLevelListResponseDTO();
@@ -1458,9 +1855,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/ipSampLevelQuery", method = RequestMethod.PUT)
     public IpSampLevelQueryResponseDTO getIpSampLevel(@RequestBody IpSampLevelQueryRequestDTO request) {
         IpSampLevelQueryResponseDTO response = new IpSampLevelQueryResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIPCurrAutoLevel121"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.getIpSampLevel(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getIpSampLevel(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             System.out.println(request.toString());
@@ -1474,9 +1877,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/saveUpdateIpSampleLevelList", method = RequestMethod.PUT)
     public @ResponseBody IpSampLevelSaveUpdateRequestDTO saveUpdateIpSampleLevelList(@RequestBody IpSampLevelSaveUpdateRequestDTO request) {
         IpSampLevelSaveUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIPCurrAutoLevel121"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.saveUpdateIpSampLevel(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.saveUpdateIpSampLevel(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -1490,9 +1899,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/deleteOrReactiveIpMasterRecord", method = RequestMethod.PUT) // Change naming Endpoint
     public @ResponseBody IpSampLevelSaveUpdateRequestDTO deleteOrReactiveIpMasterRecord(@RequestBody IpSampLevelSaveUpdateRequestDTO request) {
         IpSampLevelSaveUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIPCurrAutoLevel121"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.deleteOrReactiveIpMasterRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.deleteOrReactiveIpMasterRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -1506,9 +1921,15 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/getProcessCodeByOperationStep", method = RequestMethod.PUT)
     public GProcessCodeResponseDTO getProcessCodeByOperationStep(@RequestBody GProcessCodeByOperationRequestDTO request) {
         GProcessCodeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (request != null && request.validate()) {
-                response = inspectionService.getProcessCodeByOperationStep(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = inspectionService.getProcessCodeByOperationStep(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -1522,8 +1943,14 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/getIpRecord", method = RequestMethod.PUT)
     public IpRecordResponseDTO getIpRecord (@RequestBody IpRecordRequestDTO request) {
         IpRecordResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpLotCertificationLetterRpt1092"};
         try {
-            response = inspectionService.getIpRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = inspectionService.getIpRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception ex) {
             logger.error("Exception Occurred : " + ex.getMessage(), ex);
             response = new IpRecordResponseDTO();
@@ -1536,20 +1963,26 @@ public class IPInspectionController {
     @RequestMapping(value = "ip/getIpLotCertificationLetterReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getIpLotCertificationLetterReport(@RequestBody IpRecordRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpLotCertificationLetterRpt1092"};
         try {
-            if (req != null) {
-                ReportResponseDTO attachment = inspectionService.getIpLotCertificationLetterReport(req);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    ReportResponseDTO attachment = inspectionService.getIpLotCertificationLetterReport(req);
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);

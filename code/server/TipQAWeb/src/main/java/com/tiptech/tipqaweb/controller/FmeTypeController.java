@@ -36,6 +36,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "FmeTypeController")
 public class FmeTypeController {
 
@@ -44,12 +50,21 @@ public class FmeTypeController {
     @Autowired
     private FmeTypeService fmeTypeService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "fme/getFmeTypeList", method = RequestMethod.PUT)
     public FmeTypeResponseDTO getFmeTypeList(@RequestBody BaseRequestDTO request) {
         FmeTypeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType"};
         try {
-            if (request != null && request.validate()) {
-                response = fmeTypeService.getFmeTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = fmeTypeService.getFmeTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -63,9 +78,15 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/getFmeTypesToCreate", method = RequestMethod.PUT)
     public FmeTypeResponseDTO getFmeTypesToCreate(@RequestBody BaseRequestDTO request) {
         FmeTypeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeProcess1098", "FMEfrmFmeType"};
         try {
-            if (request != null && request.validate()) {
-                response = fmeTypeService.getFmeTypesToCreate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = fmeTypeService.getFmeTypesToCreate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -79,9 +100,15 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/getFmeTypeHistList", method = RequestMethod.PUT)
     public FmeTypeHistListResponseDTO getFmeTypeHistList(@RequestBody FmeTypeRequestDTO request) {
         FmeTypeHistListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType"};
         try {
-            if (request != null && request.validate()) {
-                response = fmeTypeService.getFmeTypeHistList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = fmeTypeService.getFmeTypeHistList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -95,8 +122,14 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/saveOrUpdateFmeType", method = RequestMethod.PUT)
     public FmeTypeSaveOrUpdateResponseDTO saveOrUpdateFmeType(@RequestBody FmeTypeSaveOrUpdateRequestDTO request) {
         FmeTypeSaveOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType"};
         try {
-            response = fmeTypeService.saveOrUpdateFmeType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = fmeTypeService.saveOrUpdateFmeType(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FmeTypeSaveOrUpdateResponseDTO();
@@ -109,9 +142,15 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/deleteFmeType", method = RequestMethod.PUT)
     public BaseDTO deleteFmeType(@RequestBody FmeTypeDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType"};
         try {
-            if (request != null && request.validate()) {
-                response = fmeTypeService.deleteFmeType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = fmeTypeService.deleteFmeType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -125,9 +164,15 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/getFmeTypeApprGroupRelList", method = RequestMethod.PUT)
     public FmeTypeApprGroupRelListResponseDTO getFmeTypeApprGroupRelList(@RequestBody FmeTypeRequestDTO request) {
         FmeTypeApprGroupRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType", "FMEfrmFmeType1111"};
         try {
-            if (request != null && request.validate()) {
-                response = fmeTypeService.getFmeTypeApprGroupRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = fmeTypeService.getFmeTypeApprGroupRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -141,8 +186,14 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/updateSaveFmeApprGroupRelRecord", method = RequestMethod.PUT)
     public FmeTypeApprGroupRelUpdateSaveResponseDTO updateSaveFmeApprGroupRelRecord(@RequestBody FmeTypeApprGroupRelUpdateSaveRequestDTO request){
         FmeTypeApprGroupRelUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType", "FMEfrmFmeType1111"};
         try {
-            response = fmeTypeService.updateSaveFmeApprGroupRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = fmeTypeService.updateSaveFmeApprGroupRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FmeTypeApprGroupRelUpdateSaveResponseDTO();
@@ -155,8 +206,14 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/deleteFmeTypeApprGroupRelRecord", method = RequestMethod.PUT)
     public BaseDTO deleteFmeTypeApprGroupRelRecord(@RequestBody FmeTypeApprGroupRelUpdateSaveRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType", "FMEfrmFmeType1111"};
         try {
-            response = fmeTypeService.deleteFmeTypeApprGroupRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = fmeTypeService.deleteFmeTypeApprGroupRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -169,8 +226,14 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/getFmeTypeReportTypeRelList", method = RequestMethod.PUT)
     public FmeProcessReportTypeRelListResponseDTO getFmeTypeReportTypeRelList(@RequestBody FmeProcessReportTypeRelListRequestDTO request){
         FmeProcessReportTypeRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType", "FMEfrmFmeType1111"};
         try {
-            response = fmeTypeService.getFmeTypeReportTypeRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = fmeTypeService.getFmeTypeReportTypeRelList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FmeProcessReportTypeRelListResponseDTO();
@@ -183,8 +246,14 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/updateSaveFmeReportTypeRelRecord", method = RequestMethod.PUT)
     public FmeProcessReportTypeRelSaveUpdateResponseDTO updateSaveFmeReportTypeRelRecord(@RequestBody FmeProcessReportTypeRelSaveUpdateRequestDTO request){
         FmeProcessReportTypeRelSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType"};
         try {
-            response = fmeTypeService.updateSaveFmeReportTypeRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = fmeTypeService.updateSaveFmeReportTypeRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FmeProcessReportTypeRelSaveUpdateResponseDTO();
@@ -197,8 +266,14 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/deleteFmeTypeReportTypeRelRecord", method = RequestMethod.PUT)
     public BaseDTO deleteFmeTypeReportTypeRelRecord(@RequestBody FmeProcessReportTypeRelSaveUpdateRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType"};
         try {
-            response = fmeTypeService.deleteFmeTypeReportTypeRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = fmeTypeService.deleteFmeTypeReportTypeRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -211,8 +286,14 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/getFmeTypeCaTypeRelList", method = RequestMethod.PUT)
     public FmeCaTypeRelListResponseDTO getFmeTypeCaTypeRelList(@RequestBody FmeCaTypeRelListRequestDTO request){
         FmeCaTypeRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType"};
         try {
-            response = fmeTypeService.getFmeTypeCaTypeRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = fmeTypeService.getFmeTypeCaTypeRelList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FmeCaTypeRelListResponseDTO();
@@ -225,8 +306,14 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/updateSaveFmeCaTypeRelRecord", method = RequestMethod.PUT)
     public FmeCaTypeRelSaveUpdateResponseDTO updateSaveFmeCaTypeRelRecord(@RequestBody FmeCaTypeRelSaveUpdateRequestDTO request){
         FmeCaTypeRelSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType"};
         try {
-            response = fmeTypeService.updateSaveFmeCaTypeRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = fmeTypeService.updateSaveFmeCaTypeRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FmeCaTypeRelSaveUpdateResponseDTO();
@@ -239,8 +326,14 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/deleteFmeTypeCaTypeRelRecord", method = RequestMethod.PUT)
     public BaseDTO deleteFmeTypeCaTypeRelRecord(@RequestBody FmeCaTypeRelSaveUpdateRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeType"};
         try {
-            response = fmeTypeService.deleteFmeTypeCaTypeRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = fmeTypeService.deleteFmeTypeCaTypeRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -297,6 +390,7 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/getFmeTypeHist", method = RequestMethod.PUT)
     public FmeTypeHistResponseDTO getFmeTypeHist(@RequestBody FmeTypeRequestDTO request) {
         FmeTypeHistResponseDTO response = null;
+        //this end-point is not in use on front-end
         try {
             if (request != null && request.validate()) {
                 response = fmeTypeService.getFmeTypeHist(request);
@@ -313,9 +407,15 @@ public class FmeTypeController {
     @RequestMapping(value = "fme/getFmeTypesForReport", method = RequestMethod.PUT)
     public FmeTypesForReportResponseDTO getFmeTypesForReport(@RequestBody BaseRequestDTO request) {
         FmeTypesForReportResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeTracking"};
         try {
-            if (request != null && request.validate()) {
-                response = fmeTypeService.getFmeTypesForReport(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = fmeTypeService.getFmeTypesForReport(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -330,11 +430,11 @@ public class FmeTypeController {
     public @ResponseBody
     FmeTypeCaRelationResponseDTO getFmeTypeCaRelation(@RequestBody FmeTypeCaRelationRequestDTO aRequest) {
         FmeTypeCaRelationResponseDTO response = null;
+        //this end-point is being called from the find-form component tip-linked-ca-creation-prompt
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = fmeTypeService.getFmeTypeCaRelation(aRequest);
             }
-
 
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

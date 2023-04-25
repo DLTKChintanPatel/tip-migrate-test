@@ -21,6 +21,11 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 @RestController(value = "ItemMasterController")
 public class ItemMasterController {
     
@@ -28,13 +33,26 @@ public class ItemMasterController {
     
     @Autowired
     ItemMasterService itemMasterService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "itemMaster/getItemMaster", method = RequestMethod.PUT)
     public @ResponseBody ItemMasterResponseDTO getItemMaster(@RequestBody ItemMasterRequestDTO req){
         ItemMasterResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "CMfrmCmProcess1130", "IPfrmIpCharacteristicManagement4", "MDtsGCustPartRel964", "GTfrmGtMaintBase231",
+        "MDfrmItemMaster953", "IPfrmIpCriteria121","CHfrmChProcess502", "CHtsProduct503", "CHtsComplaint503", "CHfrmChType506", "CAfrmCaProcess1", "SFEfrmIpFirstReceipt827",
+        "FMEfrmFmeProcess1098","IPfrmIpInspect4", "IPfrmIpRecord121","IPfrmIpSkipLot121", "SNfrmSnLogEvents5","MDfrmRouting953","SFEfrmManufacturingPlan822", "NCtsDisposition349", "NCfrmNcProcess65",
+         "RIfrmRIInspect2", "RIfrmRiRecord70", "RSKfrmRskProcess1114","RSKfrmRskType1124", "SFEfrmGSerialAssignments822", "SNfrmGSerialAssignments5", "SNfrmSnTransHist214", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5","SNfrmSnBOM5",
+         "SPCfrmSpcPastResults302", "TCMfrmMaterialAllocation998", "TCMfrmInventoryMaster998","SNfrmSnConfiguration5", "SNfrmSnSetup482", "SNfrmSnConfiguration5"};
         try {
-            if (req != null && req.validate()) {
-                return itemMasterService.getItemMaster( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return itemMasterService.getItemMaster(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -48,9 +66,15 @@ public class ItemMasterController {
     public @ResponseBody
     GetIntervalControlResponseDTO getIntervalControl(@RequestBody GetIntervalControlRequestDTO req) {
         GetIntervalControlResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnEvents214", "MDfrmItemMaster953", "SNfrmSnLogEvents5"};
         try {
-            if (req != null && req.validate()) {
-                return itemMasterService.getIntervalControl( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return itemMasterService.getIntervalControl(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -64,9 +88,16 @@ public class ItemMasterController {
     public @ResponseBody
     GetIntervalControlResponseDTO saveUpdateIntervalControl(@RequestBody SaveUpdateIntervalControlRequestDTO req) {
         GetIntervalControlResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
+
         try {
-            if (req != null && req.validate()) {
-                return itemMasterService.saveUpdateIntervalControl( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return itemMasterService.saveUpdateIntervalControl(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -80,9 +111,15 @@ public class ItemMasterController {
     public @ResponseBody
     GetRelatedSegmentListResponseDTO getRelatedSegmentList(@RequestBody GetRelatedSegmentListRequestDTO req) {
         GetRelatedSegmentListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953", "SNfrmSnLogEvents5"};
         try {
-            if (req != null && req.validate()) {
-                return itemMasterService.getRelatedSegmentList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return itemMasterService.getRelatedSegmentList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -96,9 +133,15 @@ public class ItemMasterController {
     public @ResponseBody
     GetRelatedSegmentListResponseDTO saveUpdateRelatedSegment(@RequestBody SaveUpdateRelatedSegmentRequestDTO req) {
         GetRelatedSegmentListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            if (req != null && req.validate()) {
-                return itemMasterService.saveUpdateRelatedSegment( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return itemMasterService.saveUpdateRelatedSegment(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -111,6 +154,7 @@ public class ItemMasterController {
     @RequestMapping(value = "itemMaster/getPartFamilies", method = RequestMethod.PUT)
     public @ResponseBody FindPartNumberResponseDTO getPartFamilies(@RequestBody FindPartNumberRequestDTO req) {
         FindPartNumberResponseDTO response = null;
+        //this end-point is being called from find-form tip-part-family-find-form
         try {
             if (req != null && req.validate()) {
                 response =  itemMasterService.getPartFamilies( req );
