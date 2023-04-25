@@ -136,7 +136,6 @@ export type TipGridConfig<TRowData> = {
     onRowRemoving?: ($event: RowRemovingEvent) => any;
     onOptionChanged?:($event: OptionChangedEvent) => any;
     onInitialized?: ($event: InitializedEvent) => any;
-    onRowDblClick?: ($event: RowDblClickEvent) => any;
 
     // Other types
     columnChooser?: ColumnChooser,
