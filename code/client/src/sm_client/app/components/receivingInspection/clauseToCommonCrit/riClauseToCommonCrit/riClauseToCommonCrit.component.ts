@@ -220,6 +220,9 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         };
 
         gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false && e.data) {
+                self.currentSelectedRecord = e.data;
+            }
             if ((!self.canEditRecord()) || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 e.component.columnOption("critCode", "allowEditing", false);
                 e.component.columnOption("warehouse", "allowEditing", false);
