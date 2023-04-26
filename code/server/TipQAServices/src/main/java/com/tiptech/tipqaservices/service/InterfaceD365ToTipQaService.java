@@ -129,19 +129,4 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    public StgProject getProject(){
-        StgProject stgProject = new StgProject();
-        stgProject.setProject("PROJID");
-        stgProject.setProjectDesc("NAME");
-        stgProject.setTaskNumber("WBSID");
-        stgProject.setTaskName("TaskName");
-        stgProject.setContract("PROJINVOICEPROJID");
-        // todo: need HostLastImportData as Date Type
-        //stgProject.setHostLastImportDate("CREATED_DATE");
-        stgProject.setHostOrganization("DATA_AREA");
-        // todo: need HostLastModifiedDate as Date Type
-        //stgProject.setHostLastModifiedDate("MODIFIED_DATE");
-        return stgProject;
-    }
-
 }
