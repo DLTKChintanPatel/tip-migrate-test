@@ -7,7 +7,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, Vie
 import { IpInspectCommonController } from './ipInspectCommon.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { IpInspectDomain } from './ipInspect.domain';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { IpInspectService } from './ipInspect.service';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
@@ -52,6 +52,7 @@ import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDT
 import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseRequestDTO.model';
 import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
 import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { map } from 'rxjs/operators';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'
@@ -243,7 +244,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.disableMeasurements = false;
         this.workOrderLotInteg = false;
         this.showLimitedRecord = true;
-        this.domain.allAttachmentBarSettings = [];
+        this.domain.allAttachmentBars = [];
         this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
 
 
@@ -308,9 +309,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             }
         });
 
-        this.ipTraceGridContainer = this.enums.IP_TRACEABLE_GRID_CONTAINER;
-        this.ipTraceGenericName = this.enums.IP_TRACEABLE_GRID_GENERIC_NAME;
-        this.gridContainer = this.enums.IP_LIST_GRID_CONTAINER;
+        this.ipTraceGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_TRACEABLE_GRID_CONTAINER;
+        this.ipTraceGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_TRACEABLE_GRID_GENERIC_NAME;
+        this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_CONTAINER;
         this.ipTraceGridCanEdit = true;
 
         this.getNcPwAdmin();
@@ -654,46 +655,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             return true;
         }
     }
-
-
-
-    lockRecord ( lockSn? ) {
-        if (lockSn) {
-            let params = {
-                "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       lockSn,
-                "moduleCode":   "IP"
-            };
-            return firstValueFrom(this.ipInspectService.lockRecord(params)).then( data => {
-                if ( data?.lockStatus) {
-                    if (data.lockStatus.lockedBy == this.userData.loginId) {
-                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data.lockStatus);
-                        if (data.lockStatus.lockedInOtherSession === 'T') {
-                            return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    return this.updateRecordLockWithNewSession("IP", lockSn).then(() => {
-                                        return data.lockStatus;
-                                    });
-                                } else {
-                                    this.updateLockStatus(0, true);
-                                }
-                                return data.lockStatus;
-                            });
-                        } else {
-                            this.updateLockStatus(lockSn, false);
-                        }
-                    } else {
-                        this.updateLockStatus(0, true);
-                    }
-                    return data.lockStatus;
-                }
-                return null;
-            });
-        }
-    }
-
-
 
     doTraceableCheckWarn ( field, etype ) {
         for ( let i = 0; i < this.domain.ipDto.serialList.length; i++ ) {
@@ -2015,7 +1976,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     //                 "ipRecordPkList": ipRecordPkList
     //             };
 
-    //             this.dataService.getIpOfflineInspectionDetailList(params).then( data =>{
+    //             this.angularDataService.getIpOfflineInspectionDetailList(params).then( data =>{
     //                 if ( data.data.message ) {
     //                     this.warningMessage = data.data.message;
     //                     angular.element( '#warningMess' ).modal( 'show' );

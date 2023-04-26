@@ -5,7 +5,7 @@ import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ProductGroupListService } from './productGroupList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -39,9 +39,9 @@ export class ProductGroupList extends ProductGroupCommonController implements On
     
     
 
-    constructor(productGroupListService: ProductGroupListService, dataService: DataService, productgroupdomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+    constructor(productGroupListService: ProductGroupListService, angularDataService: AngularDataService, productgroupdomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
         
-        super('productGroupList', dataService, uiRouter, productgroupdomain, tipSharedService);
+        super('productGroupList', angularDataService, uiRouter, productgroupdomain, tipSharedService);
         
         this.productGroupListService = productGroupListService;
 
@@ -66,7 +66,7 @@ export class ProductGroupList extends ProductGroupCommonController implements On
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.productGroupGridHelper = new GridHelper(this.dataService, this.productGroupGridContainer, this.productGroupListGridGenericName, this.dataGrid.getGridInstance());
+        this.productGroupGridHelper = new GridHelper(this.angularDataService, this.productGroupGridContainer, this.productGroupListGridGenericName, this.dataGrid.getGridInstance());
         this.productGroupGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridDataResults.bind(this.domain),

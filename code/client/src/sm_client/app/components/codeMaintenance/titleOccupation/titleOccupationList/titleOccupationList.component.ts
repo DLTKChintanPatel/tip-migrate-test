@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TitleOccupationListService } from './titleOccupationList.service';
 import { TitleOccupationDomain } from '../titleOccupation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +27,7 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
     currentTitleOccupationGridResults: any[];
     domain: TitleOccupationDomain;
     titleOccupationListGridConfig: TipGridConfig<any>;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     titleOccupationRowData: any;
     vari: any[];
@@ -35,16 +35,16 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
     titleOccupationGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(titleOccupationListService: TitleOccupationListService, dataService: DataService,
+    constructor(titleOccupationListService: TitleOccupationListService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("titleOccupationList", dataService, uiRouter, titleOccupationDomain, tipSharedService);
+        super("titleOccupationList", angularDataService, uiRouter, titleOccupationDomain, tipSharedService);
         
         this.titleOccupationListService = titleOccupationListService;
         this.domain = titleOccupationDomain;
         this.titleOccupationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TITLE_OCCUPATION_LIST_GENERIC_NAME;
         this.titleOccupationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TITLE_OCCUPATION_LIST_GRID_CONTAINER;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -56,7 +56,7 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.titleOccupationGridHelper = new GridHelper(this.dataService, this.titleOccupationListGridContainer, this.titleOccupationListGenericName, this.dataGrid.getGridInstance());
+        this.titleOccupationGridHelper = new GridHelper(this.angularDataService, this.titleOccupationListGridContainer, this.titleOccupationListGenericName, this.dataGrid.getGridInstance());
         this.titleOccupationGridDataSource = new TipGridDataSource(
         this.domain.getOriginalGridData.bind(this.domain),
         this.domain.getCurrentTitleOccupationGridResults.bind(this.domain),

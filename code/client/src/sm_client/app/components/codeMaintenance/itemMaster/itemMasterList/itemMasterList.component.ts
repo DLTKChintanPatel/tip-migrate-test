@@ -37,7 +37,7 @@ import {
 } from "../../../../common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
 import {dateToFrmtDate} from "../../../../utils/dateUtils";
 import {showModal} from "../../../../utils/htmlComponentUtils";
-import {MessageDialogBoxAngularService} from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {getBUObjectRequestDTO} from "../../../../common/dataservice/dto/getBUObjectRequestDTO.model";
 import {BusinessUnitDTO} from "../../../../common/dataservice/dto/businessUnitDTO.model";
 import {
@@ -52,7 +52,7 @@ import lodash from 'lodash';
 })
 export class ItemMasterList extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     itemMasterListService: ItemMasterListService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     domain: ItemMasterDomain;
 
     countryCode: string;
@@ -82,7 +82,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 
-    clickTimer: number;
+    clickTimer: any;
     lastRowCLickedId: number;
     cotsItemArray: string[] = ["", "T", "F"];
 
@@ -124,7 +124,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         super("itemMasterList", itemMasterDomain, tipSharedService);
 
         this.itemMasterListService = itemMasterListService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = itemMasterDomain;
     }
 
@@ -148,7 +148,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     ngAfterViewInit(): void {
         this.setupGrid();
-        this.pivotGridHelper = new TipPivotGridHelper(this.dataService, this.pivotContainer, this.pivotGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.angularDataService, this.pivotContainer, this.pivotGenericName, this.pivotGridComponent.getPivotInstance());
         this.pivotGridConfig = this.getPivotGridConfig();
     }
 
@@ -160,7 +160,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     setupGrid(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),
@@ -219,12 +219,15 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             "autoExpandAll": true,
             "expandMode": "rowClick"
         };
+        
         gridConfig.groupPanel = {
             "visible": true
         };
         gridConfig.selection = {"mode": 'multiple'};
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
+
+        
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             e.component.beginUpdate();
@@ -242,6 +245,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
+        
 
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
@@ -256,18 +260,33 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
+                $log.info('onRowClick', e);
+                // standard gridDoubleClick doesn't work, as we need both single & double click.
+                // the only difference is whether or not we navigate to the new page
+                let self = this;
+                if ((self.clickTimer && self.lastRowCLickedId === e.rowIndex)) {
+                    $log.info("rowIndex: ", e.rowIndex);
+                    clearTimeout(self.clickTimer);
+                    self.clickTimer = null;
+                    self.lastRowCLickedId = e.rowIndex;
                     this.navigateToDetailPage();
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
-                    this.changeSelectedRow();
+                    self.lastRowCLickedId = e.rowIndex;
+                    $log.info("lastRowCLickedId: ", self.lastRowCLickedId);
+                    self.clickTimer = setTimeout(function () {
+                        //single click
+                        $log.info("single");
+                        if (e.data) {
+                            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
+                            self.domain.currentSelectedRecord = e.data;
+                            self.changeSelectedRow();
+                        }
+                    }, 400);
                 }
+                self.lastRowCLickedId = e.rowIndex;
             }
         };
-
         return gridConfig;
     }
 

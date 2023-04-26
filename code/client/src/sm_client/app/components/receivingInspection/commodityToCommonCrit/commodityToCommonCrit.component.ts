@@ -2,7 +2,7 @@
 'use strict';
 import { Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {CommodityToCommonCritService} from './commodityToCommonCrit.service';
 import {CommodityToCommonCritDomain} from './commodityToCommonCrit.domain';
@@ -17,7 +17,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
   })
 export class CommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     commodityToCommonCritService: CommodityToCommonCritService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CommodityToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -26,14 +26,14 @@ export class CommodityToCommonCrit extends BaseComponentController implements On
 
     constructor(commodityToCommonCritService: CommodityToCommonCritService,
         commodityToCommonCritDomain: CommodityToCommonCritDomain,  tipSharedService: TipSharedService) {
-        super("commodityToCommonCrit", tipSharedService.dataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
+        super("commodityToCommonCrit", tipSharedService.angularDataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
 
         this.domain = commodityToCommonCritDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.commodityToCommonCritService = commodityToCommonCritService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 

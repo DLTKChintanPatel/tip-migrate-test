@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ExtdActiveWorkOrderResponseDTO, ExtdAddMaterialAllocationToGridResponseDTO, ExtdGetMaterialAllocationListResponseDTO, ExtdMaterialAllocationDTO, ExtdMaterialAllocationWorkOrderDTO, MaterialAllocationDomain } from './materialAllocation.domain';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ImSetup } from 'src/sm_client/app/common/dataservice/domain/imSetup.model';
 import lodash from 'lodash';
@@ -34,7 +34,7 @@ import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMast
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { MaterialExpirationWarningMessagesComponent } from '../../../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component';
+import { MaterialExpirationWarningMessagesComponent } from '../../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
 import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from '../../../common/tipTwoPaneForm/tipTwoPaneForm.component';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
@@ -75,7 +75,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     scrapped: any;
     lowerItemMaster: ItemMasterDTO;
     resultsAttachSettings: TipAttachmentSettings;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     tcmSetup: ImSetup;
     
     dupliInvMatGridHelper: GridHelper;
@@ -115,9 +115,9 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
 
     constructor(private materialAllocationService: MaterialAllocationService, public domain: MaterialAllocationDomain, public tipSharedService: TipSharedService) {
-        super('materialAllocation', tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super('materialAllocation', tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -138,7 +138,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.duplicateInventoryForMatAllocGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DUPLICATE_INVENTORY_FOR_MAT_ALLOC_GRID_GENERIC_NAME;
         this.duplicateInventoryModalGridData = [];
         this.domain.totalQtyToAllocate = 0;
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
 
         $(document).ready(() => {
             $("#supervisorOverride").keyup((event) => {
@@ -164,10 +164,10 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
     
     ngAfterViewInit(): void {
-        this.dupliInvMatGridHelper = new GridHelper(this.dataService, this.duplicateInventoryForMatAllocGridContainer, this.duplicateInventoryForMatAllocGridGenericName, 
+        this.dupliInvMatGridHelper = new GridHelper(this.angularDataService, this.duplicateInventoryForMatAllocGridContainer, this.duplicateInventoryForMatAllocGridGenericName, 
             this.dupliInvForMatAllocdataGrid.getGridInstance());
-        this.upperGridHelper = new GridHelper(this.dataService, this.upperGridContainer, this.upperGridGenericName, this.upperListdataGrid.getGridInstance());
-        this.lowerGridHelper = new GridHelper(this.dataService, this.lowerGridContainer, this.lowerGridGenericName, this.lowerListdataGrid.getGridInstance());
+        this.upperGridHelper = new GridHelper(this.angularDataService, this.upperGridContainer, this.upperGridGenericName, this.upperListdataGrid.getGridInstance());
+        this.lowerGridHelper = new GridHelper(this.angularDataService, this.lowerGridContainer, this.lowerGridGenericName, this.lowerListdataGrid.getGridInstance());
 
         this.duplicateInventoryModalGridConfig = this.getDuplicateInventoryWarningGridConfig();
         this.upperGridConfig = this.getListUpperGridConfig();
@@ -438,7 +438,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     keypressOnWorkOrder(keyEvent: any): void {
         if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
             if (this.submitData.workOrder.workOrder) {
-                this.dataService.addMRUEntry('workOrderMRU', this.submitData.workOrder.workOrder);
+                this.angularDataService.addMRUEntry('workOrderMRU', this.submitData.workOrder.workOrder);
             }
             this.getUpperGridDataList();
         }

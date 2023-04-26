@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {NotificationService} from "../../../common/notification/notification.svc";
+import {NotificationService} from "../../../common/notification/notification.service";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {ipInspectCreateUiService} from "./ipInspectCreateUi.service";
 import {IpInspectDomain} from "../ipInspect.domain";
@@ -914,8 +914,8 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         //this.updateRecordsToElementsRelation();
         let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
         let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

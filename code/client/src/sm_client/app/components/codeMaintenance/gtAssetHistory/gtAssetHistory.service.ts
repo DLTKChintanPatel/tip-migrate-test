@@ -3,7 +3,6 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 
@@ -12,14 +11,14 @@ import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 })
 
 export class GtAssetHistoryService {
-  constructor(private angularDataService: AngularDataService, private dataService: DataService) {}
+  constructor(private angularDataService: AngularDataService) {}
 
   getMRUList(mapName: string) {
-    return this.dataService.getMRUList(mapName);
+    return this.angularDataService.getMRUList(mapName);
   }
 
   addMRUEntry(mapName: string, entry: any) {
-    return this.dataService.addMRUEntry(mapName, entry);
+    return this.angularDataService.addMRUEntry(mapName, entry);
   }
 
   getGTMasterRecord(params: GtMasterRequestDTO) {

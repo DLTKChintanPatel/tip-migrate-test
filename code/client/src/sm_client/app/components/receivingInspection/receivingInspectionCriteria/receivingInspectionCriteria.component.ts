@@ -5,7 +5,7 @@ import moment from 'moment';
 import lodash from 'lodash';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {NotificationService} from "../../../common/notification/notification.svc";
+import {NotificationService} from "../../../common/notification/notification.service";
 import {GridComponent, getGridInstance} from "../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
@@ -296,7 +296,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }, reason => {
                 $log.info("reason: ", reason);
                 if (reason) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(reason), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(reason), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         });
@@ -348,7 +348,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.getAttachmentSettingsLocal();
         this.getEditorConfigForIns();
         this.getEditorConfigForResult();
-        this.receivingInspectionCriteriaGridHelper = new GridHelper(this.dataService,this.receivingInspectionCriteriaGridContainer, this.receivingInspectionCriteriaGridGenericName, this.dataGrid.getGridInstance());
+        this.receivingInspectionCriteriaGridHelper = new GridHelper(this.angularDataService,this.receivingInspectionCriteriaGridContainer, this.receivingInspectionCriteriaGridGenericName, this.dataGrid.getGridInstance());
         this.riCriteriaGridDataSource = new TipGridDataSource(
             this.domain.getOriginalRiCriteriaGridDataList.bind(this.domain),
             this.domain.getCurrentRiCriteriaGridDataList.bind(this.domain),
@@ -1179,13 +1179,13 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     result = false;
                     this.domain.RICriteriaListData[i].serialNum = "";
                     let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
-                    this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
                 if (this.domain.RICriteriaListData[i].piece == piece && this.domain.RICriteriaListData[i].piece != "" && this.domain.RICriteriaListData[i].piece != null && piece != "" && piece != null && this.domain.RICriteriaListData[i].serialNum != serialNumber && this.domain.RICriteriaListData[i].serialNum != "" && serialNumber != "") {
                     result = false;
                     let message = this.vari[0].INVALID_SN_PIECE_COMBO;
-                    this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
             }
@@ -1361,7 +1361,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     manageRows () {
         if (this.domain.selectedCriteria.critIs100PctRequired == "T") {
             let message = this.vari[0].MANAGE_ROWS_FAILED_CRITERIA_1916.replace( "%1%", this.domain.selectedCriteria.critCode );
-            this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.addRemainingMeasureRows();
                 }
@@ -1542,7 +1542,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.getMemoText(fai.faiScopeMtsn).then(data => {
             this.faiTextArea = data;
         }).catch(message => {
-            this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         });
     }
 
@@ -1626,7 +1626,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     $('#resultRemarks').html(this.domain.selectedCriteria.resultText);
                 }
             }).catch(err => {
-                this.tipSharedService.messageDialogBoxAngularService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
             this.getInstructionMemoText(this.domain.selectedCriteria.instMtsn, this.domain.selectedCriteria.critCode, this.domain.selectedCriteria.critRev, this.domain.selectedCriteria.critType, this.domain.selectedCriteria.critSn, this.domain.selectedCriteria.originatingBusinessUnit).then(data => {
                 if (this.domain.selectedCriteria) {
@@ -1635,7 +1635,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.tryAutoExpandInstructions();
                 }
             }).catch(err => {
-                this.tipSharedService.messageDialogBoxAngularService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         } else if (this.domain.selectedCriteria) {
             if (this.domain.selectedCriteria.resultText) {
@@ -1647,7 +1647,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
     }
 
-    getMemoText(mtsn: number): Promise<string> {
+    getMemoText(mtsn: number): Promise<any> {
         if (!mtsn || mtsn == 0) {
             return new Promise((resolve, reject) => {
                 resolve('');
@@ -1786,7 +1786,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
                 if (this.riInspectInspectWarningData.length > 0 && this.domain.riSetup.frcDefectCodeFailCrit == "M") {
                     let message = this.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace("%1%", this.riInspectInspectWarningData);
-                    this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         return res == this.enums.MESSAGE_DIALOG_BOX.YES ? resolve(true) : resolve(false);
                     });
                 } else if (this.riInspectInspectWarningData.length > 0 && this.domain.riSetup.frcDefectCodeFailCrit == "P") {
@@ -1815,7 +1815,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
             if (this.domain.riSetup.reqResultText == "M" && this.riInspectInspectWarningData.length > 0) {
                 let message = this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace("%1%", this.riInspectInspectWarningData);
-                this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     return res == this.enums.MESSAGE_DIALOG_BOX.YES ? resolve(true) : resolve(false);
                 });
             } else if (this.domain.riSetup.reqResultText == "P" && this.riInspectInspectWarningData.length > 0) {
@@ -1842,7 +1842,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
                 if (this.riInspectInspectWarningData.length > 0 && this.domain.riSetup.reqPassFail == "M") {
                     let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", this.riInspectInspectWarningData);
-                    this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         return res == this.enums.MESSAGE_DIALOG_BOX.YES ? resolve(true) : resolve(false);
                     });
                 } else if (this.riInspectInspectWarningData.length > 0 && this.domain.riSetup.reqPassFail == "P") {
@@ -1879,7 +1879,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     showWarningMessages(message: string) {
         message = this.getVariMessage(message);
-        this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     setMeasurementFailed() {
@@ -2230,7 +2230,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         };
         this.receivingInspectionCriteriaService.saveRiNumCustomDataCalcHist(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.currentRiNumCustomData = data.riNumCustDataCalcHist;
                 let customData = data.riNumCustDataCalcHist.customDataCalc;
@@ -2275,7 +2275,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         };
         this.receivingInspectionCriteriaService.getRiCustomDataCalcRunTimeData(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.riCustomData) {
                 this.currentRiNumCustomData = data.riCustomData;
                 let customData = data.riCustomData.customDataCalc;
@@ -2406,14 +2406,14 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         if (this.domain.riSetup.alwPfEdAftMeas == 'P') {
             this.warningMessage = this.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE_SOFT_WARNING");
             this.warningMessage = this.warningMessage.replace("%1%", e.row.data.critCode);
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 e.component.cancelEditData();
                 this.isUpDownOrEnterKeyPressed = false;
             });
         } else if (this.domain.riSetup.alwPfEdAftMeas == 'M') {
             this.warningMessage = this.getVariMessage("PASS_FAIL_CRITERIA_CODE_SHOULD_ONLY_BE_CHANGED_VIA_THE_ENTRY_OF_A_VARIABLE_VALUE");
             this.warningMessage = this.warningMessage.replace("%1%", e.row.data.critCode);
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.updateValue(e, value, key);
                 } else {
@@ -2515,7 +2515,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.riInspectInspectWarningData = warningmess;
             if (this.riInspectInspectWarningData.length > 0) {
                 this.riInspectInspectWarningData = this.vari[0].SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER.replace("%1%", this.riInspectInspectWarningData);
-                this.tipSharedService.messageDialogBoxAngularService.show(this.riInspectInspectWarningData, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.riInspectInspectWarningData, this.enums.MESSAGE_DIALOG_BOX.OK);
                 reject(this.riInspectInspectWarningData);
             } else {
                 resolve(true);
@@ -2595,7 +2595,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
         if (findPopulatedWithoutAction) {
             let message = this.vari[0].PLEASE_ENTER_ACTION;
-            this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return new Promise<void>(resolve => resolve());
         } else {
             return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
@@ -2698,7 +2698,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                 }
                             }
                             if (milStd1916Message.length > 0) {
-                                this.tipSharedService.messageDialogBoxAngularService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.tipSharedService.messageDialogBoxService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                         }
                         this.domain.setFlagChange(false);
@@ -2722,7 +2722,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
         if (message.indexOf("exception") >= 0 || !isJson) {
             let msg = this.getVariMessage(message);
-            this.tipSharedService.messageDialogBoxAngularService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.validData = true;
             this.domain.savedDataConfirmMsgs = [];
@@ -2751,7 +2751,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (!this.validData) {
                 this.domain.savedDataConfirmMsgs = [];
                 this.warningMessage = errorMsg;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (this.domain.savedDataConfirmMsgs.length > 0) {
                     this.showNextCriteriaWarningMessage(rowData);
@@ -2770,7 +2770,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             let createWarningMessage = this.vari[0][ekey];
             createWarningMessage = createWarningMessage.replace("%1%", this.getVariMessage(dkey));
             this.confirmMessage = createWarningMessage;
-            this.tipSharedService.messageDialogBoxAngularService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.userAcceptedWarnings.push(this.domain.focusId);
                     this.domain.savedDataConfirmMsgs.splice(0, 1); //Delete first record

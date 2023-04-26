@@ -1,9 +1,8 @@
 // LINT_TAG 7AF774D8028A0ADEBECC4A8A68444C1BF2B4940D97F3FDFD1250F4B2C2987440
 'use strict';
 import $log from 'hlog';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -14,7 +13,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 
 @Component({
     selector: 'fracas-list',
@@ -23,7 +22,7 @@ import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 
 export class FracasList extends FracasCommonController implements OnInit, OnDestroy {
     fracasListService: FracasListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -36,9 +35,9 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
     fracasGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(fracasListService: FracasListService, dataService: DataService, fracasDomain: FracasDomain,
+    constructor(fracasListService: FracasListService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fracasList", dataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
+        super("fracasList", angularDataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
         this.fracasListService = fracasListService;
         this.domain = fracasDomain;
 
@@ -62,7 +61,7 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.fracasGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.fracasGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.fracasGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

@@ -6,9 +6,9 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {TipZoomMemoFormComponent, ZoomElementDataType} from "../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DmHeaderPageBodyService } from './dmHeaderPageBody.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DmHeaderPageDomain } from '../dmHeaderPage.domain';
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
@@ -20,23 +20,23 @@ import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDT
 
 export class DmHeaderPageBody extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmHeaderPageBodyService: DmHeaderPageBodyService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DmHeaderPageDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     pageFooterLoading: boolean;
 
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
-    constructor(dmHeaderPageBodyService: DmHeaderPageBodyService, dataService: DataService,
-                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxAngularService,
+    constructor(dmHeaderPageBodyService: DmHeaderPageBodyService, angularDataService: AngularDataService,
+                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmHeaderPageBody", dataService, uiRouter, dmHeaderPageDomain, tipSharedService);
+        super("dmHeaderPageBody", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
 
         this.dmHeaderPageBodyService = dmHeaderPageBodyService;
         this.domain = dmHeaderPageDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
 

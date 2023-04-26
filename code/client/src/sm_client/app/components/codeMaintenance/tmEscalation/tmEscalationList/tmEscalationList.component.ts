@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmEscalationListService } from './tmEscalationList.service';
 import {TmEscalationDomain, TmEscalationDomainEventTypes} from '../tmEscalation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { GSkillsToEmp } from 'src/sm_client/app/common/dataservice/domain/GSkill
 export class TmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmEscalationListService: TmEscalationListService;
     domain: TmEscalationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GSkillsToEmp> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(tmEscalationListService: TmEscalationListService, dataService: DataService,
+    constructor(tmEscalationListService: TmEscalationListService, angularDataService: AngularDataService,
         tmEscalationDomain: TmEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmEscalationList", dataService, uiRouter, tmEscalationDomain, tipSharedService);
+        super("tmEscalationList", angularDataService, uiRouter, tmEscalationDomain, tipSharedService);
 
         this.tmEscalationListService = tmEscalationListService;
 
@@ -38,9 +38,9 @@ export class TmEscalationList extends BaseComponentController implements OnInit,
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_ESCALATION_GRID_GENERIC_NAME;
 
         this.domain = tmEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class TmEscalationList extends BaseComponentController implements OnInit,
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSkillsToEmp, TmEscalationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSkillsToEmp, TmEscalationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.tmEscalationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

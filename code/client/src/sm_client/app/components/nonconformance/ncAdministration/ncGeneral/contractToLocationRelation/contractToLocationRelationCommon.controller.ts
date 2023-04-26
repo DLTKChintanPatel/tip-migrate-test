@@ -1,6 +1,6 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {ContractToLocationRelationDomain} from './contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -16,9 +16,9 @@ export class ContractToLocationRelationCommonController extends BaseComponentCon
     contractToLocationRelationService: ContractToLocationRelationService;
     domain: ContractToLocationRelationDomain;
 
-    constructor(name: string, contractToLocationRelationService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, 
+    constructor(name: string, contractToLocationRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, contractToLocationRelationDomain: ContractToLocationRelationDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, contractToLocationRelationDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, contractToLocationRelationDomain, tipSharedService);
         this.domain = contractToLocationRelationDomain;
         this.contractToLocationRelationService = contractToLocationRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

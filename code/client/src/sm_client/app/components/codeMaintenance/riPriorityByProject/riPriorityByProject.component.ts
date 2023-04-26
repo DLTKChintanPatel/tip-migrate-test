@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {RiPriorityByProjectService} from './riPriorityByProject.service';
@@ -18,28 +18,28 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
   })
 export class RiPriorityByProject extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByProjectService: RiPriorityByProjectService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiPriorityByProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(riPriorityByProjectService: RiPriorityByProjectService, dataService: DataService,
+    constructor(riPriorityByProjectService: RiPriorityByProjectService, angularDataService: AngularDataService,
         riPriorityByProjectDomain: RiPriorityByProjectDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByProject", dataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
+        super("riPriorityByProject", angularDataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
 
         this.domain = riPriorityByProjectDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByProjectService = riPriorityByProjectService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

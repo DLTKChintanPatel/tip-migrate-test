@@ -18,14 +18,14 @@
     <br>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid-angular
+            <tip-grid
                 [gridContainer]= "gridContainer" 
                 [gridConfig]= "ipMaintenanceSerialGridConfig" 
                 [results]= "domain.inspectDetails.serialList" 
                 [stateGenericName]= "ipSerialGenericName"
                 [lang]= "vari[0]"
                >
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -120,8 +120,8 @@
                         </div>
                     </div>
                     <div class="col-md-5 col-sm-5">
-                        <tip-grid-angular [gridContainer]="traceBySerialGridContainer" [gridConfig]="traceBySerialGridConfig"
-                            [results]="traceBySerialGridData"></tip-grid-angular>
+                        <tip-grid [gridContainer]="traceBySerialGridContainer" [gridConfig]="traceBySerialGridConfig"
+                            [results]="traceBySerialGridData"></tip-grid>
                     </div>
                 </div>
             </div>

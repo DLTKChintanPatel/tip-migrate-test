@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {DefectLocationToDefectRelationService} from './defectLocationToDefectRelation.service';
@@ -18,24 +18,24 @@ import { DefectLocationToDefectRelationCommonController } from './defectLocation
   })
 export class DefectLocationToDefectRelation extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy{
     defectLocationToDefectRelationService: DefectLocationToDefectRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DefectLocationToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(defectLocationToDefectRelationService: DefectLocationToDefectRelationService, dataService: DataService,
+    constructor(defectLocationToDefectRelationService: DefectLocationToDefectRelationService, angularDataService: AngularDataService,
         defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocationToDefectRelation", defectLocationToDefectRelationService, dataService, messageDialogBoxService, 
+        super("defectLocationToDefectRelation", defectLocationToDefectRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
         this.domain = defectLocationToDefectRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.defectLocationToDefectRelationService = defectLocationToDefectRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

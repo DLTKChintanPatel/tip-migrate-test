@@ -2,16 +2,15 @@
 'use strict';
 import $log from 'hlog';
 import BaseComponentController from "../../../baseComponent.controller";
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {UIRouter} from "@uirouter/core";
-import {cancelAttachmentBars} from "../../../attachmentBar/attachmentBar";
 import lodash from "lodash";
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";
 
 export class InternalCustSerialNumRelCommonController extends BaseComponentController {
     constructor(name:string, public domain: InternalCustSerialNumRelDomain, public tipSharedService:TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.activate();
     }
 

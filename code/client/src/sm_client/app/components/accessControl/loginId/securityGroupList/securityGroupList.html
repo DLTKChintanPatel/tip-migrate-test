@@ -2,17 +2,21 @@
 <div id="reporting" class=" white-bk">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-            <button class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewSecurityGroup()" [disabled]="!domain.currentSelectedLoginIdRecord.loginid"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" [disabled]="domain.isScreenReadOnly" (click)="deleteSecurityGroup()" [disabled]="!domain.currentSelectedLoginIdRecord.loginid"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="openAuditTrails()" [disabled]="!domain.currentSelectedLoginIdRecord.loginid" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{
+            <button class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewSecurityGroup()"
+                [disabled]="!canAddDeleteSecurityGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" [disabled]="domain.isScreenReadOnly" (click)="deleteSecurityGroup()" 
+                [disabled]="!canAddDeleteSecurityGroup()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="openAuditTrails()" 
+                [disabled]="!domain.currentSelectedLoginIdRecord.loginid" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{
                 vari[0].AUDIT_TRAIL }}</button>
-            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}" (click)="openAllBusinessUnits()" [disabled]="!domain.currentSelectedLoginIdRecord.loginid">{{
+            <button class="btn btn-md  btn-primary" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}" (click)="openAllBusinessUnits()" 
+                [disabled]="!domain.currentSelectedLoginIdRecord.loginid">{{
                 vari[0].ALL_BUSINESS_UNITS }}</button>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12">
-            <tip-grid-angular
+            <tip-grid
             [gridContainer]="securityGroupListGridContainer"
             [gridConfig]="securityGroupListGridConfig"
             [results]="domain.securityGroupGridData"
@@ -21,7 +25,7 @@
             [gridHelper]="securityGroupListGridHelper"
             >
 
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -35,7 +39,7 @@
             </div>
             <div class="modal-body">
               
-                <tip-grid-angular
+                <tip-grid
                 [gridContainer]="allBusinessUnitsGridContainer"
                 [gridConfig]="allBusinessUnitsGridConfig"
                 [results]="allBusinessUnitsData"
@@ -44,7 +48,7 @@
                 [gridHelper]="allBusinessUnitsGridHelper"
                 >
     
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
@@ -73,7 +77,7 @@
                 <div class="row">
                     <div class="col-lg-12 col-sm-12">
                      
-                        <tip-grid-angular
+                        <tip-grid
                         [gridContainer]="auditTrailGridContainer"
                         [gridConfig]="auditTrailGridConfig"
                         [results]="auditTrailData"
@@ -82,7 +86,7 @@
                         [gridHelper]="auditTrailGridHelper"
                         >
             
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

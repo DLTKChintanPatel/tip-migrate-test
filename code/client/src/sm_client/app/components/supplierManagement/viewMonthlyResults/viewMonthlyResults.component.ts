@@ -2,12 +2,12 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "./viewMonthlyResultsCommon.controller";
 import { ViewMonthlyResultsDomain } from "./viewMonthlyResults.domain";
 import { ViewMonthlyResultsService } from "./viewMonthlyResults.service";
 import { TabInfo } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { MessageDialogBoxAngularService } from "../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 
 @Component({
     selector: 'view-monthly-results',
@@ -16,23 +16,23 @@ import { MessageDialogBoxAngularService } from "../../messageDialogBoxAngular/me
 
 export class ViewMonthlyResults extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy{
     viewMonthlyResultsService: ViewMonthlyResultsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     userCanEdit: boolean;
 
-    constructor(viewMonthlyResultsService: ViewMonthlyResultsService, dataService: DataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("viewMonthlyResults", dataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
+    constructor(viewMonthlyResultsService: ViewMonthlyResultsService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("viewMonthlyResults", angularDataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         
         this.viewMonthlyResultsService = viewMonthlyResultsService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         if (!this.userData.menuAccessMap.SRfrmViewMonthly3) {
             this.userCanEdit = false;
@@ -50,7 +50,7 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
         }
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
     }
 

@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {SampleAdjustFormViewService} from './sampleAdjustFormView.service';
 import {SampleAdjustDomain, SampleMethod} from '../sampleAdjust.domain';
@@ -22,7 +22,7 @@ import {TabInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types
 })
 export class SampleAdjustFormView extends BaseComponentController implements OnInit, OnDestroy {
     sampleAdjustFormViewService: SampleAdjustFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SampleAdjustDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,14 +33,14 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(sampleAdjustFormViewService: SampleAdjustFormViewService, dataService: DataService,
+    constructor(sampleAdjustFormViewService: SampleAdjustFormViewService, angularDataService: AngularDataService,
         sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("sampleAdjustFormView", dataService, uiRouter, sampleAdjustDomain, tipSharedService);
+        super("sampleAdjustFormView", angularDataService, uiRouter, sampleAdjustDomain, tipSharedService);
 
         this.sampleAdjustFormViewService = sampleAdjustFormViewService;
         this.domain = sampleAdjustDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

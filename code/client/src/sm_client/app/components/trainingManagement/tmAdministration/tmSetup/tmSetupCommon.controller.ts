@@ -8,7 +8,7 @@ export class TmSetupCommonController extends BaseComponentController {
     domain: TmSetupDomain;
 
     constructor(name: string, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, tmSetupDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, tmSetupDomain, tipSharedService);
         this.domain = tmSetupDomain;
     }
 

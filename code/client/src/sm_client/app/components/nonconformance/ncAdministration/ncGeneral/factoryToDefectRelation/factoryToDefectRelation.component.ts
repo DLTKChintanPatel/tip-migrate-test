@@ -1,7 +1,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {FactoryToDefectRelationService} from './factoryToDefectRelation.service';
 import {FactoryToDefectRelationDomain} from './factoryToDefectRelation.domain';
@@ -14,19 +14,19 @@ import { DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
     templateUrl: './factoryToDefectRelation.html'
   })
 export class FactoryToDefectRelation extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FactoryToDefectRelationDomain;
 
-    constructor(factoryToDefectRelationService: FactoryToDefectRelationService, dataService: DataService,
+    constructor(factoryToDefectRelationService: FactoryToDefectRelationService, angularDataService: AngularDataService,
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToDefectRelation", factoryToDefectRelationService, dataService, messageDialogBoxService, uiRouter, factoryToDefectRelationDomain, tipSharedService);
+        super("factoryToDefectRelation", factoryToDefectRelationService, angularDataService, messageDialogBoxService, uiRouter, factoryToDefectRelationDomain, tipSharedService);
 
         this.domain = factoryToDefectRelationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

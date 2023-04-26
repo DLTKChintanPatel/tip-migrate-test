@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {CountryCodeService} from './countryCode.service';
@@ -19,27 +19,27 @@ import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
   })
 export class CountryCode extends BaseComponentController implements OnInit, OnDestroy{
     countryCodeService: CountryCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(countryCodeService: CountryCodeService, dataService: DataService,
+    constructor(countryCodeService: CountryCodeService, angularDataService: AngularDataService,
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("countryCode", dataService, uiRouter, countryCodeDomain, tipSharedService);
+        super("countryCode", angularDataService, uiRouter, countryCodeDomain, tipSharedService);
 
         this.domain = countryCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.countryCodeService = countryCodeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        if (!tipSharedService.rootScope.previousState.includes("app.codemaintenance.countrycode")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.countrycode")) {
             this.domain.clear();
         }
     }

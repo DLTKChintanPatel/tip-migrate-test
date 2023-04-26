@@ -53,4 +53,6 @@ export interface ViewAllocationDTO {
     requalificationsAllowed?: boolean;
     transactionSn?: number;
     dateRevised?: string;
+    commentMtsn?: number;
+    attachmentGrp?: number;
 }

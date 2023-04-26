@@ -74,7 +74,7 @@ export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCom
     }
 
     showWarningMessage(message: string): Promise<string> {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     setScreenAcess(): void {

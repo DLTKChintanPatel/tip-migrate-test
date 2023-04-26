@@ -5,12 +5,11 @@ import { UIRouter } from "@uirouter/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
-import DataService from "../../../../../common/dataservice/dataService";
 import { SFEInstructionDataResponseDTO } from "../../../../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "../../../../../utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "../../../../../utils/htmlComponentUtils";
-import Enums from "../../../../common/enums";
+import { Enums } from "../../../../common/enums-angular";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../../common/enums-angular";
 import { GridComponent } from "../../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../../../../tipBasicComponents/grid/grid.types";
@@ -22,9 +21,8 @@ let parentScope = {};
     templateUrl: './massUpdateWorkOrder.html'
   })
 export class MassUpdateWorkOrderComponent implements OnInit{
-    dataService: DataService;
-    userData: any;
     angularDataService: AngularDataService;
+    userData: any;
     vari: any;
     messageDialogBoxService: any;
     tipSharedService: TipSharedService;
@@ -56,9 +54,8 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     newRouteCodeRev: any;
 
 
-    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        this.dataService = dataService;
-        this.angularDataService = angularDataService;
+    constructor(uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+           this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
     

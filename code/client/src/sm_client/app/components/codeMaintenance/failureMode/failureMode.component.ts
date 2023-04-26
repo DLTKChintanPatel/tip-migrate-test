@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {FailureModeService} from './failureMode.service';
@@ -19,24 +19,24 @@ import $log from 'hlog';
   })
 export class FailureMode extends BaseComponentController implements OnInit, OnDestroy{
     failureModeService: FailureModeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FailureModeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(failureModeService: FailureModeService, dataService: DataService,
+    constructor(failureModeService: FailureModeService, angularDataService: AngularDataService,
         failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("failureMode", dataService, uiRouter, failureModeDomain, tipSharedService);
+        super("failureMode", angularDataService, uiRouter, failureModeDomain, tipSharedService);
 
         this.domain = failureModeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.failureModeService = failureModeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

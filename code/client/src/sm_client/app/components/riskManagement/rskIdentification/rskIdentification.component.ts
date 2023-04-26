@@ -4,7 +4,7 @@ import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataserv
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { RskCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
@@ -374,10 +374,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView };
         let uiLayoutString = JSON.stringify(uiLayout);
 

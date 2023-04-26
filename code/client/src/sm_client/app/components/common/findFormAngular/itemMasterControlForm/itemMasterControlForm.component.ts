@@ -1,8 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import  { Enums } from '../../enums-angular';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GItemMasterHold } from 'src/sm_client/app/common/dataservice/domain/gItemMasterHold.model';
@@ -36,10 +35,10 @@ export class ItemMasterControlFindFormComponent implements OnInit {
 	@ViewChild('showControlMessage', { static: false }) controlMessageElement: ElementRef;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     
-	constructor(private dataService: DataService, private messageDialogBoxService: MessageDialogBoxService, private angularDataService: AngularDataService) {
+	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.itemMasterHoldData = {}
 		this.itemMasterHoldTmpData = {}
-        this.userData = dataService.getUser().getUserData();
+        this.userData = angularDataService.getUser().getUserData();
         this.enums = new Enums();
 	}
 

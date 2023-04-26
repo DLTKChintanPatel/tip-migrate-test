@@ -90,7 +90,7 @@ export class FmeTypeCommentsComponent extends FmeTypeCommonController implements
             if (params.mtsn != null && params.mtsn != 0) {
                 this.fmeTypeCommentsService.getMemoText(params).subscribe(data => {
                     if (data.message) {
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.loading = true;
                         this.domain.isCommentsUpdated = false;

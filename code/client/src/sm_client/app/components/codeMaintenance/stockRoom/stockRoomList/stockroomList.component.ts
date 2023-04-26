@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { StockroomListService } from './stockroomList.service';
 import {StockroomDomain, StockroomDomainEventTypes} from '../stockroom.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import { GtStockRoomResponseDTO } from '../../../../common/dataservice/dto/gtSto
 export class StockroomList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     stockroomListService: StockroomListService;
     domain: StockroomDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtStockRoomResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(stockroomListService: StockroomListService, dataService: DataService,
+    constructor(stockroomListService: StockroomListService, angularDataService: AngularDataService,
         stockroomDomain: StockroomDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockroomList", dataService, uiRouter, stockroomDomain, tipSharedService);
+        super("stockroomList", angularDataService, uiRouter, stockroomDomain, tipSharedService);
 
         this.stockroomListService = stockroomListService;
 
@@ -40,9 +40,9 @@ export class StockroomList extends BaseComponentController implements OnInit, On
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.STOCKROOM_GRID_GENERIC_NAME;
 
         this.domain = stockroomDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -51,7 +51,7 @@ export class StockroomList extends BaseComponentController implements OnInit, On
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtStockRoomResponseDTO, StockroomDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtStockRoomResponseDTO, StockroomDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.stockroomListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

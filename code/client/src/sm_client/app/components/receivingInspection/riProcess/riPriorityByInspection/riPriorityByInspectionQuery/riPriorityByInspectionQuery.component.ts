@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiPriorityByInspectionQueryService } from './riPriorityByInspectionQuery.service';
 import {RiPriorityByInspectionDomain} from '../riPriorityByInspection.domain';
@@ -25,7 +25,7 @@ import { ReceiverFindFormComponent } from '../../../../common/findFormAngular/re
   })
 export class RiPriorityByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiPriorityByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -46,21 +46,21 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     supplierMRUValues?: string[];
     poNumberMRUValues?: string[];
     receiverNumberMRUValues?: string[];
-    constructor(riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService, dataService: DataService, 
+    constructor(riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService, angularDataService: AngularDataService, 
         riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByInspectionQuery", dataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
+        super("riPriorityByInspectionQuery", angularDataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
         
         this.riPriorityByInspectionQueryService = riPriorityByInspectionQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = riPriorityByInspectionDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
-        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
-        this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
-        this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
-        this.receiverNumberMRUValues = this.dataService.getMRUList('receiverNumberMRU');
+        this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');
+        this.supplierMRUValues = this.angularDataService.getMRUList('supplierMRU');
+        this.poNumberMRUValues = this.angularDataService.getMRUList('poNumberMRU');
+        this.receiverNumberMRUValues = this.angularDataService.getMRUList('receiverNumberMRU');
 
         this.updateSiteCode();
     }
@@ -108,16 +108,16 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
 
     queryData(){
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
         }
         if (this.domain.queryData.poNumber) {
-            this.dataService.addMRUEntry('poNumberMRU', this.domain.queryData.poNumber);
+            this.angularDataService.addMRUEntry('poNumberMRU', this.domain.queryData.poNumber);
         }
         if (this.domain.queryData.receiverNum) {
-            this.dataService.addMRUEntry('receiverNumberMRU', this.domain.queryData.receiverNum);
+            this.angularDataService.addMRUEntry('receiverNumberMRU', this.domain.queryData.receiverNum);
         }
 
         let params : RiPriorityByInspListRequestDTO = {

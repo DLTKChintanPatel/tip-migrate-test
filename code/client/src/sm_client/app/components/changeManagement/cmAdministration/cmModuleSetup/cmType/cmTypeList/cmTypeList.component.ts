@@ -59,7 +59,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
     }
 
     ngAfterViewInit(): void {
-        this.cmTypeListGridHelper = new GridHelper(this.dataService, this.cmTypeListGridContainer, this.cmTypeListGenericName, this.dataGrid.getGridInstance());
+        this.cmTypeListGridHelper = new GridHelper(this.angularDataService, this.cmTypeListGridContainer, this.cmTypeListGenericName, this.dataGrid.getGridInstance());
         this.cmTypeListGridDataSource = new TipGridDataSource(
             this.domain.getCmTypeGridData.bind(this.domain),
             this.domain.getCmTypeGridResults.bind(this.domain),

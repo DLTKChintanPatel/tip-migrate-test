@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { UIRouter } from "@uirouter/core";
 import $log from 'hlog';
 import lodash from "lodash";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
 import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
 import { ApqCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model";
@@ -10,7 +10,7 @@ import { ApqTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
@@ -75,13 +75,13 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.dataSegmentFindForm.componentSetter(element)
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    constructor(public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
         private apqProcessingService: ApqProcessingService,
         public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqProcessing', dataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        super( 'apqProcessing', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
         this.thisContext = this;
@@ -325,9 +325,9 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
 
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView, "riskAssessmentView": riskAssessmentView };
         let uiLayoutString = JSON.stringify(uiLayout);
 
@@ -647,9 +647,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         if (this.apqRecord.riskCompleted == 'F') {
             this.apqRecord.dateRiskCompleted = null;
         } else {
-            this.dataService.getCurrentDBTime()
-                .then(result => result.data)
-                .then(data => {
+            this.angularDataService.getCurrentDBTime()
+                .subscribe(data => {
                     if (data.currentDate) {
                         this.apqRecord.dateRiskCompleted = frmtDateToDate(data.currentDate);
                     }

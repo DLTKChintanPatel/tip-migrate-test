@@ -27,7 +27,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     lookupObj: { partNumber: string; operationCode: string; processCode: string; };
 
     constructor(name: string, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, specificCriteriaService: any) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
         this.domain = specificCriteriaDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.specificCriteriaService = specificCriteriaService;
@@ -260,10 +260,10 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         }
         $log.info( "saveDataToDb" );
         if (this.domain.record.ipCriteriaPk == 0 && this.domain.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
         }
         if (this.domain.record.ipCriteriaPk == 0 && this.domain.record.customerNumber) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.record.customerNumber);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.record.customerNumber);
         }
         let recordCopy: IpCriteria = lodash.cloneDeep(this.domain.record);
         recordCopy.requiredToolsList = this.domain.requiredToolsList;

@@ -4,5 +4,6 @@ import { ChCodeUsageComponent } from "./chCodeUsage.component";
 export const chCodeUsageState: Ng2StateDeclaration = {
     name: 'app.chtype.chcodeusage',
     url: '/chcodeusage',
-    component: ChCodeUsageComponent
+    component: ChCodeUsageComponent,
+    abstract: true
 }

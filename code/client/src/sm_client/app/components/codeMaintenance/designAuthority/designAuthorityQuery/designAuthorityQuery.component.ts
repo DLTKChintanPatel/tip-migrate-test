@@ -6,7 +6,7 @@ import $log from 'hlog';
 import  MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityDomain } from './../designAuthority.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DesignAuthorityQueryService } from './designAuthorityQuery.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 
@@ -16,21 +16,21 @@ import { DesignAuthorityCommonController } from '../designAuthorityCommon.contro
 })
 export class DesignAuthorityQuery extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityQueryService: DesignAuthorityQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
 
-    constructor(designAuthorityQueryService: DesignAuthorityQueryService, dataService: DataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('designAuthorityQuery', dataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityQueryService: DesignAuthorityQueryService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('designAuthorityQuery', angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
 
         this.designAuthorityQueryService = designAuthorityQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

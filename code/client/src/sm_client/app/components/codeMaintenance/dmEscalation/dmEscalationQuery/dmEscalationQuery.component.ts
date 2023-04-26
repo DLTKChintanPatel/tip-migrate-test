@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { DmEscalationQueryService } from './dmEscalationQuery.service';
 import {DmEscalationDomain} from '../dmEscalation.domain';
@@ -22,7 +22,7 @@ import { DmTypeFindFormComponent } from '../../../common/findFormAngular/dmTypeF
   })
 export class DmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmEscalationQueryService: DmEscalationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -35,17 +35,17 @@ export class DmEscalationQuery extends BaseComponentController implements OnInit
 
 
 
-    constructor(dmEscalationQueryService: DmEscalationQueryService, dataService: DataService, 
+    constructor(dmEscalationQueryService: DmEscalationQueryService, angularDataService: AngularDataService, 
         dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmEscalationQuery", dataService, uiRouter, dmEscalationDomain, tipSharedService);
+        super("dmEscalationQuery", angularDataService, uiRouter, dmEscalationDomain, tipSharedService);
         
         this.dmEscalationQueryService = dmEscalationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = dmEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
-        this.dmNumberMRUValues = this.dmEscalationQueryService.getMRUList("dmNumberMRU", dataService);
+        this.vari = this.angularDataService.languageObject;
+        this.dmNumberMRUValues = this.dmEscalationQueryService.getMRUList("dmNumberMRU", angularDataService);
 
     }
 
@@ -71,7 +71,7 @@ export class DmEscalationQuery extends BaseComponentController implements OnInit
             nextEscDateTo = nextEscDateTo ? moment(new Date(nextEscDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
             if (this.domain.queryData.dmsn) {
-                this.dmEscalationQueryService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn, this.dataService);
+                this.dmEscalationQueryService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn, this.angularDataService);
             }
             let params = {
                 "dmTypeCode":          this.domain.queryData.dmTypeCode ? this.domain.queryData.dmTypeCode : null,

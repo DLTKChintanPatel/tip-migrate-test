@@ -5,6 +5,9 @@ import { ViewMonthlyResultsModule } from "./viewMonthlyResults/viewMonthlyResult
 import { PurchasingDetailModule } from "./purchasingDetail/purchasingDetail.module";
 import { SupplierRecoveryModule } from "./supplierRecovery/supplierRecovery.module";
 import { BidCalculatorModule } from "./bidCalculator/bidCalculator.module";
+import { supplierManagementState } from "./supplierManagement.state";
+import { UIRouterModule } from "@uirouter/angular";
+import { SupplierManagementComponent } from "./supplierManagement.component";
 
 @NgModule({
     imports: [
@@ -13,9 +16,15 @@ import { BidCalculatorModule } from "./bidCalculator/bidCalculator.module";
         ViewMonthlyResultsModule,
         PurchasingDetailModule,
         SupplierRecoveryModule,
-        BidCalculatorModule
+        BidCalculatorModule,
+        UIRouterModule.forChild({
+          states: [
+              supplierManagementState
+          ]
+      }),
     ],
-    entryComponents: []
+    entryComponents: [],
+    declarations: [SupplierManagementComponent]
 })
 class SupplierManagementModule { }
 

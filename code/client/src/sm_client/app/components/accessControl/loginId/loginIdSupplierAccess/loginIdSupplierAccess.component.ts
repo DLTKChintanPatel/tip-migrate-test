@@ -81,14 +81,14 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     }
 
     ngAfterViewInit(): void {
-        this.loginIdSupplierAccessGridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdSupplierAccessGridContainer, 
+        this.loginIdSupplierAccessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdSupplierAccessGridContainer, 
             this.loginIdSupplierAccessGenericName, this.loginIdSupplierAccessDataGrid.getGridInstance());
         this.loginIdSupplierAccessGridConfig = this.listGetGridConfig();
 
-         this.supplierHistoryGridHelper = new GridHelper(this.tipSharedService.dataService,this.supplierHistoryGridContainer,
+         this.supplierHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService,this.supplierHistoryGridContainer,
             this.allBusinessUnitsGenericName, this.supplierHistoryGridData.getGridInstance());
         
-        this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.dataService, this.allBusinessUnitsGridContainer, 
+        this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer, 
             this.allBusinessUnitsGenericName, this.allBusinessUnitsDataGrid.getGridInstance());
         
     }

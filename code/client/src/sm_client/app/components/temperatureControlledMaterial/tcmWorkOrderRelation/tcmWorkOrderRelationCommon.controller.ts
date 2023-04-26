@@ -7,7 +7,7 @@ import { TcmWorkOrderRelationService } from "./tcmWorkOrderRelation.service";
 export class TcmWorkOrderRelationCommonController extends BaseComponentController {
     constructor(public name: string, public domain: TcmWorkOrderRelationDomain, 
         public tipSharedService: TipSharedService, public tcmWorkOrderRelationService: TcmWorkOrderRelationService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     updateInputField() {

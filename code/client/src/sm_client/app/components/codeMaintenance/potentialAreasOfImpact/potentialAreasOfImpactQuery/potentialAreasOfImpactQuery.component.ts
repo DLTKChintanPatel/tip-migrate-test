@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { PotentialAreasOfImpactQueryService } from './potentialAreasOfImpactQuery.service';
 import {PotentialAreasOfImpactDomain} from '../potentialAreasOfImpact.domain';
@@ -19,7 +19,7 @@ import { PotentialAreasOfImpactRequestDTO } from 'src/sm_client/app/common/datas
   })
 export class PotentialAreasOfImpactQuery extends BaseComponentController implements OnInit, OnDestroy {
     potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: PotentialAreasOfImpactDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -28,16 +28,16 @@ export class PotentialAreasOfImpactQuery extends BaseComponentController impleme
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService, dataService: DataService, 
+    constructor(potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService, angularDataService: AngularDataService, 
         potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("potentialAreasOfImpactQuery", dataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
+        super("potentialAreasOfImpactQuery", angularDataService, uiRouter, potentialAreasOfImpactDomain, tipSharedService);
         
         this.potentialAreasOfImpactQueryService = potentialAreasOfImpactQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = potentialAreasOfImpactDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

@@ -10,7 +10,7 @@ export class SpcParametersCommonController extends BaseComponentController {
     domain: SpcParametersDomain;
 
     constructor(name: string, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, spcParametersDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, spcParametersDomain, tipSharedService);
         this.domain = spcParametersDomain;
         this.setAccess();
     }

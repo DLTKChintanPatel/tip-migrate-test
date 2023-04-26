@@ -1,5 +1,5 @@
 import BaseComponentController from "../../../../baseComponent.controller";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {ApqProcessReportTypeDomain} from "./apqProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
@@ -10,15 +10,15 @@ import lodash from "lodash";
 import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
 
 export class ApqProcessReportTypeCommonController extends BaseComponentController {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(name, dataService: DataService, apqProcessReportTypeDomain: ApqProcessReportTypeDomain,
+    constructor(name, angularDataService: AngularDataService, apqProcessReportTypeDomain: ApqProcessReportTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, apqProcessReportTypeDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, apqProcessReportTypeDomain, tipSharedService);
 
         this.domain = apqProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;

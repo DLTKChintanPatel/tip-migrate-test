@@ -263,7 +263,7 @@ export class TestInspectCreateService {
 
     setRetestReinspect(serials: any, setRetstReinspct: string, dataObj: any): Promise<boolean> {
         return new Promise<boolean>(resolve => {
-            let userData = this.angularDataService.getUser().getUserData();
+            let userData: any = this.angularDataService.getUser().getUserData();
             if (setRetstReinspct === 'T') {
                 let parms: SerialReworkRequestDTO = {
                     "serialNums":   serials,

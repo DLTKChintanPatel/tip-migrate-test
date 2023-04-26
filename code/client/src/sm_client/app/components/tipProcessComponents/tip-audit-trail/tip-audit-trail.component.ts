@@ -2,7 +2,6 @@ import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, O
 import $log from 'hlog';
 import { Subscription } from 'rxjs';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { AuditTrailMemoAttachDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailMemoAttachDTO.model';
 import { AuditTrailRecordDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailRecordDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -43,8 +42,8 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
     "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ]
   };
   subscriptions: Subscription[] = [];
-  constructor(dataService: DataService, private angularDataService: AngularDataService) {
-    this.userData = dataService.getUser().getUserData();
+  constructor(private angularDataService: AngularDataService) {
+    this.userData = this.angularDataService.getUser().getUserData();
   }
 
   ngOnInit(): void {

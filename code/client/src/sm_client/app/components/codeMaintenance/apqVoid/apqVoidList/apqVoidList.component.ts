@@ -3,7 +3,7 @@
 
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -36,22 +36,22 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     domain: ApqVoidDomain;
     apqVoidListGridConfig: TipGridConfig<any>;
     apqVoidGridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(apqVoidListService: ApqVoidListService, dataService: DataService,
+    constructor(apqVoidListService: ApqVoidListService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqVoidList", apqVoidListService,dataService, messageDialogBoxService,uiRouter, apqVoidDomain, tipSharedService);
+        super("apqVoidList", apqVoidListService,angularDataService, messageDialogBoxService,uiRouter, apqVoidDomain, tipSharedService);
         this.apqVoidListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_CONTAINER;
         this.apqVoidListGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_VOID_LIST_GENERIC_NAME;
         this.apqVoidListService = apqVoidListService;
         this.originalGridData = [];
         this.domain = apqVoidDomain;
         this.uiRouter = uiRouter;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
 
@@ -67,7 +67,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.apqVoidGridHelper = new GridHelper(this.dataService, this.apqVoidListGridContainer, this.apqVoidListGenericName, this.dataGrid.getGridInstance());
+        this.apqVoidGridHelper = new GridHelper(this.angularDataService, this.apqVoidListGridContainer, this.apqVoidListGenericName, this.dataGrid.getGridInstance());
         this.originalGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

@@ -1,5 +1,5 @@
 import { INFO_DRILLDOWN_TYPE } from "../../../components/common/enums-angular";
-import Enums from "../../../components/common/enums";
+import {Enums} from "../../../components/common/enums-angular";
 
 export interface InfoDrilldownRequestDTO {
     drilldownValue?: string;

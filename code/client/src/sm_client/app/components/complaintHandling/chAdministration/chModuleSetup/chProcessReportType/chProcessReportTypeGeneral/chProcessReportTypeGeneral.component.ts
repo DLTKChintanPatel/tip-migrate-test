@@ -6,7 +6,7 @@ import { ChProcessReportTypeGeneralService } from './chProcessReportTypeGeneral.
 import { ChProcessReportTypeDomain } from '../chProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {ChProcessReportTypeCommonController} from "../chProcessReportTypeCommon.controller";
 
 @Component({
@@ -21,10 +21,10 @@ export class ChProcessReportTypeGeneral extends ChProcessReportTypeCommonControl
     record: any;
     vari: any[];
 
-    constructor(chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService, dataService: DataService,
+    constructor(chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chProcessReportTypeGeneral", dataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("chProcessReportTypeGeneral", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.chProcessReportTypeGeneralService = chProcessReportTypeGeneralService;
         this.domain = chProcessReportTypeDomain;

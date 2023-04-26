@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { EventsQueryService } from './eventsQuery.service';
 import {EventsDomain} from '../events.domain';
@@ -19,7 +19,7 @@ import {EventListRequestDTO} from "../../../../common/dataservice/dto/eventListR
 })
 export class EventsQueryComponent extends EventsCommonController implements OnInit, OnDestroy {
     eventsQueryService: EventsQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: EventsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,11 +33,11 @@ export class EventsQueryComponent extends EventsCommonController implements OnIn
         super("eventsQuery", eventsDomain, tipSharedService);
 
         this.eventsQueryService = eventsQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = eventsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
