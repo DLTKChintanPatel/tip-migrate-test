@@ -40,6 +40,7 @@ import { IpType } from "src/sm_client/app/common/dataservice/domain/ipType.model
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { IpRecordToProcDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordToProcDTO.model";
+import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 
 
 @Component({
@@ -68,6 +69,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     lookUpParams: any = {};
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    operationCodeModified: boolean;
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
     }
@@ -611,53 +613,38 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-    getOperationCodeData(): void {
-        this.domain.inspectDetails.processCodeRel = [];
-        let oparm = {
-            "operation":    this.domain.inspectDetails.ipRec.operationCode,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.ipMainIdentService.getOperation(oparm).subscribe( data => {
-            if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.operation = data;
-                this.autoFillProcessCodes();
-            }
-        });
-    }
-
-    operationCodeChanged(): void {
-        this.populateStepSubStep();
-    }
-
-    populateStepSubStep(): void {
-        if (!isNullOrEmpty(this.domain.inspectDetails.ipRec.workOrder) && !isNullOrEmpty(this.domain.inspectDetails.ipRec.operationCode)) {
-            this.getStepSubStep().then(data => {
-                if (data && data.length > 0) {
-                    this.domain.inspectDetails.ipRec.stepOrder = data[0].stepOrder;
-                    this.domain.inspectDetails.ipRec.stepOrderSub = data[0].stepOrderSub;
+    getOperationCodeData() {
+        if (this.operationCodeModified && this.domain.inspectDetails.ipRec.operationCode) {
+            this.domain.inspectDetails.processCodeRel = [];
+            let oparm = {
+                "operation":    this.domain.inspectDetails.ipRec.operationCode,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.ipMainIdentService.getOperation(oparm).subscribe( data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.operationCodeModified = false;
+                    this.domain.operation = data;
+                    this.autoFillProcessCodes();
+                    this.populateStepSubStep();
                 }
             });
         }
     }
 
-    getStepSubStep(): Promise<any> {
-        let params = {
-            "workOrder":     this.domain.inspectDetails.ipRec.workOrder,
-            "operationCode": this.domain.inspectDetails.ipRec.operationCode,
-            "businessUnit":  this.userData.businessUnit,
-        };
-        return firstValueFrom(this.ipMainIdentService.findWorkOrderOperationStepsList(params)).then(data =>{
-            if (data.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                return data.operationCodeList;
-            }
-        });
+    operationCodeChanged() {
+        this.operationCodeModified = true;
+        this.valChanged();
     }
 
+    populateStepSubStep(): void {
+        if (!isNullOrEmpty(this.domain.inspectDetails.ipRec.workOrder) && !isNullOrEmpty(this.domain.inspectDetails.ipRec.operationCode)) {
+            this.getRouting();
+        }
+    }
+
+   
     cancelIpIdent(): void {
         this.domain.inspectDetails = lodash.cloneDeep(this.domain.origDetails);
         this.domain.recordEdited = false;
@@ -1414,6 +1401,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "drawRedBorder":     false,
                 "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "stepOrder",
+                "ngBlurEvent":   this.getRouting.bind(this),
                 "ngChangeEvent":  this.valChanged.bind(this),
                 "helpdoc_key":       "STEP_ORDER_SUB_STEP_ORDER",
                 "numMaxValue":       9999999999,
@@ -1430,6 +1418,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "stepOrderSub",
                 "ngChangeEvent":  this.valChanged.bind(this),
+                "ngBlurEvent":   this.getRouting.bind(this),
                 "helpdoc_key":       "STEP_ORDER_SUB_STEP_ORDER",
                 "numMaxValue":       9999999999,
                 "numMinValue":       -9999999999
@@ -1851,7 +1840,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     workOrderChanged(): void {
         this.workOrderModified = true;
         this.domain.recordEdited = true;
-        this.populateStepSubStep();
     }
 
     getWorkOrderData(): void {
@@ -1871,6 +1859,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                     if (data.workOrder) {
                         this.setWorkOrderRelatedData(data.workOrder);
                         this.workOrderModified = false;
+                        this.populateStepSubStep();
                     }
                 }
             });
@@ -2013,6 +2002,24 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit)
             })
         
+    }
+
+    getRouting() {
+        let params: GetGWorkOrderOperationStepsListRequestDTO = {
+            "workOrder":     this.domain.inspectDetails.ipRec.workOrder,
+            "operationCode": this.domain.inspectDetails.ipRec.operationCode,
+            "stepOrder":     this.domain.inspectDetails.ipRec.stepOrder,
+            "stepOrderSub":  this.domain.inspectDetails.ipRec.stepOrderSub,
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.ipMainIdentService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
+            if (data) {
+                this.domain.inspectDetails.ipRec.operationCode = data.operationCode;
+                this.domain.inspectDetails.ipRec.stepOrder = data.stepOrder;
+                this.domain.inspectDetails.ipRec.stepOrderSub = data.stepOrderSub;
+                this.domain.inspectDetails.ipRec.lotQty = data.stepQty ? data.stepQty : this.domain.inspectDetails.ipRec.lotQty;
+            }
+        });
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
