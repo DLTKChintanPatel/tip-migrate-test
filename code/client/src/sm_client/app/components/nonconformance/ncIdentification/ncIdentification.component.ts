@@ -3367,7 +3367,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "dataSource":              this.ncRecord,
             "bindValue":               "stepOrderSub",
             "ngClickEvent":            this.openStepOrderFindForm.bind(this),
-            "ngBlurEvent":             this.operationCodeBlurred.bind(this),
+            "ngBlurEvent":             this.stepOrderModified.bind(this),
             "ngChangeEvent":           this.dataModified.bind(this),
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   true,
