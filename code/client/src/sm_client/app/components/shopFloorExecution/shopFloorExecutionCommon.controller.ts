@@ -374,6 +374,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         rowData.selectedWoHasLessSerialThanOrderQty = false;
         this.angularDataService.setSelectedWorkOrderData(rowData);
         this.domain.currentOperationInfo = {};
+        this.domain.currentMinStepSn = null;
         this.setHeaderInfo(rowData);
         this.domain.stepsToColor = [];
         if (!this.domain.prevWo || (this.domain.prevWo && this.domain.prevWo != this.domain.selectedWorkOrderData.workOrder)) {
@@ -5914,6 +5915,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         }
     }
 
+    // 4619
     getWorkOrderSerialNumbers(groupManagementInfo?: OperationStepBatchDTO, skipGetBatch: boolean = false): Promise<void> {
         this.domain.workOrderSerializable = false;
         let params: GetGSerialAssignRecordsRequestDTO = {
@@ -6002,6 +6004,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     async setCurrentOperation(selectedRow: ShopFloorWorkOrderStep): Promise<boolean> {
         $log.info("setCurrentOperation enter");
+        this.domain.currentMinStepSn = null;
         let changedRecord = false;
         if (this.domain.currentOperationInfo.woOperationStepRecord) {
             if (this.domain.currentOperationInfo.woOperationStepRecord.gworkOrderOperStepsPk != selectedRow.gworkOrderOperStepsPk) {

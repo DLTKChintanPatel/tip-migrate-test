@@ -81,4 +81,5 @@ export interface WorkOrderOperationsResponseDTO {
     isStepReversedFromComplete?: string;
     totalRunHours?: number;
     mfgPercentageCmplt?: number;
+    stepQty?: number;
 }

@@ -1821,6 +1821,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
     
+    // 4619
     openSerialNumbersModal(): void {
         this.hasDestroyedSerial = false;
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
@@ -12564,5 +12565,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isObjectNullOrEmpty(obj: any): boolean {
         return isObjectNullOrEmpty(obj);
+    }
+
+    checkStepQtyDifferent() {
+        return this.domain.selectedWorkOrderData && this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord &&
+                this.domain.currentOperationInfo.woOperationStepRecord.stepQty != this.domain.selectedWorkOrderData.orderQty;
     }
 }

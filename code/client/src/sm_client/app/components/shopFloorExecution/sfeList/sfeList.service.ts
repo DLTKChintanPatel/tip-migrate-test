@@ -712,6 +712,11 @@ export class SfeListService {
                 "caption":      lang["OPERATOR_ASSIGNED"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stepQty',
+                "caption":   lang['STEP_QUANTITY']
             }
         ];
         return columns;
@@ -1167,7 +1172,8 @@ export class SfeListService {
                 "alignment": 'center',
                 "dataField": 'mfgPercentageCmplt',
                 "caption":   lang["MFG_PERCENTAGE_COMPLETE"],
-            }
+            },
+
         ];
         return columns;
     }
