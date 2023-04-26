@@ -73,4 +73,50 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
         }
         return response;
     }
+
+    @Override
+    public Boolean processAgentProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        try{
+            response = processProject(interfaceAgentLogDTO);
+        }catch (Exception e){
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.project", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    public  Boolean processProject(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Project");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Project filter 'companyID' is empty");
+                return false;
+            }
+
+            SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            String viewStr = "TIPQA_PROJECT_V";
+            String viewName = "";
+
+            if(!isNull(sessionFactoryDel)) {
+                try{
+
+                } finally {
+
+                }
+            }
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.project", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Project", interfaceAgentLogDTO);
+        }
+
+        return response;
+    }
+
 }
