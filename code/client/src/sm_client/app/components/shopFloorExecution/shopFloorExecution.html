@@ -2841,8 +2841,8 @@
                         <h5 class = "modal-title text-center">{{vari[0].SHOP_DATA_BATCH_RECORDS}}</h5>
                         <div class = "row">
                             <div class = "col-md-6">
-                                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
-                                <input type="text" id="label" class="form-control" name="none" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:38')"/>
+                                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STEP_QUANTITY}}" >{{vari[0].STEP_QUANTITY}}</label>
+                                <input type="text" id="label" class="form-control" name="none" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:38')"/>
                             </div>
                             <div class="col-md-6 pull-right">
                                 <div class="col-md-6">
