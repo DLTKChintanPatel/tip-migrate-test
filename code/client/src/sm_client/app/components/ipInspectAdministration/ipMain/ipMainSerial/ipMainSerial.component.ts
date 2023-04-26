@@ -163,7 +163,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 "leftTitle":           this.vari[0].UNASSIGNED,
                 "leftItems":           this.domain.serialNumbers,
                 "rightTitle":          this.vari[0].ASSIGNED,
-                "rightItems":          this.domain.inspectDetails.assignedSerialNumbers,
+                "rightItems":          this.domain.inspectDetails.assignedSerialNumbers ? this.domain.inspectDetails.assignedSerialNumbers : [],
                 "minLeft":             minLeft,
                 "minRight":            minRight,
                 "scrapStatusBySerial": this.scrapStatusBySerial

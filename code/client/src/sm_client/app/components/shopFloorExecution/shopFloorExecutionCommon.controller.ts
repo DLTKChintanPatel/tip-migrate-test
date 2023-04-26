@@ -2079,7 +2079,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         }
                     }
                 }
-                let orderQty = objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.orderQty : groupManagementInfo.workOrderQty;
+                let orderQty = objectIsEmpty(groupManagementInfo) ? this.getStepQty() : groupManagementInfo.workOrderQty;
                 //For operation level
                 for (let i = 0; i < this.customDataCaptureView.length; i++) {
                     //
@@ -3139,7 +3139,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     updateActivePieceLevelDataRows(dataFromDb: SnCustomData[], batchNumber: string, groupManagementInfo: OperationStepBatchDTO): void {
         let qty = objectIsEmpty(groupManagementInfo) ?
             (this.domain.currentSelectedBatch ?
-                this.domain.currentSelectedBatch.quantity : this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty)
+                this.domain.currentSelectedBatch.quantity : this.domain.currentOperationInfo.woOperationStepRecord.stepQty)
             : groupManagementInfo.quantity;
         if (qty > 0) {
             //Generate row for each serialnumber
@@ -3671,7 +3671,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
                             //Refresh time lapse data element to have datetime row fields populated correctly for shop data modal
                             //when batch are automatically created for singlw qty work order
-                            if (this.domain.parentScope.orderQty && this.domain.parentScope.orderQty == 1 && this.domain.timeLapseGridFetchInfo && this.domain.timeLapseGridFetchInfo.screenName === "shopData") {
+                            if (this.getStepQty() <= 1 && this.domain.timeLapseGridFetchInfo && this.domain.timeLapseGridFetchInfo.screenName === "shopData") {
                                 this.fetchTimeLapseGridInfoAndUpdateView(this.domain.timeLapseGridFetchInfo, this.domain.timeLapseGridFetchInfo.timeLapseElemIdx, groupManagementInfo);
                             }
                         }
@@ -3807,7 +3807,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     setSpcDataEntrySampleQtyForPercentage(element: SfeTipQaUiElement): void {
         let sampleSize = element.sampleSize > 1 ? element.sampleSize : 1;
-        let quantity = this.domain.selectedWorkOrderData.orderQty;
+        let quantity = this.getStepQty();
         if (this.domain.currentSelectedBatch && this.domain.currentSelectedBatch.quantity && this.domain.currentSelectedBatch.quantity < quantity) {
             quantity = this.domain.currentSelectedBatch.quantity;
         }
@@ -7971,7 +7971,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.updateBatchLockStatus(0, false);
         this.setCurrentBatchSerialNumbers();
         let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty :
-        this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
+        this.getStepQty();
         if (orderQty === 1) {
             this.domain.currentSelectedBatch.quantity = 1;
         } else if (!this.domain.workOrderSerializable) {
@@ -8314,7 +8314,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (!objectIsEmpty(this.domain.selectedGroupManagementWoTabListingRow)) {
             orderQuantity = this.domain.selectedGroupManagementWoTabListingRow.workOrderQty;
         } else {
-            orderQuantity = this.domain.orderQty;
+            orderQuantity = this.getStepQty();
         }
         return orderQuantity;
     }

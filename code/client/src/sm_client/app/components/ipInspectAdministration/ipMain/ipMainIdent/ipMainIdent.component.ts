@@ -467,6 +467,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.domain.inspectDetails.ipRec.project = woRec.project;
         this.domain.inspectDetails.ipRec.lotCode = woRec.lotCode;
         this.domain.stepQty = woRec.orderQty;
+        this.populateStepSubStep();
         this.getPartNumberData();
     }
 
@@ -1860,7 +1861,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                     if (data.workOrder) {
                         this.setWorkOrderRelatedData(data.workOrder);
                         this.workOrderModified = false;
-                        this.populateStepSubStep();
                     }
                 }
             });
@@ -2015,6 +2015,9 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         };
         this.ipMainIdentService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
             if (data) {
+                this.domain.inspectDetails.ipRec.operationCode = data.operationCode;
+                this.domain.inspectDetails.ipRec.stepOrder = data.stepOrder;
+                this.domain.inspectDetails.ipRec.stepOrderSub = data.stepOrderSub;
                 this.domain.inspectDetails.ipRec.lotQty = data.stepQty ? data.stepQty : this.domain.inspectDetails.ipRec.lotQty;
                 this.setStepQty(data.stepQty);
             }

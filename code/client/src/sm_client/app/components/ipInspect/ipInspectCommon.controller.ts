@@ -3146,6 +3146,7 @@ export class IpInspectCommonController extends BaseComponentController {
         this.newRec.lotCode = woRec.lotCode;
         this.newRec.warehouse = woRec.warehouse;
         this.newRec.contract = woRec.contract;
+        this.populateStepSubStep();
         let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
         this.setFlagOfIpCreationValidation(!preventCreatingIP);
         this.getPartNumberData().then( () => {
@@ -3375,7 +3376,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         if (data.workOrder) {
                             this.setWorkOrderRelatedData(data.workOrder);
                             this.workOrderModified = false;
-                            this.populateStepSubStep();
+                           
                         }
                     }
                 });
@@ -3840,10 +3841,13 @@ export class IpInspectCommonController extends BaseComponentController {
             "businessUnit":  this.userData.businessUnit
         };
         return this.ipInspectService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
-            data = data.data;
             if (data) {
+                this.newRec.operationCode = data.operationCode;
+                this.newRec.stepOrder = data.stepOrder;
+                this.newRec.stepOrderSub = data.stepOrderSub;
                 this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
                 this.setStepQty(data.stepQty);
+                this.operationStepChanged();
             }
         });
     }
