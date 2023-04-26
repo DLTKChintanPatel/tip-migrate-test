@@ -31,6 +31,8 @@ public class TCMViewAllocationMassUpdateRequestDTO extends BaseRequestDTO {
     private Long newRemainingRoomMinutes;
     private Long newRemainingCoolerMinutes;
     private List<Long> imMaterialAllocationPkList;
+    private String massComments;
+    private Long attachmentGroup;
 
     public Date getNewShelfLifeExpirationDate() {
         return newShelfLifeExpirationDate;
@@ -94,5 +96,21 @@ public class TCMViewAllocationMassUpdateRequestDTO extends BaseRequestDTO {
 
     public void setImMaterialAllocationPkList(List<Long> imMaterialAllocationPkList) {
         this.imMaterialAllocationPkList = imMaterialAllocationPkList;
+    }
+
+    public String getMassComments() {
+        return massComments;
+    }
+
+    public void setMassComments(String massComments) {
+        this.massComments = massComments;
+    }
+
+    public Long getAttachmentGroup() {
+        return attachmentGroup;
+    }
+
+    public void setAttachmentGroup(Long attachmentGroup) {
+        this.attachmentGroup = attachmentGroup;
     }
 }

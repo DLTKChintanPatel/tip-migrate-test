@@ -175,7 +175,7 @@ public class GEscalationDocumentService {
         //Get ChildUseGroup number 
         DmChildDocs dMChildDocs = gEscalationDocumentDAO.getDMChildUseGroup( req.getBusinessUnit(), req.getDmsn(), req.getDocRev() );
         if ( dMChildDocs != null ) {
-            List<DMLowerLevelDocumentResponseDTO> lowerList = gEscalationDocumentDAO.getDMLowerLevelDocuments( req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dMChildDocs.getChildUseGroup() );
+            List<DMLowerLevelDocumentResponseDTO> lowerList = gEscalationDocumentDAO.getDMLowerLevelDocuments( req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId() );
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevel = gEscalationDocumentDAO.getupperLevelDocument( lowerList1.getBusinessUnit(), lowerList1.getChildDmsn() );
                 DocumentFamilyNodeView tempChart = new DocumentFamilyNodeView();

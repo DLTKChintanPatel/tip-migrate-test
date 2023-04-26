@@ -149,6 +149,11 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+
 @RestController(value = "ComplaintHandlingController")
 public class ComplaintHandlingController {
     
@@ -171,14 +176,23 @@ public class ComplaintHandlingController {
     
     @Autowired
     private PushNotificationService pushNotificationService;
+
+    @Autowired
+    private HttpSession httpSession;
             
     @RequestMapping(value = "/ch/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody
     ChCreateAndUpdateRequestDTO createOrUpdateNc(@RequestBody ChCreateAndUpdateRequestDTO req) {
         ChCreateAndUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.createOrUpdateCh(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.createOrUpdateCh(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChCreateAndUpdateRequestDTO();
@@ -193,9 +207,15 @@ public class ComplaintHandlingController {
     public ChListResponseDTO queryListCh(@RequestBody QueryRequestDTO request) {
         logger.debug("queryListCh start: " + Long.toString(System.currentTimeMillis()));
         ChListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
 //            if (request != null && request.validate()) {  //TODO - Remove
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = complaintHandlingService.queryListCh(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
 //            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -212,9 +232,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/pwAdmin", method = RequestMethod.PUT)
     public @ResponseBody ChPwadminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         ChPwadminResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "ACfrmGMotd326"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getPwadmin(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getPwadmin(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChPwadminResponseDTO();
@@ -228,9 +254,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/get", method = RequestMethod.PUT)
     public @ResponseBody ComplaintHandlingDTO getChRecord(@RequestBody ChRecordGetRequestDTO aRequest) {
         ComplaintHandlingDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "CHtsApprovals503", "CHtsCause503", "CHtsClosure503", "CHtsEvaluation503", "CHtsProduct503", "CHtsComplaint503"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = complaintHandlingService.getChRecord(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = complaintHandlingService.getChRecord(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -245,9 +277,16 @@ public class ComplaintHandlingController {
     public @ResponseBody
     SuccessDTO checkIdentification(@RequestBody ChRecordGetRequestDTO aRequest) {
         SuccessDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChStandardLetterRpt504", "CHfrmChListingRpt504", "CHfrmChParetoRpt504", "CHfrmChRelaChToCaRpt504","CHfrmChRelaChToNcRpt504"};
+
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = complaintHandlingService.checkIdentification(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = complaintHandlingService.checkIdentification(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -261,12 +300,18 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/Lock", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO lockChRecord(@RequestBody ChRecordGetRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "CHtsApprovals503", "CHtsCause503", "CHtsClosure503", "CHtsEvaluation503", "CHtsProduct503", "CHtsComplaint503"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.lockRecord(aRequest.getChsn(), "CH", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
-                if(response.isSuccess()) {        
-                    pushNotificationService.publish("CH"+aRequest.getChsn()+aRequest.getBusinessUnit(), response.getLockStatus());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = recordLockingService.lockRecord(aRequest.getChsn(), "CH", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+                    if (response.isSuccess()) {
+                        pushNotificationService.publish("CH" + aRequest.getChsn() + aRequest.getBusinessUnit(), response.getLockStatus());
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -280,9 +325,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/Unlock", method = RequestMethod.PUT)
     public @ResponseBody RecordLockingResponseDTO unlockChRecord(@RequestBody ChRecordGetRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "CHtsApprovals503", "CHtsCause503", "CHtsClosure503", "CHtsEvaluation503", "CHtsProduct503", "CHtsComplaint503"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.unLockRecord(aRequest.getChsn(), "CH", aRequest.getLoginId(), aRequest.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = recordLockingService.unLockRecord(aRequest.getChsn(), "CH", aRequest.getLoginId(), aRequest.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -296,9 +347,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/ApprovalsList", method = RequestMethod.PUT)
     public @ResponseBody ChApprovalsListResponseDTO getChApprovalsList(@RequestBody ChApprovalsListRequestDTO req) {
         ChApprovalsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsApprovals503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getChApprovals(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getChApprovals(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChApprovalsListResponseDTO();
@@ -311,9 +368,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/actionHistory", method = RequestMethod.PUT)
     public @ResponseBody ChActionHistoryResponseDTO getChActionHistoryList(@RequestBody ChBaseDTO req) {
         ChActionHistoryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getChActionHistoryList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getChActionHistoryList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChActionHistoryResponseDTO();
@@ -326,9 +389,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChTypes", method = RequestMethod.PUT)
     public @ResponseBody ChTypeListResponseDTO getChTypes(@RequestBody ChTypeRequestDTO req) {
         ChTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChEscalation508", "CHfrmChProcess502"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getChTypesToCreate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getChTypesToCreate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeListResponseDTO();
@@ -342,9 +411,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChProductComplaintListDTO saveChProductComplaint(@RequestBody ChProductComplaintListDTO req) {
         ChProductComplaintListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "CHtsProduct503", "CHtsComplaint503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.saveChProductComplaint(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.saveChProductComplaint(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChProductComplaintListDTO();
@@ -358,9 +433,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChEvaluationListDTO saveEvaluation(@RequestBody ChEvaluationListDTO req) {
         ChEvaluationListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "CHtsEvaluation503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.saveChEvaluation(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.saveChEvaluation(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChEvaluationListDTO();
@@ -374,9 +455,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChCcaListDTO saveChCca(@RequestBody ChCcaListDTO req) {
         ChCcaListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsCause503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.saveChCca(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.saveChCca(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChCcaListDTO();
@@ -390,9 +477,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChClosureListDTO saveChClosure(@RequestBody ChClosureListDTO req) {
         ChClosureListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsClosure503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.saveChClosure(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.saveChClosure(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChClosureListDTO();
@@ -406,9 +499,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ValidateSerialAllotmentResponseDTO validateSerialAllotment(@RequestBody ChBaseDTO req) {
         ValidateSerialAllotmentResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsProduct503", "CHtsComplaint503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.validateSerialAllotment(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.validateSerialAllotment(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             response = new ValidateSerialAllotmentResponseDTO();
@@ -422,9 +521,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChSerialMasterListResponseDTO getChSerialMasterFromChSerialProduct(@RequestBody ChSerialProductDTO req) {
         ChSerialMasterListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsProduct503", "CHtsComplaint503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getChSerialMasterFromChSerialProduct(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getChSerialMasterFromChSerialProduct(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChSerialMasterListResponseDTO();
@@ -438,9 +543,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChSerialEvaluationListResponseDTO getChSerialMasterFromChSerialEvaluation(@RequestBody ChSerialProductDTO req) {
         ChSerialEvaluationListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsProduct503", "CHtsComplaint503", "CHtsEvaluation503", "CHtsClosure503", "CHtsCause503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getChSerialMasterFromChSerialEvaluation(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getChSerialMasterFromChSerialEvaluation(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChSerialEvaluationListResponseDTO();
@@ -454,9 +565,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChSerialProductListResponseDTO getSerialProduct(@RequestBody ChSerialProductDTO req) {
         ChSerialProductListResponseDTO response = null;
+         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+         String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getChSerialProduct(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getChSerialProduct(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChSerialProductListResponseDTO();
@@ -470,9 +587,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     BaseDTO saveChSerialProduct(@RequestBody ChSerialProductListDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsProduct503", "CHtsComplaint503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.saveChSerialProductPerLetterPerTracebility(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.saveChSerialProductPerLetterPerTracebility(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -486,9 +609,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     BaseDTO deleteChSerialProduct(@RequestBody ChSerialProductListDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsProduct503", "CHtsComplaint503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.deleteChSerialProductPerLetterPerTracebility(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.deleteChSerialProductPerLetterPerTracebility(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -502,9 +631,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ReassignChResponseDTO reassignNc(@RequestBody ReassignChRequestDTO request) {
         ReassignChResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "CHtsApprovals503"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.reassignComplaint(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.reassignComplaint(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -518,9 +653,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/updateChSerialEvaluation", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO updateChSerialEvaluation(@RequestBody ChSerialEvaluationListResponseDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.saveChSerialEvaluation(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.saveChSerialEvaluation(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -534,21 +675,27 @@ public class ComplaintHandlingController {
     public @ResponseBody
     BaseDTO reverseNc(@RequestBody ChReverseRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
-            if (req != null && req.validate()) {
-                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
-                if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish("CH"+req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
-                } else {
-                    response = new BaseDTO();
-                    response.setMessage("UNABLE_TO_GET_LOCK");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
+                    if (lockRes.isSuccess()) {
+                        pushNotificationService.publish("CH" + req.getChsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                    } else {
+                        response = new BaseDTO();
+                        response.setMessage("UNABLE_TO_GET_LOCK");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+
+                    response = complaintHandlingService.reverseCh(req);
+
+                    lockRes = recordLockingService.unLockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit());
                 }
-
-                response = complaintHandlingService.reverseCh(req);
-
-                lockRes = recordLockingService.unLockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit());
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -562,6 +709,7 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ComplaintCodeListResponseDTO getComplaintCodeBasedOnChTypeForCh(@RequestBody ComplaintCodeForChTypeRequestDTO req) {
         ComplaintCodeListResponseDTO response = null;
+        //This end-point is not being called from the front-end
         try {
             if (req != null && req.validate()) {
                 response = complaintHandlingService.getComplaintCodeBasedOnChType(req);
@@ -578,9 +726,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChLetterListResp getComplaintLetterList(@RequestBody ChLetterListRequestDTO req) {
         ChLetterListResp response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsProduct503", "CHtsComplaint503", "CHtsEvaluation503", "CHtsClosure503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getChLetterList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getChLetterList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChLetterListResp();
@@ -593,9 +747,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/getNextStatusAssignTo", method = RequestMethod.PUT)
     public @ResponseBody ApprovalGroupResponseDTO getNextStatusAssignTo(@RequestBody ChProcessToNextStatusRequestDTO req) {
         ApprovalGroupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsApprovals503", "CHtsCause503", "CHtsEvaluation503", "CHtsProduct503", "CHtsComplaint503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getNextStatusAssignTo(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getNextStatusAssignTo(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ApprovalGroupResponseDTO();
@@ -609,21 +769,27 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChProcessToNextStatusResponseDTO processToNextNcState(@RequestBody ChProcessToNextStatusRequestDTO req) {
         ChProcessToNextStatusResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsApprovals503", "CHtsCause503", "CHtsClosure503", "CHtsEvaluation503", "CHtsComplaint503", "CHtsProduct503", "CHfrmChProcess502"};
         try {
-            if (req != null && req.validate()) {
-                RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
-                if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish("CH"+req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
-                } else {
-                    response = new ChProcessToNextStatusResponseDTO();
-                    response.setMessage("UNABLE_TO_GET_LOCK");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return response;
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
+                    if (lockRes.isSuccess()) {
+                        pushNotificationService.publish("CH" + req.getChsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+                    } else {
+                        response = new ChProcessToNextStatusResponseDTO();
+                        response.setMessage("UNABLE_TO_GET_LOCK");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+
+                    response = complaintHandlingService.processToNextState(req);
+
+                    lockRes = recordLockingService.unLockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit());
                 }
-
-                response = complaintHandlingService.processToNextState(req);
-
-                lockRes = recordLockingService.unLockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit());
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChProcessToNextStatusResponseDTO();
@@ -636,9 +802,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/getChLetterTypeList", method = RequestMethod.PUT)
     public GetChLetterTypeListResponseDTO getEventLocationList(@RequestBody BaseRequestDTO request) {
         GetChLetterTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChStandardLetter506", "CHfrmChStandardLetterRpt504"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.getChLetterTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChLetterTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -652,9 +824,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/updateSaveChLetterType", method = RequestMethod.PUT)
     public SaveOrUpdateChLetterTypeResponseDTO updateSaveChLetterType(@RequestBody SaveOrUpdateChLetterTypeRequestDTO request) {
         SaveOrUpdateChLetterTypeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChStandardLetter506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.updateSaveChLetterType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.updateSaveChLetterType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -668,9 +846,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChProcessReportList", method = RequestMethod.PUT)
     public ChProcessReportListResponseDTO getChProcessReportList(@RequestBody ChProcessReportListRequestDTO reqquest) {
         ChProcessReportListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcessRptSetup506", "CHfrmChType506"};
         try {
-            if (reqquest != null && reqquest.validate()) {
-                response = complaintHandlingService.getChProcessReportList(reqquest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (reqquest != null && reqquest.validate()) {
+                    response = complaintHandlingService.getChProcessReportList(reqquest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChProcessReportListResponseDTO();
@@ -683,9 +867,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/updateSaveChProcessReport", method = RequestMethod.PUT)
     public ChProcessReportUpdateSaveResponseDTO updateSaveChProcessReport(@RequestBody ChProcessReportUpdateSaveRequestDTO request) {
         ChProcessReportUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcessRptSetup506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.updateSaveChProcessReport(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.updateSaveChProcessReport(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChProcessReportUpdateSaveResponseDTO();
@@ -698,9 +888,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChTypeList", method = RequestMethod.PUT)
     public ChTypeListResponseDTO getChTypeList(@RequestBody ChTypeListRequestDTO request) {
         ChTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChEscalation508", "CHfrmChType506"};
         try{
-            if(request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new ChTypeListResponseDTO();
@@ -713,9 +909,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/getAllChTypeList", method = RequestMethod.PUT)
     public ChTypeListResponseDTO getAllChTypeList(@RequestBody ChTypeListRequestDTO request) {
         ChTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChListingRpt504", "CHfrmChParetoRpt504"};
         try{
-            if(request != null && request.validate()) {
-                response = complaintHandlingService.getAllChTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getAllChTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new ChTypeListResponseDTO();
@@ -728,9 +930,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChTypeHistory", method = RequestMethod.PUT)
     public ChTypeListResponseDTO getChTypeHistory(@RequestBody ChTypeListRequestDTO request) {
         ChTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try{
-            if(request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeHistory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChTypeHistory(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new ChTypeListResponseDTO();
@@ -743,9 +951,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/saveUpdateChType", method = RequestMethod.PUT)
     public ChTypeSaveUpdateResponseDTO saveUpdateChType(@RequestBody ChTypeSaveUpdateRequestDTO request) {
         ChTypeSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try{
-            if(request != null && request.validate()) {
-                response = complaintHandlingService.saveUpdateChType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.saveUpdateChType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new ChTypeSaveUpdateResponseDTO();
@@ -758,9 +972,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/deleteChType", method = RequestMethod.PUT)
     public BaseDTO deleteChType(@RequestBody ChTypeSaveUpdateRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try{
-            if(request != null && request.validate()) {
-                response = complaintHandlingService.deleteChType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.deleteChType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new BaseDTO();
@@ -773,9 +993,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChEscalationList", method = RequestMethod.PUT)
     public ChEscalationListResponseDTO getChEscalationList(@RequestBody ChEscalationListRequestDTO request) {
         ChEscalationListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChEscalation508"};
         try{
-            if(request != null && request.validate()) {
-                response = complaintHandlingService.getChEscalationList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChEscalationList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new ChEscalationListResponseDTO();
@@ -788,9 +1014,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/chEscalationUpdate", method = RequestMethod.PUT)
     public ChEscalationUpdateResponseDTO chEscalationUpdate(@RequestBody ChEscalationUpdateRequestDTO request) {
         ChEscalationUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChEscalation508"};
         try{
-            if(request != null && request.validate()) {
-                response = complaintHandlingService.chEscalationUpdate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.chEscalationUpdate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new ChEscalationUpdateResponseDTO();
@@ -804,9 +1036,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChPersonListResp getChPersonList(@RequestBody ChPersonListRequestDTO req) {
         ChPersonListResp response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmViewPersonOrApprGrp508"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getChPersonList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getChPersonList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChPersonListResp();
@@ -820,9 +1058,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChApprovalGroupListResp getChApprovalGroupList(@RequestBody ChApprovalGroupListRequestDTO req) {
         ChApprovalGroupListResp response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmViewPersonOrApprGrp508"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getChApprovalGroupList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getChApprovalGroupList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChApprovalGroupListResp();
@@ -835,9 +1079,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getVoidComplaintList", method = RequestMethod.PUT)
     public GetChVoidComplaintResponsetDTO getVoidComplaintList(@RequestBody GetChVoidComplaintRequestDTO request) {
         GetChVoidComplaintResponsetDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChVoid508"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.getVoidComplaintList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getVoidComplaintList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GetChVoidComplaintResponsetDTO();
@@ -850,9 +1100,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/voidChIdentificationStatus", method = RequestMethod.PUT)
     public BaseDTO voidChIdentificationStatus(@RequestBody VoidChIdentificationStatusRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChVoid508"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.voidChIdentificationStatus(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.voidChIdentificationStatus(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -865,9 +1121,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChTypeToCaTypeList", method = RequestMethod.PUT)
     public ChTypeToCaTypeListResponseDTO getChTypeToCaTypeList(@RequestBody ChTypeToCaTypeListRequestDTO request) {
         ChTypeToCaTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeToCaTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChTypeToCaTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToCaTypeListResponseDTO();
@@ -880,9 +1142,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/saveUpdateChTypeToCaType", method = RequestMethod.PUT)
     public ChTypeToCaTypeSaveUpdateResponseDTO saveUpdateChTypeToCaType(@RequestBody ChTypeToCaTypeSaveUpdateRequestDTO request) {
         ChTypeToCaTypeSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.saveUpdateChTypeToCaType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.saveUpdateChTypeToCaType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToCaTypeSaveUpdateResponseDTO();
@@ -895,9 +1163,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/deleteChTypeToCaType", method = RequestMethod.PUT)
     public BaseDTO deleteChTypeToCaType(@RequestBody ChTypeToCaTypeSaveUpdateRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.deleteChTypeToCaType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.deleteChTypeToCaType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToCaTypeSaveUpdateResponseDTO();
@@ -910,9 +1184,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChTypeToCauseCodeList", method = RequestMethod.PUT)
     public ChTypeToCauseCodeListResponseDTO getChTypeToCauseCodeList(@RequestBody ChTypeToCauseCodeListRequestDTO request) {
         ChTypeToCauseCodeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeToCauseCodeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChTypeToCauseCodeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToCauseCodeListResponseDTO();
@@ -925,9 +1205,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/saveUpdateChTypeToCauseCode", method = RequestMethod.PUT)
     public ChTypeToCauseCodeListResponseDTO saveUpdateChTypeToCauseCode(@RequestBody ChTypeToCauseCodeSaveRequestDTO request) {
         ChTypeToCauseCodeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.saveUpdateChTypeToCauseCode(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.saveUpdateChTypeToCauseCode(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToCauseCodeListResponseDTO();
@@ -940,9 +1226,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/deleteChTypeToCauseCode", method = RequestMethod.PUT)
     public BaseDTO deleteChTypeToCauseCode(@RequestBody ChTypeToCauseCodeDeleteDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.deleteChTypeToCauseCode(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.deleteChTypeToCauseCode(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -955,9 +1247,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChTypeToApprovalGroupList", method = RequestMethod.PUT)
     public ChTypeToApprovalGroupListResponseDTO getChTypeToApprovalGroupList(@RequestBody ChTypeToApprovalGroupListRequestDTO request) {
         ChTypeToApprovalGroupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeToApprovalGroupList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChTypeToApprovalGroupList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToApprovalGroupListResponseDTO();
@@ -970,9 +1268,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/saveUpdateChTypeToApprovalGroup", method = RequestMethod.PUT)
     public ChTypeToApprovalGroupListResponseDTO saveUpdateChTypeToApprovalGroup(@RequestBody ChTypeToApprovalGroupSaveUpdateRequestDTO request) {
         ChTypeToApprovalGroupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.saveUpdateChTypeToApprovalGroup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.saveUpdateChTypeToApprovalGroup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToApprovalGroupListResponseDTO();
@@ -985,9 +1289,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/deleteChTypeToApprovalGroup", method = RequestMethod.PUT)
     public BaseDTO deleteChTypeToApprovalGroup(@RequestBody ChTypeToApprovalGroupDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.deleteChTypeToApprovalGroup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.deleteChTypeToApprovalGroup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1000,9 +1310,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChTypeToComplaintList", method = RequestMethod.PUT)
     public ChTypeToComplaintListResponseDTO getChTypeToComplaintList(@RequestBody ChTypeToComplaintListRequestDTO request) {
         ChTypeToComplaintListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeToComplaintList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChTypeToComplaintList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToComplaintListResponseDTO();
@@ -1015,9 +1331,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/saveUpdateChTypeToComplaint", method = RequestMethod.PUT)
     public ChTypeToComplaintListResponseDTO saveUpdateChTypeToComplaint(@RequestBody ChTypeToComplaintSaveUpdateRequestDTO request) {
         ChTypeToComplaintListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.saveUpdateChTypeToComplaint(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.saveUpdateChTypeToComplaint(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToComplaintListResponseDTO();
@@ -1030,9 +1352,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/deleteChTypeToComplaint", method = RequestMethod.PUT)
     public BaseDTO deleteChTypeToComplaint(@RequestBody ChTypeToComplaintDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.deleteChTypeToComplaint(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.deleteChTypeToComplaint(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1045,9 +1373,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChTypeToSourceList", method = RequestMethod.PUT)
     public ChTypeToSourceListResponseDTO getChTypeToSourceList(@RequestBody ChTypeToSourceListRequestDTO request) {
         ChTypeToSourceListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeToSourceList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChTypeToSourceList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToSourceListResponseDTO();
@@ -1060,9 +1394,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/saveUpdateChTypeToSource", method = RequestMethod.PUT)
     public ChTypeToSourceListResponseDTO saveUpdateChTypeToSource(@RequestBody ChTypeToSourceSaveUpdateRequestDTO request) {
         ChTypeToSourceListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.saveUpdateChTypeToSource(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.saveUpdateChTypeToSource(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToSourceListResponseDTO();
@@ -1075,9 +1415,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/deleteChTypeToSource", method = RequestMethod.PUT)
     public BaseDTO deleteChTypeToSource(@RequestBody ChTypeToSourceDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.deleteChTypeToSource(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.deleteChTypeToSource(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1090,9 +1436,16 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChTypeToProgramList", method = RequestMethod.PUT)
     public ChTypeToProgramListResponseDTO getChTypeToProgramList(@RequestBody ChTypeToProgramListRequestDTO request) {
         ChTypeToProgramListResponseDTO response = null;
+
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeToProgramList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChTypeToProgramList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToProgramListResponseDTO();
@@ -1105,9 +1458,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/saveUpdateChTypeToProgram", method = RequestMethod.PUT)
     public ChTypeToProgramListResponseDTO saveUpdateChTypeToProgram(@RequestBody ChTypeToProgramSaveUpdateRequestDTO request) {
         ChTypeToProgramListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.saveUpdateChTypeToProgram(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.saveUpdateChTypeToProgram(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToProgramListResponseDTO();
@@ -1120,9 +1479,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/deleteChTypeToProgram", method = RequestMethod.PUT)
     public BaseDTO deleteChTypeToProgram(@RequestBody ChTypeToProgramDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.deleteChTypeToProgram(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.deleteChTypeToProgram(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1135,9 +1500,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChTypeToProductGroupList", method = RequestMethod.PUT)
     public ChTypeToProductGroupListResponseDTO getChTypeToProductGroupList(@RequestBody ChTypeToProductGroupListRequestDTO request) {
         ChTypeToProductGroupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeToProductGroupList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChTypeToProductGroupList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToProductGroupListResponseDTO();
@@ -1150,9 +1521,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/saveUpdateChTypeToProductGroup", method = RequestMethod.PUT)
     public ChTypeToProductGroupListResponseDTO saveUpdateChTypeToProductGroup(@RequestBody ChTypeToProductGroupSaveUpdateRequestDTO request) {
         ChTypeToProductGroupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.saveUpdateChTypeToProductGroup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.saveUpdateChTypeToProductGroup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToProductGroupListResponseDTO();
@@ -1165,9 +1542,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/deleteChTypeToProductGroup", method = RequestMethod.PUT)
     public BaseDTO deleteChTypeToProductGroup(@RequestBody ChTypeToProductGroupDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.deleteChTypeToProductGroup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.deleteChTypeToProductGroup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1180,9 +1563,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/getChTypeToProductSubgroupList", method = RequestMethod.PUT)
     public ChTypeToProductSubgroupListResponseDTO getChTypeToProductSubgroupList(@RequestBody ChTypeToProductSubgroupListRequestDTO request) {
         ChTypeToProductSubgroupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeToProductSubgroupList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChTypeToProductSubgroupList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToProductSubgroupListResponseDTO();
@@ -1195,9 +1584,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/saveUpdateChTypeToProductSubgroup", method = RequestMethod.PUT)
     public ChTypeToProductSubgroupListResponseDTO saveUpdateChTypeToProductSubgroup(@RequestBody ChTypeToProductSubgroupSaveUpdateRequestDTO request) {
         ChTypeToProductSubgroupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.saveUpdateChTypeToProductSubgroup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.saveUpdateChTypeToProductSubgroup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToProductSubgroupListResponseDTO();
@@ -1210,9 +1605,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/deleteChTypeToProductSubgroup", method = RequestMethod.PUT)
     public BaseDTO deleteChTypeToProductSubgroup(@RequestBody ChTypeToProductSubgroupDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.deleteChTypeToProductSubgroup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.deleteChTypeToProductSubgroup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1226,9 +1627,15 @@ public class ComplaintHandlingController {
     public ChTypeToProcessReportTypeListResponseDTO getChTypeToProcessReportTypeList(
             @RequestBody ChTypeToProcessReportTypeListRequestDTO request) {
         ChTypeToProcessReportTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.getChTypeToProcessReportTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.getChTypeToProcessReportTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToProcessReportTypeListResponseDTO();
@@ -1242,9 +1649,15 @@ public class ComplaintHandlingController {
     public ChTypeToProcessReportTypeSaveUpdateResponseDTO saveUpdateChTypeToProcessReportType(
             @RequestBody ChTypeToProcessReportTypeSaveUpdateRequestDTO request) {
         ChTypeToProcessReportTypeSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.saveUpdateChTypeToProcessReportType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.saveUpdateChTypeToProcessReportType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToProcessReportTypeSaveUpdateResponseDTO();
@@ -1257,9 +1670,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/deleteChTypeToProcessReportType", method = RequestMethod.PUT)
     public BaseDTO deleteChTypeToProcessReportType(@RequestBody ChTypeToProcessReportTypeDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506"};
         try {
-            if (request != null && request.validate()) {
-                response = complaintHandlingService.deleteChTypeToProcessReportType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = complaintHandlingService.deleteChTypeToProcessReportType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToCaTypeSaveUpdateResponseDTO();
@@ -1273,9 +1692,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ChProcessToNextStatusResponseDTO createNewChApproval(@RequestBody ChProcessToNextStatusRequestDTO req) {
         ChProcessToNextStatusResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsApprovals503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.createNewChApproval(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.createNewChApproval(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChProcessToNextStatusResponseDTO();
@@ -1289,9 +1714,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     CHApprovalCommentsResponseDTO saveUpdateApprovalComments(@RequestBody CHApprovalCommentsRequestDTO req) {
         CHApprovalCommentsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsApprovals503"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.saveUpdateApprovalComments(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.saveUpdateApprovalComments(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CHApprovalCommentsResponseDTO();
@@ -1305,9 +1736,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     BaseDTO sortApprovals(@RequestBody ChSortApprovalRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsApprovals503"};
         try {
-            if (req != null && req.getChApprList() != null) {
-                response = complaintHandlingService.sortApprovals(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.getChApprList() != null) {
+                    response = complaintHandlingService.sortApprovals(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1321,9 +1758,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ProductGroupListResponseDTO getProductGroupList(@RequestBody ProductGroupListRequestDTO req) {
         ProductGroupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProductGroup953"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getProductGroupList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getProductGroupList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProductGroupListResponseDTO();
@@ -1337,9 +1780,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ProductGroupUpdateResponseDTO saveUpdateProductGroup(@RequestBody ProductGroupUpdateRequestDTO req) {
         ProductGroupUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProductGroup953"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.saveUpdateProductGroup(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.saveUpdateProductGroup(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProductGroupUpdateResponseDTO();
@@ -1353,9 +1802,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ProductSubgroupListResponseDTO getProductSubgroupList(@RequestBody ProductSubgroupListRequestDTO req) {
         ProductSubgroupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProductSubGroup953"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.getProductSubgroupList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.getProductSubgroupList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProductSubgroupListResponseDTO();
@@ -1369,9 +1824,15 @@ public class ComplaintHandlingController {
     public @ResponseBody
     ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(@RequestBody ProductSubgroupUpdateRequestDTO req) {
         ProductSubgroupUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProductSubGroup953"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingService.saveUpdateProductSubgroup(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingService.saveUpdateProductSubgroup(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ProductSubgroupUpdateResponseDTO();
@@ -1385,86 +1846,92 @@ public class ComplaintHandlingController {
     public @ResponseBody
     BaseDTO chCleanup(@RequestBody ComplaintCleanupRequestDTO req, HttpServletRequest request) {
         BaseDTO response = null;
-        try {
-            if (req != null && req.validate() && req.getChRecord() != null) {
-                ChCreateAndUpdateRequestDTO saveReq = new ChCreateAndUpdateRequestDTO();
-                BeanUtils.copyProperties(req, saveReq);
-                complaintHandlingService.createOrUpdateCh(saveReq);
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
+        if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            try {
+                if (req != null && req.validate() && req.getChRecord() != null) {
+                    ChCreateAndUpdateRequestDTO saveReq = new ChCreateAndUpdateRequestDTO();
+                    BeanUtils.copyProperties(req, saveReq);
+                    complaintHandlingService.createOrUpdateCh(saveReq);
+                }
+            } catch (Exception e) {
+                logger.error(e.getMessage(), e);
+                response.setMessage(e.getMessage());
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        
-        try {
-            if (req != null && req.validate() && req.getChProductComplaint() != null) {
-                ChProductComplaintListDTO saveReq = new ChProductComplaintListDTO();
-                BeanUtils.copyProperties(req, saveReq);
-                complaintHandlingService.saveChProductComplaint(saveReq);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        
-        try {
-            if (req != null && req.validate() && req.getChEvaluation() != null) {
-                ChEvaluationListDTO saveReq = new ChEvaluationListDTO();
-                BeanUtils.copyProperties(req, saveReq);
-                complaintHandlingService.saveChEvaluation(saveReq);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        
-        try {
-            if (req != null && req.validate() && req.getCauseCorrectiveActions()!= null) {
-                ChCcaListDTO saveReq = new ChCcaListDTO();
-                BeanUtils.copyProperties(req, saveReq);
-                complaintHandlingService.saveChCca(saveReq);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        
-        try {
-            if (req != null && req.validate() && req.getChClosures() != null) {
-                ChClosureListDTO saveReq = new ChClosureListDTO();
-                BeanUtils.copyProperties(req, saveReq);
-                complaintHandlingService.saveChClosure(saveReq);
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        
-        //Unlock the CA record
-        try {
-            if (req != null && req.validate()) {
-                recordLockingService.unLockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit());
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new BaseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
 
-        //Do logout
-        try {
-            if (req != null && req.validate()) {
-                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-                userLoginRequestDTO.setLoginId(req.getLoginId());
-                userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+            try {
+                if (req != null && req.validate() && req.getChProductComplaint() != null) {
+                    ChProductComplaintListDTO saveReq = new ChProductComplaintListDTO();
+                    BeanUtils.copyProperties(req, saveReq);
+                    complaintHandlingService.saveChProductComplaint(saveReq);
+                }
+            } catch (Exception e) {
+                logger.error(e.getMessage(), e);
+                response.setMessage(e.getMessage());
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new BaseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+
+            try {
+                if (req != null && req.validate() && req.getChEvaluation() != null) {
+                    ChEvaluationListDTO saveReq = new ChEvaluationListDTO();
+                    BeanUtils.copyProperties(req, saveReq);
+                    complaintHandlingService.saveChEvaluation(saveReq);
+                }
+            } catch (Exception e) {
+                logger.error(e.getMessage(), e);
+                response.setMessage(e.getMessage());
+            }
+
+            try {
+                if (req != null && req.validate() && req.getCauseCorrectiveActions() != null) {
+                    ChCcaListDTO saveReq = new ChCcaListDTO();
+                    BeanUtils.copyProperties(req, saveReq);
+                    complaintHandlingService.saveChCca(saveReq);
+                }
+            } catch (Exception e) {
+                logger.error(e.getMessage(), e);
+                response.setMessage(e.getMessage());
+            }
+
+            try {
+                if (req != null && req.validate() && req.getChClosures() != null) {
+                    ChClosureListDTO saveReq = new ChClosureListDTO();
+                    BeanUtils.copyProperties(req, saveReq);
+                    complaintHandlingService.saveChClosure(saveReq);
+                }
+            } catch (Exception e) {
+                logger.error(e.getMessage(), e);
+                response.setMessage(e.getMessage());
+            }
+
+            //Unlock the CA record
+            try {
+                if (req != null && req.validate()) {
+                    recordLockingService.unLockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit());
+                }
+            } catch (Exception e) {
+                logger.error(e.getMessage(), e);
+                response = new BaseDTO();
+                response.setMessage(e.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+
+            //Do logout
+            try {
+                if (req != null && req.validate()) {
+                    UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                    userLoginRequestDTO.setLoginId(req.getLoginId());
+                    userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
+                    userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+                }
+            } catch (Exception e) {
+                logger.error(e.getMessage(), e);
+                response = new BaseDTO();
+                response.setMessage(e.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        }else{
+            throw new IllegalStateException("Unauthorized Access");
         }
 
         return response;
@@ -1473,20 +1940,26 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/getLetterReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getLetterReport(@RequestBody ChLetterReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChStandardLetterRpt504"};
         try {
-            ReportResponseDTO attachment = complaintHandlingReportService.getLetterReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = complaintHandlingReportService.getLetterReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1500,20 +1973,26 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/getListingReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getListingReport(@RequestBody ChListingReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChListingRpt504"};
         try {
-            ReportResponseDTO attachment = complaintHandlingReportService.getListingReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = complaintHandlingReportService.getListingReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1527,20 +2006,26 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/getParetoReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getParetoReport(@RequestBody ChListingReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChParetoRpt504"};
         try {
-            ReportResponseDTO attachment = complaintHandlingReportService.getParetoReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = complaintHandlingReportService.getParetoReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1554,20 +2039,26 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/getCaRelationReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getCaRelationReport(@RequestBody ChToRelationReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChRelaChToCaRpt504"};
         try {
-            ReportResponseDTO attachment = complaintHandlingReportService.getCaRelationReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = complaintHandlingReportService.getCaRelationReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1581,20 +2072,26 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/getNcRelationReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getNcRelationReport(@RequestBody ChToRelationReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChRelaChToNcRpt504"};
         try {
-            ReportResponseDTO attachment = complaintHandlingReportService.getNcRelationReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = complaintHandlingReportService.getNcRelationReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1608,20 +2105,26 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/getProcessReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getProcessReport(@RequestBody ChProcessReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
-            ReportResponseDTO attachment = complaintHandlingReportService.getProcessReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = complaintHandlingReportService.getProcessReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -1635,9 +2138,15 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "ch/getTypeReportLists", method = RequestMethod.PUT)
     public ChTypeReportListsResponseDTO getTypeReportLists(@RequestBody BusinessUnitOnlyRequestDTO req) {
         ChTypeReportListsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
-            if (req != null && req.validate()) {
-                response = complaintHandlingReportService.getTypeReportLists(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = complaintHandlingReportService.getTypeReportLists(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

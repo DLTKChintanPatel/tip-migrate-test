@@ -105,6 +105,11 @@
         <comment>Allow user to reverse a completed manufacturing operation step limited to Batch Data editing </comment>
       </column>
     </property>
+    <property name="alwEditMfgPlanHeader" type="string">
+      <column name="ALW_EDIT_MFG_PLAN_HEADER" length="1" default="'F'">
+        <comment>Allow user to edit Alternate and MRP Revision column for a previously saved plan with a status='NEW'</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

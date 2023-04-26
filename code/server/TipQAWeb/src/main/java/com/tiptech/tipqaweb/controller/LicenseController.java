@@ -50,6 +50,7 @@ public class LicenseController {
     @RequestMapping(value = "/verifyLicenseTest", method = RequestMethod.PUT)
     public LicenseResponseDTO getLicenseRequirement(@RequestBody LicenseRequestDTO licenseRequestDTO, HttpServletRequest request) {
         LicenseResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (licenseRequestDTO != null && licenseRequestDTO.validate()) {
                 System.out.println("HttpServletRequest Host Name: " + request.getRemoteHost());

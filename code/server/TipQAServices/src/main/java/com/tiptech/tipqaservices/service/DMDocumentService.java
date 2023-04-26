@@ -580,8 +580,7 @@ public class DMDocumentService {
                 req.getDocRev());
         if ( dMChildDocs != null ) {
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dMChildDocs.getChildUseGroup(),
-                    showAllDocs);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
@@ -703,8 +702,7 @@ public class DMDocumentService {
                 req.getDocRev());
         if ( dMChildDocs != null ) {
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dMChildDocs.getChildUseGroup(),
-                    showAllDocs);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
@@ -1556,8 +1554,10 @@ public class DMDocumentService {
                         dbChild.setDmsn(req.getDmsn());
                         dbChild.setChildDocRev(doc.getDocRev());
                         PropertyHelper.copyProperties(dmChildDoc, dbChild, exclude);
+                        dbChild.setReasonModified("I");
                     } else {
                         PropertyHelper.copyProperties(dmChildDoc, dbChild);
+                        dbChild.setReasonModified("U");
                     }
 
                     if(parentDmType.getEnableLinkedPc().equals("T")) {

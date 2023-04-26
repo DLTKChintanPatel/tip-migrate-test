@@ -815,8 +815,8 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForModule("CORRECT", "CA_WHO_RESP",  siteCodeActivated, loginid, businessUnit));
                 sql.append(utilDAO.getAssignToSuppApprLoginRelSqlForTask("CORRECT", "CA_TASK_PLAN", "CASN",
                         "ASSIGN_TO", "VERIFIED_BY", "", siteCodeActivated, loginid, businessUnit));
-                sql.append(" OR  CA_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE = 'T'");
-                sql.append(" OR (CALINE_CA_CO.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T'))");
+                sql.append(" OR (((CALINE_CA_CO.CAUSE_CODE is NULL) OR  (CALINE_CA_CO.CAUSE_CODE = '')) AND CA_TYPE_HIST.ALLOW_PORTAL_VIEW_WO_CAUSE = 'T') ");
+                sql.append(" OR (CALINE_CA_CO.CAUSE_CODE in (Select CAUSE_CODE from G_CAUSE_CODES where ALLOW_PORTAL_VIEW = 'T' or CHARGE_V = 'T' AND R_STATUS = 'A' AND BUSINESS_UNIT IN (:buList)))");
                 sql.append(" )\n");
                 sql.append(utilDAO.getSupplierRestrictSQL(supplierSiteCodeMap, "CORRECT", "CA_SUPPLIER", "SITE_CODE"));
             }

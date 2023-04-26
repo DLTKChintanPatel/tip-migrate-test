@@ -1480,18 +1480,11 @@ public class DMDocumentDAO extends BaseDAO {
     
     public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass( DmChildDocs.class );
-        Projection proj = Projections.max( "childUseGroup" );
-        maxRevisionQuery.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        maxRevisionQuery.add( Restrictions.eq( "dmsn", dmsn ) );
-        maxRevisionQuery.add( Restrictions.eq( "docRev", docRev ) );
-        maxRevisionQuery.setProjection( proj );
 
         Criteria cr = session.createCriteria( DmChildDocs.class );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         cr.add( Restrictions.eq( "dmsn", dmsn ) );
         cr.add( Restrictions.eq( "docRev", docRev ) );
-        cr.add( Subqueries.propertyEq( "childUseGroup", maxRevisionQuery ) );
 
         List<DmChildDocs> dmChildDocs = cr.list();
         if(!dmChildDocs.isEmpty()) {
@@ -1501,7 +1494,7 @@ public class DMDocumentDAO extends BaseDAO {
         }
     }
 
-    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, Long dMChildUseGroup, boolean showAllDocs ) {
+    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, boolean showAllDocs ) {
 
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT C.DMSN, \n" );
@@ -1583,7 +1576,6 @@ public class DMDocumentDAO extends BaseDAO {
         sb.append( "AND ( (D.DM_STATUS <> 'VD')) \n" );
         sb.append( "AND (C.DMSN = :DMSN) \n" );
         sb.append( "AND (C.BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
-        sb.append( "AND (C.CHILD_USE_GROUP = :DM_CHILD_USE_GROUP) \n" );
         sb.append(" ORDER BY R.DATE_RELEASED DESC \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -1591,7 +1583,6 @@ public class DMDocumentDAO extends BaseDAO {
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "LOGIN_ID", loginId );
         query.setParameter( "DMSN", dmsn );
-        query.setParameter( "DM_CHILD_USE_GROUP", dMChildUseGroup );
 
         //Execute query and get lowerLevelResponseDTO:
         List<Object[]> queryResponseList = query.list();
@@ -1881,16 +1872,20 @@ public class DMDocumentDAO extends BaseDAO {
         return response;
     }
 
-    public Boolean deleteDmChildDocument(long dmsn,long chilDmsn) {
+    public Boolean deleteDmChildDocument(DmChildDocs request) throws Exception {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM DM_CHILD_DOCS \n"
                 + "WHERE CHILD_DMSN = :CHILD_DMSN AND DMSN =:DMSN ");
         NativeQuery query = session.createNativeQuery(sb.toString());
-        query.setParameter("CHILD_DMSN", chilDmsn);
-         query.setParameter("DMSN", dmsn);
+        query.setParameter("CHILD_DMSN", request.getChildDmsn());
+         query.setParameter("DMSN", request.getDmsn());
         query.executeUpdate();
+        //save the deletion to history
+        DmChildDocsHist childDocHist = new DmChildDocsHist();
+        org.apache.commons.beanutils.BeanUtils.copyProperties(childDocHist, request);
+        session.save(childDocHist);
         return true;
     }
 
@@ -1924,11 +1919,6 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("inner join dm_document d2 on d2.dmsn = chd.child_dmsn and d2.business_unit = chd.business_unit \n");
         sql.append("WHERE chd.DMSN = :dmsn \n");
         sql.append("and chd.BUSINESS_UNIT= :bu \n");
-        sql.append("and chd.child_use_group = \n");
-        sql.append("  (select max(child_use_group) \n");
-        sql.append("  from DM_CHILD_DOCS x \n");
-        sql.append("  where x.dmsn = doc.dmsn \n");
-        sql.append("  and x.business_unit = doc.business_unit) \n");
         sql.append("ORDER BY chd.DMSN \n");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -2945,11 +2935,6 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("and d2.dm_status not in ('WR', 'REL') \n");
         sql.append("and (chd.BUSINESS_UNIT=:BU)\n"
                 + "and CHD.OWNED_BY_PARENT = 'T'"
-                + "and chd.child_use_group = \n"
-                + "  (select max(child_use_group) \n"
-                + "  from DM_CHILD_DOCS x \n"
-                + "  where x.dmsn = doc.dmsn\n"
-                + "  and x.business_unit = doc.business_unit)\n"
                 + "ORDER BY chd.DMSN");
 
         Session session = sessionFactory.getCurrentSession();

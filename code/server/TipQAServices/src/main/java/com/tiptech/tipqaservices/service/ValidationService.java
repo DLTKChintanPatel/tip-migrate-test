@@ -70,6 +70,7 @@ import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -1405,6 +1406,26 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getCustomerType()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Customer Type", value);
+            }
+        }
+
+        return resultPair;
+    }
+
+    public ResultAndMessage validateInstitution(String institution, String customerNumber, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(institution, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GCustomerSites customerSite = customerDAO.getDefaultCustomerSite(customerNumber, aBusinessUnits);
+            resultPair.isSuccessful = (
+                            !isNull(customerSite)
+                            && institution.equals(customerSite.getInstitution())
+                            && "A".equals(customerSite.getRStatus())
+            );
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Institution", institution);
             }
         }
 

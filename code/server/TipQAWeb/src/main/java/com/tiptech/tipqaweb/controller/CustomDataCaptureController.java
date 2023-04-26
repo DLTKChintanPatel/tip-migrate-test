@@ -103,6 +103,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "CustomDataCaptureController")
 public class CustomDataCaptureController {
     
@@ -110,10 +116,14 @@ public class CustomDataCaptureController {
 
     @Autowired
     CustomDataCaptureService customDataCaptureService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/dataCapture/activationStatus", method = RequestMethod.PUT)
     public @ResponseBody CustomElementActivationResponseDTO getActivationStatus(@RequestBody CustomElementActivationRequestDTO request){
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
+        //this end-point is not being called from front-end
         try {
             if(request != null && request.validate()){
                 response = customDataCaptureService.getActivationStatus(request);
@@ -129,10 +139,18 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "/dataCapture/updateRecordsToElementsRelation", method = RequestMethod.PUT)
     public @ResponseBody CustomElementActivationResponseDTO updateRecordsToElementsRelation(@RequestBody EnableCustomDataCaptureRequestDTO request){
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "AMfrmAMAudit384", "CMfrmCmProcess1130", "GTfrmGtMaintBase231", "MDfrmItemMaster953", "SFEfrmGOperation828", "SFEfrmSnSpecInstruct828", "CHfrmChProcess502", "CHtsCause503", "CHtsClosure503",
+        "CHtsEvaluation503", "CHtsProduct503", "CHtsComplaint503", "CAfrmCaProcess1", "DMfrmDmProcess646", "DMtsEvaluation659", "FMEfrmFmeProcess1098", "IPfrmIpInspect4", "SNfrmSnLogEvents5", "NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsClosure349",
+        "NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349", "NCtsDisposition349", "RIfrmRIInspect2", "RSKfrmRskProcess1114", "SRfrmSupplier3", "SNfrmSnConfiguration5"};
         try {
-            if(request != null && request.validate()){
-                logger.debug("The request object is : "+request);
-                response = customDataCaptureService.updateRecordsToElementsRelation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    logger.debug("The request object is : " + request);
+                    response = customDataCaptureService.updateRecordsToElementsRelation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementActivationResponseDTO();
@@ -146,9 +164,16 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "/dataCapture/getAllElements", method = RequestMethod.PUT)
     public @ResponseBody CustomElementGetResponseDTO getElementsByCustomRecord(@RequestBody CustomElementGetRequestDTO request){
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "AMfrmAMAudit384", "CMfrmCmProcess1130", "GTfrmGtMaintBase231", "IPfrmIpCommCrit121", "MDfrmItemMaster953", "SFEfrmGOperation828", "IPfrmIpCriteria121",
+        "SFEfrmSnSpecInstruct828", "CHfrmChProcess502", "CHtsCause503", "CHtsClosure503", "CHtsEvaluation503", "CHtsProduct503", "CHtsComplaint503", "CAfrmCaProcess1","DMfrmDmProcess646", "DMtsEvaluation659", "FMEfrmFmeProcess1098", "IPfrmIpInspect4", "IPfrmIpType478", "SNfrmSnLogEvents5", "RIfrmRICommCrit70", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5", "SRfrmSupplier3","SNfrmSnConfiguration5","SFEfrmSfeWorkInstructions822", "NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsClosure349", "NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349", "NCtsDisposition349"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getElementsByCustomRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getElementsByCustomRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CustomElementGetResponseDTO();
@@ -161,9 +186,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "sn/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedCustomElementDataForSn(@RequestBody CustomElementGetSaveDataRequestDTO request) {
         CustomElementGetSaveDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnLogEvents5", "SNfrmSnTransHist214", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getSnCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getSnCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CustomElementGetSaveDataResponseDTO();
@@ -176,9 +207,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "sn/dataCapture/getSavedCustomDataForAllRevision", method = RequestMethod.PUT)
     public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedCustomElementDataForAllRevision(@RequestBody CustomElementGetSaveDataRequestDTO request) {
         CustomElementGetSaveDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getSnCustomElementsDataForAllRevision(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getSnCustomElementsDataForAllRevision(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             response = new CustomElementGetSaveDataResponseDTO();
@@ -191,9 +228,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "sn/dataCapture/getSavedDataAll", method = RequestMethod.PUT)
     public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedCustomElementDataForSnAll(@RequestBody CustomElementGetSaveDataRequestDTO request) {
         CustomElementGetSaveDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getSnCustomElementsDataAll(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getSnCustomElementsDataAll(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CustomElementGetSaveDataResponseDTO();
@@ -206,9 +249,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "sn/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForSn(@RequestBody CustomElementSaveRequestDto request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveSnCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveSnCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -221,9 +270,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "nc/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody NcCustomDataGetResponseDTO getSavedCustomElementDataForNc(@RequestBody NcCustomDataGetRequestDTO request) {
         NcCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsClosure349", "NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349", "NCtsDisposition349"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getNcCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getNcCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new NcCustomDataGetResponseDTO();
@@ -236,9 +291,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "nc/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForNc(@RequestBody NcCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65", "NCtsCauseCorrect349", "NCtsClosure349", "NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349", "NCtsDisposition349"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveNcCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveNcCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -251,9 +312,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "nc/dataCapture/getSavedAuditData", method = RequestMethod.PUT)
     public @ResponseBody NcCustomDataGetResponseDTO getSavedCustomElementAuditDataForNc(@RequestBody NcCustomDataGetRequestDTO request) {
         NcCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getNcCustomElementsAuditData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getNcCustomElementsAuditData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new NcCustomDataGetResponseDTO();
@@ -266,9 +333,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "ch/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody ChCustomDataGetResponseDTO getSavedCustomElementDataForCh(@RequestBody ChCustomDataGetRequestDTO request) {
         ChCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "CHtsCause503", "CHtsClosure503", "CHtsEvaluation503", "CHtsProduct503", "CHtsComplaint503"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getChCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getChCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChCustomDataGetResponseDTO();
@@ -281,9 +354,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "ch/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForCh(@RequestBody ChCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "CHtsCause503", "CHtsClosure503", "CHtsEvaluation503", "CHtsProduct503", "CHtsComplaint503"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveChCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveChCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -296,9 +375,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "am/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody AmCustomDataGetResponseDTO getSavedCustomElementDataForAm(@RequestBody AmCustomDataGetRequestDTO request) {
         AmCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getAmCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getAmCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new AmCustomDataGetResponseDTO();
@@ -311,9 +396,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "am/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForCh(@RequestBody AmCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAMAudit384"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveAmCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveAmCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -326,9 +417,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "dm/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody DmCustomDataGetResponseDTO getSavedCustomElementDataForDM(@RequestBody DmCustomDataGetRequestDTO request) {
         DmCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646", "DMtsEvaluation659"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getDmCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getDmCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DmCustomDataGetResponseDTO();
@@ -341,9 +438,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "dm/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForDM(@RequestBody DmCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmProcess646", "DMtsEvaluation659"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveDmCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveDmCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -356,9 +459,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "gt/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody GtCustomDataGetResponseDTO getSavedCustomElementDataForGt(@RequestBody GtCustomDataGetRequestDTO request) {
         GtCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getGtCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getGtCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GtCustomDataGetResponseDTO();
@@ -371,9 +480,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "gt/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForGt(@RequestBody GtCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveGtCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveGtCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -386,9 +501,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "ip/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody IpCustomDataGetResponseDTO getSavedCustomElementDataForIp(@RequestBody IpCustomDataGetRequestDTO request) {
         IpCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getIpCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getIpCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new IpCustomDataGetResponseDTO();
@@ -401,9 +522,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "ip/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForIp(@RequestBody IpCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveIpCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveIpCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -416,9 +543,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "ri/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody RiCustomDataGetResponseDTO getSavedCustomElementDataForRi(@RequestBody RiCustomDataGetRequestDTO request) {
         RiCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getRiCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getRiCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RiCustomDataGetResponseDTO();
@@ -431,9 +564,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "ri/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForRi(@RequestBody RiCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveRiCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveRiCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -446,9 +585,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "/dataCapture/findElements", method = RequestMethod.PUT)
     public @ResponseBody FindCustomElementsResponseDTO findElements(@RequestBody FindCustomElementsRequestDTO request){
         FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGOperation828"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.findCutomElements(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.findCutomElements(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new FindCustomElementsResponseDTO();
@@ -461,9 +606,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "/dataCapture/getElementByPk", method = RequestMethod.PUT)
     public @ResponseBody CustomElementResponseDTO getElementByPk(@RequestBody CustomElementGetByPkDTO request){
         CustomElementResponseDTO response = new CustomElementResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDataSegments953"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getElementByPk(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getElementByPk(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CustomElementResponseDTO();
@@ -476,9 +627,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "/dataCapture/createOrUpdateCustomElement", method = RequestMethod.PUT)
     public @ResponseBody CustomElementCreateResponseDTO createOrUpdateCustomElement(@RequestBody CustomElementCreateRequestDTO request){
         CustomElementCreateResponseDTO response = new CustomElementCreateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDataSegments953"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.createOrUpdateCustomElement(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.createOrUpdateCustomElement(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CustomElementCreateResponseDTO();
@@ -491,9 +648,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "/dataCapture/updateSaveSfeSpcDataEntry", method = RequestMethod.PUT)
     public SfeSpcDataEntryUpdateResponseDTO updateSaveSfeSpcDataEntry(@RequestBody SfeSpcDataEntryUpdateRequestDTO request) {
         SfeSpcDataEntryUpdateResponseDTO response = new SfeSpcDataEntryUpdateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDataSegments953"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.updateSaveSfeSpcDataEntry(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.updateSaveSfeSpcDataEntry(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SfeSpcDataEntryUpdateResponseDTO();
@@ -507,9 +670,15 @@ public class CustomDataCaptureController {
     public @ResponseBody
     CustomElementDeleteReactivateResponseDTO deleteCustomElement(@RequestBody CustomElementDeleteReactivateRequestDTO request){
         CustomElementDeleteReactivateResponseDTO response = new CustomElementDeleteReactivateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDataSegments953"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.deleteCustomElement(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.deleteCustomElement(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CustomElementDeleteReactivateResponseDTO();
@@ -523,9 +692,15 @@ public class CustomDataCaptureController {
     public @ResponseBody
     CustomElementDeleteReactivateResponseDTO reactivateCustomElement(@RequestBody CustomElementDeleteReactivateRequestDTO request){
         CustomElementDeleteReactivateResponseDTO response = new CustomElementDeleteReactivateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDataSegments953"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.reactivateCustomElement(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.reactivateCustomElement(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             response = new CustomElementDeleteReactivateResponseDTO();
@@ -538,9 +713,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "/dataCapture/dataSegment/auditTrail", method = RequestMethod.PUT)
     public @ResponseBody DataSegmentAuditTrailDTO getSegmentAuditTrail(@RequestBody CustomElementAuditTrailRequestDTO request){
         DataSegmentAuditTrailDTO response = new DataSegmentAuditTrailDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDataSegments953"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getSegmentAuditTrail(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getSegmentAuditTrail(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DataSegmentAuditTrailDTO();
@@ -553,9 +734,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "ca/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody CaCustomDataGetResponseDTO getSavedCustomElementDataForCa(@RequestBody CaCustomDataGetRequestDTO request) {
         CaCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getCaCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getCaCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             response = new CaCustomDataGetResponseDTO();
@@ -568,9 +755,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "ca/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForCa(@RequestBody CaCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveCaCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveCaCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -583,9 +776,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "/dataCapture/getCustomElementsByPkList", method = RequestMethod.PUT)
     public @ResponseBody GetCustomElementsResponseDTO getCustomElementsByPkList(@RequestBody GetCustomElementRequestDTO request) {
         GetCustomElementsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmDataSegments953", "SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getCustomElementsByPkList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getCustomElementsByPkList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new GetCustomElementsResponseDTO();
@@ -598,9 +797,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "dataCapture/createOrUpdateOperationTimeLapse", method = RequestMethod.PUT)
     public @ResponseBody CreateOperationTimeLapseResponseDTO CreateOperationTimeLapse(@RequestBody CreateOperationTimeLapseRequestDTO request) {
         CreateOperationTimeLapseResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGOperation828", "SNfrmSnSpecInstruct218", "SFEfrmSnSpecInstruct828", "SFEfrmSfeWorkInstructions822"};
         try {
-            if(request != null){
-                response = customDataCaptureService.saveOrUpdateOperationTimeLapseData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    response = customDataCaptureService.saveOrUpdateOperationTimeLapseData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CreateOperationTimeLapseResponseDTO();
@@ -613,9 +818,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "dataCapture/getOperationTimeLapseList", method = RequestMethod.PUT)
     public @ResponseBody CreateOperationTimeLapseResponseDTO getOperationTimeLapse(@RequestBody GetOperationTimeLapseRequestDTO request) {
         CreateOperationTimeLapseResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGOperation828", "SNfrmSnSpecInstruct218", "SFEfrmSnSpecInstruct828", "SFEfrmSfeWorkInstructions822"};
         try {
-            if(request != null && request.validate()) {
-                response = customDataCaptureService.getOperationTimeLapse(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getOperationTimeLapse(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CreateOperationTimeLapseResponseDTO();
@@ -628,9 +839,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "sn/dataCapture/getCustDataCalcRunTimeForSn", method =  RequestMethod.PUT) 
     public GetCustomDataCalcRunTimeDataForSnResponseDTO getCustomDataCalcRunTimeDataForSn(@RequestBody GetCustomDataCalcRunTimeDataForSnRequestDTO request) {
         GetCustomDataCalcRunTimeDataForSnResponseDTO response = new GetCustomDataCalcRunTimeDataForSnResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = customDataCaptureService.getCustomDataCalcRunTimeDataForSn(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getCustomDataCalcRunTimeDataForSn(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Throwable e) {
             response.setMessage(e.getMessage());
@@ -642,9 +859,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "sn/dataCapture/saveCustDataCalcRunTimeForSn", method = RequestMethod.PUT)
     public SaveCustomDataCalcRunTimeForSnResponseDTO saveCustomDataCalcRunTimeDataForSn(@RequestBody SaveCustomDataCalcRunTimeForSnRequestDTO request) {
         SaveCustomDataCalcRunTimeForSnResponseDTO response = new SaveCustomDataCalcRunTimeForSnResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = customDataCaptureService.saveCustomDataCalcRunTimeDataForSn(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveCustomDataCalcRunTimeDataForSn(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Throwable e){
             response.setMessage(e.getMessage());
@@ -656,9 +879,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "sn/dataCapture/validateAssetNumberOrFamily", method = RequestMethod.PUT)
     public BaseDTO validateAssetNumberOrFamily(@RequestBody CustomElementCreateRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnSpecInstruct218", "SFEfrmSnSpecInstruct828", "SFEfrmGOperation828"};
         try {
-            if(request != null && request.validate()) {
-                response.setMessage(customDataCaptureService.validateInputsForCustomElements(request));
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response.setMessage(customDataCaptureService.validateInputsForCustomElements(request));
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Throwable e){
             response.setMessage(e.getMessage());
@@ -670,9 +899,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "/dataCapture/getAllElementsForABatch", method = RequestMethod.PUT)
     public @ResponseBody GetCustomElementsInBatchResponseDTO getElementsByCustomRecord(@RequestBody GetCustomElementsInBatchRequestDTO request){
         GetCustomElementsInBatchResponseDTO response = new GetCustomElementsInBatchResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeWorkInstructions822", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getCustomElementsInBatch(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getCustomElementsInBatch(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GetCustomElementsInBatchResponseDTO();
@@ -685,9 +920,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "sn/dataCapture/saveDataInBatches", method = RequestMethod.PUT)
     public @ResponseBody CustomElementsSaveInBatchResponseDTO saveCustomElementDataInBatchesForSn(@RequestBody CustomElementsSaveInBatchRequestDTO request) {
         CustomElementsSaveInBatchResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveSnCustomDataInBatches(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveSnCustomDataInBatches(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementsSaveInBatchResponseDTO();
@@ -701,9 +942,15 @@ public class CustomDataCaptureController {
     public @ResponseBody
     CustomElementGetSaveDataForMultipleStepsResponseDTO getSavedCustomElementDataForSn(@RequestBody CustomElementGetSaveDataForMultipleStepsRequestDTO request) {
         CustomElementGetSaveDataForMultipleStepsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getSnCustomElementsDataForMultipleSteps(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getSnCustomElementsDataForMultipleSteps(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CustomElementGetSaveDataForMultipleStepsResponseDTO();
@@ -716,9 +963,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "sr/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody SrCustomDataGetResponseDTO getSavedCustomElementDataForNc(@RequestBody SrCustomDataGetRequestDTO request) {
         SrCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSupplier3"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getSrCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getSrCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SrCustomDataGetResponseDTO();
@@ -731,9 +984,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "sr/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForSr(@RequestBody SrCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSupplier3"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveSrCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveSrCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -747,9 +1006,15 @@ public class CustomDataCaptureController {
     public @ResponseBody
     GetGUiAssetSpecDataResponseDTO getGUiAssetSpecData (@RequestBody GetGUiAssetSpecDataRequestDTO request) {
         GetGUiAssetSpecDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTransHist214", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = customDataCaptureService.getGUiAssetSpecData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getGUiAssetSpecData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GetGUiAssetSpecDataResponseDTO();
@@ -762,9 +1027,15 @@ public class CustomDataCaptureController {
     public @ResponseBody
     DeletePieceDataResponseDTO deletePieceData(@RequestBody DeletePieceDataRequestDTO request) {
         DeletePieceDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.deleteSnPieceData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.deleteSnPieceData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new DeletePieceDataResponseDTO();
@@ -778,9 +1049,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "apq/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody ApqCustomDataGetResponseDTO getSavedCustomElementDataForApq(@RequestBody ApqCustomDataGetRequestDTO request) {
         ApqCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getApqCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getApqCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ApqCustomDataGetResponseDTO();
@@ -793,9 +1070,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "apq/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForApq(@RequestBody ApqCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveApqCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveApqCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -809,9 +1092,15 @@ public class CustomDataCaptureController {
     public @ResponseBody
     RskCustomDataGetResponseDTO getSavedCustomElementDataForRsk(@RequestBody RskCustomDataGetRequestDTO request) {
         RskCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getRskCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getRskCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RskCustomDataGetResponseDTO();
@@ -824,9 +1113,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "rsk/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForRsk(@RequestBody RskCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveRskCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveRskCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -840,9 +1135,15 @@ public class CustomDataCaptureController {
     public @ResponseBody
     FmeCustomDataGetResponseDTO getSavedCustomElementDataForFme(@RequestBody FmeCustomDataGetRequestDTO request) {
         FmeCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeProcess1098"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getFmeCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getFmeCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new FmeCustomDataGetResponseDTO();
@@ -855,9 +1156,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "fme/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForFme(@RequestBody FmeCustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeProcess1098"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveFmeCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveFmeCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -870,9 +1177,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "im/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody ItemMasterCustomDataGetResponseDTO getSavedCustomElementDataForItemMaster(@RequestBody CustomDataGetRequestDTO request) {
         ItemMasterCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getItemMasterCustomElementData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getItemMasterCustomElementData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ItemMasterCustomDataGetResponseDTO();
@@ -886,9 +1199,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "im/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForItemMaster(@RequestBody CustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveImCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveImCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -902,9 +1221,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "generic/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody GenericCustomDataGetResponseDTO getGenericCustomElementsData(@RequestBody GenericCustomDataGetRequestDTO request) {
         GenericCustomDataGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.getGenericCustomElementsData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getGenericCustomElementsData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GenericCustomDataGetResponseDTO();
@@ -917,9 +1242,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "cm/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCmCustomData(@RequestBody CustomDataSaveRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.saveCmCustomData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveCmCustomData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -932,10 +1263,16 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "tc/dataCapture/saveData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForTraceableConfig(@RequestBody CustomElementTraceableConfigReqDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = customDataCaptureService.saveCustomElementDataForTraceableConfig(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.saveCustomElementDataForTraceableConfig(request);
 
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
@@ -948,9 +1285,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "tc/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody TraceableConfigCustomDataResponseDTO getSavedCustomElementDataForTraceableConfig(@RequestBody TraceableConfigCustomDataRequestDTO request) {
         TraceableConfigCustomDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = customDataCaptureService.getSavedCustomElementDataForTraceableConfig(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.getSavedCustomElementDataForTraceableConfig(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new TraceableConfigCustomDataResponseDTO();
@@ -963,9 +1306,15 @@ public class CustomDataCaptureController {
     @RequestMapping(value = "sn/dataCapture/applyCustomChangesToAllBatchInGroupFromShopData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementSaveResponseDTO applyCustomDataChangesFromShopDataToAllBatchesInAGroup(@RequestBody ApplyCustomElementChangesToAllBatchInAGroupRequestDTO request) {
         CustomElementSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = customDataCaptureService.applyCustomDataChangesFromShopDataToAllBatchesInAGroup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = customDataCaptureService.applyCustomDataChangesFromShopDataToAllBatchesInAGroup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new CustomElementSaveResponseDTO();

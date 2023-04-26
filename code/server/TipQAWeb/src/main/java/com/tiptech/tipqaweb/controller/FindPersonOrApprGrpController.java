@@ -24,6 +24,7 @@ public class FindPersonOrApprGrpController {
     @RequestMapping(value = "/findPersonOrApprGrp", method = RequestMethod.PUT)
     public FindPersonOrApprGrpResponseDTO findPersonOrApprGrp(@RequestBody FindPersonOrApprGrpRequestDTO request){
         FindPersonOrApprGrpResponseDTO response = null;
+        //this end-point is not being called from front-end
         try{
             if (request != null && request.validate()) {
                 response = findPersonOrApprGrpService.findPersonOrApprGrp(request);

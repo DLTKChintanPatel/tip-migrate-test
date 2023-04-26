@@ -48,6 +48,8 @@ public class ImMaterialAllocation {
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date shelfLifeExpirationDate;
+    private Long commentMtsn;
+    private Long attachmentGrp;
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
     }
@@ -244,6 +246,22 @@ public class ImMaterialAllocation {
 
     public void setShelfLifeExpirationDate(Date shelfLifeExpirationDate) {
         this.shelfLifeExpirationDate = shelfLifeExpirationDate;
+    }
+
+    public Long getCommentMtsn() {
+        return commentMtsn;
+    }
+
+    public void setCommentMtsn(Long commentMtsn) {
+        this.commentMtsn = commentMtsn;
+    }
+
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 
     @Override
