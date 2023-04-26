@@ -252,7 +252,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow: NcSQMListDTO): void {
+    setSelectedListRow(selectedListRow: any): void {
         this.selectedListRow = selectedListRow;
     }
 

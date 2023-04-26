@@ -9,7 +9,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
 import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { InventoryItemNumberFindFormModule } from "../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
-import { TransactionInAndOutWarningModule } from "../../common/transactionInAndOutWarningAngular/transactionInAndOutWarning.module";
+import { TransactionInAndOutWarningModule } from "../../common/transactionInAndOutWarning/transactionInAndOutWarning.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 

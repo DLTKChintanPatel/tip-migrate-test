@@ -27,7 +27,7 @@ export class IpTypeParamsActivation extends IpTypeParamsCommonController impleme
         super("ipTypeParamsActivation", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
         this.domain = ipTypeParamsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
     }
 

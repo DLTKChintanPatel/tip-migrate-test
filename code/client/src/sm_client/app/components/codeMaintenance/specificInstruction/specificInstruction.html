@@ -153,14 +153,14 @@
     <as-split-area [visible]="showSpecificInstruction">
         <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
             <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
-                <tip-grid-angular #operationStepsGridComponent
+                <tip-grid #operationStepsGridComponent
                     [gridContainer]="operationStepsGridContainer"
                     [gridConfig]="operationStepsGridConfig"
                     [results]="domain.operationStepsGridData"
                     [stateGenericName]="operationStepsGridGenericName"
                     [lang]="vari[0]"
                     >
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
     </as-split-area>

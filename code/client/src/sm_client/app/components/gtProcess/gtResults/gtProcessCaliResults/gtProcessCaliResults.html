@@ -39,7 +39,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <tip-grid-angular #stdToolNum
+                        <tip-grid #stdToolNum
                             [gridContainer]="stdToolNumGridContainer"
                             [gridConfig]="stdToolNumGridConfig"
                             [results]="stdToolNumGridData"
@@ -50,7 +50,7 @@
                                 {templateName: 'assetNumberViewTemplate', template: assetNumberViewTemplate},
                                 {templateName: 'assetNumberEditTemplate', template: assetNumberEditTemplate}
                             ]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </fieldset>
@@ -171,14 +171,14 @@
                     </div>  
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tip-grid-angular #stdToolNumHistory
+                        <tip-grid #stdToolNumHistory
                             [gridContainer]= "historyListGridContainer"
                             [gridConfig]= "stdToolNumHistoryListGridConfig"
                             [results]= "historyList"
                             [stateGenericName]= "historyListGenericName"
                             [lang]= "vari[0]"
                             [gridHelper]="auditListGridHelper">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

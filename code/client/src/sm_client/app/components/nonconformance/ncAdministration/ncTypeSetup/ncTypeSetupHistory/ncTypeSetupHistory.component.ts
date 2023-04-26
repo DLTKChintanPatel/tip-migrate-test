@@ -42,8 +42,8 @@ export class NcTypeSetupHistory extends NcTypeSetupCommonController implements O
         this.commentMtsnFieldName = 'commentsMtsn';
         this.gridScrollingMode = 'virtual';
         this.ncTypeHistoryList = [];
-        this.ncTypeHistoryListGridContainer = this.enums.NC_TYPE_HISTORY_LIST_GRID_CONTAINER;
-        this.ncTypeHistoryListGenericName = this.enums.NC_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
+        this.ncTypeHistoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_HISTORY_LIST_GRID_CONTAINER;
+        this.ncTypeHistoryListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_HISTORY_LIST_GRID_GENERIC_NAME;
         this.gridColumns = this.ncTypeSetupHistoryService.getNcTypeHistoryListGridColumns(this.vari[0]);
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { OutTransactionService } from './outTransaction.service';
@@ -34,7 +34,7 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
     outTransactionService: OutTransactionService;
     domain: ConsumableTransactionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     outTransactionGridContainer: string;
 	outTransactionGridGenericName: string;
@@ -52,14 +52,14 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
     @ViewChild("outCommentsHtmlEditor") outCommentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(outTransactionService: OutTransactionService, dataService: DataService, consumableTransactionDomain: ConsumableTransactionDomain, 
+    constructor(outTransactionService: OutTransactionService, angularDataService: AngularDataService, consumableTransactionDomain: ConsumableTransactionDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService,
         consumableTransactionService: ConsumableTransactionService) {
         super("outTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService);
         
         this.domain = consumableTransactionDomain;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         this.outTransactionService = outTransactionService;
         this.outTransactionGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONSUMABLE_TRANSACTION_OUT_GRID_CONTAINER;
@@ -83,7 +83,7 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
 
     ngAfterViewInit() {
         this.outTransactionGridConfig = this.getListGridConfig();
-        this.outTransactionGridHelper = new GridHelper(this.dataService, this.outTransactionGridContainer, 
+        this.outTransactionGridHelper = new GridHelper(this.angularDataService, this.outTransactionGridContainer, 
             this.outTransactionGridGenericName, this.getGridInstance());
         this.setEditorConfig();    
     }

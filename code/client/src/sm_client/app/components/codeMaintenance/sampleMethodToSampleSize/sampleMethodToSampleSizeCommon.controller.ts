@@ -6,7 +6,7 @@ export class SampleMethodToSampleSizeCommonController extends BaseComponentContr
 
     domain: SampleMethodToSampleSizeDomain;
     constructor(name: string, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, sampleMethodToSampleSizeDomain, tipSharedService)
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, sampleMethodToSampleSizeDomain, tipSharedService)
         this.domain = sampleMethodToSampleSizeDomain;
     }
     onInit(): void {

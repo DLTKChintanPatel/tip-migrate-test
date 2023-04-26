@@ -3,11 +3,6 @@
 <div role="tabpanel" class="tab-pane active" *ngIf="traceableRecord" id="tab_ipInspectResult">
     <div id="IPInspectResult" class="white-bk">
         <div class="col-xs-12 col-md-4" style="padding-top:10px">
-            <!-- <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="traceableView1">
-                <div class="form-group col-xs-12" *ngFor="let element of traceableView1">
-                    <tipqaui element="element" lang="vari[0]"></tipqaui>
-                </div>
-            </div> -->
             <div class="tipitem margin-betn-divs" style="border:0px">
                 <div class="{'form-group  col-xs-12 }" *ngFor="let element of traceableView1">
                     <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
@@ -33,7 +28,8 @@
                             [(value)]="currentInspectorRemarks"
                         ></dx-html-editor>
                     </div>
-                    <tip-attachment-bar 
+                    <tip-attachment-bar
+                        #inspectorRemarksAttach
                         [vari]="vari"
                         [(settings)]="inspectorRemarksAttachSettings"
                         (saveAttachmentGrp)="saveinspectorRemarksAttachments($event)">
@@ -42,11 +38,6 @@
             </div>
         </div>
         <div class="col-xs-12 col-md-4" style="padding-top:10px">
-            <!-- <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="traceableView2">
-                <div class="form-group col-xs-12" *ngFor="let element of traceableView2">
-                    <tipqaui element="element" lang="vari[0]"></tipqaui>
-                </div>
-            </div> -->
             <div class="tipitem margin-betn-divs" style="border:0px">
                 <div class="{'form-group  col-xs-12 }" *ngFor="let element of traceableView2">
                     <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
@@ -122,12 +113,12 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-xs-12">
-                <tip-grid-angular #ipInspectResultGrid
+                <tip-grid #ipInspectResultGrid
                     [gridContainer]= "ipInspectResultGridContainer" 
                     [gridConfig]= "ipInspectResultGridConfig" 
                     [results]= "ipInspectResultGridData"
                     [lang]= "vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
     </div>
@@ -135,22 +126,12 @@
 <!--nonTraceable record view -->
 <div role="tabpanel" class="tab-pane active" *ngIf="!traceableRecord" id="tab_ipInspectResult">
     <div id="IPInspectResult" class="white-bk">
-            <!-- <div class="tipitem margin-betn-divs" style="border:0px; clear: both;" [(ngModel)]="nonTraceableView1">
-                <div class="form-group col-xs-12 col-sm-6 col-md-4" *ngFor="let element of nonTraceableView1">
-                    <tipqaui element="element" lang="vari[0]"></tipqaui>
-                </div>
-            </div> -->
             <div class="tipitem margin-betn-divs" style="border:0px; clear: both;">
                 <div class="{'form-group  col-xs-12 col-sm-6 col-md-4}" *ngFor="let element of nonTraceableView1">
                     <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
                 </div>
             </div>
         <div style="padding-top:10px">               
-            <!-- <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="nonTraceableView2">                    
-                <div class="form-group col-xs-12 col-md-4" *ngFor="let element of nonTraceableView2">
-                    <tipqaui element="element" lang="vari[0]"></tipqaui>
-                </div>
-            </div> -->
             <div class="tipitem margin-betn-divs" style="border:0px; clear: both;">
                 <div class="{'form-group col-xs-12 col-sm-4 col-md-4}" *ngFor="let element of nonTraceableView2">
                     <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
@@ -210,6 +191,9 @@
                 <div class="col-md-12" style="padding-top:10px;">
                     <button type="button" class="btn btn-primary" attr.title="{{vari[0].CREATE_NC}}" (click)="createNCFromIP()" [disabled]="isCreateNcDisable" ><div class="fixed-length" style="width:200px;">{{vari[0].CREATE_NC}}</div></button>
                 </div>
+                <div class="col-md-6" style="padding-top:10px">
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()">{{vari[0].VIEW_SPC_PAST_RESULTS}}</button>
+                </div>
                 <!-- <div class="col-md-12" style="padding-top:10px;">
                     <button type="button" class="btn btn-primary" [disabled]="true" attr.title="{{vari[0].REVERSE}}"><div class="fixed-length" style="width:200px;">{{vari[0].REVERSE}}</div></button>
                 </div>
@@ -218,11 +202,6 @@
                 </div> -->
             </div>
             <div class='col-md-4'>
-                <!-- <div class="tipitem margin-betn-divs" style="border:0px" [(ngModel)]="nonTraceableView3">
-                    <div class="form-group col-xs-12" *ngFor="let element of nonTraceableView3">
-                        <tipqaui element="element" lang="vari[0]"></tipqaui>
-                    </div>
-                </div> -->
                 <div class="tipitem margin-betn-divs" style="border:0px;">
                     <div class="{'form-group  col-xs-12}" *ngFor="let element of nonTraceableView3">
                         <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
@@ -232,12 +211,12 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-xs-12">
-                <tip-grid-angular 
+                <tip-grid 
                     [gridContainer]="ipInspectResultNonTraceGridContainer" 
                     [gridConfig]="ipInspectResultNonTraceGridConfig" 
                     [results]="ipInspectResultNonTraceGridData" 
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
     </div>
@@ -268,7 +247,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular #createNcPromptGrid [gridContainer]="createNcPromptGridContainer" [gridConfig]="createNcPromptGridConfiguration" [results]="openNcList"></tip-grid-angular> 
+                        <tip-grid #createNcPromptGrid [gridContainer]="createNcPromptGridContainer" [gridConfig]="createNcPromptGridConfiguration" [results]="openNcList"></tip-grid> 
                     </div>
                 </div>
             </div>
@@ -291,7 +270,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular #selectCriteriaGridContainer [gridContainer]="selectCriteriaGridContainer" [gridConfig]="selectCriteriaGridConfig" [results]="criteriaSelectGridData"></tip-grid-angular> 
+                        <tip-grid #selectCriteriaGridContainer [gridContainer]="selectCriteriaGridContainer" [gridConfig]="selectCriteriaGridConfig" [results]="criteriaSelectGridData"></tip-grid> 
                     </div>
                 </div>
             </div>
@@ -314,7 +293,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="ncTypeListGridContainer" [gridConfig]="ncTypeListGridConfig" [results]="ncTypeListGridData"></tip-grid-angular>
+                        <tip-grid [gridContainer]="ncTypeListGridContainer" [gridConfig]="ncTypeListGridConfig" [results]="ncTypeListGridData"></tip-grid>
                     </div>
                 </div>
             </div>
@@ -451,11 +430,11 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #traceableHistoryListGrid
+                        <tip-grid #traceableHistoryListGrid
                             [gridContainer]="traceableHistoryListGridContainer"
                             [gridConfig]="traceableHistoryListGridConfig"
                             [results]="traceableHistoryListGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row">
@@ -488,11 +467,11 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular
+                        <tip-grid
                              [gridContainer]="ipAuditListGridContainer" 
                              [gridConfig]="ipAuditListGridConfig" 
                              [results]="ipAuditListGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -552,12 +531,6 @@
             <div class="modal-body">
                 <div class="row">
                 <div class="col-sm-12">
-                    <!-- <div class="tipitem margin-betn-divs" [(ngModel)]="tccTopView">
-                        <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccTopView">
-                            <tipqaui element="element" lang="vari[0]"></tipqaui>
-                        </div>
-                        <div style="clear: both;"></div>
-                    </div> -->
                     <div class="tipitem margin-betn-divs">
                         <div class="{'form-group  col-xs-12 col-sm-6}" *ngFor="let element of tccTopView">
                             <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
@@ -567,12 +540,6 @@
                 </div>
                 <div class="col-sm-12">{{vari[0].NONSER_TRACE_MSG1}}</div>
                 <div class="col-sm-12">
-                    <!-- <div class="tipitem margin-betn-divs" [(ngModel)]="tccMiddleView">
-                        <div class="form-group col-xs-12 col-sm-6" *ngFor="let element of tccMiddleView">
-                            <tipqaui element="element" lang="vari[0]"></tipqaui>
-                        </div>
-                        <div style="clear: both;"></div>
-                    </div> -->
                     <div class="tipitem margin-betn-divs">
                         <div class="{'form-group  col-xs-12 col-sm-6}" *ngFor="let element of tccMiddleView">
                             <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
@@ -581,12 +548,6 @@
                     </div>
                 </div>
                 <div class="col-sm-12">
-                    <!-- <div class="tipitem margin-betn-divs" [(ngModel)]="tccBottomView">
-                        <div class="form-group col-xs-12" *ngFor="let element of tccBottomView">
-                            <tipqaui element="element" lang="vari[0]"></tipqaui>
-                        </div>
-                        <div style="clear: both;"></div>
-                    </div> -->
                     <div class="tipitem margin-betn-divs">
                         <div class="{'form-group  col-xs-12 col-sm-6}" *ngFor="let element of tccBottomView">
                             <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
@@ -687,12 +648,12 @@
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <tip-grid-angular #selectBOMPartRevGrid
+                        <tip-grid #selectBOMPartRevGrid
                             [gridContainer]="selectBOMPartRevContainer"
                             [gridConfig]="bomPartRevGridConfig"
                             [results]="snBOMUpperList"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -853,12 +814,12 @@
             <div class="modal-body">
                 <div class="row" *ngIf="displayIPInspectList">
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="ipInspectGridContainer" [gridConfig]="ipInspectGridConfig" [results]="ipInspectGridData" gridcanedit="false"></tip-grid-angular>
+                        <tip-grid [gridContainer]="ipInspectGridContainer" [gridConfig]="ipInspectGridConfig" [results]="ipInspectGridData" gridcanedit="false"></tip-grid>
                     </div>
                 </div>
                 <div class="row" *ngIf="displayNCList">
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="ncGridContainer" [gridConfig]="ncGridConfig" [results]="ncGridData" gridcanedit="false"></tip-grid-angular>
+                        <tip-grid [gridContainer]="ncGridContainer" [gridConfig]="ncGridConfig" [results]="ncGridData" gridcanedit="false"></tip-grid>
                     </div>
                 </div>
             </div>

@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { PopupCodeSetupDomain } from "./popupCodeSetup.domain";
 import { PopupCodeSetupService } from "./popupCodeSetup.service";
@@ -26,7 +26,7 @@ import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservi
 })
 
 export class PopupCodeSetup extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PopupCodeSetupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -59,14 +59,14 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
 
     constructor(private popupCodeSetupService: PopupCodeSetupService, popupCodeSetupDomain: PopupCodeSetupDomain,
                 tipSharedService: TipSharedService) {
-        super("popupCodeSetup", tipSharedService.dataService, tipSharedService.uiRouter, popupCodeSetupDomain, tipSharedService);
+        super("popupCodeSetup", tipSharedService.angularDataService, tipSharedService.uiRouter, popupCodeSetupDomain, tipSharedService);
         
         this.popupCodeSetupService = popupCodeSetupService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = popupCodeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

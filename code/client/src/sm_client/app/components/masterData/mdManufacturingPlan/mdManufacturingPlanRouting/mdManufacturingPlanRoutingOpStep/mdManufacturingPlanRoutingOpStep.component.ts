@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../../common/dataservice/dataService';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -23,6 +22,7 @@ import { isNullOrEmptyString } from '../../../../../utils/objectUtils';
 import { OperationFindFormComponent } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { WorkCenterFindFormComponent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { DepartmentFindFormComponent } from '../../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 @Component({
 	selector: 'md-manufacturing-plan-routing-op-step',
     templateUrl: './mdManufacturingPlanRoutingOpStep.html'
@@ -46,7 +46,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
     selectedStep: any;
     opStepListGridHelper: GridHelper;
     @ViewChild('opStepListGridComponent') opStepListGridComponent: GridComponent;
-    @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
     @ViewChild(WorkCenterFindFormComponent)  workCenterFindFormComponent : WorkCenterFindFormComponent;
     @ViewChild(DepartmentFindFormComponent)  departmentFindFormComponent : DepartmentFindFormComponent;
     continueWithoutSaving: any;
@@ -58,9 +57,14 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
     gridKey: GRouteOperationSteps;
     additionalCondition: boolean;
     name: string;
+    lookUpParams: any = {};
+    operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
+        this.operationFindFormComponent.componentSetter(element);
+    }
 
-    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
-        super("MdManufacturingPlanRoutingOpStep", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent) {
+        super("MdManufacturingPlanRoutingOpStep", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.mdManufacturingPlanRoutingOpStepService = mdManufacturingPlanRoutingOpStepService;
         this.domain = mdManufacturingPlanDomain;
         this.operationCodes = [];
@@ -147,7 +151,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
     }
 
     ngAfterViewInit(): void {
-        this.opStepListGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.opStepListGenericName, this.opStepListGridComponent.getGridInstance());
+        this.opStepListGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.opStepListGenericName, this.opStepListGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
     }
 
@@ -445,7 +449,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": this.allowUpdatingPlanRouting(),
+            "allowUpdating": true,
         };
         
         let superOnContentReady = gridConfig.onContentReady;
@@ -695,11 +699,13 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
 
-            e.editorOptions.onFocusIn = function(args) {
-                args.element.find("input").select();
-            };
-
             if ( e.parentType == 'dataRow' ) {
+                if (!this.allowUpdatingPlanRouting()) {
+                    e.editorOptions.disabled = true;
+                } else {
+                    e.editorOptions.disabled = false;
+               
+                }
                 let canOpEditSpecInst = self.canEditOpStep(e.row?.data);
                 if ( e.dataField == 'launchExternalType' ) {
                     e.editorElement.classList.add( "uppercase" );
@@ -974,10 +980,10 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
         this.opRecordedEdited = true;
     }
 
-    openOperationFindForm(selectedRowPk) {
+    openOperationFindForm(rowIndex) {
         if (this.allowUpdatingPlanRouting()) {
             let datagrid = this.opStepListGridComponent.getGridInstance();
-            this.gridKey = this.getGridKeyForSelectedRow(selectedRowPk);
+            this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
             if (this.opRecordedEdited) {
                 if (this.selectedStep !== this.gridKey) {
                     return;
@@ -989,19 +995,21 @@ export class MdManufacturingPlanRoutingOpStepComponent extends BaseComponentCont
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
             this.selectedStep = this.gridKey;
             this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
-            datagrid.selectRows(this.selectedStep, false);
+            datagrid.selectRows([this.selectedStep], false);
             this.findFormLoaded.operationFindForm = true;
-            let params = {
+            this.lookUpParams = {
                 "appliesTo": [
                     'APPLIES_TO_MFG'
                 ],
                 "planNumber": null,
-                "launchExternalTypeList": [""]
+                "launchExternalTypeList": []
             };
             if (this.domain.alwEditRouteInspStepOnly) {
-                params.launchExternalTypeList = this.domain.allowedOpMethods;
+                this.lookUpParams.launchExternalTypeList = this.domain.allowedOpMethods;
             }
-            this.operationFindFormComponent.showFindForm(false);
+            this.operationFindFormComponent.loadComponent().then(element => {
+                element.showFindForm();
+            });
             //openOperationFindForm(this, params, false);
         }
     }

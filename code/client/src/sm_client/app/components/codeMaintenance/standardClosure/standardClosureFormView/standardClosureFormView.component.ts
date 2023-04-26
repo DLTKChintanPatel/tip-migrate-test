@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { StandardClosureFormViewService } from './standardClosureFormView.service';
 import { StandardClosureDomain } from '../standardClosure.domain';
@@ -22,7 +22,7 @@ import { GStandardClosure } from 'src/sm_client/app/common/dataservice/domain/gS
     templateUrl: './standardClosureFormView.html'
 })
 export class StandardClosureFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: StandardClosureDomain;
     uiRouter: UIRouter;
     record: GStandardClosure;
@@ -40,13 +40,13 @@ export class StandardClosureFormView extends BaseComponentController implements 
     commentChanged: boolean;
     memoTextEdited: boolean;
 
-    constructor(private standardClosureFormViewService: StandardClosureFormViewService, dataService: DataService,
+    constructor(private standardClosureFormViewService: StandardClosureFormViewService, angularDataService: AngularDataService,
         standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("standardClosureFormView", dataService, uiRouter, standardClosureDomain, tipSharedService)
+        super("standardClosureFormView", angularDataService, uiRouter, standardClosureDomain, tipSharedService)
 
         this.domain = standardClosureDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = this.domain.getNewRecord(this.userData);
         
         this.memoText = "";
@@ -130,7 +130,8 @@ export class StandardClosureFormView extends BaseComponentController implements 
             canShowProprietary:  true,
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false
+            viewingDoc:          false,
+            useDmTemplate:       true
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.toolbarAttachSettings);

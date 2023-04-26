@@ -7,7 +7,7 @@ import {ProjectToProgramRelationService} from './projectToProgramRelation.servic
 import {ProjectToProgramRelationDomain} from './projectToProgramRelation.domain';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../../baseComponent.controller";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {GenericCodeMaintenanceHeaderButtonRowComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { ProjectToProgramRelationCommonController } from './projectToProgramRelationCommon.controller';
@@ -19,24 +19,24 @@ import { ProjectToProgramRelationCommonController } from './projectToProgramRela
   })
 export class ProjectToProgramRelation extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy{
     projectToProgramRelationService: ProjectToProgramRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProjectToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(projectToProgramRelationService: ProjectToProgramRelationService, dataService: DataService,
+    constructor(projectToProgramRelationService: ProjectToProgramRelationService, angularDataService: AngularDataService,
         projectToProgramRelationDomain: ProjectToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectToProgramRelation", projectToProgramRelationService, dataService, messageDialogBoxService, uiRouter, projectToProgramRelationDomain, tipSharedService);
+        super("projectToProgramRelation", projectToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, projectToProgramRelationDomain, tipSharedService);
 
         this.domain = projectToProgramRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.projectToProgramRelationService = projectToProgramRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

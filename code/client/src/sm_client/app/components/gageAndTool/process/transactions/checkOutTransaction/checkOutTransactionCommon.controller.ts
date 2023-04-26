@@ -4,7 +4,7 @@ import lodash from "lodash";
 import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import { MessageDialogBoxAngularService } from "src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -18,7 +18,7 @@ import { CheckOutTransactionService } from "./checkOutTransaction.service";
 })
 export class CheckOutTransactionCommonController extends BaseComponentController {
     currentSelectedRecord: GtTransUseInfoObj;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     toolNumbers: string[];
     treeNodesByToolNum: Map<string, GtTransUseInfoObj>;
     childList: Map<string, GtTransUseInfoObj[]>;
@@ -29,8 +29,8 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     partNumberList: any[];
 
     constructor(public name: string, public checkOutTransactionService: CheckOutTransactionService, public domain: CheckOutTransactionDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     onInit() {
@@ -175,6 +175,9 @@ export class CheckOutTransactionCommonController extends BaseComponentController
             if(this.domain.checkOutCanceled) {
                 this.domain.checkOutCanceled = false;
                 this.removeTransactionFromCheckOut();
+            }
+            if (this.domain.originalTreeListData && this.domain.originalTreeListData.length > 0 && !this.currentSelectedKey) {
+                this.navigateGrid(0);
             }
         };
         treeListConfig.onSelectionChanged = (event) => {

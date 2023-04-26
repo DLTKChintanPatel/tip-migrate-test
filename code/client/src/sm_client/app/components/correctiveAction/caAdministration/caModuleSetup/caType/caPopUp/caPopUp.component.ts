@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
@@ -26,7 +26,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     caTypeCaPopUpService: CaTypeCaPopUpService;
     caTypeService: CaTypeService;
     domain: CaTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     caSupplierRecoveryContainer: string;
     ca6mPopUpGridContainer: string;
 	caSupplierRecoveryGenericName: string;
@@ -47,7 +47,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
         super("caPopUp", caTypeService, caTypeDomain, uiRouter, tipSharedService);
         this.caTypeCaPopUpService = caTypeCaPopUpService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;
         this.initAttachmentBars();
         this.identPopUps = [
@@ -100,7 +100,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     ngOnInit(): void {
         super.onInit();
         this.ca6mPopUpGridContainer = 'ca6mPopUpGridContainer';
-        this.caSupplierRecoveryContainer = this.enums.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER;
+        this.caSupplierRecoveryContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER;
         this.caSupplierRecoveryGridConfig = this.getCaSupplierRecoveryPopUpGridConfig();
         this.ca6mPopUpGridConfig = this.getCa6mPopUpGridConfig();
     }

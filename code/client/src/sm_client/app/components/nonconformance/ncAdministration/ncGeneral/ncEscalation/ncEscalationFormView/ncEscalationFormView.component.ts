@@ -6,7 +6,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
@@ -19,7 +19,7 @@ import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/
     templateUrl: './ncEscalationFormView.html'
 })
 export class NcEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: NcEscalationDomain;
     uiRouter: UIRouter;
     record: Nonconform;
@@ -29,13 +29,13 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
-    constructor(private ncEscalationFormViewService: NcEscalationFormViewService, dataService: DataService,
+    constructor(private ncEscalationFormViewService: NcEscalationFormViewService, angularDataService: AngularDataService,
         ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncEscalationFormView", dataService, uiRouter, ncEscalationDomain, tipSharedService)
+        super("ncEscalationFormView", angularDataService, uiRouter, ncEscalationDomain, tipSharedService)
 
         this.domain = ncEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = {};
     }
 

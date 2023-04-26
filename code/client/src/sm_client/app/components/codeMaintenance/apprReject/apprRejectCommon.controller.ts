@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { ApprRejectDomain } from './apprReject.domain'
@@ -9,8 +9,8 @@ export class ApprRejectCommonController extends BaseComponentController {
 
     domain: ApprRejectDomain;
 
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, apprRejectDomain: ApprRejectDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, apprRejectDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, apprRejectDomain: ApprRejectDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, apprRejectDomain, tipSharedService);
         this.domain = apprRejectDomain;
     }
 

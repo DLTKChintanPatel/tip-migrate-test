@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { TaskCodeDomain } from './taskCode.domain'
@@ -9,8 +9,8 @@ export class TaskCodeCommonController extends BaseComponentController {
 
     domain: TaskCodeDomain;
 
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, taskCodeDomain: TaskCodeDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, taskCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, taskCodeDomain: TaskCodeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, taskCodeDomain, tipSharedService);
         this.domain = taskCodeDomain;
     }
 

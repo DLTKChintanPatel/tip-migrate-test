@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import DataService from "../../common/dataservice/dataService";
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
 import { CmCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
@@ -14,6 +13,7 @@ import { GenericCustomDataGetRequestDTO } from "../../common/dataservice/dto/gen
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
+import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 
@@ -21,7 +21,7 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
     providedIn: "root"
 })
 export class ChangeManagementService {
-    constructor ( private dataService: DataService, private angularDataService: AngularDataService ) {
+    constructor ( private angularDataService: AngularDataService ) {
         
     }
 
@@ -121,6 +121,14 @@ export class ChangeManagementService {
 
     validateDocumentReassignmentUser(request: PortalRequestDTO) {
         return this.angularDataService.validateDocumentReassignmentUser(request);
+    }
+s
+    recordLockStatus(request: RecordLockingRequestDTO) {
+        return this.angularDataService.recordLockStatus(request).pipe(map(result => result.body));
+    }
+    
+    updateRecordLockWithNewSession(request: RecordLockingRequestDTO) {
+        return this.angularDataService.updateRecordLockWithNewSession(request).pipe(map(result => result.body));
     }
 }
 

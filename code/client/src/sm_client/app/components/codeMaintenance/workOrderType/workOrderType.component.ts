@@ -4,7 +4,7 @@ import $log from 'hlog';
 import {WorkOrderTypeCommonController} from "./workOrderTypeCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/angular";
 import {WorkOrderTypeService} from "./workOrderType.service";
@@ -18,20 +18,20 @@ import {WorkOrderTypeUpdateRequestDTO} from "../../../common/dataservice/dto/wor
 
 export class WorkOrderType extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
     workOrderTypeService: WorkOrderTypeService
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(workOrderTypeService: WorkOrderTypeService, dataService: DataService, uiRouter : UIRouter,
+    constructor(workOrderTypeService: WorkOrderTypeService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('workOrderType', dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
+        super('workOrderType', angularDataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
         this.workOrderTypeService = workOrderTypeService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = workOrderTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
 
     }
 

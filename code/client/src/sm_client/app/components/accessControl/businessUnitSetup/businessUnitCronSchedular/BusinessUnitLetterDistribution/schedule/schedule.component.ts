@@ -70,7 +70,7 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
 
     onConstructor(): void {
 
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.interfaceServer = [];
         this.scheduledTypes = [ "", "Minutes", "Hours", "Daily", "Weekly", "Monthly" ];
         this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];

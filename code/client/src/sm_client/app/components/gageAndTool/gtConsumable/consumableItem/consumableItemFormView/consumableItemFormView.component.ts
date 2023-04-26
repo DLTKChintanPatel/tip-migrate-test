@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ConsumableItemFormViewService } from './consumableItemFormView.service';
 import { ConsumableItemDomain } from '../consumableItem.domain';
@@ -26,7 +26,7 @@ import { GtConsumablesSaveUpdateRequestDTO } from '../../../../../common/dataser
 })
 export class ConsumableItemFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableItemFormViewService: ConsumableItemFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ConsumableItemDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -46,14 +46,14 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     assetCategoryList: any[];
     categoryList: any[];
     consumableAttachmentSettings?: TipAttachmentSettings;
-    constructor(consumableItemFormViewService: ConsumableItemFormViewService, dataService: DataService,
+    constructor(consumableItemFormViewService: ConsumableItemFormViewService, angularDataService: AngularDataService,
         consumableItemDomain: ConsumableItemDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("consumableItemFormView", dataService, uiRouter, consumableItemDomain, tipSharedService);
+        super("consumableItemFormView", angularDataService, uiRouter, consumableItemDomain, tipSharedService);
 
         this.consumableItemFormViewService = consumableItemFormViewService;
         this.domain = consumableItemDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 

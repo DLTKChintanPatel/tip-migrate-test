@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { RiMaintainLocByInspectionListService } from './riMaintainLocByInspectionList.service';
 import {RiMaintainLocByInspectionDomain, RiMaintainLocByInspectionDomainEventTypes} from '../riMaintainLocByInspection.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { RiMaintainLocByInspDTO } from 'src/sm_client/app/common/dataservice/dto
 export class RiMaintainLocByInspectionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riMaintainLocByInspectionListService: RiMaintainLocByInspectionListService;
     domain: RiMaintainLocByInspectionDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RiMaintainLocByInspDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(riMaintainLocByInspectionListService: RiMaintainLocByInspectionListService, dataService: DataService,
+    constructor(riMaintainLocByInspectionListService: RiMaintainLocByInspectionListService, angularDataService: AngularDataService,
         riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riMaintainLocByInspectionList", dataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
+        super("riMaintainLocByInspectionList", angularDataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
 
         this.riMaintainLocByInspectionListService = riMaintainLocByInspectionListService;
 
@@ -38,9 +38,9 @@ export class RiMaintainLocByInspectionList extends BaseComponentController imple
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTAIN_LOC_BY_INSPECTION_GRID_GENERIC_NAME;
 
         this.domain = riMaintainLocByInspectionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +48,7 @@ export class RiMaintainLocByInspectionList extends BaseComponentController imple
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiMaintainLocByInspDTO, RiMaintainLocByInspectionDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiMaintainLocByInspDTO, RiMaintainLocByInspectionDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.riMaintainLocByInspectionListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

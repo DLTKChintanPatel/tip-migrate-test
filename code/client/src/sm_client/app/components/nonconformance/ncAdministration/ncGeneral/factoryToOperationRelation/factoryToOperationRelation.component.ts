@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {FactoryToOperationRelationService} from './factoryToOperationRelation.service';
@@ -18,24 +18,24 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../common/en
   })
 export class FactoryToOperationRelation extends BaseComponentController implements OnInit, OnDestroy{
     factoryToOperationRelationService: FactoryToOperationRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FactoryToOperationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(factoryToOperationRelationService: FactoryToOperationRelationService, dataService: DataService,
+    constructor(factoryToOperationRelationService: FactoryToOperationRelationService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelation", dataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
+        super("factoryToOperationRelation", angularDataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
 
         this.domain = factoryToOperationRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.factoryToOperationRelationService = factoryToOperationRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

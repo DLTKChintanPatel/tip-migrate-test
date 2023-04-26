@@ -9,7 +9,7 @@ import {ProjectToPlanApprovalRelationDomain} from '../projectToPlanApprovalRelat
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../../baseComponent.controller";
 import {GenericCodeMaintenanceQueryComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {CODE_MAINTENANCE_TABS} from "../../../../common/enums-angular";
 import { GetContractRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getContractRequestDTO.model';
 import lodash from 'lodash';
@@ -24,7 +24,6 @@ import { ContractFindFormComponent } from 'src/sm_client/app/components/common/f
   })
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService;
-    dataService: DataService;
     vari: any[];
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -36,16 +35,16 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
     @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent;
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
-    constructor(projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService, dataService: DataService,
+    constructor(projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelationQuery", dataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
+        super("projectToPlanApprovalRelationQuery", angularDataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.projectToPlanApprovalRelationQueryService = projectToPlanApprovalRelationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = projectToPlanApprovalRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -98,7 +97,7 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
         this.projectToPlanApprovalRelationQueryService.getContractProjectList(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message));
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = lodash.get(data, 'contractList', []);
                     this.domain.currentRecordIndex = 0;

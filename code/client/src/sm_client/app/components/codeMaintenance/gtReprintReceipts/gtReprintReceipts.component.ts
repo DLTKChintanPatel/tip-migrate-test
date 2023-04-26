@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {GtReprintReceiptsService} from './gtReprintReceipts.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -42,9 +42,9 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
         }
     }
     
-    constructor(private gtReprintReceiptsService: GtReprintReceiptsService, dataService: DataService,
+    constructor(private gtReprintReceiptsService: GtReprintReceiptsService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtReprintReceipts", dataService, uiRouter, null, tipSharedService);
+        super("gtReprintReceipts", angularDataService, uiRouter, null, tipSharedService);
     }
 
     ngOnInit(): void {

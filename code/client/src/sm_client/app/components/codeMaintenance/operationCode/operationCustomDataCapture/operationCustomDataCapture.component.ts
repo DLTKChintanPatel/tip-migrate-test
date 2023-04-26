@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -25,7 +25,6 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { Subject } from 'rxjs';
 import { CreateOperationTimeLapseResponseDTO } from '../../../../common/dataservice/dto/createOperationTimeLapseResponseDTO.model';
 import { OperationTimeLapseData } from '../../../../common/dataservice/domain/operationTimeLapseData.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import { GOperation } from '../../../../common/dataservice/domain/gOperation.model';
 import { CustomElementDTO } from '../../../../common/dataservice/dto/customElementDTO.model';
@@ -123,8 +122,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
    // @ViewChild('testGrid') customDataCalcDataGrid: GridComponent;
 
 
-    constructor(operationCustomDataCaptureService : OperationCustomDataCaptureService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService : AngularDataService ) {
-        super("operationCustomDataCapture", dataService, uiRouter, operationcodedomain,  tipSharedService);
+    constructor(operationCustomDataCaptureService : OperationCustomDataCaptureService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("operationCustomDataCapture", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
     
         super.activate();
         this.operationCustomDataCaptureService = operationCustomDataCaptureService;
@@ -207,8 +206,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.pieceLevelDataCaptureGridContainer, this.pieceLevelElementsConfigGenericName, this.pieceLevelDataCaptureGrid.getGridInstance());
-       // this.customDataCalcGridHelper = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcDataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.pieceLevelDataCaptureGridContainer, this.pieceLevelElementsConfigGenericName, this.pieceLevelDataCaptureGrid.getGridInstance());
+       // this.customDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcDataGrid.getGridInstance());
         this.loadPieceLevelDataCaptureGrid();
         if (this.domain.currentSelectedOperationRecord.goperationPk) {
 
@@ -914,7 +913,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     //     } else if (this.segmentRecord.assetInputType === "assetFamily") {
     //         params.assetFamily = this.segmentRecord.assetFamily;
     //     }
-    //     this.dataService.createOrUpdateCustomElement(params).then(data => {
+    //     this.angularDataService.createOrUpdateCustomElement(params).then(data => {
     //         let message = data.data.message;
     //         if (message) {
     //             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -1239,7 +1238,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     saveConfiguration () {
         let operationCode = this.operationRecord.operationCode;
         let revision = this.operationRecord.revision;
-        let customDataCaptureView = uiLayoutUtils.getViewWithoutDataSources( this.customDataCaptureView );
+        let customDataCaptureView = uiLayoutUtils.getViewWithoutDataSources(this.customDataCaptureView, true);
 
         let uiLayout = { "customDataCaptureView": customDataCaptureView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.

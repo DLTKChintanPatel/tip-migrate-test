@@ -4,7 +4,7 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -19,7 +19,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 })
 export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: CorrectiveActionCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -28,11 +28,11 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
     newRecord: GCaCode;
     readOnly: boolean;
 
-    constructor(correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService, dataService: DataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
+    constructor(correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('correctiveActionCodeFormView', dataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
+        super('correctiveActionCodeFormView', angularDataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
         this.correctiveActionCodeFormViewService = correctiveActionCodeFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = correctiveActionCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

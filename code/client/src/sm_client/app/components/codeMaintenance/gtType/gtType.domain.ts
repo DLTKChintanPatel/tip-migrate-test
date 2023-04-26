@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
+import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from 'lodash';

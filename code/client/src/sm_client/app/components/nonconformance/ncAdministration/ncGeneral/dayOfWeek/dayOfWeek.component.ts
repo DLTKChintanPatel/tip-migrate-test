@@ -6,7 +6,7 @@ import { UIRouter } from '@uirouter/core';
 
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import { DayOfWeekService } from './dayOfWeek.service';
@@ -21,7 +21,7 @@ import { GAgeHours } from '../../../../../common/dataservice/domain/gAgeHours.mo
 
 export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDestroy{
     dayOfWeekService: DayOfWeekService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DayOfWeekDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -49,17 +49,17 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
     copyListOfDays: any;
     listOfDays: any;
     availableDays: any;
-    constructor(dayOfWeekService: DayOfWeekService, dataService: DataService,
+    constructor(dayOfWeekService: DayOfWeekService, angularDataService: AngularDataService,
         dayOfWeekDomain: DayOfWeekDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('dayOfWeek', dataService, uiRouter, dayOfWeekDomain, tipSharedService);
+            super('dayOfWeek', angularDataService, uiRouter, dayOfWeekDomain, tipSharedService);
 
             this.dayOfWeekService = dayOfWeekService;
-            this.dataService = dataService;
+            this.angularDataService = angularDataService;
             this.domain = dayOfWeekDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.uiRouter = uiRouter;
-            this.vari = this.dataService.languageObject;
+            this.vari = this.angularDataService.languageObject;
 
             this.validateUnAuthorizedAccess("MDfrmDayOfWeek953", "NOT_AUTHORIZED");
             this.screenIsViewOnly = this.userData.menuAccessMap.MDfrmDayOfWeek953.accessType == 'E' ? false : true;

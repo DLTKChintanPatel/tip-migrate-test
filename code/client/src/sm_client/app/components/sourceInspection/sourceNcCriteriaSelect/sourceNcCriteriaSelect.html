@@ -8,7 +8,7 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-                <tip-grid-angular #sourceNcGrid 
+                <tip-grid #sourceNcGrid 
                 [gridContainer]="sourceNcGridContainer" 
                 [gridConfig]="gridConfiguration" 
                 [results]="failedCriteria" 
@@ -16,7 +16,7 @@
                 [stateGenericName]= "sourceNCGenericName"
                 [lang]= "vari[0]"
               >
-                </tip-grid-angular>
+                </tip-grid>
             <!-- <div id="gridContainer" dx-data-grid="gridConfiguration"></div> -->
         </div>
     </div>
@@ -40,9 +40,9 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <tip-grid-angular #ncTypeList [gridContainer]="ncTypeListGridContainer" 
+                                    <tip-grid #ncTypeList [gridContainer]="ncTypeListGridContainer" 
                                     [gridConfig]="ncTypeListGridConfig"
-                                     [results]="ncTypeListGridData"></tip-grid-angular>
+                                     [results]="ncTypeListGridData"></tip-grid>
                                 </div>
                             </div>
                         </div>

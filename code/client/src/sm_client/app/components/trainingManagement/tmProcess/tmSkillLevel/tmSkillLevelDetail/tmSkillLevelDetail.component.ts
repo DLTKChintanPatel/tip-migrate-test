@@ -7,7 +7,6 @@ import { TmSkillLevelDomain } from '../tmSkillLevel.domain';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -20,6 +19,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'tm-skill-level-detail',
@@ -27,7 +27,7 @@ import lodash from 'lodash';
 })
 export class TmSkillLevelDetail extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelDetailService: TmSkillLevelDetailService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -46,12 +46,15 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
 
         this.tmSkillLevelDetailService = tmSkillLevelDetailService;
         this.domain = tmSkillLevelDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
         super.onInit();
+        if(!this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord = {};
+        }
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadData();
         });

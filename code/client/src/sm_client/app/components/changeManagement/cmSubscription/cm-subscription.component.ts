@@ -2,7 +2,7 @@ import { Component, Input, ViewChild } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CmPwadmin } from "src/sm_client/app/common/dataservice/domain/cmPwadmin.model";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
-import Enums from "../../common/enums";
+import  { Enums } from "../../common/enums-angular";;
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 import { ExtendedCmRecord } from "../changeManagement.domain";

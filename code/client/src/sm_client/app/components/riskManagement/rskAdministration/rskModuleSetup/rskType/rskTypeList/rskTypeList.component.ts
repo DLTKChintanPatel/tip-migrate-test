@@ -58,7 +58,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
     }
 
     ngAfterViewInit(): void {
-        this.rskTypeListGridHelper = new GridHelper(this.dataService, this.rskTypeListGridContainer, this.rskTypeListGenericName, this.dataGrid.getGridInstance());
+        this.rskTypeListGridHelper = new GridHelper(this.angularDataService, this.rskTypeListGridContainer, this.rskTypeListGenericName, this.dataGrid.getGridInstance());
         this.rskTypeListGridDataSource = new TipGridDataSource(
             this.domain.getRskTypeGridData.bind(this.domain),
             this.domain.getRskTypeGridResults.bind(this.domain),

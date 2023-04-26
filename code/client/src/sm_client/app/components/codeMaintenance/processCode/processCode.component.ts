@@ -5,7 +5,7 @@ import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ProcessCodeCommonController } from './processCodeCommon.controller';
 import { ProcessCodeService } from './processCode.service';
@@ -19,22 +19,22 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 export class ProcessCode extends ProcessCodeCommonController implements OnInit, OnDestroy {
     processCodeService: ProcessCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(processCodeService: ProcessCodeService, dataService: DataService,
+    constructor(processCodeService: ProcessCodeService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('processCode', dataService, uiRouter, processCodeDomain, tipSharedService);
+            super('processCode', angularDataService, uiRouter, processCodeDomain, tipSharedService);
 
             this.processCodeService = processCodeService;
-            this.dataService = dataService;
+            this.angularDataService = angularDataService;
             this.domain = processCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.uiRouter = uiRouter;
-            this.vari = this.dataService.languageObject;
+            this.vari = this.angularDataService.languageObject;
 
             this.validateUnAuthorizedAccess("MDfrmProcess953", "NOT_AUTHORIZED");
             this.domain.viewOnly = this.userData.menuAccessMap.MDfrmProcess953.accessType == 'E' ? false : true;

@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { GageRRAppraiserService } from "./gageRRAppraiser.service";
 import { GageRRCommonController } from "../../gageRRCommon.controller";
@@ -23,7 +23,7 @@ import { StateTransitionInfo } from "src/sm_client/app/components/baseComponent.
 
 export class GageRRAppraiser extends GageRRCommonController implements OnInit, OnDestroy{
     gageRRAppraiserService: GageRRAppraiserService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: GageRRDomain;
     dialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -40,15 +40,15 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
         this.partNumberFindForm.componentSetter(e);
     }
 
-    constructor(gageRRAppraiserService: GageRRAppraiserService, dataService: DataService, gageRRDomain: GageRRDomain,
+    constructor(gageRRAppraiserService: GageRRAppraiserService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("gageRRAppraiser", dataService, uiRouter, gageRRDomain, tipSharedService);
+        super("gageRRAppraiser", angularDataService, uiRouter, gageRRDomain, tipSharedService);
         this.gageRRAppraiserService = gageRRAppraiserService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = gageRRDomain;
         this.dialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, (event) => {
             this.loadDetails();

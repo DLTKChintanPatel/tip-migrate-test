@@ -6,7 +6,6 @@ import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output,
 import { map } from 'rxjs/operators'; 
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -15,7 +14,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
 import { makeModalResizableAndDraggable, showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import Enums from '../enums';
+import { Enums } from '../enums-angular';
 import { ReassigneeFindFormComponent, ReassignParams } from '../findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGroup.model';
 
@@ -27,7 +26,6 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Output() onCancelClicked = new EventEmitter<any[]>();
     name: string;
-    dataService: DataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     documentsListContainer: string;
@@ -72,11 +70,11 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         this.thisScope = this;
         this.fromModuleScreen = 'MASS_CA_NC_COMM';
         this.name = 'massReassCommForNcCa';
-        this.dataService = this.tipSharedService.dataService;
+        this.angularDataService = this.tipSharedService.angularDataService;
         this.angularDataService = this.tipSharedService.angularDataService;
         this.documentsListContainer = 'documentsListContainer';
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.documentsListData = [];
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.enums = new Enums();

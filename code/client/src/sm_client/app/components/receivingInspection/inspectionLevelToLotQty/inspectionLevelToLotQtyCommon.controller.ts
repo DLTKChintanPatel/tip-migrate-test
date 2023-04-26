@@ -1,4 +1,4 @@
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -8,8 +8,8 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 
 export class InspectionLevelToLotQtyCommonController extends BaseComponentController {
     domain: InspectionLevelToLotQtyDomain;
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
         this.domain = inspectionLevelToLotQtyDomain;
     }
 

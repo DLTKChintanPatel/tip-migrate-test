@@ -7,13 +7,10 @@ import {UIRouter} from '@uirouter/angular';
 import angular from 'angular';
 import lodash from 'lodash';
 import moment from 'moment';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NCDailyActivityLogRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nCDailyActivityLogRequestDTO.model';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { openContractFindForm } from 'src/sm_client/app/components/common/contractFindForm/contractFindForm.controller';
-import { downloadFileFromServer } from 'src/sm_client/app/components/common/downloadFile/downloadFile.controller';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { openFactoryFindForm } from 'src/sm_client/app/components/common/factoryFindForm/factoryFindForm.controller';
 import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -21,11 +18,6 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { openLocationFindForm } from 'src/sm_client/app/components/common/locationFindForm/locationFindForm.controller';
-import { openLoginIdFindForm } from 'src/sm_client/app/components/common/loginIdFindForm/loginIdFindForm.controller';
-import { openPartNumberFindForm } from 'src/sm_client/app/components/common/partNumberFindForm/partNumberFindForm.controller';
-import { openProgramFindForm } from 'src/sm_client/app/components/common/programFindForm/programFindForm.controller';
-import { openProjectFindForm } from 'src/sm_client/app/components/common/projectFindForm/projectFindForm.controller';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -41,7 +33,7 @@ import { NcDailyActivityLogService } from './ncDailyActivityLog.service';
   })
 export class NcDailyActivityLog extends NcReportsCommonController implements OnInit, OnDestroy{
     ncDailyActivityLogService: NcDailyActivityLogService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -84,24 +76,24 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     partNumberMRUValues: string[];
     ncTypes: string[];
 
-    constructor(ncDailyActivityLogService: NcDailyActivityLogService, dataService: DataService,
+    constructor(ncDailyActivityLogService: NcDailyActivityLogService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncDailyActivityLog", ncDailyActivityLogService, dataService,  messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        super("ncDailyActivityLog", ncDailyActivityLogService, angularDataService,  messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.ncDailyActivityLogService = ncDailyActivityLogService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.record = {};
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.activate();
         this.resetFields();
     }
@@ -138,7 +130,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
 
     prepParamsForReport () {
         if (this.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.record.partNumber);
         }
         let params : NCDailyActivityLogRequestDTO = {};
         //params.casn = this.casn;

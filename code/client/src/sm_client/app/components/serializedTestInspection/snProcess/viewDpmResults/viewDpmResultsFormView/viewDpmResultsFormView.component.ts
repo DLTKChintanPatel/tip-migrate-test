@@ -6,7 +6,7 @@ import { UIRouter } from '@uirouter/angular';
 import { ViewDpmResultsFormViewService } from './viewDpmResultsFormView.service';
 import { ViewDpmResultsDomain } from '../viewDpmResults.domain';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -19,7 +19,7 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 })
 export class ViewDpmResultsFormView extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsFormViewService: ViewDpmResultsFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ViewDpmResultsDomain;
     uiRouter: UIRouter;
     record: any;
@@ -30,11 +30,11 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
 
     constructor(viewDpmResultsFormViewService: ViewDpmResultsFormViewService,
             viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService) {
-        super("viewDpmResultsFormView", tipSharedService.dataService, tipSharedService.uiRouter, viewDpmResultsDomain, tipSharedService);
+        super("viewDpmResultsFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, viewDpmResultsDomain, tipSharedService);
 
         this.viewDpmResultsFormViewService = viewDpmResultsFormViewService;
         this.domain = viewDpmResultsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.record = {};
     }
 
@@ -57,7 +57,7 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
         });
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
@@ -95,7 +95,7 @@ export class ViewDpmResultsFormView extends BaseComponentController implements O
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

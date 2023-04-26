@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {RskProcessReportTypeService} from './rskProcessReportType.service';
 import {RskProcessReportTypeDomain} from './rskProcessReportType.domain';
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import $log from "hlog";
 import {RskProcessReportTypeCommonController} from "./rskProcessReportTypeCommon.controller";
@@ -19,7 +19,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
   })
 export class RskProcessReportType extends RskProcessReportTypeCommonController implements OnInit, OnDestroy{
     rskProcessReportTypeService: RskProcessReportTypeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RskProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,17 +27,17 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
 
     booleanFields: string[]
 
-    constructor(rskProcessReportTypeService: RskProcessReportTypeService, dataService: DataService,
+    constructor(rskProcessReportTypeService: RskProcessReportTypeService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskProcessReportType", dataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("rskProcessReportType", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.domain = rskProcessReportTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.rskProcessReportTypeService = rskProcessReportTypeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

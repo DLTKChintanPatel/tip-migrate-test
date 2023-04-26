@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { FindingCodeFormViewService } from './findingCodeFormView.service';
 import { FindingCodeDomain } from '../findingCode.domain';
@@ -17,7 +17,7 @@ import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
   })
 export class FindingCodeFormView extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeFormViewService: FindingCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: FindingCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -27,12 +27,12 @@ export class FindingCodeFormView extends FindingCodeCommonController implements 
     segmentRecord: any;
     viewOnly: boolean;
     dataChanged: boolean;
-    constructor(findingCodeFormViewService: FindingCodeFormViewService, dataService: DataService,
+    constructor(findingCodeFormViewService: FindingCodeFormViewService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("findingCodeFormView",findingCodeFormViewService, dataService, messageDialogBoxService,uiRouter, findingCodeDomain, tipSharedService);
+        super("findingCodeFormView",findingCodeFormViewService, angularDataService, messageDialogBoxService,uiRouter, findingCodeDomain, tipSharedService);
 
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = findingCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.findingCodeFormViewService = findingCodeFormViewService;

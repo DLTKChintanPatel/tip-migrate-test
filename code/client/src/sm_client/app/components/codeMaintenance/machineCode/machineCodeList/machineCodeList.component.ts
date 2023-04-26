@@ -7,7 +7,7 @@ import { UIRouter } from '@uirouter/angular';
 import { MachineCodeListService } from './machineCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MachineCodeDomain } from '../machineCode.domain';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -22,7 +22,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 export class MachineCodeList extends MachineCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     machineCodeListService: MachineCodeListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -36,17 +36,17 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
     @ViewChild(GridComponent) dataGrid: GridComponent;
     machineCodeGridHelper: GridHelper;
     machineCodeGridDataSource: TipGridDataSource<any>;
-    constructor(machineCodeListService: MachineCodeListService, dataService: DataService,
+    constructor(machineCodeListService: MachineCodeListService, angularDataService: AngularDataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-            super('machineCodeList', dataService, uiRouter, machineCodeDomain, tipSharedService)
+            super('machineCodeList', angularDataService, uiRouter, machineCodeDomain, tipSharedService)
 
             this.machineCodeListService = machineCodeListService;
-            this.dataService = dataService;
+            this.angularDataService = angularDataService;
             this.domain = machineCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.uiRouter = uiRouter;
-            this.vari = this.dataService.languageObject;
+            this.vari = this.angularDataService.languageObject;
 
             this.machineCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MACHINE_CODE_GRID_CONTAINER;
             this.machineCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MACHINE_CODE_GRID_GENERIC_NAME;
@@ -65,7 +65,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.machineCodeGridHelper = new GridHelper(this.dataService, this.machineCodeGridContainer, this.machineCodeGridGenericName, this.dataGrid.getGridInstance());
+        this.machineCodeGridHelper = new GridHelper(this.angularDataService, this.machineCodeGridContainer, this.machineCodeGridGenericName, this.dataGrid.getGridInstance());
         this.machineCodeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

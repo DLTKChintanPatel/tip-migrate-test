@@ -3,16 +3,15 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
 import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import { CorrectiveActionCodeListService } from './correctiveActionCodeList.service';
 
 @Component({
@@ -21,7 +20,7 @@ import { CorrectiveActionCodeListService } from './correctiveActionCodeList.serv
 })
 export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     correctiveActionCodeListService: CorrectiveActionCodeListService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: CorrectiveActionCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,16 +32,16 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
     gridListContainer: string;
     correctiveActionCodeGridData: GCaCode [];
 
-    constructor(correctiveActionCodeListService: CorrectiveActionCodeListService, dataService: DataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
+    constructor(correctiveActionCodeListService: CorrectiveActionCodeListService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('correctiveActionCodeList', dataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
+        super('correctiveActionCodeList', angularDataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
         this.correctiveActionCodeListService = correctiveActionCodeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = correctiveActionCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.gridListGenericName = this.enums.MD_CORRECTIVE_ACTION_LIST_GENERIC_NAME;
-        this.gridListContainer = this.enums.MD_CORRECTIVE_ACTION_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_CORRECTIVE_ACTION_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_CORRECTIVE_ACTION_LIST_GRID_CONTAINER;
     }
 
     ngOnInit(): void {
@@ -62,7 +61,7 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.correctiveActionCodeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.correctiveActionCodeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.correctiveActionCodeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getGridDataResults.bind(this.domain),

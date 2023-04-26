@@ -1,7 +1,7 @@
 // LINT_TAG CD2777067CEFB39DED1683D78BCEFC281FE5329D57A10822AA05B520EAE4BB01
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ApqVoidFormService } from './apqVoidForm.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
@@ -24,7 +24,7 @@ import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.
 
   export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidFormService: ApqVoidFormService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -41,15 +41,15 @@ import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     lookUpUIElementById: any;
-    constructor(apqVoidFormService: ApqVoidFormService, dataService: DataService,
+    constructor(apqVoidFormService: ApqVoidFormService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("apqVoidForm",apqVoidFormService, dataService, messageDialogBoxService,uiRouter, apqVoidDomain, tipSharedService);
+        super("apqVoidForm",apqVoidFormService, angularDataService, messageDialogBoxService,uiRouter, apqVoidDomain, tipSharedService);
         this.apqVoidFormService = apqVoidFormService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.initialize();
         this.setAccess();
     }

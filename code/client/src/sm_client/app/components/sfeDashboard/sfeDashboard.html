@@ -20,7 +20,7 @@
                         <label>{{vari[0].WORK_ASSIGNMENTS}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <tip-grid-angular #workAssignmentsDataGrid
+                        <tip-grid #workAssignmentsDataGrid
                             [gridContainer]="workAssignmentsGridContainer" 
                             [gridConfig]="workAssignmentsGridConfig"
                             [results]="workAssignmentsGridData"
@@ -38,7 +38,7 @@
                                 },
                             ]"
                         >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                         <label>{{vari[0].OPERATORS_STATUS}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <tip-grid-angular #sfeDashboardDataGrid
+                        <tip-grid #sfeDashboardDataGrid
                             [gridContainer]="sfeDashboardGridContainer" 
                             [gridConfig]="operatorStatusGridConfig"
                             [results]="operatorGridData"
@@ -70,7 +70,7 @@
                                 }
                             ]"
                         >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -91,7 +91,7 @@
                         <label>{{vari[0].RECENT_ACTIVITY}}</label>
                     </div>
                     <div class="col-sm-12" [hidden]="!IsVisible">
-                        <tip-grid-angular #recentActivityDataGrid
+                        <tip-grid #recentActivityDataGrid
                             [gridContainer]="recentActivityGridContainer" 
                             [gridConfig]="recentActivityGridConfig"
                             [results]="recentActivityGridData" 
@@ -109,7 +109,7 @@
                                 }
                             ]"
                         >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -119,7 +119,7 @@
                         <label>{{vari[0].NC_ACTIVITY}}</label>
                     </div>
                     <div class="col-sm-12" [hidden]="!IsVisible">
-                        <tip-grid-angular #ncActivityDataGrid
+                        <tip-grid #ncActivityDataGrid
                             [gridContainer]="ncActivityGridContainer" 
                             [gridConfig]="ncActivityGridConfig"
                             [results]="operatorNCGridData" 
@@ -133,7 +133,7 @@
                                 }
                             ]"
                         >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -143,7 +143,7 @@
                         <label>{{vari[0].SKILLS}}</label>
                     </div>
                     <div class="col-sm-12" [hidden]="!IsVisible">
-                        <tip-grid-angular #operatorSkillsDataGrid
+                        <tip-grid #operatorSkillsDataGrid
                             [gridContainer]="operatorSkillsGridContainer" 
                             [gridConfig]="operatorSkillsGridConfig"
                             [results]="operatorSkillsGridData" 
@@ -151,7 +151,7 @@
                             [lang]="vari[0]"
                             [gridHelper]="operatorSkillsGridHelper"
                         >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RskEscalationQueryService } from './rskEscalationQuery.service';
 import {RskEscalationDomain} from '../rskEscalation.domain';
@@ -23,7 +23,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
   })
 export class RskEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskEscalationQueryService: RskEscalationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RskEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -35,16 +35,16 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
     rskTypeList?: RskType[];
     allOpenStatusSelected?: boolean = true;
     toggleBtn?: string;
-    constructor(rskEscalationQueryService: RskEscalationQueryService, dataService: DataService, 
+    constructor(rskEscalationQueryService: RskEscalationQueryService, angularDataService: AngularDataService, 
         rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskEscalationQuery", dataService, uiRouter, rskEscalationDomain, tipSharedService);
+        super("rskEscalationQuery", angularDataService, uiRouter, rskEscalationDomain, tipSharedService);
         
         this.rskEscalationQueryService = rskEscalationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = rskEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.toggleBtn = this.vari[0].CLEAR;
         this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
         this.getRSKTypeList();

@@ -24,7 +24,7 @@
             "outputPath": "dist/tipiframe",
             "baseHref": "/TipQAWeb/views/",
             "index": "src/sm_client/index.spa.html",
-            "main": "src/sm_client/bootstrap.ts",
+            "main": "src/sm_client/main.ts",
             "polyfills": "src/sm_client/polyfills.ts",
             "tsConfig": "tsconfig.json",
             "assets": [

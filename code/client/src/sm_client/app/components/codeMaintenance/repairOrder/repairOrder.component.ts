@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {RepairOrderDomain} from './repairOrder.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -17,7 +17,7 @@ import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepa
     templateUrl: './repairOrder.html'
   })
 export class RepairOrder extends RepairOrderCommonController implements OnInit, OnDestroy{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RepairOrderDomain;
     uiRouter: UIRouter;
@@ -27,9 +27,9 @@ export class RepairOrder extends RepairOrderCommonController implements OnInit, 
         tipSharedService: TipSharedService) {
         super("repairOrder", repairOrderDomain, tipSharedService);
         this.domain = repairOrderDomain;
-        this.dataService = tipSharedService.dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 

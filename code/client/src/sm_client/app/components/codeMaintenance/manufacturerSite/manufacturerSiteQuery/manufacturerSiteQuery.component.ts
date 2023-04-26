@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ManufacturerSiteQueryService } from './manufacturerSiteQuery.service';
 import {ManufacturerSiteDomain} from '../manufacturerSite.domain';
@@ -19,7 +19,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
   })
 export class ManufacturerSiteQuery extends BaseComponentController implements OnInit, OnDestroy {
     manufacturerSiteQueryService: ManufacturerSiteQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ManufacturerSiteDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -28,16 +28,16 @@ export class ManufacturerSiteQuery extends BaseComponentController implements On
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(manufacturerSiteQueryService: ManufacturerSiteQueryService, dataService: DataService, 
+    constructor(manufacturerSiteQueryService: ManufacturerSiteQueryService, angularDataService: AngularDataService, 
         manufacturerSiteDomain: ManufacturerSiteDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("manufacturerSiteQuery", dataService, uiRouter, manufacturerSiteDomain, tipSharedService);
+        super("manufacturerSiteQuery", angularDataService, uiRouter, manufacturerSiteDomain, tipSharedService);
         
         this.manufacturerSiteQueryService = manufacturerSiteQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = manufacturerSiteDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
