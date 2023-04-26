@@ -314,7 +314,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.inspectionViewOnly = true;
         }
 
-        if ((this.domain.selectedWorkOrderData.orderQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
+        if ((this.domain.currentOperationInfo.woOperationStepRecord.stepQty == 1 && this.priorStepOrdersIncomplete()) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
             this.inspectionViewOnly = true;
         }
 
@@ -426,6 +426,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.dataObject.loginId = this.userData.loginId;
         this.readOnlyPasswordField = true;
         if (this.dataObject.isTraceBySerialNumber) {
+            this.dataObject.inspQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
+            this.workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
             this.hideSerialBtn = false;
         } else {
             this.hideSerialBtn = true;

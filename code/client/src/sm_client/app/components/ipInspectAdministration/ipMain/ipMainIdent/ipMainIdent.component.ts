@@ -641,7 +641,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
 
     populateStepSubStep(): void {
         if (!isNullOrEmpty(this.domain.inspectDetails.ipRec.workOrder) && !isNullOrEmpty(this.domain.inspectDetails.ipRec.operationCode)) {
-            this.getRouting();
+            this.getWoOpStep();
         }
     }
 
@@ -1402,7 +1402,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "drawRedBorder":     false,
                 "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "stepOrder",
-                "ngBlurEvent":   this.getRouting.bind(this),
+                "ngBlurEvent":   this.getWoOpStep.bind(this),
                 "ngChangeEvent":  this.valChanged.bind(this),
                 "helpdoc_key":       "STEP_ORDER_SUB_STEP_ORDER",
                 "numMaxValue":       9999999999,
@@ -1419,7 +1419,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "dataSource":    this.domain.inspectDetails.ipRec,
                 "bindValue":         "stepOrderSub",
                 "ngChangeEvent":  this.valChanged.bind(this),
-                "ngBlurEvent":   this.getRouting.bind(this),
+                "ngBlurEvent":   this.getWoOpStep.bind(this),
                 "helpdoc_key":       "STEP_ORDER_SUB_STEP_ORDER",
                 "numMaxValue":       9999999999,
                 "numMinValue":       -9999999999
@@ -2005,7 +2005,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         
     }
 
-    getRouting() {
+    getWoOpStep() {
         let params: GetGWorkOrderOperationStepsListRequestDTO = {
             "workOrder":     this.domain.inspectDetails.ipRec.workOrder,
             "operationCode": this.domain.inspectDetails.ipRec.operationCode,
@@ -2015,13 +2015,14 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         };
         this.ipMainIdentService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
             if (data) {
-                this.domain.inspectDetails.ipRec.operationCode = data.operationCode;
-                this.domain.inspectDetails.ipRec.stepOrder = data.stepOrder;
-                this.domain.inspectDetails.ipRec.stepOrderSub = data.stepOrderSub;
                 this.domain.inspectDetails.ipRec.lotQty = data.stepQty ? data.stepQty : this.domain.inspectDetails.ipRec.lotQty;
-                this.domain.stepQty = this.domain.inspectDetails.ipRec.lotQty;
+                this.setStepQty(data.stepQty);
             }
         });
+    }
+
+    setStepQty(stepQty: number) {
+        this.domain.stepQty = stepQty ? stepQty : this.domain.selectedWO ? this.domain.selectedWO.orderQty : null;
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

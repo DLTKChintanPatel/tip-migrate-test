@@ -2079,7 +2079,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "stepOrder",
                 "ngClickEvent":  this.openStepSubStepFindForm.bind(this),
                 "ngChangeEvent": this.operationStepChanged.bind(this),
-                "ngBlurEvent":   this.getRouting.bind(this),
+                "ngBlurEvent":   this.getWoOpStep.bind(this),
                 "maxlength":         "10"
             },
             {
@@ -2094,7 +2094,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "stepOrderSub",
                 "ngClickEvent":  this.openStepSubStepFindForm.bind(this),
                 "ngChangeEvent": this.operationStepChanged.bind(this),
-                "ngBlurEvent":   this.getRouting.bind(this),
+                "ngBlurEvent":   this.getWoOpStep.bind(this),
                 "maxlength":         "10"
             },
             {
@@ -3264,7 +3264,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
     populateStepSubStep() {
         if (this.newRec && !isNullOrEmpty(this.newRec.workOrder) && !isNullOrEmpty(this.newRec.operationCode)) {
-            this.getRouting().then(() => {
+            this.getWoOpStep().then(() => {
                 this.getSerialNumbersData();
             });
         }
@@ -3831,7 +3831,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
-    getRouting() {
+    getWoOpStep() {
         let params: GetGWorkOrderOperationStepsListRequestDTO = {
             "workOrder":     this.newRec.workOrder,
             "operationCode": this.newRec.operationCode,
@@ -3842,12 +3842,13 @@ export class IpInspectCommonController extends BaseComponentController {
         return this.ipInspectService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
             data = data.data;
             if (data) {
-                this.newRec.operationCode = data.operationCode;
-                this.newRec.stepOrder = data.stepOrder;
-                this.newRec.stepOrderSub = data.stepOrderSub;
                 this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
-                this.domain.stepQty = this.newRec.lotQty;
+                this.setStepQty(data.stepQty);
             }
         });
+    }
+
+    setStepQty(stepQty: number) {
+        this.domain.stepQty = stepQty ? stepQty : this.domain.woInfo ? this.domain.woInfo.orderQty : null;
     }
 }
