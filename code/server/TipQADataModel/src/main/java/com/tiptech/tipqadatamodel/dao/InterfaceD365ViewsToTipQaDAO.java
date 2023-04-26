@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -104,5 +105,18 @@ public class InterfaceD365ViewsToTipQaDAO {
         // todo: need HostLastModifiedDate as Date Type
         //stgProject.setHostLastModifiedDate("MODIFIED_DATE");
         return stgProject;
+    }
+
+    public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, AgentInfoDTO agentInfo) throws Exception {
+        StgWorkCenter stgWorkCenter = new StgWorkCenter();
+
+        stgWorkCenter.generateDefaultValues(agentInfo);
+        stgWorkCenter.setWorkCenter(workCenterObject.get("WRKCTRID").asText());
+        stgWorkCenter.setWcDesc(workCenterObject.get("NAME").asText());
+        stgWorkCenter.setHostOrganization(workCenterObject.get("LEAGALENTITY").asText());
+        stgWorkCenter.setHostLastModifiedDate(new Date(workCenterObject.get("MODIFIED_DATE").asLong()));
+        stgWorkCenter.setHostLastImportDate(new Date(workCenterObject.get("CREATED_DATE").asLong()));
+
+        return stgWorkCenter;
     }
 }
