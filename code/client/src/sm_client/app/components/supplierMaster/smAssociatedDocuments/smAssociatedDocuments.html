@@ -17,7 +17,7 @@
                 <p>{{vari[0].DOUBLE_CLICK_TO_VIEW_DOC}}</p>
             </div>
         </div>
-        <tip-grid-angular #smAssociatedDocumentsGrid
+        <tip-grid #smAssociatedDocumentsGrid
             [gridContainer]="smAssociatedDocumentsGridContainer"
             [gridConfig]="smAssociatedDocumentsGridConfig"
             [stateGenericName]="smAssociatedDocumentsGenericName"
@@ -27,7 +27,7 @@
             [templates]="[
                 {templateName: 'filenameViewTemplate', template: filenameViewTemplate},
             ]">
-        </tip-grid-angular>
+        </tip-grid>
     </div>
 </div>
 
@@ -90,14 +90,14 @@
                         <input class="form-control   input-sm" [(ngModel)]="smDocumentsSubmittal.poLineNum" [disabled]="initViewOnlyDocSubmittal || typeCodeNotP" capitalize="true" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:5')">
                     </div>
                 </div>
-                <tip-grid-angular #smDocumentsSubmittalGrid
+                <tip-grid #smDocumentsSubmittalGrid
                     [gridContainer]="smDocumentsSubmittalGridContainer"
                     [gridConfig]="smDocumentsSubmittalGridConfig"
                     [stateGenericName]="smDocumentsSubmittalGenericName"
                     [gridHelper]="smDocumentsSubmittalGridHelper"
                     [results]="smDocumentsSubmittalGridData"
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer"></div>
         </div>

@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiMasterRelationQueryService } from './riMasterRelationQuery.service';
 import {RiMasterRelationDomain} from '../riMasterRelation.domain';
@@ -25,7 +25,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/
 	templateUrl: './riMasterRelationQuery.html'
   })
 export class RiMasterRelationQuery extends RiMasterRelationCommonController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     domain: RiMasterRelationDomain;
@@ -45,13 +45,13 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     constructor(private riMasterRelationQueryService: RiMasterRelationQueryService, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService) {
         super("riMasterRelationQuery", riMasterRelationDomain, tipSharedService, riMasterRelationQueryService);
         
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riMasterRelationDomain;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;        
-        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.domain.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.vari = this.angularDataService.languageObject;        
+        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.directionArray = [ '', 'T', 'R' ];
         this.sourceArray = [ '', 'I', 'N', 'R', 'U' ];
         this.siteCodeArray = [];
@@ -67,10 +67,10 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
 
     queryData(){
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
         }
         let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDataCopy);

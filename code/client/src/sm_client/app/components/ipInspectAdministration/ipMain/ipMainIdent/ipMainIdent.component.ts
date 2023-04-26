@@ -278,7 +278,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
+            let userData = this.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,
@@ -365,7 +365,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             };
             this.ipMainIdentService.getItemMaster(params).subscribe( idata => {
                 if ( idata.message ) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(idata.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(idata.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.domain.part = null;
                 } else {
                     this.domain.part = idata.itemMaster;
@@ -508,7 +508,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             };
             this.ipMainIdentService.getProjectList(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let projectList = data.projectList;
                     if (projectList && projectList.length > 0) {
@@ -619,7 +619,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         };
         this.ipMainIdentService.getOperation(oparm).subscribe( data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.operation = data;
                 this.autoFillProcessCodes();
@@ -651,7 +651,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         return firstValueFrom(this.ipMainIdentService.findWorkOrderOperationStepsList(params)).then(data =>{
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 return data.operationCodeList;
             }
@@ -679,7 +679,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.inspectionIdentProcessCodeGridConfig = this.getInspectionIdentProcessCodeConfig();
     }
 
-    getInspectionIdentProcessCodeConfig(): TipGridConfig<any> {
+    getInspectionIdentProcessCodeConfig(): TipGridConfig<IpRecordToProcDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.inspectionIdentProcessCodeGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.ipMainIdentService.getInspectionIdentProcessCodeColumns(this.vari[0]);
         gridConfig.height = 400;
@@ -734,7 +734,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
         if (add > 0) {
             let warningMessage = this.getVariMessage(rowData[0].message); // to do
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let element = {
                 "ipsn":             0,
@@ -771,7 +771,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             this.ipMainIdentService.getAutoFillingInspectionProcessCodes(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.processCodeList) {
                         this.domain.inspectDetails.processCodeRel = data.processCodeList.map(pCode => {
@@ -790,7 +790,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         if (this.domain.inspectDetails.ipRec.lotQty === 0 ||
             (!isNullOrEmpty(this.domain.inspectDetails.ipRec.workOrder) && this.domain.inspectDetails.ipRec.lotQty > this.domain.selectedWO.orderQty)) {
             let warningMessage = this.getVariMessage("INSP_QTY_WARNING_IP_CREATE");
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     this.domain.focusId = 'lotQty';
                     this.doFocusOnField();
@@ -800,7 +800,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
         if (isNullOrEmpty(this.domain.inspectDetails.ipRec.comments)) {
             let warningMessage = this.getVariMessage("PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING");
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     this.domain.focusId = 'comments';
                     this.doFocusOnField();
@@ -820,7 +820,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
         if (list.length) {
             let message =  this.vari[0].MISSING + ": " + list.join(', ');
-            this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;
@@ -856,7 +856,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                     } else {
                         ipInspectMessage = this.getVariMessage(data.duplicateWarning.DuplicateWarning); // to do
                     }
-                    this.tipSharedService.messageDialogBoxAngularService.show(ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message == "TRACEABLE_WARNING") {
                     let ipType = this.getIPType(  this.domain.inspectDetails.ipRec.typeCode );
                     let validationType = "P";
@@ -865,11 +865,11 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                     }
                     if (validationType == "P") {
                         let warningMessage = data.traceableWarningMessage;
-                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let ipInspectYesNoMessage = data.traceableWarningMessage;
                         this.ynSelect = "traceableWarn";
-                        this.tipSharedService.messageDialogBoxAngularService.show(ipInspectYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                        this.tipSharedService.messageDialogBoxService.show(ipInspectYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                             if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.clickWarningYes();
                             } else {
@@ -1865,7 +1865,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 if (data.message) {
                     if (ipType.woValidate == "V" || ipType.woValidate == "N") {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     if (data.workOrder) {
@@ -1877,7 +1877,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         } else {
             if (ipType.woValidate == "V" || ipType.woValidate == "N") {
                 let warningMessage = this.vari[0].ENTER_VALID_WORK_ORDER;
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
             }
         }
@@ -1898,7 +1898,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
         if (message.indexOf("exception") >= 0 || !isJson) {
             let warningMessage = this.getVariMessage(message);
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.domain.focusId = "";
             this.validData = true;
@@ -1936,7 +1936,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             if (!this.validData) {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataWarningMsgs = [];
-                this.tipSharedService.messageDialogBoxAngularService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataWarningMsgs.length > 0) {
@@ -1958,7 +1958,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             this.domain.focusId = key;
             let createWarningMessage = this.getVariMessage(ekey);
             createWarningMessage = createWarningMessage.replace("%1%", this.getVariMessage(dkey));
-            this.tipSharedService.messageDialogBoxAngularService.show(createWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(createWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let index = this.domain.savedDataWarningMsgs.findIndex((element) => {
                         return element[0] == this.domain.focusId;
@@ -2023,7 +2023,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

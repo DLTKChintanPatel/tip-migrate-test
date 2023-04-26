@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { StateParams } from "@uirouter/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -213,8 +213,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCClosureId", false);
         }
 
-		this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         });
         if (this.vari) {
@@ -855,7 +855,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
             }
             if (this.domain.isShopFloorNc) {
-                this.tipSharedService.rootScope.$broadCast('UPDATE_STEP_NC_STATUS');
+                this.tipSharedService.appDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
             }
         }
     }
@@ -1208,10 +1208,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView);
-        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView, true);
+        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
         let uiLayout = { "generalView": generalView, "standardView": standardView, "NCDrawerView": NCDrawerView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -1707,7 +1707,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                             return false;
                         }
                     }
-                    this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
+                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";

@@ -8,7 +8,7 @@ import { ExportBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice
 import { ExportTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportTypeListResponseDTO.model';
 import { GSetupModule } from 'src/sm_client/app/common/dataservice/dto/gSetupModule.model';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExportImportLogComponent } from './exportImportLog/exportImportLog.component';
@@ -21,7 +21,7 @@ import { ImportExportbuSettingsCommonController } from './importExportBuSettings
     templateUrl: './importExportBuSettings.html',
 })
 export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     isScreenReadOnly: boolean;
     moduleTypeValidationMapList: ModuleTypeValidationMap[];
     isModuleEnabled: isModuleEnabledType;
@@ -39,7 +39,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
     constructor(public importExportBuSettingsService: ImportExportBuSettingsService,
         public domain: ImportExportBuSettingsDomain, public tipSharedServie: TipSharedService) {
         super('importExportBuSettings', importExportBuSettingsService, domain, tipSharedServie);
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {
         super.onInit();

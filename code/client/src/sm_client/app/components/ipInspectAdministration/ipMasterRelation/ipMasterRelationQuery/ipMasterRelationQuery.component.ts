@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy,  ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { IpMasterRelationQueryService } from './ipMasterRelationQuery.service';
 import {IpMasterRelationDomain} from '../ipMasterRelation.domain';
@@ -27,7 +27,7 @@ import { PartNumberFindFormEvent } from '../../../common/findFormAngular/partNum
   })
 export class IpMasterRelationQuery extends IpMasterRelationCommonController implements OnInit, OnDestroy {
     ipMasterRelationQueryService: IpMasterRelationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: IpMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -48,11 +48,11 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
         super("ipMasterRelationQuery", ipMasterRelationQueryService, ipMasterRelationDomain, tipSharedService);
         
         this.ipMasterRelationQueryService = ipMasterRelationQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = ipMasterRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -60,7 +60,7 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
         this.directionArray = [ '', 'T', 'R' ]; // ChangeDirection
         this.sourceArray = [ '', 'I', 'N', 'R', 'U' ];
         this.siteCodeArray = [];
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('ipmasterrelation')) {
             this.initializeVariables();
         }
@@ -108,7 +108,7 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
 
     queryData(){
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         let params : IpMasterRelationQueryDTO = {
             "businessUnit":         this.userData.businessUnit,
@@ -145,7 +145,7 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
     }
 
     openOperationFindFormForQuery() {
-        this.lookupParams = {
+        this.domain.lookupParams = {
             "unsetAll": true,
         };
         this.domain.operationFindFormComponent.loadComponent().then(component => {

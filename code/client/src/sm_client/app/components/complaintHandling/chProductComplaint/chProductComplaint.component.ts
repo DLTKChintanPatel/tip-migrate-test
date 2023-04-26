@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import {  StateParams } from "@uirouter/core";
 import { ChProductComplaintDTO } from "src/sm_client/app/common/dataservice/dto/chProductComplaintDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "../../common/enums-angular";
 import { CorrectiveActionFindFormComponent, CorrectiveActionFindFormEvent } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
@@ -465,8 +465,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             "bindValue":  "standardDispoModalValue"
         };
 
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         })
 
@@ -515,12 +515,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
 
     initGridHelpers(): void {
-        this.assignGridHelper = new GridHelper(this.tipSharedService.dataService, this.assignGridContainer, this.assignGridGenericName, this.assignDataGrid.getGridInstance());
-        this.traceGridHelper = new GridHelper(this.tipSharedService.dataService, this.traceGridContainer, this.traceGridGenericName, this.traceDataGrid.getGridInstance());
-        this.serialAssignGridHelper = new GridHelper(this.tipSharedService.dataService, this.serialAssignGridContainer, this.serialAssignGridGenericName, this.serialAssignDataGrid.getGridInstance());
-        this.loginIdGridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
-        this.standardDispGridHelper = new GridHelper(this.tipSharedService.dataService, this.standardDispoGridContainer, this.standardDispGridGenericName, this.standardDispDataGrid.getGridInstance());
-        this.letterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.letterListGridContainer, this.letterListGridGenericName, this.letterListDataGrid.getGridInstance());
+        this.assignGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.assignGridContainer, this.assignGridGenericName, this.assignDataGrid.getGridInstance());
+        this.traceGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.traceGridContainer, this.traceGridGenericName, this.traceDataGrid.getGridInstance());
+        this.serialAssignGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.serialAssignGridContainer, this.serialAssignGridGenericName, this.serialAssignDataGrid.getGridInstance());
+        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
+        this.standardDispGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.standardDispoGridContainer, this.standardDispGridGenericName, this.standardDispDataGrid.getGridInstance());
+        this.letterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.letterListGridContainer, this.letterListGridGenericName, this.letterListDataGrid.getGridInstance());
     }
 
 
@@ -3135,12 +3135,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.updateRecordsToElementsRelation();
         let chType = this.chTypeObject.chType;
         let typeRev = this.chTypeObject.typeRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView );
-        let complaintView = uiLayoutUtils.getViewWithoutDataSources( this.complaintView );
-        let productInfoView = uiLayoutUtils.getViewWithoutDataSources( this.productInfoView );
-        let productCommentView = uiLayoutUtils.getViewWithoutDataSources( this.productCommentView );
-        let problemDescriptionView = uiLayoutUtils.getViewWithoutDataSources( this.problemDescriptionView );
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView );
+        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView, true );
+        let complaintView = uiLayoutUtils.getViewWithoutDataSources( this.complaintView, true );
+        let productInfoView = uiLayoutUtils.getViewWithoutDataSources( this.productInfoView, true );
+        let productCommentView = uiLayoutUtils.getViewWithoutDataSources( this.productCommentView, true );
+        let problemDescriptionView = uiLayoutUtils.getViewWithoutDataSources( this.problemDescriptionView, true );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
 
         let uiLayout = { "generalView": generalView, "complaintView": complaintView, "productInfoView": productInfoView, "productCommentView": productCommentView, "problemDescriptionView": problemDescriptionView, "CHDrawerView": CHDrawerView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.

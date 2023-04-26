@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {NcVoidService} from './ncVoid.service';
@@ -18,24 +18,24 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '.
   })
 export class NcVoid extends BaseComponentController implements OnInit, OnDestroy{
     ncVoidService: NcVoidService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: NcVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(ncVoidService: NcVoidService, dataService: DataService,
+    constructor(ncVoidService: NcVoidService, angularDataService: AngularDataService,
         ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncVoid", dataService, uiRouter, ncVoidDomain, tipSharedService);
+        super("ncVoid", angularDataService, uiRouter, ncVoidDomain, tipSharedService);
 
         this.domain = ncVoidDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.ncVoidService = ncVoidService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

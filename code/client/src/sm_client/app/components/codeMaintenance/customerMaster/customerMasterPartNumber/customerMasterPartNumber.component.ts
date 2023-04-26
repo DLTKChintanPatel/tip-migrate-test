@@ -13,14 +13,13 @@ import {CustomerMasterSavePartNumberRelRequestDTO} from "../../../../common/data
 import {CustomerMasterDeletePartNumberRelRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeletePartNumberRelRequestDTO.model";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {SerialNumberRangeRequestDTO} from "../../../../common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {PartNumberFindFormComponent} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import {PartFamilyFindFormComponent} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
 import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import {gridDoubleClick} from "../../../grid/grid.controller";
 import {ItemMasterDTO} from "../../../../common/dataservice/dto/itemMasterDTO.model";
 
 @Component({
@@ -94,7 +93,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     setupGrid() : void {
-        this.gridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
     }
 
@@ -135,9 +134,6 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         }
         this.dispData.serRo = (this.dispData.ro || this.dispData.partFamily);
         this.dispData.customerName = this.domain.currentSelectedRecord.customerName;
-        setTimeout(() => {
-            this.rootScope.$apply();
-        }, 0);
         if (!this.dispData.ro) {
             if (!this.curPart || this.curPart.partNumber != this.dispData.partNumber) {
                 let params : ItemMasterRequestDTO = {

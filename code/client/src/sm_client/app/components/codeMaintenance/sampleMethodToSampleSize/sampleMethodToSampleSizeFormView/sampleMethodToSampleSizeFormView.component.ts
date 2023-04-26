@@ -59,7 +59,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
     }
 
     ngAfterViewInit(): void {
-        this.sampleSizeGridHelper = new GridHelper(this.tipSharedService.dataService, this.sampleSizeGridContainer, this.sampleSizeGenericName, this.sampleSizeDataGrid.getGridInstance());
+        this.sampleSizeGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.sampleSizeGridContainer, this.sampleSizeGenericName, this.sampleSizeDataGrid.getGridInstance());
         this.loadData();
     }
 

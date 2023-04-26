@@ -7,13 +7,13 @@ import {UIRouter} from '@uirouter/angular';
 import {TraceElementStatusService} from './traceElementStatus.service';
 import {TraceElementStatusDomain} from './traceElementStatus.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TraceElementStatusUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElementStatusUpdateDeleteRequestDTO.model';
 
 @Component({
@@ -22,10 +22,10 @@ import { TraceElementStatusUpdateDeleteRequestDTO } from 'src/sm_client/app/comm
   })
 export class TraceElementStatus extends BaseComponentController implements OnInit, OnDestroy{
     traceElementStatusService: TraceElementStatusService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TraceElementStatusDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     warningYesNoMessage: string;
@@ -35,14 +35,14 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
 
     constructor(traceElementStatusService: TraceElementStatusService,
         traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
-        super("traceElementStatus", tipSharedService.dataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
+        super("traceElementStatus", tipSharedService.angularDataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
 
         this.domain = traceElementStatusDomain;
-        this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.traceElementStatusService = traceElementStatusService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 
@@ -50,7 +50,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.accessType = this.userData.menuAccessMap.SNfrmSnItemStatus214.accessType;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
 
         var self = this;
         if ( !this.vari ) {
@@ -62,7 +62,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
         super.activate();
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', function ( ) {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', ( ) => {
@@ -129,13 +129,13 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
         if (this.domain.currentSelectedRecord) {
             this.domain.currentSelectedRecord.opdatetime = dateToFrmtDate(this.domain.currentSelectedRecord.opdatetime);
             if (this.domain.currentSelectedRecord.workOrder && (!isDeleting || this.domain.currentSelectedRecord.snTransCurrPk == 0)) {
-                this.dataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
+                this.angularDataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
             }
             if (this.domain.currentSelectedRecord.partNumber && (!isDeleting || this.domain.currentSelectedRecord.snTransCurrPk == 0)) {
-                this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
             }
             if (this.domain.currentSelectedRecord.workCenter && (!isDeleting || this.domain.currentSelectedRecord.snTransCurrPk == 0)) {
-                this.dataService.addMRUEntry('workCenterMRU', this.domain.currentSelectedRecord.workCenter);
+                this.angularDataService.addMRUEntry('workCenterMRU', this.domain.currentSelectedRecord.workCenter);
             }
             let params: TraceElementStatusUpdateDeleteRequestDTO = {
                 "snTransCurr":  this.domain.currentSelectedRecord,
@@ -150,7 +150,7 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
                 $log.info( "saveDataToDb result: ", data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( params.isUpdating) {
                         let rowIndex = this.domain.originalGridData.findIndex( row => row.snTransCurrPk == this.domain.currentSelectedRecord.snTransCurrPk );
@@ -198,11 +198,11 @@ export class TraceElementStatus extends BaseComponentController implements OnIni
     validateData() {
         if (!this.domain.currentSelectedRecord.serialnum) {
             this.warningMessage = this.vari[0].PLEASE_SERIALNUM;
-            this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (!this.domain.currentSelectedRecord.partNumber) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_A_PART_NUMBER_BEFORE_CONTINUING;
-            this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

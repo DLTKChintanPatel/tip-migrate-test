@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
@@ -36,9 +36,9 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(ipCommonCriterialistService: IpCommonCriteriaListService, dataService: DataService,
+    constructor(ipCommonCriterialistService: IpCommonCriteriaListService, angularDataService: AngularDataService,
         uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaList", dataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
+        super("ipCommonCriteriaList", angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
 
         this.ipCommonCriteriaDomain =  ipCommonCriteriaDomain;
         this.ipCommonCriteriaListService = ipCommonCriterialistService;
@@ -74,7 +74,7 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
     }
 
     ngAfterViewInit(): void {
-        this.gridListHelper = new GridHelper(this.dataService, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName, this.dataGrid.getGridInstance());
+        this.gridListHelper = new GridHelper(this.angularDataService, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.ipCommonCriteriaDomain.getOriginalGridResults.bind(this.ipCommonCriteriaDomain),
             this.ipCommonCriteriaDomain.getCurrentGridResults.bind(this.ipCommonCriteriaDomain),

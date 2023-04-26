@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiPriorityByPartNumberQueryService } from './riPriorityByPartNumberQuery.service';
 import {RiPriorityByPartNumberDomain} from '../riPriorityByPartNumber.domain';
@@ -23,7 +23,7 @@ import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
   })
 export class RiPriorityByPartNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiPriorityByPartNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -34,17 +34,17 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
 
-    constructor(riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService, dataService: DataService, 
+    constructor(riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService, angularDataService: AngularDataService, 
         riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPartNumberQuery", dataService, uiRouter, riPriorityByPartNumberDomain, tipSharedService);
+        super("riPriorityByPartNumberQuery", angularDataService, uiRouter, riPriorityByPartNumberDomain, tipSharedService);
         
         this.riPriorityByPartNumberQueryService = riPriorityByPartNumberQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = riPriorityByPartNumberDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
-        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
+        this.vari = this.angularDataService.languageObject;
+        this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');
 
     }
 
@@ -62,7 +62,7 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
 
     updateMRUs () {
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
     }
 

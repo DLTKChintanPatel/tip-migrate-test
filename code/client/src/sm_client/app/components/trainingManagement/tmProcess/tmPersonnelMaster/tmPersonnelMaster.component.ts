@@ -23,7 +23,7 @@ import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataser
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { TmPersonnelMasterAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterAuditRequestDTO.model';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
-import { PersonnelToSkillRelPromptComponent } from '../../../common/personnelToSkillRelPromptAngular/personnelToSkillRelPrompt.component';
+import { PersonnelToSkillRelPromptComponent } from '../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.component';
 
 @Component({
     selector: 'tm-personnel-master',
@@ -287,7 +287,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         this.showTmPmAuditModal = true;
         showModal("#tmPmHistoryModal");
         setTimeout(() => {
-            this.tmPmHistoryListGridHelper = new GridHelper(this.dataService, this.tmPmHistoryListGridContainer, this.tmPmHistoryListGenericName, this.dataGrid.getGridInstance());
+            this.tmPmHistoryListGridHelper = new GridHelper(this.angularDataService, this.tmPmHistoryListGridContainer, this.tmPmHistoryListGenericName, this.dataGrid.getGridInstance());
             this.setEditorConfig();
             this.tmPmHistoryListGridConfig = this.getTmPmHistoryGridConfig(fromScreen);
             this.tmPmHistoryList = [];

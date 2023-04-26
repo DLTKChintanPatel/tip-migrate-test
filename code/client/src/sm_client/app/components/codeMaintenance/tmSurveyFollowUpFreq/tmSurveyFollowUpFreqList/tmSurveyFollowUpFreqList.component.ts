@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmSurveyFollowUpFreqListService } from './tmSurveyFollowUpFreqList.service';
 import {TmSurveyFollowUpFreqDomain, TmSurveyFollowUpFreqDomainEventTypes} from '../tmSurveyFollowUpFreq.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 export class TmSurveyFollowUpFreqList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmSurveyFollowUpFreqListService: TmSurveyFollowUpFreqListService;
     domain: TmSurveyFollowUpFreqDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(tmSurveyFollowUpFreqListService: TmSurveyFollowUpFreqListService, dataService: DataService,
+    constructor(tmSurveyFollowUpFreqListService: TmSurveyFollowUpFreqListService, angularDataService: AngularDataService,
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmSurveyFollowUpFreqList", dataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService);
+        super("tmSurveyFollowUpFreqList", angularDataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService);
 
         this.tmSurveyFollowUpFreqListService = tmSurveyFollowUpFreqListService;
 
@@ -40,9 +40,9 @@ export class TmSurveyFollowUpFreqList extends BaseComponentController implements
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_SURVEY_FOLLOW_UP_FREQ_GRID_GENERIC_NAME;
 
         this.domain = tmSurveyFollowUpFreqDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class TmSurveyFollowUpFreqList extends BaseComponentController implements
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TmSurveyFreq, TmSurveyFollowUpFreqDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TmSurveyFreq, TmSurveyFollowUpFreqDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.tmSurveyFollowUpFreqListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

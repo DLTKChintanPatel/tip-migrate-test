@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {TmPersonnelClassDomain} from './tmPersonnelClass.domain';
@@ -15,8 +15,8 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
     tmPersonnelClassService: any;
     domain: TmPersonnelClassDomain;
  
-    constructor(name: string,tmPersonnelClassService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmPersonnelClassDomain: TmPersonnelClassDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, tmPersonnelClassDomain, tipSharedService);
+    constructor(name: string,tmPersonnelClassService: any, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmPersonnelClassDomain: TmPersonnelClassDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.angularDataService, uiRouter, tmPersonnelClassDomain, tipSharedService);
         this.domain = tmPersonnelClassDomain;
         this.tmPersonnelClassService = tmPersonnelClassService;
         this.messageDialogBoxService = messageDialogBoxService;

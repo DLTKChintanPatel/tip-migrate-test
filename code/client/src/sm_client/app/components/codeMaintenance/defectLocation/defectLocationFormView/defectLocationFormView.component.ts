@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DefectLocationFormViewService } from './defectLocationFormView.service';
 import { DefectLocationDomain } from '../defectLocation.domain';
@@ -18,7 +18,7 @@ import { DefectLocationCommonController } from '../defectLocationCommon.controll
 })
 export class DefectLocationFormView extends DefectLocationCommonController implements OnInit, OnDestroy {
     defectLocationFormViewService: DefectLocationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DefectLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -26,16 +26,16 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
     record: any;
     vari: any[];
 
-    constructor(defectLocationFormViewService: DefectLocationFormViewService, dataService: DataService,
+    constructor(defectLocationFormViewService: DefectLocationFormViewService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
 
-        super("defectLocationFormView", dataService, uiRouter, defectLocationDomain, tipSharedService);
+        super("defectLocationFormView", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
         
         this.defectLocationFormViewService = defectLocationFormViewService;
         this.domain = defectLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

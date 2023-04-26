@@ -4,7 +4,7 @@ import lodash from 'lodash';
 import moment from 'moment';
 import { ApqTaskPlan } from 'src/sm_client/app/common/dataservice/domain/apqTaskPlan.model';
 import { LabelValuePairDTO } from 'src/sm_client/app/common/dataservice/dto/labelValuePairDTO.model';
-import Enums from 'src/sm_client/app/components/common/enums';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGanttComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-gantt/tip-gantt.component';
 import { TipGanttConfig, TipGanttStripLines, TipGanttTask } from 'src/sm_client/app/components/tipBasicComponents/tip-gantt/tip-gantt.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

@@ -10,14 +10,14 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
     providedIn: 'root',
 })
 export class DataSegmentListService {
-    dataService: AngularDataService
+    angularDataService: AngularDataService
 
-    constructor(dataService: AngularDataService) {
-        this.dataService = dataService;
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
     getCustomElementByPk(params: CustomElementGetByPkDTO) {
-        return this.dataService.getCustomElementByPk(params).pipe(
+        return this.angularDataService.getCustomElementByPk(params).pipe(
             map(result => result.body)
         );
     }

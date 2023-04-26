@@ -161,7 +161,7 @@
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <tip-grid-angular
+                <tip-grid
                     #RiTraceableResultDataGrid
                     [gridContainer]= "RITraceableResultGridContainer"
                     [gridConfig]= "RITraceableResultGridConfig"
@@ -173,7 +173,7 @@
                         {templateName: 'navigateToLinkedDocTemplate', template: navigateToLinkedDocTemplate}
                     ]"
                     >
-                </tip-grid-angular>
+                </tip-grid>
             </div> 
         </div>
         <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin && isFromRiUIConfig"></tip-validation-type-info>
@@ -302,7 +302,7 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <tip-grid-angular
+                        <tip-grid
                             #RiFaiCompleteDataGrid
                             [gridContainer]= "riFaiCompleteGridContainer"
                             [gridConfig]= "riFaiCompleteGridConfig"
@@ -311,7 +311,7 @@
                             [lang]= "vari[0]"
                             >
                             <!-- [gridHelper]="riFaiCompleteGridHelper" -->
-                        </tip-grid-angular>
+                        </tip-grid>
                         <br/>
                         <button class="btn btn-primary" type="button" (click)="openAssignTraceability()">{{vari[0].ADDREMOVE_TRACEABILITY}}</button>
                     </div>
@@ -339,7 +339,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <span>{{vari[0].TRACEABILITY_ITEMS_AVAILABLE_FOR_FAI}}</span>
-                                <tip-grid-angular
+                                <tip-grid
                                     #traceDataGrid
                                     [gridContainer]= "traceGridContainer"
                                     [gridConfig]= "traceGridConfig"
@@ -347,7 +347,7 @@
                                     [results]= "riFaTrans"
                                     [lang]= "vari[0]"
                                     >
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -371,7 +371,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <span>{{vari[0].TRACEABILITY_ITEMS_ASSIGNED_AS_FAI}}</span>
-                                <tip-grid-angular
+                                <tip-grid
                                     #assignDataGrid
                                     [gridContainer]= "assignGridContainer"
                                     [gridConfig]= "assignGridConfig"
@@ -379,7 +379,7 @@
                                     [results]= "assignGridData"
                                     [lang]= "vari[0]"
                                     >
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -431,14 +431,14 @@
                     {{warningMessage}}
                 </div>
                 <div class='col-sm-12'>
-                    <tip-grid-angular
+                    <tip-grid
                         #inventoryGrid
                         [gridContainer]= "inventoryGridContainer"
                         [gridConfig]= "inventoryGridConfig"
                         [results]= "inventoryGridData"
                         [lang]= "vari[0]"
                         >
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
                 <div style="clear: both;"></div>
             </div>
@@ -471,14 +471,14 @@
             </div>
             <div class="modal-body">
                 <div class='col-sm-12'>
-                    <tip-grid-angular
+                    <tip-grid
                         #failedCriteriaListGrid
                         [gridContainer]= "failedCriteriaListGridContainer"
                         [gridConfig]= "failedCriteriaListGridConfig"
                         [results]= "failedCriteriaListGridData"
                         [lang]= "vari[0]"
                         >
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
                 <div style="clear: both;"></div>
             </div>
@@ -596,7 +596,7 @@
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <tip-grid-angular
+                        <tip-grid
                             #bomPartRevDataGrid
                             [gridContainer]= "selectBOMPartRevContainer"
                             [gridConfig]= "bomPartRevGridConfig"
@@ -605,7 +605,7 @@
                             [lang]= "vari[0]"
                             >
                             <!-- [gridHelper]="bomPartRevGridHelper" -->
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

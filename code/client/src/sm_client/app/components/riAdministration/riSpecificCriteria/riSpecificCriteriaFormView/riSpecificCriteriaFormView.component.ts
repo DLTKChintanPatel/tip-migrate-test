@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
@@ -47,7 +47,7 @@ import { CharManagementFormView } from '../../../charManagement/charManagementFo
     templateUrl: './riSpecificCriteriaFormView.html'
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: RiSpecificCriteriaDomain;
@@ -155,7 +155,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService)
         this.riSpecificCriteriaFormViewService = riSpecificCriteriaFormViewService;
         this.domain = riSpecificCriteriaDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.setAttachmentBarsInCommon(this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar);
         this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
@@ -219,11 +219,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     ngAfterViewInit(): void {
-        this.riSpecificCriteriaHistoryListGridHelper = new GridHelper(this.dataService, this.riSpecificCriteriaHistoryListGridContainer, 
+        this.riSpecificCriteriaHistoryListGridHelper = new GridHelper(this.angularDataService, this.riSpecificCriteriaHistoryListGridContainer, 
             this.riSpecificCriteriaHistoryListGenericName, this.auditDataGrid.getGridInstance());
-        this.requiredToolsGridHelper = new GridHelper(this.dataService, this.requiredToolsGridContainer, 
+        this.requiredToolsGridHelper = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, 
             this.requiredToolsGenericName, this.requiredToolDataGrid.getGridInstance());
-        this.customDataCalcGridHelper = new GridHelper(this.dataService, this.customDataCalcGridContainer, 
+        this.customDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, 
             this.customDataCalcGridGenericName, this.customDataGrid.getGridInstance());
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig();

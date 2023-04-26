@@ -12,6 +12,7 @@ import { CustomElementDTOExtendedType, DataSegmentDomain } from '../dataSegment.
 import { DataSegmentService } from '../dataSegment.service';
 import { DataSegmentCommonController } from '../dataSegmentCommon.controller';
 import { DataSegmentListService } from './dataSegmentList.service';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'data-segment-list',
@@ -50,7 +51,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
 
         this.initializeVariables();
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
-            this.vari = this.dataSegmentListService.dataService.returnLanguage();
+            this.vari = this.dataSegmentListService.angularDataService.returnLanguage();
             this.dataSegmentListGridConfig = this.getListGridConfig();
             this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         });
@@ -67,7 +68,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
         this.dataSegmentGridHelper = new GridHelper(
-            this.dataService,
+            this.angularDataService,
             this.dataSegmentListGridContainer,
             this.dataSegmentListGenericName,
             this.dataGrid.getGridInstance()
@@ -78,8 +79,8 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
     }
 
     initializeVariables(){
-        this.dataSegmentListGridContainer   = this.enums.DATA_SEGMENT_LIST_GRID_CONTAINER;
-        this.dataSegmentListGenericName     = this.enums.DATA_SEGMENT_LIST_GENERIC_NAME;
+        this.dataSegmentListGridContainer   = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_LIST_GRID_CONTAINER;
+        this.dataSegmentListGenericName     = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_LIST_GENERIC_NAME;
         this.dataSegmentListGridCanEdit     = false;
         this.dataSegmentGridData            = [];
         // this.warningMessage                 = "";

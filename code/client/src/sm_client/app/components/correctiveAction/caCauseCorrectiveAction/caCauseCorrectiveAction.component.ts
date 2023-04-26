@@ -6,7 +6,7 @@ import lodash from "lodash";
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
-import { NotificationService } from "../../../common/notification/notification.svc";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaPwadmin } from "../../../common/dataservice/domain/caPwadmin.model";
 import { CaCauseCorrectiveActionService } from "./caCauseCorrectiveAction.service";
@@ -123,7 +123,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-		this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.angularDataService = tipSharedService.angularDataService;
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';
@@ -1416,17 +1417,17 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 		this.caType = this.domain.getCaType();
 		this.updateRecordsToElementsRelation();
-		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-		let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-		let subTierSupplierView = uiLayoutUtils.getViewWithoutDataSources(this.subTierSupplierView);
-		let causeDescriptionView = uiLayoutUtils.getViewWithoutDataSources(this.causeDescriptionView);
-		let correctiveActionDescView = uiLayoutUtils.getViewWithoutDataSources(this.correctiveActionDescView);
-		let preventiveActionDescView = uiLayoutUtils.getViewWithoutDataSources(this.preventiveActionDescView);
-		let rootCauseView = uiLayoutUtils.getViewWithoutDataSources(this.rootCauseView);
-		let humanFactorView = uiLayoutUtils.getViewWithoutDataSources(this.humanFactorView);
-		let firstPassYieldView = uiLayoutUtils.getViewWithoutDataSources(this.firstPassYieldView);
-		let permanentView = uiLayoutUtils.getViewWithoutDataSources(this.permanentView);
-		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+		let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+		let subTierSupplierView = uiLayoutUtils.getViewWithoutDataSources(this.subTierSupplierView, true);
+		let causeDescriptionView = uiLayoutUtils.getViewWithoutDataSources(this.causeDescriptionView, true);
+		let correctiveActionDescView = uiLayoutUtils.getViewWithoutDataSources(this.correctiveActionDescView, true);
+		let preventiveActionDescView = uiLayoutUtils.getViewWithoutDataSources(this.preventiveActionDescView, true);
+		let rootCauseView = uiLayoutUtils.getViewWithoutDataSources(this.rootCauseView, true);
+		let humanFactorView = uiLayoutUtils.getViewWithoutDataSources(this.humanFactorView, true);
+		let firstPassYieldView = uiLayoutUtils.getViewWithoutDataSources(this.firstPassYieldView, true);
+		let permanentView = uiLayoutUtils.getViewWithoutDataSources(this.permanentView, true);
+		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
 		let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView, "subTierSupplierView": subTierSupplierView, "causeDescriptionView": causeDescriptionView, "correctiveActionDescView": correctiveActionDescView, "preventiveActionDescView": preventiveActionDescView, "rootCauseView": rootCauseView, "humanFactorView": humanFactorView, "firstPassYieldView": firstPassYieldView, "permanentView": permanentView, "popupView": popupView };
 		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -2271,9 +2272,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.causeAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.causeAttachSettings.attachmentGrp;
 
-            this.dataService.copyAttachments( copyAttachmentsDTO )
-                .then( result => {
-                    this.caLineItem.attachGrpCause = this.causeAttachSettings.attachmentGrp = result.data;
+            this.angularDataService.copyAttachments( copyAttachmentsDTO )
+                .subscribe( result => {
+                    this.caLineItem.attachGrpCause = this.causeAttachSettings.attachmentGrp = result;
                     this.caLineItem.isCauseAttachmentRevised = 'T';
                 } );
         }

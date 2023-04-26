@@ -39,10 +39,10 @@ export class InterceptorService implements HttpInterceptor {
 
         return next.handle(modifiedReq).pipe(
             map(res => {
-                if((res instanceof HttpResponse)
-                    && this.canBeDecrypted(request, excludedURL)){
-                    res = res.clone({body : this.responseSanityCheck(res)? JSON.parse(this.encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), res.body.Response.response)) : res.body})
-                }
+                // if((res instanceof HttpResponse) 
+                //     && this.canBeDecrypted(request, excludedURL)){
+                //     res = res.clone({body : this.responseSanityCheck(res)? JSON.parse(this.encryptDecryptService.decrypt(sessionStorage.getItem("passphrase"), res.body.Response.response)) : res.body})
+                // }
                 console.log("Passed through the interceptor in response");
                 return res
             }),
@@ -95,11 +95,11 @@ export class InterceptorService implements HttpInterceptor {
 
 
 
-        if (!(excludedURL && excludedURL.length > 0)) {
-                    if (body && body.length > 0) {
-                       body = this.encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"),body);
-                    }
-            }
+        // if (!(excludedURL && excludedURL.length > 0)) {
+        //             if (body && body.length > 0) {
+        //                body = this.encryptDecryptService.encrypt(sessionStorage.getItem("passphrase"),body);
+        //             }
+        //     }
            const modifiedReqTemp =  request.clone({
                     headers: tempHeaders,
                     withCredentials: true,

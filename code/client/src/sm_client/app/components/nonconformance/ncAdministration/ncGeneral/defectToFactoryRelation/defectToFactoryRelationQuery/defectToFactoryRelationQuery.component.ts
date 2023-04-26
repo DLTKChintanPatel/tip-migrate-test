@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { DefectToFactoryRelationQueryService } from './defectToFactoryRelationQuery.service';
 import {DefectToFactoryRelationDomain} from '../defectToFactoryRelation.domain';
@@ -22,7 +22,7 @@ import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelat
   })
 export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy {
     defectToFactoryRelationQueryService: DefectToFactoryRelationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DefectToFactoryRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -32,16 +32,16 @@ export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonC
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent : DefectCodeFindFormComponent;
 
-    constructor(defectToFactoryRelationQueryService: DefectToFactoryRelationQueryService, dataService: DataService, 
+    constructor(defectToFactoryRelationQueryService: DefectToFactoryRelationQueryService, angularDataService: AngularDataService, 
         defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectToFactoryRelationQuery", defectToFactoryRelationQueryService,dataService, messageDialogBoxService, uiRouter, defectToFactoryRelationDomain, tipSharedService);
+        super("defectToFactoryRelationQuery", defectToFactoryRelationQueryService,angularDataService, messageDialogBoxService, uiRouter, defectToFactoryRelationDomain, tipSharedService);
         
         this.defectToFactoryRelationQueryService = defectToFactoryRelationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = defectToFactoryRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

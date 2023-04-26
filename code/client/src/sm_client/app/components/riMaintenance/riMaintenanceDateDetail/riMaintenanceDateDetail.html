@@ -48,14 +48,14 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <tip-grid-angular
+                <tip-grid
                     [gridContainer]="riMaintenanceDateDetailListGridContainer" 
                     [gridConfig]="riMaintenanceDateDetailListGridConfig" 
                     [results]="riMaintenanceDateDetailListData" 
                     [stateGenericName]="riMaintenanceDateDetailListGenericName"
                     [gridHelper]="riMaintenanceDateDetailGridHelper"
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
         <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin && isFromRiUIConfig"></tip-validation-type-info>

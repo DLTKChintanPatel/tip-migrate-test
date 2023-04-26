@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AssetCategoryFormViewService } from './assetCategoryFormView.service';
 import { AssetCategoryDomain } from '../assetCategory.domain';
@@ -16,7 +16,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     templateUrl: './assetCategoryFormView.html'
 })
 export class AssetCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AssetCategoryDomain;
     uiRouter: UIRouter;
     record: GtCategoryResponseDTO;
@@ -24,13 +24,13 @@ export class AssetCategoryFormView extends BaseComponentController implements On
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(private assetCategoryFormViewService: AssetCategoryFormViewService, dataService: DataService,
+    constructor(private assetCategoryFormViewService: AssetCategoryFormViewService, angularDataService: AngularDataService,
         assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetCategoryFormView", dataService, uiRouter, assetCategoryDomain, tipSharedService)
+        super("assetCategoryFormView", angularDataService, uiRouter, assetCategoryDomain, tipSharedService)
 
         this.domain = assetCategoryDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = {};
     }
 

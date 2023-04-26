@@ -1,13 +1,13 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import DataService from "../../common/dataservice/dataService";
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
 import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
 import { ReassignRskRequestDTO } from "../../common/dataservice/dto/reassignRskRequestDTO.model";
+import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { RiskManagementRequestDTO } from "../../common/dataservice/dto/riskManagementRequestDTO.model";
 import { RskCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
 import { RskCustomDataGetRequestDTO } from "../../common/dataservice/dto/rskCustomDataGetRequestDTO.model";
@@ -23,7 +23,7 @@ import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
     providedIn: "root"
 })
 export class RiskManagementService {
-    constructor ( private dataService: DataService, private angularDataService: AngularDataService ) {
+    constructor ( private angularDataService: AngularDataService ) {
         
     }
     getRskData ( params: RiskManagementRequestDTO ) {
@@ -55,7 +55,7 @@ export class RiskManagementService {
     }
 
     getRskTypesToCreate() {
-        let userData: any = this.dataService.getUser().getUserData();
+        let userData: any = this.angularDataService.getUser().getUserData();
         let params: BaseRequestDTO = {
             "businessUnit": userData.businessUnit
         };
@@ -65,6 +65,10 @@ export class RiskManagementService {
 
     processToNextStatus(params: RskProcessStatusRequestDTO) {
         return this.angularDataService.processToNextRSKStatus(params).pipe(map(result => result.body));
+    }
+
+    updateRecordLockWithNewSession(request: RecordLockingRequestDTO) {
+        return this.angularDataService.updateRecordLockWithNewSession(request).pipe(map(result => result.body));
     }
 
     getRskTypeListGridColumns(lang: Map<string, string>) : TipGridColumn[] {

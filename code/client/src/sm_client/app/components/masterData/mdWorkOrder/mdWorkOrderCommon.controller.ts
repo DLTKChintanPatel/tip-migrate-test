@@ -10,7 +10,7 @@ import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "./mdWorkOrder.domain
 export class MdWorkOrderCommonController extends BaseComponentController {
 
     constructor(public name: string,public domain: MdWorkOrderDomain,public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.activate();
     }
 

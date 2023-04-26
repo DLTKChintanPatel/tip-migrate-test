@@ -3,13 +3,12 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GridComponent, getAllSortOptions } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent, getAllSortOptions, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TmPersonnelToSkillRelationCommonController } from './../tmPersonnelToSkillRelationCommon.controller';
 import { TmPersonnelToSkillRelationService } from './../tmPersonnelToSkillRelation.service';
 import { ExtendedPersonnelToSkillRelationObject, TmPersonnelToSkillRelationDomain } from './../tmPersonnelToSkillRelation.domain';
-import { gridDoubleClick } from 'src/sm_client/app/components/grid/grid.controller';
 import { TmPersonnelToSkillRelationListService } from './tmPersonnelToSkillRelationList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType, QueryBuilderConfig } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
@@ -59,8 +58,9 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
         if (!this.domain.addCol) {
             this.domain.addCol = {};
 
-            this.domain.addCol.active = {
-                "display": 'ACTIVE',
+            this.domain.addCol.activeNullOption = {
+                "display": true,
+                "label":   'ACTIVE',
                 "val":     true
             };
         }
@@ -84,13 +84,13 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     }
 
     ngAfterViewInit(): void {
-        this.tmPersonnelToSkillRelationListGridHelper = new GridHelper(this.dataService, this.tmPersonnelToSkillRelationListGridContainer, this.tmPersonnelToSkillRelationListGenericName, this.tmPersonnelToSkillRelationListGrid.getGridInstance());
+        this.tmPersonnelToSkillRelationListGridHelper = new GridHelper(this.angularDataService, this.tmPersonnelToSkillRelationListGridContainer, this.tmPersonnelToSkillRelationListGenericName, this.tmPersonnelToSkillRelationListGrid.getGridInstance());
 
         if ( this.vari ) {
             this.tmPersonnelToSkillRelationListGridConfig = this.listGetGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.tmPersonnelToSkillRelationListGridConfig = this.listGetGridConfig();
             });
         }
@@ -224,7 +224,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
             $log.info(`queryPersonnelToSkillRel received: ${new Date().getTime() - this.domain.startMs}`);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.warningMessage = data.message;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.clear();
                 // this.domain.headerFlagsReset();

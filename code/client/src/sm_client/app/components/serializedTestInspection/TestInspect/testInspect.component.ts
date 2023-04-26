@@ -1,5 +1,5 @@
 import { OnInit, OnDestroy, AfterViewInit, Component } from "@angular/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TestInspectDomain } from "./testInspect.domain";
 import { TestInspectCommonController } from "./testInspectCommon.controller";

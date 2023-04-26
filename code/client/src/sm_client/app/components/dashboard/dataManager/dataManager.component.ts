@@ -80,7 +80,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     constructor(private dataManagerService: DataManagerService, tipSharedService: TipSharedService) {
-        super("dataManager", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super("dataManager", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
     }
 
     ngOnInit(): void {
@@ -95,21 +95,19 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
     onConstructor(): void {
 
-        // REST.set(this, dataService);
+        // REST.set(this, angularDataService);
      
         // this.vari;
 
         super.activate();
 
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         let lastPasswordChangeDate = this.userData.lastPasswordChangeDate;
         let frcPasswordChg = 0;
 
         this.setLanguage();
-
-      
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', (event, arg) => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
             this.loadAggregateFunctions();
         });
 
@@ -117,8 +115,8 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             this.dataManagerGridConfig = this.getDataManagerGridConfig();
             this.lang = this.vari[0];
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', (event, arg) => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.dataManagerGridConfig = this.getDataManagerGridConfig();
                 this.lang = this.vari[0];
                 this.loadAggregateFunctions();
@@ -183,7 +181,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
    
 
     setLanguage(): void {
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         if (this.vari && this.vari.length > 0) {
             this.lang = this.vari[0];
         }
@@ -667,7 +665,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         this.dataManagerService.getDefaultEmailTemplate(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.lastClickedCell = null;
                 this.initAddDataSet();
@@ -731,7 +729,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
                 dataToBeSaved.drillDownTable = this.entityMapping[this.addDataSet.dataSource];
             }
 
-            this.dataService[methodToBeCalled](dataToBeSaved).then(data => {
+            this.angularDataService[methodToBeCalled](dataToBeSaved).then(data => {
                 this.lastClickedCell = null;
                 this.loadDataManagerGrid();
             });
@@ -739,23 +737,17 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             hideModal("#AddDataSetModal");
         } else {
             let warningMessage = this.getVariMessage("REQUIRED_FIELDS_FOR_THE_QUERY_BUILDER_ARE_MISSING");
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     deactivateDataSet() {
         this
-            .dataService
+            .angularDataService
             .deactivateDataSet({
                 "queryId": this.lastClickedCell.data.itemId
             })
-            .then(data => {
-                if (data.data && data.data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.data.message });
-                } else {
-                    this.loadDataManagerGrid();
-                }
-            }, err => {
+            .subscribe(data => {
                 this.loadDataManagerGrid();
             });
     }
@@ -1152,7 +1144,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     captureConditions() {
         $log.info("captureConditions");
         let conditions = [];
-        let delim = "[" + this.dataService.getListDelimiters() + "]";
+        let delim = "[" + this.angularDataService.getListDelimiters() + "]";
         $log.info("delim: " + delim);
         let sreg = new RegExp(delim);
         $log.info("sreg: " + sreg);
@@ -1362,7 +1354,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
     addFreeformQuery() {
         let warningMessage = this.vari[0].FREEFORM_QUERY_MODAL_TYPE_QUESTION;
-        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.isDrillDown = "T";
@@ -1381,7 +1373,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         };
         return this.dataManagerService.getAllowedbusinessUnitList(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.avaliableBusinessUnitList = [];
                 let idx = 1;
@@ -1439,7 +1431,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         let querySQL = this.getFreeFormQuery();
         if (!querySQL.toUpperCase().startsWith("SELECT")) {
             let warningMessage = this.vari[0].QUERY_MISSING_STARTING_SELECT;
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         let params = {
@@ -1449,10 +1441,10 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         this.dataManagerService.testQuery(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', data.queryResult);
-                this.tipSharedService.messageDialogBoxAngularService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -1471,7 +1463,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         }
 
         if (!isValid) {
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }
@@ -1515,15 +1507,15 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             this.dataManagerService.testDefinedQuery(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let successMessage = this.vari[0].SUCCESSFUL_QUERY_TEST.replace('%d%', data.queryResult);
-                    this.tipSharedService.messageDialogBoxAngularService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         } else {
             let warningMessage = this.getVariMessage("REQUIRED_FIELDS_FOR_THE_QUERY_BUILDER_ARE_MISSING");
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -1547,7 +1539,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         }
 
         if (!isValid) {
-            this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }

@@ -1,4 +1,4 @@
-import { LocalizationService } from "src/sm_client/app/common/localizationServiceAngular/localizationService";
+import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -8,7 +8,7 @@ import { ChTypeDomain } from "./chType.domain";
 export class ChTypeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     constructor(name: string, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     onInit(): void {
@@ -77,7 +77,7 @@ export class ChTypeCommonController extends BaseComponentController {
         return this.domain.localizationService.edited;
     }
 
-    showWarningMessage(msg: string): Promise<void> {
+    showWarningMessage(msg: string): Promise<any> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
     }
 }

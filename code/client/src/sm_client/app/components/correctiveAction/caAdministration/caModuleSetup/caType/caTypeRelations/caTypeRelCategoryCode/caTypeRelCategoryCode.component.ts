@@ -17,6 +17,7 @@ import { GenericRelationTabUtils } from '../../../../../../common/genericRelatio
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelCategoryCodeService } from './caTypeRelCategoryCode.service';
 import { CategoryCodeFindFormComponent } from '../../../../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'ca-type-rel-category-code',
@@ -59,8 +60,8 @@ export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnI
 		this.fromModule = "CA_APPROVALS_NO_DEFAULT";
 		this.gridData = [];
 		this.selectedRelation = {};
-		this.gridContainer = this.enums.CA_TYPE_REL_CATEGORY_CODE_LIST_GRID_CONTAINER;
-		this.gridContainerGenericName = this.enums.CA_TYPE_REL_CATEGORY_CODE_LIST_GRID_GENERIC_NAME;
+		this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_CATEGORY_CODE_LIST_GRID_CONTAINER;
+		this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_TYPE_REL_CATEGORY_CODE_LIST_GRID_GENERIC_NAME;
 		this.selectedRelationIndex = 0;
 		this.isCreatingNewRelation = false;
 		this.domain.relationDataEdited = false;
@@ -77,7 +78,7 @@ export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnI
 	}
 
 	ngAfterViewInit() {
-		this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+		this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
 		this.loadGridData();
 	}
 

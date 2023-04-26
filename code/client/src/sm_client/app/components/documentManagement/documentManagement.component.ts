@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { DocumentManagementController } from "./documentManagement.controller";
 import { DocumentManagementDomain } from "./documentManagement.domain";
@@ -13,11 +13,11 @@ import { DocumentManagementService } from "./documentManagement.service";
   })
 export class DocumentManagement extends DocumentManagementController implements OnInit, OnDestroy {
 
-    constructor(dataService: DataService,private domain: DocumentManagementDomain,private documentManagementService: DocumentManagementService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
-        super('documentManagement', dataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService,private domain: DocumentManagementDomain,private documentManagementService: DocumentManagementService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+        super('documentManagement', angularDataService, uiRouter, tipSharedService);
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

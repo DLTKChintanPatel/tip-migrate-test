@@ -17,7 +17,6 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
 import { DefectCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module';
 import { AssetNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
 import { NonconformanceFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.module';
-import infoDrilldownFormModule from 'src/sm_client/app/components/common/infoDrilldownForm/infoDrilldownForm';
 import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
 import { LinkedNcCreationPromptModule } from 'src/sm_client/app/components/tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module';
 import { DxHtmlEditorModule } from 'devextreme-angular';

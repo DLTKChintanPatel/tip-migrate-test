@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {IpMasterRelationService} from './ipMasterRelation.service';
@@ -23,7 +23,7 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
   })
 export class IpMasterRelation extends IpMasterRelationCommonController implements OnInit, OnDestroy{
     ipMasterRelationService: IpMasterRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: IpMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -44,7 +44,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
         super("ipMasterRelation", ipMasterRelationService, ipMasterRelationDomain, tipSharedService);
 
         this.domain = ipMasterRelationDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.ipMasterRelationService = ipMasterRelationService;
         this.uiRouter = tipSharedService.uiRouter;
@@ -83,7 +83,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
     }
 
     openOperationFindForm() {
-        this.lookupParams = {
+        this.domain.lookupParams = {
             "unsetAll":  true,
             "appliesTo": [ "APPLIES_TO_IP" ]
         };
@@ -97,12 +97,6 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
             this.domain.partNumberFindFormComponent.loadComponent().then(component => {
                 component.showFindForm();
             });
-        }
-    }
-
-    selectOperationFind(selectRow: OperationFindFormEvent) {
-        if (selectRow && selectRow.length > 0) {
-            this.domain.currentSelectedRecord.operationCode = selectRow[0].operationCode;
         }
     }
 

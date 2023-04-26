@@ -3,7 +3,7 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
@@ -194,7 +194,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 $log.info("getRIIdent results: ", data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                     this.domain.riIdentRec = data;
@@ -382,7 +382,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         };
         firstValueFrom(self.riInitiationService.getItemMaster(params1)).then(result => result).then(data1 => {
             if (data1.message) {
-                self.tipSharedService.messageDialogBoxAngularService.show(data1.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.tipSharedService.messageDialogBoxService.show(data1.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (self.domain.riSetup.deactivateFaiForCots == 'T' && data1.itemMaster.cotsItem == 'T' && !this.isSourceInspRecord()) {
                 self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
             } else if (self.domain.riSetup.activateFirstArticle == 'T' && !this.isSourceInspRecord()) {
@@ -403,7 +403,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                         let line1 = self.getVariMessage('REACTIVATED_FAI_1');
                         let line2 = self.getVariMessage('REACTIVATED_FAI_2').replace('%1%', chkData.reactivateReason);
                         let line3 = self.getVariMessage('REACTIVATED_FAI_3');
-                        self.tipSharedService.messageDialogBoxAngularService.show(`${line1}\n\n${line2}\n\n${line3}`, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(choice => {
+                        self.tipSharedService.messageDialogBoxService.show(`${line1}\n\n${line2}\n\n${line3}`, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(choice => {
                             if (choice == self.enums.MESSAGE_DIALOG_BOX.YES) {
                                 self.inspectionParams.iitype = 'F';
                             } else if (choice == self.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -679,7 +679,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         if (this.domain.riSetup.notifyFai == 'T') {
             let msg = this.vari[0][key];
             msg = msg.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                 if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.isSourceInspRecord()) {
                         this.inspectionParams.iitype = 'F';
@@ -709,7 +709,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     inspectionTypeChanged() {
         if (this.oldIitype == 'F' && this.inspectionParams.iitype != 'F' && this.domain.riSetup.notifyFai == 'T') {
             let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                 if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.isSourceInspRecord()) {
                         this.inspectionParams.iitype = 'F';
@@ -798,7 +798,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 });
             }
         } else {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("SERIAL_NUMBERS_CANNOT_BE_ASSIGNED_WITH_ONLY_PARTIAL_TRACEABLE_ELEMENTS"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SERIAL_NUMBERS_CANNOT_BE_ASSIGNED_WITH_ONLY_PARTIAL_TRACEABLE_ELEMENTS"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -808,7 +808,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 element.openRITraceabilityModal(true);
            })
         } else {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage("TRACEABLE_ELEMENTS_CANNOT_BE_ADDED_WITH_ONLY_PARTIAL_SERIAL_NUMBER_ASSIGNMENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("TRACEABLE_ELEMENTS_CANNOT_BE_ADDED_WITH_ONLY_PARTIAL_SERIAL_NUMBER_ASSIGNMENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -834,7 +834,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         this.riInitiationService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
             .subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxAngularService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.riAssociatedSubTierSuppliersGridData = data.subtiers ? data.subtiers : [];
                     this.openRiAssociatedSubTierSuppliersModal();

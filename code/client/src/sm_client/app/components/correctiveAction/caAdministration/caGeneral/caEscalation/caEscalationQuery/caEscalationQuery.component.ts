@@ -6,7 +6,7 @@ import { CaEscalationQueryService } from './caEscalationQuery.service';
 import {CaEscalationDomain} from '../caEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -20,27 +20,26 @@ import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/
 	templateUrl: './caEscalationQuery.html'
   })
 export class CaEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
     vari: any[];
     domain: CaEscalationDomain;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindFormComponent: CorrectiveActionFindFormComponent;
     caNumberMRUValues: any;
 
-    constructor(private caEscalationQueryService: CaEscalationQueryService, dataService: DataService, 
+    constructor(private caEscalationQueryService: CaEscalationQueryService, 
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalationQuery", dataService, uiRouter, caEscalationDomain, tipSharedService);
+        super("caEscalationQuery",  tipSharedService.angularDataService, uiRouter, caEscalationDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = caEscalationDomain;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.domain.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
     }
 
     ngOnInit(): void {
         super.onInit();
         this.getCaTypeList();
-        this.caNumberMRUValues = this.dataService.getMRUList("caNumberMRU");
+        this.caNumberMRUValues = this.angularDataService.getMRUList("caNumberMRU");
     }
 
     ngOnDestroy(): void {
@@ -76,7 +75,7 @@ export class CaEscalationQuery extends BaseComponentController implements OnInit
             return;
         }
         if (this.domain.queryData.canumber) {
-            this.dataService.addMRUEntry('caNumberMRU', this.domain.queryData.canumber);
+            this.angularDataService.addMRUEntry('caNumberMRU', this.domain.queryData.canumber);
         }
         let params = {
             "selectedCaType":      this.domain.queryData.caType ? this.domain.queryData.caType : null,

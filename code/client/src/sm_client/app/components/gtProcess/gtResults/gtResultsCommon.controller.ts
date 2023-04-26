@@ -13,7 +13,7 @@ import { GtCalResultExt, GtProcessDomain } from "../gtProcess.domain";
 import { GtProcessService } from "../gtProcess.service";
 import { GtProcessCommonController } from "../gtProcessCommon.controller";
 import { GtResultsService } from "./gtResults.service";
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { StandardToolUsedObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedObj.model';
 import { GtProcCalibPmResultsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model';
 import { GtCalResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalResultRequestDTO.model';
@@ -47,7 +47,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
     
     constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService,
         public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, domain, notificationService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, domain, notificationService);
 
     }
 
@@ -295,7 +295,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
         });
     }
 
-    getMemoText(mtsn: number): Promise<string> {
+    getMemoText(mtsn: number): Promise<any> {
         return new Promise((resolve, reject) => {
             if (!mtsn) {
                 resolve('');

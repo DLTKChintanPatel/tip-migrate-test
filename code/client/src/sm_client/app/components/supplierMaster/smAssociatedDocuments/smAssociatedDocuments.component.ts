@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -159,8 +159,8 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     }
 
     ngAfterViewInit(): void {
-        this.smAssociatedDocumentsGridHelper = new GridHelper(this.dataService, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.smAssociatedDocumentsGrid.getGridInstance());
-        this.smDocumentsSubmittalGridHelper = new GridHelper(this.dataService, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName, this.smDocumentsSubmittalGrid.getGridInstance());
+        this.smAssociatedDocumentsGridHelper = new GridHelper(this.angularDataService, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.smAssociatedDocumentsGrid.getGridInstance());
+        this.smDocumentsSubmittalGridHelper = new GridHelper(this.angularDataService, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName, this.smDocumentsSubmittalGrid.getGridInstance());
         this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
         this.smDocumentsSubmittalGridConfig = this.getDocumentsSubmittalListGridConfig();
     }

@@ -66,6 +66,12 @@ export class TmPersonnelToSkillRelationListService {
             dataField: 'businessUnit',
             dataType:  'string',
             caption:   lang['BUSINESS_UNIT']
+        },
+        {
+            alignment: 'center',
+            dataField: 'rStatus',
+            dataType:  'string',
+            caption:   lang['ACTIVE']
         }
         ];
         return columns;
