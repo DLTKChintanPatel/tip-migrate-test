@@ -954,7 +954,7 @@ public class SupplierMasterController {
         List<DmDocumentResultDTO> resultList = null;
         try {
             if ( req != null && req.validate() ) {
-                response = new DmDocumentListResultDTO();
+                response = supplierMasterService.validateRequest( req );
                 resultList = supplierMasterService.getDmDocumentList( req );
                 response.setResultList( resultList );
             }
