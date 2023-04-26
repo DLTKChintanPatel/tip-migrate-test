@@ -384,7 +384,7 @@ export class WOOpStepRelService {
             {
                 "alignment":    'center',
                 "dataField":    'stepQty',
-                "caption":      lang.STEP_QTY,
+                "caption":      lang.STEP_QUANTITY,
                 "allowEditing": false,
                 "dataType":     'number'
             },
