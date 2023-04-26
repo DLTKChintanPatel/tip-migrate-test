@@ -7908,6 +7908,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
 
+    // 4619
     createBatchClicked(groupManagementInfo?: OperationStepBatchDTO, isFromSfeInstruction: boolean = false): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt && this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)) {
             this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this).then(result => {
@@ -7968,7 +7969,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.currentSelectedBatch = {};
         this.updateBatchLockStatus(0, false);
         this.setCurrentBatchSerialNumbers();
-        let orderQty = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
+        let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty :
+        this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
         if (orderQty === 1) {
             this.domain.currentSelectedBatch.quantity = 1;
         } else if (!this.domain.workOrderSerializable) {
@@ -8841,7 +8843,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     
     doBatchValidation(groupManagementInfo?: OperationStepBatchDTO): boolean {
-        let orderQuantity = objectIsEmpty(groupManagementInfo) ? this.domain.orderQty : groupManagementInfo.workOrderQty;
+        let orderQuantity = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.stepQty : groupManagementInfo.workOrderQty;
         if (isNullOrEmpty(this.domain.currentSelectedBatch.quantity)) {
             let preventionMsg = this.getVariMessage("THE_WORKING_QUANTITY_CAN_NOT_BE_ZERO");
             this.messageDialogBoxService.show(preventionMsg, MESSAGE_DIALOG_BOX.OK);
