@@ -4948,12 +4948,12 @@ public class InspectionService {
                             break;
                     }
                 }
-                if ( cntP == 0 && cntO > 0 ) {
-                    resultPair = new ResultAndMessage();
-                    resultPair.setIsSuccessful( false );
-                    resultPair.setMessage( "WARNING_ENTER_VALID_OPERATION_CODE" );
-                    addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
-                }
+            }
+            if ( cntP == 0 && cntO > 0 ) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful( false );
+                resultPair.setMessage( "WARNING_ENTER_VALID_OPERATION_CODE" );
+                addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
             }
         }
         if(StringUtils.isEmpty(rec.getPartRevision()) && !"T".equals(ipSetup.getIgnorePartRev())) {
