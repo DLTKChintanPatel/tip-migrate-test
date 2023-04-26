@@ -35,6 +35,7 @@ import { AttachmentCopyRequestDTO } from "../../common/dataservice/dto/attachmen
 import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
 import { SaveInspectionRowRequestDTO } from "../../common/dataservice/dto/saveInspectionRowRequestDTO.model";
 import { map } from "rxjs/operators";
+import { GetGWorkOrderOperationStepsListRequestDTO } from "../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -1195,7 +1196,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 qtySum = parseFloat(qtySum.toString()) + parseFloat(item.quantity);
             }
             if ( this.domain.locus == 'SFE' ) {
-                if (qtySum > this.domain.woInfo.orderQty) {
+                if (qtySum > this.domain.stepQty) {
+
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('SUM_OF_QTY_LESS_OR_EQUAL_WO'), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
@@ -2063,7 +2065,6 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "operationCode",
                 "ngBlurEvent":   this.getOperationCodeData.bind(this),
                 "ngClickEvent":  this.openOperationCodeFindForm.bind(this),
-                "ngChangeEvent": this.operationCodeChanged.bind(this),
                 "maxlength":         "15"
             },
             {
@@ -2078,6 +2079,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "stepOrder",
                 "ngClickEvent":  this.openStepSubStepFindForm.bind(this),
                 "ngChangeEvent": this.operationStepChanged.bind(this),
+                "ngBlurEvent":   this.getRouting.bind(this),
                 "maxlength":         "10"
             },
             {
@@ -2092,6 +2094,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "stepOrderSub",
                 "ngClickEvent":  this.openStepSubStepFindForm.bind(this),
                 "ngChangeEvent": this.operationStepChanged.bind(this),
+                "ngBlurEvent":   this.getRouting.bind(this),
                 "maxlength":         "10"
             },
             {
@@ -3143,11 +3146,6 @@ export class IpInspectCommonController extends BaseComponentController {
         this.newRec.lotCode = woRec.lotCode;
         this.newRec.warehouse = woRec.warehouse;
         this.newRec.contract = woRec.contract;
-        // if ( this.isSerialized() ) {
-        this.getSerialNumbersData();
-        // } else {
-        // this.newRec.lotQty = rowData.orderQty;
-        // }
         let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
         this.setFlagOfIpCreationValidation(!preventCreatingIP);
         this.getPartNumberData().then( () => {
@@ -3250,35 +3248,26 @@ export class IpInspectCommonController extends BaseComponentController {
         if (this.domain.locus != "SFE") {
             this.workOrderModified = true;
         }
-        this.populateStepSubStep();
     }
+
+    // populateStepSubStep() {
+    //     if (this.newRec && !isNullOrEmpty(this.newRec.workOrder) && !isNullOrEmpty(this.newRec.operationCode)) {
+    //         this.getStepSubStep().then(data => {
+    //             if (data && data.length > 0) {
+    //                 this.newRec.stepOrder = data[0].stepOrder;
+    //                 this.newRec.stepOrderSub = data[0].stepOrderSub;
+    //                 this.operationStepChanged();
+    //             }
+    //         });
+    //     }
+    // }
 
     populateStepSubStep() {
         if (this.newRec && !isNullOrEmpty(this.newRec.workOrder) && !isNullOrEmpty(this.newRec.operationCode)) {
-            this.getStepSubStep().then(data => {
-                if (data && data.length > 0) {
-                    this.newRec.stepOrder = data[0].stepOrder;
-                    this.newRec.stepOrderSub = data[0].stepOrderSub;
-                    this.operationStepChanged();
-                }
+            this.getRouting().then(() => {
+                this.getSerialNumbersData();
             });
         }
-    }
-
-    getStepSubStep() {
-        let params = {
-            "workOrder":     this.newRec.workOrder,
-            "operationCode": this.newRec.operationCode,
-            "businessUnit":  this.userData.businessUnit,
-        };
-        return firstValueFrom(this.ipInspectService.findWorkOrderOperationStepsList(params)).then(data =>{
-            if (data.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                return data.operationCodeList;
-            }
-        });
     }
 
     operationStepChanged() {
@@ -3386,6 +3375,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         if (data.workOrder) {
                             this.setWorkOrderRelatedData(data.workOrder);
                             this.workOrderModified = false;
+                            this.populateStepSubStep();
                         }
                     }
                 });
@@ -3424,6 +3414,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 } else {
                     if (data.appliesToIp == 'T') {
                         this.autoFillProcessCodes();
+                        this.populateStepSubStep();
                     } else {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_IP'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                             setTimeout(() => {
@@ -3468,9 +3459,7 @@ export class IpInspectCommonController extends BaseComponentController {
         })
     }
 
-    operationCodeChanged() {
-        this.populateStepSubStep();
-    }
+   
     openStepSubStepFindForm() {
         if (isNullOrEmpty(this.newRec) || isNullOrEmpty(this.newRec.workOrder)) {
             let warningMessage = this.getVariMessage('INVALID_OPERATION_ROUTING_COMBINATION');
@@ -3840,5 +3829,25 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             } );
         }
+    }
+
+    getRouting() {
+        let params: GetGWorkOrderOperationStepsListRequestDTO = {
+            "workOrder":     this.newRec.workOrder,
+            "operationCode": this.newRec.operationCode,
+            "stepOrder":     this.newRec.stepOrder,
+            "stepOrderSub":  this.newRec.stepOrderSub,
+            "businessUnit":  this.userData.businessUnit
+        };
+        return this.ipInspectService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
+            data = data.data;
+            if (data) {
+                this.newRec.operationCode = data.operationCode;
+                this.newRec.stepOrder = data.stepOrder;
+                this.newRec.stepOrderSub = data.stepOrderSub;
+                this.newRec.lotQty = data.stepQty ? data.stepQty : this.newRec.lotQty;
+                this.domain.stepQty = this.newRec.lotQty;
+            }
+        });
     }
 }

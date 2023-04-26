@@ -466,6 +466,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.domain.inspectDetails.ipRec.lotQty = woRec.orderQty;
         this.domain.inspectDetails.ipRec.project = woRec.project;
         this.domain.inspectDetails.ipRec.lotCode = woRec.lotCode;
+        this.domain.stepQty = woRec.orderQty;
         this.getPartNumberData();
     }
 
@@ -775,7 +776,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
 
     validateIpChanges(): boolean {
         if (this.domain.inspectDetails.ipRec.lotQty === 0 ||
-            (!isNullOrEmpty(this.domain.inspectDetails.ipRec.workOrder) && this.domain.inspectDetails.ipRec.lotQty > this.domain.selectedWO.orderQty)) {
+            (!isNullOrEmpty(this.domain.inspectDetails.ipRec.workOrder) && this.domain.inspectDetails.ipRec.lotQty > this.domain.stepQty)) {
             let warningMessage = this.getVariMessage("INSP_QTY_WARNING_IP_CREATE");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
@@ -2018,6 +2019,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 this.domain.inspectDetails.ipRec.stepOrder = data.stepOrder;
                 this.domain.inspectDetails.ipRec.stepOrderSub = data.stepOrderSub;
                 this.domain.inspectDetails.ipRec.lotQty = data.stepQty ? data.stepQty : this.domain.inspectDetails.ipRec.lotQty;
+                this.domain.stepQty = this.domain.inspectDetails.ipRec.lotQty;
             }
         });
     }

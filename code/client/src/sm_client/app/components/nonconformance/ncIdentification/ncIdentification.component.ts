@@ -559,6 +559,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     if (this.goToApprovals) {
                         this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncapprovals", {});
                     } else {
+                        this.stepQty = data.stepQty;
                         this.setAccess();
                         this.initUISortingOptions();
                         this.loadNcIdentificationData();
@@ -698,6 +699,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.workOrder) {
                     this.workOrder = data.workOrder;
+                    if (!this.stepQty) {
+                        this.stepQty = this.workOrder.orderQty;
+                    }
                 } else {
                     this.workOrder = null;
                 }
