@@ -45,6 +45,9 @@
     <property name="appliesToApprovals" type="string">
       <column length="1" name="APPLIES_TO_APPROVALS" not-null="true"/>
     </property>
+    <property name="appliesToDashboard" type="string">
+      <column length="1" name="APPLIES_TO_DASHBOARD" default="'F'"/>
+    </property>
   </class>
 
   <database-object>
