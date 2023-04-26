@@ -4569,7 +4569,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     getCompletionQty(completeAll: boolean = false): void {
         this.completionQty = null;
         let mfgQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
-        let workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty ? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty : 0;
+        let stepOrderQty = this.getStepQty();
 
         if (!completeAll && (this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "P" || this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "M")) {
             this.getWitnessTransQuantity();
@@ -4577,7 +4577,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         } else if (!completeAll) {
             this.showPartialCompleteModal();
         } else {
-            this.completionQty = workOrderQty - mfgQty;
+            this.completionQty = stepOrderQty - mfgQty;
         }
     }
 
@@ -5019,7 +5019,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             resolveFunc = resolve;
             rejectFunc = reject;
         });
-        let workOrderQty = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty : groupManagementInfo.workOrderQty;
+        let stepOrderQty = objectIsEmpty(groupManagementInfo) ? this.getStepQty() : groupManagementInfo.workOrderQty;
         let qtyMfg = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : groupManagementInfo.qtyMfg;
         let launchExternalType = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.operation.launchExternalType : groupManagementInfo.launchExternalType;
         let reqSfeWitness = objectIsEmpty(groupManagementInfo) ? this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness : groupManagementInfo.reqSfeWitness;
@@ -5035,10 +5035,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
             this.resolveSingleStepCompletionPromise(false);
             rejectFunc();
-        } else if (completionQty > (workOrderQty - qtyMfg)) {
+        } else if (completionQty > (stepOrderQty - qtyMfg)) {
             hideModal("#sfeCompletePartialBatchSelctionPrompt");
             let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace("%1%", completionQty);
-            this.warningMessage = warningMessage.replace("%2%", workOrderQty - qtyMfg);
+            this.warningMessage = warningMessage.replace("%2%", stepOrderQty - qtyMfg);
             if (!objectIsEmpty(groupManagementInfo)) {
                 this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
             } else {
@@ -6633,6 +6633,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return gridConfig;
     }
 
+    // 4619
     prepareWorkOrderOperationStepParams(groupManagementInfo?: OperationStepBatchDTO): UpdateWorkOrderOperationStepsRequestDTO {
         let workOrderObj;
         let operationStepObj;
@@ -9010,6 +9011,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return (sfeViewOnly && ((!this.domain.selectedWorkOrderData)
             || (this.domain.selectedWorkOrderData && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData))))
             || objectIsEmpty(this.domain.currentSelectedBatch) || this.domain.batchLockedByOther || !this.doesUserHaveSkill();
+    }
+
+    getStepQty() {
+        return this.domain.currentOperationInfo.woOperationStepRecord.stepQty ?
+            this.domain.currentOperationInfo.woOperationStepRecord.stepQty :
+            this.domain.selectedWorkOrderData.orderQty ? this.domain.selectedWorkOrderData.orderQty : 0;
     }
 
     // TODO Migration: need to find out how to apply this html string
