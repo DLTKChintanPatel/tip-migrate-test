@@ -1,5 +1,8 @@
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
@@ -14,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
 
+import javax.jws.Oneway;
 import java.util.Date;
 import java.util.List;
 
@@ -25,6 +29,9 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
 
     @Autowired
     private AgentLog agentLog;
+    @Autowired
+    private InterfaceD365ViewsToTipQaDAO interfaceD365ViewsToTipQaDAO;
+
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         return super.processAgentOnce(request);
     }
@@ -55,12 +62,14 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
                 return false;
             }
 
-            SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String viewStr = "TIPQA_ITEM_MASTER_V";
-            String viewName = "";
+            SessionFactory sessionFactoryDel = null;
 
             if(!isNull(sessionFactoryDel)) {
                 try{
+
+                    ObjectMapper objectMapper = new ObjectMapper();
+                    JsonNode itemJson = objectMapper.createObjectNode(); // TODO: populate through API
+                    StgItemMaster stgItemMaster = interfaceD365ViewsToTipQaDAO.populateItemMasterFromJSON(itemJson, agentInfo);
 
                 } finally {
 
