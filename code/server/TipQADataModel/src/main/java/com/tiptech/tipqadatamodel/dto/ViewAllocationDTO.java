@@ -72,16 +72,16 @@ public class ViewAllocationDTO {
     private String supplier;
     private String siteCode;
     private String partNumber;
-    
+
     //G_VENDOR
     //Supplier Name
     private String vName;
-    
+
     //G_WORK_ORDER_OPERATION_STEPS
     private String operationCode;
     private Long stepOrder;
     private Long stepOrderSub;
-    
+
     //G_ITEM_MASTER
     private String partDesc;
     private String partPlanner;
@@ -89,24 +89,27 @@ public class ViewAllocationDTO {
     private String mslLevel;
     private String msdsNumber;
     private Long shelfLife;
-    
-    
+
+
     //G_ITEM_MASTER_EXT
     private String cureType;
     private Long roomLifeMinutes;
     private Long requalificationLimit;
-    
+
     //Additional fields
     private boolean requalificationsAllowed;
     private Long transactionSn;
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
-    
+    private Long issuedQuantity;
+    private String location;
+    private Long initialContainerQty;
+
     public ViewAllocationDTO() {
-        
+
     }
-    
+
     public ViewAllocationDTO(Object[] element) {
         int i= 0;
         this.imMaterialAllocationPk = ((BigDecimal)element[i]).longValue();
@@ -158,7 +161,7 @@ public class ViewAllocationDTO {
         i++;
         this.requalificationLimit = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
-        
+
         if(this.requalificationLimit != null) {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }
@@ -182,5 +185,11 @@ public class ViewAllocationDTO {
         this.attachmentGrp = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
         this.commentMtsn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.issuedQuantity =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
+        this.location = (String)element[i++];
+        this.initialContainerQty =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
     }
 }
