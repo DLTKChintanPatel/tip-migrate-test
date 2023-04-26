@@ -5,7 +5,7 @@ import { Component, Inject, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import lodash from 'lodash';
 import {ManufacturerDomain} from "../manufacturer.domain";
@@ -22,7 +22,7 @@ import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/co
 
 export class ManufacturerFormView extends ManufacturerCommonController implements OnInit, OnDestroy {
     manufacturerFormViewService: ManufacturerFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,17 +31,17 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     focusId: string;
     warningMessOkClickAction = null;
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent: CountryCodeFindFormComponent;
-    constructor(manufacturerFormViewService: ManufacturerFormViewService, dataService: DataService,
+    constructor(manufacturerFormViewService: ManufacturerFormViewService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("manufacturerFormView", dataService, uiRouter, manufacturerDomain, tipSharedService);
+        super("manufacturerFormView", angularDataService, uiRouter, manufacturerDomain, tipSharedService);
     
         this.manufacturerFormViewService = manufacturerFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = manufacturerDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.warningMessOkClickAction = null;
         this.record = {};

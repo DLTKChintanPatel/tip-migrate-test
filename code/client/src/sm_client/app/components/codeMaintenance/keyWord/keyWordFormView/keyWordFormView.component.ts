@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { KeyWordFormViewService } from './keyWordFormView.service';
 import { KeyWordDomain } from '../keyWord.domain';
@@ -21,7 +21,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateU
 })
 export class KeyWordFormView extends BaseComponentController implements OnInit, OnDestroy {
     keyWordFormViewService: KeyWordFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: KeyWordDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -32,14 +32,14 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(keyWordFormViewService: KeyWordFormViewService, dataService: DataService,
+    constructor(keyWordFormViewService: KeyWordFormViewService, angularDataService: AngularDataService,
         keyWordDomain: KeyWordDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("keyWordFormView", dataService, uiRouter, keyWordDomain, tipSharedService);
+        super("keyWordFormView", angularDataService, uiRouter, keyWordDomain, tipSharedService);
 
         this.keyWordFormViewService = keyWordFormViewService;
         this.domain = keyWordDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

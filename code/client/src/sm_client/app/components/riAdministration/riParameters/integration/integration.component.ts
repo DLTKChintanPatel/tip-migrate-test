@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { IntegrationService } from './integration.service';
 import {RiParametersDomain} from '../riParameters.domain';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
@@ -16,7 +16,7 @@ import { RiParametersService } from '../riParameters.service';
   })
 export class Integration extends RiParametersCommonController implements OnInit, OnDestroy {
     integrationService: IntegrationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiParametersDomain;
     checkBoxes: string[];
     
@@ -27,7 +27,7 @@ export class Integration extends RiParametersCommonController implements OnInit,
         super("integration", riParametersService, riParametersDomain, tipSharedService);
         
         this.integrationService = integrationService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = riParametersDomain;
     }
 

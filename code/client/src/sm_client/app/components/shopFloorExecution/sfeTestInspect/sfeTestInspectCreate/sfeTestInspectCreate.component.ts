@@ -4,7 +4,6 @@ import lodash from 'lodash';
 import moment from 'moment';
 import angular from 'angular';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
-import dataService from 'src/sm_client/app/common/dataservice/dataService';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';
@@ -248,7 +247,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.dataObject.snSetup = {};
         this.dataObject.gWorkOrders = {};
         this.dataObject.operationCustomPopup = {};
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.isMultiple = false;
         this.isSerialized = false;
         this.dataObject.inspQty = null;
@@ -296,7 +295,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.sfeTestInspectCreateService.getTestInspectCreateSetup(this.domain, this.entryStateParams, parms).then(data => {
             this.thenSetupData(data);
         });
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.sfeTestAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
 
         if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus !== 'C' && !this.domain.readonlyOpSteps  && !this.domain.readonlyGroupOpStep) {
@@ -800,7 +799,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     "defectQty":                row.defectQty,
                     "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
                     "resultRemarks":            this.dataObject.resultRemarks,
-                    "loginId":                  this.dataService.getUser().getLoginId(),
+                    "loginId":                  this.angularDataService.getUser().getLoginId(),
                     "partNumber":               row.partNumber,
                     "serialNumber":             row.serialNumber,
                     "refDesignator":            row.refDesignator,
@@ -819,7 +818,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "defectQty":                this.dataObject.defectQty,
                 "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
                 "resultRemarks":            this.dataObject.resultRemarks,
-                "loginId":                  this.dataService.getUser().getLoginId(),
+                "loginId":                  this.angularDataService.getUser().getLoginId(),
                 "partNumber":               this.componentDetails.partNumber,
                 "serialNumber":             this.componentDetails.serialNumber,
                 "refDesignator":            this.componentDetails.refDesignator,
@@ -1000,7 +999,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         }
         let params = this.setBaseParams();
         let extendParms = {
-            "loginId":             this.dataService.getUser().getLoginId(),
+            "loginId":             this.angularDataService.getUser().getLoginId(),
             "ncsn":                this.dataObject.ncsn,
             "workCenter":          "",
             "specialInstructions": this.dataObject.specialInstructions,
@@ -1955,7 +1954,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             let qryParams: ComponentRefDesFromBOMRequestDTO = {
                 "partNumber":   this.dataObject.partNumber,
                 "component":    this.componentDetails.partNumber ? this.componentDetails.partNumber.toUpperCase() : "",
-                "businessUnit": this.dataService.getUser().getUserData().businessUnit
+                "businessUnit": this.angularDataService.getUser().getUserData().businessUnit
             };
             this.fromGridRefDes = 'false';
             this.sfeTestInspectCreateService.getComponentRefDesFromBOM(qryParams).subscribe(data => {
@@ -2022,7 +2021,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "serialnum":     this.dataObject.selectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0],
                 "partNumber":    this.dataObject.partNumber,
                 "partRev":       '',
-                "businessUnit":  this.dataService.getUser().getUserData().businessUnit,
+                "businessUnit":  this.angularDataService.getUser().getUserData().businessUnit,
                 "refDesignator": this.componentDetails.refDesignator.toUpperCase()
             };
             this.sfeTestInspectCreateService.getComponentPartFromBOM(qryParams).subscribe(data => {
@@ -2048,7 +2047,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let qryParams: ComponentRefDesFromBOMRequestDTO = {
             "partNumber":   this.dataObject.partNumber,
             "component":    e.row.data.partNumber ? e.row.data.partNumber.toUpperCase() : "",
-            "businessUnit": this.dataService.getUser().getUserData().businessUnit
+            "businessUnit": this.angularDataService.getUser().getUserData().businessUnit
         };
         this.fromGridRefDes = 'true';
         this.sfeTestInspectCreateService.getComponentRefDesFromBOM(qryParams).subscribe(data => {
@@ -2076,7 +2075,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "serialnum":     this.dataObjectselectedSerials && this.dataObject.selectedSerials.length === 0 ? '' : this.dataObject.selectedSerials[0],
                 "partNumber":    this.dataObject.partNumber,
                 "partRev":       '',
-                "businessUnit":  this.dataService.getUser().getUserData().businessUnit,
+                "businessUnit":  this.angularDataService.getUser().getUserData().businessUnit,
                 "refDesignator": e.row.data.refDesignator ? e.row.data.refDesignator.toUpperCase() : ""
             };
             this.sfeTestInspectCreateService.getComponentPartFromBOM(qryParams).subscribe(data => {

@@ -58,8 +58,8 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
         if ( !this.domain.queryData ) {
             this.initQueryData();
         }
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
 
         let riSetupParams: BusinessUnitOnlyRequestDTO = {
             "businessUnit": this.userData.businessUnit
@@ -96,10 +96,10 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
 
     runFaiQuery(): void {
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.vnumber) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.queryData.vnumber);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.vnumber);
         }
         // build params
         let params: RiFaiRequestDTO = {};

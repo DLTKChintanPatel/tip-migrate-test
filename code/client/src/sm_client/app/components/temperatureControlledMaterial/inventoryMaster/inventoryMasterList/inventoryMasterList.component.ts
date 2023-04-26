@@ -78,10 +78,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         public domain: InventoryMasterDomain, public tipSharedService: TipSharedService) {
         super('inventoryMasterList', inventoryMasterService, domain, tipSharedService);
 
-        this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
-        this.inventoryMasterListGenericName = this.enums.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME;
-        this.inventoryMasterMassListGridContainer = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER;
-        this.inventoryMasterMassListGenericName = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
+        this.inventoryMasterListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_CONTAINER;
+        this.inventoryMasterListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME;
+        this.inventoryMasterMassListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER;
+        this.inventoryMasterMassListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
         this.massAttachmentGrp = 0;
         this.doDeselection = false;
         this.mapSource = new DataSource({
@@ -113,12 +113,12 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     ngAfterViewInit(): void {
         this.onAfterViewInit();
-        this.inventoryMasterListGridHelper = new GridHelper(this.tipSharedService.dataService, 
+        this.inventoryMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, 
             this.inventoryMasterListGridContainer, 
             this.inventoryMasterListGenericName, 
             this.inventoryMasterListGridComponent.getGridInstance());
 
-        this.inventoryMasterMassListGridHelper = new GridHelper(this.tipSharedService.dataService,
+        this.inventoryMasterMassListGridHelper = new GridHelper(this.tipSharedService.angularDataService,
             this.inventoryMasterMassListGridContainer,
             this.inventoryMasterMassListGenericName,
             this.inventoryMasterMassListGridComponent.getGridInstance());

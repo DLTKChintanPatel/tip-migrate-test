@@ -10,7 +10,7 @@ import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { OfflineAuditService } from "./offlineAudit.service";
 import { AuditProcessService } from "../auditProcess.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { AuditProcessDomain } from "../auditProcess.domain";
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
@@ -31,7 +31,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
             public notificationService: NotificationService) {
     
         super('offlineAudit', auditProcessService, domain, tipSharedSevice, notificationService);
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.isRecordViewOnly = false;
         this.amsn = this.domain.getAuditIdentificationParams().amsn;
     }

@@ -1,37 +1,40 @@
-
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-9 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" >{{ vm.vari[0].REVISION}}</label>
+                    <label style="float:right" >{{ vari[0].REVISION}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:0')">
+                    <input type="text" [ngModel]="domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off" 
+                    (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:0')">
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" >{{ vm.vari[0].DATE_REVISED}}</label>
+                    <label style="float:right" >{{ vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.revisionDateString" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:1')" >
+                    <input type="text" [ngModel]="domain.selectedListRow.revisionDate" class="form-control" readonly name="none" autocomplete="off" 
+                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:1')" >
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" >{{ vm.vari[0].REVISED_BY}}</label>
+                    <label style="float:right" >{{ vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.revisedBy" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:2')">
+                    <input type="text" [ngModel]="domain.selectedListRow.revisedBy" class="form-control" readonly name="none" autocomplete="off" 
+                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:2')">
                 </div>
             </div>
         </div>
         <div class=" col-md-3 col-sm-12">
             <div id="navBar">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End"  ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-click="vm.createNewRevision()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E' || !vm.domain.selectedListRow " ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Save" ng-click="vm.saveAllChanges()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-mousedown="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End"  [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" (click)="createNewRevision()" [disabled]="!checkSaveDataFlag()  || domain.accessType != 'E' || !domain.selectedListRow " ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Save" (click)="saveAllChanges()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" (click)="cancelEdit()" [disabled]="checkSaveDataFlag() || domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
             </div>
         </div>
     </div>
@@ -39,119 +42,60 @@
 
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="snParamsList" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" ui-sref="app.snparams.snparamshistlist" aria-controls="tab_disposition"
+        <li id="snParamsList" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <a id="tab_1" [attr.title]="vari[0].REVISION_HISTORY" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamshistlist" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].REVISION_HISTORY}}
+                {{vari[0].REVISION_HISTORY}}
             </a>
         </li>
-         <li id="snParamsValidation" role="presentation" ui-sref-active="active" style="max-width:10em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].VALIDATION}}" class="inner_tab wrap-lablel" ui-sref="app.snparams.snparamsvalidation" aria-controls="tab_disposition"
+         <li id="snParamsValidation" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <a id="tab_2" [attr.title]="vari[0].VALIDATION" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsvalidation" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].VALIDATION}}
+                {{vari[0].VALIDATION}}
             </a>
         </li>
-       <li id="snParamsCodeUsage" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].CODE_USAGE}}" class="inner_tab wrap-lablel" ui-sref="app.snparams.snparamscodeusage" aria-controls="tab_disposition"
+       <li id="snParamsCodeUsage" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_3" [attr.title]="vari[0].CODE_USAGE" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamscodeusage" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].CODE_USAGE}}
+                {{vari[0].CODE_USAGE}}
             </a>
         </li>
-       <li id="snParamsCodeUsage" role="presentation" ui-sref-active="{'active': 'app.snparams.snparamstraceableconfig.**'}" style="max-width:18em">
-            <a id="tab_4" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" class="inner_tab wrap-lablel" ui-sref="app.snparams.snparamstraceableconfig.details" aria-controls="tab_disposition"
+       <li id="snParamsCodeUsage" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <span uiSref="app.snparams.snparamstraceableconfig" style="display: none"></span>
+            <a id="tab_4" [attr.title]="vari[0].TRACEABLE_CONFIGURATION" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamstraceableconfig.details" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].TRACEABLE_CONFIGURATION}}
+                {{vari[0].TRACEABLE_CONFIGURATION}}
             </a>
         </li>
-        <li id="snParamsDevAppr" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].DEVICE_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.snparams.snparamsdeviceappr" aria-controls="tab_disposition"
+        <li id="snParamsDevAppr" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_5" [attr.title]="vari[0].DEVICE_APPROVAL" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsdeviceappr" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].DEVICE_APPROVAL}}
+                {{vari[0].DEVICE_APPROVAL}}
             </a>
         </li>
-        <li id="snParamsTestInsp" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_6" ng-attr-title="{{vm.vari[0].TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.snparams.snparamstestinspection" aria-controls="tab_disposition"
+        <li id="snParamsTestInsp" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_6" [attr.title]="vari[0].TEST_INSPECTION" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamstestinspection" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].TEST_INSPECTION}}
+                {{vari[0].TEST_INSPECTION}}
             </a>
         </li>
-         <li id="snParamsOpeartionsRoutes" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_61" ng-attr-title="{{vm.vari[0].OPERATIONS_ROUTINGS}}" class="inner_tab wrap-lablel" ui-sref="app.snparams.snparamsoperationroutes" aria-controls="tab_disposition"
+         <li id="snParamsOpeartionsRoutes" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_61" [attr.title]="vari[0].OPERATIONS_ROUTINGS" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsoperationroutes" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].OPERATIONS_ROUTINGS}}
+                {{vari[0].OPERATIONS_ROUTINGS}}
             </a>
         </li>
-        <li id="snParamsUiConfig" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_10" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.snparams.snparamsuiconfig.tcdetail" aria-controls="tab_disposition" role="tab">
-                {{vm.vari[0].UI_CONFIG}}
+        <li id="snParamsUiConfig" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_10" [attr.title]="vari[0].UI_CONFIG" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamsuiconfig.tcdetail" aria-controls="tab_disposition" role="tab">
+                {{vari[0].UI_CONFIG}}
             </a>
         </li>
-        <li id="snParamsComments" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_8" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel" ui-sref="app.snparams.snparamscomments" aria-controls="tab_disposition"
+        <li id="snParamsComments" role="presentation" uiSrefActive="active" style="max-width:18em">
+            <a id="tab_8" [attr.title]="vari[0].COMMENTS" class="inner_tab wrap-lablel" uiSref="app.snparams.snparamscomments" aria-controls="tab_disposition"
                 role="tab">
-                {{vm.vari[0].COMMENTS}}
+                {{vari[0].COMMENTS}}
             </a>
         </li>
-        <!-- <li id="snParamsCriteria" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_6" ng-attr-title="{{vm.vari[0].CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamscriteria" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].CRITERIA}}
-            </a>
-        </li>
-         <li id="snParamsDefault" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_7" ng-attr-title="{{vm.vari[0].DEFAULT}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsdefault" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].DEFAULT}}
-            </a>
-        </li>
-
-        <li id="snParamsReportSetup" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_9" ng-attr-title="{{vm.vari[0].REPORT_SETUP}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsreportsetup" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].REPORT_SETUP}}
-            </a>
-        </li>
-        <li id="snParamsUiConfig" role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_10" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification" aria-controls="tab_disposition"
-                role="tab">
-                {{vm.vari[0].UI_CONFIG}}
-            </a>
-        </li> -->
     </ul>
     <ui-view></ui-view>
 </div>
-
-
-
-<!-- Warning Modal -->
-<div class="modal2" id="snParamsParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" >{{vm.vari[0].OK}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes/No Modal -->
-<div class="modal2" id="snParamsYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningYesNoMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" >{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" >{{vm.vari[0].YES}}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-
-

@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {DepartmentDomain} from "../department.domain";
@@ -19,18 +19,18 @@ import {CodeMaintenanceDepartmentListRequestDTO} from "../../../../common/datase
 export class DepartmentQuery extends DepartmentCommonController implements OnInit, OnDestroy{
     departmentQueryService: DepartmentQueryService;
     domain: DepartmentDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(departmentQueryService: DepartmentQueryService, dataService: DataService, uiRouter : UIRouter,
+    constructor(departmentQueryService: DepartmentQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentquery", dataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
+        super("departmentquery", angularDataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentQueryService = departmentQueryService;
         this.domain = departmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject
     }
 
     ngOnInit(): void {

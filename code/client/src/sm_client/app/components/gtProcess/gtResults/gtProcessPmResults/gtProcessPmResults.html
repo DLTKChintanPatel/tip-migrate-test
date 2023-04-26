@@ -25,13 +25,13 @@
         <div class="col-md-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{vari[0].MAINTENANCE_SCHEDULING}}">{{vari[0].MAINTENANCE_SCHEDULING}}</legend>
-                <tip-grid-angular #maintScheduling
+                <tip-grid #maintScheduling
                     [gridContainer]="maintSchedulingContainer"
                     [gridConfig]="maintSchedulingGridConfig"
                     [results]="maintSchedulingGridData"
                     [stateGenericName]="maintSchedulingGenericName"
                     [lang]="vari[0]">
-                </tip-grid-angular>       
+                </tip-grid>       
             </fieldset>
         </div>
     </div>
@@ -61,7 +61,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <tip-grid-angular #stdToolNum
+                        <tip-grid #stdToolNum
                             [gridContainer]="stdToolNumGridContainer"
                             [gridConfig]="stdToolNumGridConfig"
                             [results]="stdToolNumGridData"
@@ -72,7 +72,7 @@
                                 {templateName: 'assetNumberViewTemplate', template: assetNumberViewTemplate},
                                 {templateName: 'assetNumberEditTemplate', template: assetNumberEditTemplate}
                             ]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </fieldset>
@@ -196,13 +196,13 @@
                     </div>  
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tip-grid-angular #historyDataGrid
+                        <tip-grid #historyDataGrid
                             [gridContainer]= "historyListGridContainer"
                             [gridConfig]= "stdToolNumHistoryListGridConfig"
                             [results]= "historyList"
                             [stateGenericName]= "historyListGenericName"
                             [lang]= "vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

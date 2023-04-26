@@ -1,4 +1,4 @@
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -10,8 +10,8 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 export class ChLetterTypeCommonController extends BaseComponentController {
     domain: ChLetterTypeDomain;
     checkBoxes: string[];
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, chLetterTypeDomain: ChLetterTypeDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, chLetterTypeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, chLetterTypeDomain: ChLetterTypeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
         this.domain = chLetterTypeDomain;
         this.checkBoxes = [
             'showAddress',

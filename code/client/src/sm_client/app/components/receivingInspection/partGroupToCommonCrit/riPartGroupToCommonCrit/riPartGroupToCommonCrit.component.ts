@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { RiPgrpToComCritDTO } from "../../../../common/dataservice/dto/riPgrpToComCritDTO.model";
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {RiPartGroupToCommonCritService} from "./riPartGroupToCommonCrit.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import lodash from "lodash";
@@ -28,7 +28,7 @@ import { isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 export class RiPartGroupToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
 
     domain : PartGroupToCommonRelationDomain;
-    dataService : DataService;
+    angularDataService : AngularDataService;
     riPartGroupToCommonCritListGridContainer:string;
     riPartGroupToCommonCritListGenericName:string;
     queryInactiveCriterias:boolean;
@@ -61,12 +61,12 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(riPartGroupToCommonCritService: RiPartGroupToCommonCritService,
                 ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super('riPartGroupToCommonCrit', tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter,
+        super('riPartGroupToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter,
                                                            ripartgrouptocommonrelationdomain, tipSharedService);
         super.activate();
         this.riPartGroupToCommonCritService = riPartGroupToCommonCritService;
         this.domain = ripartgrouptocommonrelationdomain;
-        this.dataService = tipSharedService.tipHelpModalService.dataService;
+        this.angularDataService = tipSharedService.tipHelpModalService.angularDataService;
     }
 
     ngOnInit(): void {
@@ -75,7 +75,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         this.riPartGroupToCommonCritListGenericName = 'riPartGroupToCommonCritListGenericName'
         this.queryInactiveCriterias = false;
         this.isScreenReadOnly = false;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.isScreenReadOnly = this.domain.accessType != 'E';
         this.originalGridData = [];
         this.domain.riPartGroupToCommonCritListGridData = [];
@@ -96,7 +96,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.riPGCritGridHelper = new GridHelper(this.dataService,this.riPartGroupToCommonCritListGridContainer, this.riPartGroupToCommonCritListGenericName, this.dataGrid.getGridInstance());
+        this.riPGCritGridHelper = new GridHelper(this.angularDataService,this.riPartGroupToCommonCritListGridContainer, this.riPartGroupToCommonCritListGenericName, this.dataGrid.getGridInstance());
         this.riPGCritGridDataSource = new TipGridDataSource(
             this.domain.getPartGroupCritOriginalGridData.bind(this.domain),
             this.domain.getPartGroupCritList.bind(this.domain),

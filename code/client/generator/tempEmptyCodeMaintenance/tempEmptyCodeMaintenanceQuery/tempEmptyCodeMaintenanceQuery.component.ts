@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TempEmptyCodeMaintenanceQueryService } from './tempEmptyCodeMaintenanceQuery.service';
 import {TempEmptyCodeMaintenanceDomain} from '../tempEmptyCodeMaintenance.domain';
@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
   })
 export class TempEmptyCodeMaintenanceQuery extends BaseComponentController implements OnInit, OnDestroy {
     tempEmptyCodeMaintenanceQueryService: TempEmptyCodeMaintenanceQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TempEmptyCodeMaintenanceDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,14 +29,14 @@ export class TempEmptyCodeMaintenanceQuery extends BaseComponentController imple
 
     constructor(tempEmptyCodeMaintenanceQueryService: TempEmptyCodeMaintenanceQueryService, 
             tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, tipSharedService: TipSharedService) {
-        super("tempEmptyCodeMaintenanceQuery", tipSharedService.dataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
+        super("tempEmptyCodeMaintenanceQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
         
         this.tempEmptyCodeMaintenanceQueryService = tempEmptyCodeMaintenanceQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = tempEmptyCodeMaintenanceDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

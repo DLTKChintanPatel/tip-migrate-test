@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {FmeTrackingReportService} from './fmeTrackingReport.service';
 import { FmeReportsDomain } from '../fmeReports.domain';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FmeReportsCommonController } from '../fmeReportsCommon.controller';
 import { FmeReportsService } from '../fmeReports.service';
 import lodash from 'lodash';
@@ -105,9 +105,9 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
         this.productGroupFindForm.componentSetter(e);
     }
 
-    constructor(private fmeTrackingReportService: FmeTrackingReportService, dataService: DataService, fmeReportsService: FmeReportsService, 
+    constructor(private fmeTrackingReportService: FmeTrackingReportService, angularDataService: AngularDataService, fmeReportsService: FmeReportsService, 
         fmeReportsDomain: FmeReportsDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeTrackingReport", fmeReportsService, dataService, uiRouter, fmeReportsDomain, tipSharedService);
+        super("fmeTrackingReport", fmeReportsService, angularDataService, uiRouter, fmeReportsDomain, tipSharedService);
 
         this.domain = fmeReportsDomain;
     }

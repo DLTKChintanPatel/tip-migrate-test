@@ -28,7 +28,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
     warningMessage: string;
 
     constructor(name: string, tmSkillLevelDomain: TmSkillLevelDomain, tipSharedServie: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
-        super(name, tipSharedServie.dataService, tipSharedServie.uiRouter, tmSkillLevelDomain, tipSharedServie);
+        super(name, tipSharedServie.angularDataService, tipSharedServie.uiRouter, tmSkillLevelDomain, tipSharedServie);
         this.angularDataService = tipSharedServie.angularDataService;
         this.tmSkillLevelService = tmSkillLevelService;
         this.messageDialogBoxService = tipSharedServie.messageDialogBoxService;

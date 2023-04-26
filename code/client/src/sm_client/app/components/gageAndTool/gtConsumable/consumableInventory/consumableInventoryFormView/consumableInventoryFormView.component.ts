@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ConsumableInventoryFormViewService } from './consumableInventoryFormView.service';
 import { ConsumableInventoryDomain } from '../consumableInventory.domain';
@@ -26,7 +26,7 @@ import { ConsumableItemFindFormComponent } from '../../../../common/findFormAngu
 })
 export class ConsumableInventoryFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableInventoryFormViewService: ConsumableInventoryFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ConsumableInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -46,14 +46,14 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     prevCommentsText?: string;
     commentChanged: boolean;
     consumableAttachmentSettings: TipAttachmentSettings;
-    constructor(consumableInventoryFormViewService: ConsumableInventoryFormViewService, dataService: DataService,
+    constructor(consumableInventoryFormViewService: ConsumableInventoryFormViewService, angularDataService: AngularDataService,
         consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("consumableInventoryFormView", dataService, uiRouter, consumableInventoryDomain, tipSharedService);
+        super("consumableInventoryFormView", angularDataService, uiRouter, consumableInventoryDomain, tipSharedService);
 
         this.consumableInventoryFormViewService = consumableInventoryFormViewService;
         this.domain = consumableInventoryDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 

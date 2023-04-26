@@ -67,7 +67,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             this.updateGridRow();
         });
         if (!this.domain.startMs) {
-            this.domain.startMs = this.tipSharedService.dataService.getStartMs();
+            this.domain.startMs = this.tipSharedService.angularDataService.getStartMs();
         }
     }
 
@@ -77,8 +77,8 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.gridListHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.loadData();
     }
 

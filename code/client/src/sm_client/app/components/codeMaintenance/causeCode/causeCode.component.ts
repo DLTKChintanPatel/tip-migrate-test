@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {CauseCodeService} from './causeCode.service';
@@ -11,36 +11,34 @@ import {CauseCodeDomain} from './causeCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { CauseCodeCommonController } from './causeCodeCommon.controller';
-import {dataServiceProvider} from '../../../common/ajs-upgraded-providers';
 import { CauseCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/causeCodeUpdateRequestDTO.model';
 import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model';
 
 @Component({
 	selector: 'cause-code',
-    templateUrl: './causeCode.html',
-    providers: [dataServiceProvider]
+    templateUrl: './causeCode.html'
   })
 export class CauseCode extends CauseCodeCommonController implements OnInit, OnDestroy{
     domain : CauseCodeDomain;
-    dataService : DataService;
+    angularDataService : AngularDataService;
     causeCodeService : CauseCodeService;
     vari : any[];
     messageDialogBoxService : MessageDialogBoxService;
     uiRouter : UIRouter;
 
-    constructor(causeCodeService: CauseCodeService, dataService: DataService,
+    constructor(causeCodeService: CauseCodeService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("causeCode", dataService, uiRouter, causeCodeDomain, tipSharedService);
+        super("causeCode", angularDataService, uiRouter, causeCodeDomain, tipSharedService);
         this.domain = causeCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.causeCodeService = causeCodeService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        if (!tipSharedService.rootScope.previousState.includes("app.codemaintenance.causecode")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.causecode")) {
             this.domain.clear();
         }
     }

@@ -4,7 +4,7 @@
 import { Component, Input, Output, EventEmitter, Inject, OnInit} from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceCommonController } from '../../genericCodeMaintenanceCommon.controller';
 
@@ -21,8 +21,8 @@ export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMa
     @Output() onQuery = new EventEmitter();
 
 
-    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("genericQueryButtonRowFormView", dataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("genericQueryButtonRowFormView", angularDataService, uiRouter, tipSharedService);
     }
 
     ngOnInit(): void {

@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {CaReportsListingService} from './caReportsListing.service';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {CaReportsCommonController} from "../caReportsCommon.controller";
 import {CaReportsService} from "../caReports.service";
 import {CaReportsDomain} from "../caReports.domain";
@@ -154,10 +154,10 @@ export class CaReportsListing extends CaReportsCommonController implements OnIni
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
 
-    constructor(private caReportsListingService: CaReportsListingService, dataService: DataService,
+    constructor(private caReportsListingService: CaReportsListingService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsSrvice: CaReportsService) {
-        super("caReportsListing", caReportsSrvice, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        super("caReportsListing", caReportsSrvice, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
     }

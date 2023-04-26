@@ -108,14 +108,14 @@
     </div>
     <div class="row margin-btn-rows">
         <div class='col-xs-12'>
-            <tip-grid-angular #upperListGrid 
+            <tip-grid #upperListGrid 
                 [gridContainer]="upperGridContainer" 
                 [gridConfig]="upperGridConfig"
                 [results]="domain.upperGridData" 
                 [stateGenericName]="upperGridGenericName" 
                 [gridHelper]="upperGridHelper"
                 [lang]="vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 
@@ -209,14 +209,14 @@
     </div>
     <div class="row margin-btn-rows">
         <div class='col-xs-12'>
-            <tip-grid-angular #lowerListGrid 
+            <tip-grid #lowerListGrid 
                 [gridContainer]="lowerGridContainer" 
                 [gridConfig]="lowerGridConfig"
                 [results]="domain.lowerGridData" 
                 [stateGenericName]="lowerGridGenericName" 
                 [gridHelper]="lowerGridHelper"
                 [lang]="vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -337,14 +337,14 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #dupliInvForMatAllocGrid 
+                        <tip-grid #dupliInvForMatAllocGrid 
                             [gridContainer]="duplicateInventoryForMatAllocGridContainer" 
                             [gridConfig]="duplicateInventoryModalGridConfig"
                             [results]="duplicateInventoryModalGridData" 
                             [stateGenericName]="duplicateInventoryForMatAllocGridGenericName" 
                             [gridHelper]="dupliInvMatGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -358,7 +358,7 @@
 <tip-work-order-find-form 
     [lang]="vari[0]" 
     *ngIf="workOrderFindForm.componentLoaded"
-    (onOkClickedMultiple)="selectWorkOrderFind($event)">
+    (onOkClicked)="selectWorkOrderFind($event)">
 </tip-work-order-find-form>
 
 <tip-inventory-item-number-find-form 

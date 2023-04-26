@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DefectCodeFormViewService } from './defectCodeFormView.service';
 import { DefectCodeDomain } from '../defectCode.domain';
@@ -19,7 +19,7 @@ import $log from 'hlog';
 })
 export class DefectCodeFormView extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeFormViewService: DefectCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DefectCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -27,11 +27,11 @@ export class DefectCodeFormView extends DefectCodeCommonController implements On
     record: any;
     vari: any[];
 
-    constructor(defectCodeFormViewService: DefectCodeFormViewService, dataService: DataService,
+    constructor(defectCodeFormViewService: DefectCodeFormViewService, angularDataService: AngularDataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
 
-        super("defectCodeFormView", dataService, uiRouter, defectCodeDomain, tipSharedService);
+        super("defectCodeFormView", angularDataService, uiRouter, defectCodeDomain, tipSharedService);
         
         this.defectCodeFormViewService = defectCodeFormViewService;
         this.domain = defectCodeDomain;

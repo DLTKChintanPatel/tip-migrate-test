@@ -16,13 +16,13 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
     validationTypes: string[];
     testInfoTypes: string[];
     vari: any;
-    dataService: any;
     warningMessage: any;
     constructor(tmSetupValidationService: TmSetupValidationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
     super('tmSetupValidation', tmSetupDomain, tipSharedService);
 
         this.tmSetupValidationService = tmSetupValidationService;
         this.domain = tmSetupDomain;
+        this.angularDataService = tipSharedService.angularDataService;
     }
     ngOnInit(): void {
         super.onInit();
@@ -31,7 +31,7 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
 
         if ( !this.vari ) {
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
             });
         }
     }

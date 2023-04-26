@@ -49,7 +49,7 @@ export class CaDiscrepancyService {
     }
 
     getCaTypeCurrentList (useRisk) {
-        let userData = this.tipSharedService.dataService.getUser().getUserData();
+        let userData = this.tipSharedService.angularDataService.getUser().getUserData();
         let params = {
             "useRisk":      useRisk,
             "businessUnit": userData.businessUnit

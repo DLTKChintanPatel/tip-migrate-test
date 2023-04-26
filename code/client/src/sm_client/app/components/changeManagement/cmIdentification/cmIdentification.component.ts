@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -36,6 +36,7 @@ import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.do
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
+import { map } from "rxjs/operators";
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
@@ -413,11 +414,11 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let referenceDocView = uiLayoutUtils.getViewWithoutDataSources(this.referenceDocView);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let referenceDocView = uiLayoutUtils.getViewWithoutDataSources(this.referenceDocView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView, "referenceDocView": referenceDocView };
         let uiLayoutString = JSON.stringify(uiLayout);
 
@@ -508,9 +509,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     setDefaultValues(): void {
         if (this.domain.isCmCreating) {
-            this.dataService.getCurrentDBTime()
-                .then(result => result.data)
-                .then(data => {
+            this.angularDataService.getCurrentDBTime()
+                .subscribe(data => {
                     if (data.currentDate) {
                         this.cmRecord.cmDateCreat = frmtDateToDate(data.currentDate);
                     }

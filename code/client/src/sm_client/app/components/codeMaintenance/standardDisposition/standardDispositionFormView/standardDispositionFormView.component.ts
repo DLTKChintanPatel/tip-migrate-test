@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { StandardDispositionFormViewService } from './standardDispositionFormView.service';
 import { StandardDispositionDomain } from '../standardDisposition.domain';
@@ -22,7 +22,7 @@ import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStan
     templateUrl: './standardDispositionFormView.html'
 })
 export class StandardDispositionFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: StandardDispositionDomain;
     uiRouter: UIRouter;
     record: GStandardDisp;
@@ -39,13 +39,13 @@ export class StandardDispositionFormView extends BaseComponentController impleme
     toolbarAttachSettings: TipAttachmentSettings;
     commentChanged: boolean;
 
-    constructor(private standardDispositionFormViewService: StandardDispositionFormViewService, dataService: DataService,
+    constructor(private standardDispositionFormViewService: StandardDispositionFormViewService, angularDataService: AngularDataService,
         standardDispositionDomain: StandardDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("standardDispositionFormView", dataService, uiRouter, standardDispositionDomain, tipSharedService)
+        super("standardDispositionFormView", angularDataService, uiRouter, standardDispositionDomain, tipSharedService)
 
         this.domain = standardDispositionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = this.domain.getNewRecord(this.userData);
         
         this.memoText = "";
@@ -129,7 +129,8 @@ export class StandardDispositionFormView extends BaseComponentController impleme
             canShowProprietary:  true,
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false
+            viewingDoc:          false,
+            useDmTemplate:       true
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.toolbarAttachSettings);

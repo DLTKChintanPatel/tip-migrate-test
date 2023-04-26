@@ -12,32 +12,32 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
     providedIn: 'root',
 })
 export class DataSegmentService {
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
 
     constructor(angularDataService: AngularDataService) {
-        this.dataService = angularDataService;
+        this.angularDataService = angularDataService;
     }
 
     getCustomElementByPk(params: CustomElementGetByPkDTO) {
-        return this.dataService.getCustomElementByPk(params).pipe(
+        return this.angularDataService.getCustomElementByPk(params).pipe(
             map(result => result.body)
         );
     }
 
     createOrUpdateCustomElement(params: CustomElementCreateRequestDTO) {
-        return this.dataService.createOrUpdateCustomElement(params).pipe(
+        return this.angularDataService.createOrUpdateCustomElement(params).pipe(
             map(result => result.body)
         );
     }
 
     deleteCustomElement(params: CustomElementDeleteReactivateRequestDTO) {
-        return this.dataService.deleteCustomElement(params).pipe(
+        return this.angularDataService.deleteCustomElement(params).pipe(
             map(result => result.body)
         );
     }
 
     reactivateCustomElement(params: CustomElementDeleteReactivateRequestDTO) {
-        return this.dataService.reactivateCustomElement(params).pipe(
+        return this.angularDataService.reactivateCustomElement(params).pipe(
             map(result => result.body)
         );
     }

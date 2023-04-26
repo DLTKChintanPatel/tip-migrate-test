@@ -1,6 +1,6 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {RiSpecificCriteriaDomain} from './riSpecificCriteria.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
@@ -37,7 +37,7 @@ let inputElem = null;
     templateUrl: './riSpecificCriteria.html'
   })
 export class RiSpecificCriteria extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiSpecificCriteriaDomain;
     riSpecificCriteriaService: RiSpecificCriteriaService;
@@ -88,13 +88,13 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         super("riSpecificCriteria", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaService);
         this.domain = riSpecificCriteriaDomain;
         this.riSpecificCriteriaService = riSpecificCriteriaService;
-        this.dataService = tipSharedService.dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
-        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.domain.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
-        this.domain.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.specCritWizListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
         this.specCritWizListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
         this.newSpecCritGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
@@ -124,11 +124,11 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     ngAfterViewInit(): void {
         this.getRiPwAdmin();
         this.getRiSetup();
-        this.specCritWizDataGridHelper = new GridHelper(this.dataService, this.specCritWizListGridContainer, 
+        this.specCritWizDataGridHelper = new GridHelper(this.angularDataService, this.specCritWizListGridContainer, 
             this.specCritWizListGenericName, this.specCritWizDataGrid.getGridInstance());
-        this.newSpecCritWizDataGridHelper = new GridHelper(this.dataService, this.newSpecCritGridContainer, 
+        this.newSpecCritWizDataGridHelper = new GridHelper(this.angularDataService, this.newSpecCritGridContainer, 
             this.newSpecCritGenericName, this.newSpecCritWizDataGrid.getGridInstance());
-        this.prevSpecCritWizDataGridHelper = new GridHelper(this.dataService, this.prevSpecCritGridContainer, 
+        this.prevSpecCritWizDataGridHelper = new GridHelper(this.angularDataService, this.prevSpecCritGridContainer, 
             this.prevSpecCritGenericName, this.prevSpecCritWizDataGrid.getGridInstance());
         this.specCritWizListGridConfig = this.getSpecCritWizListGridConfig();
         this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
@@ -272,10 +272,10 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     queryCriteria() {
         if (this.domain.copyWizQuery.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.copyWizQuery.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.copyWizQuery.partNumber);
         }
         if (this.domain.copyWizQuery.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.copyWizQuery.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.copyWizQuery.supplier);
         }
         let params: RiSpecCriteriaRequestDTO = {
             "critCode":     this.domain.copyWizQuery.critCode ? this.domain.copyWizQuery.critCode.toUpperCase() : "",
@@ -392,10 +392,10 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         } else {
             showModal("#copyCriteriaResultTab");
             if (this.domain.newHeaderObj.partNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.domain.newHeaderObj.partNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.domain.newHeaderObj.partNumber);
             }
             if (this.domain.newHeaderObj.supplier) {
-                this.dataService.addMRUEntry('supplierMRU', this.domain.newHeaderObj.supplier);
+                this.angularDataService.addMRUEntry('supplierMRU', this.domain.newHeaderObj.supplier);
             }
             this.validateNewCritEntries();
         }

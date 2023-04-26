@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ApqEscalationQueryService } from './apqEscalationQuery.service';
 import {ApqEscalationDomain} from '../apqEscalation.domain';
@@ -24,7 +24,7 @@ import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservic
   })
 export class ApqEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     apqEscalationQueryService: ApqEscalationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ApqEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,16 +33,16 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(apqEscalationQueryService: ApqEscalationQueryService, dataService: DataService, 
+    constructor(apqEscalationQueryService: ApqEscalationQueryService, angularDataService: AngularDataService, 
         apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqEscalationQuery", dataService, uiRouter, apqEscalationDomain, tipSharedService);
+        super("apqEscalationQuery", angularDataService, uiRouter, apqEscalationDomain, tipSharedService);
         
         this.apqEscalationQueryService = apqEscalationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = apqEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     
     }
 

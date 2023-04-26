@@ -10,7 +10,7 @@ export class SpecInstWithNoDataSegmentComponent extends BaseComponentController 
     @Input() innerHtmlContent: string;
     
     constructor(public tipSharedService: TipSharedService) {
-        super("specInstWithNoDataSegment", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super("specInstWithNoDataSegment", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
     }
 
 }

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { RskEscalationListService } from './rskEscalationList.service';
 import {RskEscalationDomain, RskEscalationDomainEventTypes} from '../rskEscalation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { RskRecord } from 'src/sm_client/app/common/dataservice/domain/rskRecord
 export class RskEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     rskEscalationListService: RskEscalationListService;
     domain: RskEscalationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RskRecord> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(rskEscalationListService: RskEscalationListService, dataService: DataService,
+    constructor(rskEscalationListService: RskEscalationListService, angularDataService: AngularDataService,
         rskEscalationDomain: RskEscalationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskEscalationList", dataService, uiRouter, rskEscalationDomain, tipSharedService);
+        super("rskEscalationList", angularDataService, uiRouter, rskEscalationDomain, tipSharedService);
 
         this.rskEscalationListService = rskEscalationListService;
 
@@ -39,9 +39,9 @@ export class RskEscalationList extends BaseComponentController implements OnInit
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_ESCALATION_GRID_GENERIC_NAME;
 
         this.domain = rskEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class RskEscalationList extends BaseComponentController implements OnInit
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RskRecord, RskEscalationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RskRecord, RskEscalationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.rskEscalationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

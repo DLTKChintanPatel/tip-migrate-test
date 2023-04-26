@@ -3,7 +3,6 @@
 
 import { UIRouter } from "@uirouter/core";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import DataService from "../../../../common/dataservice/dataService";
 import { MdManufacturingPlanComponent } from "../mdManufacturingPlan.component";
 import { MdManufacturingPlanDomain } from "../mdManufacturingPlan.domain";
 import { MdManufacturingPlanFormViewService } from "./mdManufacturingPlanFormView.service";
@@ -23,16 +22,16 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { InfoDrillDownType } from "../../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
+import { map } from "rxjs/operators";
 
 @Component({
 	selector: 'md-manufacturing-plan-form-view',
     templateUrl: './mdManufacturingPlanFormView.html'
   })
 export class MdManufacturingPlanFormViewComponent extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: MdManufacturingPlanDomain;
     mdManufacturingPlanFormViewService: MdManufacturingPlanFormViewService;
-    angularDataService: AngularDataService;
     userData: any;
     vari: any;
     partNumberMRUValues: any;
@@ -73,17 +72,16 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
     @ViewChild('planCommentsContainer') planCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('checkBoxTemplate') checkBoxTemplate: ElementRef;
 
-    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
-        super("mdManufacturingPlanFormView", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent) {
+        super("mdManufacturingPlanFormView", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
    
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanFormViewService = mdManufacturingPlanFormViewService;
-        this.angularDataService = angularDataService;
        
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.currentSelectedRecord.dateModified = frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
        
         this.manufacturingPlanListGridData = [];
@@ -136,9 +134,9 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
     }
 
     ngAfterViewInit(): void {
-        this.summaryChangeGridHelper = new GridHelper(this.dataService, this.summaryChangeGridContainer, this.summaryChangeGridGenericName, this.summaryChangeGrid.getGridInstance());
+        this.summaryChangeGridHelper = new GridHelper(this.angularDataService, this.summaryChangeGridContainer, this.summaryChangeGridGenericName, this.summaryChangeGrid.getGridInstance());
         this.gridListConfig = this.getListGridConfigs(this);
-        this.mdManufactruingAuditTrailHelper = new GridHelper(this.dataService, this.mdManufacturingPlanAuditTrailListGridContainer, this.mdManufacturingPlanAuditTrailListGenericName, this.mdManufactruingAuditGrid.getGridInstance());
+        this.mdManufactruingAuditTrailHelper = new GridHelper(this.angularDataService, this.mdManufacturingPlanAuditTrailListGridContainer, this.mdManufacturingPlanAuditTrailListGenericName, this.mdManufactruingAuditGrid.getGridInstance());
         this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
         this.setSfHeaderEditorConfig();
         this.setChangeCommentsEditorConfig();
@@ -463,7 +461,7 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
                 this.handleMessageOnSaveMfgPlan(data);
             } else if (data.manufacturingPlan) {
                 if (this.isNullOrEmpty(this.domain.currentSelectedRecord.gManufacturingPlanPk)) {
-                    this.dataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
+                    this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
                 }
                 data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;
                 this.domain.currentSelectedRecord = data.manufacturingPlan;
@@ -531,9 +529,9 @@ export class MdManufacturingPlanFormViewComponent extends BaseComponentControlle
                 "partNumber":   this.domain.currentSelectedRecord.partNumber,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getItemMaster(params).then(data => {
-                if (data.data.itemMaster) {
-                    this.partInfoFromItemMaster(data.data.itemMaster);
+            this.angularDataService.getItemMaster(params).pipe(map(response => response.body)).subscribe(data => {
+                if (data.itemMaster) {
+                    this.partInfoFromItemMaster(data.itemMaster);
                 }
             });
         }

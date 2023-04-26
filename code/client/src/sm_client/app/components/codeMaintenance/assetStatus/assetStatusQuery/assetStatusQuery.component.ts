@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AssetStatusQueryService } from './assetStatusQuery.service';
 import {AssetStatusDomain} from '../assetStatus.domain';
@@ -20,7 +20,7 @@ import {AssetStatusRequestDTO} from "../../../../common/dataservice/dto/assetSta
   })
 export class AssetStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetStatusQueryService: AssetStatusQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,16 +29,16 @@ export class AssetStatusQuery extends BaseComponentController implements OnInit,
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(assetStatusQueryService: AssetStatusQueryService, dataService: DataService, 
+    constructor(assetStatusQueryService: AssetStatusQueryService, angularDataService: AngularDataService, 
         assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetStatusQuery", dataService, uiRouter, assetStatusDomain, tipSharedService);
+        super("assetStatusQuery", angularDataService, uiRouter, assetStatusDomain, tipSharedService);
         
         this.assetStatusQueryService = assetStatusQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = assetStatusDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

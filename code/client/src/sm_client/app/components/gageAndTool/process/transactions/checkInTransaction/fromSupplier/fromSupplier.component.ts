@@ -9,7 +9,7 @@ import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransac
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import dxTreeList from 'devextreme/ui/tree_list';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -23,7 +23,7 @@ import moment, { DurationInputArg2 } from 'moment';
     templateUrl: './fromSupplier.html',
 })
 export class CheckInTransactionFromSupplierComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
     stockRoomFindFormComponent = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
     @ViewChild(StockRoomFindFormComponent) set stockroomFindFormInit(element: StockRoomFindFormComponent) {
@@ -33,7 +33,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     constructor(public checkInTransactionService: CheckInTransactionService, public checkInTransactionFromSupplierService: CheckInTransactionFromSupplierService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
         super("FromSupplier", checkInTransactionService, domain, tipSharedService);
-        this.messageDialogBoxAngularService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.angularDataService = this.tipSharedService.angularDataService;
     }
     ngOnInit(): void {
@@ -90,7 +90,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
             } else if (this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'T')) {
                 this.angularDataService.getCurrentDBTime().subscribe(result => {
                     if (result.message) {
-                        this.messageDialogBoxAngularService.show(result.message, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(result.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let currentDate = new Date(result.currentDate);
                         gridRow.calDueDate = moment(currentDate).add(this.domain.currentSelectedRecord.frequency, this.domain.currentSelectedRecord.frequencyType as DurationInputArg2).toDate();

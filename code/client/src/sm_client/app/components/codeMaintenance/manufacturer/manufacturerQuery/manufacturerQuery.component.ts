@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import { ManufacturerCommonController } from '../manufacturerCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ManufacturerQueryService } from './manufacturerQuery.service';
 import {ManufacturerDomain} from '../manufacturer.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -19,7 +19,7 @@ import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/co
 
 export class ManufacturerQuery extends ManufacturerCommonController implements OnInit, OnDestroy {
     manufacturerQueryService: ManufacturerQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -27,25 +27,25 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     previousState: string;
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent : CountryCodeFindFormComponent;
 
-    constructor(manufacturerQueryService: ManufacturerQueryService, dataService: DataService,
+    constructor(manufacturerQueryService: ManufacturerQueryService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('manufacturerQuery', dataService, uiRouter, manufacturerDomain, tipSharedService);
+        super('manufacturerQuery', angularDataService, uiRouter, manufacturerDomain, tipSharedService);
         
         this.manufacturerQueryService = manufacturerQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = manufacturerDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
-        if(!tipSharedService.rootScope.previousState.includes('app.codemaintenance.manufacturer')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.manufacturer')) {
             this.domain.clear();
         }
 
-        this.previousState = tipSharedService.rootScope.previousState;
+        this.previousState = tipSharedService.stateInfoService.getPreviousState();
 
-        console.log(tipSharedService.rootScope.previousState);
+        console.log(tipSharedService.stateInfoService.getPreviousState());
     }
 
     ngOnInit(): void {

@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { DetectionControlQueryService } from './detectionControlQuery.service';
 import {DetectionControlDomain} from '../detectionControl.domain';
@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
   })
 export class DetectionControlQuery extends BaseComponentController implements OnInit, OnDestroy {
     detectionControlQueryService: DetectionControlQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DetectionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,16 +27,16 @@ export class DetectionControlQuery extends BaseComponentController implements On
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(detectionControlQueryService: DetectionControlQueryService, dataService: DataService, 
+    constructor(detectionControlQueryService: DetectionControlQueryService, angularDataService: AngularDataService, 
         detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("detectionControlQuery", dataService, uiRouter, detectionControlDomain, tipSharedService);
+        super("detectionControlQuery", angularDataService, uiRouter, detectionControlDomain, tipSharedService);
         
         this.detectionControlQueryService = detectionControlQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = detectionControlDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class DetectionControlQuery extends BaseComponentController implements On
     queryData() {
         // Add your query logic here
         if (this.domain.queryData.detectionControl) {
-            this.dataService.addMRUEntry('detectionControlMRU', this.domain.queryData.detectionControl);
+            this.angularDataService.addMRUEntry('detectionControlMRU', this.domain.queryData.detectionControl);
         }
         let params = {
             "detectionControl": this.domain.queryData.detectionControl,

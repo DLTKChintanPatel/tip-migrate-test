@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SampleAdjustListService } from './sampleAdjustList.service';
 import {SampleAdjustDomain, SampleAdjustDomainEventTypes} from '../sampleAdjust.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import {GAutoLevelDTO} from "../../../../common/dataservice/dto/gAutoLevelDTO.mo
 export class SampleAdjustList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sampleAdjustListService: SampleAdjustListService;
     domain: SampleAdjustDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(sampleAdjustListService: SampleAdjustListService, dataService: DataService,
+    constructor(sampleAdjustListService: SampleAdjustListService, angularDataService: AngularDataService,
         sampleAdjustDomain: SampleAdjustDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sampleAdjustList", dataService, uiRouter, sampleAdjustDomain, tipSharedService);
+        super("sampleAdjustList", angularDataService, uiRouter, sampleAdjustDomain, tipSharedService);
 
         this.sampleAdjustListService = sampleAdjustListService;
 
@@ -39,9 +39,9 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SAMPLE_ADJUST_GRID_GENERIC_NAME;
 
         this.domain = sampleAdjustDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
     }
 
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GAutoLevelDTO, SampleAdjustDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GAutoLevelDTO, SampleAdjustDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
             this.sampleAdjustListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

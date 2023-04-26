@@ -13,7 +13,7 @@ import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.
 import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipDownloadFileComponent } from './../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipEmailReportComponent } from './../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { NotificationService } from '../../common/notification/notification.svc';
+import { NotificationService } from '../../common/notification/notification.service';
 import { AuditListResponseDTO } from '../../common/dataservice/dto/auditListResponseDTO.model';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
 import { AmType } from '../../common/dataservice/domain/amType.model';
@@ -51,15 +51,15 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             public tipSharedService: TipSharedService) {
         super('auditProcess', auditProcessService, domain, tipSharedService, notificationService);
         this.amTypeListGridContainer = 'amTypeListGridContainer';
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
 
         if (!this.vari) {
             this.initLanguage();
         }
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.domain.isAuditReadOnly = true;
@@ -156,8 +156,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (!this.domain.recordChanged) {
             return false;
         }
-        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T" && this.canEditThisRecord) { //TWJ-9568
-            if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly) {
+        if (this.uiRouter.globals.current.name == 'app.auditprocess.auditresult' || 
+            (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T")) {
+            if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly  && this.canEditThisRecord) { //TWJ-9568
                 if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
                     if (this.domain.auditCriteriaAndDetails) {
                         res = true;
@@ -440,6 +441,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         }
     }
 
+    viewPreviewCriteriaButton() {
+        return this.viewInitializeButton() && !this.isAmSchedulingDisabled;
+    }
+
     viewInitializeButton() {
         let canView = false;
         if (this.tipSharedService.stateInfoService.getCurrentState() != 'app.auditprocess.auditidentification') {
@@ -448,7 +453,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (
             (this.domain.amRecord.auditStatus == 'W'
             && this.domain.amRecord.amsn && this.domain.amRecord.amsn > 0
-            && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled
+            && !this.domain.isAuditReadOnly
             && !this.domain.lockedByOther
             && (this.domain.amRecord.assignedTo == this.userData.loginId || (this.domain.amRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'F'))))  {
             canView = true;
@@ -684,5 +689,27 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.auditTrailComponent.loadComponent().then(element => {
             element.showAuditTrail('AM', this.domain.sequenceNumber, this.userData.businessUnit)
         });
+    }
+
+    allowCopyToClipboard(): boolean {
+        return this.domain.getSelectedListRow() && this.domain.getSelectedListRow().amsn > 0;
+    }
+
+    copyToClipboard(): void {
+        let amRecord = this.domain.getSelectedListRow();
+        let link = window.location.href;
+        let split = link.split("/", 3);
+        let clipboardLink = "%http%//%url%/TipQAWeb/views/home.html?state=app.auditprocess.auditidentification&amsn=%amsn%&businessUnit=%bu%";
+        clipboardLink = clipboardLink.replace("%http%", split[0]);
+        clipboardLink = clipboardLink.replace("%url%", split[2]);
+        clipboardLink = clipboardLink.replace("%amsn%", amRecord.amsn.toString());
+        clipboardLink = clipboardLink.replace("%bu%", amRecord.businessUnit);
+        var textArea = document.createElement("textarea");
+        document.body.appendChild(textArea);
+        textArea.value = clipboardLink;
+        textArea.focus();
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
     }
 }

@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GItemMaster } from '../../../../common/dataservice/domain/gItemMaster.model';
 
@@ -28,7 +27,6 @@ export class PartNumberFindFormComponent implements OnInit {
     disableIntervalControlledItem: boolean;
     disableAvailableForMtbf: boolean;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -37,11 +35,10 @@ export class PartNumberFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     auxillaryDataLoaded = false;
     
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.angularDataService = angularDataService;
-        this.userData = dataService.getUser().getUserData();
+           this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
@@ -50,10 +47,10 @@ export class PartNumberFindFormComponent implements OnInit {
     }
 
     loadAuxillaryData() {
-        if(this.auxillaryDataLoaded) {
+        if(!this.auxillaryDataLoaded) {
             this.auxillaryDataLoaded = true;
-            this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-            this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+            this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+            this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
         }
     }
 
@@ -199,10 +196,10 @@ export class PartNumberFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         if ( this.findFormData.partNumber ) {
-            this.dataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
+            this.angularDataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
         }
         if ( this.findFormData.commodityCode ) {
-            this.dataService.addMRUEntry( "commodityCodeMRU", this.findFormData.commodityCode );
+            this.angularDataService.addMRUEntry( "commodityCodeMRU", this.findFormData.commodityCode );
         }
         let params = {
             "partNumber":             this.findFormData.partNumber,

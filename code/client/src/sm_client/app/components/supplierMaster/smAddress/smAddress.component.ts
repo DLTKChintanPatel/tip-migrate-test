@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
 import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
@@ -816,7 +816,10 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             let smRecordParams: SiteDetailsCreateOrUpdateRequestDTO = lodash.cloneDeep(this.smRecord);
             smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
             smRecordParams.vnumber = this.domain.currentSupplier.supplier;
-            if (this.addressList.length && (this.addressIdx > -1) && this.smRecord.useForReports != this.addressList[this.addressIdx].useForReports) {
+            
+            // TWJ-9570 : need to set this flag "isReportsUpdating" true if there is a site code exist. 
+            // In case of supplier in BU not managed by site code will have default site code 'N/A' exists in database.
+            if ((this.addressList.length && (this.addressIdx > -1)) || !this.activateBySiteCode) {
                 smRecordParams.isReportsUpdating = "T";
             } else {
                 smRecordParams.isReportsUpdating = "F";

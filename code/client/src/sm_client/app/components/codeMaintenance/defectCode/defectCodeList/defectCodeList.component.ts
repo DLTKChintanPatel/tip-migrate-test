@@ -4,7 +4,7 @@ import $log from 'hlog';
 import DataSource from 'devextreme/data/data_source';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DefectCodeListService } from './defectCodeList.service';
 import { DefectCodeDomain } from '../defectCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +28,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
     gridDataResults: any[];
     domain: DefectCodeDomain;
     gridListConfig: TipGridConfig<any>;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     defectCodeRowData: any;
     vari: any[];
@@ -36,10 +36,10 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
     defectCodeGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(defectCodeListService: DefectCodeListService, dataService: DataService,
+    constructor(defectCodeListService: DefectCodeListService, angularDataService: AngularDataService,
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectCodeList", dataService, uiRouter, defectCodeDomain, tipSharedService);
+        super("defectCodeList", angularDataService, uiRouter, defectCodeDomain, tipSharedService);
         
         this.defectCodeListService = defectCodeListService;
         this.domain = defectCodeDomain;
@@ -60,7 +60,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.defectCodeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.defectCodeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.defectCodeGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentDefectCodeGridResults.bind(this.domain),

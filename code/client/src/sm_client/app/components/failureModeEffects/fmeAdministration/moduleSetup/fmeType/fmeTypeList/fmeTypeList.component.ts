@@ -6,11 +6,10 @@ import { FmeTypeCommonController } from '../fmeTypeCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeService } from '../fmeType.service';
 import { FmeTypeDomain } from '../fmeType.domain';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent, getGridInstance, gridCellDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { gridDoubleClick } from 'src/sm_client/app/components/grid/grid.controller';
 import { FmeTypeExtendedType } from './../fmeTypeCommon.controller';
 import { FmeTypeListService } from './fmeTypeList.service';
 
@@ -33,8 +32,8 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
         super("fmeTypeList", domain, tipSharedService, fmeTypeService);
         
-        this.fmeTypeListGridContainer = this.enums.FME_TYPE_LIST_GRID_CONTAINER;
-        this.fmeTypeListGenericName = this.enums.FME_TYPE_LIST_GRID_GENERIC_NAME;
+        this.fmeTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_CONTAINER;
+        this.fmeTypeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_GENERIC_NAME;
         
         this.isFilteredOrSorted = false;
         this.loadData();
@@ -56,7 +55,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
     }
 
     ngAfterViewInit(): void {
-        this.fmeTypeListGridHelper = new GridHelper(this.dataService, this.fmeTypeListGridContainer, this.fmeTypeListGenericName, this.fmeTypeListGrid.getGridInstance());
+        this.fmeTypeListGridHelper = new GridHelper(this.angularDataService, this.fmeTypeListGridContainer, this.fmeTypeListGenericName, this.fmeTypeListGrid.getGridInstance());
         this.gridListConfig = this.getFmeTypeListCurrentGridConfig();
     }
 
@@ -90,7 +89,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
                 };
                 this.fmeTypeListService.getFmeTypeList(params).subscribe(data => {
                     if (data.message) {
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.fmeTypeList) {
                             let dateModifiedData = data.fmeTypeList.map(row => {
@@ -176,7 +175,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (gridDoubleClick(e)) {
+                if (gridCellDoubleClick(e)) {
                     this.tipSharedService.uiRouter.stateService.go('app.fmetype.fmetypeactivation')
                 } else {
                     this.setRecord(e.data);
