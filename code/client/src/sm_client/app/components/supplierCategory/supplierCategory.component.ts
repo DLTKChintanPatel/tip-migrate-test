@@ -506,8 +506,11 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     updateGridRow(): void {
         let dataGrid: dxDataGrid = this.categoryListGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedCategoryRecord], false).then(() => {
-            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedCategoryRecord);
+            // GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedCategoryRecord);
+           
         });
+
+        GridHelper.scrollToSelectedListRowStandard(dataGrid);
     }
 
     listGetGridConfig(): TipGridConfig<SrCategoryDTO> {
@@ -516,9 +519,16 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         gridConfig.editing = {
             "mode":' row',
         };
-        gridConfig.paging = {
-            "pageSize": 5
-        };
+        // gridConfig.paging = {
+        //     "pageSize": 5
+        // };
+        gridConfig.scrolling = {
+            "mode":            "standard",
+            "showScrollbar":   "always",
+            "useNative":       false,
+            "scrollByContent": true,
+            "scrollByThumb":   true
+        }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SrCategoryDTO, SrCategoryDTO>) => {
             $log.info('list onContentReady', e);
