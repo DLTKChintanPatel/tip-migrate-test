@@ -192,7 +192,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                     this.warningMessage =this.vari[0][data.message];
                     this.performClickOk = this.navToAddressTab;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.clickedOk();
                     });
                 } else {
