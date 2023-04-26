@@ -1,0 +1,92 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import java.math.BigDecimal;
+import java.util.Date;
+
+import static java.util.Objects.isNull;
+
+@Repository(value = "InterfaceD365ViewsToTipQaDAO")
+public class InterfaceD365ViewsToTipQaDAO {
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    public StgItemMaster populateItemMasterFromJSON(JsonNode itemMasterObject, AgentInfoDTO agentInfo) throws Exception {
+        StgItemMaster itemMaster = new StgItemMaster();
+        populateDefaultValuesForItemMaster(itemMaster, agentInfo);
+        itemMaster.setPartNumber(itemMasterObject.get("TTPRODUCTNAME").asText());
+        itemMaster.setPartDesc(itemMasterObject.get("DESCRIPTION").asText());
+        itemMaster.setWarehouse(itemMasterObject.get("PROCUREMENTWAREHOUSEID").asText());
+        itemMaster.setCommRefNum(itemMasterObject.get("COMMODITYCODEID").asText());
+        itemMaster.setPartDesc2(itemMasterObject.get("PRODUCTSEARCHNAME").asText());
+        itemMaster.setPartStdCost(BigDecimal.valueOf(itemMasterObject.get("AVERAGECOSTPRICE").asDouble()));
+        itemMaster.setClassCode("CATEGORYHIERARCHYNAME");
+        itemMaster.setPartBuyer(itemMasterObject.get("BUYERGROUPID").asText());
+        itemMaster.setProdGroup(itemMasterObject.get("PRODUCTGROUPID").asText());
+        itemMaster.setShelfLife(itemMasterObject.get("SHELFLIFEPERIODDAYS").asLong());
+        itemMaster.setTraceBySerialNumber("X".equalsIgnoreCase(itemMasterObject.get("TRACKINGDIMENSIONGROUPNAME").asText()) ? "T" : "F"); // TODO: May be no Need X
+        itemMaster.setHazmatControlled("X".equalsIgnoreCase(itemMasterObject.get("HMIMINDICATOR").asText()) ? "T" : "F"); // TODO
+        itemMaster.setTraceByLotCode("X".equalsIgnoreCase(itemMasterObject.get("TRACKINGDIMENSIONGROUPNAME").asText()) ? "T" : "F"); // TODO:
+        itemMaster.setTraceByDateCode("TRACKINGDIMENSIONGROUPNAME");// TODO:
+        itemMaster.setUnitOfMeasure(itemMasterObject.get("INVENTORYUNITSYMBOL").asText());
+        itemMaster.setInspRequired("X".equals(itemMasterObject.get("ITEMRELATION").asText()) ? "T" : "F"); // TODO:
+        itemMaster.setCountryCode("ORIGINCOUNTRYREGIONID");
+        itemMaster.setTraceByShelfLife(
+                (itemMaster.getShelfLife() != null && Long.compare(0L, itemMaster.getShelfLife()) < 0)? "T" : "F"); // "SHELFADVICEPERIODDAYS"
+        itemMaster.setLifeCycleDuration(1L);//TODO SHELFADVICEPERIODDAYS
+        itemMaster.setTimeControlledItem("X".equals(itemMasterObject.get("Tempb").asText()) ? "T": "F"); // TODO
+        itemMaster.setMsdsNumber(itemMasterObject.get("DOCUMENTID").asText()); // TODO
+        itemMaster.setProductSubgroup(itemMasterObject.get("Wrkst").asText());
+        itemMaster.setItemType("PRODUCTTYPE");
+        itemMaster.setCotsItem("AVERAGECOSTPRICE");
+        itemMaster.setHostLastModifiedDate(new Date(itemMasterObject.get("TTModifiedDateTime_InventTable").asLong())); // TODO
+        itemMaster.setHostOrganization("dataAreaId"); //TODO
+        return itemMaster;
+    }
+
+    private void populateDefaultValuesForItemMaster(StgItemMaster stgItemMaster, AgentInfoDTO agentInfo) throws Exception {
+        GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+        stgItemMaster.setTraceByDateCode("F");
+        stgItemMaster.setTraceByReceiverNumber("F");
+        stgItemMaster.setInspRequired("F");
+        stgItemMaster.setRiPlanningRequired("F");
+        stgItemMaster.setTraceByHeatCode("F");
+        stgItemMaster.setTraceByTraceCode("F");
+        stgItemMaster.setAutoGenSerialNumber("O");
+        stgItemMaster.setItemCfeGfe("F");
+        stgItemMaster.setProprietary("F");
+        stgItemMaster.setTraceByUid("F");
+        stgItemMaster.setTraceByWorkOrder("F");
+        stgItemMaster.setConfigurationRequired("F");
+        if(!isNull(businessUnit) && "T".equals(businessUnit.getUsePrvntWoDfltInInt())) {
+            stgItemMaster.setPrvntWoCloseOpenIp(businessUnit.getPrvntWoCloseOpenIp());
+            stgItemMaster.setPrvntWoCloseOpenNc(businessUnit.getPrvntWoCloseOpenNc());
+            stgItemMaster.setPrvntWoCloseMissingConfig(businessUnit.getPrvntWoCloseMissingConfig());
+            stgItemMaster.setPrvntWoCloseIncompConfig(businessUnit.getPrvntWoCloseIncompConfig());
+            stgItemMaster.setPrvntWoCloseDeviceConfig(businessUnit.getPrvntWoCloseDeviceConfig());
+            stgItemMaster.setPrvntWoCloseRoutedQty(businessUnit.getPrvntWoCloseRoutedQty());
+        } else {
+            stgItemMaster.setPrvntWoCloseOpenIp("F");
+            stgItemMaster.setPrvntWoCloseOpenNc("F");
+            stgItemMaster.setPrvntWoCloseMissingConfig("F");
+            stgItemMaster.setPrvntWoCloseIncompConfig("F");
+            stgItemMaster.setPrvntWoCloseDeviceConfig("F");
+            stgItemMaster.setPrvntWoCloseRoutedQty("F");
+        }
+        stgItemMaster.setTimeControlledItem("F");
+        stgItemMaster.setSoftwareRequired("F");
+        stgItemMaster.setHazmatControlled("F");
+        stgItemMaster.setItemType("E");
+        stgItemMaster.setSoftwareType("N");
+        stgItemMaster.setLineReplaceableUnit("N");
+        stgItemMaster.setMslLevel("1");
+        stgItemMaster.setCotsItem("F");
+        stgItemMaster.setExternallyManaged("F");
+        stgItemMaster.generateDefaultValues(agentInfo);
+    }
+}
