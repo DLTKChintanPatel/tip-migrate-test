@@ -39,7 +39,6 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     smSurveyResultsData: any;
     smPwadmin: any;
     performClickOk: any;
-    navToAddressTab: any;
     commentsAttachSettings: any;
     isSmViewOnly: boolean;
     sortableOptionsSMDrawer: TipUiSortableOptions;
@@ -220,7 +219,9 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
                     }
-                    this.showWarningMessage(this.warningMessage);
+                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.clickedOk();
+                    });
                 } else {
                     this.smRecord = data;
                     this.smRecord.isSmUpdating = "T";
@@ -250,7 +251,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
     clickedOk(): void {
         if (this.performClickOk) {
-            this.performClickOk("warningMess");
+            this.performClickOk();
         }
     }
 

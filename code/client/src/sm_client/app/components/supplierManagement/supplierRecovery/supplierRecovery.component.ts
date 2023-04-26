@@ -23,6 +23,7 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { SupplierRecoveryDomain } from './supplierRecovery.domain';
 import { SupplierRecoveryService } from './supplierRecovery.service';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'supplier-recovery',
@@ -408,6 +409,12 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         this.supplierRecoveryService.getSQMData(params)
             .subscribe(data => {
                 $log.info('Received: ', data);
+                if (isNullOrEmpty(this.supplierMasterDomain.getCurrentSiteCode())) {
+                    this.warningMessage =this.vari[0]["PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING"];
+                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.uiRouter.stateService.go('app.suppliermaster.smaddress');
+                    });
+                }
                 if (data.message) {
                     this.uiRouter.stateService.go('error', { "data": data.message });
                 }
