@@ -953,9 +953,9 @@ public class DashboardService {
             approvalGroupsForCallBoard.addAll(allowedApprovalGroupsList);
             approvalGroupsForCallBoard.addAll(matchedApprovalGrpWithLoginIdForSfe);
 
-            Set<String> approvalGroupsForSfeAndCallBoardWithSupplierRel = new HashSet<>();
-            approvalGroupsForSfeAndCallBoardWithSupplierRel.addAll(approvalGroupsForCallBoard);
-            approvalGroupsForSfeAndCallBoardWithSupplierRel.addAll(matchedApprovalGrpWithLoginId);
+            Set<String> approvalGroupsForSfeActionCount = new HashSet<>();
+            approvalGroupsForSfeActionCount.addAll(combinedApprovalGroup);
+            approvalGroupsForSfeActionCount.addAll(matchedApprovalGrpWithLoginIdForSfe);
 
             List<String> businessUnitList = new ArrayList();
             businessUnitList.add(user.getBusinessUnit());
@@ -1363,7 +1363,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, approvalGroupsForSfeAndCallBoardWithSupplierRel.stream().toList(),true);
+                mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, approvalGroupsForSfeActionCount.stream().toList(),true);
                 if(!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
