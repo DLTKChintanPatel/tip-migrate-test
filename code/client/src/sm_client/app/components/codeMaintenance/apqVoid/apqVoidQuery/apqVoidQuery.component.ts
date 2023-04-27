@@ -161,7 +161,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
                 } else {
                     self.domain.currentRecordIndex = -1;
-                    self.domain.currentSelectedRecord = null;
+                    self.domain.currentSelectedRecord = {};
                 }
                 self.navigateToPage("apqvoidlist", null, false);
             }

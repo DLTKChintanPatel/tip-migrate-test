@@ -9,7 +9,7 @@ import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
 
 
 const SERVICE_TYPE = 'CRONS';
-const AGENT_TYPE = 'SrMonthlyResult';
+const AGENT_TYPE = 'SRMNTHRSLT';
 const AGENT_STATUS_OPTIONS = {
     "ACTIVE":  'Active',
     "STOPPED": 'Stopped'

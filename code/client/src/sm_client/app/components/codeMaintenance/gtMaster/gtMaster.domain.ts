@@ -133,6 +133,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     testStationData: GtTstStationResponseDTO[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+    headerToolNum: string;
 
     constructor() {
         super();   

@@ -12,6 +12,7 @@ import { BusinessUnitListModule } from "./businessUnitList/businessUnitList.modu
 import { BusinessUnitSetupComponent } from "./businessUnitSetup.component";
 import { businessUnitSetupState } from "./businessUnitSetup.state";
 import { BusinessUnitSetupDetailsModule } from "./businessUnitSetupDetails/businessUnitSetupDetails.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 
 
@@ -27,6 +28,7 @@ import { BusinessUnitSetupDetailsModule } from "./businessUnitSetupDetails/busin
         BusinessUnitSetupDetailsModule,
         BusinessUnitCronSchedularModule,
         BusinessUnitInterfaceModule,
+        TipAttributeDirectivesModule,
         UIRouterModule.forChild({
             states: [
                 businessUnitSetupState

@@ -3023,7 +3023,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('IPfrmIpProcessToCrit121'),
                                         "name":       lang.PROCESS_TO_COMMON_RELATION,
-                                        "url":        "app.processtocommonrelation.processtocommonquery",
+                                        "url":        "app.processtocommonrelation.processtocommonrelationquery",
                                         "parentName": "app.processtocommonrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpProcessToCrit121 ? this.userData.menuAccessMap.IPfrmIpProcessToCrit121.accessType : "N",
                                         "module":     "SFE"
@@ -3798,7 +3798,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('IPfrmIpProcessToCrit121'),
                                         "name":       lang.PROCESS_TO_COMMON_RELATION,
-                                        "url":        "app.processtocommonrelation.processtocommonquery",
+                                        "url":        "app.processtocommonrelation.processtocommonrelationquery",
                                         "parentName": "app.processtocommonrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpProcessToCrit121 ? this.userData.menuAccessMap.IPfrmIpProcessToCrit121.accessType : "N",
                                         "module":     "IP"

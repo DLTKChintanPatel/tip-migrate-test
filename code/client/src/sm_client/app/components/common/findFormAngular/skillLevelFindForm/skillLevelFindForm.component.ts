@@ -165,6 +165,7 @@ export class SkillLevelFindFormComponent implements OnInit {
     showFindForm(multiSelect?: boolean) {
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
+        this.prepareGridInfo();
     }
 }
 

@@ -125,7 +125,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     gridContainerForPartNumberList: string;
     partNumberListGenericName: string;
     gridConfigForPartNumberList: TipGridConfig<AmAuditToPn>;
-    userAcceptedAllWarnings: boolean;
     isNcViewOnly: boolean;
     isSupplierReadOnly: boolean;
     isSiteCodeReadOnly: boolean;
@@ -734,9 +733,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     /** saveUILayout takes the current audit type and saves the 3 ui views to the server. */
     saveUIConfiguration(auditType: string, auditTypeRev: number) {
         //remove dataSource so the object is not saved in the json string in the database.
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
         //Create the layout object for persistence.
         let uiLayout = { "criticalView": criticalView, "standardView": standardView, "adminDrawerView": adminDrawerView };
         //Convert layout object to a string.
@@ -1826,7 +1825,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
     }
 
-    clickSaveIdentification() {
+    clickSaveIdentification(userAcceptedAllWarnings?: boolean) {
         if (!this.checkSummaryLength()) {
             return;
         }
@@ -1878,7 +1877,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "amAuditToPnList":         amAuditToPnList,
                 "amAuditToPartGrp":        amAuditToPartGrp,
                 "amAuditToProcessCode":    amAuditToProcessCode,
-                "userAcceptedAllWarnings": this.userAcceptedAllWarnings
+                "userAcceptedAllWarnings": userAcceptedAllWarnings
             };
             //Only scheduledDate is editable in the screen so we will not worry about other dates
             this.auditIdentificationService.createOrUpdateAudit(params).subscribe(data =>{
@@ -3032,7 +3031,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.focusId = "";
             this.validData = true;
             this.savedDataWarningMsgs = [];
-            this.userAcceptedAllWarnings = false;
 
             let errors = JSON.parse(message);
             let str = "";
@@ -3065,7 +3063,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // If there are Warnings, user must accept them to continue
-                if (isNullOrUndefined(this.savedDataWarningMsgs) && this.savedDataWarningMsgs.length > 0) {
+                if (!isNullOrUndefined(this.savedDataWarningMsgs) && this.savedDataWarningMsgs.length > 0) {
                     this.showNextWarningMessage();
                 }
             }
@@ -3081,8 +3079,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             showModal('#warningMessYesNoAmIdent');
             return false;
         } else {
-            this.userAcceptedAllWarnings = true;
-            this.clickSaveIdentification();
+            this.clickSaveIdentification(true);
             return true;
         }
     }

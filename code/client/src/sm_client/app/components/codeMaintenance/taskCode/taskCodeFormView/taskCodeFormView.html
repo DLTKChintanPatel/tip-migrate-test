@@ -88,7 +88,7 @@
                         </div>
                         <div class="col-md-6">
                             <div style="margin-left:50px">
-                                <input type="radio" value="'B'" name="preventTaskEditingReadioGroup" [checked]="record.preventPriorTaskEditSeq == 'B'" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.preventPriorTaskEditSeq"
+                                <input type="radio" value="B" name="preventTaskEditingReadioGroup" [checked]="record.preventPriorTaskEditSeq == 'B'" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.preventPriorTaskEditSeq"
                                 [disabled]="domain.viewOnly || domain.currentSelectedRecord.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                                  (focus)="helpModalListener(vari[0].BOTH, 'Prevent_Task_Editing_if', '50bfcaf5f112d743939823519f850e3706c07492f328457eac4ccbb2f2e97b81:9')" />
                                 <label>{{vari[0].BOTH}}</label>
