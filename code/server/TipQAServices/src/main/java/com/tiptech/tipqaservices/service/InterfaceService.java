@@ -582,7 +582,6 @@ public class InterfaceService {
             bu.setOraPurchaseSupplierOnly(request.getOraPurchaseSupplierOnly());
             bu.setOraDeleteSupplier(request.getOraDeleteSupplier());
             bu.setOraVendorSupplierOnly(request.getOraVendorSupplierOnly());
-            bu.getgBusinessUnitExt().setEnableEmailAgent(request.getEnableEmailAgent());
             SaveOrUpdateBusinessUnitRequestDTO saveBuRequestDto = new SaveOrUpdateBusinessUnitRequestDTO();
             bu.setIsCommentRevised("F");
             saveBuRequestDto.setBusinessUnitObj(bu);
