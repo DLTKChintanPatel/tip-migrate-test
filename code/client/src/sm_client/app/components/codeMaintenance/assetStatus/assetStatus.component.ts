@@ -62,7 +62,8 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
 
     deleteSelectedRecord() {
         if(this.systemGeneratedAssetStatuses.includes(this.domain.currentSelectedRecord.gtStatusCode)){
-            let warningMessage = 'The status code ' + this.domain.currentSelectedRecord.gtStatusCode +' is a system generated code. Unable to remove record';
+            let warningMessage = this.vari[0].SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE;
+            warningMessage = warningMessage.replace("%1%", this.vari[0].STATUS_CODE +" "+this.domain.currentSelectedRecord.gtStatusCode);
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         }else{
             this.deleteOrReactivateSelectedRecord(false);
