@@ -5948,8 +5948,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (this.domain.workOrderSerializable) {
             this.domain.workOrderSerialNumbers = serialAssignList;
             this.domain.notCompletedSerials = serialsUnassigned;
-
-            let orderQty = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.selectedWorkOrderData.orderQty;
+            let orderQty = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
             this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.workOrderSerialNumbers
                 && this.domain.workOrderSerialNumbers.length < orderQty;
             this.updateAlreadySetWorkOrderData(this.domain.selectedWoHasLessSerialThanOrderQty, groupManagementInfo);
@@ -6633,7 +6632,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return gridConfig;
     }
 
-    // 4619
     prepareWorkOrderOperationStepParams(groupManagementInfo?: OperationStepBatchDTO): UpdateWorkOrderOperationStepsRequestDTO {
         let workOrderObj;
         let operationStepObj;
@@ -7909,7 +7907,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
 
-    // 4619
     createBatchClicked(groupManagementInfo?: OperationStepBatchDTO, isFromSfeInstruction: boolean = false): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt && this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo)) {
             this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this).then(result => {
@@ -7930,7 +7927,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     validateAndInitiateBatchCreation(groupManagementInfo?: OperationStepBatchDTO, isFromSfeInstruction: boolean = false): void {
         this.domain.nonSerializedWorkingQty = null;
-        let orderQty = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.orderQty;
+        let orderQty = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty : this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
         if (orderQty == this.domain.totalBatchQty) {
             let preventionMsg = this.getVariMessage("NO_REMAINING_WORKING_QUANTITY_AVAILABLE_FOR_THIS_OPERATION");
             this.messageDialogBoxService.show(preventionMsg, MESSAGE_DIALOG_BOX.OK);

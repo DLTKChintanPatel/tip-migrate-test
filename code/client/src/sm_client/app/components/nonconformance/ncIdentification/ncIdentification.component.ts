@@ -1380,7 +1380,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     }
     
-    // 4619
     isValidRouting(): Promise<boolean> {
         let params: GetGWorkOrderOperationStepsListRequestDTO = {
             "workOrder":     this.ncRecord.workOrder,

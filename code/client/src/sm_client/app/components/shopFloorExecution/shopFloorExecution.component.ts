@@ -1821,13 +1821,16 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
     
-    // 4619
     openSerialNumbersModal(): void {
         this.hasDestroyedSerial = false;
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             let params: WorkOrderRequestDTO = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "fetchByStep":   this.checkStepQtyDifferent(),
+                "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder.toString(),
+                "stepOrderSub":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub.toString(),
+                "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode
             };
             this.shopFloorExecutionService.getAssignedSerialNumbersForWorkOrder(params).subscribe(data => {
                 if (data.message) {
