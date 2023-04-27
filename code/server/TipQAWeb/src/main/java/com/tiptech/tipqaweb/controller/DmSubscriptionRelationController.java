@@ -41,6 +41,7 @@ public class DmSubscriptionRelationController {
     @RequestMapping(value = "/dm/saveOrUpdateDmSubscriptionRel", method = RequestMethod.PUT)
     public ResultDTO saveOrUpdateDmSubscriptionRel(@RequestBody DmSubscriptionRelationRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
+        //this end-point is not being called from front-end
         try {
             response = dmSubscriptionRelationService.saveOrUpdateDmSubscriptionRel(request);
         } catch (Exception e) {
@@ -55,7 +56,7 @@ public class DmSubscriptionRelationController {
     @RequestMapping(value = "dm/deleteDmSubscriptionRel", method = RequestMethod.PUT)
     public ResultDTO deleteDmSubscriptionRelation(@RequestBody DmSubscriptionRelation req) {
         ResultDTO response = new ResultDTO();
-
+        //this end-point is not being called from front-end
         try {
 
             if (req != null) {
@@ -74,6 +75,7 @@ public class DmSubscriptionRelationController {
     public List<DmSubscriptionRelationResponseDTO> getDmSubscriptionRelList(@RequestBody DmSubscriptionRelationRequestDTO req) throws Exception {
         List<DmSubscriptionRelationResponseDTO> dmSubscriptionRelList = new ArrayList<>();
         ResultDTO response = new ResultDTO();
+        //this end-point is not being called from front-end
         try {
             if (req != null) {
                 dmSubscriptionRelList = dmSubscriptionRelationDAO.getDmSubscriptionRelationList(req.getBusinessUnit(), req.getDmsn());

@@ -20,6 +20,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Dhaivat
@@ -32,14 +38,23 @@ public class IpTypeController {
     
     @Autowired
     private IpTypeService ipTypeService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/ip/saveIpdateDeleteIpType", method = RequestMethod.PUT)
     public @ResponseBody
     IpTypeSaveDeleteRequestDTO saveDeleteIpTypeRecord(@RequestBody IpTypeSaveDeleteRequestDTO aRequest) {
         IpTypeSaveDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "IPfrmIpType478"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = ipTypeService.saveDeleteIpTypeRecord(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = ipTypeService.saveDeleteIpTypeRecord(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -54,9 +69,15 @@ public class IpTypeController {
     public @ResponseBody
     InspectTypeListResponseDTO getIpTypeHistoryList(@RequestBody IpTypeBaseRequestDTO aRequest) {
         InspectTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpType478"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = ipTypeService.getIpTypeHistoryList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = ipTypeService.getIpTypeHistoryList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

@@ -15,6 +15,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author rjw
@@ -26,9 +32,13 @@ public class InfoDrilldownController {
     @Autowired
     private InfoDrilldownService drilldownService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "find/getInfoDrilldown", method = RequestMethod.PUT)
     public InforDrilldownResponseDTO getInfoDrilldown(@RequestBody InfoDrilldownRequestDTO req) {
         InforDrilldownResponseDTO response = null;
+        //this end-point is being called from find-form tip-info-drill-down
         try {
             if (req != null && req.validate()) {
                 response = drilldownService.getInfoDrilldown(req);
@@ -45,9 +55,15 @@ public class InfoDrilldownController {
     @RequestMapping(value = "find/getModelNumberInfo", method = RequestMethod.PUT)
     public ModelNumberInfoResponseDTO getModelNumberInfo(@RequestBody FindFormModelNumberRequestDTO req) {
         ModelNumberInfoResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (req != null && req.validate()) {
-                response = drilldownService.getModelNumberInfo(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = drilldownService.getModelNumberInfo(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);

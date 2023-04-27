@@ -24,6 +24,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "RecordLockingController")
 public class RecordLockingController {
 
@@ -35,19 +41,29 @@ public class RecordLockingController {
     @Autowired
     private PushNotificationService pushNotificationService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/lockRecord", method = RequestMethod.PUT)
     public RecordLockingResponseDTO lockRecord(@RequestBody RecordLockingRequestDTO req) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "AMfrmAmType472", "AMfrmAMAudit384", "CMfrmCmProcess1130", "DMfrmDmProcess646", "FMEfrmFmeProcess1098", "GTfrmGTCalibration231", "IPfrmIpInspect4", "RIfrmRIInspect2", "RSKfrmRskProcess1114",
+        "SFEfrmSfeProcess822", "SNfrmSnConfiguration5"};
         try {
-            if (req != null && req.validate()) {
-                Long lockSN = req.getLockSN();
-                String moduleCode = req.getModuleCode();
-                String loginId = req.getLoginId();
-                String businessUnit = req.getBusinessUnit();
-                response = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit, false);
-                if(response.isSuccess()) {        
-                    pushNotificationService.publish(req.getModuleCode()+req.getLockSN()+req.getBusinessUnit(), response.getLockStatus());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    Long lockSN = req.getLockSN();
+                    String moduleCode = req.getModuleCode();
+                    String loginId = req.getLoginId();
+                    String businessUnit = req.getBusinessUnit();
+                    response = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit, false);
+                    if (response.isSuccess()) {
+                        pushNotificationService.publish(req.getModuleCode() + req.getLockSN() + req.getBusinessUnit(), response.getLockStatus());
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -60,14 +76,21 @@ public class RecordLockingController {
     @RequestMapping(value = "/unLockRecord", method = RequestMethod.PUT)
     public RecordLockingResponseDTO unLockRecord(@RequestBody RecordLockingRequestDTO req) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "AMfrmAmType472", "AMfrmAMAudit384", "CMfrmCmProcess1130", "DMfrmDmProcess646", "FMEfrmFmeProcess1098", "GTfrmGTCalibration231", "IPfrmIpInspect4", "RIfrmRIInspect2", "RSKfrmRskProcess1114",
+                "SFEfrmSfeProcess822", "SNfrmSnConfiguration5"};
         try {
-            if (req != null && req.validate()) {
-                Long lockSN = req.getLockSN();
-                String moduleCode = req.getModuleCode();
-                String loginId = req.getLoginId();
-                String businessUnit = req.getBusinessUnit();
-                response = recordLockingService.unLockRecord(lockSN, moduleCode, loginId, businessUnit);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    Long lockSN = req.getLockSN();
+                    String moduleCode = req.getModuleCode();
+                    String loginId = req.getLoginId();
+                    String businessUnit = req.getBusinessUnit();
+                    response = recordLockingService.unLockRecord(lockSN, moduleCode, loginId, businessUnit);
 
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -80,9 +103,16 @@ public class RecordLockingController {
     @RequestMapping(value = "/recordLockStatus", method = RequestMethod.PUT)
     public @ResponseBody RecordLockStatusDTO getNcLockStatus(@RequestBody RecordLockingRequestDTO aRequest) {
         RecordLockStatusDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231","APQfrmApqProcess1075", "AMfrmAMAudit384", "AMfrmAmType472", "CMfrmCmProcess1130", "CHfrmChProcess502",
+        "CAfrmCaType416", "CAfrmCaProcess1", "DMfrmDmProcess646", "FMEfrmFmeProcess1098", "GTfrmGTCalibration231", "IPfrmIpInspect4", "NCfrmNcProcess65", "RIfrmRIInspect2", "RSKfrmRskProcess1114", "SFEfrmSfeProcess822", "SNfrmSnConfiguration5"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.getRecordLockStatus(aRequest.getLockSN(), aRequest.getModuleCode(), aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = recordLockingService.getRecordLockStatus(aRequest.getLockSN(), aRequest.getModuleCode(), aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -96,9 +126,15 @@ public class RecordLockingController {
     @RequestMapping(value = "/recordLockStatusWithValue", method = RequestMethod.PUT)
     public @ResponseBody RecordLockStatusDTO getRecordLockStatusWithValue(@RequestBody RecordLockingRequestDTO aRequest) {
         RecordLockStatusDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.getRecordLockStatusWithValue(aRequest.getLockSN(), aRequest.getModuleCode(), aRequest.getLoginId(), aRequest.getLockValue(), aRequest.getBusinessUnit(), false);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = recordLockingService.getRecordLockStatusWithValue(aRequest.getLockSN(), aRequest.getModuleCode(), aRequest.getLoginId(), aRequest.getLockValue(), aRequest.getBusinessUnit(), false);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -112,8 +148,14 @@ public class RecordLockingController {
     @RequestMapping(value = "/getRecordLockQueryResult", method = RequestMethod.PUT)
     public RecordLockQueryResponseDTO getRecordLockQueryResult(@RequestBody RecordLockQueryRequestDTO request) {
         RecordLockQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGLockFile326"};
         try {
-            response = recordLockingService.getRecordLockQueryResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = recordLockingService.getRecordLockQueryResult(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RecordLockQueryResponseDTO();
@@ -126,8 +168,14 @@ public class RecordLockingController {
     @RequestMapping(value = "/saveOrUpdateRecordLock", method = RequestMethod.PUT)
     public SaveRecordLockResponseDTO saveOrUpdateRecordLock(@RequestBody SaveRecordLockRequestDTO request) {
         SaveRecordLockResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGLockFile326"};
         try {
-            response = recordLockingService.saveOrUpdateRecordLock(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = recordLockingService.saveOrUpdateRecordLock(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveRecordLockResponseDTO();
@@ -141,8 +189,14 @@ public class RecordLockingController {
     @RequestMapping(value = "/deleteRecordLock", method = RequestMethod.PUT)
     public SaveRecordLockResponseDTO deleteRecordLock(@RequestBody SaveRecordLockRequestDTO request) {
         SaveRecordLockResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGLockFile326"};
         try {
-            response = recordLockingService.deleteRecordLock(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = recordLockingService.deleteRecordLock(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveRecordLockResponseDTO();
@@ -156,8 +210,14 @@ public class RecordLockingController {
     @RequestMapping(value = "/unlockRecordLocks", method = RequestMethod.PUT)
     public SuccessDTO unlockRecordLocks(@RequestBody UnlockRecordLockRequestDTO request) {
         SuccessDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGLockFile326"};
         try {
-            response = recordLockingService.unlockRecordLocks(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = recordLockingService.unlockRecordLocks(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SuccessDTO();
@@ -171,8 +231,14 @@ public class RecordLockingController {
     @RequestMapping(value = "/performMassRecordLock", method = RequestMethod.PUT)
     public RecordLockingResponseDTO performMassRecordLock(@RequestBody MassRecordLockRequestDTO request) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1","NCfrmNcProcess65"};
         try {
-            response = recordLockingService.performMassRecordLock(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = recordLockingService.performMassRecordLock(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RecordLockingResponseDTO();
@@ -186,12 +252,19 @@ public class RecordLockingController {
     @RequestMapping(value = "/updateRecordLockWithNewSession", method = RequestMethod.PUT)
     public SaveRecordLockResponseDTO updateRecordLockWithNewSession(@RequestBody RecordLockingRequestDTO request) {
         SaveRecordLockResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231","APQfrmApqProcess1075", "AMfrmAMAudit384", "AMfrmAmType472", "CMfrmCmProcess1130", "CHfrmChProcess502",
+                "CAfrmCaType416", "CAfrmCaProcess1", "DMfrmDmProcess646", "FMEfrmFmeProcess1098", "GTfrmGTCalibration231", "IPfrmIpInspect4", "NCfrmNcProcess65", "RIfrmRIInspect2", "RSKfrmRskProcess1114", "SFEfrmSfeProcess822", "SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = recordLockingService.updateRecordLockWithNewSession(request);
-                if(response.isSuccess()) {
-                    pushNotificationService.publish(request.getModuleCode()+request.getLockSN()+request.getBusinessUnit(), response.getLockStatus());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = recordLockingService.updateRecordLockWithNewSession(request);
+                    if (response.isSuccess()) {
+                        pushNotificationService.publish(request.getModuleCode() + request.getLockSN() + request.getBusinessUnit(), response.getLockStatus());
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

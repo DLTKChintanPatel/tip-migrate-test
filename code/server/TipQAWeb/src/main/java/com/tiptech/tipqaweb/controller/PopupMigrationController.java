@@ -30,6 +30,7 @@ public class PopupMigrationController {
     @RequestMapping(value = "/migration/ncPopup21", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO migrateNcPopup21(@RequestBody PopupMigrationRequestDTO requestDTO) throws Exception {
         BaseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             responseDTO = popupMigrationService.migrateNcPopup21(requestDTO);
         } catch (Exception e) {
@@ -44,6 +45,7 @@ public class PopupMigrationController {
     @RequestMapping(value = "/migration/ncPopup32", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO migrateNcPopup32(@RequestBody PopupMigrationRequestDTO requestDTO) throws Exception {
         BaseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             responseDTO = popupMigrationService.migrateNcPopup32(requestDTO);
         } catch (Exception e) {
@@ -59,6 +61,7 @@ public class PopupMigrationController {
     @RequestMapping(value = "/migration/caPopup", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO migrateCaPopup34(@RequestBody PopupMigrationRequestDTO requestDTO) throws Exception {
         BaseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             responseDTO = popupMigrationService.migrateCaPopup(requestDTO);
         } catch (Exception e) {
