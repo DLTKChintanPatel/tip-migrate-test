@@ -2356,7 +2356,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.findFormLoaded.partNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
            this.partNumberFindForm.loadComponent().then(element => {
-            element.showFindForm(true);
+            element.showFindForm();
         })
         }, 0);
     }
