@@ -26,6 +26,8 @@ public class QSavedQuery extends DomainBase {
     private String savePublic;
     private String businessUnit;
     private String supervisedLoginId;
+
+    private String additionalProperties;
     
     public QSavedQuery() {
         this.savePublic = "F";
@@ -112,5 +114,13 @@ public class QSavedQuery extends DomainBase {
 
     public void setSupervisedLoginId(String supervisedLoginId) {
         this.supervisedLoginId = supervisedLoginId;
+    }
+
+    public String getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    public void setAdditionalProperties(String additionalProperties) {
+        this.additionalProperties = additionalProperties;
     }
 }
