@@ -124,7 +124,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             let params : GetRiClauseToCommonCritListRequestDTO = {
                 "clauseCode":   currentClauseCode.clauseCode,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentClauseCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             this.riClauseToCommonCritService.getRiClauseToCommonCritRelList(params).subscribe(data =>{
                 if (data.message) {

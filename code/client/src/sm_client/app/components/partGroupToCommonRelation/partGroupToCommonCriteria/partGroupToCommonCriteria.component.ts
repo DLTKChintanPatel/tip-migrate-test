@@ -126,7 +126,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             let params : PartGroupToCommonCriteriaRequestDTO = {
                 "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup?.toUpperCase(),
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedPartGroupRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteriaList( params ).subscribe( data =>{
                 if ( data.message ) {
