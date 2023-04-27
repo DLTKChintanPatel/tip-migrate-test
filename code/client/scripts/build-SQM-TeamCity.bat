@@ -25,6 +25,7 @@ powershell -command "& {(Get-Content .\src\sm_client\app\components\ipInspect\of
 
 REM Build!
 del /Q .\product\*
+del /Q .\dist\*
 
 echo %time%
 call npm run build

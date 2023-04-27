@@ -12,4 +12,5 @@ export interface GApprGroupsToLoginRel extends DomainBase {
     appliesToApprovals?: string;
     firstName?: string;
     lastName?: string;
+    appliesToDashboard?: string;
 }
