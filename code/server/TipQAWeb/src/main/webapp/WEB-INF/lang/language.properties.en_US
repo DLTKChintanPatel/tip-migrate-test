@@ -11637,3 +11637,4 @@ APPROVAL_GRP_RELATED_RELATED_TO_DIFF_SUPPLIER_AND_SITECODE=The Approval Group Se
 SEND_ESCALATION_TO_LOCATION_CODE_CONTACTS=Send Escalation To Location Code Contacts
 ALLOW_USER_TO_EDIT_MANUFACTURING_PLAN_HEADER = Allow user to edit Manufacturing Plan Header
 APPLIES_TO_DASHBOARD = Applies To Dashboard
+SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE = The %1% is a system generated code. Unable to remove
