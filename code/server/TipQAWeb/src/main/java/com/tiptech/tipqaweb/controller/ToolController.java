@@ -14,6 +14,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 @RestController(value = "ToolController")
 public class ToolController {
 
@@ -24,13 +30,23 @@ public class ToolController {
     
     @Autowired
     LookupService lookupService;
-    
+
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/tools/validateToolNumberEntered", method = RequestMethod.PUT)
     public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(@RequestBody ToolNumberEnteredValidateRequestDTO requestDTO) throws Exception {
         ToolNumberEnteredValidateResponseDTO responseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "SNfrmSnTransHist214", "SNfrmSnTestInsp5", "SNfrmSnTestInsp5", "SFEfrmSfeProcess822","GTfrmGTCalibration231",
+        "IPfrmIpInspect4","RIfrmRIInspect2"};
         try {
-            if (requestDTO != null && requestDTO.validate()) {
-                responseDTO = validationService.validateToolNumberEntered(requestDTO);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (requestDTO != null && requestDTO.validate()) {
+                    responseDTO = validationService.validateToolNumberEntered(requestDTO);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -43,9 +59,15 @@ public class ToolController {
     @RequestMapping(value = "/tools/validateToolNumberWithStatus", method = RequestMethod.PUT)
     public FindFormAssetNumberResponseDTO validateToolNumberWithStatus(@RequestBody FindFormAssetNumberRequestDTO requestDTO) throws Exception {
         FindFormAssetNumberResponseDTO responseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233","GTfrmTransferOutEmp233"};
         try {
-            if (requestDTO != null && requestDTO.validate()) {
-                responseDTO = lookupService.validateToolNumber(requestDTO);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (requestDTO != null && requestDTO.validate()) {
+                    responseDTO = lookupService.validateToolNumber(requestDTO);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

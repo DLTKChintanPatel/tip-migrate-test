@@ -55,6 +55,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController( value = "SecurityGroupController" )
 public class SecurityGroupController {
 
@@ -63,12 +69,21 @@ public class SecurityGroupController {
     @Autowired
     private SecurityGroupService securityGroupService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping( value = "securityGroup/getItemMasterUiConfig", method = RequestMethod.PUT )
     public @ResponseBody GetItemMasterUiConfigResponseDTO getItemMasterUiConfig(@RequestBody GetItemMasterUiConfigRequestDTO req){
         GetItemMasterUiConfigResponseDTO response = new GetItemMasterUiConfigResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326","MDfrmItemMaster953"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getItemMasterUiConfig( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getItemMasterUiConfig(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -81,9 +96,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/updateItemMasterUiConfig", method = RequestMethod.PUT )
     public @ResponseBody GetItemMasterUiConfigResponseDTO updateItemMasterUiConfig(@RequestBody UpdateItemMasterUiConfigRequestDTO req){
         GetItemMasterUiConfigResponseDTO response = new GetItemMasterUiConfigResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.updateItemMasterUiConfig( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.updateItemMasterUiConfig(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -96,9 +117,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/query", method = RequestMethod.PUT )
     public @ResponseBody SecurityGroupQueryResponseDTO getSecurityGroupListQuery(@RequestBody SecurityGroupFindFormRequestDTO req){
         SecurityGroupQueryResponseDTO response = new SecurityGroupQueryResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecurityGroupQueryResult( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecurityGroupQueryResult(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -111,9 +138,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/saveOrUpdate", method = RequestMethod.PUT )
     public @ResponseBody SecurityGroupSaveResponseDTO saveOrUpdateSecurityGroup(@RequestBody SecurityGroupSaveRequestDTO req){
         SecurityGroupSaveResponseDTO response = new SecurityGroupSaveResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326", "ACfrmGSetup332", "ACtsAcBumInterface487"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.saveOrUpdateSecurityGroup( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.saveOrUpdateSecurityGroup(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -126,8 +159,14 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/getAllActiveType", method = RequestMethod.PUT )
     public @ResponseBody ObjectListResponseDTO getAllActiveType(@RequestBody GetActiveTypeListRequestDTO req){
         ObjectListResponseDTO response = new ObjectListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            response = securityGroupService.getAllActiveTypeList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = securityGroupService.getAllActiveTypeList(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new ObjectListResponseDTO();
@@ -139,9 +178,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/apprGrpRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToApprRelListResponseDTO getSecGrpToApprRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToApprRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToApprRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -154,9 +199,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/apprGrpRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToApprRelListResponseDTO getSecGrpToApprRelUpdate(@RequestBody SecGrpToApprRelSaveRequestDTO req){
         SecGrpToApprRelListResponseDTO response = new SecGrpToApprRelListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.saveUpdateSecToApprRel( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.saveUpdateSecToApprRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -169,9 +220,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/loginId/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToLoginIdListResponseDTO getSecGrpToLoginIdList(@RequestBody SecGrpToLoginIdListRequestDTO req){
         SecGrpToLoginIdListResponseDTO response = new SecGrpToLoginIdListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecGrpToLoginIdList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecGrpToLoginIdList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -184,9 +241,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/ncTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToNcTypeRelResponseDTO getSecToNcTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToNcTypeRelResponseDTO response = new SecGrpToNcTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToNcTypeRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToNcTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -199,9 +262,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/ncTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToNcTypeRelResponseDTO saveUpdateSecToNcTypeRel(@RequestBody SecGrpToNcTypeRelSaveRequestDTO req){
         SecGrpToNcTypeRelResponseDTO response = new SecGrpToNcTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.saveUpdateSecToNcTypeRel( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.saveUpdateSecToNcTypeRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -214,9 +283,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/gtTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToGtTypeRelResponseDTO getSecToGtTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326", "GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233","GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToGtTypeRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToGtTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -229,9 +304,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/gtTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToGtTypeRelResponseDTO saveUpdateSecToGtTypeRel(@RequestBody SecGrpToGtTypeRelSaveRequestDTO req){
         SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.saveUpdateSecToGtTypeRel( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.saveUpdateSecToGtTypeRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -244,9 +325,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/amTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToAmTypeRelResponseDTO getSecToAmTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToAmTypeRelResponseDTO response = new SecGrpToAmTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToAmTypeRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToAmTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -259,9 +346,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/amTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToAmTypeRelResponseDTO saveUpdateSecToAmTypeRel(@RequestBody SecGrpToAmTypeRelSaveRequestDTO req){
         SecGrpToAmTypeRelResponseDTO response = new SecGrpToAmTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.saveUpdateSecToAmTypeRel( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.saveUpdateSecToAmTypeRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -274,9 +367,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/caTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToCaTypeRelResponseDTO getSecToCaTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToCaTypeRelResponseDTO response = new SecGrpToCaTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToCaTypeRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToCaTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -289,9 +388,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/caTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToCaTypeRelResponseDTO saveUpdateSecToCaTypeRel(@RequestBody SecGrpToCaTypeRelSaveRequestDTO req){
         SecGrpToCaTypeRelResponseDTO response = new SecGrpToCaTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.saveUpdateSecToCaTypeRel( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.saveUpdateSecToCaTypeRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -304,9 +409,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/chTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToChTypeRelResponseDTO getSecToChTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToChTypeRelResponseDTO response = new SecGrpToChTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToChTypeRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToChTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -319,9 +430,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/chTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToChTypeRelResponseDTO saveUpdateSecToChTypeRel(@RequestBody SecGrpToChTypeRelSaveRequestDTO req){
         SecGrpToChTypeRelResponseDTO response = new SecGrpToChTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.saveUpdateSecToChTypeRel( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.saveUpdateSecToChTypeRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -334,9 +451,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/dmTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToDmTypeRelResponseDTO getSecToDmTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToDmTypeRelResponseDTO response = new SecGrpToDmTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToDmTypeRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToDmTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -349,9 +472,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/dmTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToDmTypeRelResponseDTO saveUpdateSecToDmTypeRel(@RequestBody SecGrpToDmTypeRelSaveRequestDTO req){
         SecGrpToDmTypeRelResponseDTO response = new SecGrpToDmTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.saveUpdateSecToDmTypeRel( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.saveUpdateSecToDmTypeRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -364,9 +493,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/sprTypeRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToSprTypeRelResponseDTO getSecToSprTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToSprTypeRelResponseDTO response = new SecGrpToSprTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToSprTypeRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToSprTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -379,10 +514,16 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/sprTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToSprTypeRelResponseDTO saveUpdateSecToSprTypeRel(@RequestBody SecGrpToSprTypeRelSaveRequestDTO req){
         SecGrpToSprTypeRelResponseDTO response = new SecGrpToSprTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.saveUpdateSecToSprTypeRel( req );
-}
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.saveUpdateSecToSprTypeRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SecGrpToSprTypeRelResponseDTO();
@@ -394,9 +535,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/dispCdRel/list", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToDispCdRelResponseDTO getSecToDispCdRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToDispCdRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToDispCdRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -409,9 +556,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/dispCdRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToDispCdRelResponseDTO saveUpdateSecToDispCdRel(@RequestBody SecGrpToDispCdRelSaveRequestDTO req){
         SecGrpToDispCdRelResponseDTO response = new SecGrpToDispCdRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.saveUpdateSecToDispCdRel( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.saveUpdateSecToDispCdRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -424,9 +577,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/apqTypeRel/list", method = RequestMethod.PUT)
     public @ResponseBody SecGrpToApqTypeRelResponseDTO getSecToApqTypeRelList(@RequestBody SecGrpRelListRequestDTO request) {
         SecGrpToApqTypeRelResponseDTO response = new SecGrpToApqTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (request != null && request.validate()) {
-                response = securityGroupService.getSecToApqTypeRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = securityGroupService.getSecToApqTypeRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -440,9 +599,15 @@ public class SecurityGroupController {
     public @ResponseBody
     SecGrpToRskTypeRelResponseDTO getSecToRskTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToRskTypeRelResponseDTO response = new SecGrpToRskTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToRskTypeRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToRskTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -455,9 +620,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/rskTypeRel/update", method = RequestMethod.PUT)
     public @ResponseBody SecGrpToRskTypeRelResponseDTO saveUpdateSecToRskTypeRel(@RequestBody SecGrpToRskTypeRelSaveRequestDTO request) {
         SecGrpToRskTypeRelResponseDTO response = new SecGrpToRskTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (request != null && request.validate()) {
-                response = securityGroupService.saveUpdateSecToRskTypeRel(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = securityGroupService.saveUpdateSecToRskTypeRel(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -471,9 +642,15 @@ public class SecurityGroupController {
     public @ResponseBody
     SecGrpToCmTypeRelResponseDTO getSecToCmTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToCmTypeRelResponseDTO response = new SecGrpToCmTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToCmTypeRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToCmTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -486,9 +663,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/cmTypeRel/update", method = RequestMethod.PUT)
     public @ResponseBody SecGrpToCmTypeRelResponseDTO saveUpdateSecToCmTypeRel(@RequestBody SecGrpToCmTypeRelSaveRequestDTO request) {
         SecGrpToCmTypeRelResponseDTO response = new SecGrpToCmTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (request != null && request.validate()) {
-                response = securityGroupService.saveUpdateSecToCmTypeRel(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = securityGroupService.saveUpdateSecToCmTypeRel(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -502,9 +685,15 @@ public class SecurityGroupController {
     public @ResponseBody
     SecGrpToFmeTypeRelResponseDTO getSecToFmeTypeRelList(@RequestBody SecGrpRelListRequestDTO req){
         SecGrpToFmeTypeRelResponseDTO response = new SecGrpToFmeTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.getSecToFmeTypeRelList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.getSecToFmeTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -517,9 +706,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/fmeTypeRel/update", method = RequestMethod.PUT )
     public @ResponseBody SecGrpToFmeTypeRelResponseDTO saveUpdateSecToFmeTypeRel(@RequestBody SecGrpToFmeTypeRelSaveRequestDTO req){
         SecGrpToFmeTypeRelResponseDTO response = new SecGrpToFmeTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (req != null && req.validate()) {
-                response = securityGroupService.saveUpdateSecToFmeTypeRel( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = securityGroupService.saveUpdateSecToFmeTypeRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -532,9 +727,15 @@ public class SecurityGroupController {
     @RequestMapping( value = "securityGroup/apqTypeRel/update", method = RequestMethod.PUT)
     public @ResponseBody SecGrpToApqTypeRelResponseDTO saveUpdateSecToCaTypeRel(@RequestBody SecGrpToApqTypeRelSaveRequestDTO request) {
         SecGrpToApqTypeRelResponseDTO response = new SecGrpToApqTypeRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmSecGroupMaint326"};
         try {
-            if (request != null && request.validate()) {
-                response = securityGroupService.saveUpdateSecToApqTypeRel(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = securityGroupService.saveUpdateSecToApqTypeRel(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception ex) {
             logger.error(ex.getMessage(), ex);
