@@ -414,11 +414,11 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let referenceDocView = uiLayoutUtils.getViewWithoutDataSources(this.referenceDocView);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let referenceDocView = uiLayoutUtils.getViewWithoutDataSources(this.referenceDocView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView, "referenceDocView": referenceDocView };
         let uiLayoutString = JSON.stringify(uiLayout);
 

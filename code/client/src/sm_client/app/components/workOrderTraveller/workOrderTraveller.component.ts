@@ -199,7 +199,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     downloadReport (): void {
         hideModal('#processReport');
         let downloadParams: DownloadAttachmentHttpParams = {
-            name: '/workOrderTravelerReport',
+            name: 'workOrderTravelerReport',
             method: "PUT",
             fields: this.prepParamsForReport()            
         }

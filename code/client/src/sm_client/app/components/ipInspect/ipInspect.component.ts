@@ -244,7 +244,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.disableMeasurements = false;
         this.workOrderLotInteg = false;
         this.showLimitedRecord = true;
-        this.domain.allAttachmentBarSettings = [];
+        this.domain.allAttachmentBars = [];
         this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
 
 

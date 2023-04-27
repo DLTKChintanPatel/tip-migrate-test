@@ -47,6 +47,7 @@
             </div>
             <div class="col-sm-2">
                 <button type="button" class="btn-sm btn-primary" (click)="clearGrid()" [disabled]="isBidCalcViewOnly">{{vari[0].CLEAR_GRID}}</button>
+                <button class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" [disabled]="reportDownloadDisabled()"  (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> 
             </div>
         </div>
     </div>
@@ -65,7 +66,6 @@
                     { templateName: 'supplierIdViewTemplate', template: supplierIdViewTemplate },
                     { templateName: 'supplierIdEditTemplate', template: supplierIdEditTemplate },
                     { templateName: 'siteCodeViewTemplate', template: siteCodeViewTemplate },
-                    { templateName: 'siteCodeEditTemplate', template: siteCodeEditTemplate }
                 ]"
             ></tip-grid>
         </div>
@@ -88,7 +88,7 @@
     </div>
 </ng-template>
 
-<ng-template #siteCodeViewTemplate let-options="options">
+<!-- <ng-template #siteCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.siteCode}}
         <i class="fa fa-ellipsis-v pull-right" (click)="openGridSiteCodeFindForm(options.rowIndex)"></i>
@@ -102,7 +102,14 @@
            (click)="openGridSiteCodeFindForm(options.rowIndex)"
         ></i>
     </div>
+</ng-template> -->
+
+<ng-template #siteCodeViewTemplate let-options="options">
+    <div>
+        {{options.value ? options.value : ""}}
+    </div>
 </ng-template>
 
 <tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 <tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-download-file [vari]="vari"></tip-download-file>

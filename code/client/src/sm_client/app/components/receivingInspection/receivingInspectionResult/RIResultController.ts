@@ -1976,10 +1976,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
 
-        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView);
-        let inspectedQuantityView = uiLayoutUtils.getViewWithoutDataSources(this.inspectedQuantityView);
-        let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
+        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView, true);
+        let inspectedQuantityView = uiLayoutUtils.getViewWithoutDataSources(this.inspectedQuantityView, true);
+        let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
 
         let uiLayout = { "RIDrawerView": RIDrawerView, "inspectedQuantityView": inspectedQuantityView, "quantityView": quantityView, "criticalView": criticalView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

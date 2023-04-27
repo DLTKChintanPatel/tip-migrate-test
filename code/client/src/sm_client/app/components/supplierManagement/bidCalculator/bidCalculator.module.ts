@@ -9,6 +9,7 @@ import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFin
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { BidCalculatorComponent } from "./bidCalculator.component";
 import { bidCalculatorState } from "./bidCalculator.state";
+import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({
     imports: [
@@ -19,6 +20,7 @@ import { bidCalculatorState } from "./bidCalculator.state";
         TipAttributeDirectivesModule,
         PartNumberFindFormModule,
         SupplierFindFormModule,
+        TipDownloadFileModule,
         UIRouterModule.forChild({
             states: [bidCalculatorState]
         }),

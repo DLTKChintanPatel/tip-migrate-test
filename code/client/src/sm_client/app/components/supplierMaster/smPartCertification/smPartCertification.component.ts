@@ -22,7 +22,7 @@ import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { BaseSupplierRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model';
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
 import { GBusinessUnit } from 'src/sm_client/app/common/dataservice/domain/gBusinessUnit.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { SupplierPartCertificationDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartCertificationDTO.model';
@@ -752,5 +752,9 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 break;
         }
         return true;
+    }
+
+    openTab(evt, idName) {
+        openTabFunction(evt, idName);
     }
 }

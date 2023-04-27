@@ -191,7 +191,10 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
 
     contractFindFormGridClickOK ( rowsData: ContractFindFormEvent ): void {
         hideModal('#contractQuery');
-        this.domain.outByEmployeeInfo.contract = rowsData[0].contract;
+        if (rowsData != null && rowsData[0] != null) {
+            this.domain.outByEmployeeInfo.project = rowsData[0].project;
+            this.domain.outByEmployeeInfo.contract = rowsData[0].contract;
+        }
     }
 
     openWorkOrderFindFormModal(): void {
