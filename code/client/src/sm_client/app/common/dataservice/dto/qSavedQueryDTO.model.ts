@@ -14,4 +14,5 @@ export interface QSavedQueryDTO {
     securityGroups?: QSavedQuerySecGrpRel[];
     supervisedLoginId?: string;
     loginIds?: QSavedQueryAcIdRelDTO[];
+    additionalProperties?: string;
 }
