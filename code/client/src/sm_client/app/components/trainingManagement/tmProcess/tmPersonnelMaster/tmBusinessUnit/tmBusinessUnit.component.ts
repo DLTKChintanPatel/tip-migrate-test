@@ -211,6 +211,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             if (!this.jobRecordEdited) {
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 this.selectedRelationKey = key;
+                e.component.columnOption("jobCode", "allowEditing", false);
             } else {
                 e.component.selectRowsByIndexes([this.tmBusinessUnitListData.indexOf(this.selectedRelationKey)]);
             }
@@ -562,6 +563,10 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     onjobCodeChanged(e: ValueChangedEvent) {
         this.selectedRelationKey.jobCode = e.value;
         this.jobRecordIsEdited();
+    }
+
+    isEditable(index: number) {
+        return this.newRelation && ((this.tmBusinessUnitListData.length - 1) == index);
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
