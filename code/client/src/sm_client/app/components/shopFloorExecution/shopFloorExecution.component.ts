@@ -155,6 +155,8 @@ import { SpecInstComponent } from '../tipCommonComponents/specInstComponent/spec
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSfeMultiOpClockComponent } from '../common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 
 
 @Component({
@@ -566,6 +568,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
         this.domain.workOrderFindFormComponent.componentSetter(element);
+    }
+
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
+        this.domain.workCenterFindFormComponent.componentSetter(element);
+    }
+
+    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
+        this.domain.projectFindFormComponent.componentSetter(element);
     }
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
@@ -1343,6 +1353,18 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             case 'PLR':
                 this.mruValues = this.angularDataService.getMRUList("planRevisionMRU");
                 break;
+            case 'NWC':
+                this.mruValues = this.angularDataService.getMRUList("nextWorkCenterMRU");
+                break;
+            case 'LWC':
+                this.mruValues = this.angularDataService.getMRUList("lastWorkCenterMRU");
+                break;
+            case 'PJ':
+                this.mruValues = this.angularDataService.getMRUList("projectMRU");
+                break;
+            case 'PLC':
+                this.mruValues = this.angularDataService.getMRUList("plannerMRU");
+                break;
             default:
                 // should never get here.
                 this.mruValues = [];
@@ -1356,6 +1378,20 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (this.domain.workOrderFindFormContext == WORK_ORDER_FIND_FORM_CONTEXT.TRACEABILITY_MULTIPLE_WORK_ORDER) {
                 this.handleTraceabilityMultipleWorkOrders(selectedRows);
             }
+        }
+    }
+
+    workCenterFindFormGridClickOK(selectedRows: WorkCenterFindFormEvent) {
+        if (selectedRows && selectedRows.length > 0) {
+            this.QEValue = selectedRows[0].workCenter; // if not multi-select then selectedRows is a work order object; not an array
+            this.addQEMRUEntry(this.QEValue);
+        }
+    }
+
+    projectFindFormOkClicked(selectedRows: ProjectFindFormEvent) {
+        if (selectedRows && selectedRows.length > 0) {
+            this.QEValue = selectedRows[0].project; // if not multi-select then selectedRows is a work order object; not an array
+            this.addQEMRUEntry(this.QEValue);
         }
     }
 
@@ -1416,6 +1452,19 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             case "WO":
                 this.domain.workOrderFindFormComponent.loadComponent().then(element => element.showFindForm());
                 break;
+            case "NWC":
+                 this.domain.workCenterFindFormComponent.loadComponent().then(component => {
+                    component.showFindForm();
+                });
+                break;
+            case "LWC":
+                this.domain.workCenterFindFormComponent.loadComponent().then(component => {
+                    component.showFindForm();
+                });
+                break;
+            case "PJ":
+                this.domain.projectFindFormComponent.loadComponent().then(element => element.showFindForm());
+                break;
             default:
                 // should never get here.
                 break;
@@ -1475,6 +1524,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.allowQEFind = true;
                 break;
             case "WO":
+                this.allowQEFind = true;
+                break;
+            case "NWC":
+                this.allowQEFind = true;
+                break;
+            case "LWC":
+                this.allowQEFind = true;
+                break;
+            case "PJ":
                 this.allowQEFind = true;
                 break;
             default:

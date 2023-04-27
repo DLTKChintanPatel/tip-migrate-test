@@ -76,6 +76,8 @@ import { SfePwadmin } from "../../common/dataservice/domain/sfePwadmin.model";
 import { ImSetup } from "../../common/dataservice/domain/imSetup.model";
 import { SpecInstComponent } from "../tipCommonComponents/specInstComponent/specInstComponent.component";
 import { TipSfeMultiOpClockComponent } from "../common/tipSfeMultiOpClock/tipSfeMultiOpClock.component";
+import { ProjectFindFormComponent } from "../common/findFormAngular/projectFindForm/projectFindForm.component";
+import { WorkCenterFindFormComponent } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
@@ -423,6 +425,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     sfeTimeLapseInfoDataGridsOnInstruction: GridComponent[];
     specInstDispalyComponentForGroup: SpecInstComponent;
     tipSfeMultiOpClockComponent: TipSfeMultiOpClockComponent;
+    workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+
 
     tcLowerLevelList: SfeTcLowerLevel[];
 
