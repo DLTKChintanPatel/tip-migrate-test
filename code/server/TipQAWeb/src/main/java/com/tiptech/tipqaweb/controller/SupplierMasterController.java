@@ -1226,7 +1226,7 @@ public class SupplierMasterController {
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
-                    response = new DmDocumentListResultDTO();
+                    response = supplierMasterService.validateRequest(req);
                     resultList = supplierMasterService.getDmDocumentList(req);
                     response.setResultList(resultList);
                 }

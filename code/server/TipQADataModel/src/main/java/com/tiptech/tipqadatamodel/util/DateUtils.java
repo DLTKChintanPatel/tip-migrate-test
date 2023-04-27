@@ -16,11 +16,7 @@ import java.sql.Timestamp;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
+import java.time.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
@@ -875,5 +871,11 @@ public class DateUtils {
         String convertedDateString = convertedFormat.format(calenderDate);
         return convertedDateString;
     }
+
+    public Date atStartOfDay() {
+        LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
+        return Timestamp.valueOf(startOfDay);
+    }
+
 }
 
