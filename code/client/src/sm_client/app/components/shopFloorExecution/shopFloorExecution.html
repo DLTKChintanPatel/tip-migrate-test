@@ -3731,7 +3731,9 @@
 
     <!-- Work Order Find Form -->
     <tip-work-order-find-form [lang]="vari[0]" *ngIf="domain.workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
-
+    
+    <tip-work-center-find-form [lang]="vari[0]" *ngIf="domain.workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+    <tip-project-find-form [lang]="vari[0]" *ngIf="domain.projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormOkClicked($event)"></tip-project-find-form>
     <!-- Part Number Find Form -->
     <tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
