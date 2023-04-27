@@ -102,13 +102,6 @@ BEGIN
 		WHEN DUP_VAL_ON_INDEX THEN
 		  NULL;
 	  END;
-
-	  BEGIN
-		Execute Immediate 'ALTER TABLE Q_SAVED_QUERY ADD ADDITIONAL_PROPERTIES CLOB NULL';
-	  EXCEPTION
-	    WHEN column_exists THEN
-		  NULL;
-	  END;
 	  
 		  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
