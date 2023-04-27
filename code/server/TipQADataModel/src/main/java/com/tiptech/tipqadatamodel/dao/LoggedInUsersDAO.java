@@ -29,9 +29,9 @@ public class LoggedInUsersDAO extends BaseDAO {
     @Transactional
     public List<LoggedInUsersList> getLoggedInUsers(boolean showAllBu, String businessUnit) {
         List<LoggedInUsersList> response = new ArrayList<>();
-        
+
         Session session = sessionFactory.getCurrentSession();
-        
+
         final long ONE_MINUTE_IN_MILLIS = 60000;
         short minute = gSetupDAO.getGSetup(session, TipUtils.TIPWEB_IDENTIFIER).getInactiveUserTime();
         if (minute < 1) {
@@ -57,6 +57,8 @@ public class LoggedInUsersDAO extends BaseDAO {
             cur.setMachine(items.getMachine());
             cur.setConnectTime(items.getConnectTime());
             cur.setLastActive(items.getLastActive());
+            cur.setWorkflow(items.getWorkflow());
+            cur.setReadOnly(items.getReadOnly());
 
             if (cutoff.after(items.getLastActive())) {
                 toDelete.add(items);
@@ -69,7 +71,7 @@ public class LoggedInUsersDAO extends BaseDAO {
                 session.delete(item);
             }
         }
-        
+
         return response;
     }
 
@@ -141,7 +143,7 @@ public class LoggedInUsersDAO extends BaseDAO {
     public boolean deleteLoggedInUsers(String loginId, String businessUnit, String sessionId) {
         Session session = sessionFactory.getCurrentSession();
         boolean success = false;
-        
+
         Criteria cr = session.createCriteria(GLoggedInUsers.class);
         cr.add(Restrictions.eq("loginid", loginId));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -153,7 +155,7 @@ public class LoggedInUsersDAO extends BaseDAO {
             session.delete(userDetails);
             success = true;
         }
-        
+
         return success;
     }
 

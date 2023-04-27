@@ -59,6 +59,8 @@ public class LoggedInUsersService {
             userDetails.setLoginid(request.getLoginId());
             userDetails.setBusinessUnit(request.getBusinessUnit());
             userDetails.setSessionId(sessionId);
+            userDetails.setWorkflow(request.getWorkflow());
+            userDetails.setReadOnly(request.getReadOnly());
             boolean isLoginApi = request.getApi().toLowerCase().contains("login");
             loggedInUsersDAO.saveOrUpdateLoggedInUsers(userDetails, isLoginApi, client);
         } catch (Throwable e) {
