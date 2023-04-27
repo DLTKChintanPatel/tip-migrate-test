@@ -533,6 +533,7 @@ public class RiRecordDAO extends BaseDAO{
         }
 
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()]))).orderBy(builder.asc(root.get("receiverNum")));
         List<RiRecord> riList = session.createQuery(criteria).getResultList();
         return riList;

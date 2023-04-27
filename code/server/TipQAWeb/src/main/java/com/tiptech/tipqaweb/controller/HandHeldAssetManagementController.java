@@ -57,6 +57,7 @@ public class HandHeldAssetManagementController {
     @RequestMapping(value = "/HandHeldAssetManagement/updateLocations", method = RequestMethod.PUT)
     public HandHeldUpdateLocationAndCheckOutResponseDTO updateLocations(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request) {
         HandHeldUpdateLocationAndCheckOutResponseDTO response = null;
+        //this end-point is not being called form front-end
         try {
             if (req != null && req.validate()) {
                 response = handHeldAssetManagementService.updateLocations(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
@@ -73,6 +74,7 @@ public class HandHeldAssetManagementController {
     @RequestMapping(value = "/HandHeldAssetManagement/checkOutTools", method = RequestMethod.PUT)
     public HandHeldUpdateLocationAndCheckOutResponseDTO checkOutTools(@RequestBody HandHeldUpdateLocationAndCheckOutRequestDTO req, HttpServletRequest request) {
         HandHeldUpdateLocationAndCheckOutResponseDTO response = null;
+        //this end-point is not being called form front-end
         try {
             if (req != null && req.validate()) {
                 response = handHeldAssetManagementService.checkOutTools(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
@@ -89,6 +91,7 @@ public class HandHeldAssetManagementController {
     @RequestMapping(value = "/HandHeldAssetManagement/getHandHeldToolUsageOperation", method = RequestMethod.PUT)
     public HandHeldToolUsageGetOperationResponseDTO getHandHeldToolUsageOperation(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request) {
         HandHeldToolUsageGetOperationResponseDTO response = null;
+        //this end-point is not being called form front-end
         try {
             if (req != null && req.validate()) {
                 response = handHeldAssetManagementService.getHandHeldToolUsageOperation(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
@@ -105,6 +108,7 @@ public class HandHeldAssetManagementController {
     @RequestMapping(value = "/HandHeldAssetManagement/handHeldToolUsageUpdateWO", method = RequestMethod.PUT)
     public HandHeldToolUsageUpdateWOResponseDTO updateAssetsUsageWO(@RequestBody HandHeldToolUsageUpdateWORequestDTO req, HttpServletRequest request) {
         HandHeldToolUsageUpdateWOResponseDTO response = null;
+        //this end-point is not being called form front-end
         try {
             if (req != null && req.validate()) {
                 response = handHeldAssetManagementService.updateAssetsUsageWO(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
@@ -121,6 +125,7 @@ public class HandHeldAssetManagementController {
     @RequestMapping(value = "/HandHeldAssetManagement/getBusinessUnitForCheckIn", method = RequestMethod.PUT)
     public HandHeldCheckInToolGetBUResponseDTO getBusinessUnitForCheckIn(@RequestBody HandHeldCheckInToolGetBURequestDTO req, HttpServletRequest request) {
         HandHeldCheckInToolGetBUResponseDTO response = null;
+        //this end-point is not being called form front-end
         try {
             if (req != null && req.validate()) {
                 response = handHeldAssetManagementService.getBusinessUnitForCheckIn(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
@@ -138,6 +143,7 @@ public class HandHeldAssetManagementController {
     public AssetSaveResponseDTO checkInAssets(@RequestBody AssetSaveRequestListDTO req, HttpServletRequest request) {
         AssetSaveResponseDTO response = null;
         UserLoginResponseDTO loginUserObj = null;
+        //this end-point is not being called form front-end
         try {
             if (req != null && req.validate() && !req.getSaveRequests().isEmpty()) {
 
@@ -194,6 +200,7 @@ public class HandHeldAssetManagementController {
     @RequestMapping(value = "/HandHeldAssetManagement/getHandHeldToolUsageOperationAndIpSn", method = RequestMethod.PUT)
     public AssetUsageIpSnResponseListDTO getHandHeldToolUsageOperationAndIpSn(@RequestBody HandHeldToolUsageGetOperationRequestDTO req, HttpServletRequest request){
         AssetUsageIpSnResponseListDTO response = null;
+        //this end-point is not being called form front-end
         try {
             if (req != null && req.validate()) {
                 response = handHeldAssetManagementService.getHandHeldToolUsageOperationAndIpSn(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
@@ -210,6 +217,7 @@ public class HandHeldAssetManagementController {
     @RequestMapping(value = "/HandHeldAssetManagement/updateAssetsUsageIP", method = RequestMethod.PUT)
     public AssetSaveResponseDTO updateAssetsUsageIP(@RequestBody HandHeldToolUsageUpdateIPRequestDTO req, HttpServletRequest request) {
         AssetSaveResponseDTO response = null;
+        //this end-point is not being called form front-end
         try {
             if (req != null && req.validate()) {
                 response = handHeldAssetManagementService.updateAssetsUsageIP(req, request.getRemoteHost(), context.getRealPath(""), request.getSession().getId());
@@ -226,6 +234,7 @@ public class HandHeldAssetManagementController {
     @RequestMapping(value = "/HandHeldAssetManagement/logOut", method = RequestMethod.PUT)
     public HandHeldLogOutResponseDTO logOut(@RequestBody HandHeldLogOutRequestDTO req, HttpServletRequest request) {
         //HandHeldLogOutResponseDTO response = new HandHeldLogOutResponseDTO();
+        //this end-point is not being called form front-end
         HandHeldLogOutResponseDTO response = null;
             try {
                 if (req != null && req.validate()) {

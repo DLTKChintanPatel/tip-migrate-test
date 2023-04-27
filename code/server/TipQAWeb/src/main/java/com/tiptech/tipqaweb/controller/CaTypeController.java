@@ -61,6 +61,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Dhaivat
@@ -72,14 +78,24 @@ public class CaTypeController {
 
     @Autowired
     private CaTypeService caTypeService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     
     @RequestMapping(value = "ca/getCaTypeList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeListResponseDTO getCaTypeList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmType472", "CMfrmCmType1135", "CHfrmChType506", "CAfrmCaEscalation160",
+        "CAfrmCaType416", "CAtsDiscrepancy336", "FMEfrmFmeType", "RSKfrmRskType1124"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = caTypeService.getCaTypeList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = caTypeService.getCaTypeList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -93,9 +109,15 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaTypeHistList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeHistListResponseDTO getCaTypeHistList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeHistListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaType416"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = caTypeService.getCaTypeHistList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = caTypeService.getCaTypeHistList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -109,8 +131,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/updateSaveCaTypeRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeUpdateSaveResponseDTO updateSaveCaTypeRecord(@RequestBody CaTypeUpdateSaveRequestDTO request){
         CaTypeUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaType416"};
         try {
-            response = caTypeService.updateSaveCaTypeRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.updateSaveCaTypeRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaTypeUpdateSaveResponseDTO();
@@ -124,8 +152,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/deleteCaTypeRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaTypeRecord(@RequestBody CaTypeRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaType416"};
         try {
-            response = caTypeService.deleteCaTypeRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.deleteCaTypeRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -139,9 +173,15 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaTypeApprGroupRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeApprGroupRelListResponseDTO getCaTypeApprGroupRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeApprGroupRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsApprovalGroupRelations182"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = caTypeService.getCaTypeApprGroupRelList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = caTypeService.getCaTypeApprGroupRelList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -155,8 +195,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/updateSaveCaApprGroupRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeApprGroupRelUpdateSaveResponseDTO updateSaveCaApprGroupRelRecord(@RequestBody CaTypeApprGroupRelUpdateSaveRequestDTO request){
         CaTypeApprGroupRelUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsApprovalGroupRelations182"};
         try {
-            response = caTypeService.updateSaveCaApprGroupRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.updateSaveCaApprGroupRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaTypeApprGroupRelUpdateSaveResponseDTO();
@@ -170,8 +216,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/deleteCaTypeApprGroupRelRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaTypeApprGroupRelRecord(@RequestBody CaTypeApprGroupRelRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsApprovalGroupRelations182"};
         try {
-            response = caTypeService.deleteCaTypeApprGroupRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.deleteCaTypeApprGroupRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -185,9 +237,15 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaTypeCategoryCdRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCategoryCdRelListResponseDTO getCaTypeCategoryCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeCategoryCdRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCategoryCodeRelations182"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = caTypeService.getCaTypeCategoryCdRelList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = caTypeService.getCaTypeCategoryCdRelList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -201,8 +259,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/updateSaveCaTypeCategoryCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCategoryCdRelUpdateSaveResponseDTO updateSaveCaTypeCategoryCdRelRecord(@RequestBody CaTypeCategoryCdRelUpdateSaveRequestDTO request){
         CaTypeCategoryCdRelUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCategoryCodeRelations182"};
         try {
-            response = caTypeService.updateSaveCaTypeCategoryCdRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.updateSaveCaTypeCategoryCdRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaTypeCategoryCdRelUpdateSaveResponseDTO();
@@ -216,8 +280,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/deleteCaTypeCategoryCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaTypeCategoryCdRelRecord(@RequestBody CaTypeCategoryCdRelRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCategoryCodeRelations182"};
         try {
-            response = caTypeService.deleteCaTypeCategoryCdRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.deleteCaTypeCategoryCdRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -231,9 +301,15 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaTypeCauseCdRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCauseCdRelListResponseDTO getCaTypeCauseCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeCauseCdRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCauseCodeRelations182"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = caTypeService.getCaTypeCauseCdRelList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = caTypeService.getCaTypeCauseCdRelList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -247,8 +323,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/updateSaveCaTypeCauseCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCauseCdRelUpdateSaveResponseDTO updateSaveCaTypeCauseCdRelRecord(@RequestBody CaTypeCauseCdRelUpdateSaveRequestDTO request){
         CaTypeCauseCdRelUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCauseCodeRelations182"};
         try {
-            response = caTypeService.updateSaveCaTypeCauseCdRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.updateSaveCaTypeCauseCdRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaTypeCauseCdRelUpdateSaveResponseDTO();
@@ -262,8 +344,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/deleteCaTypeCauseCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaTypeCauseCdRelRecord(@RequestBody CaTypeCauseCdRelRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCauseCodeRelations182"};
         try {
-            response = caTypeService.deleteCaTypeCauseCdRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.deleteCaTypeCauseCdRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -277,9 +365,15 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaTypeCorrectCdRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCorrectCdRelListResponseDTO getCaTypeCorrectCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeCorrectCdRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCorrectActionRelations182"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = caTypeService.getCaTypeCorrectCdRelList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = caTypeService.getCaTypeCorrectCdRelList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -293,8 +387,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/updateSaveCaTypeCorrectCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeCorrectCdRelUpdateSaveResponseDTO updateSaveCaTypeCorrectCdRelRecord(@RequestBody CaTypeCorrectCdRelUpdateSaveRequestDTO request){
         CaTypeCorrectCdRelUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCorrectActionRelations182"};
         try {
-            response = caTypeService.updateSaveCaTypeCorrectCdRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.updateSaveCaTypeCorrectCdRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaTypeCorrectCdRelUpdateSaveResponseDTO();
@@ -308,8 +408,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/deleteCaTypeCorrectCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaTypeCorrectCdRelRecord(@RequestBody CaTypeCorrectCdRelRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsCorrectActionRelations182"};
         try {
-            response = caTypeService.deleteCaTypeCorrectCdRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.deleteCaTypeCorrectCdRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -323,9 +429,15 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaTypeDefectLocRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeDefectLocRelListResponseDTO getCaTypeDefectLocRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeDefectLocRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsDefectLocationRelations182"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = caTypeService.getCaTypeDefectLocRelList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = caTypeService.getCaTypeDefectLocRelList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -339,8 +451,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/updateSaveCaTypeDefectLocRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeDefectLocRelUpdateSaveResponseDTO updateSaveCaTypeDefectLocRelRecord(@RequestBody CaTypeDefectLocRelUpdateSaveRequestDTO request){
         CaTypeDefectLocRelUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsDefectLocationRelations182"};
         try {
-            response = caTypeService.updateSaveCaTypeDefectLocRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.updateSaveCaTypeDefectLocRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaTypeDefectLocRelUpdateSaveResponseDTO();
@@ -354,8 +472,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/deleteCaTypeDefectLocRelRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaTypeDefectLocRelRecord(@RequestBody CaTypeDefectLocRelRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsDefectLocationRelations182"};
         try {
-            response = caTypeService.deleteCaTypeDefectLocRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.deleteCaTypeDefectLocRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -369,9 +493,15 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaTypeFactoryCdRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeFactoryCdRelListResponseDTO getCaTypeFactoryCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeFactoryCdRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsFactoryCodeRelations182"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = caTypeService.getCaTypeFactoryCdRelList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = caTypeService.getCaTypeFactoryCdRelList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -385,8 +515,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/updateSaveCaTypeFactoryCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeFactoryCdRelUpdateSaveResponseDTO updateSaveCaTypeFactoryCdRelRecord(@RequestBody CaTypeFactoryCdRelUpdateSaveRequestDTO request){
         CaTypeFactoryCdRelUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsFactoryCodeRelations182"};
         try {
-            response = caTypeService.updateSaveCaTypeFactoryCdRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.updateSaveCaTypeFactoryCdRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaTypeFactoryCdRelUpdateSaveResponseDTO();
@@ -400,8 +536,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/deleteCaTypeFactoryCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaTypeFactoryCdRelRecord(@RequestBody CaTypeFactoryCdRelRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsFactoryCodeRelations182"};
         try {
-            response = caTypeService.deleteCaTypeFactoryCdRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.deleteCaTypeFactoryCdRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -415,9 +557,15 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaTypeProcessCdRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeProcessCdRelListResponseDTO getCaTypeProcessCdRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeProcessCdRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsProcessCodeRelations182"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = caTypeService.getCaTypeProcessCdRelList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = caTypeService.getCaTypeProcessCdRelList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -431,8 +579,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/updateSaveCaTypeProcessCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeProcessCdRelUpdateSaveResponseDTO updateSaveCaTypeProcessCdRelRecord(@RequestBody CaTypeProcessCdRelUpdateSaveRequestDTO request){
         CaTypeProcessCdRelUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsProcessCodeRelations182"};
         try {
-            response = caTypeService.updateSaveCaTypeProcessCdRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.updateSaveCaTypeProcessCdRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaTypeProcessCdRelUpdateSaveResponseDTO();
@@ -446,8 +600,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/deleteCaTypeProcessCdRelRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaTypeProcessCdRelRecord(@RequestBody CaTypeProcessCdRelRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsProcessCodeRelations182"};
         try {
-            response = caTypeService.deleteCaTypeProcessCdRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.deleteCaTypeProcessCdRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -461,9 +621,15 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaTypeStdLnRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeStdLnRelListResponseDTO getCaTypeStdLnRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeStdLnRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsStandardTextRelations182"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = caTypeService.getCaTypeStdLnRelList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = caTypeService.getCaTypeStdLnRelList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -477,8 +643,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/updateSaveCaTypeStdLnRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeStdLnRelUpdateSaveResponseDTO updateSaveCaTypeStdLnRelRecord(@RequestBody CaTypeStdLnRelUpdateSaveRequestDTO request){
         CaTypeStdLnRelUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsStandardTextRelations182"};
         try {
-            response = caTypeService.updateSaveCaTypeStdLnRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.updateSaveCaTypeStdLnRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaTypeStdLnRelUpdateSaveResponseDTO();
@@ -492,8 +664,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/deleteCaTypeStdLnRelRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaTypeStdLnRelRecord(@RequestBody CaTypeStdLnRelRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsStandardTextRelations182"};
         try {
-            response = caTypeService.deleteCaTypeStdLnRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.deleteCaTypeStdLnRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -507,9 +685,15 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaTypeTaskPlanTempRelList", method = RequestMethod.PUT)
     public @ResponseBody CaTypeTaskPlanTempRelListResponseDTO getCaTypeTaskPlanTempRelList(@RequestBody CaTypeRequestDTO aRequest) {
         CaTypeTaskPlanTempRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaTaskPlanTemplates160"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = caTypeService.getCaTypeTaskPlanTempRelList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = caTypeService.getCaTypeTaskPlanTempRelList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -523,8 +707,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/updateSaveCaTypeTaskPlanTempRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaTypeTaskPlanTempRelUpdateSaveResponseDTO updateSaveCaTypeTaskPlanTempRelRecord(@RequestBody CaTypeTaskPlanTempRelUpdateSaveRequestDTO request){
         CaTypeTaskPlanTempRelUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaTaskPlanTemplates160"};
         try {
-            response = caTypeService.updateSaveCaTypeTaskPlanTempRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.updateSaveCaTypeTaskPlanTempRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaTypeTaskPlanTempRelUpdateSaveResponseDTO();
@@ -538,8 +728,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/deleteCaTypeTaskPlanTempRelRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO deleteCaTypeTaskPlanTempRelRecord(@RequestBody CaTypeTaskPlanTempRelRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaTaskPlanTemplates160"};
         try {
-            response = caTypeService.deleteCaTypeTaskPlanTempRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.deleteCaTypeTaskPlanTempRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -553,8 +749,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaTypeReportTypeRelList", method = RequestMethod.PUT)
     public @ResponseBody CaReportTypeRelResponseDTO getCaTypeReportTypeRelList(@RequestBody CaReportTypeRelRequestDTO request){
         CaReportTypeRelResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1", "CAtsApprovalGroupRelations182"};
         try {
-            response = caTypeService.getCaTypeReportTypeRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.getCaTypeReportTypeRelList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaReportTypeRelResponseDTO();
@@ -568,8 +770,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/updateSaveCaReportTypeRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaReportTypeRelResponseDTO updateSaveCaReportTypeRelRecord(@RequestBody CaReportTypeRelRequestDTO request){
         CaReportTypeRelResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsApprovalGroupRelations182"};
         try {
-            response = caTypeService.updateSaveCaReportTypeRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.updateSaveCaReportTypeRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaReportTypeRelResponseDTO();
@@ -583,8 +791,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/deleteCaTypeReportTypeRelRecord", method = RequestMethod.PUT)
     public @ResponseBody CaReportTypeRelResponseDTO deleteCaTypeReportTypeRelRecord(@RequestBody CaReportTypeRelRequestDTO request){
         CaReportTypeRelResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsApprovalGroupRelations182"};
         try {
-            response = caTypeService.deleteCaTypeReportTypeRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.deleteCaTypeReportTypeRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaReportTypeRelResponseDTO();
@@ -598,8 +812,14 @@ public class CaTypeController {
     @RequestMapping(value = "ca/getCaReportTypeList", method = RequestMethod.PUT)
     public @ResponseBody CaReportTypeRelResponseDTO getCaReportTypeList(@RequestBody CaReportTypeRelRequestDTO request){
         CaReportTypeRelResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsApprovalGroupRelations182"};
         try {
-            response = caTypeService.getCaReportTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = caTypeService.getCaReportTypeList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CaReportTypeRelResponseDTO();

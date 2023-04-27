@@ -429,6 +429,7 @@ public class GtReportService {
         parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
         parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
         parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
+        parameters.put("standardAssetHeader", "Equipment Used to Calibrate Asset");
 
         if(gtsnRecord.getCertReportMtsn() != null) {
             MemoRequestDTO certReportMemoReq = new MemoRequestDTO();

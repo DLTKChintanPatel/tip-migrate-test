@@ -68,6 +68,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Dhaivat
@@ -79,14 +85,25 @@ public class ReceivingInspectionCodeMaintenanceController {
     
     @Autowired
     private ReceivingInspectionCodeMaintenanceService riCodeMaintenanceService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/ri/commonCriteriaQuery", method = RequestMethod.PUT)
     public @ResponseBody
     RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(@RequestBody RiCommonCritQueryRequestDTO aRequest) {
         RiCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRICommCrit70", "AMfrmAmAuditToCrit389", "AMfrmAmCommodityToCriteria389", "AMfrmAmPgrpToCrit389", "AMfrmAmProcToCrit389",
+        "AMfrmAMAudit384", "IPfrmIpCommCrit121", "GTfrmGtCommToCrit477", "GTfrmGTCalibration231", "IPfrmIpCommodityToCriteria121", "IPfrmIpInspect4", "IPfrmIpOperationToCrit121",
+        "IPfrmIpPgrpToCrit121", "IPfrmIpProcessToCrit121", "RIfrmClauseToCriteria70", "RIfrmRiCommodityToCriteria70", "RIfrmRiPgrpToCrit70", "RIfrmRIInspect2"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = riCodeMaintenanceService.getRiCommonCriteriaQueryResult(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = riCodeMaintenanceService.getRiCommonCriteriaQueryResult(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -100,8 +117,14 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/getCommonCritDetailDropDownInfo", method = RequestMethod.PUT)
     public @ResponseBody CriteriaDetailDropDownInfoResponseDTO getRiCritDetailDropDownInfo(){
         CriteriaDetailDropDownInfoResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRICommCrit70", "RIfrmRiDefaultCriteria70"};
         try {
-            response = riCodeMaintenanceService.getRiCritDetailDropDownInfo();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = riCodeMaintenanceService.getRiCritDetailDropDownInfo();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new CriteriaDetailDropDownInfoResponseDTO();
@@ -114,9 +137,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/getRiCommonCriteriaUsageList", method = RequestMethod.PUT)
     public @ResponseBody RiCommonCritUsageListResponseDTO getRiCommonCriteriaUsageList(@RequestBody CriteriaBaseRequestDTO request){
         RiCommonCritUsageListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRICommCrit70"};
         try {
-            if(request.validate()){
-                response = riCodeMaintenanceService.getRiCommonCriteriaUsageList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = riCodeMaintenanceService.getRiCommonCriteriaUsageList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -130,9 +159,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/saveDeleteRiCommonCriteria", method = RequestMethod.PUT)
     public @ResponseBody SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(@RequestBody SaveDeleteRiCommonCritRequestDTO request)throws Throwable{
         SaveDeleteRiCommonCritRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRICommCrit70"};
         try {
-            if(request.validate()){
-                response = riCodeMaintenanceService.saveDeleteRiCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = riCodeMaintenanceService.saveDeleteRiCommonCriteria(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -146,9 +181,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/getRiCommCritHistory", method = RequestMethod.PUT)
     public @ResponseBody RiCommonCritListResponseDTO getRiCommCritHistory(@RequestBody CriteriaBaseRequestDTO request){
         RiCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRICommCrit70"};
         try {
-            if(request.validate()){
-                response = riCodeMaintenanceService.getRiCommCritHistoryList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = riCodeMaintenanceService.getRiCommCritHistoryList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -163,9 +204,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     public @ResponseBody
     RiSpecCritListResponseDTO getRiSpecCriteriaQueryResult(@RequestBody RiSpecCritQueryRequestDTO aRequest) {
         RiSpecCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRICriteria70"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = riCodeMaintenanceService.getRiSpecificCriteriaQueryResult(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = riCodeMaintenanceService.getRiSpecificCriteriaQueryResult(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -194,6 +241,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/getRiSpecificCriteriaUsageList", method = RequestMethod.PUT)
     public @ResponseBody RiSpecCritUsageResponseListDTO getSpecCritDetailDropDownInfo(@RequestBody CriteriaBaseRequestDTO request){
         RiSpecCritUsageResponseListDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if(request.validate()){
                 response = riCodeMaintenanceService.getRiSpecCriteriaUsageList(request);
@@ -210,9 +258,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/saveDeleteRiSpecificCriteria", method = RequestMethod.PUT)
     public @ResponseBody SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecificCriteria(@RequestBody SaveDeleteRiSpecCritRequestDTO request) throws Throwable{
         SaveDeleteRiSpecCritRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRICriteria70"};
         try {
-            if(request.validate()){
-                response = riCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(request, false);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = riCodeMaintenanceService.saveUpdateDeleteRiSpecCriteria(request, false);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -226,6 +280,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/getRiSpecifcCritHistory", method = RequestMethod.PUT)
     public @ResponseBody RiSpecCritListResponseDTO getRiSpecCritHistory(@RequestBody CriteriaBaseRequestDTO request){
         RiSpecCritListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if(request.validate()){
                 response = riCodeMaintenanceService.getRiSpecCritHistoryList(request);
@@ -242,6 +297,7 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ipMaintenance/createMultipleRiCriteriaFromCopyWiz", method = RequestMethod.PUT)
     public SaveMultipleRiSpecCritRequestDTO createMultipleRiCriteriaFromCopyWiz(@RequestBody SaveMultipleRiSpecCritRequestDTO request){
         SaveMultipleRiSpecCritRequestDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if ( request != null && request.validate() ) {
                 response = riCodeMaintenanceService.saveMultipleRiSpecCritViaCopyWiz(request);
@@ -258,9 +314,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/getRiSpecUsage", method = RequestMethod.PUT)
     public @ResponseBody RiCriteriaUsageListResponseDTO getRiSpecUsage(@RequestBody RiCriteriaUsageListRequestDTO request){
         RiCriteriaUsageListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRICriteria70"};
         try {
-            if(request.validate()){
-                response = riCodeMaintenanceService.getRiSpecUsage(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = riCodeMaintenanceService.getRiSpecUsage(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -274,9 +336,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/getDefaultCriteria", method = RequestMethod.PUT)
     public @ResponseBody RiGetDefaultCritResponseDTO getDefaultCriteria(@RequestBody GetDefaultCritRequestDTO aRequest) {
         RiGetDefaultCritResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCharacteristicManagement4", "RIfrmRiDefaultCriteria70"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = riCodeMaintenanceService.getDefaultCriteria(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = riCodeMaintenanceService.getDefaultCriteria(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -290,9 +358,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/updateRiDefaultCriteria", method = RequestMethod.PUT)
     public @ResponseBody RiGetDefaultCritResponseDTO updateRiDefaultCriteria(@RequestBody RiUpdateDefaultCritRequestDTO aRequest) {
         RiGetDefaultCritResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiDefaultCriteria70"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = riCodeMaintenanceService.updateDefaultCriteria(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = riCodeMaintenanceService.updateDefaultCriteria(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -306,9 +380,15 @@ public class ReceivingInspectionCodeMaintenanceController {
 	@RequestMapping(value = "ri/queryRiFai", method = RequestMethod.PUT)
     public RiFaiResultDTO queryFai ( @RequestBody RiFaiRequestDTO req ) {
         RiFaiResultDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2", "RIfrmRiFirstArticle70"};
         try {
-            if ( req != null && req.validate() ) {
-                response = riCodeMaintenanceService.queryRiFai(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riCodeMaintenanceService.queryRiFai(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -322,9 +402,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ri/getRiFaiTransact", method = RequestMethod.PUT)
     public RiFaiTransactResponseDTO getRiFaiTransact ( @RequestBody RiFaiTransactRequestDTO req ) {
         RiFaiTransactResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiFirstArticle70"};
         try {
-            if ( req != null && req.validate() ) {
-                response = riCodeMaintenanceService.getRiFaiTransact(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riCodeMaintenanceService.getRiFaiTransact(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -338,9 +424,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ri/riFaiSaveUpdate", method = RequestMethod.PUT)
     public RiFaiSaveUpdateDTO saveFirstReceipt( @RequestBody RiFaiSaveUpdateDTO req ) {
         RiFaiSaveUpdateDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiFirstArticle70"};
         try {
-            if ( req != null) {
-                response = riCodeMaintenanceService.riFaiSaveUpdate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = riCodeMaintenanceService.riFaiSaveUpdate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -354,9 +446,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ri/deleteRiFAI", method = RequestMethod.PUT)
     public RiFaiSaveUpdateDTO deleteRiFAI( @RequestBody RiFaiSaveUpdateDTO req ) {
         RiFaiSaveUpdateDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiFirstArticle70"};
         try {
-            if ( req != null && req.validate() ) {
-                response = riCodeMaintenanceService.deleteRiFAI(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riCodeMaintenanceService.deleteRiFAI(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -370,9 +468,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ri/getRiClauseToCommonCritRelList", method = RequestMethod.PUT)
     public @ResponseBody GetRiClauseToCommonCritListResponseDTO getProcessToCommonCritRelationList(@RequestBody GetRiClauseToCommonCritListRequestDTO request) {
         GetRiClauseToCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmClauseToCriteria70"};
         try {
-            if (request != null && request.validate()) {
-                response = riCodeMaintenanceService.getRiClauseToCommonCritRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riCodeMaintenanceService.getRiClauseToCommonCritRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -387,9 +491,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ri/riClauseToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody GetRiClauseToCommonCritListResponseDTO riClauseToCommonCritSaveOrUpdate(@RequestBody RiClauseToCritSaveOrUpdateRequestDTO request) {
         GetRiClauseToCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmClauseToCriteria70"};
         try {
-            if (request != null && request.validate()) {
-                response = riCodeMaintenanceService.riClauseToCommonCritSaveOrUpdate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riCodeMaintenanceService.riClauseToCommonCritSaveOrUpdate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -403,9 +513,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ri/getRiCommodityToCommonCritRelList", method = RequestMethod.PUT)
     public @ResponseBody GetRiCommodityToCommonCritListResponseDTO getRiCommodityToCommonCritRelList(@RequestBody GetRiCommodityToCommonCritListRequestDTO request) {
         GetRiCommodityToCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiCommodityToCriteria70"};
         try {
-            if (request != null && request.validate()) {
-                response = riCodeMaintenanceService.getRiCommodityToCommonCritRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riCodeMaintenanceService.getRiCommodityToCommonCritRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -420,9 +536,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ri/riCommodityToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody GetRiCommodityToCommonCritListResponseDTO riCommodityToCommonCritSaveOrUpdate(@RequestBody RiCommodityToCritSaveOrUpdateRequestDTO request) {
         GetRiCommodityToCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiCommodityToCriteria70"};
         try {
-            if (request != null && request.validate()) {
-                response = riCodeMaintenanceService.riCommodityToCommonCritSaveOrUpdate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riCodeMaintenanceService.riCommodityToCommonCritSaveOrUpdate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -436,9 +558,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ri/getRiPartGrpToCommonCritRelList", method = RequestMethod.PUT)
     public @ResponseBody GetRiPartGrpToCommonCritListResponseDTO getRiPartGrpToCommonCritRelList(@RequestBody GetRiPartGrpToCommonCritListRequestDTO request) {
         GetRiPartGrpToCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPgrpToCrit70"};
         try {
-            if (request != null && request.validate()) {
-                response = riCodeMaintenanceService.getRiPartGrpToCommonCritRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riCodeMaintenanceService.getRiPartGrpToCommonCritRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -453,9 +581,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ri/riPartGrpToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody GetRiPartGrpToCommonCritListResponseDTO riPartGrpToCommonCritSaveOrUpdate(@RequestBody RiPartGrpToCritSaveOrUpdateRequestDTO request) {
         GetRiPartGrpToCommonCritListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPgrpToCrit70"};
         try {
-            if (request != null && request.validate()) {
-                response = riCodeMaintenanceService.riPartGrpToCommonCritSaveOrUpdate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riCodeMaintenanceService.riPartGrpToCommonCritSaveOrUpdate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -469,10 +603,16 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/riMasterRelationQuery", method = RequestMethod.PUT)
     public @ResponseBody RiMasterQueryResultDTO riMasterRelationQuery(@RequestBody RiMasterQueryRequestDTO aRequest) {
         RiMasterQueryResultDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiMaster70"};
         try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
 //            if (aRequest != null && aRequest.validate()) {
                 response = riCodeMaintenanceService.getRiMasterQueryResult(aRequest);
 //            }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RiMasterQueryResultDTO();
@@ -485,10 +625,16 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/getRiSampleLevelListForRiMaster", method = RequestMethod.PUT)
     public @ResponseBody RiSampleLevelListResponseDTO getRiSampleLevelListForRiMaster(@RequestBody RiSampleLevelListRequestDTO aRequest) {
         RiSampleLevelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiMaster70"};
         try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
 //            if (aRequest != null && aRequest.validate()) {
                 response = riCodeMaintenanceService.getRiSampleLevelList(aRequest);
 //            }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RiSampleLevelListResponseDTO();
@@ -502,10 +648,16 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/getRiFirstReceiptHistoryList", method = RequestMethod.PUT)
     public @ResponseBody RiFirstReceiptHistoryListResponseDTO getRiFirstReceiptHistoryList(@RequestBody RiFirstRcptSkipLotSampleListRequestDTO aRequest) {
         RiFirstReceiptHistoryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiMaster70"};
         try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
 //            if (aRequest != null && aRequest.validate()) {
                 response = riCodeMaintenanceService.getRiFirstReceiptHistoryList(aRequest);
 //            }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RiFirstReceiptHistoryListResponseDTO();
@@ -518,10 +670,16 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/getRiSkipLotHistoryList", method = RequestMethod.PUT)
     public @ResponseBody RiSkipLotHistoryListResponseDTO getRiSkipLotHistoryList(@RequestBody RiFirstRcptSkipLotSampleListRequestDTO aRequest) {
         RiSkipLotHistoryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiMaster70"};
         try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
 //            if (aRequest != null && aRequest.validate()) {
                 response = riCodeMaintenanceService.getRiSkipLotHistoryList(aRequest);
 //            }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RiSkipLotHistoryListResponseDTO();
@@ -534,10 +692,16 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/saveUpdateDeleteRiMasterRecord", method = RequestMethod.PUT)
     public @ResponseBody RiMasterSaveUpdateDeleteRequestDTO getRiSkipLotHistoryList(@RequestBody RiMasterSaveUpdateDeleteRequestDTO aRequest) {
         RiMasterSaveUpdateDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiMaster70"};
         try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
 //            if (aRequest != null && aRequest.validate()) {
                 response = riCodeMaintenanceService.saveUpdateDeleteRiMaster(aRequest);
 //            }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RiMasterSaveUpdateDeleteRequestDTO();
@@ -550,9 +714,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ri/riMasterMassUpdate", method = RequestMethod.PUT)
     public @ResponseBody RiMasterMassUpdateRequestDTO riMasterMassUpdate(@RequestBody RiMasterMassUpdateRequestDTO request) {
         RiMasterMassUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiMaster70"};
         try {
-            if (request != null && request.validate()) {
-                response = riCodeMaintenanceService.massUpdateRiMaster(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riCodeMaintenanceService.massUpdateRiMaster(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -566,9 +736,15 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/saveUpdateRiSampleLevelList", method = RequestMethod.PUT)
     public @ResponseBody RiSampleLevelSaveUpdateRequestDTO saveUpdateRiSampleLevelList(@RequestBody RiSampleLevelSaveUpdateRequestDTO request) {
         RiSampleLevelSaveUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiMaster70"};
         try {
-            if (request != null && request.validate()) {
-                response = riCodeMaintenanceService.saveUpdateRiSampleLevel(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riCodeMaintenanceService.saveUpdateRiSampleLevel(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -582,10 +758,16 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "/ri/getRiSampleLevelHistoryList", method = RequestMethod.PUT)
     public @ResponseBody RiSampleLevelListResponseDTO getRiSampleLevelHistoryList(@RequestBody RiFirstRcptSkipLotSampleListRequestDTO request) {
         RiSampleLevelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiMaster70"};
         try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
 //            if (request != null && request.validate()) {
                 response = riCodeMaintenanceService.getRiSampleLevelHistList(request);
 //            }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RiSampleLevelListResponseDTO();
@@ -598,20 +780,26 @@ public class ReceivingInspectionCodeMaintenanceController {
      @RequestMapping(value = "/ri/getRiReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> getRiReport(@ModelAttribute ReceivingInspectionRecordRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiMaster70"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = riCodeMaintenanceService.generateRiReport(req);
+                    ReportResponseDTO attachment = riCodeMaintenanceService.generateRiReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Throwable e) {
@@ -629,8 +817,14 @@ public class ReceivingInspectionCodeMaintenanceController {
     @RequestMapping(value = "ri/uploadRiCriteria", method = RequestMethod.PUT)
     public UploadRiCriteriaResponseDTO uploadRiCriteria (@RequestBody QIFUploadDTO request){
         UploadRiCriteriaResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRICriteria70"};
         try {
-            response = riCodeMaintenanceService.uploadRiCriteria(request);            
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = riCodeMaintenanceService.uploadRiCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             response = new UploadRiCriteriaResponseDTO();
