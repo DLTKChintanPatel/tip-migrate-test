@@ -59,6 +59,11 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
 
         this.subscribeToEventQueueService( this.businessSetupDomain, 'RECORD_CHANGED', () => {
             this.getAgentDetailForEmail();
+            this.enableEmailAgent = this.TFtoBoolean(lodash.get(this.businessSetupDomain, 'currentBuRecord.gBusinessUnitExt.enableEmailAgent'));
+        });
+
+        this.subscribeToEventQueueService(this.businessSetupDomain, 'CANCEL_DATA', () => {
+            this.enableEmailAgent = this.TFtoBoolean(lodash.get(this.businessSetupDomain, 'currentBuRecord.gBusinessUnitExt.enableEmailAgent'));
         });
 
         this.getAgentDetailForEmail();
@@ -95,8 +100,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                 "agentOptions":   agentOptionsString,
                 "updateSchedule": true,
                 "updateOptions":  false,
-                "agentServer":    this.agentInfoListEmail.agentServer,
-                "enableEmailAgent": this.enableEmailAgent ? "T" : "F"
+                "agentServer":    this.agentInfoListEmail.agentServer
             };
             this.emailIntegrationSmtpConfigurationService.saveAgentsInfo(params)
                 .subscribe(data => {
@@ -205,7 +209,8 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
 
     toggleSwitchToEnableDisableEmailAgent() {
         this.enableEmailAgent = !this.enableEmailAgent;
-        this.valueChanged();
+        this.businessSetupDomain.currentBuRecord.gBusinessUnitExt.enableEmailAgent = this.enableEmailAgent ? "T" : "F";
+        this.businessSetupDomain.saveDataDisable = false;
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

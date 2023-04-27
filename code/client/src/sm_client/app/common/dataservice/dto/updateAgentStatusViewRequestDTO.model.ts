@@ -11,5 +11,4 @@ export interface UpdateAgentStatusViewRequestDTO extends BaseRequestDTO {
     oraDeleteSupplier?: string;
     currentBusinessUnit?: string;
     agentServer?: string;
-    enableEmailAgent?: string;
 }
