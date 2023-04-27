@@ -628,10 +628,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
                 this.ncRecord.modLinkFrom = 'SFE';
                 this.ncRecord.modLinkTransactSn = 0;
-                this.ncRecord.ncLotQty = this.domain.sfeWorkOrder.orderQty;
-                this.ncRecord.ncQtyInsp = this.domain.sfeWorkOrder.orderQty;
-                // this.ncRecord.ncLotQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
-                // this.ncRecord.ncQtyInsp = this.domain.sfeOperation.woOperationStepRecord.stepQty; // 4619
+                this.ncRecord.ncLotQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
+                this.ncRecord.ncQtyInsp = this.domain.sfeOperation.woOperationStepRecord.stepQty; 
                 if (this.ncRecord.ncLotQty == 1) {
                     this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
                 } else {

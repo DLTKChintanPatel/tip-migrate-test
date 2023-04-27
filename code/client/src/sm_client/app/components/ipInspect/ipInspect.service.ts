@@ -251,7 +251,7 @@ export class IpInspectService {
     }
 
     getWorkOrderOperationStepsListFindForm(params: GetGWorkOrderOperationStepsListRequestDTO) {
-        return this.angularDataService.getWorkOrderOperationStepsListFindForm.pipe(map(response => response.body);)
+        return this.angularDataService.getWorkOrderOperationStepsListFindForm(params).pipe(map(response => response.body));
     }
 
     getModifyKeyDataColumns(lang: any) {

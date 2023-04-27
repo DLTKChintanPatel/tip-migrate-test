@@ -364,6 +364,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     singleStepCompletionPromise: (resolve: boolean) => void;
     workingQtyModalDeffer: (resolve: boolean) => void;
     setRecordDataCapture: Function;
+    currentMinStepSn: number;
     
     sfeOperationQuickGridHelper: GridHelper;
     traverReportGridHelper: GridHelper;
@@ -517,6 +518,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.customInstViewNBatchInfoDeferredForSingleQtyWo = null;
         this.completionsStepSnFetchPromises = new Map();
         this.operationNotes = null;
+        this.currentMinStepSn = null;
     }
 
     clearData(): void {
@@ -554,6 +556,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.selectedWorkOrderData = {};
         this.currentOperationInfo = {};
         this.disableWOButtons = true;
+        this.currentMinStepSn = null;
     }
 
     clearOperationDependentData(): void {

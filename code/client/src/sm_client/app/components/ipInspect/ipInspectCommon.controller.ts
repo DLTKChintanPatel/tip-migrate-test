@@ -3840,7 +3840,7 @@ export class IpInspectCommonController extends BaseComponentController {
             "stepOrderSub":  this.newRec.stepOrderSub,
             "businessUnit":  this.userData.businessUnit
         };
-        return this.ipInspectService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
+        return firstValueFrom(this.ipInspectService.getWorkOrderOperationStepsListFindForm(params)).then(data => {
             if (data) {
                 this.newRec.operationCode = data.operationCode;
                 this.newRec.stepOrder = data.stepOrder;
