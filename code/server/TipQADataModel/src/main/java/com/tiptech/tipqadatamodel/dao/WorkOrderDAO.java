@@ -1,15 +1,7 @@
 // LINT_TAG 570283F43EA45E198B83F4510B33ECB25D0B18FED7F59480E5AEAEFE801A93A1
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GSetup;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
-import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
-import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
@@ -28,10 +20,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerDetailReportDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerInProcessInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTravelerTransactionSequencesDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.ProjectAccess;
-import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqadatamodel.util.*;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -80,10 +69,10 @@ public class WorkOrderDAO extends BaseDAO {
 
     public GWorkOrders getGWorkOrder(Session session, String workOrder, String businessUnit) {
         logger.error("TWJ-8760: Starting getGWorkOrder");
-        Criteria cr = session.createCriteria(GWorkOrders.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GWorkOrders gWorkOrders = (GWorkOrders) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GWorkOrders gWorkOrders = (GWorkOrders) querySingle(session, GWorkOrders.class, conditions);
         logger.error("TWJ-8760: End of getGWorkOrder ");
         return gWorkOrders;
     }
@@ -113,12 +102,14 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public List<GWorkOrdersAudit> getGWorkOrderAuditChangeList(Session session, String workOrder, String businessUnit, long changeEventNum) {
-        Criteria cr = session.createCriteria(GWorkOrdersAudit.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("changeEventNum", changeEventNum));
-        cr.addOrder(Order.desc("workOrderRevision"));
-        List<GWorkOrdersAudit> gWorkOrdersList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "changeEventNum", changeEventNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "workOrderRevision"));
+        List<GWorkOrdersAudit> gWorkOrdersList = queryList(GWorkOrdersAudit.class, conditions,orders);
         return gWorkOrdersList;
     }
 
@@ -223,7 +214,7 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("and BUSINESS_UNIT = :BUSINESS_UNIT \n");
         sql.append("and CHANGE_EVENT_NUM = :CHANGE_EVENT_NUM ");
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GWorkOrderOperationSteps.class);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -247,7 +238,7 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("order by STEP_ORDER, STEP_ORDER_SUB");
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GWorkOrderOperationSteps.class);
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -263,7 +254,7 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append("where (WORK_ORDER = :WORK_ORDER) \n");
         sql.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)");
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("WORK_ORDER", workOrder);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         BigDecimal routeRev = (BigDecimal)query.uniqueResult();
@@ -1808,19 +1799,17 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     public GWorkOrderType getGWorkOrderType(String woType, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrderType.class);
-        cr.add(Restrictions.eq("workOrderType", woType));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GWorkOrderType> workOrderTypes = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrderType", woType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<GWorkOrderType> workOrderTypes = queryList(GWorkOrderType.class, conditions);
         return workOrderTypes.isEmpty()? null : workOrderTypes.get(0);
     }
     
     public List<GWorkOrderType> getGWorkOrderTypeList(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrderType.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<GWorkOrderType> list = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<GWorkOrderType> list = queryList(GWorkOrderType.class, conditions);
         return list;
     }
 
@@ -2719,14 +2708,12 @@ public class WorkOrderDAO extends BaseDAO {
     }
     
     public List<GWorkOrdersPickList> getWoPickList(String workOrder, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("RStatus", "A"));
-
-        List<GWorkOrdersPickList> gWoPickList = cr.list();
+        List<GWorkOrdersPickList> gWoPickList = queryList(GWorkOrdersPickList.class, conditions);
         return gWoPickList;
     }
     
@@ -2851,13 +2838,10 @@ public class WorkOrderDAO extends BaseDAO {
     }
     
     public GWorkOrderType getWorkOrderType(String workOrderType,  List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GWorkOrderType.class);
-        cr.add(Restrictions.eq("workOrderType", workOrderType));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        
-        return (GWorkOrderType) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrderType", workOrderType));
+        return querySingle(GWorkOrderType.class, conditions);
     }
 
     public List<GWorkOrderType> getWorkOrderTypeList(String workOrderType,  List<String> businessUnits) {
@@ -2895,41 +2879,41 @@ public class WorkOrderDAO extends BaseDAO {
     }
     
     public List<GWorkOrderType> getWorkOrderTypeList(String workOrderType, String workOrderTypeDesc, String autoAssignSerialNumbers, String suppressAutoCreateTc, String rStatus, String updateUidOnReassign, List<String> businessUnits){
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GWorkOrderType.class);
+
+        List<QueryCondition> conditions = new ArrayList<>();
         
         if(!isNullorEmpty(rStatus)){
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         if(!isNullorEmpty(workOrderType)){
             if(workOrderType.contains("%") || workOrderType.contains("_")){
-                cr.add(Restrictions.like("workOrderType", workOrderType));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "workOrderType", workOrderType));
             }else{
-                cr.add(Restrictions.eq("workOrderType", workOrderType));
+                conditions.add(new QueryCondition(ConditionType.EQ, "workOrderType", workOrderType));
             }
         }
         if(!isNullorEmpty(workOrderTypeDesc)){
             if(workOrderTypeDesc.contains("%") || workOrderTypeDesc.contains("_")){
-                cr.add(Restrictions.like("workOrderTypeDesc", workOrderTypeDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "workOrderTypeDesc", workOrderTypeDesc));
             }else{
-                cr.add(Restrictions.eq("workOrderTypeDesc", workOrderTypeDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "workOrderTypeDesc", workOrderTypeDesc));
             }
         }
         if(!isNullorEmpty(autoAssignSerialNumbers)){
-            cr.add(Restrictions.eq("autoAssignSerialNumbers", autoAssignSerialNumbers));
+            conditions.add(new QueryCondition(ConditionType.EQ, "autoAssignSerialNumbers", autoAssignSerialNumbers));
         }
         if(!isNullorEmpty(suppressAutoCreateTc)){
-            cr.add(Restrictions.eq("suppressAutoCreateTc", suppressAutoCreateTc));
+            conditions.add(new QueryCondition(ConditionType.EQ, "suppressAutoCreateTc", suppressAutoCreateTc));
         }
         if(!isNullorEmpty(updateUidOnReassign)){
-            cr.add(Restrictions.eq("updateUidOnReassign", updateUidOnReassign));
+            conditions.add(new QueryCondition(ConditionType.EQ, "updateUidOnReassign", updateUidOnReassign));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("workOrderType"));
-        List<GWorkOrderType> response = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "workOrderType"));
+        List<GWorkOrderType> response = queryList(GWorkOrderType.class, conditions, orderConditions);
         return response;
     }
     
@@ -2982,12 +2966,11 @@ public class WorkOrderDAO extends BaseDAO {
     }
      
     public List<GWorkOrders> getGWorkOrderRepairNumList(String repairNumber, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrders.class);
-        cr.add(Restrictions.eq("repairNumber", repairNumber));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GWorkOrders> gWorkOrders = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "repairNumber", repairNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<GWorkOrders> gWorkOrders = queryList(GWorkOrders.class, conditions);
         return gWorkOrders;
     }
 
@@ -3976,7 +3959,7 @@ public class WorkOrderDAO extends BaseDAO {
         sql.append(" 		y.GROUP_ID = x.GROUP_ID \n");
         sql.append(" 		AND y.BUSINESS_UNIT = x.BUSINESS_UNIT) \n");
 
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GWorkOrderOperationSteps.class);
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);

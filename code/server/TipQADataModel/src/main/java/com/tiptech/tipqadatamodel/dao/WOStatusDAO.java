@@ -411,19 +411,18 @@ public class WOStatusDAO extends BaseDAO {
     }
     
     public GWorkOrders getWorkOrderStatusRecord(String workOrder, String businessUnit, Session session){
-        Criteria cr = session.createCriteria(GWorkOrders.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GWorkOrders gWorkOrderRecord = (GWorkOrders) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GWorkOrders gWorkOrderRecord = (GWorkOrders) queryList(GWorkOrders.class, conditions, session);
         return gWorkOrderRecord;
     }
 
     public GWorkOrders getWorkOrderStatusRecord(String workOrder, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GWorkOrders.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        GWorkOrders gWorkOrderRecord = (GWorkOrders) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        GWorkOrders gWorkOrderRecord = (GWorkOrders) queryList(GWorkOrders.class, conditions);
         return gWorkOrderRecord;
     }
 }
