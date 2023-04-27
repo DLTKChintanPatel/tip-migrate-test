@@ -3240,10 +3240,14 @@ export class AngularDataService {
             } else {
                 let loginId = this.getUser().getUserData().loginId;
                 let businessUnit = this.getUser().getUserData().businessUnit;
+                let workflow = this.getUser().getUserData().moduleId == "SFE"? "TIPSFE": "TIPQA";
+                let readOnly = this.getUser().getUserData().licenseInfo.viewonlylicense? "T": "F";
                 let params: LoggedInUsersRequestDTO = {
                     "loginId":      loginId,
                     "businessUnit": businessUnit,
-                    "api":          api
+                    "api":          api,
+                    "workflow":     workflow,
+                    "readOnly":     readOnly,
                 };
                 if (isNullOrEmptyString(this.API_BASE_URL)) {
                     this.API_BASE_URL = this.getBaseApiUrl();
