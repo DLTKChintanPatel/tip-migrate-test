@@ -43,7 +43,7 @@ export class DmCategoryFormViewService {
         );
     }
 
-    getListGridColumns(lang: Map<string, string>, readOnly: boolean) {
+    getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
                 "dataField":           'dmCategory',
@@ -67,7 +67,7 @@ export class DmCategoryFormViewService {
                 "alignment":    'center',
                 "dataField":    'approvalGroup',
                 "caption":      lang['PERSON_APPROVAL_GROUP'],
-                "allowEditing": !readOnly && !this.domain.isRecordEdited(),
+                "allowEditing": true,
                 "cellTemplate": "approvalGroupViewTemplate",
                 "editCellTemplate": "approvalGroupEditTemplate"
             },
@@ -76,13 +76,13 @@ export class DmCategoryFormViewService {
                 "dataType":     'number',
                 "dataField":    'asmntOrder',
                 "caption":      lang['ASSIGNMENT_ORDER'],
-                "allowEditing": !readOnly && !this.domain.isRecordEdited()
+                "allowEditing": true
             },
             {
                 "alignment":          'center',
                 "dataField":          'approvals',
                 "caption":            lang['APPROVAL'],
-                "allowEditing":       !readOnly && !this.domain.isRecordEdited(),
+                "allowEditing":       true,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.approvals == 'T' || data.approvals == true) ? true : false;
@@ -97,7 +97,7 @@ export class DmCategoryFormViewService {
                 "alignment":          'center',
                 "dataField":          'notification',
                 "caption":            lang['NOTIFICATION'],
-                "allowEditing":       !readOnly && !this.domain.isRecordEdited(),
+                "allowEditing":       true,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.notification == 'T' || data.notification == true) ? true : false;

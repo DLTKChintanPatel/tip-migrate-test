@@ -1230,8 +1230,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.chType = this.domain.getChType();
         this.chTypeObject = this.domain.getChTypeObject();
         this.updateRecordsToElementsRelation();
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView );
-        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
+        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView, true );
 
         let uiLayout = { "adminDrawerView": CHDrawerView, "generalView": generalView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.

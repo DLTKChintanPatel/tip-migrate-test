@@ -1238,7 +1238,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     saveConfiguration () {
         let operationCode = this.operationRecord.operationCode;
         let revision = this.operationRecord.revision;
-        let customDataCaptureView = uiLayoutUtils.getViewWithoutDataSources( this.customDataCaptureView );
+        let customDataCaptureView = uiLayoutUtils.getViewWithoutDataSources(this.customDataCaptureView, true);
 
         let uiLayout = { "customDataCaptureView": customDataCaptureView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.

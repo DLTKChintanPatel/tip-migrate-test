@@ -83,7 +83,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
     }
 
     openOperationFindForm() {
-        this.lookupParams = {
+        this.domain.lookupParams = {
             "unsetAll":  true,
             "appliesTo": [ "APPLIES_TO_IP" ]
         };
@@ -97,12 +97,6 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
             this.domain.partNumberFindFormComponent.loadComponent().then(component => {
                 component.showFindForm();
             });
-        }
-    }
-
-    selectOperationFind(selectRow: OperationFindFormEvent) {
-        if (selectRow && selectRow.length > 0) {
-            this.domain.currentSelectedRecord.operationCode = selectRow[0].operationCode;
         }
     }
 

@@ -130,7 +130,8 @@ export class StandardClosureFormView extends BaseComponentController implements 
             canShowProprietary:  true,
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false
+            viewingDoc:          false,
+            useDmTemplate:       true
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.toolbarAttachSettings);

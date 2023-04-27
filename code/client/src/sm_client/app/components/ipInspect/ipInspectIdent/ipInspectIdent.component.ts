@@ -467,7 +467,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         }
                     }
                     this.loadCustomElementsData();
-                    this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                     // setTimeout(() => {
                     //     this.scope.$apply();
                     // });
@@ -1445,8 +1444,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.updateRecordsToElementsRelation();
         let ipType = this.ipTypeParamsDomain.selectedListRow.typeCode;
         let typeRev = this.ipTypeParamsDomain.selectedListRow.typeRev;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView,  "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

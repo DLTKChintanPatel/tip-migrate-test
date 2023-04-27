@@ -133,7 +133,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.height = 500;
+        gridConfig.height = 650;
         gridConfig.paging = {
             "enabled":  true,
             "pageSize": 8

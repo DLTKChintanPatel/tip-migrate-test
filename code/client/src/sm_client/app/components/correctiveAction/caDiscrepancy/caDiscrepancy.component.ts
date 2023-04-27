@@ -1646,12 +1646,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.updateRecordsToElementsRelation();
 		let caType = this.caType.type;
 		let typeRev = this.caType.typeRev;
-		let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-		let responseActionView = uiLayoutUtils.getViewWithoutDataSources(this.responseActionView);
-		let containmentActionView = uiLayoutUtils.getViewWithoutDataSources(this.containmentActionView);
-		let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView);
-		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+		let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+		let responseActionView = uiLayoutUtils.getViewWithoutDataSources(this.responseActionView, true);
+		let containmentActionView = uiLayoutUtils.getViewWithoutDataSources(this.containmentActionView, true);
+		let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView, true);
+		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
 		let uiLayout = { "generalView": generalView, "responseActionView": responseActionView, "containmentActionView": containmentActionView, "riskAssessmentView": riskAssessmentView, "adminDrawerView": adminDrawerView, "popupView": popupView };
 		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

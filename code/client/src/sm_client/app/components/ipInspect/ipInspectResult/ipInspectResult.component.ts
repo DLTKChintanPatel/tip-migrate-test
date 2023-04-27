@@ -19,7 +19,7 @@ import { IpTypeParamsDomain } from '../../ipInspectAdministration/ipTypeParams/i
 import { TcDetailService } from 'src/sm_client/app/components/traceableConfiguration/tcDetail/tcDetail.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { InspectionCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionCriteriaDTO.model';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -217,6 +217,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild("selectCriteriaGrid") selectCriteriaGrid: GridComponent;
     @ViewChild("selectBOMPartRevGrid") selectBOMPartRevGrid: GridComponent;
     @ViewChild("traceableHistoryListGrid") traceableHistoryListGrid: GridComponent;
+    @ViewChild("inspectorRemarksAttach") inspectorRemarksAttach: TipAttachmentBarComponent;
+    @ViewChild("traceHistoryAttach") traceHistoryAttach: TipAttachmentBarComponent;
     snSetup: any;
     inspByFlag: boolean;
     critListMessage: string;
@@ -1039,7 +1041,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         this.setupAttachBars( this.inspectorRemarksAttachSettings );
         this.setupAttachBars( this.traceHistoryAttachSettings );
-        this.domain.allAttachmentBarSettings = [ this.inspectorRemarksAttachSettings, this.traceHistoryAttachSettings ];
+        this.domain.allAttachmentBars = [ this.inspectorRemarksAttach, this.traceHistoryAttach ];
     }
 
     doFocus () {
@@ -2563,10 +2565,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.ncNumber = ncNumber;
         this.processMode = processMode;
         this.ncsn = ncsn;
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let selectedSerialNumber = selectedRows.map(row => row.serialNum);
         //If we are looping back from NC Create, exculde NCs already used.
         let unUsed = this.failedCriteria.filter( row =>{
-            return row.consumed === false;
+            return row.consumed === false && selectedSerialNumber.indexOf(row.serialNumber) != -1;
         } );
+      
         this.criteriaSelectGridData = unUsed;
         if ( this.traceableRecord && this.criteriaSelectGridData && this.criteriaSelectGridData.length > 1 ) {
             showModal(this.ipCriteriaSelectModal.nativeElement);
@@ -4037,7 +4043,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     getSelectedMrbSerials () {
         let serials = [];
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
         if (dataGrid) {
             let selectedSerials = dataGrid.getSelectedRowsData();
             for (let serial of selectedSerials) {
