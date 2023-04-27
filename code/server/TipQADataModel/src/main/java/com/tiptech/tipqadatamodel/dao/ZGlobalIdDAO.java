@@ -10,12 +10,15 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author Paul
  */
 @Repository(value = "ZGlobalIdDAO")
-public class ZGlobalIdDAO {
+public class ZGlobalIdDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -32,9 +35,9 @@ public class ZGlobalIdDAO {
 
         try {
             tx = session.beginTransaction();
-            Criteria cr = session.createCriteria(ZGlobalId.class);
-            cr.add(Restrictions.eq("name", name));
-            ZGlobalId zGlobal = (ZGlobalId) cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "name", name));
+            ZGlobalId zGlobal = (ZGlobalId) queryList(ZGlobalId.class, conditions, session);
             if(zGlobal == null) {
                 zGlobal = new ZGlobalId();
                 zGlobal.setName(name);
