@@ -1,87 +1,87 @@
 <!-- --ignore-html-conversion -->
-<div #queryPopupModal class="modal" id="queryPopupModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 170px;margin-left: 20px; margin-right: 20px; margin-bottom: 10px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].QUERY_BUILDER}}</h5>
-            </div>
-            <div class="modal-body">
-                <div class="query-builder-action-controls">
-                    <div class="row">
+
+<div class="panel panel-default panel-border" style="margin-top: 10px;margin-left: 10px; margin-right: 10px; margin-bottom: 10px">
+    <div style="margin-top: 10px;margin-left: 10px; margin-bottom: 10px">
+        <h5>{{vari[0].QUERY_BUILDER}}</h5>
+    </div>
+    <div class="query-builder-action-controls">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-4">
+                    <button type="button" class="btn btn-md" (click)="openSaveQueryModal();">
+                        <i class="fa fa-save"></i>
+                    </button>
+                    <button type="button" class="btn btn-md" (click)="openDeleteQueryModal();">
+                        <i class="fa fa-trash-o"></i>
+                    </button>
+                    <select [(ngModel)]="selectQueryId" (ngModelChange)="onChangeOfSavedQueryDropdown();" name="selectQueryId" class="current-query">
+                        <option *ngFor="let query of savedQueries" [ngValue]="query.id">
+                            {{query.name}}
+                        </option>
+                    </select>
+                    <span *ngIf="currentQuery.qDefault == 'T'"> {{ vari[0].USER_DEFAULT_Q }} </span>
+                    <span *ngIf="currentQuery.qMachine == 'T'"> {{ vari[0].MACH_DEFAULT_Q }} </span>
+                </div>
+                <div class="col-sm-2">
+                    <div class="row" *ngIf = "queryType != 'SFE_TI'">
                         <div class="col-sm-12">
-                            <div class="col-sm-4">
-                                <button type="button" class="btn btn-md" (click)="openSaveQueryModal();">
-                                    <i class="fa fa-save"></i>
-                                </button>
-                                <button type="button" class="btn btn-md" (click)="openDeleteQueryModal();">
-                                    <i class="fa fa-trash-o"></i>
-                                </button>
-                                <select [(ngModel)]="selectQueryId" (ngModelChange)="onChangeOfSavedQueryDropdown();" name="selectQueryId" class="current-query">
-                                    <option *ngFor="let query of savedQueries" [ngValue]="query.id">
-                                        {{query.name}}
-                                    </option>
-                                </select>
-                                <span *ngIf="currentQuery.qDefault == 'T'"> {{ vari[0].USER_DEFAULT_Q }} </span>
-                                <span *ngIf="currentQuery.qMachine == 'T'"> {{ vari[0].MACH_DEFAULT_Q }} </span>
-                            </div>
-                            <div class="col-sm-2">
-                                <div class="row" *ngIf = "queryType != 'SFE_TI'">
-                                    <div class="col-sm-12">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <label>{{vari[0].SHOW_GROUP_OPERATIONS}}</label>
-                                                <input type="checkbox" [(ngModel)]="showGroupOp" tipTrueFalseValue trueValue="T" falseValue="F" name="showGroupOp"
-                                                    [disabled]="userData.businessUnitObj.activateWoGroupProcessing === 'F'" (ngModelChange)="changeQueryType()">
-                                            </div>
-                                        </div>
-                                    </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label>{{vari[0].SHOW_GROUP_OPERATIONS}}</label>
+                                    <input type="checkbox" [(ngModel)]="showGroupOp" tipTrueFalseValue trueValue="T" falseValue="F" name="showGroupOp"
+                                        [disabled]="userData.businessUnitObj.activateWoGroupProcessing === 'F'" (ngModelChange)="changeQueryType()">
                                 </div>
-                            </div>
-                            <div class="col-sm-2">
-                                <label>
-                                    <input type="radio" [(ngModel)]="queryType" value="SFE_WO" (ngModelChange)="changeQueryType()" name="queryTypeWO"> {{ vari[0].QUERY_BY_WO }}
-                                </label>
-                                <br/>
-                                <label>
-                                    <input type="radio" [(ngModel)]="queryType" value="SFE_TI" (ngModelChange)="changeQueryType()" name="queryTypeTI"> {{ vari[0].QUERY_BY_TI }}
-                                </label>
-                            </div>
-                            <div class="col-sm-3">
-                                <button class="btn btn-primary btn-md" type="button" (click)="addCondition()">{{vari[0].ADD_ELEMENT }}</button>
-                                <button type="button" class="btn btn-primary btn-md" (click)="cancelQuery()">{{vari[0].CANCEL }}</button>
-                                <button class="btn btn-primary btn-md" type="button" (click)="clearFilters()" [disabled]="isQueryViewOnly">{{vari[0].CLEAR_FILTERS}}</button>
-                                <button class="btn btn-primary btn-md" type="button" (click)="applyQuery()" [disabled]="isQueryViewOnly">{{vari[0].APPLY}}</button>
-                            </div>
-                            <div class="col-sm-1">
-                                <div class="pull-right" >
-                                    Active
-                                    <input type="checkbox" class="form-check-input" [(ngModel)]="isStatusActive" tipTrueFalseValue trueValue="A" falseValue="I" name="isStatusActive">
+                                <div class="col-sm-12">
+                                    <label>{{vari[0].SHOW_ROUTING_STEPS}}</label>
+                                    <input type="checkbox" [(ngModel)]="showRouteOperations" (ngModelChange)="changeQueryType()" tipTrueFalseValue trueValue="T" falseValue="F" name="showRouteOperations">
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="tipitem margin-betn-divs">
-                    <div *ngFor="let element of queryView" [value]="element" class="form-group" [ngClass]="isNullOrEmpty(element.width) ? 'col-xs-12 col-sm-6 col-md-4': element.width">
-                        <div class="row" *ngIf="isCriteriaElement(element)">
-                            <div class="col-md-11">
-                                <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
-                            </div>
-                            <div class="col-xs-12 col-sm-6 col-md-1 col-sm-2">
-                                <button type="button" class="btn btn-default" style="margin-top: 24px"
-                                    (click)="removeElement(element)" [disabled]="isQueryViewOnly">
-                                    <i class="fa fa-minus"></i> 
-                                </button>
-                            </div>
-                        </div>
-                        <tip-qa-ui *ngIf="!isCriteriaElement(element)" [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                <div class="col-sm-2">
+                    <label>
+                        <input type="radio" [(ngModel)]="queryType" value="SFE_WO" (ngModelChange)="changeQueryType()" name="queryTypeWO"> {{ vari[0].QUERY_BY_WO }}
+                    </label>
+                    <br/>
+                    <label>
+                        <input type="radio" [(ngModel)]="queryType" value="SFE_TI" (ngModelChange)="changeQueryType()" name="queryTypeTI"> {{ vari[0].QUERY_BY_TI }}
+                    </label>
+                </div>
+                <div class="col-sm-3">
+                    <button class="btn btn-primary btn-md" type="button" (click)="addCondition()">{{vari[0].ADD_ELEMENT }}</button>
+                    <button class="btn btn-primary btn-md" type="button" (click)="clearFilters()" [disabled]="isQueryViewOnly">{{vari[0].CLEAR_FILTERS}}</button>
+                    <button class="btn btn-primary btn-md" type="button" (click)="applyQuery()" [disabled]="isQueryViewOnly">{{vari[0].APPLY}}</button>
+                </div>
+                <div class="col-sm-1">
+                    <div class="pull-right" >
+                        Active
+                        <input type="checkbox" class="form-check-input" [(ngModel)]="isStatusActive" tipTrueFalseValue trueValue="A" falseValue="I" name="isStatusActive">
                     </div>
-                    <div style="clear: both;"></div>
                 </div>
             </div>
         </div>
     </div>
+    <div class="tipitem margin-betn-divs">
+        <div *ngFor="let element of queryView" [value]="element" class="form-group" [ngClass]="isNullOrEmpty(element.width) ? 'col-xs-12 col-sm-6 col-md-4': element.width">
+            <div class="row" *ngIf="isCriteriaElement(element)">
+                <div class="col-md-11">
+                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                </div>
+                <div class="col-xs-12 col-sm-6 col-md-1 col-sm-2">
+                    <button type="button" class="btn btn-default" style="margin-top: 24px"
+                        (click)="removeElement(element)" [disabled]="isQueryViewOnly">
+                        <i class="fa fa-minus"></i> 
+                    </button>
+                </div>
+            </div>
+            <tip-qa-ui *ngIf="!isCriteriaElement(element)" [element]="element" [lang]="vari[0]"></tip-qa-ui>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
 </div>
+
+
 
 <div #saveQueryModal class="modal" id="saveQueryModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1050;">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 50%;">
