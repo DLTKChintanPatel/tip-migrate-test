@@ -54,7 +54,12 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
     validationCheck() {
         if (!this.record.manufactureSite && this.record.manufactureSite != "") {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_MANUFACTURER_SITE_BEFORE_CONTINUING;
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus('manufactureSite'));
+            return true;
+        }
+        if (!this.record.manufactureSiteDesc || this.record.manufactureSiteDesc == '') {
+            let warningMessage = this.getVariMessage('PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING');
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => this.doFocus('manufactureSiteDesc'));
             return true;
         }
         return false;
