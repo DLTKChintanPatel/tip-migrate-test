@@ -559,7 +559,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                             logs);
                                     emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, true, true, false);
                                 } else {
-                                    mockingEmailSent(emailResponse);
+                                    emailResponse = mockingEmailSent();
                                 }
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
@@ -610,7 +610,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                             logs);
                                     emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, true, false, false);
                                 } else {
-                                    mockingEmailSent(emailResponse);
+                                    emailResponse = mockingEmailSent();
                                 }
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.getLastSuccessfulSentId() != null) {
@@ -723,7 +723,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 emailResponse = notificationTemplateService.writeEmailRecordForTm(templateFieldsDTO, templateDescription, true, true, subject);
                             }
                         } else {
-                            mockingEmailSent(emailResponse);
+                            emailResponse = mockingEmailSent();
                         }
                         if (emailResponse != null && emailResponse.isSentSuccess()) {
                             if(emailResponse.getLastSentSuccessfulPersonnelId() != null && skillsToEmp != null) {
@@ -775,7 +775,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             templateFieldsDTO.setLastEscLoginId(record.getLastEscLoginId());
                             emailResponse = notificationTemplateService.writeEmailRecordForTm(templateFieldsDTO, templateDescription, true, true, subject);
                         } else {
-                            mockingEmailSent(emailResponse);
+                            emailResponse = mockingEmailSent();
                         }
                         if (emailResponse != null && emailResponse.isSentSuccess()) {
                             if(emailResponse.getLastSentSuccessfulPersonnelId() != null && skillsToEmp != null) {
@@ -947,8 +947,8 @@ public class InterfaceCronsService extends InterfaceERPService {
                 emailResponseAssigned = processNotificationToAssignedForAmRecord(record, amType, amTypeExt, currentDate, agentInfo, logId, logs);
                 emailResponseAudited = processNotificationToAuditedForAmRecord(record, amType, amTypeExt, currentDate, agentInfo, logId, logs);
             } else {
-                mockingEmailSent(emailResponseAssigned);
-                mockingEmailSent(emailResponseAudited);
+                emailResponseAssigned = mockingEmailSent();
+                emailResponseAudited = mockingEmailSent();
             }
 
             boolean updateAmRecord = false;
@@ -1001,7 +1001,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             sendToSupervisor,
                             false);
                 } else {
-                    mockingEmailSent(emailResponse);
+                    emailResponse = mockingEmailSent();
                 }
                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                     if (amType.getEscOverdue() == null
@@ -1196,7 +1196,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     if ("T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
                         emailResponse = notificationTemplateService.writeEmailRecordForGt(record, pmRecord, escLoginid, templateDescription, null, true, true, ccLoginIdList);
                     } else {
-                        mockingEmailSent(emailResponse);
+                        emailResponse = mockingEmailSent();
                     }
                     if (emailResponse != null && emailResponse.isSentSuccess()) {
                         if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
@@ -1278,7 +1278,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     if ("T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
                         emailResponse = notificationTemplateService.writeEmailRecordForGt(record, pmRecord, escLoginid, templateDescription, null, true, false, ccLoginIdList);
                     } else {
-                        mockingEmailSent(emailResponse);
+                        emailResponse = mockingEmailSent();
                     }
                     if (emailResponse != null && emailResponse.isSentSuccess()) {
                         if (emailResponse.getLastSuccessfulSentId() != null) {
@@ -1377,7 +1377,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 emailResponse = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, true, true,
                                     record.getLastEscLoginid(), record.getAssignTo());
                             } else {
-                                mockingEmailSent(emailResponse);
+                                emailResponse = mockingEmailSent();
                             }
                             if (emailResponse != null && emailResponse.isSentSuccess()) {
                                 if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
@@ -1427,7 +1427,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 emailResponse = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, true, false,
                                     null, record.getAssignTo());
                             } else {
-                                mockingEmailSent(emailResponse);
+                                emailResponse = mockingEmailSent();
 
                             }                            if (emailResponse != null && emailResponse.isSentSuccess()) {
                                 if (emailResponse.getLastSuccessfulSentId() != null) {
@@ -1532,7 +1532,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord,
                                             templateDescription, null, true, true, "", "", false, null);
                                 } else {
-                                    mockingEmailSent(emailResponse);
+                                    emailResponse = mockingEmailSent();
                                 }
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
@@ -1585,7 +1585,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord,
                                             templateDescription, null, true, false, "", "", false, null);
                                 } else {
-                                    mockingEmailSent(emailResponse);
+                                    emailResponse = mockingEmailSent();
                                 }
 
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -1681,7 +1681,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(caRecord,
                                         templateDescription, null, true, true, record.getAssignTo(), record.getLastEscLoginid(), true, record);
                             } else {
-                                mockingEmailSent(emailResponse);
+                                emailResponse = mockingEmailSent();
                             }
 
                             if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -1732,7 +1732,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(caRecord,
                                         templateDescription, null, false, false, record.getAssignTo(), "", true, record);
                             } else {
-                                mockingEmailSent(emailResponse);
+                                emailResponse = mockingEmailSent();
                             }
                             if (emailResponse != null && emailResponse.isSentSuccess()) {
                                 if (emailResponse.getLastSuccessfulSentId() != null) {
@@ -1852,7 +1852,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                             logs);
                                     emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, true, null, false);
                                 } else {
-                                    mockingEmailSent(emailResponse);
+                                    emailResponse = mockingEmailSent();
                                 }
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
@@ -1901,7 +1901,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                                 logs);
                                     emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, false, null, false);
                                 } else {
-                                    mockingEmailSent(emailResponse);
+                                    emailResponse = mockingEmailSent();
                                 }
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.getLastSuccessfulSentId() != null) {
@@ -2010,7 +2010,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord,
                                             templateDescription, null, true, true);
                                 } else {
-                                    mockingEmailSent(emailResponse);
+                                    emailResponse = mockingEmailSent();
                                 }
 
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -2061,7 +2061,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord,
                                             templateDescription, null, true, false);
                                 } else {
-                                    mockingEmailSent(emailResponse);
+                                    emailResponse = mockingEmailSent();
                                 }
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
@@ -2448,7 +2448,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             false,
                             null);
                 } else {
-                    mockingEmailSent(emailResponse);
+                    emailResponse = mockingEmailSent();
                 }
 
                 if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -2557,7 +2557,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             true,
                             apqTaskPlan);
                 } else {
-                    mockingEmailSent(emailResponse);
+                    emailResponse = mockingEmailSent();
                 }
 
                 if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -2683,7 +2683,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             false,
                             null);
                 } else {
-                    mockingEmailSent(emailResponse);
+                    emailResponse = mockingEmailSent();
                 }
 
                 if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -2793,7 +2793,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             true,
                             fmeTaskPlan);
                 } else {
-                    mockingEmailSent(emailResponse);
+                    emailResponse = mockingEmailSent();
                 }
 
                 if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -3033,7 +3033,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             true,
                             cmTaskPlan);
                 } else {
-                    mockingEmailSent(emailResponse);
+                    emailResponse = mockingEmailSent();
                 }
 
                 if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -3132,7 +3132,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             false,
                             null);
                 } else {
-                    mockingEmailSent(emailResponse);
+                    emailResponse = mockingEmailSent();
                 }
 
                 if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -3254,7 +3254,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             false,
                             null);
                 } else {
-                    mockingEmailSent(emailResponse);
+                    emailResponse = mockingEmailSent();
                 }
 
                 if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -3384,7 +3384,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             true,
                             rskTaskPlan);
                 } else {
-                    mockingEmailSent(emailResponse);
+                    emailResponse = mockingEmailSent();
                 }
 
                 if (emailResponse != null && emailResponse.isSentSuccess()) {
@@ -3769,8 +3769,10 @@ public class InterfaceCronsService extends InterfaceERPService {
         }
     }
 
-    private void mockingEmailSent(EmailResponseDTO emailResponse) {
+    private EmailResponseDTO mockingEmailSent() {
+        EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSupervisorNotFound(true);
         emailResponse.setSentSuccess(true); // mocking
+        return emailResponse;
     }
 }
