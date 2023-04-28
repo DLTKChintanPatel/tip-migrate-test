@@ -5,7 +5,7 @@
             <span>&nbsp;</span>
         </div>
         <div class="col-md-4 col-sm-6">
-            <button class="btn btn-primary" title=" {{vari[0].COPY_WIZARD}}" (click)="openCopyWizard()">
+            <button class="btn btn-primary" [disabled]="domain.viewOnlyUser" title=" {{vari[0].COPY_WIZARD}}" (click)="openCopyWizard()">
                 {{vari[0].COPY_WIZARD}}
             </button>
         </div>
