@@ -62,11 +62,9 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
 
             if(!isNull(sessionFactoryDel)) {
                 try{
-
                     ObjectMapper objectMapper = new ObjectMapper();
                     JsonNode itemJson = objectMapper.createObjectNode(); // TODO: populate through API
                     StgItemMaster stgItemMaster = interfaceD365ViewsToTipQaDAO.populateItemMasterFromJSON(itemJson, agentInfo);
-
                 } finally {
 
                 }
@@ -105,8 +103,6 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             }
 
             SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String viewStr = "TIPQA_PROJECT_V";
-            String viewName = "";
 
             if(!isNull(sessionFactoryDel)) {
                 try{
@@ -119,6 +115,96 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             logExceptionForAgent(e, "InterfaceD365ToTipQaService.project", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Project", interfaceAgentLogDTO);
+        }
+
+        return response;
+    }
+
+    @Override
+    public Boolean processAgentRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        try {
+            response = processRepairOrder(interfaceAgentLogDTO);
+        }catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processRepairOrder", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    public  Boolean processRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Repair Order");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Repair Order filter 'companyID' is empty");
+                return false;
+            }
+
+            SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            String viewStr = "TIPQA_REPAIR_ORDER_V";
+            String viewName = "";
+
+            if(!isNull(sessionFactoryDel)) {
+                try{
+
+                } finally {
+
+                }
+            }
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processRepairOrder", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Repair Order", interfaceAgentLogDTO);
+        }
+
+        return response;
+    }
+
+    @Override
+    Boolean processAgentPersonnel(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        try {
+            response = processPersonnel(interfaceAgentLogDTO);
+        }catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processPersonnel", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    public  Boolean processPersonnel(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Personnel");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel filter 'companyID' is empty");
+                return false;
+            }
+
+            SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            String viewStr = "TIPQA_PERSONNEL_V";
+            String viewName = "";
+
+            if(!isNull(sessionFactoryDel)) {
+                try{
+
+                } finally {
+
+                }
+            }
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processPersonnel", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Personnel", interfaceAgentLogDTO);
         }
 
         return response;
