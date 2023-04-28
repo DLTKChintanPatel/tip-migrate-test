@@ -282,6 +282,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.cureTypeArray = this.getCureTypeArray();
         this.itemTypeArray = this.getItemTypeArray();
         this.softwareTypeArray = this.getSoftwareTypeArray();
+        this.shelfLifeCalcDateTypeArray = this.getShelfLifeCalcDateTypeArray();
 
         if (this.isFromUIConfig && this.userData.isWebAdmin) {
             this.domain.accessType = 'E';
@@ -3393,6 +3394,27 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             {
                 "displayValue": this.getVariMessage('CSCI'),
                 "displayKey": 'I'
+            }
+        ];
+    }
+
+    getShelfLifeCalcDateTypeArray(): keyValueType[] {
+        return [
+            {
+                "displayValue": this.getVariMessage('DATE_OF_INVENTORY'),
+                "displayKey": 'I'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_OF_MANUFACTURE'),
+                "displayKey": 'M'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_OF_RECEIPT'),
+                "displayKey": 'R'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_SHIPPED'),
+                "displayKey": 'S'
             }
         ];
     }

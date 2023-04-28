@@ -213,4 +213,25 @@ export class InventoryMasterCommonController extends BaseComponentController {
         }
         return QRString;
     }
+
+    getShelfLifeCalcDateTypeOptions(): keyValueType[] {
+        return [
+            {
+                "displayValue": this.getVariMessage('DATE_OF_INVENTORY'),
+                "displayKey": 'I'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_OF_MANUFACTURE'),
+                "displayKey": 'M'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_OF_RECEIPT'),
+                "displayKey": 'R'
+            },
+            {
+                "displayValue": this.getVariMessage('DATE_SHIPPED'),
+                "displayKey": 'S'
+            }
+        ];
+    }
 }
