@@ -44,7 +44,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             response = processItemMaster(interfaceAgentLogDTO);
             //response = processSubAgentAltItem(interfaceAgentLogDTO) && response;
         } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentItemMaster", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentItemMaster", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -67,17 +67,15 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
 
             if(!isNull(sessionFactoryDel)) {
                 try{
-
                     ObjectMapper objectMapper = new ObjectMapper();
                     JsonNode itemJson = objectMapper.createObjectNode(); // TODO: populate through API
                     StgItemMaster stgItemMaster = interfaceD365ViewsToTipQaDAO.populateItemMasterFromJSON(itemJson, agentInfo);
-
                 } finally {
 
                 }
             }
         } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processItemMaster", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processItemMaster", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Item Master", interfaceAgentLogDTO);
         }
@@ -90,7 +88,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
         try{
             response = processProject(interfaceAgentLogDTO);
         }catch (Exception e){
-            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processProject", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.project", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -110,8 +108,6 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             }
 
             SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String viewStr = "TIPQA_PROJECT_V";
-            String viewName = "";
 
             if(!isNull(sessionFactoryDel)) {
                 try{
@@ -121,7 +117,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
                 }
             }
         } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processProject", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.project", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Project", interfaceAgentLogDTO);
         }
