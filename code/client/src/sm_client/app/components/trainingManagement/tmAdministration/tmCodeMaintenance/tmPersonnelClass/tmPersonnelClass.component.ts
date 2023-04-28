@@ -117,7 +117,7 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
                 } else {
                     this.domain.currentSelectedRecord = null;
                     this.domain.saveCancel();
-                    this.navToQueryTab();
+                    this.navToListTab();
                 }
             }
         } );
