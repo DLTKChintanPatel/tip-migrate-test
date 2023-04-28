@@ -15,6 +15,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "TestInspectListController")
 public class TestInspectListController {
 
@@ -23,12 +29,21 @@ public class TestInspectListController {
     @Autowired
     TestInspectListService testInspectListService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/testinspect/gettestinspectlist", method = RequestMethod.PUT)
     public TestInspectListResponseDTO testInspectList(@RequestBody TestInspectListRequestDTO req) {
         TestInspectListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822", "SNfrmSnTestInsp5"};
         try {
-            if (req != null && req.validate()) {
-                response = testInspectListService.getTestInspectListRecords(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = testInspectListService.getTestInspectListRecords(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new TestInspectListResponseDTO();

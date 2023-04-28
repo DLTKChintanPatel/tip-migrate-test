@@ -28,6 +28,11 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 /**
  *
  * @author Dhaivat
@@ -40,12 +45,21 @@ public class ItemMasterCodeMaintController {
     @Autowired
     private ItemMasterService itemMasterService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "itemMaster/getItemMasterList", method = RequestMethod.PUT)
     public @ResponseBody GetItemMasterQueryResponseDTO getItemMasterQueryResult(@RequestBody GetItemMasterQueryRequestDTO req) {
         GetItemMasterQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953", "CHtsEvaluation503","CHfrmChProcess502","NCfrmNcProcess65"};
         try {
-            if (req != null && req.validate()) {
-                response = itemMasterService.getItemMasterQueryResult(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = itemMasterService.getItemMasterQueryResult(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new GetItemMasterQueryResponseDTO();
@@ -58,9 +72,15 @@ public class ItemMasterCodeMaintController {
     @RequestMapping(value = "itemMaster/createOrUpdateItemMaster", method = RequestMethod.PUT)
     public @ResponseBody SaveItemMasterRequestDTO saveOrUpdateItemMasterRecord(@RequestBody SaveItemMasterRequestDTO req) {
         SaveItemMasterRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            if (req != null && req.validate()) {
-                response = itemMasterService.createOrUpdateItemMaster(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = itemMasterService.createOrUpdateItemMaster(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new SaveItemMasterRequestDTO();
@@ -73,9 +93,15 @@ public class ItemMasterCodeMaintController {
     @RequestMapping(value = "itemMaster/deactivateActivateItemMasterRecord", method = RequestMethod.PUT)
     public @ResponseBody SaveItemMasterRequestDTO activateDeactivateItemMasterRecord(@RequestBody SaveItemMasterRequestDTO req) {
         SaveItemMasterRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            if (req != null && req.validate()) {
-                response = itemMasterService.activateDeactivateItemMasterRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = itemMasterService.activateDeactivateItemMasterRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new SaveItemMasterRequestDTO();
@@ -88,9 +114,15 @@ public class ItemMasterCodeMaintController {
     @RequestMapping(value = "itemMaster/massUpdateItemMaster", method = RequestMethod.PUT)
     public @ResponseBody SaveItemMasterMassUpdateResponseDTO massUpdateItemMasterData(@RequestBody SaveItemMasterMassUpdateRequestDTO req) {
         SaveItemMasterMassUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            if (req != null && req.validate()) {
-                response = itemMasterService.performMassUpdateForItemMasterData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = itemMasterService.performMassUpdateForItemMasterData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new SaveItemMasterMassUpdateResponseDTO();
@@ -103,9 +135,15 @@ public class ItemMasterCodeMaintController {
     @RequestMapping(value = "itemMaster/getOpportunityCountList", method = RequestMethod.PUT)
     public @ResponseBody GetPnToOpeationRelListResponseDTO getOpportunityCountList(@RequestBody GetPnToOpeationRelListRequestDTO req) {
         GetPnToOpeationRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            if (req != null && req.validate()) {
-                response = itemMasterService.getPnToOperationByPnList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = itemMasterService.getPnToOperationByPnList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new GetPnToOpeationRelListResponseDTO();
@@ -118,9 +156,15 @@ public class ItemMasterCodeMaintController {
     @RequestMapping(value = "itemMaster/getAlernatePartList", method = RequestMethod.PUT)
     public @ResponseBody GetAlternatePartListResponseDTO getAlernatePartList(@RequestBody GetAlternatePartListRequestDTO req) {
         GetAlternatePartListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            if (req != null && req.validate()) {
-                response = itemMasterService.getAlternatePartListByPn(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = itemMasterService.getAlternatePartListByPn(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new GetAlternatePartListResponseDTO();
@@ -133,8 +177,14 @@ public class ItemMasterCodeMaintController {
     @RequestMapping(value = "itemMaster/createOrUpdateOpportunityCount", method = RequestMethod.PUT)
     public BaseDTO createOrUpdateOpportunityCountForItemMaster(@RequestBody CreateOrUpdateOpportunityCountRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            response = itemMasterService.createOrUpdateOpportunityCount(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = itemMasterService.createOrUpdateOpportunityCount(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -148,8 +198,14 @@ public class ItemMasterCodeMaintController {
     @RequestMapping(value = "itemMaster/deleteOpportunityCount", method = RequestMethod.PUT)
     public BaseDTO deleteOpportunityCountForItemMaster(@RequestBody CreateOrUpdateOpportunityCountRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            response = itemMasterService.deleteOpportunityCount(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = itemMasterService.deleteOpportunityCount(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

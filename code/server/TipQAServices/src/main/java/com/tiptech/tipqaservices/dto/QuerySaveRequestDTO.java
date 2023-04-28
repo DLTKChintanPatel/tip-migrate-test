@@ -22,7 +22,8 @@ public class QuerySaveRequestDTO {
     private List<Long> securityGroups;
     private String supervisedLoginId;
     private List<String> loginIds;
-    
+
+    private String additionalProperties;
     public QuerySaveRequestDTO() {
     }
     
@@ -115,5 +116,13 @@ public class QuerySaveRequestDTO {
 
     public void setLoginIds(List<String> loginIds) {
         this.loginIds = loginIds;
+    }
+
+    public String getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    public void setAdditionalProperties(String additionalProperties) {
+        this.additionalProperties = additionalProperties;
     }
 }

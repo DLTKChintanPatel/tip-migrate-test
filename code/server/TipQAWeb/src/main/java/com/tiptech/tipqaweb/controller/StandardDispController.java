@@ -13,19 +13,35 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "StandardDispController")
 public class StandardDispController {
     final static Logger logger = LogManager.getLogger(StandardDispController.class);    
 
     @Autowired
     StandardDispService standardDispService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/getStandardDisp", method = RequestMethod.PUT)
     public StandardDispResponseDTO getStandardDisp(@RequestBody StandardDispRequestDTO request) {
         StandardDispResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHtsProduct503", "CHtsComplaint503", "NCtsCreatePreNew349","NCtsCreatePreSupRvw349","NCtsCreatePrePredis349", "NCtsCauseCorrect349",
+        "NCtsDisposition349", "NCtsDisposition349"};
         try {
-            if (request != null && request.validate()) {
-                response = standardDispService.getStandardDisp(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = standardDispService.getStandardDisp(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
