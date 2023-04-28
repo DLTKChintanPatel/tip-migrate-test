@@ -108,6 +108,21 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
             },
             {
                 "alignment":          'center',
+                "dataField":          'appliesToDashboard',
+                "caption":            lang.APPLIES_TO_DASHBOARD,
+                "allowEditing":       true,
+                "dataType":           'boolean',
+                "calculateCellValue": function(data) {
+                    let cellvalue = (data.appliesToDashboard == 'T' || data.appliesToDashboard == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function(rowData, value, currentRowData) {
+                    var newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
+                }
+            },
+            {
+                "alignment":          'center',
                 "dataField":          'whoModified',
                 "caption":            lang.REVISED_BY,
                 "allowEditing":       false,
