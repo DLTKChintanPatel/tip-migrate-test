@@ -31,6 +31,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.tiptech.tipqaweb.controller.TCMInventoryMasterController.logger;
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 /**
@@ -53,15 +59,24 @@ public class SupplierManagementController {
 
     @Autowired
     AttachmentsService attachmentService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @LoggableList
     @RequestMapping(value = "/SupplierManagement/getPurchasingDetailList", method = RequestMethod.PUT)
     public @ResponseBody
     List<PurchasingDetailListResponseDTO> getPurchasingDetailList(@RequestBody PurchasingDetailListRequestDTO req) {
         List<PurchasingDetailListResponseDTO> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.getPurchasingDetailList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.getPurchasingDetailList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -80,9 +95,15 @@ public class SupplierManagementController {
     public @ResponseBody
     PurchasingDetailResponseDTO getPurchasingDetail(@RequestBody PurchasingDetailRequestDTO req) {
         PurchasingDetailResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2","RIfrmRiRecord70", "RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.getPurchasingDetail(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.getPurchasingDetail(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -96,9 +117,15 @@ public class SupplierManagementController {
     public @ResponseBody
     BaseDTO deletePO (@RequestBody PurchasingDetailRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                response = purchasingDetailService.deletePO(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = purchasingDetailService.deletePO(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new PurchasingDetailResponseDTO();
@@ -112,9 +139,15 @@ public class SupplierManagementController {
     public @ResponseBody
     BaseDTO reactivatePO (@RequestBody PurchasingDetailRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                response = purchasingDetailService.reactivatePO(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = purchasingDetailService.reactivatePO(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new PurchasingDetailResponseDTO();
@@ -128,9 +161,15 @@ public class SupplierManagementController {
     public @ResponseBody
     List<PurchasingDetailClauseListResponseDTO> getPurchasingDetailClause(@RequestBody PurchasingDetailClauseListRequestDTO req) {
         List<PurchasingDetailClauseListResponseDTO> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmCommodity953", "MDfrmPartGroup953", "RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.getPurchasingDetailClauseCodeList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.getPurchasingDetailClauseCodeList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -145,9 +184,15 @@ public class SupplierManagementController {
     public @ResponseBody
     PurchasingDetailClauseCreateResponseDTO createPurchasingDetailClause(@RequestBody PurchasingDetailClauseCreateRequestDTO req) {
         PurchasingDetailClauseCreateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.createPurchasingDetailClause(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.createPurchasingDetailClause(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -161,9 +206,15 @@ public class SupplierManagementController {
     public @ResponseBody
     PurchasingDetailClauseDeleteResponseDTO deletePurchasingDetailClause(@RequestBody PurchasingDetailClauseDeleteRequestDTO req) {
         PurchasingDetailClauseDeleteResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.deletePurchasingDetailClause(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.deletePurchasingDetailClause(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -177,9 +228,15 @@ public class SupplierManagementController {
     public @ResponseBody
     PurchasingDetailAuditTrailResponseDTO getPoAuditTrail(@RequestBody PurchasingDetailRequestDTO req) {
         PurchasingDetailAuditTrailResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.getPoAuditTrail(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.getPoAuditTrail(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -193,6 +250,7 @@ public class SupplierManagementController {
     public @ResponseBody
     FullPurchasingDetailAuditTrailResponseDTO getFullPoAuditTrail(@RequestBody PurchasingDetailRequestDTO req) {
         FullPurchasingDetailAuditTrailResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 return purchasingDetailService.getFullPoAuditTrail(req);
@@ -209,9 +267,15 @@ public class SupplierManagementController {
     public @ResponseBody
     BidCalculatorResponseDTO getSupplierData(@RequestBody BidCalculatorRequestDTO req) {
         BidCalculatorResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSRBidCalc3"};
         try {
-            if (req != null && req.validate()) {
-                return bidCalculatorService.getSupplierData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return bidCalculatorService.getSupplierData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -225,9 +289,15 @@ public class SupplierManagementController {
     public @ResponseBody
     GItemMasterPartInfoResponseDTO getPartInfo(@RequestBody GItemMasterPartInfoRequestDTO req) {
         GItemMasterPartInfoResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSRBidCalc3"};
         try {
-            if (req != null && req.validate()) {
-                return itemMasterService.getPartInfo(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return itemMasterService.getPartInfo(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -241,9 +311,15 @@ public class SupplierManagementController {
     public @ResponseBody
     PurchasingDetailUpdateResponseDTO purchasingDetailUpdate(@RequestBody PurchasingDetailUpdateRequestDTO req) {
         PurchasingDetailUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.processPurchasingDetailUpdate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.processPurchasingDetailUpdate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -257,9 +333,15 @@ public class SupplierManagementController {
     public @ResponseBody
     PurchasingDetailMassUpdateResponseDTO purchasingDetailMassUpdate(@RequestBody PurchasingDetailMassUpdateRequestDTO req) {
         PurchasingDetailMassUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.processPurchasingDetailMassUpdate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.processPurchasingDetailMassUpdate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -273,9 +355,15 @@ public class SupplierManagementController {
     public @ResponseBody
     List<GRouteCodeResponseDTO> getRouteCodeList(@RequestBody BaseRequestDTO req) {
         List<GRouteCodeResponseDTO> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.getRouteCodeList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.getRouteCodeList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -290,6 +378,7 @@ public class SupplierManagementController {
     public @ResponseBody
     List<GRouteCodeResponseDTO> getRatingHistoryList(@RequestBody BaseRequestDTO req) {
         List<GRouteCodeResponseDTO> response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 return purchasingDetailService.getRouteCodeList(req);
@@ -308,9 +397,15 @@ public class SupplierManagementController {
     public @ResponseBody
     InspectionPlanResponseDTO getPoInspectionPlans(@RequestBody InspectionPlanRequestDTO req) {
         InspectionPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.getInspectionPlans(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.getInspectionPlans(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -322,6 +417,7 @@ public class SupplierManagementController {
 
     @RequestMapping(value = "/sqm/downloadUserGuide", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadSqmReport() {
+        //this end-point is being called from app.component
         try {
 
             ReportResponseDTO attachment = attachmentService.getSqmUserGuide();
@@ -350,6 +446,7 @@ public class SupplierManagementController {
     
     @RequestMapping(value = "/sfe/downloadUserGuide", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadSfeReport() {
+        //this end-point is being called from app.component
         try {
 
             ReportResponseDTO attachment = attachmentService.getSfeUserGuide();
@@ -380,9 +477,15 @@ public class SupplierManagementController {
     public @ResponseBody
     PurchasingDetailResponseDTO getPurchasingDetailForByReceiver(@RequestBody PurchasingDetailRequestDTO req) {
         PurchasingDetailResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.getPurchasingDetailForByReceiver(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.getPurchasingDetailForByReceiver(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -396,9 +499,15 @@ public class SupplierManagementController {
     public @ResponseBody
     PurchasingDetailMassUpdateResponseDTO reprocessPoLineItemRecords(@RequestBody PurchasingDetailMassUpdateRequestDTO req) {
         PurchasingDetailMassUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                return purchasingDetailService.reprocessPoLineItemRecords(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return purchasingDetailService.reprocessPoLineItemRecords(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

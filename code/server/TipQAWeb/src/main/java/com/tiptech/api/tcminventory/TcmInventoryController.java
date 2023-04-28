@@ -27,6 +27,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import  com.tiptech.tipqaservices.service.UserService;
 
 /**
  *
@@ -46,6 +51,10 @@ public class TcmInventoryController {
 
     @Autowired
     private TemperatureControlledMaterialService temperatureControlledMaterialService;
+
+    @Autowired
+    private UserService userservice;
+
 
     @RequestMapping(value = "/api/tcm/createInventoryRecord", method = RequestMethod.PUT)
     public @ResponseBody TCMInventorySaveOrUpdateResponseDTO createInventoryRecord(@RequestBody TCMInventorySaveOrUpdateRequestDTO req) throws Throwable {
@@ -68,10 +77,16 @@ public class TcmInventoryController {
     @RequestMapping(value = "/api/tcm/saveTcmTransactionInRecord", method = RequestMethod.PUT)
     public TcmTransactionSnListResponseDTO saveTcmTransactionInRecord(@RequestBody SaveTcmTransactionInRecordRequestDTO req) {
         TcmTransactionSnListResponseDTO response = null;
+        Map menuAccessMap = userservice.getMenuAccessMapForApi(req.getLoginId(), req.getBusinessUnit());
+        String[] menuAccessMapValues = {"TCMfrmTransactionIn998"};
         try {
-            if(req != null && req.validate()) {
-                req.setFromAPI(true);
-                response = temperatureControlledMaterialService.saveTcmTransactionInRecord(req, true);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    req.setFromAPI(true);
+                    response = temperatureControlledMaterialService.saveTcmTransactionInRecord(req, true);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new TcmTransactionSnListResponseDTO();
@@ -86,9 +101,15 @@ public class TcmInventoryController {
     @RequestMapping(value = "/api/tcm/saveTcmTransactionOutRecord", method = RequestMethod.PUT)
     public TcmTransactionSnListResponseDTO saveTcmTransactionOutRecord(@RequestBody GetInventoryRecordForTransactionOutResponseDTO req) {
         TcmTransactionSnListResponseDTO response = null;
+        Map menuAccessMap = userservice.getMenuAccessMapForApi(req.getLoginId(), req.getBusinessUnit());
+        String[] menuAccessMapValues = {"TCMfrmTransactionOut998"};
         try {
-            if(req != null && req.validate()) {
-                response = temperatureControlledMaterialService.saveTcmTransactionOutRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = temperatureControlledMaterialService.saveTcmTransactionOutRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new TcmTransactionSnListResponseDTO();

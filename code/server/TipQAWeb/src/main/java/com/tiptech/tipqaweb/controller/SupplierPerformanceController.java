@@ -53,6 +53,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author mob
@@ -80,6 +86,9 @@ public class SupplierPerformanceController {
     @Autowired
     SupplierRatingAgentService supplierRatingAgentService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     /**
      * SupplierRIDelivery, SupplierRIQuality, SupplierPODelivery, SpCaRate,
      * SpNcRate, SpQualitative SpBlendRate, SpBlendMonthMatrix
@@ -93,12 +102,18 @@ public class SupplierPerformanceController {
     public @ResponseBody
     SupplierPerformanceResponseDTO calculateSupplierRating(@RequestBody SupplierPerformanceRequestDTO req) {
         SupplierPerformanceResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmCalcRating3"};
         try {
-            if (req != null && req.validate()) {
-                AgentInfoDTO agentInfo = null;
-                response = supplierPerformanceService.calculateSupplierRating(req, false, agentInfo);
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                response.setMessage("Supplier Performance Results");
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    AgentInfoDTO agentInfo = null;
+                    response = supplierPerformanceService.calculateSupplierRating(req, false, agentInfo);
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    response.setMessage("Supplier Performance Results");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -112,6 +127,7 @@ public class SupplierPerformanceController {
     public @ResponseBody
     SupplierPerformanceResponseDTO calculateSupplierRatingExecutor(@RequestBody SupplierPerformanceRequestDTO req) {
         SupplierPerformanceResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 supplierRatingAgentService.startCron(req);
@@ -131,6 +147,7 @@ public class SupplierPerformanceController {
     public @ResponseBody
     SupplierPerformanceResponseDTO calculateSupplierRatingScheduled(@RequestBody SupplierPerformanceRequestDTO req) {
         SupplierPerformanceResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 supplierRatingAgentService.startScheduled(req);
@@ -150,6 +167,7 @@ public class SupplierPerformanceController {
     public @ResponseBody
     SupplierPerformanceResponseDTO calculateSupplierRatingCron(@RequestBody SupplierPerformanceRequestDTO req) {
         SupplierPerformanceResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = supplierPerformanceCronService.calculateSupplierRating(req);
@@ -167,6 +185,7 @@ public class SupplierPerformanceController {
     public @ResponseBody
     SupplierNameResponseDTO validateSupplier(@RequestBody SupplierNameRequestDTO req) {
         SupplierNameResponseDTO response = null;
+        //this end-point is being called from the majority of modules throughout the application
         try {
             if (req != null && req.validate()) {
                 response = supplierPerformanceService.validateSupplier(req);
@@ -183,6 +202,7 @@ public class SupplierPerformanceController {
     public @ResponseBody
     BaseDTO validatePartNumber(@RequestBody ValidatePNReqestDTO req) {
         BaseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = supplierPerformanceService.validatePartNumber(req);
@@ -199,6 +219,7 @@ public class SupplierPerformanceController {
     public @ResponseBody
     BaseDTO validateCommodity(@RequestBody ValidateCommodityRequestDTO req) {
         BaseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = supplierPerformanceService.validateCommodity(req);
@@ -216,9 +237,15 @@ public class SupplierPerformanceController {
     public @ResponseBody
     SupplierRatingDTO getCurrentRating(@RequestBody BaseSupplierRequestDTO req) {
         SupplierRatingDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSupplier3"};
         try {
-            if (req != null && req.validate()) {
-                response = supplierRatingService.getCurrentRating(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = supplierRatingService.getCurrentRating(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -233,9 +260,15 @@ public class SupplierPerformanceController {
     public @ResponseBody
     SupplierRatingListDTO getRatingHistory(@RequestBody SupplierRatingHistoryRequestDTO req) {
         SupplierRatingListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSupplier3"};
         try {
-            if (req != null && req.validate()) {
-                response = supplierRatingService.getRatingHistory(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = supplierRatingService.getRatingHistory(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -250,9 +283,15 @@ public class SupplierPerformanceController {
     public @ResponseBody
     SupplierMonthlyResultResponseDTO viewResult(@RequestBody SupplierMonthlyResultRequestDTO request) {
         SupplierMonthlyResultResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmViewMonthly3"};
         try {
-            if (request != null && request.validate()) {
-                response = supplierMonthlyResultService.getMonthlyResults(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = supplierMonthlyResultService.getMonthlyResults(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -268,9 +307,15 @@ public class SupplierPerformanceController {
     public @ResponseBody
     SupplierMonthlyResultResponseDTO viewResultByCalcType(@RequestBody SupplierMonthlyResultRequestDTO request) {
         SupplierMonthlyResultResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmViewMonthly3"};
         try {
-            if (request != null && request.validate()) {
-                response = supplierMonthlyResultService.getMonthlyResultsByCalcType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = supplierMonthlyResultService.getMonthlyResultsByCalcType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -283,20 +328,25 @@ public class SupplierPerformanceController {
     @RequestMapping(value = "/SupplierPerformance/getLetterDistribution", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadReport(@ModelAttribute SupplierLetterDistributionRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSRMonthlyLetter35"};
         try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    ReportResponseDTO attachment = supplierPerformanceReportService.getLetterDistribution(req, false);
 
-            if (req != null && req.validate()) {
-                ReportResponseDTO attachment = supplierPerformanceReportService.getLetterDistribution(req, false);
+                    byte[] contents = attachment.getAttachment();
 
-                byte[] contents = attachment.getAttachment();
-
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -313,9 +363,15 @@ public class SupplierPerformanceController {
     public @ResponseBody
     BaseDTO sendReport(@RequestBody SupplierLetterDistributionRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSRMonthlyLetter35"};
         try {
-            if (req != null && req.validate()) {
-                response = supplierPerformanceReportService.prepareLetterToSend(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = supplierPerformanceReportService.prepareLetterToSend(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -329,9 +385,15 @@ public class SupplierPerformanceController {
     public @ResponseBody
     SaveOrUpdateSrLetterDistributionResponseDTO saveOrUpdateLetterDistribution(@RequestBody SaveOrUpdateSrLetterDistributionRequestDTO req) {
         SaveOrUpdateSrLetterDistributionResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSRMonthlyLetter35"};
         try {
-            if (req != null && req.validate()) {
-                response = supplierPerformanceReportService.saveOrUpdateSrLetterDistribution(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = supplierPerformanceReportService.saveOrUpdateSrLetterDistribution(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -344,8 +406,14 @@ public class SupplierPerformanceController {
     @RequestMapping(value = "/SupplierPerformance/getSrLetterDistributionList", method = RequestMethod.PUT)
     public SrLetterDistributionListResponseDTO getSrLetterDistributionList(@RequestBody SrLetterDistributionListRequestDTO request) {
         SrLetterDistributionListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSRMonthlyLetter35"};
         try {
-            response = supplierPerformanceReportService.getSrLetterDistributionList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = supplierPerformanceReportService.getSrLetterDistributionList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SrLetterDistributionListResponseDTO();
@@ -361,8 +429,14 @@ public class SupplierPerformanceController {
     public @ResponseBody
     SupplierAddressResponseDTO getSupplierAddressForReport(@RequestBody SupplierLetterDistributionRequestDTO req) {
         SupplierAddressResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSRMonthlyLetter35"};
         try {
-            response = supplierPerformanceReportService.getSupplierAddressForReport(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = supplierPerformanceReportService.getSupplierAddressForReport(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SupplierAddressResponseDTO();

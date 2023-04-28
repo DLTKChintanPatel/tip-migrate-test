@@ -1293,4 +1293,19 @@ public class UserService {
         response.setMenuAccessMap(menuAccessMap);
         return response;
     }
+
+    public Map getMenuAccessMapForApi(String loginId, String businessUnit){
+        Map menuAccessMap = new HashMap();
+        if(!StringHelper.isNullorEmpty(loginId) && !StringHelper.isNullorEmpty(businessUnit)) {
+            List<AcSecurityGroupDTO> securityGroups = securityDAO.getSecurityGroups(loginId, businessUnit);
+
+            List<String> securityGroupList = new ArrayList();
+            for (AcSecurityGroupDTO acSecurityGroup : securityGroups) {
+                securityGroupList.add(acSecurityGroup.getSecurityGroup());
+            }
+            MenuAccessDataDTO menuData = securityDAO.getMenuAccess(securityGroupList, businessUnit, null, null);
+            menuAccessMap = getConsolidatedBestMenuItemAccessMap(menuData);
+        }
+        return menuAccessMap;
+    }
 }

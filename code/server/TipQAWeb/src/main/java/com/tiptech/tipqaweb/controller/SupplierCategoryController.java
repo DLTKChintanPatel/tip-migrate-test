@@ -23,6 +23,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "SupplierCategoryController")
 public class SupplierCategoryController {
 
@@ -31,12 +37,22 @@ public class SupplierCategoryController {
     @Autowired
     SupplierCategoryService supplierCategoryService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/configuration/suppliercategory/list", method = RequestMethod.PUT)
     public SrCategoryListResponseDTO getSupplierCategoryList(@RequestBody SrCategoryListRequestDTO request) {
         SrCategoryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACtsAcBumInterface487", "CHfrmChProcess502", "NCfrmNcProcess65", "SRfrmSrSetup468", "SRfrmSRMonthlyLetter35", "SRfrmViewMonthly3", "SRfrmSupplier3",
+        "CMfrmCmProcess1130"};
         try {
-            if (request != null && request.validate()) {
-                response = supplierCategoryService.getSupplierCategories(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = supplierCategoryService.getSupplierCategories(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -50,9 +66,15 @@ public class SupplierCategoryController {
     @RequestMapping(value = "/configuration/suppliercategory/get", method = RequestMethod.PUT)
     public SrCategoryResponseDTO getSupplierCategoryList(@RequestBody SrCategoryRequestDTO request) {
         SrCategoryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSrSetup468"};
         try {
-            if (request != null && request.validate()) {
-                response = supplierCategoryService.getSupplierCategory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = supplierCategoryService.getSupplierCategory(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -66,9 +88,15 @@ public class SupplierCategoryController {
     @RequestMapping(value = "/configuration/suppliercategory/byName", method = RequestMethod.PUT)
     public SrCategoryResponseDTO getSupplierCategory(@RequestBody SrCategoryRequestDTO request) {
         SrCategoryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSupplier3"};
         try {
-            if (request != null && request.validate()) {
-                response = supplierCategoryService.getCategoryByName(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = supplierCategoryService.getCategoryByName(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -82,9 +110,15 @@ public class SupplierCategoryController {
     @RequestMapping(value = "/configuration/suppliercategory/getduplicatecategory", method = RequestMethod.PUT)
     public DuplicateSrCategoryResponseDTO checkForDuplicateSrCategory(@RequestBody SrCategoryRequestDTO request) {
         DuplicateSrCategoryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSrSetup468"};
         try {
-            if (request != null && request.validate()) {
-                response = supplierCategoryService.isCategoryAlreadyExist(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = supplierCategoryService.isCategoryAlreadyExist(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -102,9 +136,15 @@ public class SupplierCategoryController {
     @RequestMapping(value = "/configuration/suppliercategory/update", method = RequestMethod.PUT)
     public SrCategoryUpdateResponseDTO updateSupplierCategory(@RequestBody SrCategoryUpdateRequestDTO request) {
         SrCategoryUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSrSetup468"};
         try {
-            if (request != null && request.validate()) {
-                response = supplierCategoryService.createOrUpdateSrCategory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = supplierCategoryService.createOrUpdateSrCategory(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -118,9 +158,15 @@ public class SupplierCategoryController {
     @RequestMapping(value = "/configuration/suppliercategory/delete", method = RequestMethod.PUT)
     public SrCategoryUpdateResponseDTO deleteSupplierCategory(@RequestBody SrCategoryUpdateRequestDTO request) {
         SrCategoryUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSrSetup468"};
         try {
-            if (request != null && request.validate()) {
-                response = supplierCategoryService.deleteSrCategory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = supplierCategoryService.deleteSrCategory(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

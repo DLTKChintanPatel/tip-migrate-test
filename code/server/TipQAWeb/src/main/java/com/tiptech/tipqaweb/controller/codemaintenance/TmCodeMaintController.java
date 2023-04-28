@@ -50,6 +50,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 /**
  *
  * @author rs
@@ -61,13 +66,22 @@ public class TmCodeMaintController {
      
     @Autowired
     private TmCodeMaintService tmCodeMaintService;
+
+    @Autowired
+    private HttpSession httpSession;
      
     @RequestMapping(value = "/cm/getJobTypeList", method = RequestMethod.PUT)
     public JobTypeListResponseDTO getJobTypeList(@RequestBody JobTypeListRequestDTO request) {
         JobTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMJobCode575"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.getJobTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.getJobTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -81,9 +95,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/updateSaveJobType", method = RequestMethod.PUT)
     public JobTypeUpdateResponseDTO updateSaveJobType(@RequestBody JobTypeUpdateRequestDTO request) {
         JobTypeUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqVoid1079", "TMfrmTMJobCode575"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.updateSaveJobType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.updateSaveJobType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -97,6 +117,7 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/getPersonnelClassList", method = RequestMethod.PUT)
     public PersonnelClassListResponseDTO getPersonnelClassList(@RequestBody PersonnelClassListRequestDTO request) {
         PersonnelClassListResponseDTO response = null;
+        //this end-point is being called from tip-personnel-class-find-form
         try {
             if (request != null && request.validate()) {
                 response = tmCodeMaintService.getPersonnelClassList(request);
@@ -113,9 +134,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/updateSavePersonnelClass", method = RequestMethod.PUT)
     public PersonnelClassUpdateResponseDTO updateSavePersonnelClass(@RequestBody PersonnelClassUpdateRequestDTO request) {
         PersonnelClassUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMPersonnelClass575"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.updateSavePersonnelClass(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.updateSavePersonnelClass(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -129,6 +156,7 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/getPersonnelTypeList", method = RequestMethod.PUT)
     public PersonnelTypeListResponseDTO getPersonnelTypeList(@RequestBody PersonnelTypeListRequestDTO request) {
         PersonnelTypeListResponseDTO response = null;
+        //this end-point is being called from tip-personnel-type-find-form
         try {
             if (request != null && request.validate()) {
                 response = tmCodeMaintService.getPersonnelTypeList(request);
@@ -145,9 +173,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/updateSavePersonnelType", method = RequestMethod.PUT)
     public PersonnelTypeUpdateResponseDTO updateSavePersonnelType(@RequestBody PersonnelTypeUpdateRequestDTO request) {
         PersonnelTypeUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMPersonnelType575"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.updateSavePersonnelType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.updateSavePersonnelType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -161,9 +195,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/getSkillClassificationList", method = RequestMethod.PUT)
     public SkillClassificationListResponseDTO getSkillClassificationList(@RequestBody SkillClassificationListRequestDTO request) {
         SkillClassificationListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmGInspSkillClass575", "TMfrmGInspSkillLevel571"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.getSkillClassificationList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.getSkillClassificationList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -177,9 +217,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/updateSaveSkillClassification", method = RequestMethod.PUT)
     public SkillClassificationUpdateResponseDTO updateSaveSkillClassification(@RequestBody SkillClassificationUpdateRequestDTO request) {
         SkillClassificationUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmGInspSkillClass575"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.updateSaveSkillClassification(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.updateSaveSkillClassification(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -193,9 +239,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/getSurveyFollowUpList", method = RequestMethod.PUT)
     public SurveyFollowUpListResponseDTO getSurveyFollowUpList(@RequestBody SurveyFollowUpListRequestDTO request) {
         SurveyFollowUpListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMSurveyFrequency575","TMfrmTMCourseTemplate598", "TMfrmTMClassSchedule571"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.getSurveyFollowUpList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.getSurveyFollowUpList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -209,9 +261,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/updateSaveSurveyFollowUp", method = RequestMethod.PUT)
     public SurveyFollowUpUpdateResponseDTO updateSaveSurveyFollowUp(@RequestBody SurveyFollowUpUpdateRequestDTO request) {
         SurveyFollowUpUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMSurveyFrequency575"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.updateSaveSurveyFollowUp(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.updateSaveSurveyFollowUp(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -225,9 +283,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/getTrainingMethodList", method = RequestMethod.PUT)
     public TrainingMethodListResponseDTO getTrainingMethodList(@RequestBody TrainingMethodListRequestDTO request) {
         TrainingMethodListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMTrainingMethod575", "TMfrmTMCourseTemplate598", "TMfrmTMClassSchedule571"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.getTrainingMethodList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.getTrainingMethodList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -241,9 +305,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/updateSaveTrainingMethod", method = RequestMethod.PUT)
     public TrainingMethodUpdateResponseDTO updateSaveTrainingMethod(@RequestBody TrainingMethodUpdateRequestDTO request) {
         TrainingMethodUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMTrainingMethod575"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.updateSaveTrainingMethod(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.updateSaveTrainingMethod(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -257,9 +327,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/getRoomSetupList", method = RequestMethod.PUT)
     public RoomSetupListResponseDTO getRoomSetupList(@RequestBody RoomSetupListRequestDTO request) {
         RoomSetupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMRoomSetup575","TMfrmTMCourseTemplate598","TMfrmGEmpToInspSkills571"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.getRoomSetupList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.getRoomSetupList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -273,9 +349,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/updateSaveRoomSetup", method = RequestMethod.PUT)
     public RoomSetupUpdateResponseDTO updateSaveRoomSetup(@RequestBody RoomSetupUpdateRequestDTO request) {
         RoomSetupUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMRoomSetup575"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.updateSaveRoomSetup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.updateSaveRoomSetup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -289,9 +371,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/getTrainingTypeList", method = RequestMethod.PUT)
     public TrainingTypeListResponseDTO getTrainingTypeList(@RequestBody TrainingTypeListRequestDTO request) {
         TrainingTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMTrainingType575", "TMfrmGInspSkillLevel571"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.getTrainingTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.getTrainingTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -305,9 +393,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/updateSaveTrainingType", method = RequestMethod.PUT)
     public TrainingTypeUpdateResponseDTO updateSaveTrainingType(@RequestBody TrainingTypeUpdateRequestDTO request) {
         TrainingTypeUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMTrainingType575"};
         try {
-            if (request != null && request.validate()) {
-                response = tmCodeMaintService.updateSaveTrainingType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tmCodeMaintService.updateSaveTrainingType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -321,9 +415,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/tmParametersList", method = RequestMethod.PUT)
     public TmParametersListResponseDTO tmParametersList(@RequestBody TmParametersListRequestDTO request) {
         TmParametersListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMSetup577"};
         try {
-            if (request != null) {
-                response = tmCodeMaintService.tmParametersList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    response = tmCodeMaintService.tmParametersList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -337,9 +437,15 @@ public class TmCodeMaintController {
     @RequestMapping(value = "/cm/updateTmSetup", method = RequestMethod.PUT)
     public TmSetupUpdateRequestDTO updateTmSetupParams(@RequestBody TmSetupUpdateRequestDTO request) {
         TmSetupUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMSetup577"};
         try {
-            if (request != null) {
-                response = tmCodeMaintService.updateTmSetup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    response = tmCodeMaintService.updateTmSetup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
