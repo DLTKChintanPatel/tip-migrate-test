@@ -46,6 +46,11 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 /**
  *
  * @author Selva
@@ -58,13 +63,22 @@ public class RskTypeController {
     @Autowired
     private RskTypeService rskTypeService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "rsk/getRskTypeList", method = RequestMethod.PUT)
     public @ResponseBody
     RskTypeResponseDTO getRskTypeList(@RequestBody RskTypeRequestDTO rRequest) {
         RskTypeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            if (rRequest != null && rRequest.validate()) {
-                response = rskTypeService.getRskTypeList(rRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (rRequest != null && rRequest.validate()) {
+                    response = rskTypeService.getRskTypeList(rRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -78,9 +92,15 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/getRskTypesToCreate", method = RequestMethod.PUT)
     public RskTypeResponseDTO getRskTypesToCreate(@RequestBody BaseRequestDTO request) {
         RskTypeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            if (request != null && request.validate()) {
-                response = rskTypeService.getRskTypesToCreate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = rskTypeService.getRskTypesToCreate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -94,9 +114,15 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/getRskTypeHistList", method = RequestMethod.PUT)
     public RskTypeHistListResponseDTO getRskTypeHistList(@RequestBody RskTypeRequestDTO request) {
         RskTypeHistListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            if (request != null && request.validate()) {
-                response = rskTypeService.getRskTypeHistList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = rskTypeService.getRskTypeHistList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -110,8 +136,14 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/saveOrUpdateRskType", method = RequestMethod.PUT)
     public RskTypeSaveOrUpdateResponseDTO saveOrUpdateRskType(@RequestBody RskTypeSaveOrUpdateRequestDTO request) {
         RskTypeSaveOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            response = rskTypeService.saveOrUpdateRskType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = rskTypeService.saveOrUpdateRskType(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskTypeSaveOrUpdateResponseDTO();
@@ -124,9 +156,15 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/deleteRskType", method = RequestMethod.PUT)
     public BaseDTO deleteRskType(@RequestBody RskTypeDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            if (request != null && request.validate()) {
-                response = rskTypeService.deleteRskType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = rskTypeService.deleteRskType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -140,6 +178,7 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/getRskTypeRelCaTypeList", method = RequestMethod.PUT)
     public RskTypeToCaTypeRelListResponseDTO getRskTypeRelCaTypeList(@RequestBody RskProcessReportTypeRelListRequestDTO request){
         RskTypeToCaTypeRelListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             response = rskTypeService.getRskTypeRelCaTypeList(request);
         } catch (Exception e) {
@@ -154,8 +193,14 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/getRskTypeRelProcessReportList", method = RequestMethod.PUT)
     public RskProcessReportTypeRelListResponseDTO getRskTypeRelProcessReportList(@RequestBody RskProcessReportTypeRelListRequestDTO request){
            RskProcessReportTypeRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            response = rskTypeService.getRskTypeRelProcessReportList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = rskTypeService.getRskTypeRelProcessReportList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskProcessReportTypeRelListResponseDTO();
@@ -169,8 +214,14 @@ public class RskTypeController {
     public @ResponseBody
     RskCaTypeRelSaveUpdateResponseDTO updateSaveRskTypeRelCaTypeRecord(@RequestBody RskCaTypeRelSaveUpdateRequestDTO request){
         RskCaTypeRelSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            response = rskTypeService.updateSaveRskTypeRelCaTypeRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = rskTypeService.updateSaveRskTypeRelCaTypeRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskCaTypeRelSaveUpdateResponseDTO();
@@ -184,8 +235,14 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/updateSaveRskApprGroupRelRecord", method = RequestMethod.PUT)
     public RskTypeApprGroupRelUpdateSaveResponseDTO updateSaveRskApprGroupRelRecord(@RequestBody RskTypeApprGroupRelUpdateSaveRequestDTO request){
         RskTypeApprGroupRelUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            response = rskTypeService.updateSaveRskApprGroupRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = rskTypeService.updateSaveRskApprGroupRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskTypeApprGroupRelUpdateSaveResponseDTO();
@@ -198,9 +255,15 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/getRskTypesForReport", method = RequestMethod.PUT)
     public RskTypesForReportResponseDTO getRskTypesForReport(@RequestBody BaseRequestDTO request) {
         RskTypesForReportResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRiskTracking1116"};
         try {
-            if (request != null && request.validate()) {
-                response = rskTypeService.getRskTypesForReport(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = rskTypeService.getRskTypesForReport(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -214,9 +277,15 @@ public class RskTypeController {
     @RequestMapping(value = "/rsk/deleteRskTypeRelProcessReportType", method = RequestMethod.PUT)
     public BaseDTO deleteRskTypeRelProcessReportType(@RequestBody RskTypeRelProcessReportTypeDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            if (request != null && request.validate()) {
-                response = rskTypeService.deleteRskTypeRelProcessReportType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = rskTypeService.deleteRskTypeRelProcessReportType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChTypeToCaTypeSaveUpdateResponseDTO();
@@ -229,9 +298,15 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/getRskTypePotAreaOfImpactList", method = RequestMethod.PUT)
     public RskTypePotAreaOfImpactResponseDTO getRskTypePotAreaOfImpactList(@RequestBody RskTypeRequestDTO request) {
         RskTypePotAreaOfImpactResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            if (request != null && request.validate()) {
-                response = rskTypeService.getRskTypePotAreaOfImpactList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = rskTypeService.getRskTypePotAreaOfImpactList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -245,8 +320,14 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/deleteRskTypeApprGroupRelRecord", method = RequestMethod.PUT)
     public BaseDTO deleteRskTypeApprGroupRelRecord(@RequestBody RskTypeApprGroupRelUpdateSaveRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            response = rskTypeService.deleteRskTypeApprGroupRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = rskTypeService.deleteRskTypeApprGroupRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -259,8 +340,14 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/updateSaveRskTypePotAreaOfImpactRecord", method = RequestMethod.PUT)
     public RskTypePotAreaOfImpactUpdateSaveResponseDTO updateSaveRskTypePotAreaOfImpactRecord(@RequestBody RskTypePotAreaOfImpactUpdateSaveRequestDTO request) {
         RskTypePotAreaOfImpactUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            response = rskTypeService.updateSaveRskTypePotAreaOfImpactRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = rskTypeService.updateSaveRskTypePotAreaOfImpactRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskTypePotAreaOfImpactUpdateSaveResponseDTO();
@@ -273,8 +360,14 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/deleteRskTypePotAreaOfImpactRecord", method = RequestMethod.PUT)
     public BaseDTO deleteRskTypePotAreaOfImpactRecord(@RequestBody RskTypePotAreaOfImpactUpdateSaveRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            response = rskTypeService.deleteRskTypePotAreaOfImpactRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = rskTypeService.deleteRskTypePotAreaOfImpactRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -287,9 +380,15 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/getRskTypeApprGroupRelList", method = RequestMethod.PUT)
     public RskTypeApprGroupRelListResponseDTO getRskTypeApprGroupRelList(@RequestBody RskTypeRequestDTO request) {
         RskTypeApprGroupRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            if (request != null && request.validate()) {
-                response = rskTypeService.getRskTypeApprGroupRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = rskTypeService.getRskTypeApprGroupRelList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -304,8 +403,14 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/getRskTypeCaTypeRelList", method = RequestMethod.PUT)
     public RskCaTypeRelListResponseDTO getRskTypeCaTypeRelList(@RequestBody RskCaTypeRelListRequestDTO request){
         RskCaTypeRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            response = rskTypeService.getRskTypeCaTypeRelList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = rskTypeService.getRskTypeCaTypeRelList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskCaTypeRelListResponseDTO();
@@ -319,8 +424,14 @@ public class RskTypeController {
     public @ResponseBody
     RskTypeRelProcessReportTypeSaveUpdateResponseDTO updateSaveRskTypeRelProcessReportRecord(@RequestBody RskTypeRelProcessReportTypeSaveUpdateRequestDTO request){
         RskTypeRelProcessReportTypeSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            response = rskTypeService.updateSaveRskTypeRelProcessReportRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = rskTypeService.updateSaveRskTypeRelProcessReportRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RskTypeRelProcessReportTypeSaveUpdateResponseDTO();
@@ -333,8 +444,14 @@ public class RskTypeController {
     @RequestMapping(value = "rsk/deleteRskTypeCaTypeRelRecord", method = RequestMethod.PUT)
     public BaseDTO deleteRskTypeCaTypeRelRecord(@RequestBody RskCaTypeRelSaveUpdateRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskType1124"};
         try {
-            response = rskTypeService.deleteRskTypeCaTypeRelRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = rskTypeService.deleteRskTypeCaTypeRelRecord(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -348,11 +465,16 @@ public class RskTypeController {
     public @ResponseBody
     RskTypeCaRelationResponseDTO getRskTypeCaRelation(@RequestBody RskTypeCaRelationRequestDTO aRequest) {
         RskTypeCaRelationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130", "CHfrmChProcess502", "FMEfrmFmeProcess1098", "NCfrmNcProcess65", "RSKfrmRskType1124"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = rskTypeService.getRskTypeCaRelation(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = rskTypeService.getRskTypeCaRelation(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
 
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

@@ -2570,7 +2570,8 @@ public class CorrectiveActionService extends BaseDAO {
         if(caTypeObj.getUseEmailForCa() == null || caTypeObj.getUseEmailForCa().isEmpty()) {           
             caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
         }
-        if("T".equals(caTypeObj.getUseEmailForCa())) {
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        if ("T".equals(caTypeObj.getUseEmailForCa()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
             notificationTemplateService.writeEmailRecordForCa(correctiveActionRecord, caTypeObj.getNotiTempltReassigned(), req.getReassignComntText(), false, "", req.getCcLoginId(), false, "", false, false, false);
         }
         

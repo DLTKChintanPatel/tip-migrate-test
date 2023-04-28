@@ -1989,12 +1989,14 @@ public class SourceInspectionService {
         RiRecord siRecord = riRecordDAO.getSiRecordByRisn(req.getRisn(), req.getBusinessUnit(), req.getSupplierNumber());
         siRecord.setWhoResp(req.getNewSiWhoResp());
         siRecord.setRevision(siRecord.getRevision() + 1);
-        
-        emailService.createEmailRecord(null, siRecord.getReceiverNum(), "RI", siRecord.getWhoResp(), siRecord.getInspStatus(),
-            siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
-            null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
-            null, null, false, false, "", "", "", null, null, null);
-        
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        if ("T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
+            emailService.createEmailRecord(null, siRecord.getReceiverNum(), "RI", siRecord.getWhoResp(), siRecord.getInspStatus(),
+                siRecord.getWhoModified(), siRecord.getBusinessUnit(), siRecord.getPartNumber(), null,
+                null, siRecord.getRisn(), 0, null, siRecord.getDueDate(),
+                null, null, false, false, "", "", "", null, null, null);
+        }
+
         riRecordDAO.UpdateSIRecord(siRecord);
         response.setSiRecords(siRecord);
         return response;

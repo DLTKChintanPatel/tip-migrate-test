@@ -59,6 +59,7 @@ public class SFEDashboardController {
     public @ResponseBody
     SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(@RequestBody SFEDashboardOperatorRequestDTO req) {
         SFEDashboardWorkAssignmentsResponseDTO response = null;
+        //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
             if (req != null) {
@@ -79,6 +80,7 @@ public class SFEDashboardController {
     public @ResponseBody
     SFEDashboardRecentActivityResponseDTO getOperatorRecentActivity(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
         SFEDashboardRecentActivityResponseDTO response = null;
+        //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
             if (req != null) {
@@ -99,6 +101,7 @@ public class SFEDashboardController {
     public @ResponseBody
     SFEDashboardNcActivityResponseDTO getOperatorNcActivity(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
         SFEDashboardNcActivityResponseDTO response = null;
+        //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
             if (req != null) {
@@ -120,6 +123,7 @@ public class SFEDashboardController {
     public @ResponseBody
     SFEDashboardSkillsResponseDTO getOperatorSkills(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
         SFEDashboardSkillsResponseDTO response = null;
+        //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
             if (req != null) {
@@ -142,6 +146,7 @@ public class SFEDashboardController {
     BaseDTO
      saveSfeOperator(@RequestBody SFEDashboardSaveOperatorRequestDTO req) {
         BaseDTO response = null;
+        //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
             if (req != null) {
