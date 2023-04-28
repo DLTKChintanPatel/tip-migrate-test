@@ -76,7 +76,15 @@ import com.tiptech.tipqaweb.security.EncryptionPassPhraseGenerator;
 
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.service.UserSettingsService;
+import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
+import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.tiptech.tipqadatamodel.util.JsonHelper;
+import com.fasterxml.jackson.databind.JsonNode;
 
 @RestController(value = "LoginController")
 public class LoginController {
@@ -106,6 +114,10 @@ public class LoginController {
 
     @Autowired
     private HttpSession httpSession;
+
+    @Autowired
+    private UserSettingsService userSettingsService;
+
 
     public LoginController() {
     }
@@ -402,6 +414,11 @@ public class LoginController {
             // TWJ-9437 - Set menuAccessMap in getUser call such that SAML user will have menuAccessMap in currentSession.
             HttpSession currentSession = request.getSession();
             if(currentSession != null){
+                UserSettingsRequestDTO userSettingsRequest = new UserSettingsRequestDTO();
+                userSettingsRequest.setLoginId(response.getLoginId());
+                UserSettingsResponseDTO userSettingsResponseDTO = userSettingsService.getUserPreferences(userSettingsRequest);
+                JsonNode jsonNode = JsonHelper.stringToJSON(userSettingsResponseDTO.getLData());
+                currentSession.setAttribute("showDashboard", jsonNode.get("ShowDashboard"));
                 currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
                 currentSession.setAttribute("userLogin", response.getLoginId());
             }
