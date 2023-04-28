@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, QueryList, ViewChildren } from '@angular/core';
 import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
 import { TmClassSchedulingDomain, TmTrainingClassRecord } from '../tmClassScheduling.domain';
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
@@ -66,9 +66,9 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.infoDrillDown.componentSetter(element);
     }
     @ViewChild("classPurposeContainer") classPurposeContainer: DxHtmlEditorComponent;
-    @ViewChild("instructorCommentsContainer") instructorCommentsContainer: DxHtmlEditorComponent;
     @ViewChild("classPurposeAttachment") classPurposeAttachment: TipAttachmentBarComponent;
-    @ViewChild("instructorCommentsAttachment") instructorCommentsAttachment: TipAttachmentBarComponent;
+    @ViewChildren("instructorCommentsContainer") instructorCommentsContainer: QueryList<DxHtmlEditorComponent>;
+    @ViewChildren("instructorCommentsAttachment") instructorCommentsAttachment: QueryList<TipAttachmentBarComponent>;
     
     constructor(public tmClassService: TmClassService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
         super('tmClass', tmClassSchedulingDomain, tmClassSchedulingService, tipSharedService);
@@ -85,6 +85,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadData();
+            this.loadAttachmentsAndMemoText();
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
@@ -94,6 +95,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalRecord);
             this.loadData();
+            this.loadAttachmentsAndMemoText();
         });
     }
 
@@ -102,17 +104,21 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     ngAfterViewInit(): void {
-        this.setEditorConfigForClassPurpose();
-        this.setEditorConfigForRemarks();
-        this.initializeAttachmentSetting();
         this.loadData();
+        this.setEditorConfigForClassPurpose();
+        this.instructorCommentsContainer.changes.subscribe(()=>{
+            this.setEditorConfigForRemarks();
+        });
+        this.instructorCommentsAttachment.changes.subscribe(()=>{
+            this.initializeAttachmentSetting();
+            this.loadAttachmentsAndMemoText();
+        });
     }
 
     loadData(): void {
         this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.disableCourseId = (this.record.courseId && this.record.courseId != null) ? true : false;
         this.convertDate(this.record);
-        this.loadAttachmentsAndMemoText();
     }
 
     isTmClassReadOnly(): boolean {
@@ -164,10 +170,10 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
         this.setupAttachBars(this.instructorCommentsAttachSettings);
 
-        this.domain.allAttachmentBars = [
-            this.classPurposeAttachment,
-            this.instructorCommentsAttachment
-        ];
+        this.domain.allAttachmentBars = [ this.classPurposeAttachment ];
+        if(this.instructorCommentsAttachment){
+            this.domain.allAttachmentBars.push(this.instructorCommentsAttachment.first);
+        }
     }
 
     getSkillLevelList(): void {
@@ -251,7 +257,9 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
                 }
             });
         };
-        setHtmlConfigToComponent(this.instructorCommentsContainer, editorConfig);
+        if(this.instructorCommentsContainer){
+            setHtmlConfigToComponent(this.instructorCommentsContainer.first, editorConfig);
+        }
     }
 
     loadClassPurpose(record: TmTrainingClassRecord): void {
