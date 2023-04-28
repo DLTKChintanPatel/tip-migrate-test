@@ -195,7 +195,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             }
         };
 
-        gridConfig.onCellClick = (e) => {
+        gridConfig.onCellPrepared = (e) => {
             if (this.jobRecordEdited == false) {
                 e.component.selectRowsByIndexes([e.rowIndex]);
                 if (e.data) {
@@ -247,7 +247,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     getTmBusinessUnitGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "allowEditing":    this.newRelation && !this.domain.isViewOnly(),
+                "allowEditing":    !this.domain.isViewOnly(),
                 "alignment":       'center',
                 "dataField":       'jobCode',
                 "dataType":        'string',
@@ -343,6 +343,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                             let index = dataGrid.getRowIndexByKey(keyData);
                             dataGrid.focus(dataGrid.getCellElement(index, 'jobCode'));
+                            dataGrid.editCell(index, 'jobCode');
                         })
                     } else {
                         this.savePersonnelToJobCodeRelation(params);
