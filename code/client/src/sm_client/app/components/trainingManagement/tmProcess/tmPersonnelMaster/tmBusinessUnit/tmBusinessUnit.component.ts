@@ -83,6 +83,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.saveJobDataDisable = true;
         this.jobRecordEdited = false;
         this.fromModule = "TM";
+        this.newRelation = false;
     }
 
     ngOnInit(): void {
@@ -211,7 +212,6 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             if (!this.jobRecordEdited) {
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 this.selectedRelationKey = key;
-                e.component.columnOption("jobCode", "allowEditing", false);
             } else {
                 e.component.selectRowsByIndexes([this.tmBusinessUnitListData.indexOf(this.selectedRelationKey)]);
             }
@@ -243,11 +243,11 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             this.saveJobDataDisable = false;
         }
     }
-
+ 
     getTmBusinessUnitGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "allowEditing":    !this.domain.isViewOnly(),
+                "allowEditing":    this.newRelation && !this.domain.isViewOnly(),
                 "alignment":       'center',
                 "dataField":       'jobCode',
                 "dataType":        'string',
