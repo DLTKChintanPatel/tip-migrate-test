@@ -14,19 +14,34 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "NotificationTemplateController")
 public class NotificationTemplateController {
     final static Logger logger = LogManager.getLogger(InterfaceController.class);
     
     @Autowired
     NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/notificationTemplate/getNotificationTemplates", method = RequestMethod.PUT)
     public @ResponseBody GetNotificationTemplateResponseDTO getNotificationTemplates(@RequestBody GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqType1080", "DMfrmDmType651", "CAfrmCaType416", "FMEfrmFmeType", "NCfrmNcType372", "RSKfrmRskType1124"};
         try {
-            if (request != null && request.validate()) {
-                response = notificationTemplateService.getNotificationTemplates(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = notificationTemplateService.getNotificationTemplates(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -38,6 +53,7 @@ public class NotificationTemplateController {
     @RequestMapping(value = "/notificationTemplate/saveNotificationTemplate", method = RequestMethod.PUT)
      public @ResponseBody SaveNotificationTemplateDTO saveNotificationTemplate(@RequestBody SaveNotificationTemplateDTO request) {
         SaveNotificationTemplateDTO response = new SaveNotificationTemplateDTO();
+        //This end-point is only being called from find-form components
         try {
             if (request != null && request.validate()) {
                 response = notificationTemplateService.saveNotificationTemplate(request);
@@ -52,6 +68,7 @@ public class NotificationTemplateController {
     @RequestMapping(value = "/notificationTemplate/deleteNotificationTemplate", method = RequestMethod.PUT)
      public @ResponseBody SaveNotificationTemplateDTO deleteNotificationTemplate(@RequestBody SaveNotificationTemplateDTO request) {
         SaveNotificationTemplateDTO response = new SaveNotificationTemplateDTO();
+        //This end-point is only being called from find-form components
         try {
             if (request != null && request.validate()) {
                 response = notificationTemplateService.deleteNotificationTemplate(request);

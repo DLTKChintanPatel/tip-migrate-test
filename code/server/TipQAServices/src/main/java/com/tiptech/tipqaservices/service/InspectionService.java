@@ -5572,6 +5572,11 @@ public class InspectionService {
                 Long instMtsnForHist = this.getMtsnForMemoHist("IP", ipCritRecord.getBusinessUnit(), ipCritRecord.getInstMtsn());
                 Long reviewMtsnForHist = this.getMtsnForMemoHist("IP", ipCritRecord.getBusinessUnit(), ipCritRecord.getReviewCommentsMtsn());
 
+                //add SPC criteria
+                if (ipCritRecord.getSpcCritSn() != null) {
+                    createSpcCriteriaViaCopyWiz(ipCritRecord);
+                }
+
                 inspectionDAO.saveIpCriteriaAndHist(ipCritRecord, true, instMtsnForHist, reviewMtsnForHist);
                 ipCritList.add(ipCritRecord);
             }
@@ -8425,6 +8430,16 @@ public class InspectionService {
             criteriaForReport.setMinMeasure(minMeasure);
             criteriaForReport.setMaxMeasure(maxMeasure);
             criteriaForReport.setAvgMeasure(avgMeasure);
+        }
+    }
+
+    private void createSpcCriteriaViaCopyWiz(IpCriteria ipCritRecord) {
+        SpcCriteria spcCriteria = spcDAO.getCriteria(ipCritRecord.getBusinessUnit(), ipCritRecord.getSpcCritSn());
+        if (spcCriteria != null) {
+            spcCriteria.setSpcCriteriaPk(0);
+            spcCriteria.setCritSn(0);
+            spcCriteria.setCritRev(1);
+            ipCritRecord.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria, true, null));
         }
     }
 }

@@ -30,6 +30,7 @@ public class DbUtilitiesController {
     @RequestMapping(value = "getDbInfo", method = RequestMethod.PUT)
     public DbUtilitiesDbInfoDTO getDbInfo() {
         DbUtilitiesDbInfoDTO response = null;
+        //this end-point is not being called from front-end
         try {
             response = dbUtilitiesService.getDbInfo();
         } catch (Throwable th) {

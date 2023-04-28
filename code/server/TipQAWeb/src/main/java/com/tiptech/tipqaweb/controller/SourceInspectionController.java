@@ -56,6 +56,12 @@ import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VAL
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Anand
@@ -81,6 +87,9 @@ public class SourceInspectionController {
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     final static Logger logger = LogManager.getLogger(SourceInspectionController.class);
 
     @LoggableList
@@ -88,9 +97,15 @@ public class SourceInspectionController {
     public @ResponseBody
     SiListResponseDTO querySiList(@RequestBody QueryRequestDTO req) {
         SiListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (req != null && req.validate()) {
-                response = sourceInspectionService.querySiList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = sourceInspectionService.querySiList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new SiListResponseDTO();
@@ -104,9 +119,15 @@ public class SourceInspectionController {
     public @ResponseBody
     SiCreateBeginResponseDTO getSiconfig(@RequestBody SiCreateBeginRequestDTO req) {
         SiCreateBeginResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2", "RIfrmRiRecord70", "RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                response = sourceInspectionService.getSiconfig(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = sourceInspectionService.getSiconfig(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SiCreateBeginResponseDTO();
@@ -120,9 +141,15 @@ public class SourceInspectionController {
     public @ResponseBody
     SiCreateResponseDTO siCreate(@RequestBody SiCreateRequestDTO req) {
         SiCreateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (req != null && req.validate()) {
-                response = sourceInspectionService.SiCreate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = sourceInspectionService.SiCreate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SiCreateResponseDTO();
@@ -136,9 +163,15 @@ public class SourceInspectionController {
     public @ResponseBody
     SiRecordsResponseDTO getSIRecord(@RequestBody SiRecordsRequestDTO req) {
         SiRecordsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (req != null && req.validate()) {
-                response = sourceInspectionService.getSIRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = sourceInspectionService.getSIRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SiRecordsResponseDTO();
@@ -153,9 +186,15 @@ public class SourceInspectionController {
     public @ResponseBody
     SiIdentificationResponseDTO getInspectionRecord(@RequestBody SiIdentificationRequestDTO req) {
         SiIdentificationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2", "RIfrmRiRecord70"};
         try {
-            if (req != null && req.validate()) {
-                response = sourceInspectionService.getSiIdentification(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = sourceInspectionService.getSiIdentification(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SiIdentificationResponseDTO();
@@ -169,9 +208,15 @@ public class SourceInspectionController {
     public @ResponseBody
     SiInitiateResponseDTO getSiInitiationParam(@RequestBody SiInitiateRequestDTO req) {
         SiInitiateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (req != null && req.validate()) {
-                response = sourceInspectionService.SiCritInitiate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = sourceInspectionService.SiCritInitiate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SiInitiateResponseDTO();
@@ -184,9 +229,15 @@ public class SourceInspectionController {
     @RequestMapping(value = "/Si/save", method = RequestMethod.PUT)
     public SaveSourceInspectionRowResponseDTO ipInspectionSave(@RequestBody SaveSourceInspectionRowRequestDTO req) {
         SaveSourceInspectionRowResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (req != null && req.validate()) {
-                response = sourceInspectionService.saveInspectionRow(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = sourceInspectionService.saveInspectionRow(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             response = new SaveSourceInspectionRowResponseDTO();
@@ -201,9 +252,15 @@ public class SourceInspectionController {
     public @ResponseBody
     ReassignSiResponseDTO reassignSi(@RequestBody ReassignSiRequestDTO request) {
         ReassignSiResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (request != null && request.validate()) {
-                response = sourceInspectionService.reassignSi(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = sourceInspectionService.reassignSi(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -218,9 +275,15 @@ public class SourceInspectionController {
     public @ResponseBody
     SiStdLinesResponseDTO reassignCorrectiveAction(@RequestBody SiStdLinesRequestDTO req) {
         SiStdLinesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (req != null && req.validate()) {
-                response = sourceInspectionService.getStandardText(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = sourceInspectionService.getStandardText(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SiStdLinesResponseDTO();
@@ -233,28 +296,35 @@ public class SourceInspectionController {
     @RequestMapping(value = "/Si/cleanup", method = RequestMethod.PUT)
     public SaveSourceInspectionRowRequestDTO ipInspectionCleanup(@RequestBody SaveSourceInspectionRowRequestDTO req, HttpServletRequest request) {
         SaveSourceInspectionRowRequestDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-                userLoginRequestDTO.setLoginId(req.getLoginId());
-                userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false, request.getSession().getId());
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
+        if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            try {
+                if (req != null && req.validate()) {
+                    UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                    userLoginRequestDTO.setLoginId(req.getLoginId());
+                    userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
+                    userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false, request.getSession().getId());
+                }
+
+            } catch (Throwable th) {
+                response = new SaveSourceInspectionRowRequestDTO();
+                logger.error(th.getMessage(), th);
+                response.setMessage(th.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
-        } catch (Throwable th) {
-            response = new SaveSourceInspectionRowRequestDTO();
-            logger.error(th.getMessage(), th);
-            response.setMessage(th.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        }
-        try {
-            if (req != null && req.validate()) {
-                sourceInspectionService.saveInspectionRow(req);
+            try {
+                if (req != null && req.validate()) {
+                    sourceInspectionService.saveInspectionRow(req);
+                }
+            } catch (Throwable th) {
+                response = new SaveSourceInspectionRowRequestDTO();
+                logger.error(th.getMessage(), th);
+                response.setMessage(th.getMessage());
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }
-        } catch (Throwable th) {
-            response = new SaveSourceInspectionRowRequestDTO();
-            logger.error(th.getMessage(), th);
-            response.setMessage(th.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }else{
+            throw new IllegalStateException("Unauthorized Access");
         }
         return response;
     }
@@ -263,9 +333,15 @@ public class SourceInspectionController {
     public @ResponseBody
     RecordLockingResponseDTO lockAudit(@RequestBody SiIdentificationRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.lockRecord(aRequest.getRisn(), "RI", aRequest.getWhoModified(), aRequest.getBusinessUnit(), false);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = recordLockingService.lockRecord(aRequest.getRisn(), "RI", aRequest.getWhoModified(), aRequest.getBusinessUnit(), false);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -280,9 +356,15 @@ public class SourceInspectionController {
     public @ResponseBody
     RecordLockingResponseDTO unlockSiInspection(@RequestBody SiIdentificationRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.unLockRecord(aRequest.getRisn(), "RI", aRequest.getWhoModified(), aRequest.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = recordLockingService.unLockRecord(aRequest.getRisn(), "RI", aRequest.getWhoModified(), aRequest.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -297,13 +379,19 @@ public class SourceInspectionController {
     public @ResponseBody
     RecordLockingResponseDTO siInspectionUnlockLogout(@RequestBody SiIdentificationRequestDTO aRequest, HttpServletRequest request) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = unlockSiInspection(aRequest);
-                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
-                userLoginRequestDTO.setLoginId(aRequest.getWhoModified());
-                userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = unlockSiInspection(aRequest);
+                    UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                    userLoginRequestDTO.setLoginId(aRequest.getWhoModified());
+                    userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
+                    userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false, request.getSession().getId());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -317,22 +405,27 @@ public class SourceInspectionController {
     @RequestMapping(value = "/si/getReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadReport(@ModelAttribute SiIdentificationRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = sourceInspectionReportService.generateAuditProcessReport(req);
+                    ReportResponseDTO attachment = sourceInspectionReportService.generateAuditProcessReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -349,9 +442,15 @@ public class SourceInspectionController {
     public @ResponseBody
     SiPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         SiPwAdminResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2", "RIfrmRiFirstArticle70", "RIfrmRiMaster70", "RIfrmRiRecord70", "RIfrmRiPoLineItem2"};
         try {
-            if (req != null && req.validate()) {
-                response = sourceInspectionService.getPwAdmin(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = sourceInspectionService.getPwAdmin(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SiPwAdminResponseDTO();
@@ -366,9 +465,15 @@ public class SourceInspectionController {
     @RequestMapping(value = "/Si/getPoClauseDetailList", method = RequestMethod.PUT)
     public @ResponseBody PoClauseDetailResponseDTO getPoClauseDetailList(@RequestBody PoClauseDetailRequestDTO req) {
         PoClauseDetailResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (req != null && req.validate()) {
-                response = receivingInspectionService.getPoClauseDetailList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = receivingInspectionService.getPoClauseDetailList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new PoClauseDetailResponseDTO();

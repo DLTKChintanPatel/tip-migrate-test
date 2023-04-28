@@ -3712,10 +3712,13 @@ public class CommonCodeMaintService {
             getToolsRequestDTO.setPriority(0L);
             getToolsRequestDTO.setStatus("A");
             getToolsRequestDTO.setIsDefault("T");
-            toolCriticalityList = gtToolCriticalityDAO.getAssetCriticalityCode(businessUnits, getToolsRequestDTO);
+            List<GtToolCriticality> defaultToolCriticalities = gtToolCriticalityDAO.getAssetCriticalityCode(businessUnits, getToolsRequestDTO);
 
-            toolCriticalityList.forEach((toolCriticality) -> {
-                toolCriticality.setIsDefault("F");
+            defaultToolCriticalities.forEach((toolCriticality) -> {
+                if (!toolCriticality.getToolCriticalityCode().equals(req.getToolCriticalityCode())) {
+                    toolCriticality.setIsDefault("F");
+                    toolCriticalityList.add(toolCriticality);
+                }
             });
         }
 

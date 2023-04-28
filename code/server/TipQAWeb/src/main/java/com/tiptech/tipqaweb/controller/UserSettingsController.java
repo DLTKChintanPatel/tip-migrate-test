@@ -22,6 +22,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Anand
@@ -34,10 +40,14 @@ public class UserSettingsController {
     @Autowired
     private UserSettingsService userSettingsService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/web/getUserPreferences", method = RequestMethod.PUT)
     public @ResponseBody
     UserSettingsResponseDTO getUserPreferences(@RequestBody UserSettingsRequestDTO req) {
         UserSettingsResponseDTO response = null;
+        //this end-point is being called from app.component
         try {
             if (req != null && req.validate()) {
                 return userSettingsService.getUserPreferences(req);
@@ -54,6 +64,7 @@ public class UserSettingsController {
     public @ResponseBody
     UserSettingsResponseDTO setUserPreferences(@RequestBody UserSettingsRequestDTO req) {
         UserSettingsResponseDTO response = null;
+        //this end-point is being called from app.component
         try {
             if (req != null && req.validate()) {
                 boolean result = userSettingsService.setUserPreferences(req);
@@ -75,6 +86,7 @@ public class UserSettingsController {
     public @ResponseBody
     UserSettingsResponseDTO getMRUItems(@RequestBody UserSettingsRequestDTO req) {
         UserSettingsResponseDTO response = null;
+        //this end-point is being called from app.component
         try {
             if (req != null && req.validate()) {
                 return userSettingsService.getMRUItems(req);
@@ -91,6 +103,7 @@ public class UserSettingsController {
     public @ResponseBody
     UserSettingsResponseDTO setMRUItems(@RequestBody UserSettingsRequestDTO req) {
         UserSettingsResponseDTO response = null;
+        //this end-point is being called from app.component
         try {
             if (req != null && req.validate()) {
                 boolean result = userSettingsService.setMRUItems(req);
@@ -112,9 +125,15 @@ public class UserSettingsController {
     public @ResponseBody
     UserSettingsResponseDTO getSessionVars(@RequestBody UserSettingsRequestDTO req) {
         UserSettingsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
-                response = userSettingsService.getSfeSessionVars(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = userSettingsService.getSfeSessionVars(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new UserSettingsResponseDTO();
@@ -128,14 +147,20 @@ public class UserSettingsController {
     public @ResponseBody
     UserSettingsResponseDTO setSessionVars(@RequestBody UserSettingsRequestDTO req) {
         UserSettingsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
-                boolean result = userSettingsService.setSfeSessionVars(req);
-                if (result == false) {
-                    response = new UserSettingsResponseDTO();
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    response.setMessage("The UserPreference Update was not successful");
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    boolean result = userSettingsService.setSfeSessionVars(req);
+                    if (result == false) {
+                        response = new UserSettingsResponseDTO();
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        response.setMessage("The UserPreference Update was not successful");
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -149,6 +174,7 @@ public class UserSettingsController {
     public @ResponseBody
     UserSettingsResponseDTO getUserFavorites(@RequestBody UserSettingsRequestDTO req) {
         UserSettingsResponseDTO response = null;
+        //this end-point is being called from app component
         try {
             if (req != null && req.validate()) {
                 return userSettingsService.getUserFavorites(req);
@@ -165,6 +191,7 @@ public class UserSettingsController {
     public @ResponseBody
     UserSettingsResponseDTO setUserFavorites(@RequestBody UserSettingsRequestDTO req) {
         UserSettingsResponseDTO response = null;
+        //this end-point is being called from app component
         try {
             if (req != null && req.validate()) {
                 boolean result = userSettingsService.setUserFavorites(req);
@@ -192,6 +219,7 @@ public class UserSettingsController {
     @RequestMapping(value = "/web/getGUserSettings", method = RequestMethod.PUT)
     public @ResponseBody UserSettingsResponseDTO getGUserSettings(@RequestBody UserSettingsGenericRequestDTO req) {
         UserSettingsResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 return userSettingsService.getGUserSettings(req);
@@ -214,6 +242,7 @@ public class UserSettingsController {
     @RequestMapping(value = "/web/setGUserSettings", method = RequestMethod.PUT)
     public @ResponseBody UserSettingsResponseDTO setGUserSettings(@RequestBody UserSettingsGenericRequestDTO req) {
         UserSettingsResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 boolean result = userSettingsService.setGUserSettings(req);
@@ -233,6 +262,7 @@ public class UserSettingsController {
 
     @RequestMapping(value = "/checkWhoRespInternal", method = RequestMethod.PUT)
     public boolean checkWhoRespInternal(@RequestBody UserLoginRequestDTO request) {
+        //this end-point is being called from base component
         return userSettingsService.checkWhoRespInternal(request);
     }
 

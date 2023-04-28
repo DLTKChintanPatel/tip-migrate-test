@@ -79,6 +79,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CommCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMRepositoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMRepositoryResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
@@ -935,6 +936,12 @@ public class SupplierMasterService {
 
     public SubtierSupplierListResponseDTO getSupplierSubtiersList ( SupplierListRequestDTO req ) {
         SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
+        if ( StringUtils.isEmpty(req.getSiteCode()) ) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+            response.setMessage("PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING");
+            return response;
+        }
+
         GBusinessUnit businessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
         if(businessUnit.getActivateSupplierBySiteCode().equals("F")) {
             req.setSiteCode(userInfo.getDefaultSiteCode());
@@ -1017,7 +1024,7 @@ public class SupplierMasterService {
         return response;
     }
 
-    public SupplierRecoveryList getSupplierRecoveryList ( SupplierRecoveryRequestDTO req ) {
+    public SupplierRecoveryList  getSupplierRecoveryList ( SupplierRecoveryRequestDTO req ) {
         SupplierRecoveryList response = new SupplierRecoveryList();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
@@ -2008,6 +2015,15 @@ public class SupplierMasterService {
         commCodeList = gCommCodeDAO.getCommCodeList( buList );
         response.setCommCodeList( commCodeList );
 
+        return response;
+    }
+
+    public DmDocumentListResultDTO validateRequest(DmDocumentRequestDTO req ) {
+        DmDocumentListResultDTO response = new DmDocumentListResultDTO();
+        if ( StringUtils.isEmpty(req.getSiteCode()) ) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+            response.setMessage("PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING");
+        }
         return response;
     }
 

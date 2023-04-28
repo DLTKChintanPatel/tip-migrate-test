@@ -26,6 +26,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+
 @RestController(value = "CriteriaController")
 public class CriteriaController {
 
@@ -37,9 +42,14 @@ public class CriteriaController {
     @Autowired
     private PartGroupService partGroupService;
 
+    @Autowired
+    private HttpSession httpSession;
+
+
     @RequestMapping(value = "/commonCriteriaLookup", method = RequestMethod.PUT)
     public CommonCriteriaLookupResponseDTO commonCriteriaLookup(@RequestBody CommonCriteriaLookupRequestDTO request) {
         CommonCriteriaLookupResponseDTO response = null;
+        //This end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 //CommonCriteriaLookupResponseDTO response = criteriaService.lookupCommonCriteria(request);
@@ -59,6 +69,7 @@ public class CriteriaController {
     @RequestMapping(value = "/singleCommonCriteriaLookup", method = RequestMethod.PUT)
     public SingleCommonCriteriaLookupResponseDTO singleCommonCriteriaLookup(@RequestBody SingleCommonCriteriaLookupRequestDTO request) {
         SingleCommonCriteriaLookupResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 //SingleCommonCriteriaLookupResponseDTO response = criteriaService.lookupSingleCommonCriteria(request);
@@ -78,8 +89,14 @@ public class CriteriaController {
     @RequestMapping(value = "/getPartGroupToCommonCriteriaList", method = RequestMethod.PUT)
     public PartGroupToCommonCriteriaListResponseDTO getPartGroupToCommonCriteriaList(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
         PartGroupToCommonCriteriaListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpPgrpToCrit121"};
         try {
-            response = partGroupService.getPartGroupToCommonCriteriaList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = partGroupService.getPartGroupToCommonCriteriaList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new PartGroupToCommonCriteriaListResponseDTO();
@@ -93,6 +110,7 @@ public class CriteriaController {
     @RequestMapping(value = "/getPartGroupToCommonCriteria", method = RequestMethod.PUT)
     public PartGroupToCommonCriteriaResponseDTO getPartGroupToCommonCriteria(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
         PartGroupToCommonCriteriaResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             response = partGroupService.getPartGroupToCommonCriteria(request);
         } catch (Exception e) {
@@ -108,8 +126,14 @@ public class CriteriaController {
     @RequestMapping(value = "/createOrUpdatePartGroupToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO createOrUpdatePartGroupToCommonCrit(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpPgrpToCrit121"};
         try {
-            response = partGroupService.createOrUpdatePartGroupToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = partGroupService.createOrUpdatePartGroupToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -123,8 +147,14 @@ public class CriteriaController {
     @RequestMapping(value = "/insertMultiplePartGroupToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO insertMultiplePartGroupToCommonCriteria(@RequestBody PartGroupToCommonCriteriaListRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpPgrpToCrit121"};
         try{
-            response = partGroupService.createOrUpdateMultiplePgToCommonCriteria(request);            
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = partGroupService.createOrUpdateMultiplePgToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         }catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -137,8 +167,14 @@ public class CriteriaController {
     @RequestMapping(value = "/deletePartGroupToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deletePartGroupToCommonCriteria(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpPgrpToCrit121"};
         try {
-            response = partGroupService.deletePartGroupToCommonCriteria( request );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = partGroupService.deletePartGroupToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -152,8 +188,14 @@ public class CriteriaController {
     @RequestMapping(value = "/getIpCommodityToCommonCriteriaList", method = RequestMethod.PUT)
     public IpCommodityCodeToCommonCriteriaResponseListDTO getIpCommodityToCommonCriteriaList(@RequestBody IpCommodityToCommonCritRequestDTO request){
         IpCommodityCodeToCommonCriteriaResponseListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCommodityToCriteria121"};
         try {
-            response = criteriaService.getIpCommodityToCommonCritList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = criteriaService.getIpCommodityToCommonCritList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new IpCommodityCodeToCommonCriteriaResponseListDTO();
@@ -167,8 +209,14 @@ public class CriteriaController {
     @RequestMapping(value = "/getIpCommodityToCommonCriteria", method = RequestMethod.PUT)
     public IpCommodityToCommonCritResponseDTO getIpCommodityToCommonCriteria(@RequestBody IpCommodityToCommonCritRequestDTO request){
         IpCommodityToCommonCritResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCommodityToCriteria121"};
         try {
-            response = criteriaService.getIpCommodityToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = criteriaService.getIpCommodityToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new IpCommodityToCommonCritResponseDTO();
@@ -181,8 +229,14 @@ public class CriteriaController {
     @RequestMapping(value = "/createOrUpdateIpCommodityToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO createOrUpdateIpCommodityToCommonCrit(@RequestBody IpCommodityToCommonCritRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCommodityToCriteria121"};
         try {
-            response = criteriaService.createOrUpdateIpCommodityToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = criteriaService.createOrUpdateIpCommodityToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -195,8 +249,14 @@ public class CriteriaController {
     @RequestMapping(value = "/insertMultipleIpCommodityToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO insertMultipleIpCommodityToCommonCriteria(@RequestBody IpCommodityToCommonCritListRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCommodityToCriteria121"};
         try{
-            response = criteriaService.createOrUpdateMultipleIpCommToCommonCriteria(request);            
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = criteriaService.createOrUpdateMultipleIpCommToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         }catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
@@ -210,8 +270,14 @@ public class CriteriaController {
     @RequestMapping(value = "/deleteIpCommodityToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteIpCommodityToCommonCrit(@RequestBody IpCommodityToCommonCritRequestDTO request){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCommodityToCriteria121"};
         try {
-            response = criteriaService.deleteIpCommodityToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = criteriaService.deleteIpCommodityToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

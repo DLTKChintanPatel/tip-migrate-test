@@ -38,6 +38,7 @@ public class MRUController {
         //System.out.println(req);
         //MRUResponseDTO response = new MRUResponseDTO();
         MRUResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             response = mruService.getMRUList();
         } catch (Exception e) {
@@ -52,6 +53,7 @@ public class MRUController {
     public BaseDTO setMRUList(@RequestBody SetMRURequestDTO req){
         //System.out.println(req);
          BaseDTO response = null;
+         //this end-point is not being called from front-end
          try {
              if (req != null && req.validate()) {
                  boolean result = mruService.setMRUList(req);

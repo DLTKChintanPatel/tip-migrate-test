@@ -611,6 +611,12 @@ public class ComplaintHandlingService {
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("customerType", validation.getText());
         }
+
+        validation = ValidationType.fromString(chType.getInstitutionValidate());
+        resultPair = validationService.validateInstitution(chRecord.getInstitution(), chRecord.getCustomerNumber(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("institution", validation.getText());
+        }
         
         validation = ValidationType.fromString(chType.getValidateFracasIdentifier());
         resultPair = validationService.validateFracasIdentifier(chRecord.getFracasIdentifier(), businessUnitList, validation);
@@ -3819,7 +3825,8 @@ public class ComplaintHandlingService {
         if(chTypeExtObj.getUseEmailForCh() == null || chTypeExtObj.getUseEmailForCh().isEmpty()) {           
             chTypeExtObj.setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
         }
-        if("T".equals(chTypeExtObj.getUseEmailForCh())) {
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        if("T".equals(chTypeExtObj.getUseEmailForCh()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
             notificationTemplateService.writeEmailRecordForCh(chRecord, chTypeExtObj.getNotiTempltReassigned(),
                     req.getReassignComntText(),false, false, req.getCcLoginId(), false);
         }
