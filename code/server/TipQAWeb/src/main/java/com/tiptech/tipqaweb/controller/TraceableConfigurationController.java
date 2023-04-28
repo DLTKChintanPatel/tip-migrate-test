@@ -125,6 +125,11 @@ import java.util.Map;
 
 import static java.util.Objects.isNull;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 @RestController(value = "TraceableConfigurationController")
 public class TraceableConfigurationController {
 
@@ -154,12 +159,21 @@ public class TraceableConfigurationController {
     @Autowired
     private TraceableConfigurationReportService traceableConfigurationReportService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/traceableConfiguration/updateDrillDownOperations", method = RequestMethod.PUT)
     public BaseDTO updateDrillDownOperations(@RequestBody UpdateDrillDownOperationsRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (!isNull(req)) {
-                response = traceableConfigurationListService.updateDrillDownOperations(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (!isNull(req)) {
+                    response = traceableConfigurationListService.updateDrillDownOperations(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -172,9 +186,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/updateSnUpperLevel", method = RequestMethod.PUT)
     public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(@RequestBody UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
         UpdateSnUpperLevelResponseDTO responseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (requestDTO != null) {
-                responseDTO = traceableConfigurationListService.updateSnUpperLevel(requestDTO);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (requestDTO != null) {
+                    responseDTO = traceableConfigurationListService.updateSnUpperLevel(requestDTO);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -187,10 +207,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/snLowerLevelAuditTrail", method = RequestMethod.PUT)
     public TraceableConfigurationLowerLevelAuditTrailRepsonseDTO getTraceableConfigurationLowerLevelAuditTrail(@RequestBody TraceableConfigurationLowerLevelAuditTrailRequestDTO request) throws Exception {
         TraceableConfigurationLowerLevelAuditTrailRepsonseDTO response = null;
-
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTraceableConfigurationLowerLevelAuditTrail(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTraceableConfigurationLowerLevelAuditTrail(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -204,9 +229,15 @@ public class TraceableConfigurationController {
     public TcConfigListResponseDTO getTraceableConfigurationUpperLevelAuditTrail(@RequestBody TraceableConfigurationUpperLevelAuditTrailRequestDTO request) throws Exception {
         TcConfigListResponseDTO response = null;
         System.out.println("req"+request.toString());
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTraceableConfigurationUpperLevelAuditTrail(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTraceableConfigurationUpperLevelAuditTrail(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -219,6 +250,7 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/getTraceableConfigurationList", method = RequestMethod.PUT)
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception {
         TraceableConfigurationListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = traceableConfigurationListService.getTraceableConfigurationList(request);
@@ -234,9 +266,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/setup", method = RequestMethod.PUT)
     public TraceableConfigurationSetupResponseDTO setupTraceableConfiguration(@RequestBody TraceableConfigurationSetupRequestDTO request) throws Exception {
         TraceableConfigurationSetupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTraceableConfigurationSetup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTraceableConfigurationSetup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -249,6 +287,7 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/get", method = RequestMethod.PUT)
     public TraceableConfigurationGetResponseDTO getTraceableConfiguration(@RequestBody TraceableConfigurationGetRequestDTO request) throws Exception {
         TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 traceableConfigurationGetResponseDTO = traceableConfigurationListService.getTraceableConfiguration(request);
@@ -264,6 +303,7 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/drillUp", method = RequestMethod.PUT)
     public TraceableConfigurationGetResponseDTO drillUp(@RequestBody TraceableConfigurationGetRequestDTO request) throws Exception {
         TraceableConfigurationGetResponseDTO traceableConfigurationGetResponseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 traceableConfigurationGetResponseDTO = traceableConfigurationListService.drillUp(request);
@@ -279,6 +319,7 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/getPickListValues", method = RequestMethod.PUT)
     public TraceableConfigurationPickListResponseDTO getPickListValues(@RequestBody TraceableConfigurationPickListRequestDTO requestDTO) throws Exception {
         TraceableConfigurationPickListResponseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (requestDTO != null && requestDTO.validate()) {
                 responseDTO = traceableConfigurationListService.getPickListValues(requestDTO);
@@ -295,14 +336,19 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/validateLowerLevelRowInputs", method = RequestMethod.PUT)
     public LowerLevelRowValidationResponseDTO validateLowerLevelRowInputs(@RequestBody TraceableConfigurationPickListRequestDTO requestDTO) throws Exception {
         LowerLevelRowValidationResponseDTO responseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-
-            if (requestDTO != null && requestDTO.validate()) {
-                Map<String, List<Integer>> invalidFieldResultMap = new HashMap<>();
-                Map<String, List<Integer>> notFoundFieldResultMap = new HashMap<>();
-                Map<Integer, String> notValidSnPnCombination = new HashMap<>();
-                responseDTO = validationService.validateLowerLevelRowInputs(
-                        requestDTO, invalidFieldResultMap, notFoundFieldResultMap, notValidSnPnCombination);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (requestDTO != null && requestDTO.validate()) {
+                    Map<String, List<Integer>> invalidFieldResultMap = new HashMap<>();
+                    Map<String, List<Integer>> notFoundFieldResultMap = new HashMap<>();
+                    Map<Integer, String> notValidSnPnCombination = new HashMap<>();
+                    responseDTO = validationService.validateLowerLevelRowInputs(
+                            requestDTO, invalidFieldResultMap, notFoundFieldResultMap, notValidSnPnCombination);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -315,9 +361,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/checkDupSNPNinLL", method = RequestMethod.PUT)
     public UlLlDupCheckResponseDTO checkDupSNPNinLL(@RequestBody TraceableConfigurationGetRequestDTO requestDTO) throws Exception {
         UlLlDupCheckResponseDTO responseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (requestDTO != null && requestDTO.validate()) {
-                responseDTO = validationService.upperLevelLowerLevelDupCheck(requestDTO);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (requestDTO != null && requestDTO.validate()) {
+                    responseDTO = validationService.upperLevelLowerLevelDupCheck(requestDTO);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -331,65 +383,68 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/validateLowerLevel", method = RequestMethod.PUT)
     public ValidateLowerLevelResponseDTO validateLowerLevel(@RequestBody ValidateLowerLevelRequestDTO requestDTO) throws Exception {
         ValidateLowerLevelResponseDTO responseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (requestDTO != null && requestDTO.validate()) {
-                responseDTO = new ValidateLowerLevelResponseDTO();
-                responseDTO.setLlCheckRows(new ArrayList());
-                boolean done = false;
-                Map<String, List<Integer>> invalidFieldResultMap = new HashMap<>();
-                Map<String, List<Integer>> notFoundFieldResultMap = new HashMap<>();
-                Map<Integer, String> notValidSnPnCombination = new HashMap<>();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (requestDTO != null && requestDTO.validate()) {
+                    responseDTO = new ValidateLowerLevelResponseDTO();
+                    responseDTO.setLlCheckRows(new ArrayList());
+                    boolean done = false;
+                    Map<String, List<Integer>> invalidFieldResultMap = new HashMap<>();
+                    Map<String, List<Integer>> notFoundFieldResultMap = new HashMap<>();
+                    Map<Integer, String> notValidSnPnCombination = new HashMap<>();
 
-                for (int i = 0; i < requestDTO.getLowerConfigurationList().size() && !done; i++) {
-                    LowerConfigurationDTO lowerRec = requestDTO.getLowerConfigurationList().get(i);
-                    TraceableConfigurationPickListRequestDTO lowerLevelInputsCheckRequest = new TraceableConfigurationPickListRequestDTO();
-                    lowerLevelInputsCheckRequest.setBusinessUnit(requestDTO.getBusinessUnit());
-                    lowerLevelInputsCheckRequest.setWorkOrder(lowerRec.getWorkOrder());
-                    lowerLevelInputsCheckRequest.setPartNumber(lowerRec.getLlPartNumber());
-                    lowerLevelInputsCheckRequest.setSerialNumber(lowerRec.getLlSerialNumber());
-                    lowerLevelInputsCheckRequest.setLotCode(lowerRec.getLotCode());
-                    lowerLevelInputsCheckRequest.setDateCode(lowerRec.getDateCode());
-                    lowerLevelInputsCheckRequest.setTraceCode(lowerRec.getTraceCode());
-                    lowerLevelInputsCheckRequest.setHeatCode(lowerRec.getHeatCode());
-                    lowerLevelInputsCheckRequest.setComponentBomConfigID(lowerRec.getLlComponentBomConfigId());
-                    lowerLevelInputsCheckRequest.setValidateLotCode(lowerRec.isValidateLotCode());
-                    lowerLevelInputsCheckRequest.setValidateDateCode(lowerRec.isValidateDateCode());
-                    lowerLevelInputsCheckRequest.setValidateTraceCode(lowerRec.isValidateTraceCode());
-                    lowerLevelInputsCheckRequest.setValidateHeatCode(lowerRec.isValidateHeatCode());
-                    lowerLevelInputsCheckRequest.setValidateReceiverNumber(lowerRec.isValidateReceiverNumber());
-                    lowerLevelInputsCheckRequest.setValidateSerialNumber(lowerRec.isValidateSerialNumber());
-                    lowerLevelInputsCheckRequest.setValidatePartNumber(lowerRec.isValidatePartNumber());
-                    lowerLevelInputsCheckRequest.setId(lowerRec.getId());
-                    lowerLevelInputsCheckRequest.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
-                    lowerLevelInputsCheckRequest.setShelfLifeExpiration(lowerRec.getShelfLifeExpiration());
-                    lowerLevelInputsCheckRequest.setShelfLifeWipExpiration(lowerRec.getShelfLifeWipExpiration());
-                    lowerLevelInputsCheckRequest.setInventoryItemNumber(lowerRec.getInventoryItemNumber());
+                    for (int i = 0; i < requestDTO.getLowerConfigurationList().size() && !done; i++) {
+                        LowerConfigurationDTO lowerRec = requestDTO.getLowerConfigurationList().get(i);
+                        TraceableConfigurationPickListRequestDTO lowerLevelInputsCheckRequest = new TraceableConfigurationPickListRequestDTO();
+                        lowerLevelInputsCheckRequest.setBusinessUnit(requestDTO.getBusinessUnit());
+                        lowerLevelInputsCheckRequest.setWorkOrder(lowerRec.getWorkOrder());
+                        lowerLevelInputsCheckRequest.setPartNumber(lowerRec.getLlPartNumber());
+                        lowerLevelInputsCheckRequest.setSerialNumber(lowerRec.getLlSerialNumber());
+                        lowerLevelInputsCheckRequest.setLotCode(lowerRec.getLotCode());
+                        lowerLevelInputsCheckRequest.setDateCode(lowerRec.getDateCode());
+                        lowerLevelInputsCheckRequest.setTraceCode(lowerRec.getTraceCode());
+                        lowerLevelInputsCheckRequest.setHeatCode(lowerRec.getHeatCode());
+                        lowerLevelInputsCheckRequest.setComponentBomConfigID(lowerRec.getLlComponentBomConfigId());
+                        lowerLevelInputsCheckRequest.setValidateLotCode(lowerRec.isValidateLotCode());
+                        lowerLevelInputsCheckRequest.setValidateDateCode(lowerRec.isValidateDateCode());
+                        lowerLevelInputsCheckRequest.setValidateTraceCode(lowerRec.isValidateTraceCode());
+                        lowerLevelInputsCheckRequest.setValidateHeatCode(lowerRec.isValidateHeatCode());
+                        lowerLevelInputsCheckRequest.setValidateReceiverNumber(lowerRec.isValidateReceiverNumber());
+                        lowerLevelInputsCheckRequest.setValidateSerialNumber(lowerRec.isValidateSerialNumber());
+                        lowerLevelInputsCheckRequest.setValidatePartNumber(lowerRec.isValidatePartNumber());
+                        lowerLevelInputsCheckRequest.setId(lowerRec.getId());
+                        lowerLevelInputsCheckRequest.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
+                        lowerLevelInputsCheckRequest.setShelfLifeExpiration(lowerRec.getShelfLifeExpiration());
+                        lowerLevelInputsCheckRequest.setShelfLifeWipExpiration(lowerRec.getShelfLifeWipExpiration());
+                        lowerLevelInputsCheckRequest.setInventoryItemNumber(lowerRec.getInventoryItemNumber());
 
 //                    if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
-                    //Part Number validation.
-                    LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateLowerLevelRowInputs(lowerLevelInputsCheckRequest, invalidFieldResultMap, notFoundFieldResultMap, notValidSnPnCombination);
-                    llRowInputValidateResponse.setId(lowerLevelInputsCheckRequest.getId());
-                    done = !llRowInputValidateResponse.isIsValid();  //Stop checking if the part is not valid. 
-                    if (done) {
-                        responseDTO.setLowerLevelRowValidationResponseDTO(llRowInputValidateResponse);
-                        responseDTO.setLlPartNumber(lowerRec.getLlPartNumber());
-                    }
+                        //Part Number validation.
+                        LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateLowerLevelRowInputs(lowerLevelInputsCheckRequest, invalidFieldResultMap, notFoundFieldResultMap, notValidSnPnCombination);
+                        llRowInputValidateResponse.setId(lowerLevelInputsCheckRequest.getId());
+                        done = !llRowInputValidateResponse.isIsValid();  //Stop checking if the part is not valid.
+                        if (done) {
+                            responseDTO.setLowerLevelRowValidationResponseDTO(llRowInputValidateResponse);
+                            responseDTO.setLlPartNumber(lowerRec.getLlPartNumber());
+                        }
 //                    }
-                    if (!done && !StringUtils.isEmpty(lowerRec.getLlSerialNumber())) {
-                        ValidateLowerLevelResponseDTO.LlCheckRows llCheckRow = new ValidateLowerLevelResponseDTO.LlCheckRows();
-                        llCheckRow.setLowerConfigurationRecord(lowerRec);
+                        if (!done && !StringUtils.isEmpty(lowerRec.getLlSerialNumber())) {
+                            ValidateLowerLevelResponseDTO.LlCheckRows llCheckRow = new ValidateLowerLevelResponseDTO.LlCheckRows();
+                            llCheckRow.setLowerConfigurationRecord(lowerRec);
 
-                        //Duplicate UL/LL check.
-                        TraceableConfigurationGetRequestDTO dupCheckRequest = new TraceableConfigurationGetRequestDTO();
-                        dupCheckRequest.setUlsn(lowerRec.getLlUlsn());
-                        dupCheckRequest.setPartNumber(lowerRec.getLlPartNumber());
-                        dupCheckRequest.setSerialNumber(lowerRec.getLlSerialNumber());
-                        dupCheckRequest.setBusinessUnit(requestDTO.getBusinessUnit());
-                        dupCheckRequest.setMasterBusinessUnit(requestDTO.getMasterBusinessUnit());
-                        UlLlDupCheckResponseDTO dupCheckResponse = validationService.upperLevelLowerLevelDupCheck(dupCheckRequest);
-                        llCheckRow.setUlLlDupCheckResponseDTO(dupCheckResponse);
-                        responseDTO.getLlCheckRows().add(llCheckRow);
-                    }
+                            //Duplicate UL/LL check.
+                            TraceableConfigurationGetRequestDTO dupCheckRequest = new TraceableConfigurationGetRequestDTO();
+                            dupCheckRequest.setUlsn(lowerRec.getLlUlsn());
+                            dupCheckRequest.setPartNumber(lowerRec.getLlPartNumber());
+                            dupCheckRequest.setSerialNumber(lowerRec.getLlSerialNumber());
+                            dupCheckRequest.setBusinessUnit(requestDTO.getBusinessUnit());
+                            dupCheckRequest.setMasterBusinessUnit(requestDTO.getMasterBusinessUnit());
+                            UlLlDupCheckResponseDTO dupCheckResponse = validationService.upperLevelLowerLevelDupCheck(dupCheckRequest);
+                            llCheckRow.setUlLlDupCheckResponseDTO(dupCheckResponse);
+                            responseDTO.getLlCheckRows().add(llCheckRow);
+                        }
 //                    if (!done) {
 //                        ResultAndMessage serialNumberValidationResult = validationService.validateLLSerialNumber(lowerRec, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
 //                        if (!serialNumberValidationResult.isIsSuccessful()) {
@@ -406,7 +461,10 @@ public class TraceableConfigurationController {
 //                            responseDTO.setMessage(results.toString());
 //                        }
 //                    }
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -419,6 +477,7 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/populateLowerLevelLotHeatData", method = RequestMethod.PUT)
     public TraceableConfigurationLotHeatCodeResponseDTO autoPopulateLowerLevelLotHeatData(@RequestBody TraceableConfigurationLotHeatCodeRequestDTO requestDTO) throws Exception {
         TraceableConfigurationLotHeatCodeResponseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (requestDTO != null && requestDTO.validate()) {
                 responseDTO = validationService.autoPopulateLotAndHeatCode(requestDTO);
@@ -435,9 +494,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/lookupLotCode", method = RequestMethod.PUT)
     public TraceableConfigurationLotCodeResponseDTO lookupLotCode(@RequestBody TraceableConfigurationLotCodeRequestDTO requestDTO) throws Exception {
         TraceableConfigurationLotCodeResponseDTO responseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            if (requestDTO != null && requestDTO.validate()) {
-                responseDTO = traceableConfigurationListService.lookupLotCode(requestDTO);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (requestDTO != null && requestDTO.validate()) {
+                    responseDTO = traceableConfigurationListService.lookupLotCode(requestDTO);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -451,6 +516,7 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/configurationApplyChanges", method = RequestMethod.PUT)
     public TraceableConfigurationApplyChangesResponseDTO configurationApplyChanges(@RequestBody TraceableConfigurationApplyChangesRequestDTO requestDTO) throws Exception {
         TraceableConfigurationApplyChangesResponseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (requestDTO != null && requestDTO.validate()) {
                 responseDTO = traceableConfigurationListService.configurationApplyChanges(requestDTO);
@@ -466,9 +532,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/updateLowerLevel", method = RequestMethod.PUT)
     public TraceableConfigurationUpdateLowerLevelResponseDTO updateLowerLevel(@RequestBody TraceableConfigurationUpdateLowerLevelRequestDTO requestDTO) throws Exception {
         TraceableConfigurationUpdateLowerLevelResponseDTO responseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5","SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            if (requestDTO != null && requestDTO.validate()) {
-                responseDTO = traceableConfigurationListService.updateLowerLevel(requestDTO);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (requestDTO != null && requestDTO.validate()) {
+                    responseDTO = traceableConfigurationListService.updateLowerLevel(requestDTO);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -481,6 +553,7 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/traceableConfiguration/cleanup", method = RequestMethod.PUT)
     public TraceableConfigurationApplyChangesResponseDTO configurationCleanup(@RequestBody TraceableConfigurationApplyChangesRequestDTO requestDTO, HttpServletRequest request) {
         TraceableConfigurationApplyChangesResponseDTO responseDTO = null;
+        //this end-point is not being called from front-end
         try {
             if (requestDTO != null && requestDTO.validate()) {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
@@ -522,9 +595,15 @@ public class TraceableConfigurationController {
     public @ResponseBody
     DeviceApprovalResponseDTO getDeviceApproval(@RequestBody DeviceApprovalRequestDTO req) {
         DeviceApprovalResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (req != null && req.validate()) {
-                return deviceApprovalService.getDeviceApproval(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return deviceApprovalService.getDeviceApproval(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -538,9 +617,15 @@ public class TraceableConfigurationController {
     public @ResponseBody
     SnUpperLevelListRepsonseDTO getDeviceApproval(@RequestBody TcGetRequestDTO req) {
         SnUpperLevelListRepsonseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (req != null && req.validate()) {
-                response =  deviceApprovalService.getSnUpperLevelHistory(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = deviceApprovalService.getSnUpperLevelHistory(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -554,9 +639,15 @@ public class TraceableConfigurationController {
     public @ResponseBody
     DeviceApprovalResponseDTO approveDeviceApproval(@RequestBody ApproveDeviceApprovalRequestDTO req) {
         DeviceApprovalResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (req != null && req.validate()) {
-                return deviceApprovalService.approveDeviceApproval(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    return deviceApprovalService.approveDeviceApproval(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -570,9 +661,15 @@ public class TraceableConfigurationController {
     public @ResponseBody
     PartNumberValidationResponseDTO validatePartNumber(@RequestBody ValidatePNReqestDTO req) {
         PartNumberValidationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
-            if (req != null && req.validate()) {
-                response = validationService.validatePartNumber(req.getPartNumber(), userInfo.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = validationService.validatePartNumber(req.getPartNumber(), userInfo.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -585,11 +682,16 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/list", method = RequestMethod.PUT)
     public TcConfigListResponseDTO traceableConfigurationList(@RequestBody TcListRequestDTO request) {
         TcConfigListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822","SNfrmSnTestInsp5","SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTcList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTcList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new TcConfigListResponseDTO();
@@ -601,11 +703,16 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getValidationResultForUpplorLevel", method = RequestMethod.PUT)
     public BaseDTO getValidationResultForUpplorLevel(@RequestBody ConfigHistReportRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null) {
-                response = traceableConfigurationListService.getValidationResultForUpplerLevel(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    response = traceableConfigurationListService.getValidationResultForUpplerLevel(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new TcConfigListResponseDTO();
@@ -618,22 +725,27 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getConfigurationOrHistoryReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadConfigOrHistoryReport(@ModelAttribute ConfigHistReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (req != null) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
 
-                ReportResponseDTO attachment = traceableConfigurationReportService.generateConfigurationOrHistoryReport(req);
+                    ReportResponseDTO attachment = traceableConfigurationReportService.generateConfigurationOrHistoryReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -648,9 +760,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "tc/queryTcList", method = RequestMethod.PUT)
     public TcConfigListResponseDTO traceableConfigurationList(@RequestBody QueryRequestDTO request) {
         TcConfigListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.queryTcList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.queryTcList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Throwable e) {
@@ -665,9 +783,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "tc/getLowerAudit", method = RequestMethod.PUT)
     public TcGetResponseDTO traceableConfigurationGet(@RequestBody TcGetLowerAuditRequestDTO request) throws Exception {
         TcGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTraceableLowerAudit(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTraceableLowerAudit(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -680,9 +804,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/get", method = RequestMethod.PUT)
     public TcGetResponseDTO traceableConfigurationGet(@RequestBody TcGetLowerRequestDTO request) throws Exception {
         TcGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822", "SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTraceableConfiguration(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTraceableConfiguration(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -695,9 +825,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getConfigurationForNonTraceableIP", method = RequestMethod.PUT)
     public TcGetResponseDTO traceableConfigurationForIP(@RequestBody TcGetLowerRequestDTO request) throws Exception {
         TcGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getConfigurationForNonTraceableIP(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getConfigurationForNonTraceableIP(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -710,9 +846,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getConfigurationForNonTraceableRI", method = RequestMethod.PUT)
     public TcGetResponseDTO traceableConfigurationForRI(@RequestBody TcGetLowerRequestDTO request) throws Exception {
         TcGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getConfigurationForNonTraceableRI(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getConfigurationForNonTraceableRI(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -725,9 +867,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/filter", method = RequestMethod.PUT)
     public TcFilterResponseDTO traceableConfigurationFilter(@RequestBody TcFilterRequestDTO request) throws Exception {
         TcFilterResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5", "SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.filterTraceableConfiguration(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.filterTraceableConfiguration(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -740,9 +888,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getConfigurationPartRev", method = RequestMethod.PUT)
     public UpperLowerPartRevResponseDTO getConfigurationPartRev(@RequestBody UpperLowerPartRevRequestDTO request) throws Exception {
         UpperLowerPartRevResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "RIfrmRIInspect2", "SNfrmSnConfiguration5", "SFEfrmGSerialAssignments822", "SNfrmSnTestInsp5","SFEfrmSfeProcess822", "SNfrmGSerialAssignments5"};
         try {
-            if (request.validate()) {
-                response = traceableConfigurationListService.getConfigurationPartRev(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = traceableConfigurationListService.getConfigurationPartRev(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -755,9 +909,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getTraceableBOMUpper", method = RequestMethod.PUT)
     public TcBOMUpperResponseDTO getTraceableBOMUpper(@RequestBody TcBOMUpperRequestDTO request) throws Exception {
         TcBOMUpperResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "RIfrmRIInspect2", "SFEfrmGSerialAssignments822", "SNfrmSnTestInsp5","SFEfrmSfeProcess822", "ACfrmExportLicense330", "SNfrmGSerialAssignments5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTraceableBOMUpper(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTraceableBOMUpper(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -770,9 +930,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getTraceableBOMDrilldown", method = RequestMethod.PUT)
     public TcBOMLowerResponseDTO getTraceableBOMDrilldown(@RequestBody TcBOMDrilldownRequestDTO request) throws Exception {
         TcBOMLowerResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCtsDisposition349", "NCtsCreatePreNew349", "NCtsCreatePreSupRvw349", "NCtsCreatePrePredis349"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTraceableBOMDrilldown(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTraceableBOMDrilldown(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -785,9 +951,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getTraceableBOMLower", method = RequestMethod.PUT)
     public TcBOMLowerResponseDTO getTraceableBOM(@RequestBody TcBOMLowerRequestDTO request) throws Exception {
         TcBOMLowerResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGSerialAssignments822","SNfrmGSerialAssignments5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTraceableBOMLower(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTraceableBOMLower(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -800,9 +972,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/create", method = RequestMethod.PUT)
     public TcCreateResponseDTO traceableConfigurationCreate(@RequestBody TcCreateRequestDTO request) throws Exception {
         TcCreateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "RIfrmRIInspect2", "SFEfrmGSerialAssignments822", "SNfrmSnTestInsp5","SFEfrmSfeProcess822", "SNfrmGSerialAssignments5"};
         try {
-            //if (request != null && request.validate()) {
-            response = traceableConfigurationListService.createTraceableConfiguration(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                //if (request != null && request.validate()) {
+                response = traceableConfigurationListService.createTraceableConfiguration(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
             //}
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -815,9 +993,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/standaloneCreate", method = RequestMethod.PUT)
     public TcCreateResponseDTO traceableConfigurationStandaloneCreate(@RequestBody StandaloneTcCreateRequestDTO request) throws Exception {
         TcCreateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.createTraceableStandAloneConfiguration(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.createTraceableStandAloneConfiguration(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -830,9 +1014,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/drillup", method = RequestMethod.PUT)
     public TcGetResponseDTO traceableConfigurationDrillUp(@RequestBody TcGetLowerRequestDTO request) throws Exception {
         TcGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.drillUp(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.drillUp(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -845,9 +1035,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/getTraceableIndenturedView", method = RequestMethod.PUT)
     public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(@RequestBody TraceableIndenturedViewRequestDTO req) throws Exception {
         TraceableIndenturedViewResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (req != null && req.validate()) {
-                response = traceableConfigurationListService.getTraceableIndenturedView(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = traceableConfigurationListService.getTraceableIndenturedView(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -861,9 +1057,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/getTraceableIndenturedLists", method = RequestMethod.PUT)
     public TraceableIndenturedListsResponseDTO getTraceableIndenturedLists(@RequestBody TraceableIndenturedListsRequestDTO req) throws Exception {
         TraceableIndenturedListsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (req != null && req.validate()) {
-                response = traceableConfigurationListService.getTraceableIndenturedLists(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = traceableConfigurationListService.getTraceableIndenturedLists(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -877,9 +1079,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/checkUlValidation", method = RequestMethod.PUT)
     public TcCheckUlValidationResponseDTO checkUlValidation(@RequestBody TcCheckUlValidationRequestDTO req) throws Exception {
         TcCheckUlValidationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (req != null && req.validate()) {
-                response = traceableConfigurationListService.checkUlValidation(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = traceableConfigurationListService.checkUlValidation(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -893,9 +1101,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/complete", method = RequestMethod.PUT)
     public  TcGetResponseDTO traceableConfigurationComplete(@RequestBody traceableConfigurationCompleteRequestDTO req) throws Exception {
         TcGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (req != null && req.validate()) {
-                response = traceableConfigurationListService.traceableConfigurationComplete(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = traceableConfigurationListService.traceableConfigurationComplete(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -909,10 +1123,16 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getSnBOMLower", method = RequestMethod.PUT)
     public @ResponseBody SnBOMResponseListDTO getAllLowerLevelSnBOM(@RequestBody SnBomLowerRequestDTO request) throws Exception {
         SnBOMResponseListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmExportLicense330"};
         try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
 //            if (request != null && request.validate()) {
                 response = traceableConfigurationListService.getAllLowerLevelSnBOM(request);
 //            }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SnBOMResponseListDTO();
@@ -924,9 +1144,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getTraceableBOMUpperList", method = RequestMethod.PUT)
     public TcBOMUpperResponseDTO getTraceableBOMUpperList(@RequestBody TcBOMUpperQueryRequestDTO request) throws Exception {
         TcBOMUpperResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnBOM5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTraceableBOMUpperList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTraceableBOMUpperList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -942,9 +1168,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getTraceableBOM", method = RequestMethod.PUT)
     public TcBOMResponseDTO getTraceableBOM(@RequestBody TcBOMRequestDTO request) throws Exception {
         TcBOMResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnBOM5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTraceableBOM(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTraceableBOM(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -957,9 +1189,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/updateTraceableBOM", method = RequestMethod.PUT)
     public TcBOMResponseDTO updateTraceableBOM(@RequestBody TcBOMUpdateRequestDTO request) throws Exception {
         TcBOMResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnBOM5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.updateTraceableBOM(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.updateTraceableBOM(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -973,9 +1211,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getTraceableBOMAuditList", method = RequestMethod.PUT)
     public TcBOMUpperResponseDTO getTraceableBOMAuditList(@RequestBody TcBOMRequestDTO request) throws Exception {
         TcBOMUpperResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnBOM5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTraceableBOMAuditList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTraceableBOMAuditList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -988,9 +1232,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/deleteRecord", method = RequestMethod.PUT)
     public BaseDTO deleteTcRecord(@RequestBody TcGetRequestDTO request) throws Exception {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.deleteTraceableConfigRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.deleteTraceableConfigRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1003,6 +1253,7 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "tc/downloadTraceableConfigCSV", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> csvTransactionOutCsvGenerate(@RequestBody TraceableConfigurationReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
+        //this end-point is not being called from front-end
         try {
             ReportResponseDTO attachment = traceableConfigurationListService.traceableConfigurationCsvGenerate(null, request, null);
             byte[] contents = attachment.getAttachment();
@@ -1031,21 +1282,27 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "tc/traceableConfigurationPrintFunction", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> traceableCofigurationPrintFunction (@RequestBody TraceableConfigurationReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if(request != null && request.validate()) {
-                ReportResponseDTO attachment = traceableConfigurationListService.traceableConfigurationPrintFunction(request);
-                byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    ReportResponseDTO attachment = traceableConfigurationListService.traceableConfigurationPrintFunction(request);
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                .filename(filename)
-                .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -1061,9 +1318,15 @@ public class TraceableConfigurationController {
     public @ResponseBody
     LowerLevelListResponseDTO getLowerLevelListByPartNumber(@RequestBody GetTcBomRecordsRequestDTO request) throws Exception {
         LowerLevelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getAllLowerLevelListByPN(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getAllLowerLevelListByPN(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1077,9 +1340,15 @@ public class TraceableConfigurationController {
     public @ResponseBody
     BaseDTO updateTcBomRecordsForItemMasterTcReqChange(@RequestBody UpdateTcBomRecordsRequestDTO request) throws Exception {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.updateTcBomRecordsForItemMasterTcReqChange(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.updateTcBomRecordsForItemMasterTcReqChange(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1094,9 +1363,15 @@ public class TraceableConfigurationController {
     public @ResponseBody
     TcShelfLifeUpdateDataResponseDTO getTcShelfLifeUpdateData(@RequestBody TcShelfLifeUpdateDataRequestDTO request) {
         TcShelfLifeUpdateDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTcShelfLifeUpdateData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTcShelfLifeUpdateData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1110,9 +1385,15 @@ public class TraceableConfigurationController {
     public @ResponseBody
     TcLatestInventoryShelfLifeDataResponseDTO getLatestInventoryShelfLifeData(@RequestBody TcLatestInventoryShelfLifeDataRequestDTO request) {
         TcLatestInventoryShelfLifeDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getLatestInventoryShelfLifeData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getLatestInventoryShelfLifeData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1126,9 +1407,15 @@ public class TraceableConfigurationController {
     public @ResponseBody
     BaseDTO updateInventoryFromTC(@RequestBody TcInventoryUpdateRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.updateInventoryFromTC(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.updateInventoryFromTC(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1142,9 +1429,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "/tc/getTcDrillDownData", method = RequestMethod.PUT)
     public TcGetResponseDTO getTcDrillDownData(@RequestBody TcGetLowerRequestDTO request) {
         TcGetResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTcDrillDownData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTcDrillDownData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1157,9 +1450,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "tc/validateLowerTcForSingleUseItemNumber", method = RequestMethod.PUT)
     public ValidateInventoryForSingleUseItemNumberResponseDTO validateLowerTcForSingleUseItemNumber(@RequestBody ValidateInventoryForSingleUseItemNumberRequestDTO req) {
         ValidateInventoryForSingleUseItemNumberResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(req != null && req.validate()) {
-                response = traceableConfigurationListService.validateLowerTcForSingleUseItemNumber(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = traceableConfigurationListService.validateLowerTcForSingleUseItemNumber(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ValidateInventoryForSingleUseItemNumberResponseDTO();
@@ -1172,9 +1471,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "tc/getTcCompletionApprovalRecords", method = RequestMethod.PUT)
     public SnUpperLevelListRepsonseDTO traceableConfigurationList(@RequestBody TcCompletionApprovalRecordsRequestDTO request) {
         SnUpperLevelListRepsonseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getTcCompletionApprovalRecords(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getTcCompletionApprovalRecords(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -1187,9 +1492,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "tc/massApproveTc", method = RequestMethod.PUT)
     public TcMassApproveCompleteResponseDTO massApproveTc (@RequestBody TcMassApproveRequestDTO request) {
         TcMassApproveCompleteResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                return deviceApprovalService.massApproveTc(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    return deviceApprovalService.massApproveTc(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1202,9 +1513,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "tc/massCompleteTc", method = RequestMethod.PUT)
     public TcMassApproveCompleteResponseDTO massCompleteTc (@RequestBody TcMassCompleteRequestDTO request) {
         TcMassApproveCompleteResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                return traceableConfigurationListService.massCompleteTc(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    return traceableConfigurationListService.massCompleteTc(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1217,9 +1534,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "tc/getLowerLevelListByUlsnList", method = RequestMethod.PUT)
     public TcLowerLevelListsForMassCompleteResponseDTO getLowerLevelListByUlsnList (@RequestBody TcLowerLevelListsForMassCompleteRequestDTO request) {
         TcLowerLevelListsForMassCompleteResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                return traceableConfigurationListService.getLowerLevelListByUlsnList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    return traceableConfigurationListService.getLowerLevelListByUlsnList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1232,9 +1555,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "tc/getUpperLevelListForUpdateFromNc", method = RequestMethod.PUT)
     public UpperLevelConfigListResponseDTO getUpperLevelListForUpdateFromNc(@RequestBody GetUpperLevelForUpdateFromNcRequestDTO request) {
         UpperLevelConfigListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.getUpperLevelListForUpdateFromNc(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.getUpperLevelListForUpdateFromNc(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1247,9 +1576,15 @@ public class TraceableConfigurationController {
     @RequestMapping(value = "tc/updateConfigurationFromNc", method = RequestMethod.PUT)
     public TraceableConfigurationUpdateLowerLevelResponseDTO updateConfigurationFromNc(@RequestBody UpdateTraceableConfigurationFromNcRequestDTO request) {
         TraceableConfigurationUpdateLowerLevelResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (request != null && request.validate()) {
-                response = traceableConfigurationListService.updateConfigurationFromNc(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = traceableConfigurationListService.updateConfigurationFromNc(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

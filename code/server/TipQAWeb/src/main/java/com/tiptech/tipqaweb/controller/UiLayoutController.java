@@ -35,6 +35,7 @@ public class UiLayoutController {
     @RequestMapping(value = "/uiLayout/loadLayout", method = RequestMethod.PUT)
     public LoadLayoutResponseDTO loadLayout(@RequestBody LoadLayoutRequestDTO request) {
         LoadLayoutResponseDTO response = null;
+        //this end-point is being called from base component
         try {
             if (request != null && request.validate()) {
                 response = uiLayoutService.loadUILayout(request);
@@ -54,6 +55,7 @@ public class UiLayoutController {
     @RequestMapping(value = "/uiLayout/saveLayout", method = RequestMethod.PUT)
     public SaveLayoutResponseDTO saveLayout(@RequestBody SaveLayoutRequestDTO request) {
         SaveLayoutResponseDTO response = null;
+        //this end-point is being called from base component
         try {
             if (request != null && request.validate()) {
                 response = uiLayoutService.saveUILayout(request);
