@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 04/26/2023
+       date: 04/28/2023
    versions: WEB
       issue: TWJ-7945
        desc: Update WAREHOUSE value blank to NULL 
@@ -11,7 +11,7 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 
-select @filename = 'm230426a'
+select @filename = 'm230428b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1

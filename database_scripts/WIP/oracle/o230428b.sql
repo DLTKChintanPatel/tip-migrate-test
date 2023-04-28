@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 04/26/2023
+       date: 04/28/2023
    versions: WEB
       issue: TWJ-7945
        desc: Update WAREHOUSE value blank to NULL
@@ -13,7 +13,7 @@ DECLARE
   res NUMBER;
   
 BEGIN
-  filename := 'o230426a';
+  filename := 'o230428b';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
