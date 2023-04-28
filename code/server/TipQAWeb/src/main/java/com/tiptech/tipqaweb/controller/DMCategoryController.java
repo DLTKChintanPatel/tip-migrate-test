@@ -52,15 +52,10 @@ public class DMCategoryController {
     @RequestMapping(value = "dm/getDMCategoryList", method = RequestMethod.PUT)
     public DMCategoryListResponseDTO getDmCategory(@RequestBody DMCategoryRequestDTO req) {
         DMCategoryListResponseDTO response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"DMfrmDmCategoryCode649", "DMfrmDmType651"};
+        //this end-point is being called from tip-dm-document-find-form
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (req != null && req.validate()) {
-                    response = dmCategoryService.getDmCategory(req);
-                }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
+            if (req != null && req.validate()) {
+                response = dmCategoryService.getDmCategory(req);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);

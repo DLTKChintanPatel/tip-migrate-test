@@ -34,6 +34,7 @@ public class WOListController {
     @RequestMapping(value = "/sfs/worklistquery", method = RequestMethod.PUT)
     public SFSWorkListQueryResponseDTO worklistquery(@RequestBody SFSWorkListQueryRequestDTO request) {
         SFSWorkListQueryResponseDTO response  = null;
+        //this end-point is being called from app.component
         try {
             if (request != null) {
             response = woListService.getWoList(request);

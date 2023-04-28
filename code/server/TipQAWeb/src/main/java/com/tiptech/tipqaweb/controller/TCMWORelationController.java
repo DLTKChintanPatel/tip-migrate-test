@@ -20,6 +20,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 
 @RestController(value = "TCMWORelationController")
 public class TCMWORelationController {
@@ -28,13 +34,22 @@ public class TCMWORelationController {
     
     @Autowired
     private TCMWORelationsService TCMWORelationsService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/tcm/proc/woRelation/getRelationsList", method = RequestMethod.PUT)
     public TCMWORelationsResponseDTO getRelationsList(@RequestBody TCMWORelationsRequestDTO request) {
         TCMWORelationsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmWorkOrderRelation998"};
         try {
-            if (request != null && request.validate()) {
-                response = TCMWORelationsService.getRelationsList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = TCMWORelationsService.getRelationsList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new TCMWORelationsResponseDTO();
@@ -47,6 +62,7 @@ public class TCMWORelationController {
     @RequestMapping(value = "/tcm/proc/woRelation/getChildWorkOrder", method = RequestMethod.PUT)
     public TCMWORelationChildResponseDTO getChildWorkOrder(@RequestBody TCMWOChildRequestDTO request) {
         TCMWORelationChildResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = TCMWORelationsService.getByChild(request);
@@ -62,9 +78,15 @@ public class TCMWORelationController {
     @RequestMapping(value = "/tcm/proc/woRelation/validateRelation", method = RequestMethod.PUT)
     public TCMWOValidateResponseDTO validateRelation(@RequestBody TCMWOValidateRequestDTO request) {
         TCMWOValidateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmWorkOrderRelation998"};
         try {
-            if (request != null && request.validate()) {
-                response = TCMWORelationsService.validate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = TCMWORelationsService.validate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new TCMWOValidateResponseDTO();
@@ -77,9 +99,15 @@ public class TCMWORelationController {
     @RequestMapping(value = "/tcm/proc/woRelation/patchRelations", method = RequestMethod.PUT)
     public TCMWOPatchRelationsResponseDTO patchRelations(@RequestBody TCMWOPatchRelationsRequestDTO request) {
         TCMWOPatchRelationsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmWorkOrderRelation998"};
         try {
-            if (request != null && request.validate()) {
-                response = TCMWORelationsService.patchRelations(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = TCMWORelationsService.patchRelations(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new TCMWOPatchRelationsResponseDTO();

@@ -6664,7 +6664,8 @@ public class NonconformanceService {
         if(ncTypeObj.getUseEmailForNc() == null || ncTypeObj.getUseEmailForNc().isEmpty()) {
             ncTypeObj.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
         }
-        if("T".equals(ncTypeObj.getUseEmailForNc())) {
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        if("T".equals(ncTypeObj.getUseEmailForNc()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
             notificationTemplateService.writeEmailRecordForNc(session, nonconform, ncTypeObj.getNotiTempltReassigned(), req.getReassignComntText(), false, null, req.getCcLoginId(), false, false, false, null);
         }
         return response;

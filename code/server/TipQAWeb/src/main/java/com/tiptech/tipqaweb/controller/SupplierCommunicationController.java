@@ -23,6 +23,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "SupplierCommunicationController")
 public class SupplierCommunicationController {
 
@@ -31,12 +37,21 @@ public class SupplierCommunicationController {
     @Autowired
     SupplierCommunicationService supplierCommunicationService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/supplierCommunication/getLetterSetupList", method = RequestMethod.PUT)
     public SupplierCommunicationResponseDTO getLetterSetupList(@RequestBody BaseRequestDTO request) {
         SupplierCommunicationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSRMonthlyLetter35", "SRfrmSrLetterText468"};
         try {
-            if (request != null && request.validate()) {
-                return supplierCommunicationService.getLetterSetupList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    return supplierCommunicationService.getLetterSetupList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -50,9 +65,15 @@ public class SupplierCommunicationController {
     @RequestMapping(value = "/supplierCommunication/saveLetterSetup", method = RequestMethod.PUT)
     public SupplierCommunicationSaveResponseDTO saveLetterSetup(@RequestBody SupplierCommunicationSaveRequestDTO request) {
         SupplierCommunicationSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSrLetterText468"};
         try {
-            if (request != null && request.validate()) {
-                return supplierCommunicationService.saveLetterSetup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    return supplierCommunicationService.saveLetterSetup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -66,9 +87,15 @@ public class SupplierCommunicationController {
     @RequestMapping(value = "/supplierCommunication/deleteLetterSetup", method = RequestMethod.PUT)
     public SupplierCommunicationSaveResponseDTO deleteLetterSetup(@RequestBody SupplierCommunicationSaveRequestDTO request) {
         SupplierCommunicationSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSrLetterText468"};
         try {
-            if (request != null && request.validate()) {
-                return supplierCommunicationService.deleteLetterSetup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    return supplierCommunicationService.deleteLetterSetup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -82,9 +109,15 @@ public class SupplierCommunicationController {
     @RequestMapping(value = "/supplierCommunication/getLetterSetupDetails", method = RequestMethod.PUT)
     public SupplierCommunicationDetailResponseDTO getLetterSetupDetails(@RequestBody SupplierCommunicationDetailRequestDTO request) {
         SupplierCommunicationDetailResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSrLetterText468"};
         try {
-            if (request != null && request.validate()) {
-                return supplierCommunicationService.getLetterSetupDetails(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    return supplierCommunicationService.getLetterSetupDetails(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -98,9 +131,15 @@ public class SupplierCommunicationController {
     @RequestMapping(value = "/supplierCommunication/checkForDuplicateLetterType", method = RequestMethod.PUT)
     public SupplierCommunicationSaveResponseDTO checkForDuplicateLetterType(@RequestBody SupplierCommunicationDuplicateCheckRequestDTO request) {
         SupplierCommunicationSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SRfrmSrLetterText468"};
         try {
-            if (request != null && request.validate()) {
-                return supplierCommunicationService.checkForDuplicateLetterType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    return supplierCommunicationService.checkForDuplicateLetterType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

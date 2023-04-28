@@ -2835,7 +2835,8 @@ public class DMDocumentService {
         if(dmTypeExt.getUseEmailForDm() == null || dmTypeExt.getUseEmailForDm().isEmpty()) {           
             dmTypeExt.setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
         }
-        if("T".equals(dmTypeExt.getUseEmailForDm())) {
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        if("T".equals(dmTypeExt.getUseEmailForDm()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
 //            notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned()
             //            , req.getComments(), false);
             notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned(),

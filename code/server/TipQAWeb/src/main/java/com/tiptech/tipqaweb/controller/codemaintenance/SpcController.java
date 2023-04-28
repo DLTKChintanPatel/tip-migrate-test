@@ -48,6 +48,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author rs
@@ -60,6 +66,9 @@ public class SpcController {
     private final SpcService spcService;
 
     @Autowired
+    private HttpSession httpSession;
+
+    @Autowired
     public SpcController(SpcService spcService) {
         this.spcService = spcService;
     }
@@ -67,9 +76,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/listSpcSetups", method = RequestMethod.PUT)
     public SpcSetupListResponseDTO listSpcSetups(@RequestBody SpcSetupListRequestDTO request) {
         SpcSetupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SPCfrmSpcSetup481"};
         try {
-            if (request != null && request.validate()) {
-                response = spcService.listSpcSetups(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = spcService.listSpcSetups(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -83,9 +98,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/getSpcSetup", method = RequestMethod.PUT)
     public SpcSetupListResponseDTO getSpcSetup(@RequestBody SpcSetupListRequestDTO request) {
         SpcSetupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "RIfrmRIInspect2", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5","SPCfrmSpcPastResults302"};
         try {
-            if (request != null && request.validate()) {
-                response = spcService.getSpcSetup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = spcService.getSpcSetup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -99,9 +120,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/saveSpcSetup", method = RequestMethod.PUT)
     public SpcSetupSaveResponseDTO saveSpcSetup(@RequestBody SpcSetupSaveRequestDTO request) {
         SpcSetupSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SPCfrmSpcSetup481"};
         try {
-            if (request != null && request.validate()) {
-                response = spcService.saveSpcSetup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = spcService.saveSpcSetup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -115,9 +142,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/listSpcMachines", method = RequestMethod.PUT)
     public SpcMachineListResponseDTO listSpcMachines(@RequestBody SpcMachineListRequestDTO req) {
         SpcMachineListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmMachineCode953"};
         try {
-            if (req != null && req.validate()) {
-                response = spcService.listSpcMachines(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = spcService.listSpcMachines(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -131,9 +164,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/updateSaveSpcMachine", method = RequestMethod.PUT)
     public SpcMachineUpdateResponseDTO updateSaveSpcMachine(@RequestBody SpcMachineUpdateRequestDTO request) {
         SpcMachineUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmMachineCode953"};
         try {
-            if (request != null && request.validate()) {
-                response = spcService.updateSaveSpcMachine(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = spcService.updateSaveSpcMachine(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -147,9 +186,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/deleteOrReactivateSpcMachine", method = RequestMethod.PUT)
     public BaseDTO deleteOrReactivateSpcMachine(@RequestBody SpcMachineDeleteOrReactivateRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmMachineCode953"};
         try {
-            if (req != null && req.validate()) {
-                response = spcService.deleteOrReactivateSpcMachine(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = spcService.deleteOrReactivateSpcMachine(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -163,9 +208,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/listPoints", method = RequestMethod.PUT)
     public SpcPointListResponseDTO listPoints(@RequestBody SpcPointListRequestDTO req) {
         SpcPointListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SPCfrmSpcPastResults302"};
         try {
-            if (req != null && req.validate()) {
-                response = spcService.listPoints(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = spcService.listPoints(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -179,9 +230,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/listSubgroups", method = RequestMethod.PUT)
     public SpcSubgroupListResponseDTO listSubgroups(@RequestBody SpcSubgroupListRequestDTO req) {
         SpcSubgroupListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SPCfrmSpcPastResults302"};
         try {
-            if (req != null && req.validate()) {
-                response = spcService.listSubgroups(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = spcService.listSubgroups(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -196,9 +253,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/listCriteria", method = RequestMethod.PUT)
     public SpcCriteriaListResponseDTO listCriteria(@RequestBody SpcCriteriaListRequestDTO req) {
         SpcCriteriaListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2","SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
-                response = spcService.listCriteria(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = spcService.listCriteria(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -212,6 +275,7 @@ public class SpcController {
     @RequestMapping(value = "/spc/listSessions", method = RequestMethod.PUT)
     public SpcSessionListResponseDTO listSessions(@RequestBody SpcSessionListRequestDTO req) {
         SpcSessionListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = spcService.listSessions(req);
@@ -228,6 +292,7 @@ public class SpcController {
     @RequestMapping(value = "/spc/listNumResults", method = RequestMethod.PUT)
     public SpcNumResultListResponseDTO listNumResults(@RequestBody SpcNumResultListRequestDTO req) {
         SpcNumResultListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = spcService.listNumResults(req);
@@ -244,6 +309,7 @@ public class SpcController {
     @RequestMapping(value = "/spc/updateSaveCriteria", method = RequestMethod.PUT)
     public SpcCriteriaUpdateResponseDTO updateSaveCriteria(@RequestBody SpcCriteriaUpdateRequestDTO req) {
         SpcCriteriaUpdateResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = spcService.updateSaveCriteria(req);
@@ -260,9 +326,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/updateSaveSession", method = RequestMethod.PUT)
     public SpcSessionUpdateResponseDTO updateSaveSession(@RequestBody SpcSessionUpdateRequestDTO req) {
         SpcSessionUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "RIfrmRIInspect2", "SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
-                response = spcService.updateSaveSession(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = spcService.updateSaveSession(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -276,9 +348,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/registerNumResult", method = RequestMethod.PUT)
     public SpcNumResultRegisterResponseDTO registerNumResult(@RequestBody SpcNumResultRegisterRequestDTO req) {
         SpcNumResultRegisterResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
-                response = spcService.registerNumResult(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = spcService.registerNumResult(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -292,9 +370,15 @@ public class SpcController {
     @RequestMapping(value = "/spc/registerNumResults", method = RequestMethod.PUT)
     public SpcNumResultsRegisterResponseDTO registerNumResults(@RequestBody SpcNumResultsRegisterRequestDTO req) {
         SpcNumResultsRegisterResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "RIfrmRIInspect2", "SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
-                response = spcService.registerNumResults(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = spcService.registerNumResults(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -309,9 +393,15 @@ public class SpcController {
     public @ResponseBody
     SpcPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         SpcPwAdminResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGMotd326"};
         try {
-            if (req != null && req.validate()) {
-                response = spcService.getPwAdmin(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = spcService.getPwAdmin(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SpcPwAdminResponseDTO();
