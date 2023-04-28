@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -105,4 +106,22 @@ public class InterfaceD365ViewsToTipQaDAO {
         //stgProject.setHostLastModifiedDate("MODIFIED_DATE");
         return stgProject;
     }
+
+    public StgRepairOrder getRepairOrder(){
+        StgRepairOrder stgRepairOrder = new StgRepairOrder();
+        // todo: OrderId Data Type Long
+        //stgRepairOrder.setRepairOrderId("PURCHASEORDERNUMBER");
+        stgRepairOrder.setRepairNumber("RETURNITEMNUM");
+        stgRepairOrder.setPartNumber("ITEMNUMBER");
+        // todo: Quantity Data Type BigDecimal
+        //stgRepairOrder.setQuantity("ORDEREDPURCHASEQUANTITY");
+        stgRepairOrder.setUnitOfMeasure("PURCHASEUNITSYMBOL");
+        // todo: HostLastImportDate Data type Date 
+        //stgRepairOrder.setHostLastImportDate("Created_Date");
+        stgRepairOrder.setHostOrganization("Data_Area");
+        // todo: HostLastModifiedDAte Data type Date
+        //stgRepairOrder.setHostLastModifiedDate("Modified_Date");
+        return stgRepairOrder;
+    }
+
 }
