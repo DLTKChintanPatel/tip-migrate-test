@@ -138,4 +138,25 @@ public class InterfaceD365ViewsToTipQaDAO {
 
         return stgWorkCenter;
     }
+
+    public StgOperation populateOperationFromJSON(JsonNode operationObject, JsonNode ttQualityAssociationEntityJson, AgentInfoDTO agentInfo) throws Exception {
+        StgOperation stgOperation = new StgOperation();
+
+        stgOperation.setrStatus("A");
+        stgOperation.setTransType("A");
+        stgOperation.setHostMrpType(agentInfo.getMrpType());
+        stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgOperation.setOperationId(operationObject.get("OPERATIONID").asLong()); //TODO
+        stgOperation.setHostOrganization((operationObject.get("dataAreaId")!=null) ? operationObject.get("dataAreaId").asText() : "");
+        stgOperation.setOperationCode((operationObject.get("OPERATIONID")!=null) ? operationObject.get("OPERATIONID").asText() : "");
+        stgOperation.setOperationDesc(operationObject.get("OPERATIONNAME").asText());
+        stgOperation.setStandardOperationId(operationObject.get("OPERATIONID").asLong()); //TODO
+        stgOperation.setHostLastModifiedDate(new Date(operationObject.get("Modified_Date").asLong())); //TODO
+        stgOperation.setHostLastImportDate(new Date(operationObject.get("Created_Date").asLong())); //TODO
+//        stgOperation.setOpControlInspection();//TODO: set using ttQualityAssociationEntityJson
+//        stgOperation.setOpControlManufacturing();
+//        stgOperation.setOpControlOsp();
+
+        return stgOperation;
+    }
 }
