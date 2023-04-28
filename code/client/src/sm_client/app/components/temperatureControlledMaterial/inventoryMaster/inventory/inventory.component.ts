@@ -142,11 +142,13 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.gtLocationList = lodash.cloneDeep(this.domain.gtLocationList);
             this.initContainerQtyFromModal = 1;
             this.prevInitialContainerQty = 0;
+            this.updateShelfLifeCalcDateType();
             showModal('#initContainerQtyModal');
         } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
             this.generateCopyRecord();
         } else {
             this.record = lodash.cloneDeep(this.domain.currentSelectedIM);
+            this.updateShelfLifeCalcDateType();
             this.findStorageLocationOnBlur();
             this.formatForUi(this.record);
             this.getMemo();
@@ -226,6 +228,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.record.stockRoomLocation = this.domain.imSetup.stockRoomLocation;
             this.gtLocationList = lodash.cloneDeep(this.domain.gtLocationList);
             this.record.initialContainerQty = this.initContainerQtyFromModal;
+            this.updateShelfLifeCalcDateType();
         } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
             this.generateCopyRecord().then(()=>{
                 this.record.container = this.domain.copyRecordGenerateList[0].container;
@@ -235,6 +238,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             });
         } else {
             this.record = lodash.cloneDeep(this.domain.currentSelectedIM);
+            this.updateShelfLifeCalcDateType();
             this.formatForUi(this.record);
             this.getMemo();
             if (this.inventoryMasterAttachSettings) {
@@ -356,6 +360,8 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 this.record.coolerLifeMinutes = data.coolerLifeMinutes;
                 this.record.coolerLifeWarningMinutes = data.coolerLifeWarningMinutes;
                 this.record.itemMasterUom = data.itemMasterUom;
+                this.record.shelfLifeCalcDateType = data.shelfLifeCalcDateType;                
+                this.updateShelfLifeCalcDateType(true);
             });
 
         this.formatForUi(this.record);
@@ -658,6 +664,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             }
         });
         this.record = lodash.cloneDeep(this.domain.currentSelectedIM);
+        this.updateShelfLifeCalcDateType();
         this.formatForUi(this.record);
         this.updateQRImage(this.domain.currentSelectedIM);
         if (data.message) {
@@ -1076,6 +1083,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.record.tcmInventoryPk = 0;
         this.record.containerOpened = this.record.containerOpened ? this.record.containerOpened : "F";
         this.record.dateOfInventory = dateToFrmtDateDetailed(new Date().setSeconds(0, 0));
+        this.updateShelfLifeCalcDateType();
         this.formatForUi(this.record);
         return this.generateCopyOfAttachments(this.record);
     }
@@ -1171,6 +1179,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.domain.risn = selectedRow.risn;
             this.record.purchasingUom = selectedRow.unitOfMeasure;
             this.record.receiverQuantity = selectedRow.lotQty;
+            this.record.dateOfReceiver = selectedRow.dateRec;
             if (this.record.partNumber) {
                 this.getAdditionalPartData();
             }
@@ -1202,6 +1211,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                         this.domain.risn = receiverData.risn;
                         this.record.purchasingUom = receiverData.unitOfMeasure;
                         this.record.receiverQuantity = receiverData.lotQty;
+                        this.record.dateOfReceiver = receiverData.dateRec;
                         if (this.record.partNumber) {
                             this.getAdditionalPartData();
                         }
@@ -1423,28 +1433,28 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     updateExpirationDate() {
-        if (this.record.shelfLife) {
+        if (this.record.shelfLife != null && this.record.shelfLife != undefined) {
             if (this.record.manufactureDate) {
                 let d = new Date(dateToFrmtDate(this.record.manufactureDate));
                 d.setDate((d.getDate() + this.record.shelfLife));
-                this.record.shelfLifeExpirationDate = new Date(d);
+                this.record.shelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(d);
             } else {
                 let d = new Date(dateToFrmtDate(this.record.dateOfInventory));
                 d.setDate((d.getDate() + this.record.shelfLife));
-                this.record.shelfLifeExpirationDate = new Date(d);
+                this.record.shelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(d);
             }
         } else {
             this.record.lifeLimitExpDate = null;
         }
-        if (this.record.lifeLimitDays) {
+        if (this.record.lifeLimitDays != null && this.record.lifeLimitDays != undefined) {
             if (this.record.manufactureDate) {
                 let d = new Date(dateToFrmtDate(this.record.manufactureDate));
                 d.setDate((d.getDate() + this.record.lifeLimitDays));
-                this.record.lifeLimitExpDate = new Date(d);
+                this.record.lifeLimitExpDate = dateToFrmtDateYyyyMmDd(d);
             } else {
                 let d = new Date(dateToFrmtDate(this.record.lifeLimitExpDate));
                 d.setDate((d.getDate() + this.record.lifeLimitDays));
-                this.record.lifeLimitExpDate = new Date(d);
+                this.record.lifeLimitExpDate = dateToFrmtDateYyyyMmDd(d);
             }
         } else {
             this.record.lifeLimitExpDate = null;
@@ -1543,5 +1553,24 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     locationCodeChanged(): void {
         this.locationCodeEdited = true;
         this.dataChanged();
+    }
+
+    updateShelfLifeCalcDateType(updateDate: boolean = false): void {
+        if(this.record && this.record.shelfLifeCalcDateType) {
+            let dateTypesArray = this.getShelfLifeCalcDateTypeOptions();
+            this.shelfLifeCalcDateType = dateTypesArray.filter(d => d.displayKey == this.record.shelfLifeCalcDateType)[0].displayValue;
+
+            if(updateDate) {
+                if(this.record.shelfLifeCalcDateType == 'I') {
+                    this.record.manufactureDate = dateToFrmtDateYyyyMmDd(this.record.dateOfInventory);
+                } else if(this.record.shelfLifeCalcDateType == 'R') {
+                    this.record.manufactureDate = dateToFrmtDateYyyyMmDd(this.record.dateOfReceiver);
+                }
+
+                this.updateExpirationDate();
+            }
+        } else {
+            this.shelfLifeCalcDateType = 'N/A';
+        }
     }
 }

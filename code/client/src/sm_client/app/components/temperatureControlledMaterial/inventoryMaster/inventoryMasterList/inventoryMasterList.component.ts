@@ -586,4 +586,38 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     formatConditionsUpdated($event: ConditionFormatEvent) {
         this.inventoryMasterListGridComponent.getGridInstance().refresh();
     }
+
+    confirmShelfLifeExpirationRecalculation(): void {
+        this.tipSharedService.messageDialogBoxService.show("SHELF_LIFE_RECALCULATION_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.updateExpirationDatesForMassUpdateModal();
+            }
+        });
+    }
+
+    updateExpirationDatesForMassUpdateModal(): void {
+        this.newShelfLifeExpirationDate = null;
+
+        this.selectedRowsDataForMassUpdate.forEach(row => {
+            row.manufactureDate = this.dateOfInvManRecShi;
+            row.shelfLifeCalcDateType = this.shelfLifeCalcDateType;
+
+            if (row.shelfLife != null && row.shelfLife != undefined) {
+                    let d = new Date(this.dateOfInvManRecShi);
+                    d.setDate((d.getDate() + row.shelfLife));
+                    row.shelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(d);
+                
+            } else {
+                row.lifeLimitExpDate = null;
+            }
+
+            if (row.lifeLimitDays != null && row.lifeLimitDays != undefined) {
+                    let d = new Date(dateToFrmtDate(this.dateOfInvManRecShi));
+                    d.setDate((d.getDate() + row.lifeLimitDays));
+                    row.lifeLimitExpDate = dateToFrmtDateYyyyMmDd(d);
+            } else {
+                row.lifeLimitExpDate = null;
+            }
+        });
+    }
 }
