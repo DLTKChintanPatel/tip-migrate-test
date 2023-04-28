@@ -411,20 +411,6 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         this.saveCaTaskPlanTemplateLower([param]);
     }
 
-    isCorrectCodeAlreadyExists(correctCode: string) {
-        let exists = false;
-        for (let j = 0; j < this.currentCaTaskPlanTemplateRelationGridData.length; j++) {
-            if (j == this.selectedRelationIndex) {
-                continue;
-            }
-            exists = this.currentCaTaskPlanTemplateRelationGridData[j].correctCode == correctCode;
-            if (exists) {
-                break;
-            }
-        }
-        return exists;
-    }
-
     prepareSaveRequestParams(recordsToSave: CaTaskPlanTemplateLowerDTO[]) {
         let params: CaTaskPlanCaCodeTemplateSaveRequestDTO = {
             taskPlanTemplateLowerData:      [],
@@ -432,40 +418,33 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             businessUnit:                   this.userData.businessUnit,
             queryLbu:                       this.domain.queryData.usingChildren,
         }
-        let exists = false;
+        let invalid = false;
         let warningMessage = "";
         let nextSeqNum = this.findNextSequenceNumber();
         for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].correctCode) {
                 recordsToSave[i].templateUlsn = this.record.templateUlsn;
-                exists = this.isCorrectCodeAlreadyExists(recordsToSave[i].correctCode);
-                if (!exists) {
-                    let caCodeRelation: CaTaskPlanTemplateLowerDTO = {
-                        "caTaskPlanTemplateLowPk": recordsToSave[i].caTaskPlanTemplateLowPk ? recordsToSave[i].caTaskPlanTemplateLowPk : 0,
-                        "templateLlsn":            recordsToSave[i].templateLlsn ? recordsToSave[i].templateLlsn : 0,
-                        "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
-                        "correctCode":             recordsToSave[i].correctCode,
-                        "correctLongDesc":         recordsToSave[i].correctLongDesc,
-                        "taskSequence":            recordsToSave[i].taskSequence || nextSeqNum++,
-                        "businessUnit":            this.userData.businessUnit,
-                        "assignTo":                recordsToSave[i].assignTo,
-                        "attachGrpTaskPlan":       recordsToSave[i].attachGrpTaskPlan,
-                        "memoText":                recordsToSave[i].memoText,
-                        "textEdited":              recordsToSave[i].textEdited,
-                        "codeEdited":              this.relationDataEdited,
-                    };
-                    params.taskPlanTemplateLowerData.push(caCodeRelation);
-                } else {
-                    warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_RECORD_EXIST);
-                    exists = true;
-                    break;
-                }
+                let caCodeRelation: CaTaskPlanTemplateLowerDTO = {
+                    "caTaskPlanTemplateLowPk": recordsToSave[i].caTaskPlanTemplateLowPk ? recordsToSave[i].caTaskPlanTemplateLowPk : 0,
+                    "templateLlsn":            recordsToSave[i].templateLlsn ? recordsToSave[i].templateLlsn : 0,
+                    "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
+                    "correctCode":             recordsToSave[i].correctCode,
+                    "correctLongDesc":         recordsToSave[i].correctLongDesc,
+                    "taskSequence":            recordsToSave[i].taskSequence || nextSeqNum++,
+                    "businessUnit":            this.userData.businessUnit,
+                    "assignTo":                recordsToSave[i].assignTo,
+                    "attachGrpTaskPlan":       recordsToSave[i].attachGrpTaskPlan,
+                    "memoText":                recordsToSave[i].memoText,
+                    "textEdited":              recordsToSave[i].textEdited,
+                    "codeEdited":              this.relationDataEdited,
+                };
+                params.taskPlanTemplateLowerData.push(caCodeRelation);
             } else {
                 warningMessage = this.getVariMessage(this.vari[0].INVALID_TASK_CODE);
-                exists = true;
+                invalid = true;
                 break;
             }
-            if (exists) {
+            if (invalid) {
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 if (this.relationNewRecord) {
                     this.setParamOnError();
@@ -475,7 +454,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         }
         return {
-            exists: exists,
+            invalid: invalid,
             params: params,
         }
     }
@@ -483,8 +462,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     saveCaTaskPlanTemplateLower(recordsToSave: CaTaskPlanTemplateLowerDTO[]) {
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
         let params: CaTaskPlanCaCodeTemplateSaveRequestDTO = requestParams.params;
-        let exists = requestParams.exists;
-        if (!exists) {
+        let invalid = requestParams.invalid;
+        if (!invalid) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
             TipAttachmentBarComponent.saveAttachmentBars([this.caCodeAttachment])
                 .then(() => {
