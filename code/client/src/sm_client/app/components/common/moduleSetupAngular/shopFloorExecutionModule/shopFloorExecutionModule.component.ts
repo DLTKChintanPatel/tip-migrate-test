@@ -68,6 +68,7 @@ export class ShopFloorExecutionModuleComponent {
         data.sfePwadmin.alwEditRouteInspStepOnly = data.sfePwadmin.alwEditRouteInspStepOnly == 'T' ? true : false;
         data.sfePwadmin.allowReverseStartedOpStep = data.sfePwadmin.allowReverseStartedOpStep == 'T' ? true : false;
         data.sfePwadmin.allowReverseCompletedOpStep = data.sfePwadmin.allowReverseCompletedOpStep == 'T' ? true : false;
+        data.sfePwadmin.alwEditMfgPlanHeader = data.sfePwadmin.alwEditMfgPlanHeader == 'T' ? true : false;
         return data;
     }
 
@@ -93,6 +94,7 @@ export class ShopFloorExecutionModuleComponent {
         shopFloorExecution.alwEditRouteInspStepOnly = shopFloorExecution.alwEditRouteInspStepOnly == true ? 'T' : 'F';
         shopFloorExecution.allowReverseStartedOpStep = shopFloorExecution.allowReverseStartedOpStep == true ? 'T' : 'F';
         shopFloorExecution.allowReverseCompletedOpStep = shopFloorExecution.allowReverseCompletedOpStep == true ? 'T' : 'F';
+        shopFloorExecution.alwEditMfgPlanHeader = shopFloorExecution.alwEditMfgPlanHeader == true ? 'T' : 'F';
 
         if (!shopFloorExecution.securityGroup) shopFloorExecution.securityGroup = this.securityGroup;
         if (!shopFloorExecution.businessUnit) shopFloorExecution.businessUnit = this.userData.businessUnit;
@@ -177,7 +179,8 @@ export type sfePwadminBooleanKeys = 'allowApprovalOverride' |
     'shopFloorManufacturing' |
     'shopFloorOther' |
     'workAssignmentsByDept' |
-    'workAssignmentsSupBy';
+    'workAssignmentsSupBy' |
+    'alwEditMfgPlanHeader';
 
 export interface sfePwadminExtended extends Omit<SfePwadmin, sfePwadminBooleanKeys> {
     allowApprovalOverride?: boolean | string;
@@ -201,6 +204,7 @@ export interface sfePwadminExtended extends Omit<SfePwadmin, sfePwadminBooleanKe
     shopFloorOther?: boolean | string;
     workAssignmentsByDept?: boolean | string;
     workAssignmentsSupBy?: boolean | string;
+    alwEditMfgPlanHeader?: boolean | string;
 }
 
 

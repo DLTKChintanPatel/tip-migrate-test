@@ -30,6 +30,7 @@ import { UserService } from './common/user/user.service';
 import { AppStateModule } from './app-state/app-state.module';
 import { UIRouterModule } from '@uirouter/angular';
 import { appState } from './app-state/app.state';
+import { GtNotificationTemplateModule } from './components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.module';
 
 @NgModule({
   imports: [
@@ -52,6 +53,7 @@ import { appState } from './app-state/app.state';
     DxHtmlEditorModule,
     TipMenuItemComponentsModule,
     AppStateModule,
+    GtNotificationTemplateModule,
     ModalModule.forRoot(),
     UIRouterModule.forRoot({
         states: [

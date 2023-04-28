@@ -113,7 +113,7 @@
                     <div class="col-md-2">
                         <select class="form-control" [disabled]="screenIsViewOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentBuRecord.srCategoryDefault"
                         (focus)="helpModalListener(vari[0].INTERFACE_SR_CATEGORY_DEFAULT, 'SM_Category_Used_For_A_New_Supplier', '3fa9e17976845ea4f2831a1c593657a4c45f0ee89bab089b02ea4e928cbc9ccf:6')" >
-                            <option *ngFor="let select in srCategoryList" value="{{select}}">{{select}}</option>
+                            <option *ngFor="let select of srCategoryList" value="{{select}}">{{select}}</option>
                         </select> 
                     </div> 
                     <div class="col-md-3" style="text-align:left">       

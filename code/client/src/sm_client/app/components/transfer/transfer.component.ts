@@ -81,6 +81,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         this.skillOverrideModuleType = null;
 		this.initAttachmentBars();
         super.activate();
+        this.angularDataService.readMRUItems();
 		let hasLangObj = this.angularDataService.getUser() ?  this.angularDataService.getUser().getUserData().hasLangObj : false;
 		if (!hasLangObj || (!this.angularDataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
 			let loginId = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData().loginId : null;

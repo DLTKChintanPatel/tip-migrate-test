@@ -24,7 +24,7 @@
                     <span [hidden]="domain.gtSetup.woValidate != 'V'" class="required">*</span>
                     <input input type="text" id="workOrder" list="workOrderMRUList" (ngModelChange)="recordEdited()" maxlength="50" [disabled]="isDisabled()" class="form-control" [ngClass]="{'required-field': domain.gtSetup.woValidate == 'V'}" [(ngModel)]="record.workOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:2')" >
                     <datalist id="workOrderMRUList">
-                        <option *ngFor="mruData in workOrderMRUValues" value="{{mruData}}"></option>
+                        <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
                     </datalist>
                     <span (click)="openWorkOrderFindForm()"  [hidden]="isDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -110,7 +110,7 @@
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-12">
-                        <button button class="btn btn-md btn-primary" [disabled]="record.ncsn || isDisabled() || domain.currentSelectedRecord.RStatus == 'I' || domain.newRecord == true || (domain.recordEdited && !allowNavigationOnSaveButtonEnabled) || !(record.repairSn > 0)" (click)="generateNcStart(record)">{{vari[0].GENERATE_NC}}</button>
+                        <button button class="btn btn-md btn-primary" [disabled]="record.ncsn || isDisabled() || domain.newRecord == true  || domain.currentSelectedRecord.RStatus == 'I'|| (domain.recordEdited && !allowNavigationOnSaveButtonEnabled) || !(record.repairSn > 0)" (click)="generateNcStart(record)">{{vari[0].GENERATE_NC}}</button>
                     </div>
                 </div>
             </div>
