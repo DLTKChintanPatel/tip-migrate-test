@@ -147,6 +147,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     cureTypeArray: keyValueType[];
     itemTypeArray: keyValueType[];
     softwareTypeArray: keyValueType[];
+    shelfLifeCalcDateTypeArray: keyValueType[];
     gridHelper: GridHelper;
     gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>;
     uiConfig: AcItemMasterUiConfig;
@@ -731,6 +732,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.itemMasterRecord.businessUnit = this.userData.businessUnit;
         this.itemMasterRecord.gitemMasterPk = 0;
         this.itemMasterRecord.cureType = 'N/A';
+        this.itemMasterRecord.shelfLifeCalcDateType = 'I';
         this.itemMasterRecord.requalificationLimit = 0;
         this.itemMasterRecord.tcmOverConsumptionVld = "N";
         this.itemMasterRecord.sendBuyerMatOverConsNotif = "F";
@@ -1134,6 +1136,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.setElementState("treatInventoryAsSingleItem", this.itemMasterRecord.temperatureControlledItem == "T" ? "F" : "T", "O", "F");
         this.setElementState("matHandlingLifeMinutes", "F", "O", "F");
         this.setElementState("matHandlingLifeWarnMinutes", "F", "O", "F");
+        this.setElementState("shelfLifeCalcDateType", "F", "O", "F");
 
         this.updateIntervalControlEnabled();
     }
@@ -1894,6 +1897,24 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "REQUIRE_MANUFACTURE_DATE"
+            },
+            {
+                "id": "shelfLifeCalcDateType",
+                "elementType": "radiogroup",
+                "displayLabelID": "SHELF_LIFE_CALC_DATE_TYPE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.itemMasterRecord,
+                "bindValue": "shelfLifeCalcDateType",
+                "ngChangeEvent": this.dataChanged.bind(this),
+                "radioGroupOptions": this.shelfLifeCalcDateTypeArray,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "SHELF_LIFE_CALC_DATE_TYPE"
             },
             {
                 "id": "warnDaysPastManufacture",

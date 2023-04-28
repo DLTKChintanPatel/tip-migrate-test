@@ -430,14 +430,14 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label>{{vari[0].DATE_OF_MANUFACTURE}}</label>
+                <label>{{vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED}}</label>
                 <!-- <span class="required" [hidden]="!domain.newRecord && record.requireManufactureDate == 'T'">*</span> -->
             </div>
             <div class="row">
                 <input class="form-control" [disabled]="disableEditRecord()" type="date" max="9999-12-31" [(ngModel)]="record.manufactureDate"
                 [ngClass]="{'required-field': domain.newRecord && record.requireManufactureDate == 'T'}"
                 id="manufactureDate" (ngModelChange)="dataChanged()" style="width:80%" (blur)="updateExpirationDate()"
-                (focus)="helpModalListener(vari[0].DATE_OF_MANUFACTURE, 'DATE_OF_MANUFACTURE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:30')">
+                (focus)="helpModalListener(vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED, 'DATE_OF_INV_MANUFACTURE_SHIPPED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:30')">
             </div>
         </div>
         <div class="col-xs-4">
@@ -451,16 +451,15 @@
             </div>
         </div>
     </div>
-    <div class="row">
+    <div class="row">        
         <div class="col-xs-4">
             <div class="row">
-                <label>{{vari[0].REQUALIFICATIONS_PERFORMED}}</label>
+                <label>{{vari[0].SHELF_LIFE_CALCULATION_DATE_LABEL}}</label>
+                <!-- <span class="required" [hidden]="!domain.newRecord && record.requireManufactureDate == 'T'">*</span> -->
             </div>
             <div class="row">
-                <input class="form-control" [disabled]="true" type="text" validateNumber
-                        [(ngModel)]="record.requalificationPerformed"
-                        style="width:80%"
-                        (focus)="helpModalListener(vari[0].REQUALIFICATIONS_PERFORMED, 'REQUALIFICATIONS_PERFORMED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:32')">
+                <input type="radio" readonly [checked]="shelfLifeCalcDateType && shelfLifeCalcDateType != 'N/A'" />
+					{{shelfLifeCalcDateType}}
             </div>
         </div>
         <div class="col-xs-4">
@@ -485,12 +484,13 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label>{{vari[0].RECEIVER_DISPOSITION}}</label>
+                <label>{{vari[0].REQUALIFICATIONS_PERFORMED}}</label>
             </div>
             <div class="row">
-                <input class="form-control" [disabled]="true" type="text" [(ngModel)]="record.receiverDisposition"
-                       style="width:80%" name="none" autocomplete="off"
-                       (focus)="helpModalListener(vari[0].RECEIVER_DISPOSITION, 'RECEIVER_DISPOSITION', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:35')">
+                <input class="form-control" [disabled]="true" type="text" validateNumber
+                        [(ngModel)]="record.requalificationPerformed"
+                        style="width:80%"
+                        (focus)="helpModalListener(vari[0].REQUALIFICATIONS_PERFORMED, 'REQUALIFICATIONS_PERFORMED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:32')">
             </div>
         </div>
         <div class="col-xs-4">
@@ -520,19 +520,12 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label>{{vari[0].RECEIVED_BY}}</label>
+                <label>{{vari[0].RECEIVER_DISPOSITION}}</label>
             </div>
             <div class="row">
-                <input capitalize="true" [disabled]="true"
-                         class="form-control" type="text"
-                        [(ngModel)]="record.receivedBy"
-                        style="width:80%" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].RECEIVED_BY, 'RECEIVED_BY', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:38')">
-                    <span
-                        (click)="drilldownInfoOpen('RECEIVED_BY')"
-                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
-                        class="form-control-feedback"><i class="glyphicon glyphicon-question-sign"></i></span>
-                        
+                <input class="form-control" [disabled]="true" type="text" [(ngModel)]="record.receiverDisposition"
+                       style="width:80%" name="none" autocomplete="off"
+                       (focus)="helpModalListener(vari[0].RECEIVER_DISPOSITION, 'RECEIVER_DISPOSITION', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:35')">
             </div>
         </div>
         <div class="col-xs-4">
@@ -563,18 +556,19 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                <label>{{vari[0].RECEIVED_BY}}</label>
             </div>
             <div class="row">
-                <select id="stockRoomLocation" [(ngModel)]="record.stockRoomLocation"
-                    class="form-control" (ngModelChange)="dataChanged()"
-                    [ngClass]="{'required-field': domain.imSetup.stockRoomLocationValidate === 'V'}"
-                    [disabled]="disableEditRecord()"
-                    style="width:80%" autocomplete="off">
-                    <option *ngFor="let temp of gtLocationList" value="{{temp.location}}">
-                        {{temp.location + (temp.locationDesc ? ' - ' + temp.locationDesc : '')}}
-                    </option>
-                </select>
+                <input capitalize="true" [disabled]="true"
+                         class="form-control" type="text"
+                        [(ngModel)]="record.receivedBy"
+                        style="width:80%" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].RECEIVED_BY, 'RECEIVED_BY', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:38')">
+                    <span
+                        (click)="drilldownInfoOpen('RECEIVED_BY')"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
+                        class="form-control-feedback"><i class="glyphicon glyphicon-question-sign"></i></span>
+                        
             </div>
         </div>
         <div class="col-xs-4">
@@ -606,6 +600,22 @@
         </div>
     </div>
     <div class="row">
+        <div class="col-xs-4">
+            <div class="row">
+                <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
+            </div>
+            <div class="row">
+                <select id="stockRoomLocation" [(ngModel)]="record.stockRoomLocation"
+                    class="form-control" (ngModelChange)="dataChanged()"
+                    [ngClass]="{'required-field': domain.imSetup.stockRoomLocationValidate === 'V'}"
+                    [disabled]="disableEditRecord()"
+                    style="width:80%" autocomplete="off">
+                    <option *ngFor="let temp of gtLocationList" value="{{temp.location}}">
+                        {{temp.location + (temp.locationDesc ? ' - ' + temp.locationDesc : '')}}
+                    </option>
+                </select>
+            </div>
+        </div>
         <div class="col-xs-4">
             <div class="row">
                 <label>{{vari[0].PARENT_INVENTORY_ITEM_NUMBER}}</label>
