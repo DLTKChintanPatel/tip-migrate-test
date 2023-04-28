@@ -99,7 +99,7 @@
                     (focus)="helpModalListener(vari[0].AGENT_STATUS, 'AGENT_STATUS', 'de2d8be7c68c567fb864400da487d27424fa40c4e6ed176f040de63857033a75:8')"/>    
                 </div>
                 <div class="col-md-2">
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="getAgentDetailRiWarningSchedule()"><i class="fa fa-refresh"></i></button>
+                    <button style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="screenIsViewOnly" (click)="getAgentDetailRiWarningSchedule()"><i class="fa fa-refresh"></i></button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
