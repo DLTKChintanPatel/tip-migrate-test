@@ -17,6 +17,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "RiResultCSVFileGenerateController")
 public class RiResultCSVFileGenerateController {
     final static Logger logger = LogManager.getLogger(RiResultCSVFileGenerateController.class);
@@ -24,22 +30,30 @@ public class RiResultCSVFileGenerateController {
     @Autowired
     RiResultCSVFileGenerateService riResultCSVFileGenerateService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/ri/downloadCSV", method = RequestMethod.POST)
     public ResponseEntity<byte[]> csvGenerate(@ModelAttribute("data") byte[] data) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2"};
         try {
-            String fileName = System.getProperty("user.home")+"/ri.csv";
-            ReportResponseDTO attachment = riResultCSVFileGenerateService.generateCSV(fileName,new ObjectMapper().readValue(data, RiResultCSVGenerateRequestDTO.class));
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                String fileName = System.getProperty("user.home") + "/ri.csv";
+                ReportResponseDTO attachment = riResultCSVFileGenerateService.generateCSV(fileName, new ObjectMapper().readValue(data, RiResultCSVGenerateRequestDTO.class));
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            headers.setContentDispositionFormData("attachment", filename);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();

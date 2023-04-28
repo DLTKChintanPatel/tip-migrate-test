@@ -27,6 +27,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 
 @RestController(value = "SpecificInstructionController")
 public class SpecificInstructionController {
@@ -40,13 +46,21 @@ public class SpecificInstructionController {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/getspecificinstructionqueryresult", method = RequestMethod.PUT)
     public SpecificInstructionQueryResponseDTO getSpecificInstruction(@RequestBody SFEInstructionDataRequestDTO request) {
         SpecificInstructionQueryResponseDTO response = null;
-        
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218", "SFEfrmManufacturingPlan822"};
         try {
-            response = shopFloorService.getSpecificInstructionQueryResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getSpecificInstructionQueryResult(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new SpecificInstructionQueryResponseDTO();
@@ -60,25 +74,31 @@ public class SpecificInstructionController {
     @RequestMapping(value = "/saveorupdatespecificinstructiondata", method = RequestMethod.PUT)
     public SaveSpecificInstructionResponseDTO saveOrUpdateSpecificInstructionData(@RequestBody SaveSpecificInstructionRequestDTO request) {
         SaveSpecificInstructionResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218", "SFEfrmManufacturingPlan822"};
         try {
-            response = shopFloorService.saveOrUpdateSpecificInstruction(request);
-            if(request.getSnSpecificInstruction() != null 
-                    && request.getSnSpecificInstruction().getWorkOrder() != null 
-                    && !"N/A".equals(request.getSnSpecificInstruction().getWorkOrder())){
-                
-                String step = null;
-                if (request.getSnSpecificInstruction().getStepOrder() != null) {
-                    step = request.getSnSpecificInstruction().getStepOrder().toString();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.saveOrUpdateSpecificInstruction(request);
+                if (request.getSnSpecificInstruction() != null
+                        && request.getSnSpecificInstruction().getWorkOrder() != null
+                        && !"N/A".equals(request.getSnSpecificInstruction().getWorkOrder())) {
+
+                    String step = null;
+                    if (request.getSnSpecificInstruction().getStepOrder() != null) {
+                        step = request.getSnSpecificInstruction().getStepOrder().toString();
+                    }
+                    final String businessUnit = request.getSnSpecificInstruction().getBusinessUnit();
+                    WorkOrderUpdateNotificationDTO payload =
+                            new WorkOrderUpdateNotificationDTO();
+                    payload.setWorkOrder(request.getSnSpecificInstruction().getWorkOrder());
+                    payload.setForWOInst(true);
+                    payload.setAuthorInfo(userInfo);
+                    payload.setOperationStep(step);
+                    payload.setBusinessUnit(request.getSnSpecificInstruction().getBusinessUnit());
+                    pushNotificationService.publish(businessUnit, payload);
                 }
-                final String businessUnit = request.getSnSpecificInstruction().getBusinessUnit();
-                WorkOrderUpdateNotificationDTO payload = 
-                        new WorkOrderUpdateNotificationDTO();
-                payload.setWorkOrder(request.getSnSpecificInstruction().getWorkOrder());
-                payload.setForWOInst(true);
-                payload.setAuthorInfo(userInfo);
-                payload.setOperationStep(step);
-                payload.setBusinessUnit(request.getSnSpecificInstruction().getBusinessUnit());
-                pushNotificationService.publish(businessUnit, payload);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -92,8 +112,14 @@ public class SpecificInstructionController {
     @RequestMapping(value = "/deletespecificinstructiondata", method = RequestMethod.PUT)
     public SuccessDTO deletespecificinstructiondata(@RequestBody DeleteSpecificInstructionRequestDTO request) {
         SuccessDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218", "SFEfrmManufacturingPlan822"};
         try {
-            response = shopFloorService.deleteSpecificInstructionData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.deleteSpecificInstructionData(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new SuccessDTO();
@@ -106,9 +132,15 @@ public class SpecificInstructionController {
     @RequestMapping(value = "/getSpecInstOperationInfo", method = RequestMethod.PUT)
     public GetSpecInstOperationInfoResponseDTO getSpecInstOperationInfo (@RequestBody GetSpecInstOperationInfoRequestDTO req) {
         GetSpecInstOperationInfoResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218", "SFEfrmManufacturingPlan822"};
         try {
-            if(req != null && req.validate()) {
-                response = shopFloorService.getSpecInstOperationInfo(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.getSpecInstOperationInfo(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

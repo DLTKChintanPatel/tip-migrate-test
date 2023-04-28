@@ -89,6 +89,12 @@ import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "WorkOrderControllerSN")
 public class WorkOrderController {
 
@@ -109,11 +115,14 @@ public class WorkOrderController {
     @Autowired
     private PushNotificationService pushNotificationService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/workorder/getserials", method = RequestMethod.PUT)
     public WorkOrderSerialsResponseDTO getWorkOrderSerials(@RequestBody WorkOrderRequestDTO woSerialsReqDTO, HttpServletRequest request) {
         String workOrder = woSerialsReqDTO.getWorkOrder();
         String businessUnit = woSerialsReqDTO.getBusinessUnit();
-
+        //this end-point is not being called from front-end
         WorkOrderSerialsResponseDTO workOrderResponseDTO = null;
         try {
             workOrderResponseDTO = workOrderService.getWOSerials(workOrder, businessUnit);
@@ -128,6 +137,7 @@ public class WorkOrderController {
 
     @RequestMapping(value = "/sfs/getWorkOrderSerialsAndStatus", method = RequestMethod.PUT)
     public WorkOrderSerialsAndStatusResponseDTO getWorkOrderSerials(@RequestBody WorkOrderSerialsAndStatusRequestDTO workOrderSerialsAndStatusRequestDTO, HttpServletRequest request) {
+        //this end-point is being called from dashboard
         String workOrder = workOrderSerialsAndStatusRequestDTO.getWorkOrder();
         String partNum = workOrderSerialsAndStatusRequestDTO.getPartNum();
         String businessUnit = workOrderSerialsAndStatusRequestDTO.getBusinessUnit();
@@ -172,10 +182,16 @@ public class WorkOrderController {
     @RequestMapping(value = "/getWorkOrderOperationsList", method = RequestMethod.PUT)
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(@RequestBody WorkOrderOperationRequestDTO request) {
         WorkOrderOperationsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            logger.debug("TWJ-8149: Started Fetching Operation List.");
-            if (request.getWorkOrder() != null && request.getRouteRev() != 0 && request.validate()) {
-                response = workOrderService.getWorkOrderOperationsList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                logger.debug("TWJ-8149: Started Fetching Operation List.");
+                if (request.getWorkOrder() != null && request.getRouteRev() != 0 && request.validate()) {
+                    response = workOrderService.getWorkOrderOperationsList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
             logger.debug("TWJ-8149: Completed Fetching Operation List.");
         } catch (Throwable th) {
@@ -190,6 +206,7 @@ public class WorkOrderController {
     @RequestMapping(value = "/getGSerialAssignRecords", method = RequestMethod.PUT)
     public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(@RequestBody GetGSerialAssignRecordsRequestDTO request) {
         GetGSerialAssignRecordsResponseDTO response = null;
+        //this end-point is being called from tip-sfe-clock component
         try {
             response = workOrderService.getGSerialAssignRecords(request);
         } catch (Throwable th) {
@@ -204,6 +221,7 @@ public class WorkOrderController {
     @RequestMapping(value = "/getWorkOrder", method = RequestMethod.PUT)
     public WorkOrderResponseDTO getWorkOrder(@RequestBody WorkOrderRequestDTO request) {
         WorkOrderResponseDTO response = null;
+        //this end-point is being called widely throughout the application along with generic-approval
         try {
             if (request.validate()) {
                 response = workOrderService.getWorkOrder(request);
@@ -220,9 +238,15 @@ public class WorkOrderController {
     @RequestMapping(value = "/getPreWOQueryData", method = RequestMethod.PUT)
     public WorkOrderPreQueryResponseDTO getFracasIdentifier(@RequestBody WorkOrderQueryRequestDTO request) {
         WorkOrderPreQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if (request.validate()) {
-                response = workOrderService.getPreWOQueryData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = workOrderService.getPreWOQueryData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             response = new WorkOrderPreQueryResponseDTO();
@@ -236,9 +260,15 @@ public class WorkOrderController {
     @RequestMapping(value = "/getWOQueryResult", method = RequestMethod.PUT)
     public WorkOrderQueryResponseDTO getWOQueryResult(@RequestBody WorkOrderQueryRequestDTO request) {
         WorkOrderQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if (request.validate()) {
-                response = workOrderService.getWOQueryResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = workOrderService.getWOQueryResult(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             response = new WorkOrderQueryResponseDTO();
@@ -253,25 +283,31 @@ public class WorkOrderController {
     @RequestMapping(value = "/saveOrUpdateWorkOrderData", method = RequestMethod.PUT)
     public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(@RequestBody SaveWorkOrderDataRequestDTO request) throws Throwable {
         SaveWorkOrderResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if ( request != null && request.validate() ) {
-                response = workOrderService.saveOrUpdateWorkOrderData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = workOrderService.saveOrUpdateWorkOrderData(request);
 
-                if(response.getWoOperationStepsList() != null && response.getWoOperationStepsList().size()>0){
-                    GWorkOrders r = response.getWorkOrder();
-                    final String businessUnit = r.getBusinessUnit();
-                    WorkOrderUpdateNotificationDTO payload
-                            = new WorkOrderUpdateNotificationDTO();
-                    payload.setWorkOrderInfo(r);
-                    payload.setAuthorInfo(userInfo);
-                    payload.setWorkOrderRevision(r.getWorkOrderRevision());
-                    payload.setStepOrderChangeNotification(true);
-                    pushNotificationService.publish(businessUnit, payload);
+                    if (response.getWoOperationStepsList() != null && response.getWoOperationStepsList().size() > 0) {
+                        GWorkOrders r = response.getWorkOrder();
+                        final String businessUnit = r.getBusinessUnit();
+                        WorkOrderUpdateNotificationDTO payload
+                                = new WorkOrderUpdateNotificationDTO();
+                        payload.setWorkOrderInfo(r);
+                        payload.setAuthorInfo(userInfo);
+                        payload.setWorkOrderRevision(r.getWorkOrderRevision());
+                        payload.setStepOrderChangeNotification(true);
+                        pushNotificationService.publish(businessUnit, payload);
+                    }
+
+                } else {
+                    response = new SaveWorkOrderResponseDTO();
+                    response.setMessage("REQUEST_PARAMS_INVALID");
                 }
-                
-            } else {
-                response = new SaveWorkOrderResponseDTO();
-                response.setMessage("REQUEST_PARAMS_INVALID");
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -285,12 +321,18 @@ public class WorkOrderController {
     @RequestMapping(value = "/updateWorkOrder", method = RequestMethod.PUT)
     public SaveWorkOrderResponseDTO updateWorkOrder(@RequestBody SaveWorkOrderDataRequestDTO request) throws Throwable {
         SaveWorkOrderResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if ( request != null && request.validate() ) {
-                response = workOrderService.updateWorkOrder(request);
-            } else {
-                response = new SaveWorkOrderResponseDTO();
-                response.setMessage("REQUEST_PARAMS_INVALID");
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = workOrderService.updateWorkOrder(request);
+                } else {
+                    response = new SaveWorkOrderResponseDTO();
+                    response.setMessage("REQUEST_PARAMS_INVALID");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -304,9 +346,15 @@ public class WorkOrderController {
     @RequestMapping(value = "/deleteWorkOrderData", method = RequestMethod.PUT)
     public BaseDTO deleteRoutingData(@RequestBody WorkOrderQueryRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if (req != null && req.validate()) {
-                response = workOrderService.deleteWorkOrderData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = workOrderService.deleteWorkOrderData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -320,9 +368,15 @@ public class WorkOrderController {
     @RequestMapping(value = "wo/validatePartNumAndPopulate", method = RequestMethod.PUT)
     public validatePartNumAndPopulateResponseDTO validatePartNumber(@RequestBody validatePartNumAndPopulateRequestDTO req) {
         validatePartNumAndPopulateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if (req != null) {
-                response = workOrderService.validatePartNumAndPopulate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = workOrderService.validatePartNumAndPopulate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -335,9 +389,15 @@ public class WorkOrderController {
     @RequestMapping( value = "wo/getWorkOrderNotes", method = RequestMethod.PUT )
     public WorkOrderNotesResponseDTO getOperationNotes ( @RequestBody WorkOrderNotesRequestDTO req ) {
         WorkOrderNotesResponseDTO response = new WorkOrderNotesResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if (req != null && req.validate()) {
-                response = workOrderService.getWorkOrderNotes( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = workOrderService.getWorkOrderNotes(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             System.out.println( req.toString() );
@@ -353,9 +413,15 @@ public class WorkOrderController {
     @RequestMapping( value = "wo/updateWorkOrderNotes", method = RequestMethod.PUT )
     public WorkOrderNotesResponseDTO updateOperationNotes ( @RequestBody WorkOrderNotesRequestDTO req ) {
         WorkOrderNotesResponseDTO response = new WorkOrderNotesResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if (req != null && req.validate()) {
-                response = workOrderService.updateWorkOrderNotes( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = workOrderService.updateWorkOrderNotes(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             System.out.println( req.toString() );
@@ -371,9 +437,15 @@ public class WorkOrderController {
     @RequestMapping( value = "wo/getWoSerialNumbers", method = RequestMethod.PUT )
     public WoSerialNumbersResponseDTO getWoSerialNumbers ( @RequestBody WoSerialNumbersRequestDTO req ) {
         WoSerialNumbersResponseDTO response = new WoSerialNumbersResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "MDfrmWorkOrder953", "NCfrmNcProcess65"};
         try {
-            if (req != null) {
-                response = workOrderService.getWoSerialNumbers( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = workOrderService.getWoSerialNumbers(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             System.out.println( req.toString() );
@@ -389,9 +461,15 @@ public class WorkOrderController {
     @RequestMapping( value = "wo/getWoPickList", method = RequestMethod.PUT )
     public WoPickListResponseDTO getWoPickList ( @RequestBody WoPickListRequestDTO req ) {
         WoPickListResponseDTO response = new WoPickListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if (req != null) {
-                response = workOrderService.getWoPickList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = workOrderService.getWoPickList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             System.out.println( req.toString() );
@@ -407,9 +485,15 @@ public class WorkOrderController {
     @RequestMapping( value = "wo/getWoBOM", method = RequestMethod.PUT )
     public WoBOMResponseDTO getWoBOM ( @RequestBody WoBOMRequestDTO req ) {
         WoBOMResponseDTO response = new WoBOMResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null) {
-                response = workOrderService.getWoBOM( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = workOrderService.getWoBOM(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             System.out.println( req.toString() );
@@ -424,10 +508,16 @@ public class WorkOrderController {
     @RequestMapping( value = "wo/getWoOpStepRel", method = RequestMethod.PUT )
     public WoOpStepRelResponseDTO getWoOpStepRel ( @RequestBody WoOpStepRelRequestDTO req ) {
         WoOpStepRelResponseDTO response = new WoOpStepRelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            logger.debug("TWJ-8149: Started API call from MD Work Order.");
-            if (req != null) {
-                response = workOrderService.getWoOpStepRel( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                logger.debug("TWJ-8149: Started API call from MD Work Order.");
+                if (req != null) {
+                    response = workOrderService.getWoOpStepRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
             logger.debug("TWJ-8149: End API call from MD Work Order.");
         } catch ( Exception e ) {
@@ -442,20 +532,26 @@ public class WorkOrderController {
     @RequestMapping(value = "/workOrderTravelerReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadWorkOrderTravelerReport(@RequestBody WorkOrderQueryRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeWOTravelerRpt858", "SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            ReportResponseDTO attachment = workOrderService.generateWorkOrderTravelerReport(req);
-            byte[] contents = attachment.getAttachment();
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(filename)
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = workOrderService.generateWorkOrderTravelerReport(req);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -470,6 +566,7 @@ public class WorkOrderController {
     @RequestMapping(value = "/workInstructionChangeEventReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> workInstructionChangeEventReport(@ModelAttribute WorkOrderQueryRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        //this end-point is not being called from front-end
         try {
             ReportResponseDTO attachment = workOrderService.generateWorkInstructionChangeEventReport(req);
             byte[] contents = attachment.getAttachment();
@@ -495,9 +592,15 @@ public class WorkOrderController {
     
     @RequestMapping(value = "wo/integration/WOComplete", method = RequestMethod.PUT)
     public @ResponseBody WorkOrderCompleteResponse calculateWorkOrderComplete(@RequestBody WorkOrderCompleteRequest req) {
-        WorkOrderCompleteResponse resp = new WorkOrderCompleteResponse(); 
+        WorkOrderCompleteResponse resp = new WorkOrderCompleteResponse();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5"};
         try {
-            resp = workOrderService.calculateWorkOrderComplete(req, false, null);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                resp = workOrderService.calculateWorkOrderComplete(req, false, null);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error("Exception occurred during WO Complete verification", e);
             
@@ -519,9 +622,15 @@ public class WorkOrderController {
     @RequestMapping(value = "wo/getActiveWorkOrder", method = RequestMethod.PUT)
     public ActiveWorkOrderResponseDTO getActiveWorkOrder(@RequestBody ActiveWorkOrderRequestDTO request) {
         ActiveWorkOrderResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmMaterialAllocation998"};
         try{
-            if(request != null && request.validate()) {
-                response = workOrderService.getActiveWorkOrder(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = workOrderService.getActiveWorkOrder(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -535,6 +644,7 @@ public class WorkOrderController {
     @RequestMapping(value = "wo/workOrderApprovalValidate", method = RequestMethod.PUT)
     public WorkOrderApprovalValidationResponseDTO getWorkOrderApprovalValidation(@RequestBody WorkOrderApprovalValidationRequestDTO request) {
         WorkOrderApprovalValidationResponseDTO response = null;
+        //this end-point is being called from generic-approval component
         try{
             if(request != null && request.validate()) {
                 response = workOrderService.getWorkOrderApprovalValidation(request);
@@ -551,9 +661,15 @@ public class WorkOrderController {
     @RequestMapping(value = "/wo/getMatchingWorkOrderOperationStepsRecord", method = RequestMethod.PUT)
     public WorkOrderOperationResponseDTO getWorkOrderOperationStepsListFindForm(@RequestBody GetGWorkOrderOperationStepsListRequestDTO request) {
         WorkOrderOperationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (request != null && request.validate()) {
-                response = workOrderService.getWorkOrderOperationStepsRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = workOrderService.getWorkOrderOperationStepsRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -567,9 +683,15 @@ public class WorkOrderController {
     @RequestMapping(value = "/wo/getGSerialAssignRecordsForWos", method = RequestMethod.PUT)
     public GSerialAssignRecordsForWosResponse getGSerialAssignRecordsForWos(@RequestBody GSerialAssignRecordsForWosRequest request) {
         GSerialAssignRecordsForWosResponse response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (request != null && request.validate()) {
-                response = workOrderService.getGSerialAssignRecordsForWos(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = workOrderService.getGSerialAssignRecordsForWos(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -583,9 +705,15 @@ public class WorkOrderController {
     @RequestMapping(value = "/checkForPrintableWorkOrderTravelerReports", method = RequestMethod.PUT)
     public WorkOrderTravellerValidationResponseDTO checkForPrintableWOTravelerReports(@RequestBody WorkOrderQueryRequestDTO request) {
         WorkOrderTravellerValidationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeWOTravelerRpt858"};
         try {
-            if (request != null && request.validate()) {
-                response = workOrderService.checkForPrintableWorkOrders(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = workOrderService.checkForPrintableWorkOrders(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -599,9 +727,15 @@ public class WorkOrderController {
     @RequestMapping(value = "/getSfePriority", method = RequestMethod.PUT)
     public SfePriorityResponseDTO getSfePriority(@RequestBody GetSfePriorityRequestDTO request) {
         SfePriorityResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if (request !=null && request.validate()) {
-                response = workOrderService.getSfePriority(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = workOrderService.getSfePriority(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -615,9 +749,15 @@ public class WorkOrderController {
     @RequestMapping(value ="/updateSaveSfePriority", method = RequestMethod.PUT)
     public SfePriorityResponseDTO updateSaveSfePriority(@RequestBody UpdateOrSaveSfePriorityRequestDTO request) {
         SfePriorityResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if(request != null && request.validate()) {
-                response = workOrderService.updateSaveSfePriority(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = workOrderService.updateSaveSfePriority(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -631,9 +771,15 @@ public class WorkOrderController {
     @RequestMapping(value = "/deleteSfePriority", method = RequestMethod.PUT)
     public BaseDTO deleteSfePriority(@RequestBody UpdateOrSaveSfePriorityRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if(request != null && request.validate()) {
-                response = workOrderService.deleteSfePriority(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = workOrderService.deleteSfePriority(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         }catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -647,9 +793,15 @@ public class WorkOrderController {
     @RequestMapping(value = "/getSfeWorkOrderPriorityList", method = RequestMethod.PUT)
     public GetSfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(@RequestBody BaseRequestDTO request) {
         GetSfeWorkOrderPriorityListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeWorkOrderPriority828", "MDfrmWorkOrder953"};
         try {
-            if (request != null && request.validate()) {
-                response = workOrderService.getSfeWorkOrderPriorityList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = workOrderService.getSfeWorkOrderPriorityList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -663,9 +815,15 @@ public class WorkOrderController {
     @RequestMapping(value ="wo/massUpdateSaveSfePriority", method = RequestMethod.PUT)
     public MassUpdateOrSaveSfePriorityResponseDTO massUpdateSaveSfePriority(@RequestBody MassUpdateOrSaveSfePriorityRequsetDTO request) {
         MassUpdateOrSaveSfePriorityResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if(request != null && request.validate()) {
-                response = workOrderService.massUpdateSaveSfePriority(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = workOrderService.massUpdateSaveSfePriority(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -679,6 +837,7 @@ public class WorkOrderController {
     @RequestMapping(value = "/workInstChangeEvent", method = RequestMethod.PUT)
     public WorkInstChangeEventResponseDTO workInstChangeEvent(@RequestBody WorkInstChangeEventRequestDTO req) {
         WorkInstChangeEventResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = workOrderService.workInstChangeEvent(req);
@@ -708,6 +867,7 @@ public class WorkOrderController {
     @RequestMapping(value = "/workInstCancelEvent", method = RequestMethod.PUT)
     public WorkInstChangeEventResponseDTO workInstCancelEvent(@RequestBody WorkInstChangeEventRequestDTO req) {
         WorkInstChangeEventResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = workOrderService.workInstCancelEvent(req);
@@ -724,6 +884,7 @@ public class WorkOrderController {
     @RequestMapping(value = "/workInstAtChangeEvent", method = RequestMethod.PUT)
     public WorkInstChangeEventResponseDTO workInstAtChangeEvent(@RequestBody WorkInstChangeEventRequestDTO req) {
         WorkInstChangeEventResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = workOrderService.workInstAtChangeEvent(req);
@@ -740,6 +901,7 @@ public class WorkOrderController {
     @RequestMapping(value = "wo/workInstChangeEvents", method = RequestMethod.PUT)
     public WorkInstChangeEventResponseDTO workInstChangeEvents(@RequestBody ActiveWorkOrderRequestDTO req) {
         WorkInstChangeEventResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && StringUtils.isNotEmpty(req.getWorkOrder())) {
                 response = workOrderService.workInstChangeEvents(req);
@@ -763,6 +925,7 @@ public class WorkOrderController {
     @RequestMapping(value = "/workOrderPlanApprovalUpdate", method = RequestMethod.PUT)
     public WorkInstChangeEventResponseDTO workOrderPlanApprovalUpdate(@RequestBody WorkInstChangeEventRequestDTO req) {
         WorkInstChangeEventResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = workOrderService.workOrderPlanApprovalUpdate(req);
@@ -779,6 +942,7 @@ public class WorkOrderController {
     @RequestMapping(value = "api/autoAssignCustSerialNumbers", method = RequestMethod.PUT)
     public SuccessDTO apiAssignCustSerialNumbers(@RequestBody WorkOrderRequestDTO req) {
         SuccessDTO response = null;
+        //api call -> there is no loginId in request object
         try {
             if (req.validate()) {
                 response = shopFloorService.apiAssignCustSerialNumbers(req);
@@ -800,6 +964,7 @@ public class WorkOrderController {
     @RequestMapping(value = "wo/getGWorkOrderOperationStepList", method = RequestMethod.PUT)
     public GworkOrderOperationStepListResponseDTO getGWorkOrderOperationStepList(@RequestBody WoOpStepRelRequestDTO req) {
         GworkOrderOperationStepListResponseDTO response = new GworkOrderOperationStepListResponseDTO();
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = workOrderService.getGWorkOrderOperationStepList(req);
@@ -816,9 +981,15 @@ public class WorkOrderController {
     @RequestMapping(value = "wo/getWorkOrderAssociatedPlan", method = RequestMethod.PUT)
     public WorkOrderAssociatedPlanResponseDTO getWorkOrderAssociatedPlan(@RequestBody WorkOrderAssociatedPlanRequestDTO req) {
         WorkOrderAssociatedPlanResponseDTO response = new WorkOrderAssociatedPlanResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953"};
         try {
-            if (req != null && req.validate()) {
-                response = workOrderService.getWorkOrderAssociatedPlan(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = workOrderService.getWorkOrderAssociatedPlan(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -831,6 +1002,7 @@ public class WorkOrderController {
     @RequestMapping(value = "wo/updateWorkOrderHoldStep", method = RequestMethod.PUT)
     public WorkOrderResponseDTO updateWorkOrderHoldStep(@RequestBody UpdateWorkOrderHoldStepRequestDTO req) {
         WorkOrderResponseDTO response = new WorkOrderResponseDTO();
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = workOrderService.updateWorkOrderHoldStep(req);

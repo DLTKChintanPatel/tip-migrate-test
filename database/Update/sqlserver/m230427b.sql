@@ -95,14 +95,7 @@ Begin
 	  INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME) VALUES ('SFE_WO', 1399, 7, 'SFE_DL', 'text', 'plannerMRU', NULL);
 	End;
 
-	set @cnt = dbo.columnExists('Q_SAVED_QUERY', 'ADDITIONAL_PROPERTIES');
-	if @cnt < 1
-	begin
-		ALTER TABLE Q_SAVED_QUERY ADD ADDITIONAL_PROPERTIES NVARCHAR(MAX) NULL;
-	end;
-
 	
-
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
