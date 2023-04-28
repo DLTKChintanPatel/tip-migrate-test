@@ -2,7 +2,7 @@
 import lodash from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { InventoryMasterCommonController } from "../inventoryMasterCommon.controller";
+import { InventoryMasterCommonController, keyValueType } from "../inventoryMasterCommon.controller";
 import { InventoryMasterListService } from "./inventoryMasterList.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "../inventoryMaster.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -13,7 +13,7 @@ import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySource
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -66,6 +66,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     inventoryMasterMassListGridHelper: GridHelper;
     preReleaseNumberUpdate: string;
     clearPreReleaseNumber: string;
+    shelfLifeCalcDateType: string;
+    shelfLifeCalcDateTypeOptions: keyValueType[];
+    dateOfInvManRecShi: string;
 
     @ViewChild(GridComponent) inventoryMasterListGridComponent: GridComponent;
     @ViewChild(GridComponent) inventoryMasterMassListGridComponent: GridComponent;
@@ -361,6 +364,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.decreaseRemRoomMins = true;
         this.preReleaseNumberUpdate = null;
         this.clearPreReleaseNumber = "F";
+        this.shelfLifeCalcDateTypeOptions = this.getShelfLifeCalcDateTypeOptions();
+        this.shelfLifeCalcDateType = 'I';
+        this.dateOfInvManRecShi = null;
     }
 
     getInventoryMasterMassUpdateListGridConfig(self) {

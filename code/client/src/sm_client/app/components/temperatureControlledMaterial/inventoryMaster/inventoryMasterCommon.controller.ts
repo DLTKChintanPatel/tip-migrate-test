@@ -17,6 +17,11 @@ import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 
 type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate";
 
+export type keyValueType = {
+    displayValue: string,
+    displayKey: string
+}
+
 export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtenedType, modifiedType> {
     poReleaseNum?: string | number;
     dateOfInventory?: string | Date;
@@ -25,6 +30,7 @@ export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtene
     lifeLimitExpDate?: string | Date;
     contract?: string;
     priorityRating?: string;
+    dateOfReceiver?: string | Date;
 };
 
 

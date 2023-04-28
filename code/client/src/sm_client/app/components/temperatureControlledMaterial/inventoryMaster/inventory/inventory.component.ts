@@ -9,7 +9,7 @@ import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
@@ -70,6 +70,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     locationList: string[];
     locationCodeEdited: boolean;
     previousLocation: string;
+    shelfLifeCalcDateType: string;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
@@ -113,6 +114,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.poNumChanged = false;
         this.receiverNumberList = null;
         this.gtLocationList = [];
+        this.shelfLifeCalcDateType = 'N/A';
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList('partNumberMRU');
         this.workOrderMRUValues = this.tipSharedService.angularDataService.getMRUList("workOrderMRU");
         this.storageLocMRUValues = this.tipSharedService.angularDataService.getMRUList("storageLocMRU");
@@ -785,7 +787,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                         resolve({ "data": true });
                     }
                 } else if (inventory.requireManufactureDate == 'T' && !inventory.manufactureDate) {
-                    resolve({ "warningMessage": "PLEASE_ENTER_MANUFACTURE_DATE", "data": false, "focusElement": '#manufactureDate' });
+                    resolve({ "warningMessage": "PLEASE_ENTER_MANUFACTURE_RECEIPT_SHIPPED_DATE", "data": false, "focusElement": '#manufactureDate' });
                 } else if (inventory.manufactureDate && moment(inventory.manufactureDate).isAfter(date)) {
                     resolve({ "warningMessage": "MANUFACTURE_DATE_IN_FUTURE", "data": false, "focusElement": '#manufactureDate' });
                 } else if (inventory.shelfLifeExpirationDate && inventory.shelfLifeExpirationDate < date) {
