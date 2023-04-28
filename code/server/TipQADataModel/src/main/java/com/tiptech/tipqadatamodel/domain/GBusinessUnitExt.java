@@ -25,6 +25,8 @@ public class GBusinessUnitExt {
     private String sfeClockOnAutoPrompt;
     private String prvntNonHostStepLaborChrg;
 
+    private String enableEmailAgent;
+
     @JsonIgnore
     private GBusinessUnit gBusinessUnit;
 
@@ -161,5 +163,13 @@ public class GBusinessUnitExt {
 
     public void setPrvntNonHostStepLaborChrg(String prvntNonHostStepLaborChrg) {
         this.prvntNonHostStepLaborChrg = prvntNonHostStepLaborChrg;
+    }
+
+    public String getEnableEmailAgent() {
+        return enableEmailAgent;
+    }
+
+    public void setEnableEmailAgent(String enableEmailAgent) {
+        this.enableEmailAgent = enableEmailAgent;
     }
 }

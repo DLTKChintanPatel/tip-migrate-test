@@ -432,7 +432,7 @@ public class SerialNumberRangeService {
         } else if ( StringUtils.isEmpty( startingSn ) && StringUtils.isNotEmpty( endingSn ) ) {
             serials.add(endingSn);
         } else if (startingSn.length() != endingSn.length()) {
-            errMessage = "START_END_SERIAL_LENGTH_NOT_MATCH";
+            errMessage = "STARTING_AND_ENDING_SERIAL_NUMBERS_NEED_TO_BE_THE_SAME_LENGTH";
             isSuccessful = false;
             messageCode = 0;
         } else {          
