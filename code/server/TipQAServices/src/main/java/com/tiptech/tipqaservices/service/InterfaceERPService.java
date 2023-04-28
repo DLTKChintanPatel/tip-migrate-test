@@ -155,7 +155,8 @@ public class InterfaceERPService extends BaseBackgroundService {
         Boolean noNeedToTestConnection = (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()))
                 || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue()))
                 || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue()))
-                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.D365TOQA.getValue()));
+                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.D365TOQA.getValue()))
+                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOD365.getValue()));
 
         if (noNeedToTestConnection) {
             return true;

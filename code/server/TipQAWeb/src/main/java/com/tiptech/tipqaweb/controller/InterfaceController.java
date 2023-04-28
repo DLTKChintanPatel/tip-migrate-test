@@ -118,6 +118,9 @@ public class InterfaceController {
 
     @Autowired
     InterfaceTipQaToSAPService interfaceTipQaToSAPService;
+
+    @Autowired
+    InterfaceTipQaToD365Service interfaceTipQaToD365Service;
     
     @RequestMapping(value = "/interface/getProfile", method = RequestMethod.PUT)
     public @ResponseBody
@@ -520,6 +523,9 @@ public class InterfaceController {
                 } else if(request.getMrpType().equals(EnumTypes.MRP_TYPE.D365.getValue())
                         && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.D365TOQA.getValue())) {
                     processHandlerService = interfaceD365ToTipQaService;
+                } else if(request.getMrpType().equals(EnumTypes.MRP_TYPE.D365.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOD365.getValue())) {
+                    processHandlerService = interfaceTipQaToD365Service;
                 }
 
                 processAgentService.processAgentRunOnce(request, processHandlerService);
