@@ -1,10 +1,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgProject;
-import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -122,6 +119,11 @@ public class InterfaceD365ViewsToTipQaDAO {
         // todo: HostLastModifiedDAte Data type Date
         //stgRepairOrder.setHostLastModifiedDate("Modified_Date");
         return stgRepairOrder;
+    }
+
+    public StgPersonnel getPersonnel(){
+        StgPersonnel stgPersonnel = new StgPersonnel();
+        return stgPersonnel;
     }
 
 }
