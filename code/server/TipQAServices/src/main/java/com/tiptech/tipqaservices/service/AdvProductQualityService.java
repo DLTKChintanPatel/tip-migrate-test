@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.ApqTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.ApqTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ApqVoidDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ApqType;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -220,9 +222,12 @@ public class AdvProductQualityService extends BaseDAO {
 
     @Autowired
     private UtilService utilService;
-    
+
     @Autowired
     private ProjectDAO projectDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public ApqListResponseDTO queryApqList(QueryRequestDTO request) throws Throwable {
         ApqListResponseDTO response = new ApqListResponseDTO();
@@ -1154,8 +1159,10 @@ public class AdvProductQualityService extends BaseDAO {
                 prepareApqRecordForSaving(apqRecord, userInfo.getLoginId(), currentDate);
 
                 List<ApqAppr> apqApprList = advProductQualityDAO.getApprovalsForApqRecord(session, apqRecord.getApqsn(), apqRecord.getBusinessUnit(), false);
+                GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+                boolean sendEmail = "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent());
                 populateReassignFieldsAndSendEmail(apqRecord, typeHist, req.getNewApqWhoResp(), req.getCcLoginId(),
-                        req.getReassignCommentText(), true, false, apqApprList);
+                        req.getReassignCommentText(), sendEmail, false, apqApprList);
                 advProductQualityDAO.updateApqRecord(session, apqRecord);
                 updateActionHistory(session, apqRecord, apqRecord.getBusinessUnit(), userInfo.getLoginId(), apqRecord.getApqStatus(),
                         apqRecord.getApqStatus(), req.getReassignCommentText(), 0L);
