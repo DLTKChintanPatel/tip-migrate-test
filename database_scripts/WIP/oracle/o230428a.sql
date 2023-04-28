@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
-       date: 04/23/2023
+       date: 04/28/2023
    versions: 10.0.0.17
       issue: TWJ-6234
        desc: Add new column ENABLE_EMAIL_AGENT in G_BUSINESS_UNIT_EXT table
@@ -14,7 +14,7 @@ DECLARE
 	column_exists EXCEPTION;
 	PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o230423h1';
+  filename := 'o230428a';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin
