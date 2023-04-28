@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -251,6 +252,51 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             logExceptionForAgent(e, "InterfaceD365ToTipQaService.processWorkCenter", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Work Center", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    @Override
+    public Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        try {
+            response = processOperation(interfaceAgentLogDTO);
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentOperation", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    public Boolean processOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Operation filter 'companyID' is empty");
+                return false;
+            }
+
+            SessionFactory sessionFactoryDel = null;
+
+            if(!isNull(sessionFactoryDel)) {
+                try{
+                    ObjectMapper objectMapper = new ObjectMapper();
+                    JsonNode operationJson = objectMapper.createObjectNode(); // TODO: populate through API
+                    JsonNode ttQualityAssociationEntityJson = objectMapper.createObjectNode(); // TODO: populate through API
+                    StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(operationJson, ttQualityAssociationEntityJson, agentInfo);
+                } finally {
+                    // TODO
+                }
+            }
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processOperation", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Operation", interfaceAgentLogDTO);
         }
         return response;
     }
