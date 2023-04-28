@@ -565,7 +565,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.jobRecordIsEdited();
     }
 
-    isEditable(index: number) {
+    isJobCodeEditable(index: number) {
         return this.newRelation && ((this.tmBusinessUnitListData.length - 1) == index);
     }
 
