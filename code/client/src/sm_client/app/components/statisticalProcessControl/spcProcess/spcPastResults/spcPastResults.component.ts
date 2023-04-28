@@ -227,11 +227,11 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                         "workOrder":    this.domain.currentSelectedRecord.workOrder,
                         "businessUnit": this.domain.currentSelectedRecord.businessUnit
                     };
-                    workOrderPromise = this.angularDataService.getWorkOrder(params__).pipe(map(response => response.body));
+                    workOrderPromise = firstValueFrom(this.angularDataService.getWorkOrder(params__).pipe(map(response => response.body)));
                 } else {
                     workOrderPromise = Promise.resolve({ "data": { "workOrder": null } });
                 }
-                workOrderPromise.subscribe(data => {
+                workOrderPromise.then(data => {
                     let workOrder = data.workOrder;
                     let params = {
                         "loginId":                 this.userData.loginId,

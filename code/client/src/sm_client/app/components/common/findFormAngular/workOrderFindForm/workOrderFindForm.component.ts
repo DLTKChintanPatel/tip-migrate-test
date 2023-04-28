@@ -335,7 +335,11 @@ export class WorkOrderFindFormComponent implements OnInit {
         } else if (this.context === 'parent') {
             this.onOkClicked.emit(selectedRecord);
         } else {
-            this.onOkClickedMultiple.emit(selectedRecord);
+            if (this.multiSelect) {
+                this.onOkClickedMultiple.emit(selectedRecord);
+            } else {
+                this.onOkClicked.emit(selectedRecord);
+            }
         }
         
         this.findFormComponent.hideFindForm();

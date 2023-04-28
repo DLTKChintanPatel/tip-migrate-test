@@ -490,6 +490,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         this.listGridSelect(e.data, true);
                     }
                 } else {
+                    this.lastRowCLickedId = e.rowIndex;
                     this.clickTimer = setTimeout(() => {
                         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                             this.listGridSelect(e.data, false);
@@ -584,7 +585,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     listGridSelect(rowData: NcSQMListDTO, navigateToPage: boolean): void {
         $log.info('listGridSelect', rowData);
-        if (rowData && rowData.ncsn != this.domain.headerInfo.ncsn) {
+        if ( (rowData && rowData.ncsn != this.domain.headerInfo.ncsn) || 
+        (rowData && navigateToPage && rowData.ncsn == this.domain.headerInfo.ncsn) ) {
             this.domain.currentNcRecordIndex = this.domain.currentGridResults.indexOf(rowData);
             this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentNcRecordIndex];
             this.domain.setSelectedListRow(rowData);

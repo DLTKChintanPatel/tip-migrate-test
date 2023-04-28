@@ -330,6 +330,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     closureCommentsModel: string;
     thisContext: any;
     readOnlyForSupplierRestrictedUser: boolean;
+    dispositionManagerIndex: number;
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
@@ -1939,10 +1940,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     };
                     return firstValueFrom(this.ncDispositionService.getConfirmationChildNcSaving(paramsForChildNc))
                         .then(data => {
+                            
                             if (data.message == "FORCE_TO_CREATE_CHILD_NC") {
-                                this.forceNavigate = true;
-                                this.setSavedDipositionData();
-                                this.processChildNc();
+                                this.saveDispositionData(autoDisplayPopup).then(() => {
+                                    this.forceNavigate = true;
+                                    this.setSavedDipositionData();
+                                    this.processChildNc();
+                                });
+                               
                             } else {
                                 if (!this.domain.saveDispositionCalled) {
                                     return this.saveDispositionData(autoDisplayPopup).then(() => {});
@@ -2581,7 +2586,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         super.unlockNc(this.ncRecord.ncsn);
                     });
                 } else {
+                    this.dispositionManagerIndex = this.dispositionManagerGrid.getGridInstance().getRowIndexByKey(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
                     this.saveDispositionManager(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]).then(data => {
+                        this.ncDispositionManagerData = data;
                         super.unlockNc(this.ncRecord.ncsn);
                     });
                 }
@@ -3692,12 +3699,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-        let subAssyView = uiLayoutUtils.getViewWithoutDataSources(this.subAssyView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView);
-        let childView = uiLayoutUtils.getViewWithoutDataSources(this.childView);
-        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let subAssyView = uiLayoutUtils.getViewWithoutDataSources(this.subAssyView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView, true);
+        let childView = uiLayoutUtils.getViewWithoutDataSources(this.childView, true);
+        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
         let uiLayout = { "generalView": generalView, "subAssyView": subAssyView, "standardView": standardView, "NCDrawerView": NCDrawerView, "childView": childView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -3874,12 +3881,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 if (deselectedRow.ncLine.length == 1) {
                     this.saveNcLine(deselectedRow);
                 } else {
+                    this.usePreviousDispositionRecord = true;
                     this.saveDispositionManagerData(deselectedRow);
                 }
             }
             const data = this.selectedDisposition;
             if (data) {
-                this.usePreviousDispositionRecord = true;
                 this.previousDisposition = this.dispositionCode;
                 this.previousActionNeededMemo = this.actionNeededMemo;
                 this.previousActionTakenMemo = this.actionTakenMemo;
@@ -4016,6 +4023,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
+            if (this.dispositionManagerIndex && this.dispositionManagerIndex > 0) {
+                e.component.selectRowsByIndexes([this.dispositionManagerIndex]);
+                this.dispositionManagerIndex == 0;
+            }
             const selectedRowKeys = e.component.getSelectedRowKeys();
             if (selectedRowKeys == undefined || selectedRowKeys.length === 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -4249,7 +4260,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.letterHighest = this.ncLineItem.ncLetter;
         this.saveExistingNCData(this.ncData, false);
 
-        let dispositionSaveRequest: NcDispositionManagerSaveRequestDto;
+        let dispositionSaveRequest: NcDispositionManagerSaveRequestDto = {};
         dispositionSaveRequest.ncsn = this.ncData.ncsn;
         dispositionSaveRequest.ncLetter = this.tempHighestLetter;
         dispositionSaveRequest.ncLine = this.tempHighestLetter;
@@ -4336,7 +4347,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
         this.ncDispositionService.insertDisposition(this.ncDispositionData);
 
-        let dispositionSaveRequest: NcDispositionManagerSaveRequestDto;
+        let dispositionSaveRequest: NcDispositionManagerSaveRequestDto = {};
         dispositionSaveRequest.ncsn = this.ncData.ncsn;
         dispositionSaveRequest.ncLetter = this.ncLetter;
         dispositionSaveRequest.ncLine = this.ncLetter + this.ncLetterLine;
@@ -4441,7 +4452,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.actionTakenMemoIsReadOnly = this.actionNeededMemoIsReadOnly;
         this.actionTakenAttachSettings.isViewOnly = this.actionTakenMemoIsReadOnly;
         //Action Needed Memo
-        let actionNeededMemoRequest: MemoRequestDTO;
+        let actionNeededMemoRequest: MemoRequestDTO = {};
         actionNeededMemoRequest.rStatus = 'A';
         actionNeededMemoRequest.mtsn = data.actionNeededMtsn || 0;
         actionNeededMemoRequest.moduleType = 'NC';
@@ -4455,7 +4466,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.actionNeededAttachSettings.attachmentGrp = data.attachmentGrpActionNeeded;
 
         //Action Taken Memo
-        let actionTakenMemoRequest: MemoRequestDTO;
+        let actionTakenMemoRequest: MemoRequestDTO = {};
         actionTakenMemoRequest.rStatus = 'A';
         actionTakenMemoRequest.mtsn = data.actionTakenMtsn || 0;
         actionTakenMemoRequest.moduleType = 'NC';
@@ -4470,7 +4481,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
         //Nc Description Memo
         this.getDescriptionSettings(data.ncLetter);
-        let ncDescriptionMemoRequest: MemoRequestDTO;
+        let ncDescriptionMemoRequest: MemoRequestDTO = {};
         ncDescriptionMemoRequest.rStatus = 'A';
         ncDescriptionMemoRequest.mtsn = this.descriptionMtsn || 0;
         ncDescriptionMemoRequest.moduleType = 'NC';
@@ -4539,7 +4550,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let actionNeededAttachmentGrp = this.usePreviousDispositionRecord ? this.previousActionNeededAttachmentGrp : this.actionNeededAttachSettings.attachmentGrp;
             let actionTakenAttachmentGrp = this.usePreviousDispositionRecord ? this.previousActionTakenAttachmentGrp : this.actionTakenAttachSettings.attachmentGrp;
             let dispositionChanged = this.domain.dispositionManagerDispositionChanged;
-            let dispositionSaveRequest: DispositionManagerRequestDTO;
+            let dispositionSaveRequest: DispositionManagerRequestDTO = {};
             dispositionSaveRequest.loginId = this.userData.loginId;
             dispositionSaveRequest.ncsn = data.ncsn;
             dispositionSaveRequest.ncLine = data.ncLine;
@@ -4580,7 +4591,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     dispositionManager.updateDateInspected = false;
                     response.push(dispositionManager);
                 }
-                let message = data.message;
+                let message = result.message;
                 if (message && message == "FORCE_TO_CREATE_CHILD_NC" && dispositionChanged) {
                     this.processChildNc();
                 }

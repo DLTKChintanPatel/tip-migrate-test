@@ -51,7 +51,8 @@ export class TipDxListHelper {
         this.configListMap = new Map();
         this.userData = angularDataService.getUser() ? angularDataService.getUser().getUserData() : null;
         this.securityGroups = {};
-        this.selectedLayoutConfig = {}
+        this.selectedLayoutConfig = {};
+        this.mapSecurityGroupAndSelectGridLayoutConfig();
     }
 
     getUser() {
@@ -267,7 +268,9 @@ export class TipDxListHelper {
                         this.configList.push({ "value": data[i].gUserSettingsPk, "text": data[i].configName });
                     }
                 }
-                this.selectBoxInstance.getDataSource().reload();
+                if(this.selectBoxInstance && this.selectBoxInstance.getDataSource()) {
+                    this.selectBoxInstance.getDataSource().reload();
+                }
                 //Create map of grid config list where id is primary key of gUserSettings and value is grid config object
                 let tempLayoutArray = data;
                 for (let j = 0; j < tempLayoutArray.length; j++) {

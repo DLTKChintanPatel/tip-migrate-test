@@ -285,8 +285,8 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
 
-        let generalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let generalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
         let uiLayout: any = { "generalView": generalView, "adminDrawerView": adminDrawerView };
         let uiLayoutString: string = JSON.stringify(uiLayout);
 

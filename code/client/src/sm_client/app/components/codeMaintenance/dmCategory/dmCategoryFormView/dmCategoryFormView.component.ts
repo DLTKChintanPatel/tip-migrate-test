@@ -146,12 +146,12 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmCategoryApprovalGridContainer);
-        gridConfig.columns = this.dmCategoryFormViewService.getListGridColumns(this.vari[0], this.readOnly);
+        gridConfig.columns = this.dmCategoryFormViewService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": !this.readOnly,
+            "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
             let keys = e.component.getSelectedRowKeys();
@@ -200,27 +200,31 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             if (e.parentType == 'dataRow') {
-                e.editorOptions.onValueChanged = (args => {
-                    if (lodash.isEqual(e.row.data, this.selectedRelation)) {
-                        if (!this.relationDataEdited) {
-                            this.selectedRelationCopy = lodash.cloneDeep(e.row.data);
+                if (this.readOnly || this.domain.isRecordEdited()) {
+                    e.editorOptions.disabled = true;
+                } else {
+                    e.editorOptions.onValueChanged = (args => {
+                        if (lodash.isEqual(e.row.data, this.selectedRelation)) {
+                            if (!this.relationDataEdited) {
+                                this.selectedRelationCopy = lodash.cloneDeep(e.row.data);
+                            }
+                            if (e.dataField == "asmntOrder") {
+                                e.row.data.asmntOrder = args.value;
+                            }
+                            if (e.dataField == "approvals") {
+                                e.row.data.approvals = args.value ? 'T' : 'F';
+                            }
+                            if (e.dataField == "notification") {
+                                e.row.data.notification = args.value ? 'T' : 'F';
+                            }
+                            this.setRelationRecord(e.row.data);
+                            e.component.selectRowsByIndexes([e.row.rowIndex]);
+                            this.relationDataEdited = true;
+                        } else {
+                            e.cancel = true;
                         }
-                        if (e.dataField == "asmntOrder") {
-                            e.row.data.asmntOrder = args.value;
-                        }
-                        if (e.dataField == "approvals") {
-                            e.row.data.approvals = args.value ? 'T' : 'F';
-                        }
-                        if (e.dataField == "notification") {
-                            e.row.data.notification = args.value ? 'T' : 'F';
-                        }
-                        this.setRelationRecord(e.row.data);
-                        e.component.selectRowsByIndexes([e.row.rowIndex]);
-                        this.relationDataEdited = true;
-                    } else {
-                        e.cancel = true;
-                    }
-                });
+                    });
+                }
             }
         };
         return gridConfig;

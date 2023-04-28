@@ -896,8 +896,8 @@
     [lang]="vari[0]"
     [associatedWorkOrders]="associatedWorkOrders"
     *ngIf="workOrderFindForm.componentLoaded"
-    (onOkClickedMultiple)="selectWorkOrderFind($event)"
-></tip-work-order-find-form><!-- this findform only emits onOkClickedMultiple event -->
+    (onOkClicked)="selectWorkOrderFind($event)"
+></tip-work-order-find-form>
 <tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
 <tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-commodity-find-form [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>

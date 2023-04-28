@@ -52,6 +52,17 @@
                     autocomplete="off"  (focus)="helpModalListener(vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL, 'SERVER_URL_FOR_HTTP_LINK_IN_EMAIL', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:3')">
             </div>
         </div>
+        <div class="row margin-btn-rows">
+            <div class="col-md-2">
+                <label attr.title="{{vari[0].ENABLE_DISABLE_EMAIL_AGENT}}">{{vari[0].ENABLE_DISABLE_EMAIL_AGENT}}</label>
+            </div>
+            <div class="col-md-5">
+                <label class="switch">
+                    <input type="checkbox" [disabled]="screenIsViewOnly" (click)="toggleSwitchToEnableDisableEmailAgent()" [checked]="enableEmailAgent"/>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
         <br>
         <div class="row margin-btn-rows">
             <div class="col-md-1 col-sm-1"></div>

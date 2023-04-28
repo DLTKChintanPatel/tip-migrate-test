@@ -278,7 +278,7 @@ export class TcmTransactionOutService {
             {
                 "alignment":    'center',
                 "dataField":    'shelfLifeWipExpirationDate',
-                "dataType":     'datetime',
+                "dataType":     'date',
                 "allowEditing": false,
                 "caption":      lang["SHELF_LIFE_WIP_EXPIRATION_DATE"]
             },

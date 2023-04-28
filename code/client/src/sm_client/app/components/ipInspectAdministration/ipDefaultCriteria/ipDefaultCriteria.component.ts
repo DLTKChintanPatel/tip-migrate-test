@@ -121,6 +121,11 @@ export default class IpDefaultCriteria extends BaseComponentController implement
 
     ngAfterViewInit() {
         this.getEditorConfig();
+        this.ipDefaultCriteriaDomain.allAttachmentBarComponents = [
+            this.dmTemplateAttachmentBar,
+            this.visibleAttachmentBar,
+            this.instructionAttachmentBar
+        ];
     }
 
     ngOnDestroy() {
@@ -275,11 +280,6 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
         this.setupAttachBars(this.visibleAttachmentSettings);
         this.setupAttachBars(this.instructionAttachSettings);
-        this.ipDefaultCriteriaDomain.allAttachmentBarComponents = [
-            this.dmTemplateAttachmentBar,
-            this.visibleAttachmentBar,
-            this.instructionAttachmentBar
-        ];
     }
 
     loadDataOnScreen() {
