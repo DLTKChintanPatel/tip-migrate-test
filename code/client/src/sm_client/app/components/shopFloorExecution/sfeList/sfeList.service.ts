@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+import lodash from "lodash";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
@@ -6,12 +7,13 @@ import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { TestInspectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 
 @Injectable({
     providedIn: 'root'
 })
 export class SfeListService {
-    constructor(private angularDataService: AngularDataService) {
+    constructor(private angularDataService: AngularDataService,public domain: ShopFloorExecutionDomain) {
 
     }
 
@@ -553,7 +555,17 @@ export class SfeListService {
                 "alignment": 'center',
                 "dataField": 'nextSubStepOrder',
                 "caption":   lang["NEXT_SUB_STEP_ORDER"],
-            }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'openNcCount',
+                "caption":            lang["OPEN_NC"],
+                "dataType":           "boolean",
+                "calculateCellValue": (rowData) => {
+                    let openNcCnt = this.getOpenNcCountBasedOnQueryType(rowData.workOrder,rowData.openNcCount);
+                    return (openNcCnt && openNcCnt > 0 ) ? true : false;
+                },
+            },
         ];
         return columns;
     }
@@ -1173,7 +1185,16 @@ export class SfeListService {
                 "dataField": 'mfgPercentageCmplt',
                 "caption":   lang["MFG_PERCENTAGE_COMPLETE"],
             },
-
+            {
+                "alignment":          'center',
+                "dataField":          'openNcCount',
+                "caption":            lang["OPEN_NC"],
+                "dataType":           "boolean",
+                "calculateCellValue": (rowData) => {
+                    let openNcCnt = this.getOpenNcCountBasedOnQueryType(rowData.workOrder,rowData.openNcCount);
+                    return (openNcCnt && openNcCnt > 0 ) ? true : false;
+                },
+            },
         ];
         return columns;
     }
@@ -1188,5 +1209,17 @@ export class SfeListService {
 
     validateUserSkillLevelForOperation ( request: TestInspectListRequestDTO ) {
         return this.angularDataService.validateUserSkillLevelForOperation( request ).pipe(map(response => response.body));
+    }
+
+    getOpenNcCountBasedOnQueryType (workOrder: string, openNcCountOfCurrentRow: number) {
+        if (this.domain.getQueryType() == "SFE_WO_ROUTE") {
+            return openNcCountOfCurrentRow ? openNcCountOfCurrentRow : 0;
+        }
+        let openNcCount =  0;
+        let originalOperationGridData = this.angularDataService.getOriginalOperationGridData();
+        lodash.forEach(originalOperationGridData, (element) => {
+            openNcCount += ((element.workOrder === workOrder) && element.openNcCount > 0) ? element.openNcCount : 0;
+        });
+        return openNcCount;
     }
 }

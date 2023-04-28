@@ -7489,6 +7489,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 case 'PLR':
                     this.angularDataService.addMRUEntry("planRevisionMRU", entry);
                     break;
+                case 'NWC':
+                    this.angularDataService.addMRUEntry("nextWorkCenterMRU", entry);
+                    break;            
+                case 'LWC':
+                    this.angularDataService.addMRUEntry("lastWorkCenterMRU", entry);
+                    break;
+                case 'PJ':
+                    this.angularDataService.addMRUEntry("projectMRU", entry);
+                    break;
+                case 'PLC':
+                    this.angularDataService.addMRUEntry("plannerMRU", entry);
+                    break;
                 default:
                     break;
             }
@@ -7614,6 +7626,42 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.domain.setQueryType("SFE_WO");
                         this.saveSessionVars();
                     }
+                    break;
+
+                case "NWC":
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = 1396;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    this.domain.setQueryType("SFE_WO");
+                    this.saveSessionVars();
+                    break;
+
+                case "LWC":
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = 1397;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    this.domain.setQueryType("SFE_WO");
+                    this.saveSessionVars();
+                    break;
+
+                case "PJ":
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = 1398;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    this.domain.setQueryType("SFE_WO");
+                    this.saveSessionVars();
+                    break;
+
+                case "PLC":
+                    params.queryType = "SFE_WO";
+                    tempCondition.columnValue = 1399;
+                    tempCondition.operationValue = op;
+                    tempCondition.criteriaValue = [ this.domain.parentScope.QEValue ];
+                    this.domain.setQueryType("SFE_WO");
+                    this.saveSessionVars();
                     break;
                 default:
                     return;

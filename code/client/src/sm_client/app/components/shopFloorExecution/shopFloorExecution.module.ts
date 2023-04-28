@@ -39,6 +39,8 @@ import { SfeIpInspectModule } from "./sfeIPInspect/sfeIpInspect.module";
 import { SfeTraceableConfigurationModule } from "./sfeTraceableConfiguration/sfeTraceableConfiguration.module";
 import { TipZoomZoomImageModule } from "../common/tipZoomZoomImage/tipZoomZoomImage.module";
 import { TipSfeMultiOpClockModule } from "../common/tipSfeMultiOpClock/tipSfeMultiOpClock.module";
+import { WorkCenterFindFormModule } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
+import { ProjectFindFormModule } from "../common/findFormAngular/projectFindForm/projectFindForm.module";
 
 @NgModule({
     imports: [
@@ -79,6 +81,8 @@ import { TipSfeMultiOpClockModule } from "../common/tipSfeMultiOpClock/tipSfeMul
         SfeTraceableConfigurationModule,
         TipZoomZoomImageModule,
         TipSfeMultiOpClockModule,
+        WorkCenterFindFormModule,
+        ProjectFindFormModule,
         UIRouterModule.forChild({
             states: [
                 shopFloorExecutionState
