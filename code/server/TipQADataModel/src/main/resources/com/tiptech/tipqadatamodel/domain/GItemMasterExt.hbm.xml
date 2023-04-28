@@ -103,6 +103,9 @@
                 <comment>Sn pattern based of work order</comment>
             </column>
         </property>
+        <property name="shelfLifeCalcDateType" not-null="true" type="string">
+            <column name="SHELF_LIFE_CALC_DATE_TYPE" length="1"/>
+        </property>
     </class>
 
   <database-object>

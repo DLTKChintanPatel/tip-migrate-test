@@ -150,7 +150,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("    RI_RECORD.RISN, \n");
         sql.append("    G_WORK_ORDERS.ORDER_QTY, \n");
         sql.append("    TCM_INVENTORY.PARENT_INVENTORY_ITEM_NUMBER, \n");
-        sql.append("    RI_RECORD.LOT_QTY \n");
+        sql.append("    RI_RECORD.LOT_QTY, \n");
+        sql.append("    TCM_INVENTORY.SHELF_LIFE_CALC_DATE_TYPE \n");
 
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -340,6 +341,7 @@ public class TcmInventoryDAO extends BaseDAO{
                 inventory.setParentInventoryItemNumber((String) item[66]);
             }
             inventory.setReceiverQuantity((BigDecimal) item[67]);
+            inventory.setShelfLifeCalcDateType((String) item[68]);
             results.add(inventory);
         }
         
@@ -594,7 +596,8 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("	G_ITEM_MASTER_EXT.COOLER_LIFE_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.COOLER_LIFE_WARNING_MINUTES, \n");
         sql.append("	G_ITEM_MASTER_EXT.LIFE_LIMIT_DAYS, \n");
-        sql.append("	G_ITEM_MASTER.UNIT_OF_MEASURE \n");
+        sql.append("	G_ITEM_MASTER.UNIT_OF_MEASURE, \n");
+        sql.append("    G_ITEM_MASTER_EXT.SHELF_LIFE_CALC_DATE_TYPE \n");
         sql.append("FROM \n");
         sql.append("	G_ITEM_MASTER \n");
 //        if(!isNullorEmpty(req.getSupplier())){
@@ -667,6 +670,7 @@ public class TcmInventoryDAO extends BaseDAO{
             result.setLifeLimitDays(((BigDecimal) item[14]).longValue());
         }
         result.setItemMasterUom((String) item[15]);
+        result.setShelfLifeCalcDateType((String)item[16]);
         return result;
     }
     
