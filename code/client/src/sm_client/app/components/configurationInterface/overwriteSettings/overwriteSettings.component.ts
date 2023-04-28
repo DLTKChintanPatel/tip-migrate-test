@@ -49,7 +49,7 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
 
     onConstructor() {
        
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.queryData = {};
         this.gridAgentOverwriteSettingsContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER;
         let stateParams = this.tipSharedService.uiRouter.globals.params;

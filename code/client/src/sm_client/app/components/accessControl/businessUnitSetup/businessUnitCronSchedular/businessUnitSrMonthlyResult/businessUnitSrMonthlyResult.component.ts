@@ -24,7 +24,7 @@ export class BusinessUnitSrMonthlyResultComponent extends BusinessUnitSrMonthlyR
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.businessSetupDomain, 'UPDATE_LANG',  () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
       
         this.subscribeToEventQueueService(this.businessSetupDomain,"RECORD_CHANGED", () => {

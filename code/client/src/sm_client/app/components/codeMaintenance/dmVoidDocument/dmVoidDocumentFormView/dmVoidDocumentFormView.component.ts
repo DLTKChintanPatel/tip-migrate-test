@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { DmVoidDocumentFormViewService } from './dmVoidDocumentFormView.service';
 import { DmVoidDocumentDomain } from '../dmVoidDocument.domain';
@@ -16,6 +16,7 @@ import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipI
 import { DmDocument } from '../../../../common/dataservice/domain/dmDocument.model';
 import { TipAttachmentSettings, TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
+import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'dm-void-document-form-view',
@@ -23,7 +24,7 @@ import lodash from 'lodash';
 })
 export class DmVoidDocumentFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmVoidDocumentFormViewService: DmVoidDocumentFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DmVoidDocumentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -39,14 +40,14 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     @ViewChild(TipInfoDrilldownComponent) infoDrillDownComponent: TipInfoDrilldownComponent;
     @ViewChild("attachmentsComponent") attachmentBarComponent: TipAttachmentBarComponent;
 
-    constructor(dmVoidDocumentFormViewService: DmVoidDocumentFormViewService, dataService: DataService,
+    constructor(dmVoidDocumentFormViewService: DmVoidDocumentFormViewService, angularDataService: AngularDataService,
         dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmVoidDocumentFormView", dataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
+        super("dmVoidDocumentFormView", angularDataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
 
         this.dmVoidDocumentFormViewService = dmVoidDocumentFormViewService;
         this.domain = dmVoidDocumentDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }
@@ -130,7 +131,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     doVoid() {
-        let params = {
+        let params: any = {
             dmDocument: {
                 ...this.record
             },
@@ -138,21 +139,21 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
             commentText:   this.commentText,
             attachmentGrp: this.attachmentGrp
         };
-        this.dataService.voidDocument(params).then(result => {
-            let data = result.data;
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                this.warningMessage = this.warningMessage.replace('%1%', this.record.dmStatus);
-                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeCurrentRecord();
-                if (this.domain.currentRecordIndex > -1) {
-                    this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+        this.angularDataService.voidDocument(params).pipe(map(response => response.body))
+            .subscribe(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    this.warningMessage = this.warningMessage.replace('%1%', this.record.dmStatus);
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.QUERY);
+                    this.removeCurrentRecord();
+                    if (this.domain.currentRecordIndex > -1) {
+                        this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    } else {
+                        this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.QUERY);
+                    }
                 }
-            }
-        });
+            });
     }
 
     removeCurrentRecord() {

@@ -5,7 +5,7 @@ import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ApprRejectListService } from './apprRejectList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -39,9 +39,9 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
     
     
 
-    constructor(apprRejectListService: ApprRejectListService, dataService: DataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+    constructor(apprRejectListService: ApprRejectListService, angularDataService: AngularDataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
         
-        super('apprRejectList', dataService, uiRouter, apprRejectdomain, tipSharedService);
+        super('apprRejectList', angularDataService, uiRouter, apprRejectdomain, tipSharedService);
         
         this.apprRejectListService = apprRejectListService;
 
@@ -66,7 +66,7 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.apprRejectGridHelper = new GridHelper(this.dataService, this.apprRejectGridContainer, this.apprRejectListGridGenericName, this.dataGrid.getGridInstance());
+        this.apprRejectGridHelper = new GridHelper(this.angularDataService, this.apprRejectGridContainer, this.apprRejectListGridGenericName, this.dataGrid.getGridInstance());
         this.apprRejectGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridDataResults.bind(this.domain),

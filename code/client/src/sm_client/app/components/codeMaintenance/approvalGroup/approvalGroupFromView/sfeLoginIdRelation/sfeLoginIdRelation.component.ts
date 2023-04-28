@@ -82,7 +82,7 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -95,7 +95,7 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadgridData();
     }
@@ -216,7 +216,7 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
 
 
     checkFieldOnEditorPreparation(key: string) {
-        let arr = ["useAsPrimary", "useAsEscalation", "appliesToApprovals"];
+        let arr = ["useAsPrimary", "useAsEscalation", "appliesToApprovals", "appliesToDashboard"];
         return arr.findIndex(val => val === key) >= 0;
     }
 
@@ -232,8 +232,8 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
     }
 
     
-    initDefaultRow() {
-        let params = {
+    initDefaultRow(): GApprGroupsToLoginRel {
+        let params: GApprGroupsToLoginRel = {
             "approvalGroup":      this.domain.currentSelectedRecord.approvalGroup,
             "businessUnit":       this.userData.businessUnit,
             "loginid":            "",
@@ -242,7 +242,8 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
             "appliesToModule":    this.appliesToModule,
             "useAsPrimary":       "F",
             "useAsEscalation":    "F",
-            "appliesToApprovals": "F"
+            "appliesToApprovals": "F",
+            "appliesToDashboard": "F",
         };
         return params;
     }
@@ -250,7 +251,7 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
     addRelation() {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
-        let newRelation = this.initDefaultRow();
+        let newRelation: GApprGroupsToLoginRel = this.initDefaultRow();
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
@@ -345,7 +346,7 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
         }
 
         if ( !isNullOrEmpty( loginId )) {
-            let userData = this.tipSharedService.dataService.getUser().getUserData();
+            let userData = this.tipSharedService.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": loginId,
                 "businessUnit":   userData.businessUnit,

@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="modal" #selectassociatedsubtiersupplier id="selectassociatedsubtiersupplier" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -20,7 +21,7 @@
                 </div>
             </div>
             <div class="modal-body">
-                <tip-grid-angular
+                <tip-grid
                         [gridContainer]="associatedSubTierSuppliersGridContainer"
                         [gridConfig]="assocaitedSubTierSuppliersGridConfig"
                         [results]="domain.riAssociatedSubTierSuppliersGridData"
@@ -30,7 +31,7 @@
                         {templateName: 'supplierViewTemplate', template: supplierViewTemplate},
                         {templateName: 'supplierEditTemplate', template: supplierEditTemplate}]" 
                         >
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
     </div>

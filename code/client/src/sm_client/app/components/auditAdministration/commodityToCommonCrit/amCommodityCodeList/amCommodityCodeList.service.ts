@@ -8,10 +8,10 @@ import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
     providedIn: 'root',
 })
 export class AmCommodityCodeListService {
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
 
-    constructor(dataService: AngularDataService) {
-        this.dataService = dataService;
+    constructor(angularDataService: AngularDataService) {
+        this.angularDataService = angularDataService;
     }
 
     getCommodityListGridColumns(lang: Map<string, string>) {

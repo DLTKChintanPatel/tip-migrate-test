@@ -2,7 +2,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiCommodityToCommonCritService } from './riCommodityToCommonCrit.service';
 import { CommodityToCommonCritDomain } from '../commodityToCommonCrit.domain';
@@ -33,7 +33,7 @@ import { GetRiCommodityToCommonCritListRequestDTO } from 'src/sm_client/app/comm
 })
 export class RiCommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityToCommonCritService: RiCommodityToCommonCritService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CommodityToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -73,11 +73,11 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
 
     constructor(riCommodityToCommonCritService: RiCommodityToCommonCritService,
         commodityToCommonCritDomain: CommodityToCommonCritDomain,  tipSharedService: TipSharedService) {
-        super("riCommodityToCommonCrit", tipSharedService.dataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
+        super("riCommodityToCommonCrit", tipSharedService.angularDataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
 
         this.riCommodityToCommonCritService = riCommodityToCommonCritService;
         this.domain = commodityToCommonCritDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -100,7 +100,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         this.currentSelectedRecord = {};
         this.record = {};
         this.riCommodityToCommonCritListGridConfig = this.getCommodityToCommonCritGridConfig();
-        this.riCommodityToCommonCritListGridHelper = new GridHelper(this.dataService, this.riCommodityToCommonCritListGridContainer, 
+        this.riCommodityToCommonCritListGridHelper = new GridHelper(this.angularDataService, this.riCommodityToCommonCritListGridContainer, 
                 this.riCommodityToCommonCritListGridGenericName, this.dataGrid.getGridInstance());
     }
     

@@ -3,16 +3,15 @@ import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { WorkCenterDomain } from '../workCenter.domain';
 import { WorkCenterCommonController } from '../workCenterCommon.controller';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import { WorkCenterListService } from './workCenterList.service';
 
 @Component({
@@ -21,7 +20,7 @@ import { WorkCenterListService } from './workCenterList.service';
 })
 export class WorkCenterList extends WorkCenterCommonController implements OnInit, OnDestroy, AfterViewInit {
     workCenterListService: WorkCenterListService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,21 +32,21 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
     gridListContainer: string;
     workCenterGridData: GWorkCenter [];
 
-    constructor(workCenterListService: WorkCenterListService, dataService: DataService, workCenterDomain: WorkCenterDomain,
+    constructor(workCenterListService: WorkCenterListService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('workCenterList', dataService, uiRouter, workCenterDomain, tipSharedService);
+        super('workCenterList', angularDataService, uiRouter, workCenterDomain, tipSharedService);
         this.workCenterListService = workCenterListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.gridListGenericName = this.enums.WORK_CENTER_LIST_GENERIC_NAME;
-        this.gridListContainer = this.enums.WORK_CENTER_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WORK_CENTER_LIST_GENERIC_NAME;
+        this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.WORK_CENTER_LIST_GRID_CONTAINER;
     }
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.workCenterGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.workCenterGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.workCenterGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentWorkCenterGridResults.bind(this.domain),

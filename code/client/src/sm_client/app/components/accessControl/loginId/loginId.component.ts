@@ -24,7 +24,7 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
 
         super.activate();
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.loginIdService.returnLanguage();
         });
 

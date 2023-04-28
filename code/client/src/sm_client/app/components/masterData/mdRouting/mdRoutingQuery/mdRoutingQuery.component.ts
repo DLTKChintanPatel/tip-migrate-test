@@ -5,7 +5,6 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
@@ -43,15 +42,14 @@ export class MdRoutingQueryComponent extends BaseComponentController implements 
     @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent;
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
-    operationFormParams: any;
+    operationFormParams: any = {};
     isBUOracleERPIntegrated: Promise<boolean>;
 
-    constructor(mdRoutingQueryService : MdRoutingQueryService, dataService: DataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
-        super("mdRoutingQuery", dataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingQueryService : MdRoutingQueryService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
+        super("mdRoutingQuery", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
-        this.dataService = dataService;
-        this.angularDataService = angularDataService;
+           this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingQueryService = mdRoutingQueryService;
         this.vari = this.angularDataService.returnLanguage();
@@ -61,7 +59,7 @@ export class MdRoutingQueryComponent extends BaseComponentController implements 
         this.usingChildren = false;
         this.mdRoutingComponent = mdRoutingComponent;
        // this.findFormLoaded = {};
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
 
         if ( !this.vari ) {
             this.initLanguage();
@@ -109,7 +107,7 @@ export class MdRoutingQueryComponent extends BaseComponentController implements 
     queryRouting() {
         this.domain.selectedRouting = null;
         if (this.queryData.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.queryData.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', this.queryData.workCenter);
         }
         let params = {
             "businessUnit":     this.userData.businessUnit,

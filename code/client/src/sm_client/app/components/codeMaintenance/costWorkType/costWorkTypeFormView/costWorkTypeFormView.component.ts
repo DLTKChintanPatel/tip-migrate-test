@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CostWorkTypeFormViewService } from './costWorkTypeFormView.service';
 import { CostWorkTypeDomain } from '../costWorkType.domain';
@@ -18,7 +18,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 })
 export class CostWorkTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     costWorkTypeFormViewService: CostWorkTypeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CostWorkTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -29,14 +29,14 @@ export class CostWorkTypeFormView extends BaseComponentController implements OnI
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(costWorkTypeFormViewService: CostWorkTypeFormViewService, dataService: DataService,
+    constructor(costWorkTypeFormViewService: CostWorkTypeFormViewService, angularDataService: AngularDataService,
         costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter,  tipSharedService: TipSharedService) {
-        super("costWorkTypeFormView", dataService, uiRouter, costWorkTypeDomain, tipSharedService)
+        super("costWorkTypeFormView", angularDataService, uiRouter, costWorkTypeDomain, tipSharedService)
 
         this.costWorkTypeFormViewService = costWorkTypeFormViewService;
         this.domain = costWorkTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

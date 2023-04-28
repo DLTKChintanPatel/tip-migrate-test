@@ -6,7 +6,6 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -22,6 +21,7 @@ import { MdRoutingOpStepService } from './mdRoutingOpStep.service';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { MassUpdateWorkOrderComponent } from './massUpdateWorkOrder/massUpdateWorkOrder.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'md-routing-op-step',
@@ -43,9 +43,18 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     forceNavigateToRouteTab: boolean;
     mdRoutingComponent: MdRoutingComponent;
     @ViewChild('opStepGridListComponent') opStepGridListComponent: GridComponent;
-    @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
-    @ViewChild(DepartmentFindFormComponent) departmentFindFormComponent: DepartmentFindFormComponent;
-    @ViewChild(WorkCenterFindFormComponent) workCenterFindFormComponent: WorkCenterFindFormComponent;
+    operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
+    @ViewChild(OperationFindFormComponent) set operationFindFormComponentInit(element: OperationFindFormComponent) {
+        this.operationFindFormComponent.componentSetter(element);
+    }
+    departmentFindFormComponent = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
+    @ViewChild(DepartmentFindFormComponent) set departmentFindFormComponentInit(element: DepartmentFindFormComponent) {
+        this.departmentFindFormComponent.componentSetter(element);
+    }
+    workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormComponentInit(element: WorkCenterFindFormComponent) {
+        this.workCenterFindFormComponent.componentSetter(element);
+    }
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
     opStepGridHelper: GridHelper;
     selectedStepIndex: number;
@@ -56,11 +65,11 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     gridKey: any;
     opFindFormParams: any;
 
-    constructor(mdRoutingOpStepService : MdRoutingOpStepService, dataService: DataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
-        super("mdRoutingOpStep", dataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingOpStepService : MdRoutingOpStepService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent){
+        super("mdRoutingOpStep", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.mdRoutingComponent = mdRoutingComponent;
@@ -154,7 +163,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     }
 
     ngAfterViewInit(): void{
-        this.opStepGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.opStepListGenericName, this.opStepGridListComponent.getGridInstance());
+        this.opStepGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.opStepListGenericName, this.opStepGridListComponent.getGridInstance());
     }
 
     updateColumnEditOption(self, dataGrid) {
@@ -542,10 +551,6 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
-                    col.cellTemplate = (container, options:any) => {
-                        container.append(options.data.launchExternalType);
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
-                    };
                 }
                 if ( col.dataField === 'altOperation' ) {
                     col.lookup = {
@@ -556,11 +561,6 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
-                    col.cellTemplate = (container, options:any) => {
-                        container.append(options.data.altOperation);
-                        let additionalCondition = self.domain.routingData.routeCode.planNumber === 0;
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
-                    };
                 }
                 if ( col.dataField === 'deptCode' ) {
                     
@@ -568,58 +568,45 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 if ( col.dataField === 'workCenter' ) {
                    
                 }
-                if (col.dataField === 'stepOrder') {
-                    col.cellTemplate = (container, options:any) => {
-                        container.append(options.data.stepOrder);
-                        let additionalCondition = self.domain.routingData.routeCode.planNumber === 0 &&  options.data.alternateGrp;
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
-                    };
-                }
-                if (col.dataField === 'stepOrderSub') {
-                    col.cellTemplate = (container, options:any) => {
-                        container.append(options.data.stepOrderSub);
-                        let additionalCondition = self.domain.routingData.routeCode.planNumber === 0 &&  options.data.alternateGrp;
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
-                    };
-                }
-                if (col.dataField === 'alternateGrp') {
-                    col.cellTemplate = (container, options:any) => {
-                        container.append(options.data.alternateGrp);
-                        let additionalCondition = (self.domain.routingData.routeCode.planNumber === 0 && options.data.altOperation !== 'Y') || self.domain.routingData.routeCode.planNumber !== 0;
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
-                    };
-                }
-                if (col.dataField === 'stepOrderDesc') {
-                    col.cellTemplate = (container, options:any) => {
-                        container.append(options.data.stepOrderDesc);
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
-                    };
-                }
-                if (col.dataField === 'reworkType') {
-                    col.cellTemplate = (container, options:any) => {
-                        container.append(options.data.reworkType);
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
-                    };
-                }
-                if (col.dataField === 'operationHours') {
-                    col.cellTemplate = (container, options:any) => {
-                        container.append(options.data.operationHours);
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
-                    };
-                }
-                if (col.dataField === 'priorityOverrideType') {
-                    col.cellTemplate = (container, options:any) => {
-                        container.append(options.data.priorityOverrideType);
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
-                    };
-                }
-                if (col.dataField === 'routingSequenceId') {
-                    col.cellTemplate = (container, options:any) => {
-                        container.append(options.data.routingSequenceId);
-                        self.checkAndAddReadOnlyToCellTemplate(self, container, options, false);
-                    };
-                }
             });
+        };
+        gridConfig.onCellPrepared = (e) => {
+            if (e.rowType == "data") {
+                if (e.column.dataField === 'launchExternalType') {
+                    this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, false);
+                }
+                if (e.column.dataField === 'altOperation') {
+                    let additionalCondition = self.domain.routingData.routeCode.planNumber === 0;
+                    this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, additionalCondition);
+                }
+                if (e.column.dataField === 'stepOrder') {
+                    let additionalCondition = self.domain.routingData.routeCode.planNumber === 0 &&  e.data.alternateGrp;
+                    this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, additionalCondition);
+                }
+                if (e.column.dataField === 'stepOrderSub') {
+                    let additionalCondition = self.domain.routingData.routeCode.planNumber === 0 &&  e.data.alternateGrp;
+                    this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, additionalCondition);
+                }
+                if (e.column.dataField === 'alternateGrp') {
+                    let additionalCondition = (self.domain.routingData.routeCode.planNumber === 0 && e.data.altOperation !== 'Y') || self.domain.routingData.routeCode.planNumber !== 0;
+                    this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, additionalCondition);
+                }
+                if (e.column.dataField === 'stepOrderDesc') {
+                    this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, false);
+                }
+                if (e.column.dataField === 'reworkType') {
+                    this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, false);
+                }
+                if (e.column.dataField === 'operationHours') {
+                    this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, false);
+                }
+                if (e.column.dataField === 'priorityOverrideType') {
+                    this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, false);
+                }
+                if (e.column.dataField === 'routingSequenceId') {
+                    this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, false);
+                }
+            }
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
@@ -793,11 +780,11 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         return gridConfig;
     }
 
-    checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition) {
-        if (!self.canEditOpStep(self, options.data) || additionalCondition) {
-            container.addClass('readonly');
+    checkAndAddReadOnlyToCellTemplate(container, data, additionalCondition) {
+        if (!this.canEditOpStep(this, data) || additionalCondition) {
+            container.classList.add('readonly');
         } else {
-            container.removeClass('readonly');
+            container.classList.remove('readonly');
         }
     }
 
@@ -1102,7 +1089,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                 this.opFindFormParams.launchExternalTypeList = this.domain.allowedOpMethods;
             }
             let self = this;
-            this.operationFindFormComponent.showFindForm(false);
+            this.operationFindFormComponent.loadComponent().then(element => element.showFindForm(false));
           
         }
     }
@@ -1169,7 +1156,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
             this.selectedStep = this.gridKey;
             datagrid.selectRows(this.selectedStep, false);
-            this.workCenterFindFormComponent.showFindForm();
+            this.workCenterFindFormComponent.loadComponent().then(element => element.showFindForm());
         }
     }
 
@@ -1198,7 +1185,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
             this.selectedStep = this.gridKey;
             datagrid.selectRows(this.selectedStep, false);
-            this.departmentFindFormComponent.showFindForm();
+            this.departmentFindFormComponent.loadComponent().then(element => element.showFindForm());
            
         }
     }

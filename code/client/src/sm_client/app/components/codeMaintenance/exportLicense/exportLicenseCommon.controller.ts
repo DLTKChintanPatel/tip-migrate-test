@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController, { StateTransitionInfo } from '../../baseComponent.controller';
 import { ExportLicenseDomain } from './exportLicense.domain';
@@ -21,7 +21,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
     dateTypes: string[];
 
     constructor(name: string, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, exportLicenseService: any) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
         this.exportLicenseService = exportLicenseService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
@@ -170,7 +170,8 @@ export class ExportLicenseCommonController extends BaseComponentController {
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.recordEdited && !(transitionInfo.leavingState.includes("exportlicensequery") || transitionInfo.leavingState.includes("exportlicenselist"))
+                        && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;

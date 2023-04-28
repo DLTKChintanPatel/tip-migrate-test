@@ -13,7 +13,7 @@ import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassi
 import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { copyProperties, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import $log from 'hlog';
@@ -132,8 +132,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     
     ngOnInit(): void {
         super.onInit();
-        this.vari = this.dataService.returnLanguage();
-        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.allAttachmentBarComponents = [];
         this.reassign = {};
@@ -155,6 +155,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         this.domain.loginIdFindFormOkMethod = this.loginIdFindFormGridClickOK.bind(this);
         super.activate();
+        this.subscribeToEventQueueService(this.domain,'PROCESS_DM', () => {
+            this.processDm();
+        });
     }
 
     ngOnDestroy(): void {
@@ -1084,7 +1087,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.assignToTemp = selectedRows[0].loginid;
         hideModal('#forceLoginIdModal');
         console.log("parent", this.assignToTemp);
-        this.loginIdResolveFunc(this.assignToTemp);
+        this.domain.loginIdResolveFunc(this.assignToTemp);
     }
 
     processDisable(): boolean {
@@ -1534,7 +1537,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     //         "businessUnit": this.userData.businessUnit,
     //         "dmsn":         this.domain.dmData.dmRecord.dmsn,
     //     };
-    //     this.dataService.getDocumentSubscriptionRel(params).then(data => {
+    //     this.angularDataService.getDocumentSubscriptionRel(params).then(data => {
     //         if (data.data.message) {
     //             this.warningMessage = data.data.message;
     //             showModal("#warningMessDm").modal("show");
@@ -1822,7 +1825,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     //         "businessUnit":      this.userData.businessUnit,
     //     };
     //     if (this.subRecord.loginId != null && this.subRecord.loginId != "") {
-    //         this.dataService.updateDmSubscription(params).then(data => {
+    //         this.angularDataService.updateDmSubscription(params).then(data => {
     //             if (data.data.message) {
     //                 if (data.data.message == "CAN_ONLY_SUB_OWN_LOGIN") {
     //                     this.warningMessage = this.vari[0].CAN_ONLY_SUB_OWN_LOGIN;

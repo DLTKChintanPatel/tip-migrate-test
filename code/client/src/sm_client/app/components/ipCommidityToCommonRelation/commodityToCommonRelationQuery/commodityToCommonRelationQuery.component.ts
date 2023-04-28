@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild, ViewChildren} from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -21,7 +21,7 @@ import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode
   })
 export class CommodityToCommonQuery extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
     commodityToCommonQueryService: CommodityToCommonRelationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: IpCommodityToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -32,16 +32,16 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent: CommonCriteriaFindFormComponent;
 
-    constructor(commodityToCommonRelationQueryService: CommodityToCommonRelationQueryService, dataService: DataService, 
+    constructor(commodityToCommonRelationQueryService: CommodityToCommonRelationQueryService, angularDataService: AngularDataService, 
         commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityToCommonQuery", null, dataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
+        super("commodityToCommonQuery", null, angularDataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
         
         this.commodityToCommonQueryService = commodityToCommonRelationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = commodityToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -54,7 +54,7 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
 
     queryData(){
         if (this.domain.queryData.commodityCode) {
-            this.dataService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commodityCode);
+            this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commodityCode);
         }
         let params = {
             "commodityCode":          this.domain.queryData.commodityCode ? this.domain.queryData.commodityCode.toUpperCase() : "",

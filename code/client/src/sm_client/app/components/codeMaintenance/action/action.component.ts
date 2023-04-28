@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ActionService} from './action.service';
@@ -17,24 +17,24 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
   })
 export class Action extends BaseComponentController implements OnInit, OnDestroy{
     actionService: ActionService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ActionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(actionService: ActionService, dataService: DataService,
+    constructor(actionService: ActionService, angularDataService: AngularDataService,
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("action", dataService, uiRouter, actionDomain, tipSharedService);
+        super("action", angularDataService, uiRouter, actionDomain, tipSharedService);
 
         this.domain = actionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.actionService = actionService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

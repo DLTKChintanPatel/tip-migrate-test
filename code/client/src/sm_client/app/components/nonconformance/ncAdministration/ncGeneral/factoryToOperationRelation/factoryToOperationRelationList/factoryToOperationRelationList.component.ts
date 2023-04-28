@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { FactoryToOperationRelationListService } from './factoryToOperationRelationList.service';
 import {FactoryToOperationRelationDomain, FactoryToOperationRelationDomainEventTypes} from '../factoryToOperationRelation.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dt
 export class FactoryToOperationRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     factoryToOperationRelationListService: FactoryToOperationRelationListService;
     domain: FactoryToOperationRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralFactoryDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(factoryToOperationRelationListService: FactoryToOperationRelationListService, dataService: DataService,
+    constructor(factoryToOperationRelationListService: FactoryToOperationRelationListService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelationList", dataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
+        super("factoryToOperationRelationList", angularDataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
 
         this.factoryToOperationRelationListService = factoryToOperationRelationListService;
 
@@ -39,9 +39,9 @@ export class FactoryToOperationRelationList extends BaseComponentController impl
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_OPERATION_RELATION_GRID_GENERIC_NAME;
 
         this.domain = factoryToOperationRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class FactoryToOperationRelationList extends BaseComponentController impl
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralFactoryDataDTO, FactoryToOperationRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralFactoryDataDTO, FactoryToOperationRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.factoryToOperationRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

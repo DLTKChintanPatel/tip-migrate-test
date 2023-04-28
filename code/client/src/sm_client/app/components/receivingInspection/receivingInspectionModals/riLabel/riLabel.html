@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class="modal" #rilabeloptionmodal id="rilabeloptionmodal" tabindex="-1" role="dialog" data-backdrop="static"
      aria-labelledby="myModalLabel" style="z-index:1045">
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
@@ -143,14 +144,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-xs-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                             [gridContainer]="riPrintSerialLabelGridContainer" 
                             [gridConfig]="riPrintSerialLabelGridConfig"
                             [results]="riPrintSerialLabelData" 
                             [stateGenericName]="riPrintSerialLabelGenericName"
                             [lang]="vari[0]"
                             >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row">

@@ -11,7 +11,7 @@ import { ApqReportsService } from "./apqReports.service";
 export class ApqReportsCommonController extends BaseComponentController {
     domain: ApqReportsDomain;
     constructor(name: string, private apqReportsService: ApqReportsService, uiRouter: UIRouter, apqReportsDomain: ApqReportsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, uiRouter, apqReportsDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, uiRouter, apqReportsDomain, tipSharedService);
 
         this.domain = apqReportsDomain;
     }

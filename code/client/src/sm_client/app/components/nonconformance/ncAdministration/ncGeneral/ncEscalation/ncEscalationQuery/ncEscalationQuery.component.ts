@@ -7,7 +7,7 @@ import {NcEscalationDomain} from '../ncEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -19,7 +19,7 @@ import lodash from 'lodash';
 	templateUrl: './ncEscalationQuery.html'
   })
 export class NcEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: NcEscalationDomain;
     uiRouter: UIRouter;
@@ -27,15 +27,15 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
     @ViewChild(NonconformanceFindFormComponent) nonconformanceFindFormComponent: NonconformanceFindFormComponent;
     ncNumberMRUValues: any[];
 
-    constructor(private ncEscalationQueryService: NcEscalationQueryService, dataService: DataService, 
+    constructor(private ncEscalationQueryService: NcEscalationQueryService, angularDataService: AngularDataService, 
         ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncEscalationQuery", dataService, uiRouter, ncEscalationDomain, tipSharedService);
+        super("ncEscalationQuery", angularDataService, uiRouter, ncEscalationDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = ncEscalationDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
-        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
+        this.vari = this.angularDataService.languageObject;
+        this.ncNumberMRUValues = this.angularDataService.getMRUList("ncNumberMRU");
         this.domain.queryData.selectedStatus = [ "NEW", "SPR", "WCA", "WPD", "WD", "WA", "WCL" ];
     }
 
@@ -73,7 +73,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
         }
         $log.info( 'query' );
         if (this.domain.queryData.ncnumber) {
-            this.dataService.addMRUEntry('ncNumberMRU', this.domain.queryData.ncnumber);
+            this.angularDataService.addMRUEntry('ncNumberMRU', this.domain.queryData.ncnumber);
         }
         let params = {
             "ncType":              this.domain.queryData.ncType ? this.domain.queryData.ncType : null,

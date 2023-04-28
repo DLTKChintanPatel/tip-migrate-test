@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SfeWorkOrderPriorityListService } from './sfeWorkOrderPriorityList.service';
 import {SfeWorkOrderPriorityDomain, SfeWorkOrderPriorityDomainEventTypes} from '../sfeWorkOrderPriority.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { SfeWorkOrderPriority } from 'src/sm_client/app/common/dataservice/domai
 export class SfeWorkOrderPriorityList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService;
     domain: SfeWorkOrderPriorityDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SfeWorkOrderPriority> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService, dataService: DataService,
+    constructor(sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService, angularDataService: AngularDataService,
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sfeWorkOrderPriorityList", dataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
+        super("sfeWorkOrderPriorityList", angularDataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
 
         this.sfeWorkOrderPriorityListService = sfeWorkOrderPriorityListService;
 
@@ -39,9 +39,9 @@ export class SfeWorkOrderPriorityList extends BaseComponentController implements
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME;
 
         this.domain = sfeWorkOrderPriorityDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class SfeWorkOrderPriorityList extends BaseComponentController implements
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SfeWorkOrderPriority, SfeWorkOrderPriorityDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SfeWorkOrderPriority, SfeWorkOrderPriorityDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.sfeWorkOrderPriorityListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

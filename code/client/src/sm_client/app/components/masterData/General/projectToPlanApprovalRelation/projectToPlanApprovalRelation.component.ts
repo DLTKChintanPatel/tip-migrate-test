@@ -7,7 +7,7 @@ import {ProjectToPlanApprovalRelationService} from './projectToPlanApprovalRelat
 import {ProjectToPlanApprovalRelationDomain} from './projectToPlanApprovalRelation.domain';
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../baseComponent.controller";
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {GenericCodeMaintenanceHeaderButtonRowComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 
 
@@ -17,24 +17,23 @@ import {GenericCodeMaintenanceHeaderButtonRowComponent} from "../../../codeMaint
   })
 export class ProjectToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     projectToPlanApprovalRelationService: ProjectToPlanApprovalRelationService;
-    dataService: DataService;
     vari: any[];
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(projectToPlanApprovalRelationService: ProjectToPlanApprovalRelationService, dataService: DataService,
+    constructor(projectToPlanApprovalRelationService: ProjectToPlanApprovalRelationService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelation", dataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
+        super("projectToPlanApprovalRelation", angularDataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.domain = projectToPlanApprovalRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.projectToPlanApprovalRelationService = projectToPlanApprovalRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

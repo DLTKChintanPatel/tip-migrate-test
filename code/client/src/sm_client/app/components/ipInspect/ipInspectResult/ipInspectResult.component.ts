@@ -2,9 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.controller';
-;
-
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridComponent, gridDoubleClick, gridGetSelectedRowKeys } from '../../tipBasicComponents/grid/grid.component';
@@ -16,13 +13,13 @@ import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stat
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpInspectService } from '../ipInspect.service';
 import { ipInspectResultService } from './ipInspectResult.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
 import { IpTypeParamsDomain } from '../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
 import { TcDetailService } from 'src/sm_client/app/components/traceableConfiguration/tcDetail/tcDetail.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { InspectionCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionCriteriaDTO.model';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -43,7 +40,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpTraceableHistoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipTraceableHistoryResponseDTO.model';
 import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import Enums from '../../common/enums';
+import { Enums } from '../../common/enums-angular';
 import { INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -53,8 +50,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { LinkedNcDTO } from 'src/sm_client/app/common/dataservice/dto/linkedNcDTO.model';
-import { TipUidFormComponent } from '../../common/uidFormAngular/tipUidForm.component';
-import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
+import { TipUidFormComponent } from '../../common/uidForm/tipUidForm.component';
+import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 
 
 export interface ExtendedInspectionCriteriaDTO extends InspectionCriteriaDTO {
@@ -220,6 +217,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild("selectCriteriaGrid") selectCriteriaGrid: GridComponent;
     @ViewChild("selectBOMPartRevGrid") selectBOMPartRevGrid: GridComponent;
     @ViewChild("traceableHistoryListGrid") traceableHistoryListGrid: GridComponent;
+    @ViewChild("inspectorRemarksAttach") inspectorRemarksAttach: TipAttachmentBarComponent;
+    @ViewChild("traceHistoryAttach") traceHistoryAttach: TipAttachmentBarComponent;
     snSetup: any;
     inspByFlag: boolean;
     critListMessage: string;
@@ -306,7 +305,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     
     ngOnInit(): void {
         this.self = this;
-        this.ipInspectResultGridContainer = this.enums.IP_RESULT_TRACEABLE_CONTAINER;
+        this.ipInspectResultGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_RESULT_TRACEABLE_CONTAINER;
         this.ipInspectResultNonTraceGridContainer = 'ipInspectResultNonTraceGridContainer';
         this.selectCriteriaGridContainer = 'selectCriteriaGridContainer';
         this.createNcPromptGridContainer = 'createNcPromptGridContainer';
@@ -400,7 +399,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     initGrids () {
-        this.selectBOMPartRevContainer = this.enums.SELECT_BOM_PART_REVISION_CONTAINER;
+        this.selectBOMPartRevContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SELECT_BOM_PART_REVISION_CONTAINER;
         this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
     }
 
@@ -1042,7 +1041,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         this.setupAttachBars( this.inspectorRemarksAttachSettings );
         this.setupAttachBars( this.traceHistoryAttachSettings );
-        this.domain.allAttachmentBarSettings = [ this.inspectorRemarksAttachSettings, this.traceHistoryAttachSettings ];
+        this.domain.allAttachmentBars = [ this.inspectorRemarksAttach, this.traceHistoryAttach ];
     }
 
     doFocus () {
@@ -1968,7 +1967,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     this.domain.dispatchEvent("TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER");
                 }
 
-                let woCloseVerificationMsgPromise = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+                let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
                 if (data && !isNullOrEmpty(data.woCloseVerificationMsg)) {
                     woCloseVerificationMsgPromise = this.messageDialogBoxService.show(data.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -2566,10 +2565,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.ncNumber = ncNumber;
         this.processMode = processMode;
         this.ncsn = ncsn;
+        let dataGrid = this.ipInspectResultGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let selectedSerialNumber = selectedRows.map(row => row.serialNum);
         //If we are looping back from NC Create, exculde NCs already used.
         let unUsed = this.failedCriteria.filter( row =>{
-            return row.consumed === false;
+            return row.consumed === false && selectedSerialNumber.indexOf(row.serialNumber) != -1;
         } );
+      
         this.criteriaSelectGridData = unUsed;
         if ( this.traceableRecord && this.criteriaSelectGridData && this.criteriaSelectGridData.length > 1 ) {
             showModal(this.ipCriteriaSelectModal.nativeElement);
@@ -2955,7 +2958,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         //     this.entryStateParams.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
         //     this.entryStateParams.saveInspectionRowRequestDTO.isSaving = true;
         //      this.entryStateParams.saveInspectionRowRequestDTO.isCompleting = true;
-        //     this.dataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
+        //     this.angularDataService.saveInspection(this.entryStateParams.saveInspectionRowRequestDTO, true);  //Don't wait for this to finish.
         // }
         let mrbSerials = this.getSelectedMrbSerials();
 
@@ -3088,7 +3091,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if ( traceableElements.length > 0 ) {
             //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
             if ( this.processMode == "update" ) {
-                this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.angularDataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
             } else {
                 this.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
                 // this.navigateToCreate(null, nonconformanceListDto, null, this.inspectionData, this.selectedNcType);
@@ -3111,7 +3114,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 nonconformanceListDto.ncQty = 1;
                 nonconformanceListDto.inspectionQty = 1;
                 if ( this.processMode == "update" ) {
-                    this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                    this.updateNC( defects, traceableElements, nonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.angularDataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
                 } else {
                     this.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
                 }
@@ -3218,7 +3221,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
             //mwi 6/7/2016 #31965 - call updateNC to update an existing Nc if we are in update mode
             if ( this.processMode == "update" ) {
-                this.updateNC( this.tempNonconformanceListDto.defects, this.tempNonconformanceListDto.traceableElements, this.tempNonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.dataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
+                this.updateNC( this.tempNonconformanceListDto.defects, this.tempNonconformanceListDto.traceableElements, this.tempNonconformanceListDto, this.ncStatus, this.ncNumber, this.inspectionData.ipRec.businessUnit, this.angularDataService.getUser().getLoginId(), this.inspectionData.ipRec.ipsn, this.inspectionData, this.selectedNcType );
             } else {
                 this.createNewNCFromIP( this.ncNumber, this.inspectionData, this.tempNonconformanceListDto, this.selectedNcType );
             }
@@ -4040,7 +4043,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     getSelectedMrbSerials () {
         let serials = [];
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
         if (dataGrid) {
             let selectedSerials = dataGrid.getSelectedRowsData();
             for (let serial of selectedSerials) {

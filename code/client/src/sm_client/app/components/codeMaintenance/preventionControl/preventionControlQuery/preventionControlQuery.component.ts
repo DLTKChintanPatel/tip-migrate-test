@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { PreventionControlQueryService } from './preventionControlQuery.service';
 import {PreventionControlDomain} from '../preventionControl.domain';
@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
   })
 export class PreventionControlQuery extends BaseComponentController implements OnInit, OnDestroy {
     preventionControlQueryService: PreventionControlQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,16 +27,16 @@ export class PreventionControlQuery extends BaseComponentController implements O
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(preventionControlQueryService: PreventionControlQueryService, dataService: DataService, 
+    constructor(preventionControlQueryService: PreventionControlQueryService, angularDataService: AngularDataService, 
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("preventionControlQuery", dataService, uiRouter, preventionControlDomain, tipSharedService);
+        super("preventionControlQuery", angularDataService, uiRouter, preventionControlDomain, tipSharedService);
         
         this.preventionControlQueryService = preventionControlQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = preventionControlDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class PreventionControlQuery extends BaseComponentController implements O
 
     queryData() {
         if (this.domain.queryData.preventionControl) {
-            this.dataService.addMRUEntry('preventionControlMRU', this.domain.queryData.preventionControl);
+            this.angularDataService.addMRUEntry('preventionControlMRU', this.domain.queryData.preventionControl);
         }
         let params = {
             "preventionControl": this.domain.queryData.preventionControl,

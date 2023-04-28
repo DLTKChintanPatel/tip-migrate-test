@@ -3,7 +3,7 @@
 
 import {Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, ElementRef, TemplateRef} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SupplierStatusListService } from './supplierStatusList.service';
 import {SupplierStatusDomain, SupplierStatusDomainEventTypes} from '../supplierStatus.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/SrVal
 export class SupplierStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     supplierStatusListService: SupplierStatusListService;
     domain: SupplierStatusDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SrValidStatus> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(supplierStatusListService: SupplierStatusListService, dataService: DataService,
+    constructor(supplierStatusListService: SupplierStatusListService, angularDataService: AngularDataService,
         supplierStatusDomain: SupplierStatusDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierStatusList", dataService, uiRouter, supplierStatusDomain, tipSharedService);
+        super("supplierStatusList", angularDataService, uiRouter, supplierStatusDomain, tipSharedService);
 
         this.supplierStatusListService = supplierStatusListService;
 
@@ -39,9 +39,9 @@ export class SupplierStatusList extends BaseComponentController implements OnIni
 
 
         this.domain = supplierStatusDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
     }
     
@@ -50,7 +50,7 @@ export class SupplierStatusList extends BaseComponentController implements OnIni
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrValidStatus, SupplierStatusDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrValidStatus, SupplierStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.supplierStatusListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

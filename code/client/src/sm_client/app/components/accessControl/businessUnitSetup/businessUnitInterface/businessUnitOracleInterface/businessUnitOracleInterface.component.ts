@@ -51,9 +51,7 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
            this.enableWarehouseItemRelModified = false;
         });
 
-    //     this.subscribeToEventQueueService(this.domain,'$stateChangeStart',  (event, toState, toParams, fromState, fromParams) {
-    //        self.changeState(event);
-    //    }); to do
+
       
     
     }
@@ -84,7 +82,7 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
 
     enableWarehouseItemRelChanged() {
         if (this.domain.currentBuRecord.enableWarehouseItemRel === 'T') {
-            this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0].ACTIVATE_WAREHOUSE_ITEM_RELATION, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].ACTIVATE_WAREHOUSE_ITEM_RELATION, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     this.enableWarehouseItemRelModified = true;
                     this.dataModified();

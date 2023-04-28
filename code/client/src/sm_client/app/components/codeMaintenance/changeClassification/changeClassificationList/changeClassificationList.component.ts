@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ChangeClassificationListService } from './changeClassificationList.service';
 import {ChangeClassificationDomain, ChangeClassificationDomainEventTypes} from '../changeClassification.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import {CmChangeClassification} from "../../../../common/dataservice/domain/cmCh
 export class ChangeClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changeClassificationListService: ChangeClassificationListService;
     domain: ChangeClassificationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<CmChangeClassification> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(changeClassificationListService: ChangeClassificationListService, dataService: DataService,
+    constructor(changeClassificationListService: ChangeClassificationListService, angularDataService: AngularDataService,
         changeClassificationDomain: ChangeClassificationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeClassificationList", dataService, uiRouter, changeClassificationDomain, tipSharedService);
+        super("changeClassificationList", angularDataService, uiRouter, changeClassificationDomain, tipSharedService);
 
         this.changeClassificationListService = changeClassificationListService;
 
@@ -39,9 +39,9 @@ export class ChangeClassificationList extends BaseComponentController implements
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CHANGE_CLASSIFICATION_GRID_GENERIC_NAME;
 
         this.domain = changeClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class ChangeClassificationList extends BaseComponentController implements
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, ChangeClassificationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, ChangeClassificationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.changeClassificationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { InTransactionService } from './inTransaction.service';
 import {UIRouter} from '@uirouter/angular';
@@ -27,7 +27,7 @@ export class InTransaction extends ConsumableTransactionCommonController impleme
     inTransactionService: InTransactionService;
     domain: ConsumableTransactionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     inTransactionGridContainer: string;
 	inTransactionGridGenericName: string;
@@ -40,14 +40,14 @@ export class InTransaction extends ConsumableTransactionCommonController impleme
     @ViewChild(GridComponent) inTransactionDataGrid: GridComponent;
     @ViewChild("inCommentsHtmlEditor") inCommentsHtmlEditorComponent: DxHtmlEditorComponent;
     
-    constructor(inTransactionService: InTransactionService, dataService: DataService, consumableTransactionDomain: ConsumableTransactionDomain,
+    constructor(inTransactionService: InTransactionService, angularDataService: AngularDataService, consumableTransactionDomain: ConsumableTransactionDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService, 
         consumableTransactionService: ConsumableTransactionService) {
         super("inTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService);
         
         this.domain = consumableTransactionDomain;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         this.inTransactionService = inTransactionService;
         this.inTransactionGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONSUMABLE_TRANSACTION_IN_GRID_CONTAINER;
@@ -73,7 +73,7 @@ export class InTransaction extends ConsumableTransactionCommonController impleme
 
     ngAfterViewInit() {
         this.inTransactionGridConfig = this.getListGridConfig();
-        this.inTransactionGridHelper = new GridHelper(this.dataService, this.inTransactionGridContainer, 
+        this.inTransactionGridHelper = new GridHelper(this.angularDataService, this.inTransactionGridContainer, 
             this.inTransactionGridGenericName, this.getGridInstance());
         this.setEditorConfig();    
     }

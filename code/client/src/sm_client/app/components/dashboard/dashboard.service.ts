@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import DataService from '../../common/dataservice/dataService';
 import lodash from 'lodash';
 import { showModal } from '../../utils/htmlComponentUtils';
 import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
@@ -26,7 +25,7 @@ import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 
 export class DashboardService {
     dashboardGridData: any[];
-    constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService, private dataservice: DataService) {}
+    constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService) {}
 
     getSupplierDashboard(params: SupplierDashboardRequestDTO) {
         return this.angularDataService.getSupplierDashboard(params).pipe(

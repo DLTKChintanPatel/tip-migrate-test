@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ClauseToCommonCritQueryService } from './clauseToCommonCritQuery.service';
 import {ClauseToCommonCritDomain} from '../clauseToCommonCrit.domain';
@@ -20,7 +20,7 @@ import { ClauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/d
   })
 export class ClauseToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
     clauseToCommonCritQueryService: ClauseToCommonCritQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ClauseToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -31,14 +31,14 @@ export class ClauseToCommonCritQuery extends BaseComponentController implements 
 
     constructor(clauseToCommonCritQueryService: ClauseToCommonCritQueryService, 
         clauseToCommonCritDomain: ClauseToCommonCritDomain, tipSharedService: TipSharedService) {
-        super("clauseToCommonCritQuery", tipSharedService.dataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
+        super("clauseToCommonCritQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
         
         this.clauseToCommonCritQueryService = clauseToCommonCritQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = clauseToCommonCritDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

@@ -6,7 +6,7 @@ import { UIRouter } from '@uirouter/core';
 
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { RecordLockCommonController } from './recordLockCommon.controller';
 import { RecordLockService } from './recordLock.service';
@@ -20,27 +20,27 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 export class RecordLock extends RecordLockCommonController implements OnInit, OnDestroy {
     recordLockService: RecordLockService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     confirmDelete: any;
-    constructor(recordLockService: RecordLockService, dataService: DataService,
+    constructor(recordLockService: RecordLockService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('recordLock', dataService, uiRouter, recordLockDomain, tipSharedService);
+            super('recordLock', angularDataService, uiRouter, recordLockDomain, tipSharedService);
 
             this.recordLockService = recordLockService;
-            this.dataService = dataService;
+            this.angularDataService = angularDataService;
             this.domain = recordLockDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.uiRouter = uiRouter;
-            this.vari = this.dataService.languageObject;
+            this.vari = this.angularDataService.languageObject;
 
             this.domain.readOnly = this.userData.menuAccessMap.ACfrmGLockFile326.accessType == 'E' ? false : true;
 
-            if (!this.tipSharedService.rootScope.previousState.includes("app.codemaintenance.recordlock")) {
+            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.recordlock")) {
                 this.domain.clear();
             }
 

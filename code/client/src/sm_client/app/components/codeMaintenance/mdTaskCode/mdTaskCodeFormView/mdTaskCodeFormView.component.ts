@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild, ViewChildren } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { MdTaskCodeFormViewService } from './mdTaskCodeFormView.service';
 import { MdTaskCodeDomain } from '../mdTaskCode.domain';
@@ -28,7 +28,7 @@ import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDT
 })
 export class MdTaskCodeFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     mdTaskCodeFormViewService: MdTaskCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: MdTaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -47,22 +47,15 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     prevMemoText?: string;
     memoTextEdited: boolean;
     memoLoading: boolean;
-    appliesToDM?: boolean;
-    appliesToCM?: boolean;
-    appliesToAPQ?: boolean;
-    header?: boolean;
-    riskAssesmentRequired?: boolean;
-    alwScheduleStatImpactApq?: boolean;
-    taskApprovalRequired?: boolean;
     commentChanged: boolean;
-    constructor(mdTaskCodeFormViewService: MdTaskCodeFormViewService, dataService: DataService,
+    constructor(mdTaskCodeFormViewService: MdTaskCodeFormViewService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("mdTaskCodeFormView", dataService, uiRouter, mdTaskCodeDomain, tipSharedService)
+        super("mdTaskCodeFormView", angularDataService, uiRouter, mdTaskCodeDomain, tipSharedService)
 
         this.mdTaskCodeFormViewService = mdTaskCodeFormViewService;
         this.domain = mdTaskCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 
@@ -287,51 +280,36 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     recordChanged(record: any) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || (this.record.businessUnit != this.userData.businessUnit);
-        this.convertFieldsToBool();
         if(this.record.dateModified) this.dateModified = new Date(this.record.dateModified);
         else this.dateModified = new Date("");
-    }
-
-    convertFieldsToBool() : void {
-        this.appliesToDM = this.record.appliesToDM == 'T' ? true : false;
-        this.appliesToCM = this.record.appliesToCM == 'T' ? true : false;
-        this.appliesToAPQ = this.record.appliesToAPQ == 'T' ? true : false;
-        this.header = this.record.header == 'T' ? true : false;
-        this.riskAssesmentRequired = this.record.riskAssesmentRequired == 'T' ? true : false;
-        this.alwScheduleStatImpactApq = this.record.alwScheduleStatImpactApq == 'T' ? true : false;
-        this.taskApprovalRequired = this.record.taskApprovalRequired == 'T' ? true : false;
     }
 
     dataModified() {
         this.domain.recordEdited = true;
     }
 
-    appliesToAPQChanged(event: any) {
-        if(event.event) {
-            this.codeMaintenanceFormViewComponent.valueChanged();
-            this.domain.recordEdited = true;
-            this.record.riskAssesmentRequired = this.record.appliesToAPQ ? this.record.riskAssesmentRequired : 'F';
-            this.record.alwScheduleStatImpactApq = this.record.appliesToAPQ ? this.record.alwScheduleStatImpactApq : 'F';
-            this.record.taskApprovalRequired = this.record.appliesToAPQ ? this.record.taskApprovalRequired : 'F';
-            this.record.header = this.record.appliesToAPQ ? this.record.header : 'F';
-        }
+    appliesToAPQChanged() {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.domain.recordEdited = true;
+        this.record.riskAssesmentRequired = this.record.appliesToAPQ ? this.record.riskAssesmentRequired : 'F';
+        this.record.alwScheduleStatImpactApq = this.record.appliesToAPQ ? this.record.alwScheduleStatImpactApq : 'F';
+        this.record.taskApprovalRequired = this.record.appliesToAPQ ? this.record.taskApprovalRequired : 'F';
+        this.record.header = this.record.appliesToAPQ ? this.record.header : 'F';
+        
     }
 
-    checkBoxHelper(event: any) {
-        if(event.event) {
-            this.codeMaintenanceFormViewComponent.valueChanged();
-        }
+    checkBoxHelper() {
+        this.codeMaintenanceFormViewComponent.valueChanged();
     }
 
     disableTaskCompletion() {
         return this.domain.viewOnly || !this.record.appliesToDM;
     }
 
-    headerChanged(event: any) {
-        if(event.event) {
-            this.codeMaintenanceFormViewComponent.valueChanged();
-            this.record.riskAssesmentRequired = this.record.header ? 'F' : this.record.riskAssesmentRequired ;
-            this.record.taskApprovalRequired = this.record.header ? 'F' : this.record.taskApprovalRequired ;
-        }
+    headerChanged() {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.record.riskAssesmentRequired = this.record.header ? 'F' : this.record.riskAssesmentRequired ;
+        this.record.taskApprovalRequired = this.record.header ? 'F' : this.record.taskApprovalRequired ;
     }
+    
 }

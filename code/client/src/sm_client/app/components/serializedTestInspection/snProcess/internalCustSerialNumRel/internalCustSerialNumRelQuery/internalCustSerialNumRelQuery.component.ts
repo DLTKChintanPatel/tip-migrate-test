@@ -88,12 +88,12 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
         this.domain.setCurrentGridResults(this.domain.internalCustSerialNumRelGridData);
         this.domain.accessType = this.userData?.menuAccessMap?.SNfrmSNInternal5?.accessType;
         this.fromModule = "SN";
-        this.userData = this.dataService.getUser().getUserData();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.findFormLoaded = {};
-        if (!this.tipSharedService.rootScope.previousState.includes('internalcustserialnumrel')) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('internalcustserialnumrel')) {
             this.initializeVariables();
         }
     }
@@ -125,13 +125,13 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     performQuery() {
         if (this.domain.queryObject.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryObject.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryObject.workOrder);
         }
         if (this.domain.queryObject.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryObject.partNumber);
         }
         if (this.domain.queryObject.customer) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
          }
         let params: InternalCustSerialNumRelQueryRequestDTO = {
             "businessUnit":          this.userData.businessUnit,

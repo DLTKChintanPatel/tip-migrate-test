@@ -7,8 +7,8 @@ import { ReceivingInspectionCommonController } from '../../receivingInspectionCo
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { RISerialNumberService } from './RISerialNumber.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -21,7 +21,7 @@ import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
     templateUrl: './RISerialNumber.html'
 })
 export class RISerialNumber extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     serialNumberParams: any;
     currentSelectedSNRecord: any;
     itemMaster: any;
@@ -46,7 +46,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     constructor(public domain: ReceivingInspectionDomain,  public riSerialNumberService: RISerialNumberService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
 		super('RISerialNumber', receivingInspectionService, domain, notificationService, tipSharedService, false);
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -54,7 +54,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
         this.serialNumberParams = {};
         this.currentSelectedSNRecord = {};
         this.itemMaster = {};
-        this.RISerialGridContainer = this.enums.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
+        this.RISerialGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_ADD_REMOVE_SERIAL_NUMBER_GRID_CONTAINER;
         // childScope = this;
         this.clearScopeAttributes();
         this.loadItemMaster();

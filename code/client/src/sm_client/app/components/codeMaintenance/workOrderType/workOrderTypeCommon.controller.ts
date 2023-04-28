@@ -1,16 +1,16 @@
 import BaseComponentController from "../../baseComponent.controller";
 import {UIRouter} from "@uirouter/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {WorkOrderTypeDomain} from "./workOrderType.domain";
 
 export class WorkOrderTypeCommonController extends BaseComponentController {
     uiRouter: UIRouter;
     domain: WorkOrderTypeDomain;
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, workOrderTypeDomain: WorkOrderTypeDomain,
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, workOrderTypeDomain: WorkOrderTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, workOrderTypeDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, workOrderTypeDomain, tipSharedService);
         this.uiRouter = uiRouter;
         this.domain = workOrderTypeDomain;
     }

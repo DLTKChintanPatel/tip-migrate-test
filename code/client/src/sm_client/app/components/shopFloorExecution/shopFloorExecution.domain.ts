@@ -6,7 +6,22 @@ import lodash from "lodash";
 import $log from 'hlog';
 import { SfeClock } from "../../common/dataservice/domain/sfeClock.model";
 import { TipQaUiElement, TipQaUiElementId } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { SfeListInfo, ListQueryType, ShopFloorWorkOrderStep, ShopFloorOperationInfo, ShopFloorWorkOrderItem, GroupManagementCompletionStatus, TimeLapseGridFetchInfo, OpCritRequiredToolsExtended , ShopDataInfoType, SfeCustomElementsInfo, SfeTipQaUiElement, SetWorkingQuantityParam, SfeTimeLapseBatchSelectListRecordDTO} from "./shopFloorExecution.types";
+import {
+    SfeListInfo,
+    ListQueryType,
+    ShopFloorWorkOrderStep,
+    ShopFloorOperationInfo,
+    ShopFloorWorkOrderItem,
+    GroupManagementCompletionStatus,
+    TimeLapseGridFetchInfo,
+    OpCritRequiredToolsExtended,
+    ShopDataInfoType,
+    SfeCustomElementsInfo,
+    SfeTipQaUiElement,
+    SetWorkingQuantityParam,
+    SfeTimeLapseBatchSelectListRecordDTO,
+    SfeTcLowerLevel
+} from "./shopFloorExecution.types";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { TipGridDataSource } from "../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
@@ -23,12 +38,12 @@ import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumbe
 import { OperationFindFormComponent } from "../common/findFormAngular/operationFindForm/operationFindForm.component";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InventoryItemNumberFindFormComponent } from "../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component";
-import { MaterialExpirationWarningMessagesComponent } from "../common/materialExpirationWarningMessagesAngular/materialExpirationWarningMessages.component";
+import { MaterialExpirationWarningMessagesComponent } from "../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component";
 import { AssetNumberFindFormComponent } from "../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
-import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { SfeBatchRecords } from "../../common/dataservice/domain/sfeBatchRecords.model";
 import { GSerialAssign } from "../../common/dataservice/domain/gSerialAssign.model";
 import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
@@ -60,10 +75,13 @@ import { SnSetupDTO } from "../../common/dataservice/dto/snSetupDTO.model";
 import { SfePwadmin } from "../../common/dataservice/domain/sfePwadmin.model";
 import { ImSetup } from "../../common/dataservice/domain/imSetup.model";
 import { SpecInstComponent } from "../tipCommonComponents/specInstComponent/specInstComponent.component";
+import { TipSfeMultiOpClockComponent } from "../common/tipSfeMultiOpClock/tipSfeMultiOpClock.component";
+import { ProjectFindFormComponent } from "../common/findFormAngular/projectFindForm/projectFindForm.component";
+import { WorkCenterFindFormComponent } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 
 
 export type DmDomainEvents = "PROCESS_DM" | "BATCH_LOCKED" | "OP_STEP_READONLY_LOGIC_CHANGED" | "LOAD_OPERATIONS" | "GROUP_MANAGEMENT_MODAL_CLOSED" | "FOCUS_ON_INSTRUCTION_DATA_SEGMENT"
-      | "CHECK_OP_VALIDATION" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE" | "UPDATED_INSPECTION_FOR_OPERATION" 
+      | "CHECK_OP_VALIDATION" | "LAUNCH_GROUP_MANAGEMENT" | "BATCH_RECORD_CANCELED"  | "SFE_RECORD_CHANGED" | "OPERATION_CHANGED" | "BATCH_NUMBER_UPDATE" | "UPDATED_INSPECTION_FOR_OPERATION"
       | "UPDATE_OP_NOTES" | "UPDATE_OP_STATUS" | "UPDATE_STEP_NC_STATUS";
 
 const TIC: WeakMap<any, any> = new WeakMap();
@@ -74,7 +92,7 @@ export type ShopFloorInternalOpenTabId = 'operationNotes' | 'actionItems' | 'cus
     providedIn: "root"
 })
 export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,any> implements DomainInterface {
-    
+
     userData: any;
     isNcNonTraceble: boolean;
     isNcLotControlled: boolean;
@@ -94,7 +112,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     allowAlternateGrpInTheList: boolean;
     currentOperationInfo: ShopFloorOperationInfo;
     selectedWorkOrderData: ShopFloorWorkOrderItem;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     currentTestInspection: any;
     failedOpSerialNumbers: any;
     openNcSerialNumbers: any;
@@ -245,8 +263,8 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO;
     timeLapseBatchSelectGridData: SfeTimeLapseBatchSelectListRecordDTO[];
     currentSelectedTimeLapseBatchRecords: SfeTimeLapseBatchSelectListRecordDTO[];
-    timeLapseSerializedBatchSelectGridConfig: TipGridConfig<SfeTimeLapseBatchSelectListRecordDTO>; 
-    timeLapseNonSerializedBatchSelectGridConfig: TipGridConfig<SfeTimeLapseBatchSelectListRecordDTO>; 
+    timeLapseSerializedBatchSelectGridConfig: TipGridConfig<SfeTimeLapseBatchSelectListRecordDTO>;
+    timeLapseNonSerializedBatchSelectGridConfig: TipGridConfig<SfeTimeLapseBatchSelectListRecordDTO>;
     currentSelectedTimeLapseBatchRecord: SfeTimeLapseBatchSelectListRecordDTO;
     isTimeLapseElementInStep: boolean;
     timeLapseElementIndex: number;
@@ -363,7 +381,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     singleStepCompletionPromise: (resolve: boolean) => void;
     workingQtyModalDeffer: (resolve: boolean) => void;
     setRecordDataCapture: Function;
-    
+
     sfeOperationQuickGridHelper: GridHelper;
     traverReportGridHelper: GridHelper;
     timeLapseNonSerializedSelectGridHelper: GridHelper;
@@ -406,6 +424,12 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     customDataCalcDataGridsOnInstruction: GridComponent[];
     sfeTimeLapseInfoDataGridsOnInstruction: GridComponent[];
     specInstDispalyComponentForGroup: SpecInstComponent;
+    tipSfeMultiOpClockComponent: TipSfeMultiOpClockComponent;
+    workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
+    projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
+
+
+    tcLowerLevelList: SfeTcLowerLevel[];
 
     constructor() {
         super();
@@ -445,7 +469,7 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
         this.openNcSerialNumbers = {};
         this.failedPreReleaseMaterialSerialNumbers = {};
         this.submitData = {};
-        
+
         this.snPwadmin = {};
         this.tcmSetup = {};
 
@@ -744,5 +768,5 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
             "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO,
         };
     }
-    
+
 }

@@ -18,7 +18,7 @@ export type TipGridDxTemplates = {
 }
 
 @Component({
-  selector: 'tip-grid-angular',
+  selector: 'tip-grid',
   templateUrl: './grid.html'
 })
 export class GridComponent implements OnInit{

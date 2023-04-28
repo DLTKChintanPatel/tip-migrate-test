@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CauseCodeListService } from './causeCodeList.service';
 import { CauseCodeDomain } from '../causeCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +27,7 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
     gridDataResults: any[];
     domain: CauseCodeDomain;
     gridListConfig: TipGridConfig<any>;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     causeCodeRowData: any;
     vari: any[];
@@ -35,16 +35,16 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
     causeCodeGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(causeCodeListService: CauseCodeListService, dataService: DataService,
+    constructor(causeCodeListService: CauseCodeListService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("causeCodeList", dataService, uiRouter, causeCodeDomain, tipSharedService);
+        super("causeCodeList", angularDataService, uiRouter, causeCodeDomain, tipSharedService);
         
         this.causeCodeListService = causeCodeListService;
         this.domain = causeCodeDomain;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_CAUSE_CODE_LIST_GENERIC_NAME;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_CAUSE_CODE_LIST_GRID_CONTAINER;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -59,7 +59,7 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.causeCodeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.causeCodeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.causeCodeGridDataSource = new TipGridDataSource(
         this.domain.getOriginalGridData.bind(this.domain),
         this.domain.getCurrentCauseCodeGridResults.bind(this.domain),

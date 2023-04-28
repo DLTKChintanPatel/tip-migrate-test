@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { DefectLocationToDefectRelationListService } from './defectLocationToDefectRelationList.service';
 import {DefectLocationToDefectRelationDomain, DefectLocationToDefectRelationDomainEventTypes} from '../defectLocationToDefectRelation.domain';
 import {UIRouter} from '@uirouter/angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -24,18 +24,18 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 export class DefectLocationToDefectRelationList extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService;
     domain: DefectLocationToDefectRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralDefectLocationDataDTO> = {};
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService, dataService: DataService,
+    constructor(defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService, angularDataService: AngularDataService,
         defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, uiRouter : UIRouter,
         tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, 
         defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
-        super("defectLocationToDefectRelationList", defectLocationToDefectRelationService, dataService, messageDialogBoxService, 
+        super("defectLocationToDefectRelationList", defectLocationToDefectRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
 
 
@@ -46,9 +46,9 @@ export class DefectLocationToDefectRelationList extends DefectLocationToDefectRe
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DEFECT_LOCATION_TO_DEFECT_RELATION_GRID_GENERIC_NAME;
 
         this.domain = defectLocationToDefectRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -56,7 +56,7 @@ export class DefectLocationToDefectRelationList extends DefectLocationToDefectRe
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralDefectLocationDataDTO, DefectLocationToDefectRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralDefectLocationDataDTO, DefectLocationToDefectRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.defectLocationToDefectRelationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

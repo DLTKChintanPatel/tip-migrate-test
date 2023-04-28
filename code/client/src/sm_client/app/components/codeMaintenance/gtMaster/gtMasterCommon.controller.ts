@@ -2,11 +2,11 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { GtMasterDomain } from "./gtMaster.domain";
 import { GtMasterService } from "./gtMaster.service";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
@@ -39,7 +39,7 @@ import { GtCustomData } from 'src/sm_client/app/common/dataservice/domain/gtCust
 
 export class GtMasterCommonController extends BaseComponentController  {
     gtType: GtType;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     recalStatusList: string[];
     focusId: string;
     userAcceptedAllWarnings: boolean;
@@ -64,9 +64,9 @@ export class GtMasterCommonController extends BaseComponentController  {
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public gtTypeDomain: GtTypeDomain) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.domain.enablePrintLable = false;
         if (this.tipSharedService.uiRouter.globals.current.name.includes("gtmasteridentification")) {
             this.domain.enablePrintLable = true;
@@ -165,6 +165,8 @@ export class GtMasterCommonController extends BaseComponentController  {
         }
 
         if (this.domain.newRecord || this.domain.recordEdited || cleanup) {
+            this.updateDateFreqChanged();
+
             let gtMasterParams = lodash.cloneDeep(this.domain.gtMaster) as GtMasterRequestDTO;
             this.changeDateFormatForSaving(gtMasterParams);
             gtMasterParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
@@ -185,10 +187,11 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 }
                             }
                         } else {
+                            this.domain.gtMaster = data;
                             this.saveCustomElementsData().then(() => {
                                 this.unlockGtMaster(this.domain.gtMaster.toolNum);
-                                this.domain.gtMaster = data;
                                 this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.gtMaster);
+                                this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
                                 this.domain.gtMasterOrig = lodash.cloneDeep(this.domain.gtMaster);
                                 if (!this.domain.gtDescriptionList) {
                                     this.domain.gtDescriptionList = [];
@@ -687,16 +690,16 @@ export class GtMasterCommonController extends BaseComponentController  {
             businessUnit = this.userData.businessUnit;
         }
 
+        this.clearCustomDataElementValues(elementIdList);
+
         //No need to call if there are no custom elements in screen
-        if (this.domain.gtMaster.toolNum && elementIdList.length > 0) {
+        if (this.domain.gtMaster.toolNum && elementIdList.length > 0 && !this.domain.newRecord) {
             let params: GtCustomDataGetRequestDTO = {
                 "elementId":    elementIdList,
                 "toolNum":      this.domain.gtMaster.toolNum,
                 "screenName":   this.currentScreenName,
                 "businessUnit": businessUnit
             };
-            /** Clear the custom data element values before loading them from DB and setting them. */
-            this.clearCustomDataElementValues(elementIdList);
             return this.gtMasterService.getSavedCustomElementDataForGt(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
@@ -1223,5 +1226,11 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     dataModified(self) {
         // placeholder method
+    }
+
+    updateDateFreqChanged() {
+        if (this.userAcceptedAllWarnings && this.domain.gtMaster.frequency !== this.domain.currentSelectedRecord.frequency) {
+            this.domain.gtMaster.freqChangeDate = this.getCurrentDate();
+        }
     }
 }

@@ -41,14 +41,14 @@
         </div>
         <div class="row margin-btn-rows" *ngIf="element.elementType === 'customDataCalculation'" >
             <div class='col-xs-12 margin-btn-rows' style="height: 400px">
-                    <tip-grid-angular #customDataCalcInstGrid
+                    <tip-grid #customDataCalcInstGrid
                         [gridContainer]="parentScope.customDataCalcGridContainer + element.id" 
                         [gridConfig]="parentScope.customDataCalcGridConfig"
                         [results]="parentScope.customDataCalcGridData.get(element.id)" 
                         [stateGenericName]="parentScope.customDataCalcGridGenericName + element.id" 
                         [gridHelper]="parentScope.customDataCalcGridHelper.get(element.id)"
                         [lang]="vari[0]">
-                    </tip-grid-angular>
+                    </tip-grid>
             </div>
         </div>
         <div class="margin-btn-rows" style="margin:5px;" *ngIf="element.elementType === 'timeLapseEvent'">
@@ -129,14 +129,14 @@
             <div class="row" style="padding-top: 5px;">
                 <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                     <!--+ element.id-->
-                    <tip-grid-angular #sfeTimeLapseInstGrid
+                    <tip-grid #sfeTimeLapseInstGrid
                         [gridContainer]="parentScope.sfeTimeLapseInfoGridContainer + element.id"
                         [gridConfig]="parentScope.timeLapseInfoGridConfig"
                         [results]="parentScope.timeLapseInfoGridDataCollection.get(element.id)" 
                         [stateGenericName]="parentScope.sfeTimeLapseInfoGridGenericName" 
                         [gridHelper]="parentScope.sfeTimeLapseInfoGridHelper.get(element.id)"
                         [lang]="vari[0]">
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
             </div>
         </div>

@@ -75,12 +75,12 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     }
 
     ngAfterViewInit(): void {
-        this.loginIdProgramCodeAccessGridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdProgramCodeAccessGridContainer, this.loginIdProgramCodeAccessGenericName,
+        this.loginIdProgramCodeAccessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdProgramCodeAccessGridContainer, this.loginIdProgramCodeAccessGenericName,
             this.loginIdProgramCodeAccessDataGrid.getGridInstance());
         
         this.loginIdProgramCodeAccessGridConfig = this.listGetGridConfig();
         
-        this.programCodeHistoryGridHelper = new GridHelper(this.tipSharedService.dataService, this.programCodeHistoryGridContainer, this.programCodeHistoryGenericName,
+        this.programCodeHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.programCodeHistoryGridContainer, this.programCodeHistoryGenericName,
                 this.programCodeHistoryDataGrid.getGridInstance());
     }
 

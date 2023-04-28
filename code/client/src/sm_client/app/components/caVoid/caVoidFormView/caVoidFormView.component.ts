@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, ElementRef, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CaVoidFormViewService } from './caVoidFormView.service';
 import { CaVoidDomain } from '../caVoid.domain';
@@ -25,7 +25,7 @@ import lodash from 'lodash';
 })
 export class CaVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caVoidFormViewService: CaVoidFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -44,14 +44,14 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     @ViewChild("voidComment") voidCommentModal: ElementRef; 
     @ViewChild("attachmentsComponent") attachmentBarComponent: TipAttachmentBarComponent;
 
-    constructor(caVoidFormViewService: CaVoidFormViewService, dataService: DataService,
+    constructor(caVoidFormViewService: CaVoidFormViewService, angularDataService: AngularDataService,
         caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caVoidFormView", dataService, uiRouter, caVoidDomain, tipSharedService);
+        super("caVoidFormView", angularDataService, uiRouter, caVoidDomain, tipSharedService);
 
         this.caVoidFormViewService = caVoidFormViewService;
         this.domain = caVoidDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 

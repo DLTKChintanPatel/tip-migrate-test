@@ -7,15 +7,14 @@ import { RskProcessReportTypeListService } from './rskProcessReportTypeList.serv
 import {RskProcessReportTypeDomain} from '../rskProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import {RskProcessReportTypeCommonController} from "../rskProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import $log from "hlog";
-import {gridDoubleClick} from "../../../../../grid/grid.controller";
 import {BaseRequestDTO} from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
 import lodash from "lodash";
 
@@ -26,7 +25,7 @@ import lodash from "lodash";
 export class RskProcessReportTypeList extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeListService: RskProcessReportTypeListService;
     domain: RskProcessReportTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[]
 
@@ -37,17 +36,17 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
     rskProcessReportTypeGridHelper: GridHelper;
     rskProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
-    constructor(rskProcessReportTypeListService: RskProcessReportTypeListService, dataService: DataService,
+    constructor(rskProcessReportTypeListService: RskProcessReportTypeListService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskProcessReportTypeList", dataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("rskProcessReportTypeList", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.rskProcessReportTypeListService = rskProcessReportTypeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = rskProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME;
@@ -63,7 +62,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.rskProcessReportTypeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.rskProcessReportTypeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.getRskProcessReportTypeList();
     }
 

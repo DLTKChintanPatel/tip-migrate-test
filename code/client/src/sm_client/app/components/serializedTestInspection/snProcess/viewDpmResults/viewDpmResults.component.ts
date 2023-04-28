@@ -6,7 +6,7 @@ import {UIRouter} from '@uirouter/angular';
 import {ViewDpmResultsService} from './viewDpmResults.service';
 import {ViewDpmResultsDomain} from './viewDpmResults.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
@@ -17,7 +17,7 @@ import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-an
   })
 export class ViewDpmResults extends BaseComponentController implements OnInit, OnDestroy{
     viewDpmResultsService: ViewDpmResultsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ViewDpmResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -26,14 +26,14 @@ export class ViewDpmResults extends BaseComponentController implements OnInit, O
 
     constructor(viewDpmResultsService: ViewDpmResultsService,
         viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService) {
-        super("viewDpmResults", tipSharedService.dataService, tipSharedService.uiRouter, viewDpmResultsDomain, tipSharedService);
+        super("viewDpmResults", tipSharedService.angularDataService, tipSharedService.uiRouter, viewDpmResultsDomain, tipSharedService);
 
         this.domain = viewDpmResultsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.viewDpmResultsService = viewDpmResultsService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 

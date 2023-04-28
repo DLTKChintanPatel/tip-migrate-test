@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -145,8 +145,8 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     ngAfterViewInit(): void {
-        this.smProcessCapabilityGridHelper = new GridHelper(this.dataService, this.smProcessCapabilityGridContainer, this.smProcessCapabilityGenericName, this.smProcessCapabilityGrid.getGridInstance());
-        this.processCodesSelectGridHelper = new GridHelper(this.dataService, this.processCodesSelectGridContainer, this.processCodesSelectGenericName, this.processCodesSelectGrid.getGridInstance());
+        this.smProcessCapabilityGridHelper = new GridHelper(this.angularDataService, this.smProcessCapabilityGridContainer, this.smProcessCapabilityGenericName, this.smProcessCapabilityGrid.getGridInstance());
+        this.processCodesSelectGridHelper = new GridHelper(this.angularDataService, this.processCodesSelectGridContainer, this.processCodesSelectGenericName, this.processCodesSelectGrid.getGridInstance());
         this.loadData().then(() => {
             this.smProcessCapabilityGridConfig = this.getListGridConfig();
         });

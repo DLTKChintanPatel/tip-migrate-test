@@ -10,7 +10,7 @@ export class BusinessUnitEmailIntegrationCommonController extends BaseComponentC
     constructor(name: string,
         domain: BusinessUnitEmailIntegrationDomain, businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
     }
 

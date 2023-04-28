@@ -1,6 +1,5 @@
 import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges} from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
-import DataService from '../../../common/dataservice/dataService';
 import { TipBooleanType } from '../../../types/tipBasicTypes';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -57,6 +56,8 @@ import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/f
 import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+
 
 @Component({
   selector: 'tip-query-builder',
@@ -114,7 +115,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent; 
     //Find form component view child - end
 
-    dataService: DataService;
     messageDialogBoxService: MessageDialogBoxService;
     defaultQueryId: number = null;
     isDefault: TipBooleanType = 'F';
@@ -172,38 +172,38 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     findFormModuleType: string;
     scope: QueryBuilderComponent;
 	
-    constructor(dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService, 
+    constructor(uiRouter : UIRouter, tipSharedService: TipSharedService, 
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        super("queryBuilder", dataService, uiRouter, null, tipSharedService);
+        super("queryBuilder", tipSharedService.angularDataService, uiRouter, null, tipSharedService);
         
-		this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+		this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.scope = this;
         
         this.internalUser = this.userData.restrictSupplier == null && this.userData.restrictCustomer == null;
         
-		this.delimiters = "[" + this.dataService.getListDelimiters() + "]";
+		this.delimiters = "[" + this.angularDataService.getListDelimiters() + "]";
         $log.info("delimiters: " + this.delimiters);
         this.splitRegEx = new RegExp(this.delimiters);
         $log.info("splitRegEx: " + this.splitRegEx);
 
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
 	ngOnInit(): void {
         if (this.vari) {
             this.buildRelations();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.buildRelations();
             });
         }
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
             this.lang = this.vari[0];
             this.buildRelations();
         });
@@ -899,6 +899,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             if ( this.queryBuilderConfig.addCol["active"] && this.queryBuilderConfig.addCol["active"].display ) {
                 params.rStatus = this.queryBuilderConfig.addCol["active"].val ? 'A' : 'I';
             }
+            if ( this.queryBuilderConfig.addCol["activeNullOption"] && this.queryBuilderConfig.addCol["activeNullOption"].display ) {
+                if (this.queryBuilderConfig.addCol["activeNullOption"].val == true || this.queryBuilderConfig.addCol["activeNullOption"].val == false) {
+                    params.rStatus = this.queryBuilderConfig.addCol["activeNullOption"].val ? 'A' : 'I';
+                }
+            }
         }
     }
 
@@ -1551,8 +1556,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             $log.info("defaultSuppliers: " + data);
             if (data) {
                 $log.info("vnumbers: " + data.vnumbers.length);
-                this.dataService.getUser().getUserData().suppliers = data.vnumbers;
-                $log.info("suppliers: " + this.dataService.getUser().getUserData().suppliers.length);
+                this.angularDataService.getUser().getUserData().suppliers = new Set(data.vnumbers);
+                $log.info("suppliers: " + this.angularDataService.getUser().getUserData().suppliers.size);
             }
         });
     }
@@ -2200,5 +2205,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (this.queryBuilderConfig.queryType) {
             this.getSetup();
         }
+    }
+
+    checkBoxToggled(event: any): void {
+        triStateCheckBoxToggled(event);
     }
 }

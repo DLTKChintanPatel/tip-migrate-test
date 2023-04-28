@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AmCommonCriteriaFormViewService } from './amCommonCriteriaFormView.service';
 import { AmCommonCriteriaDomain } from '../amCommonCriteria.domain';
@@ -40,7 +40,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 })
 export class AmCommonCriteriaFormView extends BaseComponentController implements OnInit, OnDestroy {
     amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AmCommonCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -74,14 +74,14 @@ export class AmCommonCriteriaFormView extends BaseComponentController implements
     @ViewChild('auditTrailModal', { static: false }) auditTrailElement: ElementRef;
 
 
-    constructor(amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService, dataService: DataService,
+    constructor(amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amCommonCriteriaFormView", dataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
+        super("amCommonCriteriaFormView", angularDataService, uiRouter, amCommonCriteriaDomain, tipSharedService);
 
         this.amCommonCriteriaFormViewService = amCommonCriteriaFormViewService;
         this.domain = amCommonCriteriaDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 

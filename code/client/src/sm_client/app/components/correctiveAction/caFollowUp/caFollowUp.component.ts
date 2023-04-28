@@ -6,7 +6,7 @@ import { StateParams } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaFollowUpService } from "./caFollowUp.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
@@ -107,7 +107,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-		this.userData = this.tipSharedService.dataService.getUser().getUserData();
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';
@@ -1072,12 +1072,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			this.updateRecordsToElementsRelation();
 			let caType = this.caType.type;
 			let typeRev = this.caType.typeRev;
-			let followUpView = uiLayoutUtils.getViewWithoutDataSources(this.followUpView);
-			let reinspectionResultView = uiLayoutUtils.getViewWithoutDataSources(this.reinspectionResultView);
-			let effectivityView = uiLayoutUtils.getViewWithoutDataSources(this.effectivityView);
-			let d6PermanentCorrectiveView = uiLayoutUtils.getViewWithoutDataSources(this.d6PermanentCorrectiveView);
-			let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-			let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+			let followUpView = uiLayoutUtils.getViewWithoutDataSources(this.followUpView, true);
+			let reinspectionResultView = uiLayoutUtils.getViewWithoutDataSources(this.reinspectionResultView, true);
+			let effectivityView = uiLayoutUtils.getViewWithoutDataSources(this.effectivityView, true);
+			let d6PermanentCorrectiveView = uiLayoutUtils.getViewWithoutDataSources(this.d6PermanentCorrectiveView, true);
+			let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+			let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 	
 			let uiLayout = { "followUpView": followUpView, "reinspectionResultView": reinspectionResultView, "effectivityView": effectivityView, "d6PermanentCorrectiveView": d6PermanentCorrectiveView, "adminDrawerView": adminDrawerView, "popupView": popupView };
 			let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

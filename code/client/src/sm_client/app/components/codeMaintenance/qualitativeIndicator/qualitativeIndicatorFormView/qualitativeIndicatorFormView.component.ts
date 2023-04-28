@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { QualitativeIndicatorFormViewService } from './qualitativeIndicatorFormView.service';
 import { QualitativeIndicatorDomain } from '../qualitativeIndicator.domain';
@@ -20,7 +20,7 @@ import {CodeCreateRequestDTO} from "../../../../common/dataservice/dto/codeCreat
 })
 export class QualitativeIndicatorFormView extends BaseComponentController implements OnInit, OnDestroy {
     qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: QualitativeIndicatorDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService, dataService: DataService,
+    constructor(qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService, angularDataService: AngularDataService,
         qualitativeIndicatorDomain: QualitativeIndicatorDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("qualitativeIndicatorFormView", dataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
+        super("qualitativeIndicatorFormView", angularDataService, uiRouter, qualitativeIndicatorDomain, tipSharedService);
 
         this.qualitativeIndicatorFormViewService = qualitativeIndicatorFormViewService;
         this.domain = qualitativeIndicatorDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

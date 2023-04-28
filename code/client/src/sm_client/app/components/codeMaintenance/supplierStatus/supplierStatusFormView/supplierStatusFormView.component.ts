@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { SupplierStatusFormViewService } from './supplierStatusFormView.service';
 import { SupplierStatusDomain } from '../supplierStatus.domain';
@@ -23,7 +23,7 @@ import {prepareCheckboxParams} from "../../../../utils/dxUtils/dxCheckboxUtils";
 })
 export class SupplierStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusFormViewService: SupplierStatusFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SupplierStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -42,14 +42,14 @@ export class SupplierStatusFormView extends BaseComponentController implements O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(supplierStatusFormViewService: SupplierStatusFormViewService, dataService: DataService,
+    constructor(supplierStatusFormViewService: SupplierStatusFormViewService, angularDataService: AngularDataService,
         supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("supplierStatusFormView", dataService, uiRouter, supplierStatusDomain, tipSharedService);
+        super("supplierStatusFormView", angularDataService, uiRouter, supplierStatusDomain, tipSharedService);
 
         this.supplierStatusFormViewService = supplierStatusFormViewService;
         this.domain = supplierStatusDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

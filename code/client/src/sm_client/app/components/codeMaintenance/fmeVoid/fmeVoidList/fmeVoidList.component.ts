@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FmeVoidListService } from './fmeVoidList.service';
 import {FmeVoidDomain, FmeVoidDomainEventTypes} from '../fmeVoid.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import { FmeVoidDTO } from 'src/sm_client/app/common/dataservice/dto/FfmeVoidDTO
 export class FmeVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     fmeVoidListService: FmeVoidListService;
     domain: FmeVoidDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<FmeVoidDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(fmeVoidListService: FmeVoidListService, dataService: DataService,
+    constructor(fmeVoidListService: FmeVoidListService, angularDataService: AngularDataService,
         fmeVoidDomain: FmeVoidDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeVoidList", dataService, uiRouter, fmeVoidDomain, tipSharedService);
+        super("fmeVoidList", angularDataService, uiRouter, fmeVoidDomain, tipSharedService);
 
         this.fmeVoidListService = fmeVoidListService;
 
@@ -40,9 +40,9 @@ export class FmeVoidList extends BaseComponentController implements OnInit, OnDe
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_VOID_LIST_GENERIC_NAME;
 
         this.domain = fmeVoidDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -51,7 +51,7 @@ export class FmeVoidList extends BaseComponentController implements OnInit, OnDe
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<FmeVoidDTO, FmeVoidDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<FmeVoidDTO, FmeVoidDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.fmeVoidListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import { UIRouter } from '@uirouter/angular';
 import { RecordLockDomain } from './recordLock.domain';
@@ -7,9 +7,9 @@ import BaseComponentController from '../../baseComponent.controller';
 
 export class RecordLockCommonController extends BaseComponentController {
     domain: RecordLockDomain;
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter,
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter,
         recordLockDomain: RecordLockDomain, tipSharedService: TipSharedService) {
-            super(name, dataService, uiRouter, recordLockDomain, tipSharedService);
+            super(name, angularDataService, uiRouter, recordLockDomain, tipSharedService);
             this.domain = recordLockDomain;
     }
 
