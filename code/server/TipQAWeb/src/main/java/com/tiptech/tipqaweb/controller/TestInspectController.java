@@ -67,6 +67,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "TestInspectController")
 public class TestInspectController {
 
@@ -81,12 +87,21 @@ public class TestInspectController {
     @Autowired
     TestInspectSaveService testInspectSaveService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/testInspect/getSetup", method = RequestMethod.PUT)
     public TestInspectCreateSetupResponseDTO getSetup(@RequestBody TestInspectCreateSetupRequestDTO request) {
         TestInspectCreateSetupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getTestInspectSetup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getTestInspectSetup(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -100,9 +115,14 @@ public class TestInspectController {
     @RequestMapping(value = "/testInspect/getTestInspectSetup", method = RequestMethod.PUT)
     public TestInspectCreateSetupResponseDTO getTestInspectSetup(@RequestBody TestInspectCreateSetupRequestDTO request) {
         TestInspectCreateSetupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
-
-            response = testInspectService.getTestInspectionSetup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = testInspectService.getTestInspectionSetup(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
 
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -116,10 +136,16 @@ public class TestInspectController {
     @RequestMapping(value = "/testInspect/getDefectCodeListByOperation", method = RequestMethod.PUT)
     public TestInspectDefectCodeResponseDTO getDefectCodeListByOperation(@RequestBody TestInspectDefectCodeListRequestDTO request) {
         TestInspectDefectCodeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
-           if(request != null && request.validate()) {
-               response = testInspectService.getDefectCodeList(request);
-           }
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getDefectCodeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TestInspectDefectCodeResponseDTO();
@@ -132,9 +158,15 @@ public class TestInspectController {
     @RequestMapping(value = "/testInspect/getTestInspectSerialAssign", method = RequestMethod.PUT)
     public TestInspectSerialResponseDTO getTestInspectSerialAssign(@RequestBody TestInspectSerialRequestDTO request) {
         TestInspectSerialResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
-            if(request != null && request.validate()) {
-                response = testInspectService.getSerialAssing(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getSerialAssing(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -149,6 +181,7 @@ public class TestInspectController {
     @RequestMapping(value = "/testInspect/serialDestroyedScrap", method = RequestMethod.PUT)
     public SerialReworkScrapResponseDTO getSerialDestroyedOrScrap(@RequestBody SerialReworkScrapRequestDTO request) {
         SerialReworkScrapResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = testInspectService.getSerialDestroyedOrScrap(request);
@@ -165,6 +198,7 @@ public class TestInspectController {
     @RequestMapping(value = "/testInspect/serialScrap", method = RequestMethod.PUT)
     public SerialScrapResponseDTO getSerialScrap(@RequestBody SerialScrapRequestDTO request) {
         SerialScrapResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = testInspectService.getScrappedResponse(request);
@@ -181,9 +215,15 @@ public class TestInspectController {
     @RequestMapping(value = "/testInspect/serialRework", method = RequestMethod.PUT)
     public SerialReworkResponseDTO getSerialRework(@RequestBody SerialReworkRequestDTO request) {
         SerialReworkResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getReworkResponse(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getReworkResponse(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -197,9 +237,15 @@ public class TestInspectController {
     @RequestMapping(value = "/testInspect/getComponentRefDesFromBOM", method = RequestMethod.PUT)
     public ComponentRefDesFromBOMResponseDTO getComponentRefDesFromBOM(@RequestBody ComponentRefDesFromBOMRequestDTO request) {
         ComponentRefDesFromBOMResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getComponentRefDesFromBOM(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getComponentRefDesFromBOM(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -213,9 +259,15 @@ public class TestInspectController {
     @RequestMapping(value = "testInspect/getComponentPartFromBOM", method = RequestMethod.PUT)
     public ComponentPartFromBOMResponseDTO getComponentPartFromBOM(@RequestBody ComponentPartFromBOMRequestDTO request) {
         ComponentPartFromBOMResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getComponentPartFromBOM(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getComponentPartFromBOM(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -229,9 +281,15 @@ public class TestInspectController {
     @RequestMapping(value = "testInspect/getSupplierFromReceiver", method = RequestMethod.PUT)
     public SupplierFromReceiverResponseDTO getSupplierFromReceiver(@RequestBody SupplierFromReceiverRequestDTO request) {
         SupplierFromReceiverResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getSupplierFromReceiver(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getSupplierFromReceiver(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -245,9 +303,15 @@ public class TestInspectController {
     @RequestMapping(value = "testInspect/getSupplierSiteCodes", method = RequestMethod.PUT)
     public SupplierSiteCodesResponseDTO getSupplierSiteCodes(@RequestBody SupplierSiteCodesRequestDTO request) {
         SupplierSiteCodesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtCurrInUseRpt245", "SNfrmSnTestInsp5", "IPfrmIpInspect4", "RIfrmRIInspect2", "SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = supplierService.getSupplierSiteCodes(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = supplierService.getSupplierSiteCodes(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -261,9 +325,15 @@ public class TestInspectController {
     @RequestMapping(value = "/testInspect/saveTestInspect", method = RequestMethod.PUT)
     public TestInspectSaveResponseDTO saveTestInspect(@RequestBody TestInspectSaveRequestDTO request) {
         TestInspectSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectSaveService.saveTestInspect(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectSaveService.saveTestInspect(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -277,9 +347,15 @@ public class TestInspectController {
     @RequestMapping(value = "testInspect/getOpenNcSnList", method = RequestMethod.PUT)
     public OpenNcSnListResponseDTO getOpenNcSnList(@RequestBody OpenNcSnListRequestDTO request){
         OpenNcSnListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
         try {
-            if(request != null) {
-                response = testInspectService.getOpenNcSerialNumbers(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    response = testInspectService.getOpenNcSerialNumbers(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         }
         catch (Exception e) {
@@ -296,10 +372,17 @@ public class TestInspectController {
     public @ResponseBody
     SnPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         SnPwAdminResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGMotd326", "IPfrmIpInspect4", "NCfrmNcProcess65", "RIfrmRIInspect2", "SFEfrmGSerialAssignments822","SNfrmGSerialAssignments5", "SNfrmSNInternal5",
+        "SFEfrmSfeProcess822", "SNfrmSnTestInsp5", "SNfrmSnBOM5", "SNfrmSnConfiguration5"};
         try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
 //            if (req != null && req.validate()) {
                 response = testInspectService.getPwAdmin();
 //            }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new SnPwAdminResponseDTO();
             logger.error(e.getMessage(), e);
@@ -312,9 +395,15 @@ public class TestInspectController {
     public @ResponseBody
     ViewDpmResultsQueryResponseDTO getViewDpmResultsQueryResult(@RequestBody ViewDPMResultsQueryRequestDTO req) {
         ViewDpmResultsQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmViewDPMResults5"};
         try {
-            if (req != null && req.validate()) {
-                response = testInspectService.getViewDpmResultsQueryResult(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = testInspectService.getViewDpmResultsQueryResult(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ViewDpmResultsQueryResponseDTO();
@@ -330,8 +419,14 @@ public class TestInspectController {
     public @ResponseBody
     SnParamsHistListResponseDTO getViewDpmResultsQueryResult() {
         SnParamsHistListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnSetup482"};
         try {
-               response = testInspectService.getSnParamsHistoryList();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = testInspectService.getSnParamsHistoryList();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new SnParamsHistListResponseDTO();
             logger.error(e.getMessage(), e);
@@ -344,8 +439,14 @@ public class TestInspectController {
     public @ResponseBody
     UpdateSnSetupRequestDTO updateSnSetupParams(@RequestBody UpdateSnSetupRequestDTO request) {
         UpdateSnSetupRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnSetup482"};
         try {
-            response = testInspectService.updateSnSetup(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = testInspectService.updateSnSetup(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new UpdateSnSetupRequestDTO();
             logger.error(e.getMessage(), e);
@@ -358,8 +459,14 @@ public class TestInspectController {
     public @ResponseBody
     SnProcReportTypeListDTO getSnProcReportTypeList() {
         SnProcReportTypeListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnDeviceHistRptSetup482", "SNfrmSnConfiguration5"};
         try {
-               response = testInspectService.getSnRptTypeList();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = testInspectService.getSnRptTypeList();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new SnProcReportTypeListDTO();
             logger.error(e.getMessage(), e);
@@ -372,8 +479,14 @@ public class TestInspectController {
     public @ResponseBody
     SnProcReportTypeSaveUpdateDeleteRequestDTO saveUpdateDeleteSnProcRptType(@RequestBody SnProcReportTypeSaveUpdateDeleteRequestDTO request) {
         SnProcReportTypeSaveUpdateDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnDeviceHistRptSetup482"};
         try {
-            response = testInspectService.saveUpdateDeleteSnProcRptType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = testInspectService.saveUpdateDeleteSnProcRptType(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new SnProcReportTypeSaveUpdateDeleteRequestDTO();
             logger.error(e.getMessage(), e);
@@ -386,9 +499,15 @@ public class TestInspectController {
     public @ResponseBody
     TraceElementStatusQueryResponseDTO getTraceElementStatusQueryResult(@RequestBody TraceElementStatusQueryRequestDTO request) {
         TraceElementStatusQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnItemStatus214"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getTraceElementStatusQueryResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getTraceElementStatusQueryResult(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new TraceElementStatusQueryResponseDTO();
@@ -402,9 +521,15 @@ public class TestInspectController {
     public @ResponseBody
     TraceElementStatusUpdateDeleteRequestDTO updateDelTraceElementStatus(@RequestBody TraceElementStatusUpdateDeleteRequestDTO request) {
         TraceElementStatusUpdateDeleteRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnItemStatus214"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.updateDelTraceElementStatusRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.updateDelTraceElementStatusRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new TraceElementStatusUpdateDeleteRequestDTO();
@@ -418,9 +543,15 @@ public class TestInspectController {
     public @ResponseBody
     GetTraceStatusInternCustSnRelHistResponseDTO getTraceElementStatusHistoryList(@RequestBody GetTraceStatusInternCustSnRelHistRequestDTO request) {
         GetTraceStatusInternCustSnRelHistResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnItemStatus214"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getSnTransCurrHistList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getSnTransCurrHistList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GetTraceStatusInternCustSnRelHistResponseDTO();
@@ -434,9 +565,15 @@ public class TestInspectController {
     public @ResponseBody
     InternalCustSerialNumRelQueryResultListResponseDTO getInternalCustSerialNumRelQueryResultList(@RequestBody InternalCustSerialNumRelQueryRequestDTO request) {
         InternalCustSerialNumRelQueryResultListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSNInternal5"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getInternalCustSerialNumRelQueryResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getInternalCustSerialNumRelQueryResult(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new InternalCustSerialNumRelQueryResultListResponseDTO();
@@ -452,9 +589,15 @@ public class TestInspectController {
     public @ResponseBody
     InternalCustSerialNumRelUpdateRequestDTO updateInternalCustSerialNumRel(@RequestBody InternalCustSerialNumRelUpdateRequestDTO request) {
         InternalCustSerialNumRelUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSNInternal5"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.updateGSerialAssignRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.updateGSerialAssignRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new InternalCustSerialNumRelUpdateRequestDTO();
@@ -468,9 +611,15 @@ public class TestInspectController {
     public @ResponseBody
     GetTraceStatusInternCustSnRelHistResponseDTO getGSerialAssignHistList(@RequestBody GetTraceStatusInternCustSnRelHistRequestDTO request) {
         GetTraceStatusInternCustSnRelHistResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSNInternal5"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getGSerialAssignHist(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getGSerialAssignHist(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GetTraceStatusInternCustSnRelHistResponseDTO();
@@ -484,9 +633,15 @@ public class TestInspectController {
     public @ResponseBody
     TraceElemTransactionsQueryResponseDTO getTraceElementTransactionsQueryResultList(@RequestBody TraceElemTransactionsQueryRequestDTO request) {
         TraceElemTransactionsQueryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTransHist214"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getTraceElementTransactionsQueryResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getTraceElementTransactionsQueryResult(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new TraceElemTransactionsQueryResponseDTO();
@@ -500,9 +655,15 @@ public class TestInspectController {
     public @ResponseBody
     SnTransHistUpdateDelRequestDTO updateDelTraceElemTransactions(@RequestBody SnTransHistUpdateDelRequestDTO request) {
         SnTransHistUpdateDelRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTransHist214"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.updateDelTraceElementTransactionsRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.updateDelTraceElementTransactionsRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SnTransHistUpdateDelRequestDTO();
@@ -516,9 +677,15 @@ public class TestInspectController {
     public @ResponseBody
     GetTraceStatusInternCustSnRelHistResponseDTO getTraceElementTransactionsAuditTrail(@RequestBody GetTraceStatusInternCustSnRelHistRequestDTO request) {
         GetTraceStatusInternCustSnRelHistResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTransHist214"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getTraceElemTransactionsHistory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getTraceElemTransactionsHistory(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GetTraceStatusInternCustSnRelHistResponseDTO();
@@ -532,9 +699,15 @@ public class TestInspectController {
     public @ResponseBody
     SnSpecInstructionsResponseDTO getSnSpecInstructionsForSnTransHist(@RequestBody SnSpecInstructionsRequestDTO request) {
         SnSpecInstructionsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTransHist214"};
         try {
-            if (request != null && request.validate()) {
-                response = testInspectService.getSnSpecInstructionsForSnTransHist(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = testInspectService.getSnSpecInstructionsForSnTransHist(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SnSpecInstructionsResponseDTO();
@@ -548,6 +721,7 @@ public class TestInspectController {
     public @ResponseBody
     SerialNumberAssignmentsQueryResultListResponseDTO getSerialNumberAssignmentsQueryResult(@RequestBody InternalCustSerialNumRelQueryRequestDTO request) {
         SerialNumberAssignmentsQueryResultListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = testInspectService.getSerialNumberAssignmentsQueryResult(request);
@@ -564,6 +738,7 @@ public class TestInspectController {
     public @ResponseBody
     ModifyKeyDataSnAssignmentsRequestDTO snAssignmentsModiyKeyData(@RequestBody ModifyKeyDataSnAssignmentsRequestDTO request) {
         ModifyKeyDataSnAssignmentsRequestDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = testInspectService.snAssignmentsModiyKeyData(request);
@@ -580,6 +755,7 @@ public class TestInspectController {
     public @ResponseBody
     SnTransHistListRequestDTO snAssignmentsModiyKeyData(@RequestBody SnTransHistListRequestDTO request) {
         SnTransHistListRequestDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = testInspectService.getsnTransHistList(request);
@@ -594,6 +770,7 @@ public class TestInspectController {
     
     @RequestMapping(value = "/cm/inspectionMachineFunction", method = RequestMethod.GET)
     public InspectMachineFunctionResponseDTO inspectMachineFunction(@RequestParam(name = "deviceId", required = false) String deviceId, @RequestParam(name = "testName", required = false) String testName, @RequestParam(name = "orderNumber", required = false) String orderNumber,  @RequestParam(name = "operationCode", required = false) String operationCode) {
+        //this end-point is not being called from front-end
         InspectMachineFunctionResponseDTO response = new InspectMachineFunctionResponseDTO();
         Random rand = new Random();
         long value = rand.nextInt(50);

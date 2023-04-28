@@ -3825,7 +3825,8 @@ public class ComplaintHandlingService {
         if(chTypeExtObj.getUseEmailForCh() == null || chTypeExtObj.getUseEmailForCh().isEmpty()) {           
             chTypeExtObj.setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
         }
-        if("T".equals(chTypeExtObj.getUseEmailForCh())) {
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        if("T".equals(chTypeExtObj.getUseEmailForCh()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
             notificationTemplateService.writeEmailRecordForCh(chRecord, chTypeExtObj.getNotiTempltReassigned(),
                     req.getReassignComntText(),false, false, req.getCcLoginId(), false);
         }
