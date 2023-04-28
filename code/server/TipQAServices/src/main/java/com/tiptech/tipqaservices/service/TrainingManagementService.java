@@ -1264,8 +1264,9 @@ public class TrainingManagementService {
                     found = true;
                 }
             }
-             boolean isNew = isNull(fetchedTmSkillsToEmp);
+            boolean isNew = isNull(fetchedTmSkillsToEmp);
             boolean canSave = false;
+            boolean updateSkillExpireDate = true;
 
             GSkillsToEmp updatesTmSkillToCourseTemp = new GSkillsToEmp();
             BeanUtils.copyProperties(gSkillsToEmp, updatesTmSkillToCourseTemp ,getNullPropertyNames(gSkillsToEmp));
@@ -1278,6 +1279,9 @@ public class TrainingManagementService {
             } else {
                 String[] excludedProperties = {"GSkillsToEmpPk","commentText","isCommentTextRevised", "dateModified"};
                 canSave = (PropertyHelper.isModified(fetchedTmSkillsToEmp, updatesTmSkillToCourseTemp, false, excludedProperties) || "T".equals(updatesTmSkillToCourseTemp.getIsCommentTextRevised()));
+                if (  gSkillsToEmp.getDateSkillObtained() != null && fetchedTmSkillsToEmp.getDateSkillObtained() != null && gSkillsToEmp.getDateSkillObtained().equals(fetchedTmSkillsToEmp.getDateSkillObtained())) {
+                    updateSkillExpireDate = false;
+                }
                 gSkillsToEmpUpdate = fetchedTmSkillsToEmp;
             }
 
@@ -1310,7 +1314,9 @@ public class TrainingManagementService {
                 String[] excludedProperties = {"GSkillsToEmpPk"};
                 BeanUtils.copyProperties(updatesTmSkillToCourseTemp, gSkillsToEmpUpdate, excludedProperties);
                 this.savePersonnelToSkillRelComments(gSkillsToEmpUpdate);
-                this.setSkillExpiryDate(null, gSkillsToEmpUpdate, businessUnitList, false);
+                if (updateSkillExpireDate) {
+                    this.setSkillExpiryDate(null, gSkillsToEmpUpdate, businessUnitList, true);
+                }
                 gSkillsToEmpUpdate.setDateModified(dateUtils.getCurrentUTCDate());
                 gSkillsToEmpUpdate.setWhoModified(userInfo.getLoginId());
                 gSkillsToEmpUpdate.setRevision(gSkillsToEmpUpdate.getRevision() + 1);
@@ -1330,21 +1336,28 @@ public class TrainingManagementService {
                 case "D":
                     int daysToAdd = frequency.intValue();
                     gSkillsToEmpUpdate.setDateSkillExpires(dateUtils.addDay(gSkillsToEmpUpdate.getDateSkillObtained(), daysToAdd));
+                    gSkillsToEmpUpdate.setDateExtended(null);
                     break;
                 case "W":
                     int weeksToAdd = frequency.intValue();
                     gSkillsToEmpUpdate.setDateSkillExpires(DateUtils.addOrSubtractWeeks(gSkillsToEmpUpdate.getDateSkillObtained(), weeksToAdd));
+                    gSkillsToEmpUpdate.setDateExtended(null);
                     break;
                 case "M":
                     int monthsToAdd = frequency.intValue();
                     gSkillsToEmpUpdate.setDateSkillExpires(DateUtils.addOrSubtractMonths(gSkillsToEmpUpdate.getDateSkillObtained(), monthsToAdd));
+                    gSkillsToEmpUpdate.setDateExtended(null);
                     break;
                 case "N":
                     gSkillsToEmpUpdate.setDateSkillExpires(null);
+                    gSkillsToEmpUpdate.setDateExtended(null);
                     break;
                 default:
                     break;
             }
+        } else if (gSkillsToEmpUpdate.getDateSkillObtained() == null) {
+            gSkillsToEmpUpdate.setDateSkillExpires(null);
+            gSkillsToEmpUpdate.setDateExtended(null);
         }
     }
 
