@@ -38,7 +38,7 @@ import java.util.stream.Collectors;
 
 @Repository(value = "WarehouseDAO")
 @Transactional
-public class WarehouseDAO {
+public class WarehouseDAO extends  BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -49,38 +49,39 @@ public class WarehouseDAO {
     }
 
     public List<GWarehouse> getWarehouseList(Session session, List<String> businessUnits, String warehouse, String location, String country,String reqBaanAutomation, String autoCompleteReceiver) {
-        Criteria cr = session.createCriteria(GWarehouse.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!StringHelper.isNullorEmpty(warehouse)){
            if(warehouse.contains("%") || warehouse.contains("_")){
-               cr.add(Restrictions.like("warehouse", warehouse));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "warehouse", warehouse));
            }else{
-               cr.add(Restrictions.eq("warehouse", warehouse));
+               conditions.add(new QueryCondition(ConditionType.EQ, "warehouse", warehouse));
            }
         }
         if(!StringHelper.isNullorEmpty(location)){
            if(location.contains("%") || location.contains("_")){
-               cr.add(Restrictions.like("location", location));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "location", location));
            }else{
-               cr.add(Restrictions.eq("location", location));
+               conditions.add(new QueryCondition(ConditionType.EQ, "location", location));
            }
         }
         if(!StringHelper.isNullorEmpty(country)){
            if(country.contains("%") || country.contains("_")){
-               cr.add(Restrictions.like("country", country));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "country", country));
            }else{
-               cr.add(Restrictions.eq("country", country));
+               conditions.add(new QueryCondition(ConditionType.EQ, "country", country));
            }
         }
         if(!StringHelper.isNullorEmpty(reqBaanAutomation)){
-            cr.add(Restrictions.eq("reqBaanAutomation", reqBaanAutomation));
+            conditions.add(new QueryCondition(ConditionType.EQ, "reqBaanAutomation", reqBaanAutomation));
         }
-        if(!StringHelper.isNullorEmpty(autoCompleteReceiver)){         
-            cr.add(Restrictions.eq("autoCompleteReceiver", autoCompleteReceiver));
+        if(!StringHelper.isNullorEmpty(autoCompleteReceiver)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "autoCompleteReceiver", autoCompleteReceiver));
         }
-        cr.addOrder(Order.asc("warehouse"));
-        List<GWarehouse> warehouseList = cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "warehouse"));
+        List<GWarehouse> warehouseList = queryList(GWarehouse.class, conditions, orders, session);
         return warehouseList;
     }
     
@@ -204,7 +205,7 @@ public class WarehouseDAO {
         sql.append("  WHERE IR.BUSINESS_UNIT = :businessUnit AND IR.WAREHOUSE = :warehouse ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("warehouse", warehouse);
@@ -233,7 +234,7 @@ public class WarehouseDAO {
         sql.append(" SET ITEM_TYPE= :itemType, TRACE_BY_DATE_CODE= :dateCode, TRACE_BY_TRACE_CODE= :traceCode, TRACE_BY_HEAT_CODE= :heatCode, WHO_MODIFIED= :whoModified, DATE_MODIFIED= :dateModified ");
         sql.append(" WHERE BUSINESS_UNIT= :businessUnit AND WAREHOUSE= :warehouse AND PART_NUMBER= :partNumber ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", warehouseItemRelation.getBusinessUnit());
         query.setParameter("warehouse", warehouseItemRelation.getWarehouse());
@@ -301,7 +302,7 @@ public class WarehouseDAO {
                 sql.append(" WHERE BUSINESS_UNIT = :businessUnit ");
                 sql.append(" AND PART_NUMBER IN :pns ");
                 sql.append(" AND WAREHOUSE = :warehouse ");
-                SQLQuery query = session.createSQLQuery(sql.toString());
+                NativeQuery query = session.createNativeQuery(sql.toString());
                 query.setParameter("whoModified", whoModified);
                 query.setParameter("dateModified", dateModified);
                 query.setParameter("itemType", massUpdate.getItemType());

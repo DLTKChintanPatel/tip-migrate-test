@@ -7,6 +7,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -23,7 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "ValidateRequestDAO")
 @Transactional
-public class ValidateRequestDAO {
+public class ValidateRequestDAO extends BaseDAO {
     
     
     @Autowired
@@ -31,13 +33,11 @@ public class ValidateRequestDAO {
     
     public boolean ValidateRequest(String businessUnit, String loginId){
         boolean isValid = false;
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(AcIdsBum.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("allowBuAccess", "T"));
-        List<AcIdsBum> temp =  cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "allowBuAccess", "T"));
+        List<AcIdsBum> temp =  queryList(AcIdsBum.class, conditions);
         isValid = (!temp.isEmpty());
         return isValid;
     }

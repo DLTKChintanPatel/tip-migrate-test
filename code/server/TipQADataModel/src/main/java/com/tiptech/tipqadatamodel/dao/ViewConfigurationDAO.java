@@ -7,8 +7,8 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,7 +37,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("partNumber", partNumber);
@@ -119,7 +119,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         sql.append("AND (SN_LOWER_LEVEL.UL_REV = :iUlRev) \n");
         sql.append("AND (SN_LOWER_LEVEL.BUSINESS_UNIT = :businessUnit) \n");
         sql.append("ORDER BY SN_LOWER_LEVEL.LL_ORDER \n");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("iUlsn", iUlsn);
         query.setParameter("iUlRev", iUlRev);
@@ -166,7 +166,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         sql.append("FROM SN_UPPER_LEVEL \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         long value = ((Number) query.uniqueResult()).longValue();
         return value;
     }
@@ -244,7 +244,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         if ("P".equals(snOrSnPn)) {
             query.setParameter("ulSerialNumber", ulSerialNumber);
@@ -276,7 +276,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         if ("P".equals(snOrSnPn)) {
             query.setParameter("ulSerialNumber", ulSerialNumber);
@@ -310,7 +310,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         if (sql.toString().contains("serialNumber")) {
             query.setParameter("serialNumber", serialNumber);
@@ -357,7 +357,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         if (sql.toString().contains("serialNumber")) {
             query.setParameter("serialNumber", serialNumber);
@@ -402,7 +402,7 @@ public class ViewConfigurationDAO extends BaseDAO {
             sql.append("AND (N.NC_STATUS <> 'VD') \n");
             sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
         }
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         if (sql.toString().contains("serialNumber")) {
             query.setParameter("serialNumber", serialNumber);
         }
@@ -430,7 +430,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         sql.append("AND (N.NC_STATUS <> 'VD') \n");
         sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
         sql.append("AND (N.NC_PN = :partNumber) \n");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         if (sql.toString().contains("businessUnit")) {
             query.setParameter("businessUnit", businessUnit);
@@ -455,7 +455,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         sql.append("AND (NC_STATUS <> 'VD') \n");
         sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
         sql.append("AND (NC_PN = :partNumber) \n");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         if (sql.toString().contains("businessUnit")) {
             query.setParameter("businessUnit", businessUnit);
@@ -480,7 +480,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         sql.append("AND (NC_STATUS <> 'VD') \n");
         sql.append("AND (BUSINESS_UNIT = :businessUnit) \n");
         sql.append("AND (NC_PN = :partNumber) \n");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         if (sql.toString().contains("businessUnit")) {
             query.setParameter("businessUnit", businessUnit);
@@ -508,7 +508,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         sql.append("AND (N.NC_STATUS <> 'VD') \n");
         sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
         sql.append("AND (N.NC_PN = :partNumber) \n");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         if (sql.toString().contains("businessUnit")) {
             query.setParameter("businessUnit", businessUnit);
@@ -536,7 +536,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         sql.append("AND (N.NC_STATUS <> 'VD') \n");
         sql.append("AND (N.BUSINESS_UNIT = :businessUnit) \n");
         sql.append("AND (N.NC_PN = :partNumber) \n");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         if (sql.toString().contains("businessUnit")) {
             query.setParameter("businessUnit", businessUnit);
