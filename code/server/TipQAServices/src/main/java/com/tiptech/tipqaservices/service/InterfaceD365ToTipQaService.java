@@ -1,25 +1,20 @@
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.domain.*;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
-import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
-import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.AgentLog;
-import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
 
-import javax.jws.Oneway;
-import java.util.Date;
 import java.util.List;
 
 import static java.util.Objects.isNull;
@@ -215,4 +210,48 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
         return response;
     }
 
+    @Override
+    public Boolean processAgentWorkCenter(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        try {
+            response = processWorkCenter(interfaceAgentLogDTO);
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentWorkCenter", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    public Boolean processWorkCenter(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started WorkCenter");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Center filter 'companyID' is empty");
+                return false;
+            }
+
+            SessionFactory sessionFactoryDel = null;
+
+            if(!isNull(sessionFactoryDel)) {
+                try{
+                    ObjectMapper objectMapper = new ObjectMapper();
+                    JsonNode itemJson = objectMapper.createObjectNode(); // TODO: populate through API
+                    // API: https://ttdev1d551cfaac00caa36devaos.axcloud.dynamics.com/data/TTResources
+                    StgWorkCenter stgWorkCenter = interfaceD365ViewsToTipQaDAO.populateWorkCenterFromJSON(itemJson, agentInfo);
+                } finally {
+                    // TODO
+                }
+            }
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processWorkCenter", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Work Center", interfaceAgentLogDTO);
+        }
+        return response;
+    }
 }

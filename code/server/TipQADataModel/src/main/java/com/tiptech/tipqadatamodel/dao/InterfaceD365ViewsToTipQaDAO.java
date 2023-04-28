@@ -126,4 +126,16 @@ public class InterfaceD365ViewsToTipQaDAO {
         return stgPersonnel;
     }
 
+    public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, AgentInfoDTO agentInfo) throws Exception {
+        StgWorkCenter stgWorkCenter = new StgWorkCenter();
+
+        stgWorkCenter.generateDefaultValues(agentInfo);
+        stgWorkCenter.setWorkCenter(workCenterObject.get("WRKCTRID").asText());
+        stgWorkCenter.setWcDesc(workCenterObject.get("NAME").asText());
+        stgWorkCenter.setHostOrganization(workCenterObject.get("LEAGALENTITY").asText());
+        stgWorkCenter.setHostLastModifiedDate(new Date(workCenterObject.get("MODIFIED_DATE").asLong()));
+        stgWorkCenter.setHostLastImportDate(new Date(workCenterObject.get("CREATED_DATE").asLong()));
+
+        return stgWorkCenter;
+    }
 }
