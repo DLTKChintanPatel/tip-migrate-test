@@ -5,7 +5,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" attr.title="{{vari[0].PREVENTION_CONTROL}}">{{vari[0].PREVENTION_CONTROL}}</label>
-                    <input id="preventionControl" type="text" maxlength="255"
+                    <input id="preventionControl" type="text" maxlength="255" capitalize="true"
                     [disabled]="domain.viewOnly || record.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                     class="form-control" [(ngModel)]="record.preventionControl" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off" >
                 </div>

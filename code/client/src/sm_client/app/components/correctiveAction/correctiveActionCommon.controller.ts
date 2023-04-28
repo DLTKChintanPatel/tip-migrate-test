@@ -1589,6 +1589,16 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
     }
 
+    returnToModule() {
+        if (this.domain.amIdentificationParams && this.domain.amIdentificationParams.amsn) {
+            let params = {
+                "amIdentificationParams": this.domain.amIdentificationParams
+            };
+            this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditresult', params);
+        }
+        this.domain.clearPreviousStateData();
+    }
+
     // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
     //     $log.info( "cleanup eventType =" + eventType );
     //     var doLogout = true;

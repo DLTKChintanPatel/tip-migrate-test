@@ -56,8 +56,9 @@
                     {{vari[0].ACTIVATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="{'active': 'app.chtype.chtypeuiconfig.**'}">
-                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" uiSref="app.chtype.chtypeuiconfig.identification" aria-controls="" role="tab">
+            <li role="presentation" uiSrefActive="active">
+                <span uiSref="app.chtype.chtypeuiconfig" style="display: none"></span>
+                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-label" uiSref="app.chtype.chtypeuiconfig.identification" aria-controls="tab_disposition" role="tab">
                     {{vari[0].UI_CONFIG}}
                 </a>
             </li>
@@ -66,7 +67,8 @@
                     {{vari[0].INTEGRATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="{'active': 'app.chtype.chcodeusage.**'}"> <!-- {'active': 'app.chtype.chcodeusage.**'} -->
+            <li role="presentation" uiSrefActive="active">
+                <span uiSref="app.chtype.chcodeusage" style="display: none"></span>
                 <a id="nav_tab_code_usage" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-label" uiSref="app.chtype.chcodeusage.chforcecodeusage" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CODE_USAGE}}
                 </a>
@@ -91,7 +93,8 @@
                     {{vari[0].COMMENTS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="{'active': 'app.chtype.chtyperelations.**'}"><!-- {'active': 'app.chtype.chtyperelations.**'} -->
+            <li role="presentation" uiSrefActive="active">
+                <span uiSref="app.chtype.chtyperelations" style="display: none"></span>
                 <a id="nav_tab_ch_relations" attr.title="{{vari[0].CH_TYPE_RELATIONS}}" class="inner_tab wrap-label" uiSref="app.chtype.chtyperelations.chtyperelcatype" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CH_TYPE_RELATIONS}}
                 </a>

@@ -285,7 +285,7 @@
 <div *ngIf="element.elementType == 'mixedcasesearchableinputnouserentry'" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-sm-12 has-feedback tipui-has-feedback">
-			<tipqa-ui-label element="element" [lang]="lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+			<tipqa-ui-label [element]="element" [lang]="lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
 			<div style="float: right;" *ngIf="element.typeCodeSetup"></div>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			<input id="{{element.id}}" type="text" readonly maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" [ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, {'tip-red-background': element.isImportant}, {'input-white-bk': !element.isLookupReadOnly}]" (change)="element.ngChangeEvent()" (blur)="element.ngBlurEvent()" autocomplete="off" name="{{element.id}}" ng-focus="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
@@ -1828,10 +1828,9 @@
 	</div>
 	<div [hidden]="!element.showCheckbox" class="row">
 		<div class="col-xs-12">
-			<label>
-				<tip-qa-ui-check-box [element]="element" [(value)]="element.bindCheckboxValue" [isDisabled]="element.isReadOnly || element.isDisabled">
-				</tip-qa-ui-check-box>
-			</label>
+			<tip-qa-ui-check-box [element]="element" [(value)]="element.bindCheckboxValue" [isDisabled]="element.isReadOnly || element.isDisabled">
+			</tip-qa-ui-check-box>
+			<label>{{lang[element.displayCheckBoxLabelID]}}</label>
 		</div>
 	</div>
 </div>

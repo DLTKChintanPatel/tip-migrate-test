@@ -426,9 +426,9 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
 
-        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let engineeringSectionView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.engineeringSectionView);
+        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let engineeringSectionView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.engineeringSectionView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView, "engineeringSectionView": engineeringSectionView };
         let uiLayoutString = JSON.stringify(uiLayout);
 

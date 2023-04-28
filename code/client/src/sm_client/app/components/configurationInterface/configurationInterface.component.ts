@@ -17,10 +17,15 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
     constructor(configurationInterfaceService: ConfigurationInterfaceService,public domain: ConfigurationInterfaceDomain,
         tipSharedService: TipSharedService) {
         super("configurationInterface",configurationInterfaceService,  domain, tipSharedService);
+        
     }
     ngOnInit(): void {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.configurationinterface") && this.name == 'configurationInterface') {
+            this.domain.clear();
+        } 
         super.onInit();
         super.activate();
+
     }
     ngOnDestroy(): void {
         super.onDestroy();

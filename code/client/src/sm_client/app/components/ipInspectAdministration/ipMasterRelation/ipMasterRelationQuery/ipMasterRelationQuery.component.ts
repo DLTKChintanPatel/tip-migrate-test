@@ -145,7 +145,7 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
     }
 
     openOperationFindFormForQuery() {
-        this.lookupParams = {
+        this.domain.lookupParams = {
             "unsetAll": true,
         };
         this.domain.operationFindFormComponent.loadComponent().then(component => {
