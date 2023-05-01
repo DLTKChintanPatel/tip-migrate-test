@@ -46,8 +46,8 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
 
     getResults() {
         let params: AgentsInfoRequestDTO  = {
-            "businessUnit": 'CP8',
-            "serviceType":  'DELTEK'
+            "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
+            "serviceType":  this.domain.originalGridDataFromInterface.mrpType
         };
 
         this.configurationInterfaceService.getAgentsInfo(params).subscribe(data => {
