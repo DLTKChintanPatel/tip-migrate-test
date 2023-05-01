@@ -155,6 +155,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Dhaivat
@@ -185,10 +191,14 @@ public class LookupController {
     
     @Autowired
     private CommonCodeMaintService commonCodeMaintenanceService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "find/binLocationList", method = RequestMethod.PUT)
     public @ResponseBody FindFormBinLocationResponseDTO findBinLocations(@RequestBody BinLocationDTO req) {
         FindFormBinLocationResponseDTO response = null;
+        //this end-point is being called from a find-form component tip-bin-location-find-form
         try {
             response = lookupService.getBinLocationList(req);
         } catch (Throwable e) {
@@ -203,6 +213,7 @@ public class LookupController {
     @RequestMapping(value = "/find/correctiveAction", method = RequestMethod.PUT)
     public @ResponseBody FindFormCorrectiveActionListResponseDTO findCorrectiveActions(@RequestBody FindFormCorrectiveActionRequestDTO req) throws Exception{
         FindFormCorrectiveActionListResponseDTO response = null;
+        //this end-point is being called from tip-corrective-action-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getCorrectiveActionList(req);
@@ -219,6 +230,7 @@ public class LookupController {
     @RequestMapping(value = "/find/partCriticality", method = RequestMethod.PUT)
     public @ResponseBody FindFormPartCriticalityListResponseDTO findPartCriticalities(@RequestBody FindFormPartCriticalityRequestDTO req) throws Exception{
         FindFormPartCriticalityListResponseDTO response = null;
+        //this end-point is being called from tip-part-criticality-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getPartCriticalityList(req);
@@ -236,6 +248,7 @@ public class LookupController {
     public @ResponseBody
     GetPartGroupResponseDTO findPartGroup(@RequestBody GetPartGroupForAMRequestDTO req) throws Exception{
         GetPartGroupResponseDTO response = null;
+        //this end-point is being called from tip-part-group-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getPartGroupList(req);
@@ -252,6 +265,8 @@ public class LookupController {
     @RequestMapping(value = "/find/changeManagement", method = RequestMethod.PUT)
     public @ResponseBody FindFormChangeManagementListResponseDTO findChangeManagement(@RequestBody FindFormChangeManagementRequestDTO req) throws Exception{
         FindFormChangeManagementListResponseDTO response = null;
+        //this end-point is being called from tip-change-management-find-form
+//        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getChangeManagementFindFormList(req);
@@ -268,6 +283,7 @@ public class LookupController {
     @RequestMapping(value = "/find/partNumberList", method = RequestMethod.PUT)
     public @ResponseBody FindPartNumberResponseDTO findPartNumbers(@RequestBody FindPartNumberRequestDTO req) throws Exception{
         FindPartNumberResponseDTO response = null;
+        //this end-point is being called from tip-part-number-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.findPartNumberList(req);
@@ -284,6 +300,7 @@ public class LookupController {
     @RequestMapping(value = "/find/supplierList", method = RequestMethod.PUT)
     public @ResponseBody FindSupplierResponseDTO findSupplierList(@RequestBody FindSupplierRequestDTO req) throws Exception{
         FindSupplierResponseDTO response = null;
+        //this end-point is being called from tip-supplier-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.findSupplierList(req);
@@ -300,6 +317,7 @@ public class LookupController {
     @RequestMapping(value = "/find/Assignee", method = RequestMethod.PUT)
     public @ResponseBody FindAssigneeResponseDTO findAssigneeList(@RequestBody FindAssigneeRequestDTO req) throws Exception {
         FindAssigneeResponseDTO response = null;
+        //this end-point is being called from tip-reassignee-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.findAssignee(req);
@@ -316,9 +334,15 @@ public class LookupController {
     @RequestMapping(value = "/find/contract", method = RequestMethod.PUT)
     public @ResponseBody GetContractListRequestDTO findContractList(@RequestBody GetContractRequestDTO req) throws Exception {
         GetContractListRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProject953"};
         try {
-            if (req != null && req.validate()) {
-                response = lookupService.getContractList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = lookupService.getContractList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             //System.out.println(req.toString());
@@ -332,6 +356,7 @@ public class LookupController {
     @RequestMapping(value = "/find/CustomerList", method = RequestMethod.PUT)
     public FindFormCustomerListResponseDTO findCustomerList(@RequestBody FindFormCustomerRequestDTO req) {
         FindFormCustomerListResponseDTO response = null;
+        //this end-point is being called from tip-customer-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getCustomerList(req);
@@ -347,9 +372,15 @@ public class LookupController {
     @RequestMapping(value = "/find/getLocationCodesBasedOnModule", method = RequestMethod.PUT)
     public LocationCodeResponseListDTO getLocationCodesListBasedOnModule(@RequestBody LocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmType472", "AMfrmAMAudit384", "CAfrmCaProcess1", "TCMfrmInventoryMaster998"};
         try {
-            if (req != null && req.validate()) {
-                response = locationCodeService.getLocationCodesBasedOnModule(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = locationCodeService.getLocationCodesBasedOnModule(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -363,9 +394,15 @@ public class LookupController {
     @RequestMapping(value = "/find/getFactoryCodesBasedOnModule", method = RequestMethod.PUT)
     public FactoryCodeListResponseDTO getFactoryCodesListBasedOnModule(@RequestBody FactoryCodeListRequestDTO req) {
         FactoryCodeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmType472", "AMfrmAMAudit384"};
         try {
-            if (req != null && req.validate()) {
-                response = factoryService.getFactoryCodesBasedOnModule(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = factoryService.getFactoryCodesBasedOnModule(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -379,9 +416,16 @@ public class LookupController {
     @RequestMapping(value = "/find/getActiveorDeactiveFracasIdentifierList", method = RequestMethod.PUT)
     public FracasIdentifierListResponseDTO getActiveorDeactiveFracasIdentifiers(@RequestBody BaseRequestDTO req) {
         FracasIdentifierListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"AMfrmAmType472", "AMfrmAMAudit384", "MDfrmFracasIdentifier953", "CHfrmChType506", "CHfrmChProcess502", "CAfrmCaType416",
+        "CAfrmCaProcess1", "DMtsEvaluation659", "NCfrmNcType372","NCfrmNcProcess65"};
         try {
-            if (req != null && req.validate()) {
-                response = fracasIdentifierService.getActiveorDeactiveFracasIdentifiersList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = fracasIdentifierService.getActiveorDeactiveFracasIdentifiersList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -395,9 +439,15 @@ public class LookupController {
     @RequestMapping(value = "/find/getActiveDeactiveCustomerType", method = RequestMethod.PUT)
     public CustomerTypeListResponseDTO getActiveDeactiveCustomerType(@RequestBody BaseRequestDTO req) {
         CustomerTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506", "CHfrmChProcess502", "CHfrmChCustomerTypeCode509"};
         try {
-            if (req != null && req.validate()) {
-                response = customerTypeService.getActiveorDeactiveCustomerTypeList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = customerTypeService.getActiveorDeactiveCustomerTypeList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -411,6 +461,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getLocationCodesPerModule", method = RequestMethod.PUT)
     public LocationCodeResponseListDTO getLocationCodesListBasedOnModule(@RequestBody FindFormLocationCodeRequestDTO req) {
         LocationCodeResponseListDTO response = null;
+        //this end-point is being called from tip-location-find-form
         try {
             if (req != null && req.validate()) {
                 response = locationCodeService.getLocationCodesPerModule(req);
@@ -427,6 +478,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getFactoryCodesPerModule", method = RequestMethod.PUT)
     public FactoryCodeListResponseDTO getFactoryCodesListPerModule(@RequestBody FindFormFactoryCodeRequestDTO req) {
         FactoryCodeListResponseDTO response = null;
+        //this end-point is being called from find-form component tip-factory-find-form
         try {
             if (req != null && req.validate()) {
                 response = factoryService.getFactoryCodesPerModule(req);
@@ -443,6 +495,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getProgramCodesPerModule", method = RequestMethod.PUT)
     public ProgramCodeListResponseDTO getProgramCodesPerModule(@RequestBody FindFormProgramListRequestDTO req) {
         ProgramCodeListResponseDTO response = null;
+        //this end-point is being called from find-form component tip-program-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getProgramCodesPerModule(req);
@@ -459,6 +512,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getProcessCodeListPerModule", method = RequestMethod.PUT)
     public @ResponseBody GetProcessCodesResponseDTO getProcessCodeListForProcessToCommonCritRelation(@RequestBody GetProcessCodesRequestDTO aRequest) {
         GetProcessCodesResponseDTO response = null;
+        //this end-point is being called from tip-process-find-form
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = lookupService.getProcessCodesBasedOnModule(aRequest);
@@ -476,6 +530,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getProjectCodesPerModule", method = RequestMethod.PUT)
     public FindFormProjectListResponseDTO getProjectCodesPerModule(@RequestBody FindFormProjectListRequestDTO req) {
         FindFormProjectListResponseDTO response = null;
+        //this end-point is being called from tip-project-find-form, tip-contract-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getProjectCodesPerModule(req);
@@ -492,6 +547,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getPoNumberPerModule", method = RequestMethod.PUT)
     public FindFormPoListResponseDTO getPoNumberPerModule(@RequestBody FindFormPoListRequestDTO req) {
         FindFormPoListResponseDTO response = null;
+        //this end-point is being called from tip-po-number-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getPoNumberPerModule(req);
@@ -508,6 +564,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getLoginIdList", method = RequestMethod.PUT)
     public FindFormLoginIdResponseDTO getLoginIdList(@RequestBody FindFormLoginIdRequestDTO req) {
         FindFormLoginIdResponseDTO response = null;
+        //this end-point is being called from tip-process-subscription
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getLoginIdList(req);
@@ -524,6 +581,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getLoginIdForValidation", method = RequestMethod.PUT)
     public FindFormLoginIdResponseDTO getLoginIdForValidation(@RequestBody FindFormLoginIdRequestDTO req) {
         FindFormLoginIdResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
          if (req != null && req.validate()) {
                 response = lookupService.getLoginIdList(req);
@@ -543,9 +601,15 @@ public class LookupController {
     @RequestMapping(value = "/find/getLoginIdDetailList", method = RequestMethod.PUT)
     public FindFormLoginIdResponseDTO getLoginIdDetailList(@RequestBody LoginIdDetailListDTO req) {
         FindFormLoginIdResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRiWarning36"};
         try {
-            if (req != null) {
-                response = lookupService.getLoginIdDetailList(req.getLoginids());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = lookupService.getLoginIdDetailList(req.getLoginids());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -559,6 +623,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getProductGroupList", method = RequestMethod.PUT)
     public FindFormProductGroupResponseDTO getProductGroupList(@RequestBody FindFormProductGroupRequestDTO req) {
         FindFormProductGroupResponseDTO response = null;
+        //this end-point is being called from find-form tip-product-group-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getProductGroupList(req);
@@ -575,6 +640,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getProductSubGroupList", method = RequestMethod.PUT)
     public FindFormProductSubGroupResponseDTO getProductSubGroupList(@RequestBody FindFormProductGroupRequestDTO req) {
         FindFormProductSubGroupResponseDTO response = null;
+        //this end-point is being called from tip-product-sub-group-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getProductSubGroupList(req);
@@ -591,6 +657,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getRouteCodes", method = RequestMethod.PUT)
     public FindFormRouteCodeResponseDTO getRouteCodeFindFormList(@RequestBody FindFormRouteCodeRequestDTO req) {
         FindFormRouteCodeResponseDTO response = null;
+        //this end-point is being called from find-form tip-route-code-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getRouteCodeFindFormList(req);
@@ -607,6 +674,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getClauseCodes", method = RequestMethod.PUT)
     public ClauseCodeListResponseDTO getClauseCodeList(@RequestBody ClauseCodeListRequestDTO req) {
         ClauseCodeListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getClauseCodeList(req);
@@ -623,6 +691,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getWorkCenter", method = RequestMethod.PUT)
     public FindFormWorkCenterResponseDTO getWorkCenterList(@RequestBody FindFormWorkCenterRequestDTO req) {
         FindFormWorkCenterResponseDTO response = null;
+        //this end-point is being called from tip-work-center-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getWorkCenterList(req);
@@ -639,9 +708,16 @@ public class LookupController {
     @RequestMapping(value = "/find/getSerialAssign", method = RequestMethod.PUT)
     public FindFormSerialAssignResponseDTO getSerialAssignList(@RequestBody FindFormSerialAssignRequestDTO req) {
         FindFormSerialAssignResponseDTO response = null;
+        //this end-point is being called from tip-serial-assign-find-form (keys to screens that are using this find-form are include)
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65", "SNfrmSnConfiguration5", "SNfrmSNInternal5", "SNfrmSnLogEvents5"};
         try {
-            if (req != null && req.validate()) {
-                response = lookupService.getSerialAssignList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = lookupService.getSerialAssignList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -654,6 +730,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getRepairOrder", method = RequestMethod.PUT)
     public FindFormRepairOrderResponseDTO getRepairOrderList(@RequestBody FindFormRepairOrderRequestDTO req) {
         FindFormRepairOrderResponseDTO response = null;
+        //this end-point is being called from find-form tip-repair-order-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getRepairOrderList(req);
@@ -670,12 +747,11 @@ public class LookupController {
     @RequestMapping(value = "/find/getNonconformanceList", method = RequestMethod.PUT)
     public FindFormNCResponseDTO getNonconformanceList(@RequestBody FindFormNCRequestDTO req) {
         FindFormNCResponseDTO response = null;
+        //this end-point is being called from tip-nonconformance-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getNonconformanceList(req);
             }
-
-
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FindFormNCResponseDTO();
@@ -688,6 +764,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getReceiverList", method = RequestMethod.PUT)
     public FindFormReceiverResponseDTO getReceiverList(@RequestBody FindFormReceiverRequestDTO req) {
         FindFormReceiverResponseDTO response = null;
+        //this end-point is being called from tip-receiver-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getReceiverList(req);
@@ -704,8 +781,14 @@ public class LookupController {
     @RequestMapping(value = "/find/getInspectionSkillLevelList", method = RequestMethod.PUT)
     public InspectionSkillLevelResponseDTO getInspectionSkillLevelList(@RequestBody FindFormInspectionSkillLevelRequestDTO req) {
         InspectionSkillLevelResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMClassSchedule571", "SFEfrmGOperation828", "GTfrmGtCommCrit477"};
         try {
-            response = lookupService.getInspectionSkillLevelList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = lookupService.getInspectionSkillLevelList(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new InspectionSkillLevelResponseDTO();
@@ -718,6 +801,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getDefectCodesList", method = RequestMethod.PUT)
     public DefectCodeListResponseDTO getDefectCodesList(@RequestBody DefectCodeFindFormRequestDTO req) {
         DefectCodeListResponseDTO response = null;
+        //this end-point is being called from tip-defect-code-find-form
         try {
             response = lookupService.getDefectCodesList(req);
         } catch (Exception e) {
@@ -732,6 +816,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getAlternatePart", method = RequestMethod.PUT)
     public FindFormAltItemResponseDTO getAltItem(@RequestBody FindFormAltItemRequestDTO req) {
         FindFormAltItemResponseDTO response = null;
+        //this end-point is being called from find-form tip-alternate-part-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getAltItemList(req);
@@ -748,6 +833,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getCauseCode", method = RequestMethod.PUT)
     public FindFormCauseCodeResponseDTO getCauseCode(@RequestBody FindFormCauseCodeRequestDTO req) {
         FindFormCauseCodeResponseDTO response = null;
+        //this end-point is being called from tip-cause-code-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getCauseCodeList(req);
@@ -780,6 +866,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getDefectLocation", method = RequestMethod.PUT)
     public FindFormDefectLocationResponseDTO getDefectLocation(@RequestBody FindFormDefectLocationRequestDTO req) {
         FindFormDefectLocationResponseDTO response = null;
+        //this end-point is being called from find-form tip-defect-location-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getDefectLocationList(req);
@@ -796,6 +883,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getDispositionCode", method = RequestMethod.PUT)
     public FindFormDispositionResponseDTO getDispositionCode(@RequestBody FindFormDispositionCodeRequestDTO req) {
         FindFormDispositionResponseDTO response = null;
+        //this end-point is being called from tip-disposition-code-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getDispositionCodeList(req);
@@ -812,6 +900,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getModelNumber", method = RequestMethod.PUT)
     public FindFormModelNumberResponseDTO getModelNumber(@RequestBody FindFormModelNumberRequestDTO req) {
         FindFormModelNumberResponseDTO response = null;
+        //this end-point is being called from find-form tip-model-number-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getModelNumberList(req);
@@ -828,6 +917,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getSkillLevel", method = RequestMethod.PUT)
     public FindFormSkillLevelResponseDTO getSkillLevel(@RequestBody FindFormSkillLevelRequestDTO req) {
         FindFormSkillLevelResponseDTO response = null;
+        //this end-point is being called from tip-skill-level-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getSkillLevelList(req);
@@ -844,6 +934,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getSkillPersonnel", method = RequestMethod.PUT)
     public FindFormSkillPersonnelResponseDTO getSkillPersonnel(@RequestBody FindFormSkillPersonnelRequestDTO req) {
         FindFormSkillPersonnelResponseDTO response = null;
+        //this end-point is being called from find-form tip-skill-personnel-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getSkillPersonnelList(req);
@@ -860,6 +951,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getWarehouse", method = RequestMethod.PUT)
     public FindFormWarehouseResponseDTO getWarehouse(@RequestBody FindFormWarehouseRequestDTO req) {
         FindFormWarehouseResponseDTO response = null;
+        //this end-point is being called from find-form tip-warehouse-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getWarehouseList(req);
@@ -876,6 +968,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getIpCommonCriteriaList", method = RequestMethod.PUT)
     public FindFormIpCommonCriteriaResponseDTO getIpCommonCriteriaList(@RequestBody FindFormIpCommonCriteriaRequestDTO req) {
         FindFormIpCommonCriteriaResponseDTO response = null;
+        //this end-point is being called from tip-common-criteria-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getIpCommonCriteriaList(req);
@@ -892,6 +985,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getAmCommonCriteriaList", method = RequestMethod.PUT)
     public FindFormAmCommonCriteriaResponseDTO getAmCommonCriteriaList(@RequestBody FindFormCommonCriteriaRequestDTO req) {
         FindFormAmCommonCriteriaResponseDTO response = null;
+        //this end-point is being called from tip-common-criteria-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getAmCommonCriteriaList(req);
@@ -908,9 +1002,15 @@ public class LookupController {
     @RequestMapping(value = "/find/queryIpCommonCriteriaList", method = RequestMethod.PUT)
     public FindFormIpCommonCriteriaResponseDTO getIpCommonCriteriaList(@RequestBody QueryIpCommonCriteriaRequestDTO req) {
         FindFormIpCommonCriteriaResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpCommCrit121"};
         try {
-            if (req != null && req.validate()) {
-                response = lookupService.queryIpCommonCriteriaList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = lookupService.queryIpCommonCriteriaList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -924,6 +1024,7 @@ public class LookupController {
     @RequestMapping(value = "/find/dmDocuments", method = RequestMethod.PUT)
     public ListDMDocumentsResponseDTO findDMDocuments(@RequestBody ListDMDocumentsRequestDTO req) {
         ListDMDocumentsResponseDTO response = null;
+        //this end-point is being called from find-form tip-dm-document-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.findDMDocuments(req);
@@ -940,7 +1041,7 @@ public class LookupController {
     @RequestMapping( value = "/find/findOperationList", method = RequestMethod.PUT )
     public FindOperationResponseDTO findOperationList( @RequestBody FindOperationRequestDTO req ) {
         FindOperationResponseDTO response;
-        
+        //this end-point is being called from find-form tip-operation-find-form
          try {
             response = lookupService.findOperationList( req );
         } catch ( Exception e ) {
@@ -957,8 +1058,14 @@ public class LookupController {
     @RequestMapping( value = "/getReceiverTracebility", method = RequestMethod.PUT )
     public GetReceiverTracebilityResponseDTO getReceiverTracebility( @RequestBody GetReceiverTracebilityRequestDTO req ) {
         GetReceiverTracebilityResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChType506", "CHfrmChProcess502", "NCfrmNcType372", "NCfrmNcProcess65"};
          try {
-            response = lookupService.getReceiverTracebility( req );
+             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                 response = lookupService.getReceiverTracebility(req);
+             }else{
+                 throw new IllegalStateException("Unauthorized Access");
+             }
         } catch ( Exception e ) {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
@@ -971,7 +1078,7 @@ public class LookupController {
     @RequestMapping( value = "/find/findStandardText", method = RequestMethod.PUT )
     public FindStandardTextResponseDTO findStandardText( @RequestBody FindStandardTextRequestDTO req ) {
         FindStandardTextResponseDTO response;
-        
+        //this end-point is being called from find-form tip-memo-text-find-form
          try {
             response = lookupService.findStandardText( req );
         } catch ( Exception e ) {
@@ -987,6 +1094,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getDepartmentNumber", method = RequestMethod.PUT)
     public FindFormDepartmentListResponseDTO getProjectCodesPerModule(@RequestBody FindFormDepartmentListRequestDTO req) {
         FindFormDepartmentListResponseDTO response = null;
+        //this end-point is being called from tip-department-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getDepartmentNumber(req);
@@ -1003,6 +1111,7 @@ public class LookupController {
     @RequestMapping(value = "/find/manufacturer", method = RequestMethod.PUT)
     public @ResponseBody FindManufacturerResponseDTO findManufacturers(@RequestBody FindFormManufacturerRequestDTO req) throws Exception{
         FindManufacturerResponseDTO response = null;
+        //this end-point is being called from tip-manufacturer-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.findManufacturer(req);
@@ -1018,6 +1127,7 @@ public class LookupController {
     @RequestMapping(value = "/find/countryCode", method = RequestMethod.PUT)
     public @ResponseBody FindFormCountryCodeListResponseDTO fineCountryCodes(@RequestBody FindFormCountryCodeListRequestDTO req) throws Exception{
         FindFormCountryCodeListResponseDTO response = null;
+        //this end-point is being called from find-form tip-country-code-find-form
         try {
             response = lookupService.getCountryCodeList(req);
         } catch (Exception e) {
@@ -1031,6 +1141,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getTaskCodeList", method = RequestMethod.PUT)
     public FindFormTaskCodeListResponseDTO getTaskCodeList(@RequestBody FindFormTaskCodeListRequestDTO req) {
         FindFormTaskCodeListResponseDTO response = null;
+        //this end-point is being called from find-form tip-nc-task-code-find-form
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getTaskCodeList(req);
@@ -1047,6 +1158,7 @@ public class LookupController {
     @RequestMapping(value = "/find/securityGroup", method = RequestMethod.PUT)
     public SecurityGroupFindFormResponseDTO fineSecurityGropus(@RequestBody SecurityGroupFindFormRequestDTO request) {
         SecurityGroupFindFormResponseDTO response = null;
+        //this end-point is being called from find-form tip-security-group-find-form
         try {
             response = lookupService.getSecurityGroups(request);
         } catch (Exception e) {
@@ -1060,6 +1172,7 @@ public class LookupController {
     @RequestMapping(value = "/find/personnelTitle", method = RequestMethod.PUT)
     public PersonnelTitleFindFormResponseDTO findPersonnelTitles(@RequestBody PersonnelTitleFindFormRequestDTO request) {
         PersonnelTitleFindFormResponseDTO response = null;
+        //this end-point is being called from find-form tip-personnel-title-find-form
         try{
             response = lookupService.getPersonnelTitles(request);
         } catch(Exception e) {
@@ -1073,6 +1186,7 @@ public class LookupController {
     @RequestMapping(value = "/find/workShift", method = RequestMethod.PUT)
     public WorkShiftFindFormResponseDTO fineSecurityGropus(@RequestBody WorkShiftFindFormRequestDTO request) {
         WorkShiftFindFormResponseDTO response = null;
+        //this end-point is being called from find-form tip-work-shift-find-form
         try {
             response = lookupService.getWorkShifts(request);
         } catch (Exception e) {
@@ -1086,6 +1200,7 @@ public class LookupController {
     @RequestMapping(value = "/find/recordLock", method = RequestMethod.PUT)
     public RecordLockFindFormResponseDTO findRecordLocks(@RequestBody RecordLockFindFormRequestDTO request) {
         RecordLockFindFormResponseDTO response = null;
+        //this end-point is being called from find-form tip-record-lock-find-form
         try {
             response = lookupService.getRecordLocks(request);
         } catch (Exception e) {
@@ -1099,6 +1214,7 @@ public class LookupController {
     @RequestMapping(value = "/find/subscriptionIdent", method = RequestMethod.PUT)
     public SubscriptionIdentFindFormResponseDTO findSubscriptionIdents(@RequestBody SubscriptionIdentFindFormRequestDTO request) {
         SubscriptionIdentFindFormResponseDTO response = null;
+        //this end-point is being called from find-form tip-subscription-identifier-find-form
         try {
             response = lookupService.getSubscriptionIdents(request);
         } catch (Exception e) {
@@ -1112,8 +1228,14 @@ public class LookupController {
     @RequestMapping(value = "/getAutoLevelsList", method = RequestMethod.PUT)
     public GetGAutoLevelListResponseDTO getGAutoLevelsList() {
         GetGAutoLevelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIPCurrAutoLevel121", "RIfrmRiMaster70"};
         try {
-            response = commonCodeMaintenanceService.getGAutoLevelsList();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = commonCodeMaintenanceService.getGAutoLevelsList();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GetGAutoLevelListResponseDTO();
@@ -1125,6 +1247,7 @@ public class LookupController {
     @RequestMapping(value = "/find/sourceCode", method = RequestMethod.PUT)
     public SourceCodeFindFormResponseDTO findSourceCode(@RequestBody SourceCodeFindFormRequestDTO request) {
         SourceCodeFindFormResponseDTO response = null;
+        //this end-point is being called from find-form tip-source-code-find-form
         try {
             if (request != null && request.validate()) {
                 response = lookupService.getSourceCodes(request);
@@ -1140,6 +1263,7 @@ public class LookupController {
     @RequestMapping(value = "/find/complaintCodeList", method = RequestMethod.PUT)
     public ComplaintCodeFindFormResponseDTO findSubscriptionIdents(@RequestBody ComplaintCodeFindFormRequestDTO request) {
         ComplaintCodeFindFormResponseDTO response = null;
+        //this end-point is being called form find-form tip-complaint-code-find-form
         try {
             if (request != null && request.validate()) {
                 response = lookupService.getComplaintCodeList(request);
@@ -1155,9 +1279,16 @@ public class LookupController {
     @RequestMapping(value = "/find/getComplaintList", method = RequestMethod.PUT)
     public ComplaintFindFormResponseDTO getComplaintList(@RequestBody ComplaintFindFormRequestDTO request) {
         ComplaintFindFormResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        //this end-point is being called from tip-complaint-find-form
+        String[] menuAccessMapValues = {"CAfrmCaProcess1","CMfrmCmProcess1130", "CHfrmChEscalation508", "CHfrmChVoid508", "CAfrmCaType416"};
         try {
-            if (request != null && request.validate()) {
-                response = lookupService.getComplaintList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = lookupService.getComplaintList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1170,9 +1301,15 @@ public class LookupController {
     @RequestMapping(value = "/find/getTmCourseTemplateList", method = RequestMethod.PUT)
     public TmCourseTemplateListResponseDTO getTmCourseTemplateListForFindForm(@RequestBody TmCourseTemplateListRequestDTO request) {
         TmCourseTemplateListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TMfrmTMClassSchedule571", "TMfrmGInspSkillLevel571"};
         try {
-            if (request != null && request.validate()) {
-                response = lookupService.getTmCourseTemplateListForFindForm(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = lookupService.getTmCourseTemplateListForFindForm(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1185,6 +1322,8 @@ public class LookupController {
     @RequestMapping(value = "/find/getDmNumberList", method = RequestMethod.PUT)
     public FindFormDmNumberResponseDTO getDmNumberList(@RequestBody FindFormDmNumberRequestDTO request) {
         FindFormDmNumberResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        //this end-point is being called from tip-dm-number-find-form
         try {
             if (request != null && request.validate()) {
                 response = lookupService.getDmNumberList(request);
@@ -1200,6 +1339,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getDmTypeList", method = RequestMethod.PUT)
     public FindFormDmTypeResponseDTO getDmTypeList(@RequestBody FindFormDmTypeRequestDTO request) {
         FindFormDmTypeResponseDTO response = null;
+        //this end-point is being called form find-form tip-dm-type-find-form
         try {
             if (request != null && request.validate()) {
                 response = lookupService.getDmTypeList(request);
@@ -1215,6 +1355,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getPersonnelIdList", method = RequestMethod.PUT)
     public PersonnelIdFindFormResponseListDTO getPersonnelIdListData(@RequestBody PersonnelIdFindFormRequestDTO request) {
         PersonnelIdFindFormResponseListDTO response = null;
+        //this end-point is being called from tip-personnel-id-find-form
         try {
 //            if (request != null && request.validate()) {
                 response = lookupService.getPersonnelIdListData(request);
@@ -1230,6 +1371,7 @@ public class LookupController {
     @RequestMapping(value = "/validate/personnelId", method = RequestMethod.PUT)
     public PersonnelIdRecordResponseDTO validatePersonnelId(@RequestBody PersonnelIdFindFormRequestDTO request) {
         PersonnelIdRecordResponseDTO response = null;
+        //this end-point is being called from loginId component
         try {
 //            if (request != null && request.validate()) {
                 response = validationService.validatePersonnelId(request);
@@ -1245,6 +1387,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getAuditListForFindForm", method = RequestMethod.PUT)
     public AuditFindFormResponseDTO getAuditListForFindForm(@RequestBody AuditFindFormRequestDTO request) {
         AuditFindFormResponseDTO response = null;
+        //this end-point is being called from tip-audit-find-form
         try {
             if (request != null && request.validate()) {
                 response = lookupService.getAuditListForFindForm(request);
@@ -1260,6 +1403,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getAssetNumberList", method = RequestMethod.PUT)
     public FindFormAssetNumberResponseDTO getAssetNumberListForFindForm(@RequestBody FindFormAssetNumberRequestDTO request) {
         FindFormAssetNumberResponseDTO response = null;
+        //this end-point is being called from tip-asset-number-find-form
         try {
             if (request != null && request.validate()) {
                 response = lookupService.findAssetNumberList(request);
@@ -1275,6 +1419,7 @@ public class LookupController {
     @RequestMapping(value = "/find/getWorkOrderOperationStepsListFindForm", method = RequestMethod.PUT)
     public GetGWorkOrderOperationStepsListResponseDTO getWorkOrderOperationStepsListFindForm(@RequestBody GetGWorkOrderOperationStepsListRequestDTO request) {
         GetGWorkOrderOperationStepsListResponseDTO response = null;
+        //this end-point is being called from tip-work-order-operation-steps-find-form
         try {
             if (request != null && request.validate()) {
                 response = lookupService.getWorkOrderOperationStepsListFindForm(request);
@@ -1291,6 +1436,7 @@ public class LookupController {
     @RequestMapping(value = "/find/findSurveyApprovalList", method = RequestMethod.PUT)
     public FindFormSurveyApprovalListResponseDTO findSurveyApprovalList(@RequestBody FindFormSurveyApprovalListRequestDTO request) {
         FindFormSurveyApprovalListResponseDTO response = null;
+        //this end-point is bieng called from tip-survey-approval-find-form'
         try {
             if (request != null && request.validate()) {
                 response = lookupService.findSurveyApprovalList(request);
