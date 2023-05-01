@@ -926,11 +926,6 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         String projectAccessCondition = projectAccess.createProjectSQL("CORRECT.CA_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         Correct caRecords = correctiveActionDAO.getCaRecordsNative(request.getBusinessUnit(), request.getCasn(), projectAccessCondition);
-        if(isNull(caRecords)) {
-            response.setMessage("ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME");
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            return response;
-        }
         CaTypeHist caTypes;
         if (request.getCaType() != null) {
             caTypes = caTypeDAO.getCaType(businessUnitList, request.getTypeRev(), request.getCaType());
@@ -939,9 +934,16 @@ public class CorrectiveActionService extends BaseDAO {
                     ((caRecords.getTypeRev() !=null) ? caRecords.getTypeRev():-1L),
                     caRecords.getCaType());
         }
-        if (isNull(caRecords) && caTypes.getDfltRespDays() != null) {
+        // TWJ-9621 -  needs to populate CA Date response Due on CA Creation before save
+        if (caTypes.getDfltRespDays() != null) {
             caDateReq = nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(), caTypes.getDfltRespDays().intValue(), request.getBusinessUnit());
             response.setCaDateReq(caDateReq);
+        }
+
+        if(isNull(caRecords)) {
+            response.setMessage("ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            return response;
         }
 
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
