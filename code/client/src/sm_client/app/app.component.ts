@@ -993,8 +993,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     launchNewTab() {
         window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow? 'true' : 'false');
         window.localStorage.setItem('isSamlUser', this.userData.samlUser);
-        let url = this.uiRouter.stateService.href('index.spa.html#!/app/transfer');
-        window.open(url, '_blank');
+        window.open("index.spa.html#!/app/transfer", '_blank');
     }
 
     updateDocumentTitleDefault() {
