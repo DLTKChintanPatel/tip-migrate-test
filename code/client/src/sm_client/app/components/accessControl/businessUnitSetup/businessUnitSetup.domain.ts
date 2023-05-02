@@ -277,7 +277,8 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
                 "activateAcByProgCode":       "F",
                 "enableExternalLink":         "T",
                 "agentServer":                null,
-                "prvntNonHostStepLaborChrg":  "F"
+                "prvntNonHostStepLaborChrg":  "F",
+                "enableEmailAgent":           "F"
             }
         };
         this.recordEdited = true;

@@ -101,7 +101,7 @@ export class ChDefaultsComponent extends ChTypeCommonController implements OnIni
     }
 
     customerTypesModified(): void {
-        this.domain.currentSelectedRecord.dfltCustomerType = this.domain.customerTypesMap[this.domain.currentSelectedRecord.dfltCustomerTypeDesc].customerType;
+        this.domain.currentSelectedRecord.dfltCustomerType = this.domain.currentSelectedRecord.dfltCustomerTypeDesc == '' ? "" : this.domain.customerTypesMap[this.domain.currentSelectedRecord.dfltCustomerTypeDesc].customerType;
         this.dataModified();
     }
 

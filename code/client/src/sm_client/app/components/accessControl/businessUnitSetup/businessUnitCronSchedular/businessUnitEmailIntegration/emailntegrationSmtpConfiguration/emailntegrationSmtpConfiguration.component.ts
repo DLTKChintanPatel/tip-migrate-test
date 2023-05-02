@@ -33,6 +33,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     adminLoginId: string;
     agentServer: string;
     screenIsViewOnly: boolean;
+    enableEmailAgent: boolean;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -58,6 +59,11 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
 
         this.subscribeToEventQueueService( this.businessSetupDomain, 'RECORD_CHANGED', () => {
             this.getAgentDetailForEmail();
+            this.enableEmailAgent = this.TFtoBoolean(lodash.get(this.businessSetupDomain, 'currentBuRecord.gBusinessUnitExt.enableEmailAgent'));
+        });
+
+        this.subscribeToEventQueueService(this.businessSetupDomain, 'CANCEL_DATA', () => {
+            this.enableEmailAgent = this.TFtoBoolean(lodash.get(this.businessSetupDomain, 'currentBuRecord.gBusinessUnitExt.enableEmailAgent'));
         });
 
         this.getAgentDetailForEmail();
@@ -67,6 +73,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         } else {
             this.screenIsViewOnly = false;
         }
+        this.enableEmailAgent = this.TFtoBoolean(lodash.get(this.businessSetupDomain, 'currentBuRecord.gBusinessUnitExt.enableEmailAgent'));
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -198,6 +205,12 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             .subscribe(data => {
                 this.showWarningMessage(data.message);
             });
+    }
+
+    toggleSwitchToEnableDisableEmailAgent() {
+        this.enableEmailAgent = !this.enableEmailAgent;
+        this.businessSetupDomain.currentBuRecord.gBusinessUnitExt.enableEmailAgent = this.enableEmailAgent ? "T" : "F";
+        this.businessSetupDomain.saveDataDisable = false;
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

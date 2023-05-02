@@ -1167,9 +1167,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     saveUILayoutConfiguration(auditType: string, auditTypeRev: number) {
         //remove dataSource so the object is not saved in the json string in the database.
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criteriaSectionElements);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.resultSectionElements);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criteriaSectionElements, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.resultSectionElements, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView, "standardView": standardView, "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

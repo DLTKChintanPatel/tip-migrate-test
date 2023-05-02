@@ -1263,9 +1263,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
         this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
-        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView);
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView, true);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
         let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 

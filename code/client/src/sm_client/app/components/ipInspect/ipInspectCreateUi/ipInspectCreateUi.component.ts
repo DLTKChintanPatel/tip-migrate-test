@@ -914,8 +914,8 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         //this.updateRecordsToElementsRelation();
         let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
         let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

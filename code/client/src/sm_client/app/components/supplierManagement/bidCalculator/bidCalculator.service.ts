@@ -55,7 +55,7 @@ export class BidCalculatorService {
         return firstValueFrom(this.angularDataService.getPartInfo(params).pipe(map(result => result.body)));
     }
 
-    getGridColumns(lang: Map<string, string>) {
+    getGridColumns(lang: Map<string, string>, self: any) {
         let columns: Array<TipGridColumn> = [
             {
                 "alignment":    'center',
@@ -69,9 +69,21 @@ export class BidCalculatorService {
                 "alignment":    'center',
                 "dataField":    'siteCode',
                 "caption":      lang['SITE_CODE'],
-                "allowEditing": false,
+                "allowEditing": self.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
                 "cellTemplate": "siteCodeViewTemplate",
-                "editCellTemplate": "siteCodeEditTemplate"
+                "lookup":       {
+                    "dataSource": function (options) {
+                        var dataSourceConfiguration = {  
+                            store: [] 
+                        };  
+                        if(options.data && options.data.siteCodeList) {
+                            dataSourceConfiguration.store = options.data.siteCodeList
+                        }
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr":   "siteCode",
+                    "displayExpr": "siteCode"
+                }
             },
             {
                 "alignment":    'center',
@@ -98,6 +110,7 @@ export class BidCalculatorService {
             {
                 "alignment":    'center',
                 "dataField":    'rating',
+                "dataType":  'number',
                 "caption":      lang['RATING'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -105,6 +118,7 @@ export class BidCalculatorService {
             {
                 "alignment":    'center',
                 "dataField":    'costFactor',
+                "dataType":  'number',
                 "caption":      lang['COST_FACTOR'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -119,6 +133,7 @@ export class BidCalculatorService {
             {
                 "alignment":    'center',
                 "dataField":    'relativeCost',
+                "dataType":  'number',
                 "caption":      lang['RELATIVE_COST'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -126,6 +141,7 @@ export class BidCalculatorService {
             {
                 "alignment":    'center',
                 "dataField":    'adjustedCost',
+                "dataType":  'number',
                 "caption":      lang['ADJUSTED_COST'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -134,6 +150,7 @@ export class BidCalculatorService {
                 "alignment":    'center',
                 "dataField":    'certCreditAmount',
                 "caption":      'certCreditAmount',
+                "dataType":  'number',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "visible":      false
@@ -142,6 +159,7 @@ export class BidCalculatorService {
                 "alignment":    'center',
                 "dataField":    'certCreditPercent',
                 "caption":      'certCreditPercent',
+                "dataType":  'number',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "visible":      false

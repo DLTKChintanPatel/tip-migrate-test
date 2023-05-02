@@ -28,7 +28,8 @@
                             [(value)]="currentInspectorRemarks"
                         ></dx-html-editor>
                     </div>
-                    <tip-attachment-bar 
+                    <tip-attachment-bar
+                        #inspectorRemarksAttach
                         [vari]="vari"
                         [(settings)]="inspectorRemarksAttachSettings"
                         (saveAttachmentGrp)="saveinspectorRemarksAttachments($event)">

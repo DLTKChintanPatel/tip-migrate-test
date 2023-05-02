@@ -544,6 +544,19 @@
                                 />
                             </label>
                         </div>
+                        <div class="col-md-3">
+                            <label
+                                attr.title="{{vari[0].WO_CLS_CMP_UPDATES}}">
+                                {{vari[0].WO_CLS_CMP_UPDATES}}
+                                <input
+                                    type="checkbox"
+                                    attr.title="{{vari[0].WO_CLS_CMP_UPDATES}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.ActivateWOClsCmpUpdate"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
                     </div>
                 </fieldset>
             </div>

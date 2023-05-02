@@ -17,4 +17,5 @@ export class GBusinessUnitExt implements BaseInterface{
     agentServer?: string;
     prvntNonHostStepLaborChrg?: string;
     sfeClockOnAutoPrompt?: string;
+    enableEmailAgent?: string;
 }
