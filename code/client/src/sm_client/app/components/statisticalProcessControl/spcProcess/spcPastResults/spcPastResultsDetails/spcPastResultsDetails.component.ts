@@ -1,6 +1,6 @@
 // LINT_TAG 5FE7C10288AEFE5C5B241554F713605032349F8A64E877104D774CFDFD4BE1A9
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import { DxChartComponent } from 'devextreme-angular';
 import $log from 'hlog';
@@ -595,63 +595,6 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             this.xbarChartExpandedComponent.instance.render();
           }, 10);
 
-
-        // this.xbarChart = {
-        //     "dataSource":           this.xbarData,
-        //     "commonSeriesSettings": {
-        //         "argumentField": "x",
-        //         "valueField":    "y",
-        //         "type":          'line',
-        //         "hoverMode":     "allArgumentPoints",
-        //         "selectionMode": "allArgumentPoints",
-        //         "color":         "#00ced1"
-        //     },
-        //     "title":  this.vari[0].XBAR_CHART,
-        //     "series": [
-        //         {
-        //             "name":       'YAXIS',
-        //             "valueField": 'y',
-        //             "tagField":   'extraData',
-        //             "type":       'line'
-        //         }
-        //     ],
-        //     "argumentAxis": {
-        //         "visualRange": this.subgroupRange
-        //     },
-        //     "valueAxis": {
-        //         "visualRange":   [ this.xbarGraphMin, this.xbarGraphMax ],
-        //         "constantLines": constantLines
-        //     },
-        //     "customizePoint": (point) => {
-        //         return { "color": point.tag.xbarViolation ? '#ff0000' : '#00ced1' };
-        //     },
-        //     "onPointClick": (e) => {
-        //         self.selectedSubgroupData = lodash.cloneDeep(e.target.tag);
-        //         showModal("#xbarSubgroupInfo");
-               
-        //     },
-        //     "legend": {
-        //         "verticalAlignment":   "bottom",
-        //         "horizontalAlignment": "center",
-        //         "visible":             false
-        //     },
-        //     "zoomAndPan": {
-        //         "argumentAxis": "both",
-        //         "valueAxis":    "both"
-        //     },
-        //     "size": {
-        //         "width":  500,
-        //         "height": 300
-        //     }
-        // };
-       // this.xbarChartExpanded = lodash.cloneDeep(this.xbarChart);
-      //  this.xbarChartExpanded.size = { "width": 1000, "height": 600 };
-        // $('#xbarChart').dxChart(this.xbarChart);
-        // $('#xbarChartExpanded').dxChart(this.xbarChartExpanded);
-        // setTimeout(() => {
-        //     $('#xbarChart').data('dxChart').getArgumentAxis().visualRange(this.xbarChart.argumentAxis.visualRange);
-        //     $('#xbarChartExpanded').data('dxChart').getArgumentAxis().visualRange(this.xbarChartExpanded.argumentAxis.visualRange);
-        // }, 0);
     }
 
     isHistogramBinsEmpty () {
