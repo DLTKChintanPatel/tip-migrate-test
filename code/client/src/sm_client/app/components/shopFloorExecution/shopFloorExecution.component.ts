@@ -2216,7 +2216,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         for (let row of this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData()) {
             this.handleLotCodeChange(row, fromTransact ? row.lotCode : inventoryItem.lotCode);
             row.lotCode = fromTransact ? row.lotCode : inventoryItem.lotCode;
-            row.inventoryItemNumber = inventoryItem;
+            row.inventoryItemNumber = inventoryItem.inventoryItemNumber;
             row.container = inventoryItem.container;
             row.shelfLifeExpiration = inventoryItem.shelfLifeExpirationDate;
             row.shelfLifeWipExpiration = inventoryItem.shelfLifeWipExpirationDate;
