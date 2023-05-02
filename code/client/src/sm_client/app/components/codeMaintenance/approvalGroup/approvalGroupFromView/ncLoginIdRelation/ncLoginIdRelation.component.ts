@@ -146,6 +146,7 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
                 } else {
                     if (data.relations) {
                         this.gridData = this.getLoginIdRelationByModule(data.relations, this.appliesToModule);
+                        this.multiSelectFindForm = false;
                     } else {
                         this.gridData = [];
                     }
