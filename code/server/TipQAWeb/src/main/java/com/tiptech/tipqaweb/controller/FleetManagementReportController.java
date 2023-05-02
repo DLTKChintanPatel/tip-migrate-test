@@ -19,6 +19,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.ServletContext;
 
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "FleetManagementReportController")
 public class FleetManagementReportController {
 
@@ -30,22 +37,31 @@ public class FleetManagementReportController {
     @Autowired
     ServletContext context;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "fm/getMtbfReporting", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getMtbfReporting(@RequestBody MtbfReportingRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         HttpHeaders headers = new HttpHeaders();
         byte[] contents = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmMTBFReporting1147"};
         try {
-            ReportResponseDTO reportResponse = fleetManagmentReportService.getMtbfReport(req);
-            contents = reportResponse.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO reportResponse = fleetManagmentReportService.getMtbfReport(req);
+                contents = reportResponse.getAttachment();
 
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = reportResponse.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = reportResponse.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
 

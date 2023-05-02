@@ -583,7 +583,8 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 " acb.work_shift,\n" +
                 " acb.supervisor,\n" +
                 " gd.dept_name,\n " +
-                " acb.personnel_title\n" +
+                " acb.personnel_title,\n" +
+                " ac.LOGINID_ALIAS\n" +
                 " from ac_ids ac\n" +
                 " left join ac_ids_bum acb on acb.loginid = ac.loginid and acb.business_unit = :businessUnit\n " +
                 " left join g_departments gd on gd.dept_number = acb.dept_num and gd.business_Unit = :businessUnit\n ");

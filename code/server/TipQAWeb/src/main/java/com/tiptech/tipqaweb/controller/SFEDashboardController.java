@@ -21,6 +21,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import javax.servlet.http.HttpSession;
+import com.fasterxml.jackson.databind.JsonNode;
 
 @RestController(value="SFEDashboardController")
 public class SFEDashboardController {
@@ -37,16 +39,23 @@ public class SFEDashboardController {
     @Autowired
     QueryDAO queryDAO;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "SFEDashboard/getOperatorStatus", method = RequestMethod.PUT)
     public @ResponseBody SFEDashboardOperatorResponseDTO getOperatorStatus(@RequestBody SFEDashboardOperatorRequestDTO req) {
         SFEDashboardOperatorResponseDTO response = null;
         try{
             //if (req != null && req.validate()) {
-            if (req != null) {
-                response = sfeDashboardService.getOperatorStatus(req);
-            } else if (req == null) {
-                response = new SFEDashboardOperatorResponseDTO();
-                response.setMessage("No request information received.");
+            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+                if (req != null) {
+                    response = sfeDashboardService.getOperatorStatus(req);
+                } else if (req == null) {
+                    response = new SFEDashboardOperatorResponseDTO();
+                    response.setMessage("No request information received.");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
@@ -59,13 +68,18 @@ public class SFEDashboardController {
     public @ResponseBody
     SFEDashboardWorkAssignmentsResponseDTO getWorkAssignments(@RequestBody SFEDashboardOperatorRequestDTO req) {
         SFEDashboardWorkAssignmentsResponseDTO response = null;
+        //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
-            if (req != null) {
-                response = sfeDashboardService.getWorkAssignments(req);
-            } else if (req == null) {
-                response = new SFEDashboardWorkAssignmentsResponseDTO();
-                response.setMessage("No request information received.");
+            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+                if (req != null) {
+                    response = sfeDashboardService.getWorkAssignments(req);
+                } else if (req == null) {
+                    response = new SFEDashboardWorkAssignmentsResponseDTO();
+                    response.setMessage("No request information received.");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
@@ -79,13 +93,18 @@ public class SFEDashboardController {
     public @ResponseBody
     SFEDashboardRecentActivityResponseDTO getOperatorRecentActivity(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
         SFEDashboardRecentActivityResponseDTO response = null;
+        //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
-            if (req != null) {
-                response = sfeDashboardService.getOperatorRecentActivity(req);
-            } else if (req == null) {
-                response = new SFEDashboardRecentActivityResponseDTO();
-                response.setMessage("No request information received.");
+            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+                if (req != null) {
+                    response = sfeDashboardService.getOperatorRecentActivity(req);
+                } else if (req == null) {
+                    response = new SFEDashboardRecentActivityResponseDTO();
+                    response.setMessage("No request information received.");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
@@ -99,13 +118,18 @@ public class SFEDashboardController {
     public @ResponseBody
     SFEDashboardNcActivityResponseDTO getOperatorNcActivity(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
         SFEDashboardNcActivityResponseDTO response = null;
+        //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
-            if (req != null) {
-                response = sfeDashboardService.getOperatorNcActivity(req);
-            } else if (req == null) {
-                response = new SFEDashboardNcActivityResponseDTO();
-                response.setMessage("No request information received.");
+            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+                if (req != null) {
+                    response = sfeDashboardService.getOperatorNcActivity(req);
+                } else if (req == null) {
+                    response = new SFEDashboardNcActivityResponseDTO();
+                    response.setMessage("No request information received.");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
@@ -120,13 +144,18 @@ public class SFEDashboardController {
     public @ResponseBody
     SFEDashboardSkillsResponseDTO getOperatorSkills(@RequestBody SFEDashboardRecentActivityRequestDTO req) {
         SFEDashboardSkillsResponseDTO response = null;
+        //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
-            if (req != null) {
-                response = sfeDashboardService.getOperatorSkills(req);
-            } else if (req == null) {
-                response = new SFEDashboardSkillsResponseDTO();
-                response.setMessage("No request information received.");
+            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+                if (req != null) {
+                    response = sfeDashboardService.getOperatorSkills(req);
+                } else if (req == null) {
+                    response = new SFEDashboardSkillsResponseDTO();
+                    response.setMessage("No request information received.");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
@@ -142,13 +171,18 @@ public class SFEDashboardController {
     BaseDTO
      saveSfeOperator(@RequestBody SFEDashboardSaveOperatorRequestDTO req) {
         BaseDTO response = null;
+        //No key is available for sfe-dashboard component
         try{
             //if (req != null && req.validate()) {
-            if (req != null) {
-                response = sfeDashboardService.saveSfeOperator(req);
-            } else if (req == null) {
-                response = new BaseDTO();
-                response.setMessage("No request information received.");
+            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+                if (req != null) {
+                    response = sfeDashboardService.saveSfeOperator(req);
+                } else if (req == null) {
+                    response = new BaseDTO();
+                    response.setMessage("No request information received.");
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);

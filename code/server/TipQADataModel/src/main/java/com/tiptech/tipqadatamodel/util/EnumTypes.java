@@ -1174,6 +1174,7 @@ public final class EnumTypes {
         WO_OPERATION("WO Operation"),
         WO_SNASSIGN("WO SnAssign"),
         WO_PICKLIST("WO PickList"),
+        WO_CLS_CPM_UPDATE("WO CLS/CMP Update"),
         BOM_UPPER("BOM Upper"),
         BOM_LOWER("BOM Lower"),
         WO_CUSTOMER("WO Customer");

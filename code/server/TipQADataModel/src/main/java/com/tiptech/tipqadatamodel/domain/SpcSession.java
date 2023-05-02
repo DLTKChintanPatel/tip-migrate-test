@@ -35,21 +35,22 @@ public class SpcSession  extends DomainBase {
         this.sessionSn = sessionSn;
         this.businessUnit = businessUnit;
     }
-    public SpcSession(long spcSessionPk, long sessionSn, Date sessionDate, String workOrder, String operationCode, String partNumber, String partRevision, String employee, String machine, Long mtsn, String businessUnit, Long modLinkSn, String modLinkFrom) {
-       this.spcSessionPk = spcSessionPk;
-       this.sessionSn = sessionSn;
-       this.sessionDate = sessionDate;
+    public SpcSession(String workOrder, String operationCode, String partNumber, String partRevision, String machine, String businessUnit, String modLinkFrom, String workCenter, Long modLinkSn) {
+
        this.workOrder = workOrder;
        this.operationCode = operationCode;
        this.partNumber = partNumber;
        this.partRevision = partRevision;
-       this.employee = employee;
        this.machine = machine;
-       this.mtsn = mtsn;
        this.businessUnit = businessUnit;
        this.modLinkSn = modLinkSn;
        this.modLinkFrom = modLinkFrom;
+       this.workCenter = workCenter;
     }
+
+
+
+
    
     public long getSpcSessionPk() {
         return this.spcSessionPk;

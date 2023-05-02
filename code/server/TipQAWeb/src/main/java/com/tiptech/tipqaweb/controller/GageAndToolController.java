@@ -152,6 +152,12 @@ import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 @RestController(value = "GageAndToolController")
@@ -171,13 +177,22 @@ public class GageAndToolController {
     @Autowired
     private PushNotificationService pushNotificationService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @Loggable
     @RequestMapping(value = "gt/toolTypeStockRoomRel", method = RequestMethod.PUT)
     public @ResponseBody GtStockRoomListResponse getCustomer(@RequestBody BaseRequestDTO req){
         GtStockRoomListResponse response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGMotd326", "GTfrmGtMaintBase231", "GTfrmGTCalibration231"};
         try {
-            if (req != null && req.validate()) {
-                response = gageAndToolService.getToolTypeToStockRoomLocation(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = gageAndToolService.getToolTypeToStockRoomLocation(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             System.out.println(req.toString());
@@ -191,9 +206,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/queryAssetTrans", method = RequestMethod.PUT)
     public @ResponseBody GtAssetTransactionsResponseDTO queryAssetTrans(@RequestBody QueryRequestDTO req){
         GtAssetTransactionsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmViewToolGTTransactions233", "GTfrmGtMaintBase231"};
         try {
-            if (req != null && req.validate()) {
-                response = gageAndToolService.queryAssetTrans(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = gageAndToolService.queryAssetTrans(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             System.out.println(req.toString());
@@ -209,9 +230,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/deleteReactiveGtMaster", method = RequestMethod.PUT)
     public @ResponseBody GtMasterDeleteReactiveDTO deleteReactiveGtMaster(@RequestBody GtMasterDeleteReactiveDTO req){
         GtMasterDeleteReactiveDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMassInventoryUpdate233", "GTfrmGtMaintBase231"};
         try {
-            if (req != null && req.validate()) {
-                response = gageAndToolService.deleteReactiveGtMaster(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = gageAndToolService.deleteReactiveGtMaster(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             System.out.println(req.toString());
@@ -225,9 +252,16 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getGtType", method = RequestMethod.PUT)
     public @ResponseBody GtTypeRespDTO getGtType(@RequestBody GtTypeGetRequestDTO req){
         GtTypeRespDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtRepair233", "GTfrmGtMaintBase231", "GTfrmCheckInCustomer233", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "'GTfrmTransferInEmp233", "GTfrmCheckOutCustomer233",
+            "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233", "GTfrmConsumableTransaction231", "GTfrmGtIssuedToUpdate233", "GTfrmGtMassInventoryUpdate233"};
         try {
-            if (req != null && req.validate()) {
-                response = gageAndToolService.getGtType(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = gageAndToolService.getGtType(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             System.out.println(req.toString());
@@ -241,8 +275,14 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
     public GtMasterResponseDTO saveOrupdateGtmaster(@RequestBody GtMasterRequestDTO request) {
         GtMasterResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231"};
         try {
-            response = gageAndToolService.saveOrUpdateGtMaster(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = gageAndToolService.saveOrUpdateGtMaster(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtMasterResponseDTO();
@@ -255,6 +295,7 @@ public class GageAndToolController {
     @RequestMapping(value = "/api/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
     public GtMasterResponseDTO saveOrupdateGtmasterAPI(@RequestBody GtMasterRequestDTO request) {
         GtMasterResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             response = gageAndToolService.saveOrUpdateGtMaster(request);
         } catch (Exception e) {
@@ -269,6 +310,7 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getMaintenanceDetails", method = RequestMethod.PUT)
     public GtIntervalResultResponseListDTO getGtIntervalResult(@RequestBody GtIntervalResultRequestDTO request){
         GtIntervalResultResponseListDTO response = null;
+        //this end-point is being called from a generic component tip-maintenance-details
         try{
             response = gageAndToolService.getGtIntervalResult(request);
         } catch(Exception e){
@@ -283,6 +325,7 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/saveOrUpdateMaintenanceDetails", method = RequestMethod.PUT)
     public SuccessDTO saveOrUpdateGtIntervalResult(@RequestBody SaveGtIntervalResultRequestDTO request){
         SuccessDTO response = null;
+        //this end-point is being called from a generic component tip-maintenance-details
         try{
             response = gageAndToolService.saveOrUpdateGtIntervalResult(request);
         } catch(Exception e){
@@ -298,9 +341,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/saveGtTransactionInFromSupplier", method = RequestMethod.PUT)
     public SaveGtTransactionInFromSupplierResponseDTO saveGtTransactionInFromSupplier(@RequestBody SaveGtTransactionInFromSupplierRequestDTO request) {
         SaveGtTransactionInFromSupplierResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckInCustomer233", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.saveTransactionInFromSupplier(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.saveTransactionInFromSupplier(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -315,9 +364,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/saveGtTransactionInFromCustomer", method = RequestMethod.PUT)
     public SaveGtTransactionInFromCustomerResponseDTO saveGtTransactionInFromCustomer(@RequestBody SaveGtTransactionInFromCustomerRequestDTO request) {
         SaveGtTransactionInFromCustomerResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckInCustomer233", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.saveTransactionInFromCustomer(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.saveTransactionInFromCustomer(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -332,9 +387,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/checkInTransactionInByEmployee", method = RequestMethod.PUT)
     public GtTransactionInByEmployeeResponseDTO checkInTransactionInByEmployee(@RequestBody SaveGtTransactionInByEmployeeRequestDTO request){
         GtTransactionInByEmployeeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckInCustomer233", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233"};
         try{
-            if (request != null && request.validate()) {
-                response = gageAndToolService.checkInTransactionInByEmployee(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.checkInTransactionInByEmployee(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Throwable e){
             logger.error(e.getMessage(), e);
@@ -349,9 +410,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/saveGtTransactionInTransferIn", method = RequestMethod.PUT)
     public SaveGtTransactionInTransferInResponseDTO saveGtTransactionInTransferIn(@RequestBody SaveGtTransactionInTransferInRequestDTO request) {
         SaveGtTransactionInTransferInResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckInCustomer233", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.saveGtTransactionInTransferIn(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.saveGtTransactionInTransferIn(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -366,9 +433,16 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getTransactionInFromSupplierList", method = RequestMethod.PUT)
     public GetTransactionInFromSupplierListResponseDTO getTransactionInFromSupplierList(@RequestBody GetTransactionInFromSupplierListRequestDTO request) {
         GetTransactionInFromSupplierListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckInCustomer233", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233", "GTfrmCheckOutCustomer233",
+                "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getTransactionInFromSupplierList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getTransactionInFromSupplierList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -382,9 +456,16 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getAssetStatusList", method = RequestMethod.PUT)
     public GetAssetStatusListResponseDTO getAssetStatusList(@RequestBody GetAssetStatusListRequestDTO request) {
         GetAssetStatusListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233",
+        "GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233", "GTfrmGTCalibration231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getAssetStatusList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getAssetStatusList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -398,9 +479,16 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getTransactionInFromTransferList", method = RequestMethod.PUT)
     public GetTransactionInFromTransferListResponseDTO getTransactionInFromTransferList(@RequestBody GetTransactionInFromTransferListRequestDTO request) {
         GetTransactionInFromTransferListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233",
+                "GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getTransactionInFromTransferList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getTransactionInFromTransferList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -414,9 +502,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/saveOrUpdateRecordToolUsages", method = RequestMethod.PUT)
     public BaseDTO saveOrUpdateRecordToolUsages(@RequestBody SaveUpdateRecordToolUsagesRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtRecordToolUsage233"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.saveOrUpdateRecordToolUsages(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.saveOrUpdateRecordToolUsages(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -430,9 +524,16 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getTransactionInByEmployeeList", method = RequestMethod.PUT)
     public GetTransactionInByEmployeeListResponseDTO getTransactionInByEmployeeList(@RequestBody GetTransactionInByEmployeeListRequestDTO request){
         GetTransactionInByEmployeeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233",
+                "GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try{
-            if(request != null && request.validate()){
-                response = gageAndToolService.getTransactionInByEmployeeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getTransactionInByEmployeeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e){
             logger.error(e.getMessage(), e);
@@ -446,9 +547,16 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getTransactionInFromCustomerList", method = RequestMethod.PUT)
     public GetTransactionInFromCustomerListResponseDTO getTransactionInFromCustomerList(@RequestBody GetTransactionInFromCustomerListRequestDTO request){
         GetTransactionInFromCustomerListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233",
+                "GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getTransactionInFromCustomerList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getTransactionInFromCustomerList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -462,9 +570,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getGageRrAnalysisQueryResult", method = RequestMethod.PUT)
     public GageRRAnalysisQueryResonseDTO getGageRRAnalysisQueryResult(@RequestBody GageRRAnalysisQueryRequestDTO request){
         GageRRAnalysisQueryResonseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGageRRAnalysis231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getGageRRAnalysisQueryResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getGageRRAnalysisQueryResult(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -479,9 +593,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getGageRrDetailsResults", method = RequestMethod.PUT)
     public GageRRDetailsResponseDTO getGageRrDetailsResults(@RequestBody GageRRDetailsRequestDTO request){
         GageRRDetailsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGageRRAnalysis231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getGageRrDetailsResults(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getGageRrDetailsResults(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -495,9 +615,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getGtToolUse", method = RequestMethod.PUT)
     public GetGtToolUseResponseDTO getGtToolUse(@RequestBody GtToolUseRequestDTO request){
         GetGtToolUseResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtIssuedToUpdate233"};
         try{
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getGtToolUse(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getGtToolUse(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -511,9 +637,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/saveGtIssuedToUpdate", method = RequestMethod.PUT)
     public SaveGtIssuedToUpdateResponseDTO saveGtIssuedToUpdate(@RequestBody SaveGtIssuedToUpdateRequestDTO request){
         SaveGtIssuedToUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtIssuedToUpdate233"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.saveGtIssuedToUpdate(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.saveGtIssuedToUpdate(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -527,9 +659,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getGtCalibrationRecord", method = RequestMethod.PUT)
     public GtProcCalibResultsResponseDTO getGtCalibrationRecord(@RequestBody GtProcCalibPmResultsRequestDTO request){
         GtProcCalibResultsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getGtCalibrationRecord(request, null);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getGtCalibrationRecord(request, null);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -543,9 +681,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getGtStdToolsUsed", method = RequestMethod.PUT)
     public StandardToolUsedResponseList getGtStdToolsUsed(@RequestBody GtProcCalibPmResultsRequestDTO request){
         StandardToolUsedResponseList response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getGtStdToolsUsed(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getGtStdToolsUsed(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -559,9 +703,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getGtStdToolsUsedHistoryList", method = RequestMethod.PUT)
     public StandardToolUsedHistoryResponseDTO getGtStdToolsUsedHistoryList(@RequestBody GtProcCalibPmResultsRequestDTO request){
         StandardToolUsedHistoryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getGtStdToolsUsedHistoryList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getGtStdToolsUsedHistoryList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -575,9 +725,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/saveUpdateDeleteCalibStdTools", method = RequestMethod.PUT)
     public GtCalibStdToolSaveUpdateRequestDTO getGtStdToolsUsedHistoryList(@RequestBody GtCalibStdToolSaveUpdateRequestDTO request){
         GtCalibStdToolSaveUpdateRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.saveUpdateDeleteCalibStdTools(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.saveUpdateDeleteCalibStdTools(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -591,9 +747,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/updateGtCalibResultRecord", method = RequestMethod.PUT)
     public GtProcCalibResultsResponseDTO updateGtCalibResultRecord(@RequestBody GtUpdateCaliResultsRequestDTO request){
         GtProcCalibResultsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.updateGtCalibResultRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.updateGtCalibResultRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -607,12 +769,16 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/saveUpdateGtProcess", method = RequestMethod.PUT)
     public GtProcessResponseDTO saveUpdateGtProcess(@RequestBody SaveUpdateGtProcessRequestDTO request){
         GtProcessResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.saveUpdateGtProcess(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.saveUpdateGtProcess(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtProcessResponseDTO();
@@ -626,9 +792,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/reverseCalibrationRecord", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO reverseCalibrationRecord(@RequestBody GtReverseRequestDTO aRequest) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
 //            if (aRequest != null && aRequest.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = gageAndToolService.reverseCalibrationRecord(aRequest);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
 //            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -642,9 +814,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/gtProcessDeleteCritRow", method = RequestMethod.PUT)
     public GtProcessResponseDTO gtProcessDeleteCritRow(@RequestBody DeleteGtProcessRowRequestDTO req) {
         GtProcessResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if (req != null && req.validate()) {
-                response = gageAndToolService.gtProcessDeleteCritRow(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = gageAndToolService.gtProcessDeleteCritRow(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -658,9 +836,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getGtPmSchedulingList", method = RequestMethod.PUT)
     public GtPrevMaintSchedulingResponseDTO getGtPmSchedulingList(@RequestBody GtProcCalibPmResultsRequestDTO request){
         GtPrevMaintSchedulingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getGtPmSchedulingList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getGtPmSchedulingList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -674,10 +858,16 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/saveGtRRValues", method = RequestMethod.PUT)
     public GtRRValuesDTO saveGtRRValues(@RequestBody GtRRValuesDTO request) {
         GtRRValuesDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGageRRAnalysis231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.saveGtRRValues(request);
-}
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.saveGtRRValues(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtRRValuesDTO();
@@ -689,9 +879,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/deleteGtRrRecord", method = RequestMethod.PUT)
     public SuccessDTO deleteGtRrRecord(@RequestBody GageRRDetailsRequestDTO request) {
         SuccessDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGageRRAnalysis231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.deleteGtRrRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.deleteGtRrRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -704,9 +900,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getGtMasterRecord", method = RequestMethod.PUT)
     public GtMasterResponseDTO getGtMasterRecord(@RequestBody GtMasterRequestDTO request) {
         GtMasterResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMassInventoryUpdate233", "GTfrmGtRepair233", "GTfrmGtHistInUseRpt245", "GTfrmGtIssuedToUpdate233", "NCfrmNcProcess65"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getGtMasterRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getGtMasterRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -719,9 +921,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getGtCalResultList", method = RequestMethod.PUT)
     public GtCalResultResponseDTO getGtCalResultList(@RequestBody GtCalResultRequestDTO request) {
         GtCalResultResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getGtCalResultList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getGtCalResultList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -734,6 +942,7 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getGtResultToolUsage", method = RequestMethod.PUT)
     public GtResultToolUsageResponseDTO getGtResultToolUsage(@RequestBody GtResultToolUsageRequestDTO request){
         GtResultToolUsageResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = gageAndToolService.getGtResultToolUsage(request);
@@ -750,6 +959,7 @@ public class GageAndToolController {
     @RequestMapping(value = "/GTInspection/saveTool", method = RequestMethod.PUT)
     public GtToolUsageSaveResponseDTO ipSaveTool(@RequestBody GtToolUsageDTO req) {
         GtToolUsageSaveResponseDTO resp = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 resp = gageAndToolService.saveTool(req);
@@ -766,6 +976,7 @@ public class GageAndToolController {
     @RequestMapping(value = "/GTInspection/saveToolList", method = RequestMethod.PUT)
     public GtAssetUsageListResponseDTO gtSaveToolList(@RequestBody GtAssetUsageListSaveDeleteRequestDTO req) {
         GtAssetUsageListResponseDTO resp = null;
+        //this end-point is being called from generic component crit-asset-usage-entry
         try {
             if (req != null) {
                     resp = gageAndToolService.saveAssetList(req);
@@ -782,6 +993,7 @@ public class GageAndToolController {
     @RequestMapping(value = "/GTInspection/deleteToolList", method = RequestMethod.PUT)
     public BaseDTO gtDeleteToolList(@RequestBody GtAssetUsageListSaveDeleteRequestDTO req) {
         BaseDTO resp = null;
+        //this end-point is being called from generic component crit-asset-usage-entry
         try {
             if (req != null) {
                 gageAndToolService.deleteToolList(req);
@@ -798,6 +1010,7 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/assetsRecordedHistList", method = RequestMethod.PUT)
     public GtResultToolUsageHistResponseDTO getGtAssteRecordedHistList(@RequestBody GtResultToolUsageHistRequestDTO req) {
         GtResultToolUsageHistResponseDTO response = null;
+        //this end-point is being called from generic component crit-asset-usage-entry
         try {
             if(req != null) {
                 response = gageAndToolService.getGtAssteRecordedHistList(req);
@@ -815,6 +1028,7 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getGtPreviewCrit", method = RequestMethod.PUT)
     public GtPreviewCritResponseDTO getGtPreviewCrit(@RequestBody GtPreviewCritRequestDTO request){
         GtPreviewCritResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = gageAndToolService.getGtPreviewCrit(request);
@@ -832,11 +1046,16 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getToolFamilyList", method = RequestMethod.PUT)
     public GtToolFamilyListResponseDTO getToolFamilyList(@RequestBody GtToolFamilyRequestDTO request){
         GtToolFamilyListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtType475"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getToolFamilyList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getToolFamilyList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtToolFamilyListResponseDTO();
@@ -849,9 +1068,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getGtCriteriaReqToolList", method = RequestMethod.PUT)
     public GtCriteriaReqToolListResponseDTO getGtCriteriaReqToolList(@RequestBody GtCriteriaReqToolListRequestDTO request){
         GtCriteriaReqToolListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtCommCrit477", "GTfrmGtCalCrit477"};
         try {
-            if(request != null && request.validate()){
-                response = gageAndToolService.getGtCriteriaReqToolList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getGtCriteriaReqToolList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -865,9 +1090,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/checkOutTransactionOutByEmployee", method = RequestMethod.PUT)
     public GtTransactionOutByEmployeeResponseDTO checkOutByEmployee(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
         GtTransactionOutByEmployeeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try{
-            if (request != null && request.validate()) {
-                response = gageAndToolService.checkOutTransactionByEmployee(request, req.getRemoteHost());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.checkOutTransactionByEmployee(request, req.getRemoteHost());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e){
             logger.error(e.getMessage(), e);
@@ -881,9 +1112,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/checkOutTransactionOutToSupplier", method = RequestMethod.PUT)
     public GtTransactionOutToSupResponseDTO checkOutToSupplier(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
         GtTransactionOutToSupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try{
-            if (request != null && request.validate()) {
-                response = gageAndToolService.checkOutTransactionToSupplier(request, req.getRemoteHost());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.checkOutTransactionToSupplier(request, req.getRemoteHost());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e){
             logger.error(e.getMessage(), e);
@@ -897,9 +1134,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/checkOutTransactionOutToCustomer", method = RequestMethod.PUT)
     public GtTransactionOutToCustResponseDTO checkOutToCustomer(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
         GtTransactionOutToCustResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try{
-            if (request != null && request.validate()) {
-                response = gageAndToolService.checkOutTransactionToCustomer(request, req.getRemoteHost());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.checkOutTransactionToCustomer(request, req.getRemoteHost());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e){
             logger.error(e.getMessage(), e);
@@ -913,9 +1156,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/checkOutTransactionOutToTransfer", method = RequestMethod.PUT)
     public GtTransactionOutToTransResponseDTO checkOutToTransfer(@RequestBody SaveGtTransactionOutRequestDTO request, HttpServletRequest req){
         GtTransactionOutToTransResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try{
-            if (request != null && request.validate()) {
-                response = gageAndToolService.checkOutTransactionToTransfer(request, req.getRemoteHost());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.checkOutTransactionToTransfer(request, req.getRemoteHost());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e){
             logger.error(e.getMessage(), e);
@@ -929,9 +1178,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getDateOfExpectedReturnForCheckOut", method = RequestMethod.PUT)
     public DateOfExpectedReturnForGtCheckOutResponseDTO getDateOfExpectedReturnForCheckOut(@RequestBody DateOfExpectedReturnForGtCheckOutRequestDTO request){
         DateOfExpectedReturnForGtCheckOutResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try{
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getDateOfExpectedReturnForCheckOut(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getDateOfExpectedReturnForCheckOut(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e){
             logger.error(e.getMessage(), e);
@@ -945,20 +1200,26 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/gtCalibrationSchedule", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> gtCalibrationSchedule(@ModelAttribute GtCalibrationScheduleDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtCalibSchedRpt239"};
         try {
-            if (req != null) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
 
-                ReportResponseDTO attachment = gtReportService.generateCalibrationSchedule(req);
+                    ReportResponseDTO attachment = gtReportService.generateCalibrationSchedule(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -976,22 +1237,28 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/gtAssetHistory", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> gtAssetHistory(@RequestBody GtAssetHistoryDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtHistInUseRpt245"};
         try {
-            if (req != null) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
 
-                ReportResponseDTO attachment = gtReportService.generateAssetHistory(req);
-                byte[] contents = attachment.getAttachment();
+                    ReportResponseDTO attachment = gtReportService.generateAssetHistory(req);
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                .filename(filename)
-                .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1009,20 +1276,26 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/gtCertificationLetter", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> gtCertificationLetter(@ModelAttribute GtCertificationLetterDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibCertLetter239", "GTfrmGTCalibration231"};
         try {
-            if (req != null) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
 
-                ReportResponseDTO attachment = gtReportService.generateCertificationLetter(req);
+                    ReportResponseDTO attachment = gtReportService.generateCertificationLetter(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1040,20 +1313,26 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/gtPmSchedule", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> gtPmSchedule(@ModelAttribute GtPmScheduleDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtPmSchedRpt239"};
         try {
-            if (req != null) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
 
-                ReportResponseDTO attachment = gtReportService.gtPmSchedule(req);
+                    ReportResponseDTO attachment = gtReportService.gtPmSchedule(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1071,9 +1350,15 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getCalRecord", method = RequestMethod.PUT)
     public GetCalRecordResponseDTO getCalRecord(@RequestBody GetCalRecordRequestDTO request){
         GetCalRecordResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibCertLetter239", "GTfrmGTCalibration231"};
         try{
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getCalRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getCalRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1087,20 +1372,26 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getLabel", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadLabel(@ModelAttribute GtCalResultRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = gtReportService.generateGtLabel(req);
+                    ReportResponseDTO attachment = gtReportService.generateGtLabel(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1118,19 +1409,25 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/downloadTransactionOutCSV", method = RequestMethod.POST)
     public ResponseEntity<byte[]> csvTransactionOutCsvGenerate(@ModelAttribute("data") byte[] data) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231", "GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try {
-            GtTransactionOutCvsDTO request = new ObjectMapper().readValue(data, GtTransactionOutCvsDTO.class);
-            String fileName = System.getProperty("user.home")+ request.getToolNum() +".csv";
-            ReportResponseDTO attachment = gageAndToolService.csvTransactionOutCsvGenerate(fileName,request);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                GtTransactionOutCvsDTO request = new ObjectMapper().readValue(data, GtTransactionOutCvsDTO.class);
+                String fileName = System.getProperty("user.home") + request.getToolNum() + ".csv";
+                ReportResponseDTO attachment = gageAndToolService.csvTransactionOutCsvGenerate(fileName, request);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            headers.setContentDispositionFormData("attachment", filename);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
 
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1147,19 +1444,25 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/downloadTransactionOutPDF", method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadTransactionOutPdf(@ModelAttribute("data") byte[] data) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231", "GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try {
-            GtTransactionOutCvsDTO request = new ObjectMapper().readValue(data, GtTransactionOutCvsDTO.class);
-            ReportResponseDTO attachment = gtReportService.downloadTransactionOutPdf(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                GtTransactionOutCvsDTO request = new ObjectMapper().readValue(data, GtTransactionOutCvsDTO.class);
+                ReportResponseDTO attachment = gtReportService.downloadTransactionOutPdf(request);
 
-            byte[] contents = attachment.getAttachment();
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            headers.setContentDispositionFormData("attachment", filename);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
 
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -1176,13 +1479,19 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/saveOrUpdateCopyWizardGtmasterRecords", method = RequestMethod.PUT)
     public CopyWizardGtmasterRecordsSaveResponseDTO saveOrupdateCopyWizardGtmasterRecords(@RequestBody CopyWizardGtmasterRecordsSaveRequestDTO request) {
         CopyWizardGtmasterRecordsSaveResponseDTO response = new CopyWizardGtmasterRecordsSaveResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231"};
         try {
-            if (request.validate()) {
-                List<GtMasterResponseDTO> responseList = new ArrayList<>();
-                for (GtMasterRequestDTO newRecord : request.getCopyWizardGtMasterRecordList()) {
-                    responseList.add((gageAndToolService.saveOrUpdateGtMaster(newRecord)));
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    List<GtMasterResponseDTO> responseList = new ArrayList<>();
+                    for (GtMasterRequestDTO newRecord : request.getCopyWizardGtMasterRecordList()) {
+                        responseList.add((gageAndToolService.saveOrUpdateGtMaster(newRecord)));
+                    }
+                    response.setResponseMessages(responseList);
                 }
-                response.setResponseMessages(responseList);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1195,20 +1504,26 @@ public class GageAndToolController {
      @RequestMapping(value = "/gt/getGtMasterReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> getGtMasterReport(@ModelAttribute GtMasterReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+         String[] menuAccessMapValues = {"GTfrmGtMaintBase231"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = gtReportService.generateGtMasterReport(req);
+                    ReportResponseDTO attachment = gtReportService.generateGtMasterReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Throwable e) {
@@ -1226,20 +1541,26 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getGtProcessReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> getGtProcessReport(@ModelAttribute GtProcessReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = gtReportService.generateGtProcessReport(req);
+                    ReportResponseDTO attachment = gtReportService.generateGtProcessReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Throwable e) {
@@ -1257,20 +1578,26 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getGtRRAnalysisReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> getGtRRAnalysisReport(@ModelAttribute GtRRAnalysisReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGageRRAnalysis231"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = gtReportService.generateGtRRAnalysisReport(req);
+                    ReportResponseDTO attachment = gtReportService.generateGtRRAnalysisReport(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Throwable e) {
@@ -1288,19 +1615,25 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/gtInactiveTools", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadGtInactiveToolsReport(@RequestBody GtInactiveToolsRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtInactiveToolsRpt245"};
         try {
-            ReportResponseDTO attachment = gtReportService.generateInactiveToolsReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = gtReportService.generateInactiveToolsReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                    .filename(attachment.getFilename())
-                    .build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(attachment.getFilename())
+                        .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -1316,20 +1649,26 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/generateOverdueAssetsReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadGtOverdueAssetsReport(@RequestBody GtOverdueAssetsReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtOverdueToolsRpt245"};
         try {
-            if (request.validate()) {
-                ReportResponseDTO attachment = gtReportService.generateGtOverdueAssetsReport(request);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_PDF);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build(); 
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    ReportResponseDTO attachment = gtReportService.generateGtOverdueAssetsReport(request);
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_PDF);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Error in OverdueAssets Report generation: " + e.getCause().getMessage());
@@ -1344,20 +1683,26 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/gtCalibrationHistory", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> gtCalibrationHistory(@ModelAttribute GtCalibrationHistoryRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtCalibHistRpt239"};
         try {
-            if (req != null) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
 
-                ReportResponseDTO attachment = gtReportService.generateCalibrationHistory(req);
+                    ReportResponseDTO attachment = gtReportService.generateCalibrationHistory(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1375,17 +1720,23 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/gtReprintReceipts", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> gtReprintReceipts(@ModelAttribute GtReprintReceiptsRequestDTO request) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmReprintRpt245"};
         try {
-            if (request.validate()) {
-                ReportResponseDTO attachment = gtReportService.gtReprintReceipts(request);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    ReportResponseDTO attachment = gtReportService.gtReprintReceipts(request);
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1400,20 +1751,26 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/generatePmHistoryReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadGtPmHistoryReport(@RequestBody GtPmHistoryReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtPmHistRpt239"};
         try {
-            if (request.validate()) {
-                ReportResponseDTO attachment = gtReportService.generateGtPmHistoryReport(request);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_PDF);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build(); 
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    ReportResponseDTO attachment = gtReportService.generateGtPmHistoryReport(request);
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_PDF);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Error in PmHistory Report generation: " + e.getMessage());
@@ -1428,20 +1785,26 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/generateAssetsCurrInUseReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadGtToolCurrentlyInUseReport(@RequestBody GtToolCurrentlyInUseReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtCurrInUseRpt245"};
         try {
-            if (request.validate()) {
-                ReportResponseDTO attachment = gtReportService.gennerateGtToolCurrentlyInUseReport(request);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_PDF);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build(); 
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    ReportResponseDTO attachment = gtReportService.gennerateGtToolCurrentlyInUseReport(request);
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_PDF);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Error in Assets Currently In Use Report generation: " + e.getMessage());
@@ -1457,9 +1820,15 @@ public class GageAndToolController {
     public @ResponseBody
     RecordLockingResponseDTO unlockGtMaster(@RequestBody RecordLockingRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                return recordLockingService.unLockRecordWithValue(0, "GT", aRequest.getLoginId(), aRequest.getLockValue(), aRequest.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    return recordLockingService.unLockRecordWithValue(0, "GT", aRequest.getLoginId(), aRequest.getLockValue(), aRequest.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1476,12 +1845,18 @@ public class GageAndToolController {
     public @ResponseBody
     RecordLockingResponseDTO lockGtMaster(@RequestBody RecordLockingRequestDTO aRequest) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = recordLockingService.lockRecordWithValue(0, "GT", aRequest.getLoginId(), aRequest.getLockValue(), aRequest.getBusinessUnit(), false);
-                if(response.isSuccess()) {
-                    pushNotificationService.publish("GT"+aRequest.getLockValue()+aRequest.getBusinessUnit(), response.getLockStatus());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = recordLockingService.lockRecordWithValue(0, "GT", aRequest.getLoginId(), aRequest.getLockValue(), aRequest.getBusinessUnit(), false);
+                    if (response.isSuccess()) {
+                        pushNotificationService.publish("GT" + aRequest.getLockValue() + aRequest.getBusinessUnit(), response.getLockStatus());
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1497,8 +1872,14 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/getToolForLabelPrinting", method = RequestMethod.PUT)
     public @ResponseBody GetToolsForLabelResponseDTO getToolForLabelPrinting(@RequestBody GetToolsForLabelRequestDTO request) {
         GetToolsForLabelResponseDTO response = new GetToolsForLabelResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckOutCustomer233", "GTfrmCheckOutEmp233", "GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233"};
         try {
-            response = gageAndToolService.getToolForLabelPrinting(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = gageAndToolService.getToolForLabelPrinting(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -1510,8 +1891,14 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/createMultipleGtCriteriaFromCopyWiz", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO createMultipleGtCriteriaFromCopyWiz(@RequestBody CopyGtCalCritsRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtCalCrit477"};
         try {
-            response = gageAndToolService.createGtCalSpecCritFromCopyWiz(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = gageAndToolService.createGtCalSpecCritFromCopyWiz(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -1523,8 +1910,14 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/existingCriteriaList", method = RequestMethod.PUT)
     public @ResponseBody ExistingCriteriaResponseDTO existingCriteriaList(@RequestBody ExistingCriteriaRequestDTO request) {
         ExistingCriteriaResponseDTO response = new ExistingCriteriaResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtCalCrit477"};
         try {
-            response = gageAndToolService.getExistingCriteriaList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = gageAndToolService.getExistingCriteriaList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -1536,8 +1929,14 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/validateGtCritsFromCopyWiz", method = RequestMethod.PUT)
     public @ResponseBody CopyGtCalCritsRequestDTO validateGtCritsFromCopyWiz(@RequestBody CopyGtCalCritsRequestDTO request) {
         CopyGtCalCritsRequestDTO response = new CopyGtCalCritsRequestDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtCalCrit477"};
         try {
-            response = gageAndToolService.validateGtSpecCritList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = gageAndToolService.validateGtSpecCritList(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -1549,9 +1948,15 @@ public class GageAndToolController {
     @RequestMapping(value = "cm/saveOrUpdateAssetTransaction", method = RequestMethod.PUT)
     public @ResponseBody GtTransSaveResponseDTO saveOrUpdateAssetTransaction(@RequestBody GtTransSaveRequestDTO request) {
         GtTransSaveResponseDTO response = new GtTransSaveResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmViewToolGTTransactions233"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.saveOrUpdateAssetTransaction(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.saveOrUpdateAssetTransaction(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1564,8 +1969,14 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/validateGtMaster", method = RequestMethod.PUT)
     public GtMasterResponseDTO validateGtMaster(@RequestBody GtMasterRequestDTO request) {
         GtMasterResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGtMaintBase231"};
         try {
-            response = gageAndToolService.validateGtMaster(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = gageAndToolService.validateGtMaster(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtMasterResponseDTO();
@@ -1578,19 +1989,25 @@ public class GageAndToolController {
     @RequestMapping(value = "/gt/downloadGtCalCSV", method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadGtCalCSV(@ModelAttribute("data") byte[] data) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
         try {
-            GtCalCSVGenerateRequestDTO request = new ObjectMapper().readValue(data, GtCalCSVGenerateRequestDTO.class);
-            String fileName = System.getProperty("user.home") + "/gt_cal.csv";
-            ReportResponseDTO attachment = gageAndToolService.generateGtCalCsv(fileName, request);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                GtCalCSVGenerateRequestDTO request = new ObjectMapper().readValue(data, GtCalCSVGenerateRequestDTO.class);
+                String fileName = System.getProperty("user.home") + "/gt_cal.csv";
+                ReportResponseDTO attachment = gageAndToolService.generateGtCalCsv(fileName, request);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-            String filename = attachment.getFilename();
-            headers.setContentDispositionFormData("attachment", filename);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
 
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -1605,9 +2022,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getConsumableItemList", method = RequestMethod.PUT)
     public GtConsumablesListResponseDTO getConsumableItemList(@RequestBody GtConsumablesListRequestDTO request) {
         GtConsumablesListResponseDTO response = new GtConsumablesListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmConsumableItem1150"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getConsumableItemList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getConsumableItemList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1620,9 +2043,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/saveOrUpdateConsumableItem", method = RequestMethod.PUT)
     public GtConsumablesSaveUpdateResponseDTO saveOrUpdateConsumableItem(@RequestBody GtConsumablesSaveUpdateRequestDTO request) {
         GtConsumablesSaveUpdateResponseDTO response = new GtConsumablesSaveUpdateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmConsumableItem1150"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.saveOrUpdateConsumableItem(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.saveOrUpdateConsumableItem(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1635,9 +2064,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getConsumableInventoryList", method = RequestMethod.PUT)
     public GtInventoryListResponseDTO getConsumableInventoryList(@RequestBody GtInventoryListRequestDTO request) {
         GtInventoryListResponseDTO response = new GtInventoryListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmConsumableInventory1150", "GTfrmConsumableTransaction231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getConsumableInventoryList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getConsumableInventoryList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1650,9 +2085,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/saveOrUpdateConsumableInventory", method = RequestMethod.PUT)
     public GtInventorySaveUpdateResponseDTO saveOrUpdateConsumableInventory(@RequestBody GtInventorySaveUpdateRequestDTO request) {
         GtInventorySaveUpdateResponseDTO response = new GtInventorySaveUpdateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmConsumableInventory1150", "GTfrmConsumableTransaction231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.saveOrUpdateConsumableInventory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.saveOrUpdateConsumableInventory(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1665,9 +2106,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/getViewConsumableTransactionsList", method = RequestMethod.PUT)
     public GtInventoryTransListResponseDTO getViewConsumableTransactionsList(@RequestBody GtInventoryTransListRequestDTO request) {
         GtInventoryTransListResponseDTO response = new GtInventoryTransListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmViewConsumableTransactions1150"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.getViewConsumableTransactionsList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.getViewConsumableTransactionsList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1680,9 +2127,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/checkOutConsumableTransaction", method = RequestMethod.PUT)
     public ConsumableTransactionResponseDTO checkOutConsumableTransaction(@RequestBody ConsumableTransactionRequestDTO request) {
         ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmConsumableTransaction231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.checkOutConsumableTransaction(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.checkOutConsumableTransaction(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1695,9 +2148,15 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/checkInConsumableTransaction", method = RequestMethod.PUT)
     public ConsumableTransactionResponseDTO checkInConsumableTransaction(@RequestBody ConsumableTransactionRequestDTO request) {
         ConsumableTransactionResponseDTO response = new ConsumableTransactionResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmConsumableTransaction231"};
         try {
-            if (request != null && request.validate()) {
-                response = gageAndToolService.checkInConsumableTransaction(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = gageAndToolService.checkInConsumableTransaction(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1710,17 +2169,23 @@ public class GageAndToolController {
     @RequestMapping(value = "gt/reorderPointReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> reorderPointReport(@ModelAttribute GtReorderPointReportDTO request) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmReorderPoint1156"};
         try {
-            if (request.validate()) {
-                ReportResponseDTO attachment = gtReportService.reorderPointReport(request);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    ReportResponseDTO attachment = gtReportService.reorderPointReport(request);
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

@@ -24,6 +24,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController( value = "ExportLicenseController" )
 public class ExportLicenseController {
     
@@ -31,13 +37,22 @@ public class ExportLicenseController {
     
     @Autowired
     private ExportLicenseService exportLicenseService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping( value = "exportLicense/query", method = RequestMethod.PUT )
     public @ResponseBody ExportLicenseListDTO getExportLicenseQueryResult(@RequestBody ExportLicenseQueryRequestDTO req){
         ExportLicenseListDTO response = new ExportLicenseListDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmExportLicense330"};
         try {
-            if (req != null && req.validate()) {
-                response = exportLicenseService.getExportLicenseQueryResult( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = exportLicenseService.getExportLicenseQueryResult(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -50,9 +65,15 @@ public class ExportLicenseController {
     @RequestMapping( value = "exportLicense/get", method = RequestMethod.PUT )
     public @ResponseBody ExportLicenseGetResponseDTO getExportLicenseData(@RequestBody ExportLicenseGetRequestDTO req){
         ExportLicenseGetResponseDTO response = new ExportLicenseGetResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmExportLicense330"};
         try {
-            if (req != null && req.validate()) {
-                response = exportLicenseService.getExportLicenseData( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = exportLicenseService.getExportLicenseData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
@@ -65,8 +86,14 @@ public class ExportLicenseController {
     @RequestMapping( value = "exportLicense/update", method = RequestMethod.PUT )
     public @ResponseBody ExportLicenseUpdateResponseDTO updateExportLicense(@RequestBody ExportLicenseUpdateRequestDTO req){
         ExportLicenseUpdateResponseDTO response = new ExportLicenseUpdateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmExportLicense330"};
         try {
-            response = exportLicenseService.updateExportLicense( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = exportLicenseService.updateExportLicense(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new ExportLicenseUpdateResponseDTO();
@@ -78,9 +105,15 @@ public class ExportLicenseController {
     @RequestMapping( value = "exportLicense/auditTrailList", method = RequestMethod.PUT )
     public @ResponseBody ExportLicenseAuditTrailListResponseDTO getExportLicenseAuditTrail(@RequestBody ExportLicenseGetRequestDTO req){
         ExportLicenseAuditTrailListResponseDTO response = new ExportLicenseAuditTrailListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmExportLicense330"};
         try {
-            if (req != null && req.validate()) {
-                response = exportLicenseService.getExportLicenseAuditTrailList( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = exportLicenseService.getExportLicenseAuditTrailList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );

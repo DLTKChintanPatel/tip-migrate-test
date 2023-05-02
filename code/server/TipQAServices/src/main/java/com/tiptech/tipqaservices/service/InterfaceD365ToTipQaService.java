@@ -1,25 +1,43 @@
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.UtilDAO;
-import com.tiptech.tipqadatamodel.domain.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
-import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
-import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.dto.*;
-import com.tiptech.tipqadatamodel.util.*;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
+import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
 
-import javax.jws.Oneway;
-import java.sql.SQLException;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 
 import static java.util.Objects.isNull;
 
@@ -47,7 +65,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             response = processItemMaster(interfaceAgentLogDTO);
             //response = processSubAgentAltItem(interfaceAgentLogDTO) && response;
         } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processAgentItemMaster", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentItemMaster", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -70,17 +88,15 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
 
             if(!isNull(sessionFactoryDel)) {
                 try{
-
                     ObjectMapper objectMapper = new ObjectMapper();
                     JsonNode itemJson = objectMapper.createObjectNode(); // TODO: populate through API
                     StgItemMaster stgItemMaster = interfaceD365ViewsToTipQaDAO.populateItemMasterFromJSON(itemJson, agentInfo);
-
                 } finally {
 
                 }
             }
         } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processItemMaster", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processItemMaster", interfaceAgentLogDTO);
         } finally {
             completeAgentLogForAgent("Item Master", interfaceAgentLogDTO);
         }
@@ -131,7 +147,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
         int totalProcessedSn = 0;
         try {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order");
-            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             logger.trace("D365 Work order agent to QA Options are : "+agentOptions.toString());
             if(agentOptions.companyID.isEmpty()) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order filter 'companyID' is empty");
@@ -150,11 +166,11 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             Date hostRecordDate = null;
             Date currentDate = null;
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
-            logger.trace("D365 Work order GHostTable Dates are : "+ (hostDateObj != null ? hostDateObj: "NULL"));
-            lastRan = hostDateObj.getDateModified();
-            List<String> businessUnitList = new ArrayList<>();
-            businessUnitList.add(agentInfo.getBusinessUnit());
+//            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
+//            logger.trace("D365 Work order GHostTable Dates are : "+ (hostDateObj != null ? hostDateObj: "NULL"));
+//            lastRan = hostDateObj.getDateModified();
+//            List<String> businessUnitList = new ArrayList<>();
+//            businessUnitList.add(agentInfo.getBusinessUnit());
             if (!isNull(sessionFactoryD365)) {
                 try {
 //                    boolean mainViewPresent = interfaceD365ViewsToTipQaDAO.isViewPresent(sessionFactoryD365, viewStr, agentInfo);
@@ -186,10 +202,10 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
                     logger.trace("No. of D365 Work orders  retrieved from ERP is : "+ hostWorkOrders.size());
                     currentDate = lastRan;
                     for (Object[] queryResult : hostWorkOrders) {
-                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
-                            break;
-                        }
-                        hostRecordDate = (Date) queryResult[9];
+//                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+//                            break;
+//                        }
+//                        hostRecordDate = (Date) queryResult[9];
 
 
 
@@ -231,7 +247,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
                     logExceptionForAgent(ex, "InterfaceD365ToTipQAService.processAgentWorkOrder", interfaceAgentLogDTO);
                     logger.error(ex);
                 }  finally {
-                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+                    //interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
 
                 }
 
@@ -264,7 +280,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    private String[] getOrganizationIDFilters(DeltekToQAOptions agentOptions) {
+    private String[] getOrganizationIDFilters(D365ToQAOptions agentOptions) {
         String organizationID = agentOptions.companyID;
         return organizationID.split(";");
     }
@@ -297,7 +313,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
 
         try {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started SN Assign");
-            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
             if(agentOptions.companyID.isEmpty()) {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Sn Assign 'companyID' is empty");
                 return false;
@@ -402,7 +418,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
     }
 
     public Boolean processSubAgentWoAsLotCode(SnSetup snSetup, StgWorkOrder workOrder, InterfaceAgentLogDTO interfaceAgentLogDTO,
-                                              DeltekToQAOptions agentOptions) throws Exception {
+                                              D365ToQAOptions agentOptions) throws Exception {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
@@ -506,7 +522,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
-            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
 
             SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             String viewStr = "TIPQA_WO_PICK_LIST_V";
@@ -594,14 +610,14 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName, interfaceTimeZoneId);
             lastRan = hostDateObj.getDateModified();
 
-            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            SessionFactory sessionFactory365 = HostConnectionUtils.getHostConnectionFactory(agentInfo);
             String viewStr = "TIPQA_WO_ROUTINGS_V";
-            String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
+            String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactory365));
             String operationStepViewStr = "TIPQA_WO_OPERATIONS_V";
-            String operationStepViewName = getFullyQualifiedViewName(operationStepViewStr, getSchemaName(sessionFactoryDeltek));
+            String operationStepViewName = getFullyQualifiedViewName(operationStepViewStr, getSchemaName(sessionFactory365));
 
-            if (!isNull(sessionFactoryDeltek)) {
+            if (!isNull(sessionFactory365)) {
                 try {
 //                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, viewStr, agentInfo);
 //                    boolean operationStepViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDeltek, operationStepViewStr, agentInfo);
@@ -695,7 +711,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
-        DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+        D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
         int totalProcessedBomUpper = 0;
 
         try {
@@ -802,7 +818,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
         return response;
     }
 
-    public Boolean processWorkOrderBomLower(AgentInfoDTO agentInfo, long logId, DeltekToQAOptions agentOptions, List<AgentLogDTO> logs,
+    public Boolean processWorkOrderBomLower(AgentInfoDTO agentInfo, long logId, D365ToQAOptions agentOptions, List<AgentLogDTO> logs,
                                             StgWorkOrder workOrder,String viewName, long bomUpperId, InterfaceAgentLogDTO interfaceAgentLogDTO) {
         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "Started Work Order Bom Lower", logs);
@@ -847,7 +863,7 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
         try{
             response = processProject(interfaceAgentLogDTO);
         }catch (Exception e){
-            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.project", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.project", interfaceAgentLogDTO);
         }
         return response;
     }
@@ -867,7 +883,50 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             }
 
             SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String viewStr = "TIPQA_PROJECT_V";
+
+            if(!isNull(sessionFactoryDel)) {
+                try{
+
+                } finally {
+
+                }
+            }
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.project", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Project", interfaceAgentLogDTO);
+        }
+
+        return response;
+    }
+
+    @Override
+    public Boolean processAgentRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        try {
+            response = processRepairOrder(interfaceAgentLogDTO);
+        }catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processRepairOrder", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    public  Boolean processRepairOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Repair Order");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Repair Order filter 'companyID' is empty");
+                return false;
+            }
+
+            SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            String viewStr = "TIPQA_REPAIR_ORDER_V";
             String viewName = "";
 
             if(!isNull(sessionFactoryDel)) {
@@ -878,12 +937,146 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
                 }
             }
         } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.project", interfaceAgentLogDTO);
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processRepairOrder", interfaceAgentLogDTO);
         } finally {
-            completeAgentLogForAgent("Project", interfaceAgentLogDTO);
+            completeAgentLogForAgent("Repair Order", interfaceAgentLogDTO);
         }
 
         return response;
     }
 
+    @Override
+    Boolean processAgentPersonnel(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        try {
+            response = processPersonnel(interfaceAgentLogDTO);
+        }catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processPersonnel", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    public  Boolean processPersonnel(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Personnel");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Personnel filter 'companyID' is empty");
+                return false;
+            }
+
+            SessionFactory sessionFactoryDel = null;//HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            String viewStr = "TIPQA_PERSONNEL_V";
+            String viewName = "";
+
+            if(!isNull(sessionFactoryDel)) {
+                try{
+
+                } finally {
+
+                }
+            }
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processPersonnel", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Personnel", interfaceAgentLogDTO);
+        }
+
+        return response;
+    }
+
+    @Override
+    public Boolean processAgentWorkCenter(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        try {
+            response = processWorkCenter(interfaceAgentLogDTO);
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentWorkCenter", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    public Boolean processWorkCenter(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started WorkCenter");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Center filter 'companyID' is empty");
+                return false;
+            }
+
+            SessionFactory sessionFactoryDel = null;
+
+            if(!isNull(sessionFactoryDel)) {
+                try{
+                    ObjectMapper objectMapper = new ObjectMapper();
+                    JsonNode itemJson = objectMapper.createObjectNode(); // TODO: populate through API
+                    // API: https://ttdev1d551cfaac00caa36devaos.axcloud.dynamics.com/data/TTResources
+                    StgWorkCenter stgWorkCenter = interfaceD365ViewsToTipQaDAO.populateWorkCenterFromJSON(itemJson, agentInfo);
+                } finally {
+                    // TODO
+                }
+            }
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processWorkCenter", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Work Center", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    @Override
+    public Boolean processAgentOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        try {
+            response = processOperation(interfaceAgentLogDTO);
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentOperation", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    public Boolean processOperation(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if(!isNull(agentOptions.companyID) && agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Operation filter 'companyID' is empty");
+                return false;
+            }
+
+            SessionFactory sessionFactoryDel = null;
+
+            if(!isNull(sessionFactoryDel)) {
+                try{
+                    ObjectMapper objectMapper = new ObjectMapper();
+                    JsonNode operationJson = objectMapper.createObjectNode(); // TODO: populate through API
+                    JsonNode ttQualityAssociationEntityJson = objectMapper.createObjectNode(); // TODO: populate through API
+                    StgOperation stgOperation = interfaceD365ViewsToTipQaDAO.populateOperationFromJSON(operationJson, ttQualityAssociationEntityJson, agentInfo);
+                } finally {
+                    // TODO
+                }
+            }
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processOperation", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Operation", interfaceAgentLogDTO);
+        }
+        return response;
+    }
 }

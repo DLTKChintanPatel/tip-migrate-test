@@ -23,6 +23,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author CSD5597
@@ -38,11 +44,20 @@ public class GDmItemMasterController {
     @Autowired
     private GDmItemMasterDAO gDmItemMasterDAO;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/dm/saveOrUpdateGDmItemMasterRel", method = RequestMethod.PUT)
     public ResultDTO saveOrUpdateGDmItemMasterRel(@RequestBody GDmItemMasterRequestDTO request) throws Throwable {
         ResultDTO response = new ResultDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsEvaluation659"};
         try {
-            response = gDmItemMasterService.saveOrUpdateGDmItemMasterRel(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = gDmItemMasterService.saveOrUpdateGDmItemMasterRel(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ResultDTO();
@@ -55,11 +70,15 @@ public class GDmItemMasterController {
     @RequestMapping(value = "dm/deleteGDmItemMasterRel", method = RequestMethod.PUT)
     public ResultDTO deleteGDmItemMasterRel(@RequestBody GDmItemMasterRel req) {
         ResultDTO response = new ResultDTO();
-
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMtsEvaluation659"};
         try {
-
-            if (req != null) {
-                response = gDmItemMasterService.deleteGDmItemMasterRel(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = gDmItemMasterService.deleteGDmItemMasterRel(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -74,6 +93,7 @@ public class GDmItemMasterController {
     public List<GDmItemMasterRelResponseDTO> getGDmItemMasterRelList(@RequestBody GDmItemMasterRequestDTO req) throws Exception {
         List<GDmItemMasterRelResponseDTO> gDmItemMasterRelList = new ArrayList<>();
         ResultDTO response = new ResultDTO();
+        //this end-point is not being called from front-end
         try {
             if (req != null) {
                 gDmItemMasterRelList = gDmItemMasterDAO.getGDmItemMasterRelList(req.getBusinessUnit(), req.getDmsn());

@@ -291,18 +291,16 @@ public class ApqTypeController {
     @RequestMapping(value = "apq/getApqTypeTaskPlanTempRelList", method = RequestMethod.PUT)
     public ApqTypeTaskPlanTempRelListResponseDTO getApqTypeTaskPlanTempRelList(@RequestBody ApqTypeRequestDTO request) {
         ApqTypeTaskPlanTempRelListResponseDTO response = null;
-
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "APQfrmApqType1080"};
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - No Access Control String.
-//            String[] menuAccessMapValues = { "APQfrmApqType1080" };
-//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = apqTypeService.getApqTypeTaskPlanTempRelList(request);
                 }
-//            } else {
-//                throw new IllegalStateException("Unauthorized Access");
-//            }
+          }else {
+              throw new IllegalStateException("Unauthorized Access");
+           }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new ApqTypeTaskPlanTempRelListResponseDTO();
@@ -380,18 +378,16 @@ public class ApqTypeController {
     @RequestMapping(value = "apq/getApqTypesForReport", method = RequestMethod.PUT)
     public ApqTypesForReportResponseDTO getApqTypesForReport(@RequestBody BaseRequestDTO request) {
         ApqTypesForReportResponseDTO response = null;
-
+        String[] menuAccessMapValues = {"APQfrmApqTracking1076"};
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - No Access Control Strings.
-//            String[] menuAccessMapValues = { "" };
-//            if (StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = apqTypeService.getApqTypesForReport(request);
                 }
-//            } else {
-//                throw new IllegalStateException("Unauthorized Access");
-//            }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new ApqTypesForReportResponseDTO();

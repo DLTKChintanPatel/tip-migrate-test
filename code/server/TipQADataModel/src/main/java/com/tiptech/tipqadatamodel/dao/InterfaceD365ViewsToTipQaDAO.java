@@ -225,4 +225,60 @@ public class InterfaceD365ViewsToTipQaDAO {
         //stgProject.setHostLastModifiedDate("MODIFIED_DATE");
         return stgProject;
     }
+
+    public StgRepairOrder getRepairOrder(){
+        StgRepairOrder stgRepairOrder = new StgRepairOrder();
+        // todo: OrderId Data Type Long
+        //stgRepairOrder.setRepairOrderId("PURCHASEORDERNUMBER");
+        stgRepairOrder.setRepairNumber("RETURNITEMNUM");
+        stgRepairOrder.setPartNumber("ITEMNUMBER");
+        // todo: Quantity Data Type BigDecimal
+        //stgRepairOrder.setQuantity("ORDEREDPURCHASEQUANTITY");
+        stgRepairOrder.setUnitOfMeasure("PURCHASEUNITSYMBOL");
+        // todo: HostLastImportDate Data type Date 
+        //stgRepairOrder.setHostLastImportDate("Created_Date");
+        stgRepairOrder.setHostOrganization("Data_Area");
+        // todo: HostLastModifiedDAte Data type Date
+        //stgRepairOrder.setHostLastModifiedDate("Modified_Date");
+        return stgRepairOrder;
+    }
+
+    public StgPersonnel getPersonnel(){
+        StgPersonnel stgPersonnel = new StgPersonnel();
+        return stgPersonnel;
+    }
+
+    public StgWorkCenter populateWorkCenterFromJSON(JsonNode workCenterObject, AgentInfoDTO agentInfo) throws Exception {
+        StgWorkCenter stgWorkCenter = new StgWorkCenter();
+
+        stgWorkCenter.generateDefaultValues(agentInfo);
+        stgWorkCenter.setWorkCenter(workCenterObject.get("WRKCTRID").asText());
+        stgWorkCenter.setWcDesc(workCenterObject.get("NAME").asText());
+        stgWorkCenter.setHostOrganization(workCenterObject.get("LEAGALENTITY").asText());
+        stgWorkCenter.setHostLastModifiedDate(new Date(workCenterObject.get("MODIFIED_DATE").asLong()));
+        stgWorkCenter.setHostLastImportDate(new Date(workCenterObject.get("CREATED_DATE").asLong()));
+
+        return stgWorkCenter;
+    }
+
+    public StgOperation populateOperationFromJSON(JsonNode operationObject, JsonNode ttQualityAssociationEntityJson, AgentInfoDTO agentInfo) throws Exception {
+        StgOperation stgOperation = new StgOperation();
+
+        stgOperation.setrStatus("A");
+        stgOperation.setTransType("A");
+        stgOperation.setHostMrpType(agentInfo.getMrpType());
+        stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgOperation.setOperationId(operationObject.get("OPERATIONID").asLong()); //TODO
+        stgOperation.setHostOrganization((operationObject.get("dataAreaId")!=null) ? operationObject.get("dataAreaId").asText() : "");
+        stgOperation.setOperationCode((operationObject.get("OPERATIONID")!=null) ? operationObject.get("OPERATIONID").asText() : "");
+        stgOperation.setOperationDesc(operationObject.get("OPERATIONNAME").asText());
+        stgOperation.setStandardOperationId(operationObject.get("OPERATIONID").asLong()); //TODO
+        stgOperation.setHostLastModifiedDate(new Date(operationObject.get("Modified_Date").asLong())); //TODO
+        stgOperation.setHostLastImportDate(new Date(operationObject.get("Created_Date").asLong())); //TODO
+//        stgOperation.setOpControlInspection();//TODO: set using ttQualityAssociationEntityJson
+//        stgOperation.setOpControlManufacturing();
+//        stgOperation.setOpControlOsp();
+
+        return stgOperation;
+    }
 }

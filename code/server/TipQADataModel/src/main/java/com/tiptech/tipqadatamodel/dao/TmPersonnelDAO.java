@@ -370,8 +370,10 @@ public class TmPersonnelDAO extends BaseDAO {
             "       TM_PERSONNEL_BUM.BUSINESS_UNIT, \n" +
             "       TM_PERSONNEL.EMAIL, \n" +
             "       TM_PERSONNEL.TM_PERSONNEL_PK, \n" +
-            "       TM_PERSONNEL_BUM.TM_PERSONNEL_BUM_PK \n" +
-            "  FROM TM_PERSONNEL LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN ");
+            "       TM_PERSONNEL_BUM.TM_PERSONNEL_BUM_PK, \n" +
+                "   AC_IDS.LOGINID_ALIAS \n" +
+            "  FROM TM_PERSONNEL LEFT JOIN TM_PERSONNEL_BUM ON TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN \n" +
+                "LEFT JOIN AC_IDS on  TM_PERSONNEL.LOGINID = AC_IDS.LOGINID ");
                        
         
         sb.append(" WHERE TM_PERSONNEL_BUM.BUSINESS_UNIT IN (:businessUnitList) ");

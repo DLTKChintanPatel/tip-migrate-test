@@ -17,17 +17,27 @@ import com.tiptech.tipqadatamodel.domain.BidCalculatorRatingFactors;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
-import com.tiptech.tipqadatamodel.dto.BidCalculatorRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BidCalculatorResponseDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.io.File;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import javax.servlet.ServletContext;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "BidCalculatorService")
 @Scope("singleton")
@@ -52,6 +62,12 @@ public class BidCalculatorService {
     
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private ServletContext context;
+
+    @Autowired
+    private ReportService reportService;
     
     public BidCalculatorResponseDTO getSupplierData(BidCalculatorRequestDTO request) throws Exception {
 
@@ -154,5 +170,33 @@ public class BidCalculatorService {
         
         return response;
         
+    }
+
+    public ReportResponseDTO generateBidCalculatorReport(BidCalculatorReportRequestDTO request) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "bidCalculator" + File.separator + "bidCalculator.jasper";
+
+        JasperPrint jasperPrint = fillViewAllocationsLabel(compiledReportFilePath, request);
+        String fileName = "BidCalculator";
+        reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
+        return response;
+    }
+
+    public JasperPrint fillViewAllocationsLabel(String compiledReportFilePath, BidCalculatorReportRequestDTO request) throws Exception {
+
+        Map parameters = new HashMap();
+        for(BidCalculatorDTO bidRecord : request.getBidCalculatorList()) {
+            bidRecord.setPartNumber(request.getPartNumber());
+        }
+        parameters.put("partNumber", request.getPartNumber());
+        parameters.put("commodityCode", request.getCommodityCode());
+        JRBeanCollectionDataSource childrenDataSource = new JRBeanCollectionDataSource(request.getBidCalculatorList());
+        parameters.put("children", childrenDataSource);
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        return jasperPrint;
     }
 }

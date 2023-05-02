@@ -17,6 +17,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "SerialController")
 public class SerialController {
     
@@ -24,13 +30,22 @@ public class SerialController {
     
     @Autowired
     private SerialService serialService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "serial/dispositionFail", method = RequestMethod.PUT)
     public SerialListResponseDTO serialDispositionValidation ( @RequestBody SerialDispositionRequestDTO req ) {
         SerialListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4","IPfrmIpRecord121"};
         try {
-            if (req != null && req.validate()) {
-                response = serialService.serialDispositionValidation( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = serialService.serialDispositionValidation(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -44,8 +59,14 @@ public class SerialController {
     @RequestMapping(value = "serial/updateGSerialAssign", method = RequestMethod.PUT)
     public updateGSerialAssignResponse updateGSerialAssign ( @RequestBody updateGSerialAssignRequestDTO req ) {
         updateGSerialAssignResponse response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            response = serialService.updateGSerialAssign(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = serialService.updateGSerialAssign(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new updateGSerialAssignResponse();
@@ -58,6 +79,7 @@ public class SerialController {
     @RequestMapping(value = "serial/assignCustomerSerial", method = RequestMethod.PUT)
     public GSerialAssignListResponseDTO assignCustomerSerial ( @RequestBody WorkOrderRequestDTO req ) {
         GSerialAssignListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             response = serialService.assignCustomerSerial(req);
         } catch (Exception e) {
