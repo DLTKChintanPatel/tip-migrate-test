@@ -27,7 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "RiReceiverClauseDAO")
 @Transactional
-public class RiReceiverClauseDAO {
+public class RiReceiverClauseDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(RiReceiverClauseDAO.class);
     @Autowired

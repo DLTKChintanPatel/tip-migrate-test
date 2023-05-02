@@ -43,11 +43,12 @@ public class ReceivingCommodityDAO extends BaseDAO {
     }
     
     public List<SrCommodityStatus> getSupplierPartNumberStatus(String supplierStatus, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", supplierStatus));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
-        List<SrCommodityStatus> commodityStatus = queryList(SrCommodityStatus.class, conditions);
+        List<SrCommodityStatus> commodityStatus = queryList(SrCommodityStatus.class, conditions, session);
 
         return commodityStatus;
     }
