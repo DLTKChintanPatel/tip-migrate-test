@@ -35,19 +35,17 @@
                         <div class="equal-margin has-feedback form-group">
                             <div class="col-xs-12 col-sm-12 col-md-12">
                                     <div class="row equal-margin form-group-checkbox">
-                                            <label>
-                                                <input type="checkbox" id="alwInterQtyCheckInUpdate" [(ngModel)]="record.alwInterQtyCheckInUpdate" tipTrueFalseValue trueValue="T" falseValue="F"
-                                                (change)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_CHK_SCR, 'Allow_Current_Interval_Check_In_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:3')">
-                                                {{vari[0].ALW_CUR_INTR_CHK_SCR}}
-                                            </label>
-                                        </div>
-                                        <div class="row equal-margin form-group-checkbox">
-                                                <label>
-                                                    <input type="checkbox" id="alwInterQtyPmUpdate" [(ngModel)]="record.alwInterQtyPmUpdate" tipTrueFalseValue trueValue="T" falseValue="F"
-                                                    (change)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_PM_SCR, 'Allow_Current_Interval_PM_Results_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:4')">
-                                                    {{vari[0].ALW_CUR_INTR_PM_SCR}}
-                                                </label>
-                                            </div>
+                                        <label class="wrap-lablel" attr.title="{{vari[0].ALW_CUR_INTR_CHK_SCR}}">{{vari[0].ALW_CUR_INTR_CHK_SCR}}</label>
+                                        <input type="checkbox" id="alwInterQtyCheckInUpdate" [(ngModel)]="record.alwInterQtyCheckInUpdate" tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (change)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_CHK_SCR, 'Allow_Current_Interval_Check_In_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:3')">
+                                            {{vari[0].ALW_CUR_INTR_CHK_SCR}}
+                                    </div>
+                                    <div class="row equal-margin form-group-checkbox">
+                                        <label class="wrap-lablel" attr.title="{{vari[0].ALW_CUR_INTR_PM_SCR}}">{{vari[0].ALW_CUR_INTR_PM_SCR}}</label>
+                                        <input type="checkbox" id="alwInterQtyPmUpdate" [(ngModel)]="record.alwInterQtyPmUpdate" tipTrueFalseValue trueValue="T" falseValue="F"
+                                            (change)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].ALW_CUR_INTR_PM_SCR, 'Allow_Current_Interval_PM_Results_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:4')">
+                                            {{vari[0].ALW_CUR_INTR_PM_SCR}}
+                                    </div>
                             </div>
         
                         </div>
