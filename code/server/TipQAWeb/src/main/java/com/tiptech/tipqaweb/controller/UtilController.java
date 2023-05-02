@@ -20,6 +20,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author aef
@@ -32,11 +38,15 @@ public class UtilController {
     
     @Autowired
     private UtilService utilService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "getCurrentDBDate", method = RequestMethod.PUT)
     public @ResponseBody
     CurrentDateResponseDTO getCurrentDBTime(){
         CurrentDateResponseDTO response = new CurrentDateResponseDTO();
+        //this end-point is being called from app.component
         try {
             response = utilService.getCurrentUTCDate();
         } catch (Exception e) {
@@ -52,8 +62,14 @@ public class UtilController {
     @RequestMapping(value = "getAllTimeZoneList", method = RequestMethod.PUT)
     public @ResponseBody TimeZoneListDTO getAllTimeZoneList() {
         TimeZoneListDTO response = new TimeZoneListDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACtsAcBumInterface487"};
         try {
-            response = utilService.getAllTimeZoneInfo();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = utilService.getAllTimeZoneInfo();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
             response = new TimeZoneListDTO();

@@ -239,7 +239,8 @@ public class QueryService {
                 req.getqDefault(),
                 req.getConditions(),
                 req.getSavePublic(),
-                userInfo.getBusinessUnit());
+                userInfo.getBusinessUnit(),
+                req.getAdditionalProperties());
         
         if(sq != null) {
             List<QSavedQuerySecGrpRel> existingSecGroups = queryDAO.getActiveQSavedQuerySecGrpRelList(sq.getId());

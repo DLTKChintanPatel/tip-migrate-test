@@ -16,6 +16,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 
 @RestController(value = "ServerLogMaintenanceController")
 public class ServerLogMaintenanceController {
@@ -25,15 +31,24 @@ public class ServerLogMaintenanceController {
     @Autowired
     private ServerLogService serverLogService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     public ServerLogMaintenanceController() {
     }
 
     @RequestMapping(value = "/getServerLogs", method = RequestMethod.PUT)
     ServerLogResponseDTO getServerLogs(@RequestBody ServerLogRequestDTO request) {
         ServerLogResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmServerLogMaintenance326"};
         try {
-            if (request != null) {
-                response = serverLogService.getServerLogForView(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    response = serverLogService.getServerLogForView(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -47,9 +62,15 @@ public class ServerLogMaintenanceController {
     @RequestMapping(value = "/getServerLogsForEmail", method = RequestMethod.PUT)
     AttachmentResponseDTO getServerLogsForEmail(@RequestBody ServerLogRequestDTO request) {
         AttachmentResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmServerLogMaintenance326"};
         try {
-            if (request != null) {
-                response = serverLogService.getServerLogsForEmail(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    response = serverLogService.getServerLogsForEmail(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -62,9 +83,15 @@ public class ServerLogMaintenanceController {
     @RequestMapping(value = "/sendServerLogEmail", method = RequestMethod.PUT)
     BaseDTO sendServerLogEmail(@RequestBody EmailWithAttachmentSendDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmServerLogMaintenance326"};
         try {
-            if (request != null) {
-                response = serverLogService.sendServerLogEmail(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    response = serverLogService.sendServerLogEmail(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -77,9 +104,15 @@ public class ServerLogMaintenanceController {
     @RequestMapping(value = "/deleteServerLogEmailAttachments", method = RequestMethod.PUT)
     BaseDTO deleteServerLogEmailAttachments(@RequestBody AttachmentRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmServerLogMaintenance326"};
         try {
-            if (request != null) {
-                serverLogService.deleteServerLogEmailAttachments(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    serverLogService.deleteServerLogEmailAttachments(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);

@@ -75,7 +75,8 @@ public class TmPersonnelDAO extends BaseDAO {
         sql.append("TM_PERSONNEL_BUM.BUSINESS_UNIT, \n");
         sql.append("TM_PERSONNEL_BUM.SUPERVISOR, \n");
         sql.append("TM_PERSONNEL_BUM.DEPT_NUM, \n");
-        sql.append("TM_PERSONNEL.INSP_STAMP_ID");
+        sql.append("TM_PERSONNEL.INSP_STAMP_ID, \n");
+        sql.append("TM_PERSONNEL.R_STATUS ");
         // handle selection additions here
         for ( SelectDTO s : selects ) {
             sql.append(", \n");

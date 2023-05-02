@@ -2203,7 +2203,7 @@ public class NonconformanceReportService {
                 break;
             case "processCode":
                 map.put("joinNc", "nc.PROCESS_CODE");
-                map.put("groupTable", "G_PROCESS_CODE");
+                map.put("groupTable", "G_PROCESS_CODES");
                 map.put("joinGroup", "PROCESS_CODE");
                 map.put("groupDesc", "PROCESS_DESC");
                 map.put("columnHeader2", "Process Code");

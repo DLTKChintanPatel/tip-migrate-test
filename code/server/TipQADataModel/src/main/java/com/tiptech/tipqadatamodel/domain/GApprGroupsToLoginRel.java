@@ -28,7 +28,8 @@ public class GApprGroupsToLoginRel  extends DomainBase {
      private Date dateModified;
      private String whoModified;
      private String appliesToApprovals;
-     
+     private String appliesToDashboard;
+
      //nonDb fields
      private String firstName;
      private String lastName;
@@ -147,9 +148,20 @@ public class GApprGroupsToLoginRel  extends DomainBase {
         this.appliesToApprovals = appliesToApprovals;
     }
 
+    public String getAppliesToDashboard() {
+        return appliesToDashboard;
+    }
+
+    public void setAppliesToDashboard(String appliesToDashboard) {
+        this.appliesToDashboard = appliesToDashboard;
+    }
+
     @Override
     public String toString() {
-        return "GApprGroupsToLoginRel{" + "GApprGroupsToLoginRelPk=" + GApprGroupsToLoginRelPk + ", approvalGroup=" + approvalGroup + ", businessUnit=" + businessUnit + ", loginid=" + loginid + ", appliesToModule=" + appliesToModule + ", useAsPrimary=" + useAsPrimary + ", useAsEscalation=" + useAsEscalation + ", dateModified=" + dateModified + ", whoModified=" + whoModified + ", appliesToApprovals=" + appliesToApprovals + '}';
+        return "GApprGroupsToLoginRel{" + "GApprGroupsToLoginRelPk=" + GApprGroupsToLoginRelPk + ", approvalGroup=" + approvalGroup +
+                ", businessUnit=" + businessUnit + ", loginid=" + loginid + ", appliesToModule=" + appliesToModule +
+                ", useAsPrimary=" + useAsPrimary + ", useAsEscalation=" + useAsEscalation + ", dateModified=" + dateModified +
+                ", whoModified=" + whoModified + ", appliesToApprovals=" + appliesToApprovals + ", appliesToDashboard=" + appliesToDashboard + '}';
     }
 
 

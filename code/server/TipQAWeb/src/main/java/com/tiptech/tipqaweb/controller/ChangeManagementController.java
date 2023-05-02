@@ -67,6 +67,11 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.ServletContext;
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 @RestController(value = "ChangeManagementController")
 public class ChangeManagementController {
@@ -85,13 +90,22 @@ public class ChangeManagementController {
     @Autowired
     private ChangeManagementReportService changeManagementReportService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @LoggableList
     @RequestMapping(value = "/cm/queryCmList", method = RequestMethod.PUT)
     public CmListResponseDTO queryCmList(@RequestBody QueryRequestDTO req) {
         CmListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmType1135", "CMfrmCmProcess1130"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.queryCmList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.queryCmList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -106,9 +120,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/getCmActionHistoryList", method = RequestMethod.PUT)
     public CmActionHistoryListResponseDTO getCmActionHistoryList(@RequestBody CmActionHistoryListRequestDTO request) {
         CmActionHistoryListResponseDTO response = new CmActionHistoryListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (request != null && request.validate()) {
-                response = changeManagementService.getCmActionHistoryList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = changeManagementService.getCmActionHistoryList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -121,9 +141,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/createOrUpdate", method = RequestMethod.PUT)
     public CmCreateOrUpdateResponseDTO createOrUpdate(@RequestBody CmCreateOrUpdateRequestDTO req) {
         CmCreateOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130", "CAfrmCaProcess1"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.createOrUpdate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.createOrUpdate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CmCreateOrUpdateResponseDTO();
@@ -136,9 +162,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/getCmData", method = RequestMethod.PUT)
     public ChangeManagementResponseDTO getCmData(@RequestBody ChangeManagementRequestDTO request) {
         ChangeManagementResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (request != null && request.validate()) {
-                response = changeManagementService.getChangeManagementData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = changeManagementService.getChangeManagementData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ChangeManagementResponseDTO();
@@ -151,9 +183,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/getCmAuxiliaryData", method = RequestMethod.PUT)
     public CmAuxiliaryDataResponseDTO getCmAuxiliaryData(@RequestBody BaseRequestDTO request) {
         CmAuxiliaryDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (request != null && request.validate()) {
-                response = changeManagementService.getCmAuxiliaryData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = changeManagementService.getCmAuxiliaryData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CmAuxiliaryDataResponseDTO();
@@ -166,9 +204,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/delete", method = RequestMethod.PUT)
     public BaseDTO deleteApq(@RequestBody CmDeleteRequestDTO req) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (req != null && req.validate()) {
-                changeManagementService.deleteCm(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    changeManagementService.deleteCm(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -182,9 +226,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/getCmTaskPlanList", method = RequestMethod.PUT)
     public CmTaskPlanListResponseDTO getCmTaskPlanList(@RequestBody CmTaskPlanListRequestDTO req) {
         CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.getCmTaskPlanList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.getCmTaskPlanList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -197,9 +247,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/processToNextStatus", method = RequestMethod.PUT)
     public CmCreateOrUpdateResponseDTO processToNextStatus(@RequestBody CmProcessStatusRequestDTO req) {
         CmCreateOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.processToNextStatus(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.processToNextStatus(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CmCreateOrUpdateResponseDTO();
@@ -213,9 +269,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/saveCmTaskPlans", method = RequestMethod.PUT)
     public CmTaskPlanListResponseDTO saveCmTaskPlans(@RequestBody CmTaskPlanSaveRequestDTO req) {
         CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.saveCmTaskPlans(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.saveCmTaskPlans(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -228,9 +290,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/getCmApprovalsList", method = RequestMethod.PUT)
     public CmApprovalsListResponseDTO getCmApprovalsList(@RequestBody CmApprovalsListRequestDTO request) {
         CmApprovalsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (request != null && request.validate()) {
-                response = changeManagementService.getCmApprovalsList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = changeManagementService.getCmApprovalsList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -244,9 +312,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/createOrUpdateCmApproval", method = RequestMethod.PUT)
     public CmApprovalsCreateOrUpdateResponseDTO createOrUpdateCmApproval(@RequestBody CmApprovalsCreateOrUpdateRequestDTO request) {
         CmApprovalsCreateOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (request != null && request.validate()) {
-                response = changeManagementService.createOrUpdateCmApproval(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = changeManagementService.createOrUpdateCmApproval(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -260,9 +334,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/saveCmApprovalList", method = RequestMethod.PUT)
     public CmApprovalsListResponseDTO saveCmApprovalList(@RequestBody CmApprovalsListSaveRequestDTO request) {
         CmApprovalsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (request != null && request.validate()) {
-                response = changeManagementService.saveCmApprovalList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = changeManagementService.saveCmApprovalList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -276,9 +356,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/updateCmApprovalCommentsAndAttach", method = RequestMethod.PUT)
     public CmApprovalCommentsAttachResponseDTO updateCmApprovalCommentsAndAttach(@RequestBody CmApprovalCommentsAttachRequestDTO request) {
         CmApprovalCommentsAttachResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (request != null && request.validate()) {
-                response = changeManagementService.updateCmApprovalCommentsAndAttach(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = changeManagementService.updateCmApprovalCommentsAndAttach(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -292,9 +378,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/getCmEngChngReqRelList", method = RequestMethod.PUT)
     public CmEngChngReqRelListResponseDTO getCmEngChngReqRelList(@RequestBody CmEngChngReqRelListRequestDTO req) {
         CmEngChngReqRelListResponseDTO response = new CmEngChngReqRelListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.getCmEngChngReqRelList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.getCmEngChngReqRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -307,9 +399,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/saveDeleteCmEngChngReqRel", method = RequestMethod.PUT)
     public CmEngChngReqRelSaveDeleteResponseDTO saveDeleteCmEngChngReqRel(@RequestBody CmEngChngReqRelSaveDeleteRequestDTO req) {
         CmEngChngReqRelSaveDeleteResponseDTO response = new CmEngChngReqRelSaveDeleteResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.saveDeleteEngChngReqRelRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.saveDeleteEngChngReqRelRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -322,9 +420,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/reassignCmRecord", method = RequestMethod.PUT)
     public CmCreateOrUpdateResponseDTO reassignCmRecord(@RequestBody ReassignCmRequestDTO req) {
         CmCreateOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.reassignCmRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.reassignCmRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CmCreateOrUpdateResponseDTO();
@@ -338,9 +442,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/getCmProcessReportList", method = RequestMethod.PUT)
     public CmProcessReportListResponseDTO getCmProcessReportList(@RequestBody BaseRequestDTO req) {
         CmProcessReportListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130", "CMfrmCmProcessReportType1135"};
         try {
-            if (req != null && req.validate()) {
-                response = cmProductQualityReportService.getCmProcessReportList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = cmProductQualityReportService.getCmProcessReportList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -354,9 +464,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/updateSaveCmProcessReportRecord", method = RequestMethod.PUT)
     public CmProcessReportUpdateSaveResponseDTO updateSaveCmProcessReportRecord(@RequestBody CmProcessReportUpdateSaveRequestDTO req) {
         CmProcessReportUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcessReportType1135"};
         try {
-            if (req != null && req.validate()) {
-                response = cmProductQualityReportService.updateSaveCmProcessReportRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = cmProductQualityReportService.updateSaveCmProcessReportRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -370,9 +486,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/deleteCmProcessReportRecord", method = RequestMethod.PUT)
     public BaseDTO deleteCmProcessReportRecord(@RequestBody CmProcessReportDeleteRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcessReportType1135"};
         try {
-            if (req != null && req.validate()) {
-                response = cmProductQualityReportService.deleteCmProcessReportRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = cmProductQualityReportService.deleteCmProcessReportRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -386,9 +508,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/getCmListForEscCm", method = RequestMethod.PUT)
     public CmListForEscResponseDTO getCmListForEscCm(@RequestBody CmListEscalationRequestDTO req) {
         CmListForEscResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmEscalation1134"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.getCmListForEscCm(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.getCmListForEscCm(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CmListForEscResponseDTO();
@@ -402,9 +530,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/getCmTypeListForEscCm", method = RequestMethod.PUT)
     public CmTypeListResponseDTO getCmTypeListForEscCm(@RequestBody BaseRequestDTO req) {
         CmTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmEscalation1134"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.getCmTypeListForEscCm(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.getCmTypeListForEscCm(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CmTypeListResponseDTO();
@@ -418,9 +552,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/saveCmEscalationData", method = RequestMethod.PUT)
     public CmListForEscResponseDTO saveCmEscalationData(@RequestBody SaveCmEscalationDataRequestDTO req) {
         CmListForEscResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmEscalation1134"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.saveCmEscalationData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.saveCmEscalationData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CmListForEscResponseDTO();
@@ -434,9 +574,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/getCmVoidList", method = RequestMethod.PUT)
     public CmVoidListResponseDTO getCmVoidData(@RequestBody CmVoidListRequestDTO req) {
         CmVoidListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmVoidCm1134"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.getCmVoidList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.getCmVoidList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -450,8 +596,14 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/voidCmDocument", method = RequestMethod.PUT)
     public ResultDTO voidCmDocument(@RequestBody CmVoidRequestDTO req) {
         ResultDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmVoidCm1134"};
         try {
-            response = changeManagementService.voidCmDocument(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = changeManagementService.voidCmDocument(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception ex) {
             response = new ResultDTO();
             response.setSuccess(false);
@@ -465,9 +617,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "/cm/reverseCmRecord", method = RequestMethod.PUT)
     public CmCreateOrUpdateResponseDTO reverseCmRecord(@RequestBody CmReverseRequestDTO req) {
         CmCreateOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.reverseCmRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.reverseCmRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception ex) {
             response = new CmCreateOrUpdateResponseDTO();
@@ -480,20 +638,26 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/cmProcessReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadCmProcessReport(@RequestBody CmReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (req != null) {
-                ReportResponseDTO attachment = changeManagementReportService.generateCmReportFromUI(req);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    ReportResponseDTO attachment = changeManagementReportService.generateCmReportFromUI(req);
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -508,9 +672,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/getCmTypeToRptTypeRelList", method = RequestMethod.PUT)
     public CmTypeToRptTypeRelListResponseDTO getCmTypeToRptTypeRelList(@RequestBody BaseRequestDTO req) {
         CmTypeToRptTypeRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (req != null && req.validate()) {
-                response = changeManagementService.getCmTypeToRptTypeRelList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = changeManagementService.getCmTypeToRptTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new CmTypeToRptTypeRelListResponseDTO();
@@ -524,9 +694,15 @@ public class ChangeManagementController {
     @RequestMapping(value = "cm/getChangeInfoForReport", method = RequestMethod.PUT)
     public CmChangeInfoForReportResponseDTO getCmChangeInfoForReport(@RequestBody BaseRequestDTO request) {
         CmChangeInfoForReportResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmTracking1131"};
         try {
-            if (request != null && request.validate()) {
-                response = changeManagementService.getCmChangeInfoForReport(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = changeManagementService.getCmChangeInfoForReport(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -542,17 +718,23 @@ public class ChangeManagementController {
         ResponseEntity<byte[]> response = null;
         HttpHeaders headers = new HttpHeaders();
         byte[] contents = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmTracking1131"};
         try {
-            ReportResponseDTO reportResponse = changeManagementService.getCmTrackingReport(req);
-            contents = reportResponse.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO reportResponse = changeManagementService.getCmTrackingReport(req);
+                contents = reportResponse.getAttachment();
 
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = reportResponse.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = reportResponse.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception ex) {
             logger.error(ex.getMessage(), ex);
 

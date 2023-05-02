@@ -26,6 +26,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "WorkDayController")
 public class WorkDayController {
 
@@ -39,18 +45,27 @@ public class WorkDayController {
 
     @Autowired
     private WorkDaysService workDaysService;
+
+    @Autowired
+    private HttpSession httpSession;
    
     @RequestMapping(value = "/getNextDateInRange", method = RequestMethod.PUT)
     public DateResponseDTO getNextDateInRange(@RequestBody DateRequestDTO request) {
         DateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAtsDiscrepancy336", "CAfrmCaProcess1", "SPCfrmSpcPastResults302"};
         try {
-            if (request != null && request.validate()) {
-                response = new DateResponseDTO();
-                Date nextDate = nextDateInRange.getNextDateInRange(request.getIndexDate(), request.getOffset(), request.getBusinessUnit());
-                if (request.getIndexDate().compareTo(nextDate) == 0) {
-                    nextDate = dateUtils.addDay(request.getIndexDate(), request.getOffset());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = new DateResponseDTO();
+                    Date nextDate = nextDateInRange.getNextDateInRange(request.getIndexDate(), request.getOffset(), request.getBusinessUnit());
+                    if (request.getIndexDate().compareTo(nextDate) == 0) {
+                        nextDate = dateUtils.addDay(request.getIndexDate(), request.getOffset());
+                    }
+                    response.setNextDateInRange(nextDate);
                 }
-                response.setNextDateInRange(nextDate);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -64,9 +79,15 @@ public class WorkDayController {
     @RequestMapping(value = "workday/getWorkDays", method = RequestMethod.PUT)
     public WorkDaysResponseDTO getWorkDays(@RequestBody DateRangeRequestDTO req) {
         WorkDaysResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGWorkDays332"};
         try {
-            if (req != null && req.validate()) {
-                response = workDaysService.getWorkDays(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = workDaysService.getWorkDays(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -80,9 +101,15 @@ public class WorkDayController {
     @RequestMapping(value = "workday/deleteWorkDay", method = RequestMethod.PUT)
     public SuccessDTO deleteWorkDay(@RequestBody WorkDayRequestDTO req) {
         SuccessDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGWorkDays332"};
         try {
-            if (req != null && req.validate()) {
-                response = workDaysService.deleteWorkDay(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = workDaysService.deleteWorkDay(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -96,9 +123,15 @@ public class WorkDayController {
     @RequestMapping(value = "workday/saveWorkDay", method = RequestMethod.PUT)
     public SuccessDTO saveWorkDay(@RequestBody WorkDayRequestDTO req) {
         SuccessDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGWorkDays332"};
         try {
-            if (req != null && req.validate()) {
-                response = workDaysService.saveWorkDay(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = workDaysService.saveWorkDay(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -112,9 +145,15 @@ public class WorkDayController {
     @RequestMapping(value = "workday/newWorkDays", method = RequestMethod.PUT)
     public WorkDaysResponseDTO newWorkDays(@RequestBody WorkDaysNewRequestDTO req) {
         WorkDaysResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGWorkDays332"};
         try {
-            if (req != null && req.validate()) {
-                response = workDaysService.newWorkDays(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = workDaysService.newWorkDays(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

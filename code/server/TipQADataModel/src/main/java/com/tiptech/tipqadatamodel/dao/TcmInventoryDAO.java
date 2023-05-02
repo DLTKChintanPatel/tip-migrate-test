@@ -1156,7 +1156,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("        TCM_TRANSACTION.DATE_REVISED, ");
         sql.append("        IM_MATERIAL_ALLOCATION.REM_ROOM_MIN_AT_CURE, ");
         sql.append("        IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER, ");
-        sql.append("        TCM_INVENTORY.PARENT_INVENTORY_ITEM_NUMBER ");
+        sql.append("        TCM_INVENTORY.PARENT_INVENTORY_ITEM_NUMBER, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.ATTACHMENT_GRP, ");
+        sql.append("        IM_MATERIAL_ALLOCATION.COMMENTS_MTSN ");
 
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
