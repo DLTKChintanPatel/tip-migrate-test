@@ -1,15 +1,16 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.StgItemMaster;
-import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.Objects;
 
 import static java.util.Objects.isNull;
 
@@ -90,7 +91,126 @@ public class InterfaceD365ViewsToTipQaDAO {
         stgItemMaster.setExternallyManaged("F");
         stgItemMaster.generateDefaultValues(agentInfo);
     }
-    
+
+    public StgWorkOrder populateWorkOrderFromJSON(JsonNode workOrderObject, AgentInfoDTO agentInfo) throws Exception {
+        StgWorkOrder stgWorkOrder = new StgWorkOrder();
+
+        stgWorkOrder.generateDefaultValues(agentInfo);
+
+        stgWorkOrder.setWorkOrder(workOrderObject.get("PRODUCTIONORDERNUMBER").asText());
+        stgWorkOrder.setPartNumber(workOrderObject.get("ITEMNUMBER").asText());
+        stgWorkOrder.setOrderQty(BigDecimal.valueOf(workOrderObject.get("SCHEDULEDQUANTITY").asDouble()));
+        stgWorkOrder.setProject(workOrderObject.get("PROJID").asText());
+        stgWorkOrder.setJobDate(new Date(workOrderObject.get("SCHEDULEDSTARTDATE").asLong()));
+        stgWorkOrder.setPartStdCost(BigDecimal.valueOf(workOrderObject.get("COSTPRICEPCS").asDouble()));
+        stgWorkOrder.setBomConfigId(workOrderObject.get("SOURCEBOMID").asText());
+        stgWorkOrder.setProductGroup(workOrderObject.get("PRODUCTTYPE").asText());
+        stgWorkOrder.setActualCost(BigDecimal.valueOf(workOrderObject.get("COSTPRICEPCS").asDouble())); // TODO: Field name same as Part Std Cost
+        stgWorkOrder.setWorkOrderStatus(workOrderObject.get("PRODUCTIONORDERSTATUS").asText());
+        stgWorkOrder.setWarehouse(workOrderObject.get("PRODUCTIONWAREHOUSEID").asText());
+        stgWorkOrder.setHostLastModifiedDate(new Date(workOrderObject.get("TTModifiedDateTime_ProdTable").asLong()));
+        stgWorkOrder.setHostLastImportDate(new Date(workOrderObject.get("TTCreatedDateTime_ProdTable").asLong()));
+        stgWorkOrder.setHostOrganization(workOrderObject.get("dataAreaId").asText());
+        stgWorkOrder.setProjectId(workOrderObject.get("PROJID").asLong()); // TODO : Project and ProjectID field name same but expected type different
+        stgWorkOrder.setTaskId(workOrderObject.get("ACTIVITYNUMBER").asLong());
+        stgWorkOrder.setWorkOrderNoteMtsn(workOrderObject.get("NOTES").asLong());
+        return stgWorkOrder;
+    }
+
+    public StgSerialAssign populateSerialAssignFromJSON(JsonNode serialAssignObject, AgentInfoDTO agentInfo) throws Exception {
+        StgSerialAssign stgSerialAssign = new StgSerialAssign();
+
+        populateSnTranStampDefaultValues(stgSerialAssign, agentInfo);
+
+        stgSerialAssign.setSerialnum(serialAssignObject.get("INVENTSERIALID").asText());
+        stgSerialAssign.setPartNumber(serialAssignObject.get("ITEMID").asText());
+        stgSerialAssign.setWorkOrder(serialAssignObject.get("REFERENCECATEGORY").asText()); // TODO: REFERENCEID is also provided as field name
+        stgSerialAssign.setLotCode(serialAssignObject.get("INVENTBATCHID").asText());
+        stgSerialAssign.setHostOrganization(serialAssignObject.get("dataAreaId").asText());
+        stgSerialAssign.setHostLastImportDate(new Date(serialAssignObject.get("Created_DateTime").asLong()));
+        return stgSerialAssign;
+    }
+
+    private void populateSnTranStampDefaultValues(StgSerialAssign stgSerialAssign, AgentInfoDTO agentInfo) {
+        stgSerialAssign.setHostMrpType(agentInfo.getMrpType());
+        stgSerialAssign.setOperator(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+        stgSerialAssign.setFromHost("T");
+        stgSerialAssign.setBusinessUnit(agentInfo.getBusinessUnit());
+        stgSerialAssign.setrStatus("A");
+    }
+
+    public StgWoPickList populatePickListRecordFromJSON(JsonNode pickListObject, AgentInfoDTO agentInfo) {
+        StgWoPickList stgWoPickList = new StgWoPickList();
+
+        stgWoPickList.generateDefaultValues(agentInfo);
+
+        stgWoPickList.setWoPickListId(pickListObject.get("JOURNALID").asLong());
+        stgWoPickList.setWorkOrder(pickListObject.get("PRODID").asText());
+        stgWoPickList.setComponent(pickListObject.get("ITEMID").asText());
+        stgWoPickList.setComponentDesc(pickListObject.get("ITEMNAME").asText());
+        stgWoPickList.setWarehouse(pickListObject.get("INVENTLOCATIONID").asText());
+        stgWoPickList.setQtyRequired(BigDecimal.valueOf(pickListObject.get("BOMPROPOSAL").asDouble()));
+        stgWoPickList.setQtyIssued(BigDecimal.valueOf(pickListObject.get("BOMCONSUMP").asDouble()));
+        stgWoPickList.setBatchLotCode(pickListObject.get("INVENTBATCHID").asText()); //TODO: extra two field given : REFERENCECATEGORY, REFERENCEID
+        stgWoPickList.setDateCode(pickListObject.get("TRANSDATE").asText());
+        stgWoPickList.setSerialNumber(pickListObject.get("INVENTSERIALID").asText()); //TODO: extra two field given : REFERENCECATEGORY, REFERENCEID
+        stgWoPickList.setLlComponentBomConfigId(pickListObject.get("BOMID").asText());
+        stgWoPickList.setHostLastImportDate(new Date(pickListObject.get("Created_DateTime").asLong()));
+        stgWoPickList.setHostLastModifiedDate(new Date(pickListObject.get("Modified_DateTime").asLong()));
+        stgWoPickList.setHostOrganization(pickListObject.get("dataAreaId").asText());
+        return stgWoPickList;
+    }
+
+    public StgWorkOrderRouteHeader populateWoRouteHeaderFromJSON(JsonNode woRoutingHeaderObject, AgentInfoDTO agentInfo) {
+        StgWorkOrderRouteHeader stgWorkOrderRouteHeader = new StgWorkOrderRouteHeader();
+
+        // TODO: need to revised beacuse routing header mapping key didn't present in the document
+        stgWorkOrderRouteHeader.setHostLastModifiedDate(new Date(woRoutingHeaderObject.get("Created_DateTime").asLong()));
+        stgWorkOrderRouteHeader.setHostOrganization(woRoutingHeaderObject.get("BOMID").asText());
+        stgWorkOrderRouteHeader.setWorkOrder(woRoutingHeaderObject.get("BOMID").asText());
+        stgWorkOrderRouteHeader.setMrpRouteRev(woRoutingHeaderObject.get("BOMID").asText());
+        stgWorkOrderRouteHeader.setTemplateRouteNumberUsed(woRoutingHeaderObject.get("JOURNALID").asLong());
+        stgWorkOrderRouteHeader.setWorkOrderStatus("REL");
+
+        return stgWorkOrderRouteHeader;
+    }
+
+    public StgBomUpper populateBomUpperFromJSON(JsonNode bomUpperObject, AgentInfoDTO agentInfo) {
+        StgBomUpper stgBomUpper = new StgBomUpper();
+
+        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
+        stgBomUpper.setHostOrganization(bomUpperObject.get("MANUFACTUREDITEMNUMBER").asText());
+        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
+        stgBomUpper.setBomUpperId(bomUpperObject.get("BOMID").asLong());
+        stgBomUpper.setHostLastModifiedDate(new Date(bomUpperObject.get("TTCreatedDateTime_BOMVersion").asLong()));
+        stgBomUpper.setHostLastModifiedDate(new Date(bomUpperObject.get("TTModifiedDateTime_BOMVersion").asLong()));
+        stgBomUpper.setHostOrganization(bomUpperObject.get("dataAreaId").asText());
+
+        return stgBomUpper;
+    }
+
+    public StgBomLower populateBomLowerFromJSON(JsonNode bomLowerObject, AgentInfoDTO agentInfo) {
+        StgBomLower stgBomLower = new StgBomLower();
+
+        stgBomLower.generateDefaultValues(agentInfo);
+
+        stgBomLower.setBomUpperId(bomLowerObject.get("BOMID").asLong());
+        stgBomLower.setLlOrder(BigDecimal.valueOf(bomLowerObject.get("LINECREATIONSEQUENCENUMBER").asDouble()));
+        stgBomLower.setLlPartNumber(bomLowerObject.get("ITEMNUMBER").asText());
+        stgBomLower.setLlQuantity(BigDecimal.valueOf(bomLowerObject.get("QUANTITY").asDouble()));
+        stgBomLower.setTraceBySerialNumber(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
+        stgBomLower.setTraceByLotCode(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText());
+        stgBomLower.setTraceByDateCode(bomLowerObject.get("TRACKINGDIMENSIONGROUPNAME").asText()); // TODO: not sure
+        stgBomLower.setLlComponentType(bomLowerObject.get("LINETYPE").asText());
+        stgBomLower.setLlEffectStartDate(new Date(bomLowerObject.get("VALIDFROMDATE").asLong()));
+        stgBomLower.setLlEffectEndDate(new Date(bomLowerObject.get("VALIDTODATE").asLong()));
+        stgBomLower.setTraceByWorkOrder(bomLowerObject.get("SOURCEBOMID").asText());
+        stgBomLower.setItemType(bomLowerObject.get("PRODUCTTYPE").asText());
+        stgBomLower.setStepOrder(bomLowerObject.get("ROUTEOPERATIONNUMBER").asLong());
+
+        return stgBomLower;
+    }
+
     public StgProject getProject(){
         StgProject stgProject = new StgProject();
         stgProject.setProject("PROJID");
