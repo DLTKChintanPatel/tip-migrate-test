@@ -7,15 +7,11 @@ import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaUpdate;
 import javax.persistence.criteria.Predicate;
@@ -257,46 +253,50 @@ public class RecordLockingDAO extends BaseDAO{
     }
 
     public List<GLockFile> getRecordLocks(Session session, Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, List<String> businessUnitList) {
-        Criteria cr = session.createCriteria(GLockFile.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
 
         if(lockSn != null) {
-            cr.add(Restrictions.eq("lockSn", lockSn));
+            conditions.add(new QueryCondition(ConditionType.EQ, "lockSn", lockSn));
         }
 
         if(!StringHelper.isNullorEmpty(lockBy)) {
             if(lockBy.contains("%") || lockBy.contains("_")) {
-                cr.add(Restrictions.like("lockBy", lockBy));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "lockBy", lockBy));
             } else {
-                cr.add(Restrictions.eq("lockBy", lockBy));
+                conditions.add(new QueryCondition(ConditionType.EQ, "lockBy", lockBy));
             }
         }
 
         if(lockDateFrom != null) {
-            cr.add(Restrictions.ge("lockDate", lockDateFrom));
+            conditions.add(new QueryCondition(ConditionType.GE, "lockDate", lockDateFrom));
         }
 
         if(lockDateTo != null) {
-            cr.add(Restrictions.le("lockDate", lockDateTo));
+            conditions.add(new QueryCondition(ConditionType.LE, "lockDate", lockDateTo));
         }
 
         if(!StringHelper.isNullorEmpty(moduleCode)) {
             if(moduleCode.contains("%") || moduleCode.contains("_")) {
-                cr.add(Restrictions.like("moduleCode", moduleCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "moduleCode", moduleCode));
             } else {
-                cr.add(Restrictions.eq("moduleCode", moduleCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "moduleCode", moduleCode));
             }
         }
 
         if(!StringHelper.isNullorEmpty(recordLocked)) {
-            cr.add(Restrictions.eq("recordLocked", recordLocked));
+            conditions.add(new QueryCondition(ConditionType.EQ, "recordLocked", recordLocked));
         }
 
         if(!StringHelper.isNullorEmpty(lockedForOffline)) {
-            cr.add(Restrictions.eq("lockedForOffline", lockedForOffline));
+            conditions.add(new QueryCondition(ConditionType.EQ, "lockedForOffline", lockedForOffline));
         }
-        cr.addOrder(Order.asc("lockSn"));
-        List<GLockFile> gLockFiles = cr.list();
+
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "lockSn"));
+        List<GLockFile> gLockFiles = queryList(GLockFile.class, conditions, orders, session);
+
         return gLockFiles;
     }
 
@@ -306,51 +306,54 @@ public class RecordLockingDAO extends BaseDAO{
     }
 
     public List<GLockFile> getRecordLocksWithValue(Session session, Long lockSn, String lockBy, Date lockDateFrom, Date lockDateTo, String moduleCode, String recordLocked, String lockedForOffline, String lockValue, List<String> businessUnitList) {
-        Criteria cr = session.createCriteria(GLockFile.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
 
         if(lockSn != null) {
-            cr.add(Restrictions.eq("lockSn", lockSn));
+            conditions.add(new QueryCondition(ConditionType.EQ, "lockSn", lockSn));
         }
 
         if(!StringHelper.isNullorEmpty(lockBy)) {
             if(lockBy.contains("%") || lockBy.contains("_")) {
-                cr.add(Restrictions.like("lockBy", lockBy));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "lockBy", lockBy));
             } else {
-                cr.add(Restrictions.eq("lockBy", lockBy));
+                conditions.add(new QueryCondition(ConditionType.EQ, "lockBy", lockBy));
             }
         }
 
         if(lockDateFrom != null) {
-            cr.add(Restrictions.ge("lockDate", lockDateFrom));
+            conditions.add(new QueryCondition(ConditionType.GE, "lockDate", lockDateFrom));
         }
 
         if(lockDateTo != null) {
-            cr.add(Restrictions.le("lockDate", lockDateTo));
+            conditions.add(new QueryCondition(ConditionType.LE, "lockDate", lockDateTo));
         }
 
         if(!StringHelper.isNullorEmpty(moduleCode)) {
             if(moduleCode.contains("%") || moduleCode.contains("_")) {
-                cr.add(Restrictions.like("moduleCode", moduleCode));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "moduleCode", moduleCode));
             } else {
-                cr.add(Restrictions.eq("moduleCode", moduleCode));
+                conditions.add(new QueryCondition(ConditionType.EQ, "moduleCode", moduleCode));
             }
         }
 
         if(!StringHelper.isNullorEmpty(recordLocked)) {
-            cr.add(Restrictions.eq("recordLocked", recordLocked));
+            conditions.add(new QueryCondition(ConditionType.EQ, "recordLocked", recordLocked));
         }
 
         if(!StringHelper.isNullorEmpty(lockedForOffline)) {
-            cr.add(Restrictions.eq("lockedForOffline", lockedForOffline));
+            conditions.add(new QueryCondition(ConditionType.EQ, "lockedForOffline", lockedForOffline));
         }
 
         if(!StringHelper.isNullorEmpty(lockValue)) {
-            cr.add(Restrictions.eq("lockValue", lockValue));
+            conditions.add(new QueryCondition(ConditionType.EQ, "lockValue", lockValue));
         }
 
-        cr.addOrder(Order.asc("lockSn"));
-        List<GLockFile> gLockFiles = cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "lockSn"));
+        List<GLockFile> gLockFiles = queryList(GLockFile.class, conditions, orders, session);
+
         return gLockFiles;
     }
 
