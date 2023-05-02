@@ -13,7 +13,6 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -1094,7 +1093,7 @@ public class RiCriteriaDAO extends BaseDAO{
         }
         sql.append("    AND RI_RESULT.CRIT_CODE  = :critCode ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnit", businessUnits);
         query.setParameter("critCode", critCode);
         query.setParameter("risn", risn);
