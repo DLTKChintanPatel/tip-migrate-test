@@ -16,7 +16,7 @@ import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -38,6 +38,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.ArrayList;
 
 import static java.util.Objects.isNull;
 
@@ -832,7 +833,6 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
                     ObjectMapper objectMapper = new ObjectMapper();
                     JsonNode bomLowerJson = objectMapper.createObjectNode(); // TODO: populate through API
                     StgBomLower stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLowerJson, agentInfo);
-                    stgBomLower.generateDefaultValues(agentInfo);
                     stgBomLower.setBomUpperId(bomUpperId);
                     //populateBomLowerIdFromView(workOrder, stgBomLower, lowerQueryResult);
                     //response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
@@ -853,6 +853,107 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             if (totalProcessedBomLower > 0) {
                 utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_BOM_LOWER.getValue(), totalProcessedBomLower);
             }
+        }
+        return response;
+    }
+
+    @Override
+    public Boolean processAgentRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws  Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
+
+            SessionFactory sessionFactoryD365 = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+
+            if (agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing filter 'Company ID' is empty");
+                return false;
+            }
+
+            Date lastRan = null;
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING", interfaceTimeZoneId);
+            lastRan = hostDateObj.getDateModified();
+
+            Date hostRecordDate = null;
+            Date currentDate = null;
+
+            if (!isNull(sessionFactoryD365)) {
+                Session session = sessionFactoryD365.openSession();
+                try {
+                    String viewStr = "TIPQA_ROUTINGS_V";
+                    String routeViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryD365));
+//                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryD365, viewStr, agentInfo);
+//                    if (!mainViewPresent) {
+//                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+//                                "Routing agent Error: " + routeViewName + " not found");
+//                        return false;
+//                    }
+//
+//                    // To check view version
+//                    VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
+//                    String warPath = context.getRealPath("");
+//                    versionInfoResponse = versionInfoService.getVersionInfo(warPath);
+//                    if (versionInfoResponse.getCostpointViewVersion() != null) {
+//                        String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
+//                        Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryD365, agentOptions, routeViewName,
+//                                lastRan, agentInfo, manifestViewVersion);
+//                        if (!viewVersionMatch) {
+//                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing agent Error: " + routeViewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
+//                            return false;
+//                        }
+//                    }
+
+                    String operationViewStr = "TIPQA_ROUTE_OPERATIONS_V";
+                    String operationViewName = getFullyQualifiedViewName(operationViewStr, getSchemaName(sessionFactoryD365));
+//                    mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryD365, operationViewStr, agentInfo);
+//                    if (!mainViewPresent) {
+//                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+//                                "Routing agent Error: " + operationViewName + " not found");
+//                        return false;
+//                    }
+                    List<String> viewNames = new ArrayList<>();
+                    viewNames.add(routeViewName);
+                    viewNames.add(operationViewName);
+                    List<Object[]> hostRouting = null; /// TODO; = interfaceDeltekToTipQaDAO.getRoutingDataFromView(viewNames, lastRan, agentOptions,sessionFactoryD365, agentInfo);
+
+                    currentDate = lastRan;
+
+                    for (Object[] queryResult : hostRouting) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Routing record: " + (String) queryResult[4], logs);
+
+                        hostRecordDate = (Date) queryResult[0];
+
+                        ObjectMapper objectMapper = new ObjectMapper();
+                        JsonNode routingJson = objectMapper.createObjectNode(); // TODO: populate through API
+                        StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(routingJson, agentInfo);
+
+                        stgRouting.setHostLastModifiedDate(hostRecordDate);
+                        stgRouting.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+
+//                        response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
+                        if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
+                            currentDate = hostRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+                    session.close();
+                }
+            }
+
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceD365ToTipQAService.processAgentRouting", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("Routing", interfaceAgentLogDTO);
         }
         return response;
     }

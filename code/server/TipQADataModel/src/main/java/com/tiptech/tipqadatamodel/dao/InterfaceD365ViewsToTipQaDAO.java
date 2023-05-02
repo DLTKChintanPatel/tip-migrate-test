@@ -211,6 +211,34 @@ public class InterfaceD365ViewsToTipQaDAO {
         return stgBomLower;
     }
 
+    public StgRouting populateRoutingFromJSON(JsonNode routingObject, AgentInfoDTO agentInfo) {
+        StgRouting stgRouting = new StgRouting();
+
+        stgRouting.generateDefaultValues(agentInfo);
+        stgRouting.setRoutingSequenceId(1L);
+        stgRouting.setSupersedePrev("F");
+        stgRouting.setLaunchExternalType("N");
+        stgRouting.setAltOperation("N");
+
+        stgRouting.setRouteCode(routingObject.get("ROUTEID").asText());
+        stgRouting.setOperationCode(routingObject.get("OPERATIONID").asText());
+        stgRouting.setWorkOrder(routingObject.get("SOURCEROUTEID").asText());
+        stgRouting.setRouteDesc(routingObject.get("VERSIONNAME").asText());
+        stgRouting.setStepOrder(routingObject.get("OPERATIONNUMBER").asLong());
+        stgRouting.setOperationDesc(routingObject.get("OPERATIONNAME").asText());
+        stgRouting.setWorkCenter(routingObject.get("REQUIREDOPERATIONSRESOURCEID").asText()); /// TODO: Multiple Field given
+        stgRouting.setWhoModified(routingObject.get("TTMODIFIEDBY_ROUTEVERSION").asText());
+        stgRouting.setDateModified(new Date(routingObject.get("TTMODIFIEDDATETIME_ROUTEVERSION").asLong()));
+        stgRouting.setStepOrderDesc(routingObject.get("OPERATIONNAME").asText());
+        stgRouting.setHostLastModifiedDate(new Date(routingObject.get("TTMODIFIEDDATETIME_ROUTEVERSION").asLong()));
+        stgRouting.setHostLastImportDate(new Date(routingObject.get("TTCREATEDDATETIME_ROUTEVERSION").asLong()));
+        stgRouting.setHostOrganization(routingObject.get("dataAreaId").asText());
+        stgRouting.setRoutingSequenceId(routingObject.get("NEXTROUTEOPERATIONNUMBER").asLong());
+        stgRouting.setRouteNumber(routingObject.get("ROUTEID").asLong());
+
+        return stgRouting;
+    }
+
     public StgProject getProject(){
         StgProject stgProject = new StgProject();
         stgProject.setProject("PROJID");
@@ -235,7 +263,7 @@ public class InterfaceD365ViewsToTipQaDAO {
         // todo: Quantity Data Type BigDecimal
         //stgRepairOrder.setQuantity("ORDEREDPURCHASEQUANTITY");
         stgRepairOrder.setUnitOfMeasure("PURCHASEUNITSYMBOL");
-        // todo: HostLastImportDate Data type Date 
+        // todo: HostLastImportDate Data type Date
         //stgRepairOrder.setHostLastImportDate("Created_Date");
         stgRepairOrder.setHostOrganization("Data_Area");
         // todo: HostLastModifiedDAte Data type Date
