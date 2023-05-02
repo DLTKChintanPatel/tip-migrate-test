@@ -195,7 +195,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     showInspectionText: boolean;
     upperLevelUidForm: any;
     adminDrawerView: any;
-    upperLevelView: any;
+    upperLevelView: any = [];
     lowerLevelView: any;
     lookUpUIElementById: Map<any,any>;
     customElementData: any;
