@@ -5,7 +5,7 @@
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
-        <div class="white-bk" (keyup)="$event.keyCode == 13 && queryData()">
+        <div class="white-bk" (keyup.enter)="queryData()">
             <div class="row">
                 <div class="col-md-4 col-sm-6">
                     <div class="equal-margin form-group">

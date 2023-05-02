@@ -14,7 +14,7 @@
             </div>
         </div>
     </div>
-    <div (keyup)="$event.keyCode == 13 && performQuery()">
+    <div (keyup.enter)="performQuery()">
         <div class="row">
             <div class="col-md-4 col-sm-6">
                 <div class="equal-margin form-group">
