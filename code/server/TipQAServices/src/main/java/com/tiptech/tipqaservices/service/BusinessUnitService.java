@@ -601,6 +601,8 @@ public class BusinessUnitService {
                 businessUnitExt.getEnableExternalLink() == null ? "T" : businessUnitExt.getEnableExternalLink());
         businessUnitExt.setPrvntNonHostStepLaborChrg(
                 businessUnitExt.getPrvntNonHostStepLaborChrg() == null ? "F" : businessUnitExt.getPrvntNonHostStepLaborChrg());
+        businessUnitExt.setEnableEmailAgent(
+                businessUnitExt.getEnableEmailAgent() == null ? "F" : businessUnitExt.getEnableEmailAgent());
     }
     
     public getToolForBuCreateRequestDTO getToolForBuCreate(BaseRequestDTO req){

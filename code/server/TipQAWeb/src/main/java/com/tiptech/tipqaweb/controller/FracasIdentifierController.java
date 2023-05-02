@@ -20,6 +20,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Paul
@@ -31,13 +37,22 @@ public class FracasIdentifierController {
     
     @Autowired
     private FracasIdentifierService fracasIdentifierService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "fracas/getFracasIdentifierList", method = RequestMethod.PUT)
     public FracasIdentifierListResponseDTO getFracasIdentifierList(@RequestBody FracasIdentifierListRequestDTO req) {
         FracasIdentifierListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmFracasIdentifier953"};
         try {
-            if (req != null && req.validate()) {
-                response = fracasIdentifierService.getFracasIdentifierList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = fracasIdentifierService.getFracasIdentifierList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occurred : " + e.getMessage(), e);
@@ -51,9 +66,15 @@ public class FracasIdentifierController {
     @RequestMapping(value = "fracas/saveFracasIdentifier", method = RequestMethod.PUT)
     public FracasIdentifierResponseDTO saveFracasIdentifier(@RequestBody FracasIdentifierRequestDTO req) {
         FracasIdentifierResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmFracasIdentifier953"};
         try {
-            if (req != null && req.validate()) {
-                response = fracasIdentifierService.saveFracasIdentifier(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = fracasIdentifierService.saveFracasIdentifier(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occurred : " + e.getMessage(), e);

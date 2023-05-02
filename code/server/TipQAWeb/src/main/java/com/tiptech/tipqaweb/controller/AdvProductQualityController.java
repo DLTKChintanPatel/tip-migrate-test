@@ -259,12 +259,10 @@ public class AdvProductQualityController {
     @RequestMapping(value = "/apq/getApqTrackingReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getApqTrackingReport(@RequestBody ApqTrackingReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
-
-//        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqTracking1076"};
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - Fairly certain this is unused.
-//            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
-//                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) {
+           if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 ByteArrayOutputStream bos = new ByteArrayOutputStream();
                 ObjectOutputStream out = null;
                 ReportResponseDTO attachment = advProductQualityService.getApqTrackingReport(req);
@@ -278,9 +276,9 @@ public class AdvProductQualityController {
                 headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-//            } else {
-//                throw new IllegalStateException("Unauthorized Access");
-//            }
+              } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -740,9 +738,8 @@ public class AdvProductQualityController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - No Access Control String
-//            if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
-//                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) {
+            // this end-point is being called from tip-gantt
+
                 ReportResponseDTO attachment = reportService.exportGanttChart(req);
                 byte[] contents = attachment.getAttachment();
                 HttpHeaders headers = new HttpHeaders();
@@ -753,9 +750,7 @@ public class AdvProductQualityController {
                 headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-//            } else {
-//                throw new IllegalStateException("Unauthorized Access");
-//            }
+
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();

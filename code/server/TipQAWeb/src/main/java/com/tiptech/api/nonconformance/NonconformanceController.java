@@ -20,6 +20,11 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import  com.tiptech.tipqaservices.service.UserService;
+
 @RestController(value = "NonconformanceControllerAPI")
 public class NonconformanceController {
     
@@ -27,14 +32,23 @@ public class NonconformanceController {
     
     @Autowired
     private NonconformanceService nonconformanceService;
+
+    @Autowired
+    private UserService userservice;
     
     @RequestMapping(value = "/api/nc/createOrUpdateNC", method = RequestMethod.PUT)
     public @ResponseBody
     NcCreateAndUpdateRequestDTO createOrUpdateNc(@RequestBody NcCreateAndUpdateRequestDTO req) {
         NcCreateAndUpdateRequestDTO response = null;
+        Map menuAccessMap = userservice.getMenuAccessMapForApi(req.getLoginId(), req.getBusinessUnit());
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (req != null && req.validate()) {
-                response = nonconformanceService.createOrUpdateNc(req, false);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = nonconformanceService.createOrUpdateNc(req, false);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new NcCreateAndUpdateRequestDTO();
@@ -48,9 +62,15 @@ public class NonconformanceController {
     public @ResponseBody
     List<DefectCodeResponseDTO> getNCDefectCodes(@RequestBody SimpleCodeRequestDTO aRequest) {
         List<DefectCodeResponseDTO> response = null;
+        Map menuAccessMap = userservice.getMenuAccessMapForApi(aRequest.getLoginid(), aRequest.getBusinessUnit());
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = nonconformanceService.getNcDefectCodes(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = nonconformanceService.getNcDefectCodes(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

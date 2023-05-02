@@ -66,6 +66,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author rafiul
@@ -77,13 +83,22 @@ public class TCMInventoryMasterController {
     
     @Autowired
     private TCMInventoryMasterService tcmInventoryMasterService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "tcm/queryTcmInventoryList", method = RequestMethod.PUT)
     public TCMInventoryListResponseDTO queryTcmInventoryList(@RequestBody QueryRequestDTO req) {
         TCMInventoryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmInventoryMaster998"};
         try {
-            if(req != null && req.validate()) {
-                response = tcmInventoryMasterService.queryTcmInventoryList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = tcmInventoryMasterService.queryTcmInventoryList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new TCMInventoryListResponseDTO();
@@ -99,6 +114,7 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/TcmInventoryListFindForm", method = RequestMethod.PUT)
     public TCMInventoryListFindFormResponseDTO TcmInventoryListFindForm(@RequestBody TCMInventoryFindFormQueryRequestDTO req) {
         TCMInventoryListFindFormResponseDTO response = null;
+        //this end-point is being called from tip-inventory-item-number-find-form
         try {
             if(req != null && req.validate()) {
                 response = tcmInventoryMasterService.queryTcmInventoryListFindForm(req);
@@ -114,9 +130,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/getInventoryList", method = RequestMethod.PUT)
     public TCMInventoryListDTO getInventoryList(@RequestBody TCMInventoryFindFormQueryRequestDTO req) {
         TCMInventoryListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(req != null && req.validate()) {
-                response = tcmInventoryMasterService.getTcmInventoryList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = tcmInventoryMasterService.getTcmInventoryList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new TCMInventoryListDTO();
@@ -129,9 +151,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/saveOrUpdateInventory", method = RequestMethod.PUT)
     public TCMInventorySaveOrUpdateResponseDTO saveOrUpdateInventory(@RequestBody TCMInventorySaveOrUpdateRequestDTO req) {
         TCMInventorySaveOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822", "TCMfrmInventoryMaster998"};
         try {
-            if(req != null && req.validate()) {
-                response = tcmInventoryMasterService.saveOrUpdateInventory(req, true);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = tcmInventoryMasterService.saveOrUpdateInventory(req, true);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new TCMInventorySaveOrUpdateResponseDTO();
@@ -144,8 +172,14 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/getMaxContainerVal", method = RequestMethod.PUT)
     public TCMInventoryGetMaxContainerDTO getMaxContainerVal(@RequestBody TCMInventoryFindFormQueryRequestDTO request) {
         TCMInventoryGetMaxContainerDTO response = new TCMInventoryGetMaxContainerDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmInventoryMaster998"};
         try {
-            response.setMaxContainerValue(tcmInventoryMasterService.getMaxContainerVal(request.getLotCode(), request.getPartNumber()));
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response.setMaxContainerValue(tcmInventoryMasterService.getMaxContainerVal(request.getLotCode(), request.getPartNumber()));
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable e) {
             response = new TCMInventoryGetMaxContainerDTO();
             logger.error(e.getMessage(), e);
@@ -157,9 +191,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/deleteOrReactivateInventory", method = RequestMethod.PUT)
     public BaseDTO deleteOrReactivateInventory(@RequestBody TCMInventoryDeleteOrReactivateRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmInventoryMaster998"};
         try {
-            if (req != null && req.validate()) {
-                response = tcmInventoryMasterService.deleteOrReactivateInventory(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = tcmInventoryMasterService.deleteOrReactivateInventory(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -173,8 +213,14 @@ public class TCMInventoryMasterController {
     public TCMInventoryValidatePoResponseDTO validatePoData(@RequestBody TCMInventoryPoValidationDTO req) {
         TCMInventoryValidatePoResponseDTO response = new TCMInventoryValidatePoResponseDTO();
         response.setValidData(false);
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmInventoryMaster998"};
         try {
-            response.setValidData(tcmInventoryMasterService.validatePoData(req));
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response.setValidData(tcmInventoryMasterService.validatePoData(req));
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable e) {
             response = new TCMInventoryValidatePoResponseDTO();
             logger.error(e.getMessage(), e);
@@ -186,8 +232,14 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/getAdditionalPartData", method = RequestMethod.PUT)
     public TCMInventoryPartResponseDTO getAdditionalPartData(@RequestBody TCMInventoryPartDataDTO req) {
         TCMInventoryPartResponseDTO response = new TCMInventoryPartResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmInventoryMaster998"};
         try {
-            response = tcmInventoryMasterService.getAdditionalPartData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = tcmInventoryMasterService.getAdditionalPartData(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable e) {
             response = new TCMInventoryPartResponseDTO();
             logger.error(e.getMessage(), e);
@@ -199,9 +251,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "im/addMaterialAllocationToGrid", method = RequestMethod.PUT)
     public AddMaterialAllocationToGridResponseDTO addMaterialAllocationToGrid(@RequestBody AddMaterialAllocationToGridRequestDTO request) {
         AddMaterialAllocationToGridResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmMaterialAllocation998"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.addMaterialAllocationToGrid(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.addMaterialAllocationToGrid(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -216,9 +274,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "im/getMaterialAllocationList", method = RequestMethod.PUT)
     public GetMaterialAllocationListResponseDTO getMaterialAllocationList(@RequestBody GetMaterialAllocationListRequestDTO request) {
         GetMaterialAllocationListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmMaterialAllocation998"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.getMaterialAllocationList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.getMaterialAllocationList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -233,9 +297,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "im/getMaterialAllocationListWithBlankDataSegment", method = RequestMethod.PUT)
     public GetMaterialAllocationListResponseDTO getMaterialAllocationListWithBlankDataSegment(@RequestBody GetMaterialAllocationListRequestDTO request) {
         GetMaterialAllocationListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.getMaterialAllocationListWithBlankDataSegment(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.getMaterialAllocationListWithBlankDataSegment(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -249,9 +319,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "im/saveMaterialAllocationListForDataSegment", method = RequestMethod.PUT)
     public BaseDTO saveMaterialAllocationListForDataSegment(@RequestBody CureMaterialAllocationRecordRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.saveMaterialAllocationListForDataSegment(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.saveMaterialAllocationListForDataSegment(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -266,9 +342,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "im/sfeCureMaterialAllocationRecord", method = RequestMethod.PUT)
     public BaseDTO sfeCureMaterialAllocationRecord(@RequestBody CureMaterialAllocationRecordRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.sfeCureMaterialAllocationRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.sfeCureMaterialAllocationRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -283,9 +365,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "im/saveMaterialAllocations", method = RequestMethod.PUT)
     public BaseDTO saveMaterialAllocations(@RequestBody SaveMaterialAllocationRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmMaterialAllocation998"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.saveMaterialAllocations(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.saveMaterialAllocations(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -299,9 +387,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "im/deleteMaterialAllocation", method = RequestMethod.PUT)
     public BaseDTO deleteMaterialAllocation(@RequestBody DeleteMaterialAllocationRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmMaterialAllocation998"};
         try {
-            if(request != null && request.validate()) {
-                tcmInventoryMasterService.deleteMaterialAllocation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    tcmInventoryMasterService.deleteMaterialAllocation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -315,9 +409,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/requalification", method = RequestMethod.PUT)
     public TcmReQualificationResponseDTO requalifyInventory(@RequestBody TcmRequalificationRequestDTO request) throws Throwable {
         TcmReQualificationResponseDTO response = new TcmReQualificationResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmInventoryMaster998"};
         try {
-            if(request != null && request.validate()) {
-                tcmInventoryMasterService.requalifyInventory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    tcmInventoryMasterService.requalifyInventory(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -330,6 +430,7 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/getRequalificationData", method = RequestMethod.PUT)
     public RequalificationDataResponseDTO getRequalificationData(@RequestBody RequalificationDataRequestDTO request) throws Throwable {
         RequalificationDataResponseDTO response = new RequalificationDataResponseDTO();
+        //this end-point is not being called from front-end
         try {
             if(request != null && request.validate()) {
                 response = tcmInventoryMasterService.getRequalificationData(request);
@@ -345,9 +446,16 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/getImSetup", method = RequestMethod.PUT)
     public ImSetupResponseDTO getImSetup(@RequestBody BaseRequestDTO request) throws Throwable {
         ImSetupResponseDTO response = new ImSetupResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmInventoryMaster998", "SNfrmSnTestInsp5", "SFEfrmSfeProcess822", "TCMfrmMaterialAllocation998", "SNfrmSnConfiguration5","TCMfrmTransactionOut998",
+        "TCMfrmTransactionIn998"};
         try {
-            if(request != null && request.validate()) {
-                response.setImSetup(tcmInventoryMasterService.getImSetup(request));
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response.setImSetup(tcmInventoryMasterService.getImSetup(request));
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -360,9 +468,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/validateToolNum", method = RequestMethod.PUT)
     public ValidateResponseDTO toolNumLookUp(@RequestBody ToolNumLookUpRequestDTO request) throws Throwable {
         ValidateResponseDTO response = new ValidateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmInventoryMaster998", "SNfrmSnConfiguration5"};
         try {
-            if(request != null && request.validate()) {
-                response.setValid(tcmInventoryMasterService.validateToolNum(request));
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response.setValid(tcmInventoryMasterService.validateToolNum(request));
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -375,9 +489,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/getViewTransactionQueryList", method = RequestMethod.PUT)
     public ViewTransactionQueryResponseDTO getViewTransactionQueryList(@RequestBody QueryRequestDTO request) throws Throwable {
         ViewTransactionQueryResponseDTO response = new ViewTransactionQueryResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmViewTransactions998"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.getViewTransactionQueryList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.getViewTransactionQueryList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -391,9 +511,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "im/getViewAllocationQueryList", method = RequestMethod.PUT)
     public ViewAllocationQueryResponseDTO getViewAllocationQueryList(@RequestBody QueryRequestDTO request) throws Throwable {
         ViewAllocationQueryResponseDTO response = new ViewAllocationQueryResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmViewAllocations998"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.getViewAllocationQueryList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.getViewAllocationQueryList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -407,9 +533,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "im/massUpdateViewAllocationList", method = RequestMethod.PUT)
     public ViewAllocationQueryResponseDTO massUpdateInventoryList(@RequestBody TCMViewAllocationMassUpdateRequestDTO req) {
         ViewAllocationQueryResponseDTO response = new ViewAllocationQueryResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmViewAllocations998"};
         try {
-            if(req != null && req.validate()) {
-                response = tcmInventoryMasterService.massUpdateViewAllocationList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = tcmInventoryMasterService.massUpdateViewAllocationList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -423,6 +555,7 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "/tcm/getLabel", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadLabel(@RequestBody TCMInventoryReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 ReportResponseDTO attachment = tcmInventoryMasterService.generateTcmLabel(req);
@@ -449,9 +582,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/getMaterialExpirSupOverrideList", method = RequestMethod.PUT)
     public MaterialExpirSupOverrideResponseListDTO getMaterialExpirSupOverrideList(@RequestBody MaterialExpirSupOverrideRequestDTO request) throws Throwable {
         MaterialExpirSupOverrideResponseListDTO response = new MaterialExpirSupOverrideResponseListDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmViewAllocations998", "TCMfrmViewTransactions998", "SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.getMaterialExpirSupOverrideList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.getMaterialExpirSupOverrideList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -464,9 +603,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/massUpdateInventoryList", method = RequestMethod.PUT)
     public TCMInventoryMassUpdateResponseDTO massUpdateInventoryList(@RequestBody TCMInventoryMassUpdateRequestDTO req) {
         TCMInventoryMassUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmInventoryMaster998"};
         try {
-            if(req != null && req.validate()) {
-                response = tcmInventoryMasterService.massUpdateOrRequalificationInventory(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = tcmInventoryMasterService.massUpdateOrRequalificationInventory(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new TCMInventoryMassUpdateResponseDTO();
@@ -479,9 +624,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/getPnListByInventoryNumber", method = RequestMethod.PUT)
     public GetPnByTcmInventoryResponseDTO getPnListByInventoryNumber(@RequestBody TcmInventoryBaseReqDTO req) {
         GetPnByTcmInventoryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmMaterialAllocation998", "TCMfrmTransactionIn998", "TCMfrmTransactionOut998"};
         try {
-            if(req != null && req.validate()) {
-                response = tcmInventoryMasterService.getPartNumListByInventoryNum(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = tcmInventoryMasterService.getPartNumListByInventoryNum(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new GetPnByTcmInventoryResponseDTO();
@@ -494,9 +645,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/validateMatAllocForSingleUseItemNumber", method = RequestMethod.PUT)
     public ValidateInventoryForSingleUseItemNumberResponseDTO validateMatAllocForSingleUseItemNumber(@RequestBody ValidateInventoryForSingleUseItemNumberRequestDTO request) {
         ValidateInventoryForSingleUseItemNumberResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"TCMfrmMaterialAllocation998"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.validateMatAllocForSingleUseItemNumber(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.validateMatAllocForSingleUseItemNumber(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -511,9 +668,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/getTcmInventoryListMassCompletion", method = RequestMethod.PUT)
     public TcmInventoryListResponseDTO getTcmInventoryListMassCompletion(@RequestBody TcmInventoryListMassCompeletionRequestDTO request) {
         TcmInventoryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.getTcmInventoryListMassCompletion(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.getTcmInventoryListMassCompletion(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -528,9 +691,15 @@ public class TCMInventoryMasterController {
     @RequestMapping(value = "tcm/validateStockRoomLocation", method = RequestMethod.PUT)
     public BaseDTO validateStockRoomLocation(@RequestBody StockRoomValidationRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5", "TCMfrmTransactionIn998","TCMfrmInventoryMaster998", "GTfrmGtMaintBase231"};
         try {
-            if(request != null && request.validate()) {
-                response = tcmInventoryMasterService.validateStockRoomLocation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = tcmInventoryMasterService.validateStockRoomLocation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

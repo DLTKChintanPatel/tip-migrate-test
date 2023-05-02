@@ -126,6 +126,7 @@ public class InterfaceController {
     public @ResponseBody
     InterfaceProfileListResponseDTO getInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
         InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 List<InterfaceProfileToBuDTO> list = new ArrayList<>();

@@ -28,6 +28,7 @@ public class UserLayoutCongurationController {
     @RequestMapping(value = "/getSplitterSettings", method = RequestMethod.PUT)
     public SplitterSettingsDTO getSplitterSettings(@RequestBody GetSplitterSettingsRequestDTO req){
         SplitterSettingsDTO response = null;
+        //this end-point is not being called from front-end
         try {    
             if (req != null && req.validate()) {
             response = userSettingsService.getSplitterSettings(req);
@@ -45,6 +46,7 @@ public class UserLayoutCongurationController {
     @RequestMapping(value = "/setSplitterSettings", method = RequestMethod.PUT)
     public SetSplitterSettingsResponseDTO setSplitterSettings(@RequestBody SplitterSettingsDTO req){
         SetSplitterSettingsResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = userSettingsService.setSplitterSettings(req);
@@ -62,6 +64,7 @@ public class UserLayoutCongurationController {
     @RequestMapping(value = "/getCollapsiblePanelStateSettings", method = RequestMethod.PUT)
     public CollapsiblePanelStateSettingsDTO getCollapsiblePanelStateSettings(@RequestBody GetCollapsibleStateRequestDTO req) {
         CollapsiblePanelStateSettingsDTO response = null;
+        //this end-point is being called from base component
         try {
             if (req != null && req.validate()) {
                 response = userSettingsService.getCollapsiblePanelStateSettings(req);
@@ -79,6 +82,7 @@ public class UserLayoutCongurationController {
     @RequestMapping(value = "/setCollapsiblePanelStateSettings", method = RequestMethod.PUT)
     public SuccessDTO setCollapsiblePanelStateSettings(@RequestBody CollapsiblePanelStateSettingsDTO req) {
         SuccessDTO response = null;
+        //this end-point is being called from base component
         try {
             if (req != null && req.validate()) {
                 response = userSettingsService.setCollapsiblePanelStateSettings(req);

@@ -38,6 +38,7 @@
 	<parameter name="drawingNum" class="java.lang.String"/>
 	<parameter name="certReportMemoText" class="java.lang.String"/>
 	<parameter name="standToolData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="standardAssetHeader" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -427,13 +428,22 @@
 				<subreportExpression><![CDATA["gtCertificationLetterSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport overflowType="Stretch">
-				<reportElement positionType="Float" x="0" y="30" width="554" height="20" uuid="75b22a8a-c064-4116-9e55-b98aee468f7a">
+				<reportElement positionType="Float" x="0" y="46" width="554" height="20" uuid="75b22a8a-c064-4116-9e55-b98aee468f7a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{standToolData}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["gtCertificationStandardToolNumber.jasper"]]></subreportExpression>
 			</subreport>
+			<textField>
+				<reportElement positionType="Float" x="110" y="25" width="340" height="17" uuid="e39f4658-9932-4b4f-9887-940aed365d6d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{standardAssetHeader}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 	<pageFooter>

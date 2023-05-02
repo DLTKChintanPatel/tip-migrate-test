@@ -13,6 +13,7 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardApprovalGroupUsersDAO;
 import com.tiptech.tipqadatamodel.dao.GDashboardAssignedUsersDAO;
@@ -220,6 +221,9 @@ public class DashboardService {
 
     @Autowired
     BusinessUnitDAO businessUnitDao;
+
+    @Autowired
+    GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
 
     public List<DashboardResponseDTO> getQueries(String loginId, String businessUnit) throws SQLException {
         return gDashboardConfigWebDAO.getQueries()
@@ -935,13 +939,23 @@ public class DashboardService {
 
         List<String> allowedApprovalGroupsList = null;
         List<String> matchedApprovalGrpWithLoginId = null;
+        List<String> matchedApprovalGrpWithLoginIdForSfe = null;
         if(user != null) {
             GBusinessUnit businessUnitObj = businessUnitDao.getGBusinessUnit(req.getBusinessUnit(), session);
             allowedApprovalGroupsList = manufacturingPlanService.getApprovalGroupsBySecurityGroup(user.getLoginid(), user.getBusinessUnit(), true);
             matchedApprovalGrpWithLoginId = manufacturingPlanDAO.getMatchingApprovalGrpListByLoginIdThroughSupplierRelation(user.getLoginid(), user.getBusinessUnit(), "T".equals(businessUnitObj.getActivateSupplierBySiteCode()));
+            matchedApprovalGrpWithLoginIdForSfe = gApprGroupsToLoginRelDAO.getApprovalGrpListByLoginIdFromApprovalGrpRel(user.getLoginid(), user.getBusinessUnit());
             Set<String> combinedApprovalGroup = new HashSet<>();
             combinedApprovalGroup.addAll(matchedApprovalGrpWithLoginId);
             combinedApprovalGroup.addAll(allowedApprovalGroupsList);
+
+            Set<String> approvalGroupsForCallBoard = new HashSet<>();
+            approvalGroupsForCallBoard.addAll(allowedApprovalGroupsList);
+            approvalGroupsForCallBoard.addAll(matchedApprovalGrpWithLoginIdForSfe);
+
+            Set<String> approvalGroupsForSfeActionCount = new HashSet<>();
+            approvalGroupsForSfeActionCount.addAll(combinedApprovalGroup);
+            approvalGroupsForSfeActionCount.addAll(matchedApprovalGrpWithLoginIdForSfe);
 
             List<String> businessUnitList = new ArrayList();
             businessUnitList.add(user.getBusinessUnit());
@@ -1349,7 +1363,7 @@ public class DashboardService {
                     }
                 }
 
-                mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, combinedApprovalGroup.stream().toList(),true);
+                mapMap = gDashboardAssignedUsersDAO.getActionItemCounts(session, approvalGroupsForSfeActionCount.stream().toList(),true);
                 if(!mapMap.isEmpty()) {
                     for (String bu : mapMap.keySet()) {
                         userMap = mapMap.get(bu);
@@ -1361,13 +1375,13 @@ public class DashboardService {
                 }
 
                 Map<String, DashboardCallBoardCountDTO> callBoardCountMap = gDashboardApprovalGroupUsersDAO.getApprovalGroupCallBoardCount(session,
-                        allowedApprovalGroupsList, user.getBusinessUnit());
+                        approvalGroupsForCallBoard.stream().toList(), user.getBusinessUnit());
 
                 List<DashboardCallBoardCountDTO> callBoardCountList = new ArrayList<>();
                 if (!callBoardCountMap.isEmpty()) {
                     callBoardCountList = new ArrayList<>(callBoardCountMap.values());;
                 }
-                callBoardCountList.addAll(allowedApprovalGroupsList.stream()
+                callBoardCountList.addAll(approvalGroupsForCallBoard.stream()
                         .filter(group -> callBoardCountMap.isEmpty() || !callBoardCountMap.containsKey(group))
                         .map(group -> new DashboardCallBoardCountDTO(group, user.getBusinessUnit(), 0))
                         .collect(Collectors.toList()));

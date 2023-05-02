@@ -552,7 +552,7 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
      }
 
     public List<Object[]> getHostWorkOrder(SessionFactory sessionFactory, DeltekToQAOptions agentOptions,
-                                            String viewName, Date lastRan, String workOrder, AgentInfoDTO agentInfo) {
+                                            String viewName, Date lastRan, String workOrder, AgentInfoDTO agentInfo, boolean CmpUpdate) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT WORK_ORDER, " +
                 "PART_NUMBER, " +
@@ -595,6 +595,11 @@ public class InterfaceDeltekViewsToTipQaDAO extends InterfaceERPToTipQaDAO {
         if (!agentOptions.companyID.isEmpty()) {
             sql.append("AND HOST_ORGANIZATION IN (:orgIds) ");
         }
+
+        if (CmpUpdate) {
+            sql.append(" AND WORK_ORDER_STATUS IN ('CMP','CLS') ");
+        }
+
         sql = appendLastRun(sql);
         addOrganizationIdFilter(agentOptions, sql, agentInfo);
         addWareHouseFilter(agentOptions, sql);
