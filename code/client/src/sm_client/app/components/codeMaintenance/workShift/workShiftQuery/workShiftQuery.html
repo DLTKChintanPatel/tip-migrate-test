@@ -6,10 +6,9 @@
                 <span *ngIf="showChildBUCheckBox()">
                     <dx-check-box [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
                 </span>
-                <span>
-                    <dx-check-box [(value)]="domain.active" ></dx-check-box>
-                    <label> {{vari[0].ACTIVE}}</label>
-                </span>
+                <label>
+                    <dx-check-box [(value)]="domain.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
+                </label>
                 <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
             </div>
