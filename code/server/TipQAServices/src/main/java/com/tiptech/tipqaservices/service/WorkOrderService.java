@@ -2072,7 +2072,7 @@ public class WorkOrderService {
                             :gWorkOrderOperationSteps.getQtyMfg();
                     BigDecimal workOrderQty = stepQty == null 
                             ? new BigDecimal(0L)
-                            :stepQty);
+                            :stepQty;
                     if(mfgQty.compareTo(workOrderQty.subtract(scrapQty)) < 0) {
                         response.setCanClose("N");
                         response.getResults().add("The Work Order Step's Total Order Quantity " + stepQty.longValue() + " has not been completed for one or more Operation Steps on the Routing");

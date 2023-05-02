@@ -789,21 +789,21 @@ public class ShopFloorService {
             for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
                 SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
 //Change now
-Long totalAssignedQty = shopFloorDAO.getSumOfBatchRecordBySnsnQuantity(operationData.getMinStepSn(), businessUnitList);
-                BigDecimal availableQty = operationData.getWorkOrderQty().subtract(new BigDecimal(totalAssignedQty));
+            Long totalAssignedQty = shopFloorDAO.getSumOfBatchRecordBySnsnQuantity(operationData.getMinStepSn(), businessUnitList);
+               BigDecimal availableQty = operationData.getStepQty().subtract(new BigDecimal(totalAssignedQty));
             
 // from 4619    
-List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn(operationData.getMinStepSn(), businessUnitList);
-                BigDecimal availableQty;
-                if(batchesCreatedForStep != null && batchesCreatedForStep.size() > 0) {
-                    BigDecimal totalAssignedQty = BigDecimal.ZERO;
-                    for(SfeBatchRecords stepBatch : batchesCreatedForStep) {
-                        totalAssignedQty = totalAssignedQty.add(stepBatch.getQuantity());
-                    }
-                    availableQty = operationData.getStepQty().subtract(totalAssignedQty);
-                } else {
-                    availableQty =  operationData.getStepQty();
-                }
+//List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn(operationData.getMinStepSn(), businessUnitList);
+//                BigDecimal availableQty;
+//                if(batchesCreatedForStep != null && batchesCreatedForStep.size() > 0) {
+//                    BigDecimal totalAssignedQty = BigDecimal.ZERO;
+//                    for(SfeBatchRecords stepBatch : batchesCreatedForStep) {
+//                        totalAssignedQty = totalAssignedQty.add(stepBatch.getQuantity());
+//                    }
+//                    availableQty = operationData.getStepQty().subtract(totalAssignedQty);
+//                } else {
+//                    availableQty =  operationData.getStepQty();
+//                }
                 operationData.setAvailableQuantity(availableQty);
                 List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
                 operationData.setAssociatedToGroup(groupInfo != null && groupInfo.size() > 0);
@@ -4127,7 +4127,7 @@ List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn
                                 batchRecordsForTheSpecifiedSerial.setWhoModified(batchWithSpeificSerialRelation.getWhoModified());
                                 batchRecordsForTheSpecifiedSerial.setDateModified(batchWithSpeificSerialRelation.getDateModified());
                                 batchRecordsForTheSpecifiedSerial.setStatus(batchWithSpeificSerialRelation.getStatus());
-                                batchRecordsForTheSpecifiedSerial.setQuantity(batchWithSpeificSerialRelation.getQuantity());
+                                batchRecordsForTheSpecifiedSerial.setQuantity(new BigDecimal(batchWithSpeificSerialRelation.getQuantity()));
                                 batchRecordsForTheSpecifiedSerial.setBusinessUnit(batchWithSpeificSerialRelation.getBusinessUnit());
                                 batchRecordsForTheSpecifiedSerial.setSnsn(batchWithSpeificSerialRelation.getSnsn());
                             }
@@ -4581,7 +4581,7 @@ List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn
             }
             if(isSameStepOrderAsOfRequest && isSameSubStepOrderAsOfRequest){
                 //if(operation.getQtyMfg() == operation.getWorkOrderQty()){
-                if(operation.getQtyMfg().compareTo(operation.getWorkOrderQty()) == 0){
+                if(operation.getQtyMfg().compareTo(operation.getStepQty()) == 0){
                     response.setIsStepComplete(true);
                 }else{
                     response.setIsStepComplete(false);
@@ -6741,6 +6741,9 @@ List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn
                 GWorkOrderOperationSteps opSteps = shopFloorDAO.getOperationSteps(session, req.getSnsn(), req.getBusinessUnit());
                 if (opSteps != null) {
                     GWorkOrders workOrder = workOrderDAO.getGWorkOrder(session, opSteps.getWorkOrder(), opSteps.getBusinessUnit());
+                    GWorkOrderOperationSteps opStepsWithMaxRev = workOrderDAO.getGWorkOrderOperationStep(
+                            workOrder.getWorkOrder(), opSteps.getOperationCode(), Long.toString(opSteps.getStepOrder()),
+                            Long.toString(opSteps.getStepOrderSub()), req.getBusinessUnit(), "", session);
 
                     // Check for custom elements
                     CustomElementGetResponseDTO customElementDetails = new CustomElementGetResponseDTO();
@@ -6749,7 +6752,7 @@ List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn
                         customElementDetails = customDataCaptureService.getElementsByCustomRecord(custElementReq);
                     }
 
-                    if (workOrder != null && workOrder.getOrderQty().compareTo(BigDecimal.ONE) == 0 && customElementDetails.getElements() != null && customElementDetails.getElements().size() > 0) {
+                    if (workOrder != null && opStepsWithMaxRev.getStepQty().compareTo(BigDecimal.ONE) <= 0 && customElementDetails.getElements() != null && customElementDetails.getElements().size() > 0) {
                         //For time lapse segment automatic batch creation needs to insert record in op_time_lapse_batch_rel table
                         List<OpTimeLapseBatchRel> opTimeLapseBatchRelList = new ArrayList<>();
                         if(req.getTimeLapseElemInfo() != null) {
@@ -6762,7 +6765,7 @@ List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn
                         newBatchRecord.setBatchNumber("001");
                         newBatchRecord.setStatus("O");
                         newBatchRecord.setBusinessUnit(req.getBusinessUnit()); //TODO: opstep bu
-                        newBatchRecord.setQuantity(new Long(1));
+                        newBatchRecord.setQuantity(opStepsWithMaxRev.getStepQty());
                         newBatchRecord.setSnsn(req.getSnsn());
                         newBatchRecord.setWhoModified(userInfo.getLoginId());
                         newBatchRecord.setDateModified(dateUtils.getCurrentUTCDate());
@@ -6789,7 +6792,7 @@ List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn
                                 groupRecord.setRevision(groupRecord.getRevision() + 1);
                                 groupRecord.setDateModified(dateUtils.getCurrentUTCDate());
                                 groupRecord.setWhoModified(userInfo.getLoginId());
-                                groupRecord.setGroupQuantity(newBatchRecord.getQuantity());
+                                groupRecord.setGroupQuantity(newBatchRecord.getQuantity().longValue());
                                 SfeBatchRecordsDTO batchRecordDto = new SfeBatchRecordsDTO();
                                 List<SfeBatchRecordsDTO> batchRecordsDTOS = new ArrayList<>();
                                 batchRecordDto.setBatchReocord(newBatchRecord);

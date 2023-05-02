@@ -504,6 +504,9 @@ public class InspectionService {
     @Autowired
     private ShopFloorDAO shopFloorDAO;
 
+    @Autowired
+    private WorkOrderService workOrderService;
+
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
 
