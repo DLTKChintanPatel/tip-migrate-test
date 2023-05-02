@@ -6,6 +6,7 @@ import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDir
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
@@ -13,6 +14,7 @@ import { CommonModule } from '@angular/common';
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         CommonModule,
+        TipDateFieldModule,
         UIRouterModule.forChild({
             states: [
                 recordLockQueryState
