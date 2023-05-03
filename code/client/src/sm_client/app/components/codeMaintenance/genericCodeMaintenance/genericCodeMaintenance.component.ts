@@ -16,12 +16,20 @@ export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommo
 	@Input() lang: Map<string, string>;
     @Input() ignoreAccessCheck: boolean = false;
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, public tipSharedService: TipSharedService) {
         super("genericFormView", angularDataService, uiRouter, tipSharedService);
     }
 
     ngOnInit(): void {
         super.onInit(this.domain);
+        this.setAccessType();
+
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, "GT_ASSET_TYPE_STOCK_ROOM_COMBO_CHANGED", () => {
+            this.setAccessType();
+        });
+    }
+
+    setAccessType() {
         if (!this.ignoreAccessCheck) {
             this.setAccess();
         }
