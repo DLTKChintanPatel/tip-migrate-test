@@ -197,9 +197,9 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
                         }
                     };
                     if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
-                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails', stateParams);
                     } else {
-                        this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
+                        this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructiondetails', stateParams);
                     }
                 }
             }
