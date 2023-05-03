@@ -801,37 +801,38 @@ public class AdvProductQualityDAO extends BaseDAO {
     }
 
     public void deleteApq(Session session, String businessUnit, long apqsn) {
-        SQLQuery query = session.createSQLQuery("DELETE FROM APQ_RECORD WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        NativeQuery query = session.createNativeQuery("DELETE FROM APQ_RECORD WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("apqsn", apqsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_APPR WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+
+        query = session.createNativeQuery("DELETE FROM APQ_APPR WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("apqsn", apqsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_CUSTOM_DATA WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM APQ_CUSTOM_DATA WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("apqsn", apqsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_RECORD_HIST WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM APQ_RECORD_HIST WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("apqsn", apqsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_SUBSCRIPTION_RELATION WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM APQ_SUBSCRIPTION_RELATION WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("apqsn", apqsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_TASK_PLAN WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM APQ_TASK_PLAN WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("apqsn", apqsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM APQ_TASK_PLAN_HIST WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM APQ_TASK_PLAN_HIST WHERE APQSN = :apqsn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("apqsn", apqsn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();

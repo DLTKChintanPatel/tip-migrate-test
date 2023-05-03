@@ -15,12 +15,9 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -57,12 +54,14 @@ public class RiTransactDAO extends BaseDAO {
     @Transactional
     public RiTransact getRiTransactByReceiverAndSerialNum(String businessUnit, String receiverNum, String serialNumber) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("beginningSn", serialNumber));
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        RiTransact riTransact = (RiTransact)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "beginningSn", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        RiTransact riTransact = querySingle(session, RiTransact.class, conditions);
         return riTransact;
     }
 
@@ -74,12 +73,11 @@ public class RiTransactDAO extends BaseDAO {
 
     @Transactional
     public List<RiTransact> getRiTransactByReceiver(String businessUnit, String receiverNum, Session session) {
-
-        Criteria cr = session.createCriteria(RiTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<RiTransact> riTransactList = (List<RiTransact>)cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<RiTransact> riTransactList = queryList(RiTransact.class, conditions, session);
         return riTransactList;
     }
 
@@ -221,30 +219,34 @@ public class RiTransactDAO extends BaseDAO {
     @Transactional
     public boolean isRIHasDestroyedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("beginningSn", serialNumber));
-        cr.add(Restrictions.eq("action", "D"));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "beginningSn", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "action", "D"));
         if("P".equals(snUniqueOrSnPn)) {
-            cr.add(Restrictions.eq("partNumber", partNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<RiTransact> riTransactList = (List<RiTransact>)cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        List<RiTransact> riTransactList = queryList(RiTransact.class, conditions, session);
         return (riTransactList.size() > 0);
     }
 
     @Transactional
     public boolean isRIHasScrappedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("beginningSn", serialNumber));
-        cr.add(Restrictions.eq("action", "S"));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "beginningSn", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "action", "S"));
         if("P".equals(snUniqueOrSnPn)) {
-            cr.add(Restrictions.eq("partNumber", partNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<RiTransact> riTransactList = (List<RiTransact>)cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        List<RiTransact> riTransactList = queryList(RiTransact.class, conditions, session);
         return (riTransactList.size() > 0);
     }
 
@@ -337,12 +339,14 @@ public class RiTransactDAO extends BaseDAO {
     @Transactional
     public List<RiTransact> getRiTransactList(String businessUnit, String serialNumber, String partNumber) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("beginningSn", serialNumber));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<RiTransact> riTransactList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "beginningSn", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        List<RiTransact> riTransactList = queryList(RiTransact.class, conditions, session);
         return riTransactList;
     }
     
@@ -576,7 +580,7 @@ public class RiTransactDAO extends BaseDAO {
             StringBuilder sql = new StringBuilder(500);
             sql.append("UPDATE RI_TRANSACT_HIST SET INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER\n" +
                         "where RI_TRANSACT_HIST_PK =(select max(RI_TRANSACT_HIST_PK) from RI_TRANSACT_HIST where RI_TRANSACT_PK = :RI_TRANSACT_PK)");
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
 
             query.setParameter("INVENTORY_ITEM_NUMBER",inventoryItemNumber);
             query.setParameter("RI_TRANSACT_PK", riTransactPk);

@@ -689,11 +689,10 @@ public class RiMasterDAO extends BaseDAO {
     @Transactional
     public List<RiSampLevelHist> getRiSampLevelHistList(long riMasterPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(RiSampLevelHist.class);
-        cr.add(Restrictions.in("riMasterPk", riMasterPk));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<RiSampLevelHist> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "riMasterPk", riMasterPk));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        List<RiSampLevelHist> response = queryList(RiSampLevelHist.class, conditions, session);
         return response;
     }
     
@@ -886,13 +885,15 @@ public class RiMasterDAO extends BaseDAO {
     
     @Transactional
     public RiSampLevel getRiSampLevelRecord(String planCode, long riMasterPk, String businessUnit) {
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(RiSampLevel.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("riMasterPk", riMasterPk));   
-       cr.add(Restrictions.eq("planCode", planCode));    
-       RiSampLevel riSampLevel = (RiSampLevel) cr.uniqueResult();
-       return riSampLevel;
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "riMasterPk", riMasterPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode));
+
+        RiSampLevel riSampLevel = querySingle(session, RiSampLevel.class, conditions);
+        return riSampLevel;
     }
     
     @Transactional

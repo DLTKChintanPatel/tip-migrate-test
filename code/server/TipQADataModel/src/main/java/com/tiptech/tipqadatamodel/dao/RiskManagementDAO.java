@@ -21,7 +21,6 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -128,7 +127,7 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("    RSK_TASK_PLAN.SEVERITY, \n");
             sql.append("    RSK_TASK_PLAN.LIKELIHOOD, \n");
             sql.append("    RSK_TASK_PLAN.RISK_IMPACT, \n");
-            sql.append("    RSK_TASK_PLAN.RISK_RATIO, \n");;
+            sql.append("    RSK_TASK_PLAN.RISK_RATIO, \n");
             sql.append("    RSK_TASK_PLAN.CA_REQUIRED, \n");
             sql.append("    RSK_TASK_PLAN.CANUMBER, \n");
             sql.append("    CORRECT.CA_STATUS, \n");
@@ -300,7 +299,7 @@ public class RiskManagementDAO extends BaseDAO {
     }
 
     public List<RskTypeCaTypeRel> getRskTypeToCaTypeRelList(List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(RskTypeCaTypeRel.class, conditions);
     }
@@ -741,7 +740,7 @@ public class RiskManagementDAO extends BaseDAO {
     }
 
     public List<RskPotAreaOfImpact> getPotentialAreasOfImpactList(PotentialAreasOfImpactRequestDTO req, List<String> businessUnits) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if(!isNullorEmpty(req.getPotAreaOfImpactName())) {
             if(req.getPotAreaOfImpactName().contains("%") || req.getPotAreaOfImpactName().contains("_")) {
@@ -760,26 +759,26 @@ public class RiskManagementDAO extends BaseDAO {
     }
 
     public RskPotAreaOfImpact getPotentialAreasOfImpact(long rskPotAreaOfImpactPk) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "rskPotAreaOfImpactPk", rskPotAreaOfImpactPk));
         return querySingle(RskPotAreaOfImpact.class, conditions);
     }
 
     public List<RskPotAreaOfImpact> getPotentialAreasOfImpactList(List<String> potAreaOfImpactName, List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "potAreaOfImpactName", potAreaOfImpactName));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(RskPotAreaOfImpact.class, conditions);
     }
 
     public List<RskTypeRptTypeRel> getRskTypeToRptTypeRelList(List<String> businessUnitList) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         return queryList(RskTypeRptTypeRel.class, conditions);
     }
 
     public RskProcessReport getRskProcessReportRecordData(String rskRptType, String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList();
+        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "rskRptType", rskRptType));
         return querySingle(RskProcessReport.class, conditions);
@@ -823,37 +822,37 @@ public class RiskManagementDAO extends BaseDAO {
     }
 
     public void deleteRsk(Session session, String businessUnit, long rsksn) {
-        SQLQuery query = session.createSQLQuery("DELETE FROM RSK_RECORD WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        NativeQuery query = session.createNativeQuery("DELETE FROM RSK_RECORD WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM RSK_APPR WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM RSK_APPR WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM RSK_CUSTOM_DATA WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM RSK_CUSTOM_DATA WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM RSK_RECORD_HIST WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM RSK_RECORD_HIST WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM RSK_SUBSCRIPTION_RELATION WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM RSK_SUBSCRIPTION_RELATION WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM RSK_TASK_PLAN WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM RSK_TASK_PLAN WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
-        query = session.createSQLQuery("DELETE FROM RSK_TASK_PLAN_HIST WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
+        query = session.createNativeQuery("DELETE FROM RSK_TASK_PLAN_HIST WHERE RSKSN = :rsksn AND BUSINESS_UNIT = :businessUnit");
         query.setParameter("rsksn", rsksn);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
