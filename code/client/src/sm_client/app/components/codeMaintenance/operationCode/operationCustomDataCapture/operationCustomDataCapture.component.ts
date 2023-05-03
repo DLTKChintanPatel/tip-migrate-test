@@ -491,7 +491,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                         this.dateModified = data.customRecordDetail.dateModified;
                         this.whoModified = data.customRecordDetail.whoModified;
                         this.customRecordRev = data.customRecordDetail.revision;
-                    }
+                    } else { this.enableCustomDataCapture = false; }
                     if (data.elements && data.elements.length > 0) {
                         // changing elementType from datetime to datetimewithstamp to enable stamp functionality
                         data.elements.forEach(element => {
