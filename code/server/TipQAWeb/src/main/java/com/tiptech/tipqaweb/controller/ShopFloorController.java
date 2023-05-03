@@ -288,7 +288,7 @@ public class ShopFloorController {
 
     @RequestMapping(value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT)
     public @ResponseBody
-    AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody SerialNumberByStepRequestDTO req) {
+    AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody WorkOrderRequestDTO req) {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"SFEfrmGSerialAssignments822","SNfrmGSerialAssignments5", "SFEfrmSfeProcess822"};
