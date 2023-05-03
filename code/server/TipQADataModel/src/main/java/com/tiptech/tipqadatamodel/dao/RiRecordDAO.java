@@ -26,12 +26,9 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -247,48 +244,52 @@ public class RiRecordDAO extends BaseDAO{
     }
       
     public  List<RiRecord> getSiRecordsbyPo(String poNumber, String businessUnit){
-      List<RiRecord> siRecords = new ArrayList<>();
-      if (poNumber != null) {
-      Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(RiRecord.class);
-      cr.add(Restrictions.eq("poNumber", poNumber));
-      cr.add(Restrictions.eq("businessUnit", businessUnit));
-      siRecords = (List<RiRecord>)cr.list();
-     } 
-      return siRecords;
+        List<RiRecord> siRecords = new ArrayList<>();
+        if (poNumber != null) {
+            Session session = sessionFactory.getCurrentSession();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            siRecords = queryList(RiRecord.class, conditions, session);
+        }
+        return siRecords;
     }
     
     public  RiRecord getSiRecordByRisn(long risn,String businessUnit,String supplier){
-      Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(RiRecord.class);
-      cr.add(Restrictions.eq("risn", risn));
-      cr.add(Restrictions.eq("businessUnit", businessUnit));
-      if(!isNullorEmpty(supplier)){
-          cr.add(Restrictions.eq("supplier", supplier));
-      }
-      cr.add(Restrictions.eq("inspOrigin", "S"));
-      cr.add(Restrictions.eq("RStatus", "A"));
-      RiRecord siRecord = (RiRecord) cr.uniqueResult();
-      return siRecord;
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "risn", risn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if(!isNullorEmpty(supplier)){
+            conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "inspOrigin", "S"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        RiRecord siRecord = querySingle(session, RiRecord.class, conditions);
+        return siRecord;
     }
     
     public  List<RiRecord> getSiRecordByRisn(List<Long> risn,List<String> businessUnits){
-      Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(RiRecord.class);
-      cr.add(Restrictions.in("risn", risn));
-      cr.add(Restrictions.in("businessUnit", businessUnits));
-      //cr.add(Restrictions.eq("inspOrigin", "S"));
-      cr.add(Restrictions.eq("RStatus", "A"));
-      List<RiRecord> siRecord = (List<RiRecord>) cr.list();
-      return siRecord;
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "risn", risn));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        // conditions.add(new QueryCondition(ConditionType.EQ, "inspOrigin", "S"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        List<RiRecord> siRecord = queryList(RiRecord.class, conditions, session);
+        return siRecord;
     }
     
     public RiRecord getRiRecordByReceiver( String receiverNum, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRecord.class);
-        cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        RiRecord riRecord = ( RiRecord ) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        RiRecord riRecord = querySingle(session, RiRecord.class, conditions);
         return riRecord;
     }
     
@@ -319,31 +320,33 @@ public class RiRecordDAO extends BaseDAO{
     }
     
     public  List<RiRecord> getRiRecordsByReceiver( String receiverNum, List<String> businessUnits){
-      Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(RiRecord.class);
-      cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
-      cr.add( Restrictions.in( "businessUnit", businessUnits) );
-      List<RiRecord> riList = (List<RiRecord>) cr.list();
-      if ( riList == null ) {
-          riList = new ArrayList<>();
-      }
-      return riList;
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        List<RiRecord> riList = queryList(RiRecord.class, conditions, session);
+        if ( riList == null ) {
+            riList = new ArrayList<>();
+        }
+        return riList;
     }
      
     public  List<RiRecord> getRiRecordsBySupplier( String receiverNum, List<String> businessUnits, String supplier, String siteCode){
-      Session session = sessionFactory.getCurrentSession();
-      Criteria cr = session.createCriteria(RiRecord.class);
-      cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
-      cr.add( Restrictions.in( "businessUnit", businessUnits) );
-      cr.add( Restrictions.eq( "supplier", supplier) );
-      if (siteCode != null) {
-          cr.add( Restrictions.eq( "siteCode", siteCode) );
-      }
-      List<RiRecord> riList = (List<RiRecord>) cr.list();
-      if ( riList == null ) {
-          riList = new ArrayList<>();
-      }
-      return riList;
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplier", supplier));
+        if (siteCode != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        }
+
+        List<RiRecord> riList = queryList(RiRecord.class, conditions, session);
+        if ( riList == null ) {
+            riList = new ArrayList<>();
+        }
+        return riList;
     }
     
     public Boolean createSIRecord(RiRecord siRecord) throws Exception{
@@ -576,7 +579,7 @@ public class RiRecordDAO extends BaseDAO{
 
         Session session = sessionFactory.getCurrentSession();
         List<ReceivingInspectionRecordReportDTO> result = new ArrayList<>();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("RISN", req.getRisn());
         query.setParameter("businessUnitLis", buList); 
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
@@ -628,7 +631,7 @@ public class RiRecordDAO extends BaseDAO{
        //  + "               AND G_CLAUSE_CODE.BUSINESS_UNIT in ('ORA', '?parent of ORA')\n"
         Session session = sessionFactory.getCurrentSession();
         List<ReceivingInspectionPurchasingDetailReportDTO> result = new ArrayList<>();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("RISN", req.getRisn());
         query.setParameter("businessUnitLis", buList); 
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
@@ -689,7 +692,7 @@ public class RiRecordDAO extends BaseDAO{
 
         Session session = sessionFactory.getCurrentSession();
         List<ReceivingInspectionTraceableElementsReportDTO> result = new ArrayList<>();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("RECEIVER_NUM", receiverNu);
         query.setParameter("businessUnitLis", buList); 
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
@@ -718,7 +721,7 @@ public class RiRecordDAO extends BaseDAO{
         
         Session session = sessionFactory.getCurrentSession();
         List<ReceivingInspectionReceivingLotResultReportDTO> result = new ArrayList<>();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("RECEIVER_NUM", receiverNu);
        // query.setParameter("businessUnitLis", buList); 
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
@@ -741,7 +744,7 @@ public class RiRecordDAO extends BaseDAO{
 
         Session session = sessionFactory.getCurrentSession();
         List<ReceivingInspectionAttachmentReportDTO> result = new ArrayList<>();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("attachmentGr", attachmentGr);
         // query.setParameter("businessUnitLis", buList); 
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
@@ -766,7 +769,7 @@ public class RiRecordDAO extends BaseDAO{
 
         Session session = sessionFactory.getCurrentSession();
         List<ReceivingInspectionNonconformanceInformationReportDTO> result = new ArrayList<>();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("MOD_LINK_SN", risn);
         // query.setParameter("businessUnitLis", buList); 
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
@@ -782,18 +785,18 @@ public class RiRecordDAO extends BaseDAO{
 
     public RiRecord getRiRecordByPk(long pk) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRecord.class);
-        cr.add(Restrictions.eq("riRecordPk", pk));
-        return (RiRecord) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "riRecordPk", pk));
+        return querySingle(session, RiRecord.class, conditions);
     }
 
     public List<RiRecord> getListByHostOrderNumber(String hostOrderNumber, String businessUnit, String hostOrganization) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRecord.class);
-        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
-        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        return (List<RiRecord>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", hostOrderNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(RiRecord.class, conditions, session);
     }
 
     public RiRecord getRiRecordByReceiverNum(String receiverNum, String businessUnit, String hostOrderNumber) {
@@ -962,7 +965,7 @@ public class RiRecordDAO extends BaseDAO{
                     + " AND SR.HOST_ORDER_NUMBER = :HOST_ORDER_NUMBER \n" );
 
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("HOST_ORDER_NUMBER", hostOrderNumber);
 
