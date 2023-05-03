@@ -239,6 +239,43 @@ public class InterfaceD365ViewsToTipQaDAO {
         return stgRouting;
     }
 
+    public StgPoLineItem populatePoLineFromJSON(JsonNode poLineObject, AgentInfoDTO agentInfo) {
+        StgPoLineItem stgPoLineItem = new StgPoLineItem();
+
+        stgPoLineItem.setPoNumber(poLineObject.get("PURCHASEORDERNUMBER").asText());
+        stgPoLineItem.setPoLine(poLineObject.get("LINENUMBER").asLong());
+        stgPoLineItem.setShipmentQty(poLineObject.get("ORDEREDPURCHASEQUANTITY").asLong());
+        stgPoLineItem.setScheduleDate(new Date(poLineObject.get("DELIVERYDATE").asLong()));
+        stgPoLineItem.setDateOrgPromised(new Date(poLineObject.get("CONFIRMEDDELIVERYDATE").asLong()));
+        stgPoLineItem.setPartNumber(poLineObject.get("ITEMNUMBER").asText());
+        stgPoLineItem.setSupplier(poLineObject.get("ORDERVENDORACCOUNTNUMBER").asText());
+        stgPoLineItem.setSupplierPartNumber(poLineObject.get("EXTERNALITEMNUMBER").asText());
+        stgPoLineItem.setPoLineStatus(poLineObject.get("PURCHASEORDERLINESTATUS").asText()); /// TODO: Multiple Field given
+        stgPoLineItem.setInspRequired(poLineObject.get("ITEMRELATION").asText());
+        stgPoLineItem.setHostOrganization(poLineObject.get("dataAreaId").asText());
+        stgPoLineItem.setHostLastImportDate(new Date(poLineObject.get("TTCREATEDDATETIME_PURCHTABLE").asLong()));
+        stgPoLineItem.setHostLastModifiedDate(new Date(poLineObject.get("TTMODIFIEDDATETIME_PURCHTABLE").asLong()));
+
+        return stgPoLineItem;
+    }
+
+    public StgPoLineItemClause populatePoLineItemClauseFromJSON(JsonNode poLineItemClauseObject, AgentInfoDTO agentInfo) {
+        StgPoLineItemClause stgPoLineItemClause = new StgPoLineItemClause();
+
+        stgPoLineItemClause.setTransType("A");
+        stgPoLineItemClause.setrStatus("A");
+
+        stgPoLineItemClause.setPoNumber(poLineItemClauseObject.get("PURCHASEORDERNUMBER").asText());
+        stgPoLineItemClause.setPoLine(poLineItemClauseObject.get("LINENUMBER").asLong());
+        stgPoLineItemClause.setClauseCode(poLineItemClauseObject.get("NAME").asText()); // TODO: Field Name Given : NAME & TYPEID
+        stgPoLineItemClause.setClauseDesc(poLineItemClauseObject.get("NOTES").asText()); // TODO: Field Name Given : NOTES & TYPEID
+        stgPoLineItemClause.setHostOrganization(poLineItemClauseObject.get("DataEntity").asText());
+        stgPoLineItemClause.setHostLastImportDate(new Date(poLineItemClauseObject.get("CREATEDDATETIME1").asLong()));
+        stgPoLineItemClause.setHostLastModifiedDate(new Date(poLineItemClauseObject.get("Modified_Date").asLong()));
+
+        return stgPoLineItemClause;
+    }
+
     public StgProject getProject(){
         StgProject stgProject = new StgProject();
         stgProject.setProject("PROJID");

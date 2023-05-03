@@ -2,6 +2,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
@@ -17,6 +18,8 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -860,100 +863,288 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
     @Override
     public Boolean processAgentRouting(InterfaceAgentLogDTO interfaceAgentLogDTO) throws  Exception {
         Boolean response = false;
-        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
+        Map<String, Boolean> operationMap = new HashMap<>();
         try {
-            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
-
-            SessionFactory sessionFactoryD365 = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
-
-            if (agentOptions.companyID.isEmpty()) {
-                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing filter 'Company ID' is empty");
-                return false;
-            }
-
-            Date lastRan = null;
+            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+//            if(isNullorEmpty(d365ToQAOptions.routingAllowablePlants)) {
+//                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+//                        "Routing agent Error: 'Plant Code' is empty");
+//                return false;
+//            }
+            String[] plantCodes = null; //TODO: = d365ToQAOptions.routingAllowablePlants.split(";");
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
             String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
-            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING", interfaceTimeZoneId);
-            lastRan = hostDateObj.getDateModified();
-
-            Date hostRecordDate = null;
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ROUTING");
+            Date lastRan = hostDateObj.getDateModified();
             Date currentDate = null;
 
-            if (!isNull(sessionFactoryD365)) {
-                Session session = sessionFactoryD365.openSession();
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+            try {
+                Date maxDateForCurrentPlantCode = null;
+                for (String plantCode : plantCodes) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+                    maxDateForCurrentPlantCode = lastRan;
+//                    String url = originalUrl.replace("%plantCode%", plantCode);
+//                    ArrayNode hostRoutings = getHostRecords(restService, url, logDTO);
+                    List<JsonNode> hostRoutingLost = null; // TODO: = sortJSONByDate(hostRoutings, "Andat", "Aedat");
+                    for (JsonNode routeHeader : hostRoutingLost) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+                        Date hostRecordDate = new Date(routeHeader.get("hostLastModifiedDate").asLong());
+                        ArrayNode routeItems = (ArrayNode) routeHeader.get("RouteHeaderToItem").get("results");
+                        for(JsonNode routing : routeItems) {
+
+                            ObjectMapper objectMapper = new ObjectMapper();
+                            JsonNode routingJson = objectMapper.createObjectNode(); // TODO: populate through API
+                            StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(routingJson, agentInfo);
+
+                            stgRouting.setHostOrganization(plantCode);
+                            stgRouting.setHostLastModifiedDate(hostRecordDate);
+                            stgRouting.setHostLastImportDate(hostLastImportDate);
+                            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    "Routing  record: " + stgRouting.getRouteCode() + "; Plant Code : " + plantCode);
+//                            boolean validated = validateRoutingRecord(stgRouting.getOperationCode(), stgRouting.getStepOrder(), routing.get("Lief").asText(), logDTO);
+//                            if(!validated) {
+//                                continue;
+//                            }
+//                            response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logDTO.getLogs());
+//
+//                            response = populateOperationCodeForRouting(stgRouting, operationMap, logDTO);
+                        }
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
+                        }
+                    }
+//                    currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentRouting", logDTO);
+        } finally {
+            completeAgentLogForAgent("Routing", logDTO);
+        }
+        return response;
+    }
+
+    @Override
+    public Boolean processAgentPoLine(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+
+        try {
+
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Item");
+
+            D365ToQAOptions agentOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            if (agentOptions.companyID.isEmpty()) {
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line filter 'companyID' is empty");
+                return  false;
+            }
+            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            String viewStr = "TIPQA_PO_LINE_ITEM_V";
+            String viewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDel));
+            String viewStrClause = "TIPQA_PO_LINE_CLAUSE_V";
+            String viewNameForClause = getFullyQualifiedViewName(viewStrClause, getSchemaName(sessionFactoryDel));
+//            Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
+
+//            if (!isMainViewPresent) {
+//                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View: " + viewName + " is missing", logs);
+//                return false;
+//            }
+
+            response = processSubTaskPoLineItem(agentInfo, logId, viewName, agentOptions, sessionFactoryDel,  logs);
+            response &= insertItemClauseRelatedToQualityClause(agentInfo, logId, viewNameForClause, agentOptions, sessionFactoryDel,  logs);
+
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceD365ToTipQaService.processAgentPoLine", interfaceAgentLogDTO);
+        } finally {
+            completeAgentLogForAgent("PO Line", interfaceAgentLogDTO);
+        }
+        return response;
+    }
+
+    private Boolean processSubTaskPoLineItem(AgentInfoDTO agentInfo, long logId, String viewName, D365ToQAOptions agentOptions,
+                                             SessionFactory sessionFactoryDel, List<AgentLogDTO> logs) throws Exception{
+        Boolean response = true;
+        try {
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Item");
+            if (!isNull(sessionFactoryDel)) {
+                Date poLineTimeStamp = null;
+                Date hrdNoteTimeStamp = null;
+                Date lnNoteTimeStamp = null;
+
+                String poLineTable = "PO_LINE_ITEM_TABLE";
+                String hrdNoteTable = "PO_LINE_HARD_NOTE_TABLE";
+                String lnNoteTable = "PO_LINE_LN_NOTE_TABLE";
+
+                String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+                GHostTableDates poLineObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineTable, interfaceTimeZoneId);
+                poLineTimeStamp = poLineObj.getDateModified();
+
+                GHostTableDates hrdNoteObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), hrdNoteTable, interfaceTimeZoneId);
+                hrdNoteTimeStamp = hrdNoteObj.getDateModified();
+
+                GHostTableDates lnNoteObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), lnNoteTable, interfaceTimeZoneId);
+                lnNoteTimeStamp = lnNoteObj.getDateModified();
+
+                Date hostPoLineTimeStamp = null;
+                Date hostHrdNoteTimeStamp = null;
+                Date hostLnNoteTimeStamp = null;
+                Date currentPoLineTimeStamp = null;
+                Date currentHrdNoteTimeStamp = null;
+                Date currentLnNoteTimeStamp = null;
+                String viewStr = "TIPQA_PO_LINE_ITEM_V";
                 try {
-                    String viewStr = "TIPQA_ROUTINGS_V";
-                    String routeViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryD365));
-//                    boolean mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryD365, viewStr, agentInfo);
-//                    if (!mainViewPresent) {
-//                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-//                                "Routing agent Error: " + routeViewName + " not found");
+//                    Boolean isMainViewPresent = interfaceD365ViewsToTipQaDAO.isViewPresent(sessionFactoryDel, viewStr, agentInfo);
+//
+//                    if (!isMainViewPresent) {
+//                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View: " + viewName + " is missing", logs);
 //                        return false;
 //                    }
-//
+
+                    //Under TQ-1788, it was instructued to use multiple timestamp and we are saving all timestamp as well
+                    //this behavior is common to some other agent as well where view does not have last update field
+
+                    List<Object[]> poLines = null; // TODO: = interfaceD365ViewsToTipQaDAO.getPOLineItemData(viewName, poLineTimeStamp, hrdNoteTimeStamp,lnNoteTimeStamp, agentOptions, sessionFactoryDel, agentInfo);
+
 //                    // To check view version
-//                    VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
-//                    String warPath = context.getRealPath("");
-//                    versionInfoResponse = versionInfoService.getVersionInfo(warPath);
-//                    if (versionInfoResponse.getCostpointViewVersion() != null) {
-//                        String manifestViewVersion = versionInfoResponse.getCostpointViewVersion();
-//                        Boolean viewVersionMatch = interfaceDeltekToTipQaDAO.isViewVersionMatch(sessionFactoryD365, agentOptions, routeViewName,
-//                                lastRan, agentInfo, manifestViewVersion);
-//                        if (!viewVersionMatch) {
-//                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing agent Error: " + routeViewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
-//                            return false;
+//                    if (poLines.size() > 0 && poLines.get(0) != null) {
+//                        Object[] hostRecord = poLines.get(0);
+//                        VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
+//                        String warPath = context.getRealPath("");
+//                        versionInfoResponse = versionInfoService.getVersionInfo(warPath);
+//                        if (versionInfoResponse.getCostpointViewVersion() != null) {
+//                            String viewVersion = (String) hostRecord[28]; // view version from view
+//                            if (!versionInfoResponse.getCostpointViewVersion().equals(viewVersion)) {
+//                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line View: " + viewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
+//                                return false;
+//                            }
 //                        }
 //                    }
 
-                    String operationViewStr = "TIPQA_ROUTE_OPERATIONS_V";
-                    String operationViewName = getFullyQualifiedViewName(operationViewStr, getSchemaName(sessionFactoryD365));
-//                    mainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryD365, operationViewStr, agentInfo);
-//                    if (!mainViewPresent) {
-//                        agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-//                                "Routing agent Error: " + operationViewName + " not found");
-//                        return false;
-//                    }
-                    List<String> viewNames = new ArrayList<>();
-                    viewNames.add(routeViewName);
-                    viewNames.add(operationViewName);
-                    List<Object[]> hostRouting = null; /// TODO; = interfaceDeltekToTipQaDAO.getRoutingDataFromView(viewNames, lastRan, agentOptions,sessionFactoryD365, agentInfo);
+                    currentPoLineTimeStamp = poLineTimeStamp;
 
-                    currentDate = lastRan;
+                    currentHrdNoteTimeStamp = hrdNoteTimeStamp;
 
-                    for (Object[] queryResult : hostRouting) {
+                    currentLnNoteTimeStamp = lnNoteTimeStamp;
+
+
+                    for (Object[] queryResult : poLines) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
                             break;
                         }
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Routing record: " + (String) queryResult[4], logs);
-
-                        hostRecordDate = (Date) queryResult[0];
+                                "Po Line Item record: " + (String) queryResult[3], logs);
 
                         ObjectMapper objectMapper = new ObjectMapper();
-                        JsonNode routingJson = objectMapper.createObjectNode(); // TODO: populate through API
-                        StgRouting stgRouting = interfaceD365ViewsToTipQaDAO.populateRoutingFromJSON(routingJson, agentInfo);
+                        JsonNode poLineJson = objectMapper.createObjectNode(); // TODO: populate through API
+                        StgPoLineItem stgPoLineItem = interfaceD365ViewsToTipQaDAO.populatePoLineFromJSON(poLineJson, agentInfo);
 
-                        stgRouting.setHostLastModifiedDate(hostRecordDate);
-                        stgRouting.setHostLastImportDate(dateUtils.getCurrentUTCDate());
+                        hostPoLineTimeStamp = (Date) queryResult[0];
+                        hostHrdNoteTimeStamp =(Date) queryResult[1];
+                        hostLnNoteTimeStamp = (Date) queryResult[2];
 
-//                        response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
-                        if (canUpdateCurrentDate(hostRecordDate, currentDate)) {
-                            currentDate = hostRecordDate;
+//                        response = stgPoLineDAO.savePoLine(stgPoLineItem, true, logId, agentInfo, logs);
+
+                        if (!isNull(hostPoLineTimeStamp) && canUpdateCurrentDate(hostPoLineTimeStamp, currentPoLineTimeStamp)) {
+                            currentPoLineTimeStamp = hostPoLineTimeStamp;
+                        }
+                        if (!isNull(hostHrdNoteTimeStamp) && canUpdateCurrentDate(hostHrdNoteTimeStamp, currentHrdNoteTimeStamp)) {
+                            currentHrdNoteTimeStamp = hostHrdNoteTimeStamp;
+                        }
+                        if (!isNull(hostLnNoteTimeStamp) && canUpdateCurrentDate(hostLnNoteTimeStamp, currentLnNoteTimeStamp)) {
+                            currentLnNoteTimeStamp = hostLnNoteTimeStamp;
                         }
                     }
                 } finally {
-                    interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
-                    session.close();
+                    interfaceDAO.setAgentHostTableDate(poLineObj, currentPoLineTimeStamp, poLineTimeStamp, interfaceTimeZoneId);
+                    interfaceDAO.setAgentHostTableDate(hrdNoteObj, currentHrdNoteTimeStamp, hrdNoteTimeStamp, interfaceTimeZoneId);
+                    interfaceDAO.setAgentHostTableDate(lnNoteObj, currentLnNoteTimeStamp, lnNoteTimeStamp, interfaceTimeZoneId);
+                    agentLog.pushAgentLog(logs, true);
                 }
             }
-
-        } catch (Exception e) {
-            logExceptionForAgent(e, "InterfaceD365ToTipQAService.processAgentRouting", interfaceAgentLogDTO);
         } finally {
-            completeAgentLogForAgent("Routing", interfaceAgentLogDTO);
+            agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Item");
+        }
+        return response;
+    }
+
+    private Boolean insertItemClauseRelatedToQualityClause(AgentInfoDTO agentInfo, long logId, String viewName, D365ToQAOptions agentOptions,
+                                                           SessionFactory sessionFactoryDel, List<AgentLogDTO> logs) throws Exception{
+        Boolean response = false;
+        try {
+
+            if (!isNull(sessionFactoryDel)) {
+                String poLineClauseTable = "PO_LINE_CLAUSE_TABLE";
+                String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+
+                GHostTableDates poLineClauseObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(),
+                        poLineClauseTable, interfaceTimeZoneId);
+
+                Date poLineClauseTimeStamp = null;
+                poLineClauseTimeStamp = poLineClauseObj.getDateModified();
+
+                Date hostPoLineClauseTimeStamp = null;
+                Date currentPoLineClauseTimeStamp = null;
+
+                try {
+                    List<Object[]> hostQualityClause = null; // TODO: = interfaceDeltekToTipQaDAO.getPOLineClauseData(viewName, poLineClauseTimeStamp,agentOptions, sessionFactoryDel, agentInfo);
+
+                    // To check view version
+//                    if (hostQualityClause.size() > 0 && hostQualityClause.get(0) != null) {
+//                        Object[] hostRecord = hostQualityClause.get(0);
+//                        VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
+//                        String warPath = context.getRealPath("");
+//                        versionInfoResponse = versionInfoService.getVersionInfo(warPath);;
+//                        if (versionInfoResponse.getCostpointViewVersion() != null) {
+//                            String viewVersion = (String) hostRecord[6]; // view version from view
+//                            if (!versionInfoResponse.getCostpointViewVersion().equals(viewVersion)) {
+//                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line Clause  View: " + viewName + ": TIPQA costpoint view version mismatch. Please contact your administrator.", logs);
+//                                return false;
+//                            }
+//                        }
+//                    }
+
+                    currentPoLineClauseTimeStamp = poLineClauseTimeStamp;
+
+                    for (Object[] queryResults : hostQualityClause) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+                        ObjectMapper objectMapper = new ObjectMapper();
+                        JsonNode poLineItemClauseJson = objectMapper.createObjectNode(); // TODO: populate through API
+                        StgPoLineItemClause stgPoLineItemClause = interfaceD365ViewsToTipQaDAO.populatePoLineItemClauseFromJSON(poLineItemClauseJson, agentInfo);
+
+                        hostPoLineClauseTimeStamp = (Date) queryResults[0];
+
+//                        response = stgPoLineDAO.savePoLineItemClasue(stgPoLineItemClause, true, logId, agentInfo, logs);
+                        if (!isNull(hostPoLineClauseTimeStamp) && canUpdateCurrentDate(hostPoLineClauseTimeStamp, currentPoLineClauseTimeStamp)) {
+                            currentPoLineClauseTimeStamp = hostPoLineClauseTimeStamp;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(poLineClauseObj, currentPoLineClauseTimeStamp, poLineClauseTimeStamp, interfaceTimeZoneId);
+                }
+            }
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaService.insertItemClauseRelatedToQualityClause: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaService.insertItemClauseRelatedToQualityClause: ", e);
+        }
+        finally {
+            agentLog.pushAgentLog(logs, true);
         }
         return response;
     }
