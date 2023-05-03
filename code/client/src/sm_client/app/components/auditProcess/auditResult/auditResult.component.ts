@@ -2117,6 +2117,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     checkForCaRequired() {
         let isCaRequired = false;
         let displayGenerateCa = false;
+        this.convertToTorFValues();
         if (this.auditCriteriaGridData) {
             for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
                 if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
@@ -2138,7 +2139,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
         }
         this.setCaRequired(displayGenerateCa);
-        this.convertToTorFValues();
         return displayGenerateCa;
     }
 
@@ -2146,7 +2146,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         // Somehow it will setting caRequired to "true" or "false". Have to convert back to T and F
         if (this.auditCriteriaGridData) {
             for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
-                if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
+                let value: any = this.auditCriteriaGridData[i].amResult.caRequired;
+                if (value === "T" || value === true) {
                     this.auditCriteriaGridData[i].amResult.caRequired = "T";
                 } else {
                     this.auditCriteriaGridData[i].amResult.caRequired = "F";
