@@ -320,8 +320,8 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
 
     updateRIDateDetail(self) {
         console.log('updateRiIdentifciation');
-        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
+        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
 
         let uiLayout = {
             "RIDrawerView": RIDrawerView,

@@ -316,7 +316,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     deleteSkillLevel () {
-        let dataGrid = getGridInstance( this.operationCodeSkillLevelRelationListGridContainer );
+        let dataGrid = this.skillRelationGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
             $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
@@ -328,8 +328,8 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             let self = this;
             lodash.forEach( rowKeys, ( row, key ) => {
                 $log.info( 'clickDelete row', row );
-                let rIndex = dataGrid.gridGetRowIndexByKey( self.operationCodeSkillLevelRelationListGridContainer, row );
-                dataGrid.gridDeleteRow( self.operationCodeSkillLevelRelationListGridContainer, rIndex );
+                let rIndex = dataGrid.getRowIndexByKey( row );
+                dataGrid.deleteRow(rIndex);
             } );
         }
     }

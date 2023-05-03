@@ -53,7 +53,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].VISIBLE_ATTACHMENT}}">{{vari[0].VISIBLE_ATTACHMENT}}</label>
-                <tip-attachment-bar 
+                <tip-attachment-bar #visibleAttachment
                     [vari]="vari"
                     [(settings)]="visibleAttachmentSettings"
                     (saveAttachmentGrp)="saveVisibleAttachment($event)"
@@ -83,7 +83,7 @@
                     [ngxSummernoteDisabled]="summernoteDisabled"
             >
             </div>
-            <tip-attachment-bar 
+            <tip-attachment-bar #specificInstructionAttachment
                     [vari]="vari"
                     [(settings)]="specificInstructionAttachmentSettings"
                     (saveAttachmentGrp)="saveSpecificInstructionVisibleAttachment($event)"
@@ -133,7 +133,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].VISIBLE_ATTACHMENT}}">{{vari[0].VISIBLE_ATTACHMENT}}</label>
-                            <tip-attachment-bar 
+                            <tip-attachment-bar #auditTrailVisibleAttachment
                                         [vari]="vari"
                                         [(settings)]="auditTrailVisibleAttachmentSettings"
                                         (focus)="helpModalListener(vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:7')"
@@ -147,7 +147,7 @@
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}">{{vari[0].SPECIFIC_INSTRUCTIONS}}</label>
                             <div id="auditTrialDataSegment" [(ngModel)]="specificInstructionAuditTrailSelectedRecord.specificInstruction" class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
-                            <tip-attachment-bar 
+                            <tip-attachment-bar #specificInstructionAuditTrailAttachment
                             [vari]="vari"
                             [(settings)]="specificInstructionAuditTrailAttachmentSettings"
                             (focus)="helpModalListener(vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:8')"
