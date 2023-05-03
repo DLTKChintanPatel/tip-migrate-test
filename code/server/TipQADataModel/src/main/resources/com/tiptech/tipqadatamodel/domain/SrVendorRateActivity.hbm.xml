@@ -3,9 +3,9 @@
 <!-- Generated Aug 16, 2017 5:59:12 PM  -->
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.SrVendorRateActivity" optimistic-lock="version" table="SR_VENDOR_RATE_ACTIVITY">
-    <id name="rateFk" type="long">
+    <property name="rateFk" type="long">
       <column name="RATE_FK" precision="10" scale="0" not-null="true"/>
-    </id>
+    </property>
     <property name="ratingType" type="string">
       <column length="1" name="RATING_TYPE" not-null="true">
         <comment>Rating Type: S-Supplier, P-PartNumber, or C-Commodity.</comment>
@@ -70,7 +70,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "SR_VENDOR_RATE_ACTIVITY002" ON "SR_VENDOR_RATE_ACTIVITY" ("RATING_FK", "RATING_TYPE")
+      CREATE INDEX "SR_VENDOR_RATE_ACTIVITY002" ON "SR_VENDOR_RATE_ACTIVITY" ("RATE_FK", "RATING_TYPE")
     </create>
     <drop></drop>
   </database-object>
