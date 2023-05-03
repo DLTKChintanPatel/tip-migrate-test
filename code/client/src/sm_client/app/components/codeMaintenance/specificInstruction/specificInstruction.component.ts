@@ -20,6 +20,7 @@ import { OperationFindFormComponent } from '../../common/findFormAngular/operati
 import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { RouteCodeFindFormComponent } from '../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 export interface StateInfoObjectType  {
 	state: any;
@@ -370,6 +371,10 @@ export class SpecificInstructionComponent extends BaseComponentController implem
     }
 
     openOperationCodeDetails() {
+        if(this.domain.isNew) {
+            this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         let stateParams = {};
         let stateInfoObj = this.getStateInfoForOpCodeRedirection();
         let { state, accessType } = stateInfoObj;
