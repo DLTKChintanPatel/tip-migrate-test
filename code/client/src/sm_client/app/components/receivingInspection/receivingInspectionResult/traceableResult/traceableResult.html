@@ -645,7 +645,7 @@
 <tip-data-segment-find-form [lang]="vari[0]"  *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
 </tip-data-segment-find-form>
 
-<tip-spc-results-details *ngIf="spcResultDetailsComponent.componentLoaded"></tip-spc-results-details>
+<spc-past-results-details-standalone *ngIf="spcResultDetailsComponent.componentLoaded"></spc-past-results-details-standalone>
 <tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]">
 </tip-info-drill-down>
 <tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="linkedNcCreationPrompt.componentLoaded"></tip-linked-nc-creation-prompt>
