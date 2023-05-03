@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2023
     mods by: Enosis
        date: 03/05/2023
-   versions: 10.0.0.15
+   versions: 10.0.0.17
       issue: TWJ-7854
        desc: 
      01. Add mixed case "Supplier Name" in AM > Audit Management Query Builder dropdown
@@ -36,9 +36,9 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @cnt int
-select @filename = 'AM_AUDIT_MAN'
+select @filename = 'm230503a'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.15';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.17';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename 
