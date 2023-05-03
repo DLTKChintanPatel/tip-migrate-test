@@ -204,7 +204,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     sortableOptionsCustomDataCaptureView: TipUiSortableOptions;
     editedCustomDataCalcId: number;
     completionQty: number;
-    orderOperationQty: number;
+    stepOperationQty: number;
     currentCmpltQty: number;
     openQty: number;
     updatePctCmplt: number;
@@ -4582,9 +4582,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     showPartialCompleteModal(): void {
-        this.orderOperationQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty ? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty : 0;
+        this.stepOperationQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty ? this.domain.currentOperationInfo.woOperationStepRecord.stepQty : 0;
         this.currentCmpltQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
-        this.openQty = this.orderOperationQty - this.currentCmpltQty;
+        this.openQty = this.stepOperationQty - this.currentCmpltQty;
         this.updatePctCmplt = null;
         showModal("#partialCompletionModal");
     }
@@ -7697,7 +7697,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         };
         $log.info("SessionVars save obj:", params);
         this.shopFloorExecutionService.saveSFSessionVars(params).subscribe(result => {
-            if (result.message) {
+            if (result?.message) {
                 this.showWarningMessageOk(result.message);
             }
         });
@@ -8015,7 +8015,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.currentSelectedBatch = {};
         this.updateBatchLockStatus(0, false);
         this.setCurrentBatchSerialNumbers();
-        let orderQty = !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty :
+        let orderQty = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty :
         this.getStepQty();
         if (orderQty === 1) {
             this.domain.currentSelectedBatch.quantity = 1;
@@ -9059,7 +9059,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     getStepQty() {
-        return this.domain.currentOperationInfo.woOperationStepRecord.stepQty ?
+        return !objectIsEmpty(this.domain.currentOperationInfo) && !objectIsEmpty(this.domain.currentOperationInfo.woOperationStepRecord) &&
+          this.domain.currentOperationInfo.woOperationStepRecord.stepQty ?
             this.domain.currentOperationInfo.woOperationStepRecord.stepQty :
             this.domain.selectedWorkOrderData.orderQty ? this.domain.selectedWorkOrderData.orderQty : 0;
     }

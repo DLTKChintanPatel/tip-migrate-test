@@ -1195,6 +1195,11 @@ export class SfeListService {
                     return (openNcCnt && openNcCnt > 0 ) ? true : false;
                 },
             },
+            {
+                "alignment": 'center',
+                "dataField": 'stepQty',
+                "caption":   lang['STEP_QUANTITY']
+            }
         ];
         return columns;
     }
