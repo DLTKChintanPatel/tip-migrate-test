@@ -37,7 +37,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'AM_AUDIT_MAN';
+  filename := 'o230503a';
   res := update_BEGIN_step(filename, '10.0.0.17');
   IF res = 1 then
     BEGIN
