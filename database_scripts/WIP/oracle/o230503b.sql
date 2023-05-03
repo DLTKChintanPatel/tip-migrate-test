@@ -38,7 +38,9 @@ BEGIN
 	    JOIN all_cons_columns c ON
 	    c.table_name = x.table_name AND c.CONSTRAINT_NAME = x.CONSTRAINT_NAME 
 	    WHERE x.TABLE_NAME = 'SR_VENDOR_RATE_ACTIVITY' AND x.CONSTRAINT_TYPE = 'P' AND c.column_name NOT IN ('RATING_TYPE', 'V_NUMBER', 'SITE_CODE', 'PART_NUMBER', 'COMM_REF', 'R_YR', 'R_MNT', 'BUSINESS_UNIT', 'RI_ACTIVITY', 'PO_ACTIVITY', 'NC_ACTIVITY');
-	    EXECUTE IMMEDIATE 'alter table SR_VENDOR_RATE_ACTIVITY drop constraint "' || cName || '"';
+	    IF cName IS NOT NULL THEN
+		    EXECUTE IMMEDIATE 'alter table SR_VENDOR_RATE_ACTIVITY drop constraint "' || cName || '"';
+		END IF
     END;
 	  
 	  -- ----------------------------------------------------------------------
