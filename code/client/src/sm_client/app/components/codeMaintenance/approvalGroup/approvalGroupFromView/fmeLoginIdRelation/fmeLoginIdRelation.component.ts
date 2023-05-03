@@ -215,12 +215,6 @@ export class FmeLoginIdRelationComponent extends ApprovalGroupCommonController i
         return gridConfig;
     }
 
-
-    checkFieldOnEditorPreparation(key: string) {
-        let arr = ["useAsPrimary", "useAsEscalation", "appliesToApprovals"];
-        return arr.findIndex(val => val === key) >= 0;
-    }
-
     showFindFormEllipsis(data) {
         return !(this.relationIsScreenReadOnly || data.businessUnit !== this.userData.businessUnit);
     }
@@ -243,7 +237,8 @@ export class FmeLoginIdRelationComponent extends ApprovalGroupCommonController i
             "appliesToModule":    this.appliesToModule,
             "useAsPrimary":       "F",
             "useAsEscalation":    "F",
-            "appliesToApprovals": "F"
+            "appliesToApprovals": "F",
+            "appliesToDashboard": "F",
         };
         return params;
     }

@@ -215,12 +215,6 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
         return gridConfig;
     }
 
-
-    checkFieldOnEditorPreparation(key: string) {
-        let arr = ["useAsPrimary", "useAsEscalation", "appliesToApprovals", "appliesToDashboard"];
-        return arr.findIndex(val => val === key) >= 0;
-    }
-
     showFindFormEllipsis(data) {
         return !(this.relationIsScreenReadOnly || data.businessUnit !== this.userData.businessUnit);
     }
