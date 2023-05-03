@@ -1138,7 +1138,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
            // angular.element( '#WorkOrderFind' ).modal( 'show' );
             showModal('#WorkOrderFind');
             this.woFrom = 'main';
-            this.workOrderFindFormComponent.showFindForm();
+            this.workOrderFindFormComponent.showFindForm(false, false, 'parent');
         }, 0);
     }
 
@@ -1148,7 +1148,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
            // angular.element( '#WorkOrderFind' ).modal( 'show' );
             showModal('#WorkOrderFind');
             this.woFrom = 'tcc';
-            this.workOrderFindFormComponent.showFindForm();
+            this.workOrderFindFormComponent.showFindForm(false, false, 'parent');
         }, 0);
     }
 

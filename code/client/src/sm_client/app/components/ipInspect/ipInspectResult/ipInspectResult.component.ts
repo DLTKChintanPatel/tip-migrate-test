@@ -286,8 +286,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     self: IpInspectResultComponent;
     
     @ViewChild(TipUidFormComponent) tipUidFormComponent: TipUidFormComponent;
+
     spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
-    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set spcResultDetailsComponentInit(element: SpcPastResultsDetailsStandaloneComponent) {
+    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
         this.spcResultDetailsComponent.componentSetter(element);
     }
 

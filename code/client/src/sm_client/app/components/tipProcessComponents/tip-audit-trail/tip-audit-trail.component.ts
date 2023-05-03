@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewChecked, AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import $log from 'hlog';
 import { Subscription } from 'rxjs';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -10,6 +10,8 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import lodash from 'lodash';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
   attachmentSettings?: TipAttachmentSettings;
   memoText?: string;
@@ -20,7 +22,7 @@ interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
   templateUrl: './tip-audit-trail.component.html',
   styleUrls: ['./tip-audit-trail.component.scss']
 })
-export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit {
+export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
   @Input() vari: any[];
   @Output() loadAuditDataSegment = new EventEmitter<any>()
 
@@ -42,6 +44,9 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
     "NC": [ "NonconformHist", "NclineHist", "NclineDHist", "NclineCHist", "NclineClsHist" ]
   };
   subscriptions: Subscription[] = [];
+  auditTrailGridHelpers: GridHelper[];
+  allAuditTrailsLoaded: boolean;
+
   constructor(private angularDataService: AngularDataService) {
     this.userData = this.angularDataService.getUser().getUserData();
   }
@@ -67,6 +72,16 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
     });
   }
 
+  ngAfterViewChecked(): void {
+    if(lodash.size(this.auditGridComponents) > 0 && this.allAuditTrailsLoaded) {
+      this.allAuditTrailsLoaded = false;
+      for (let i = 0; i < this.allAuditTrails.length; i++) {
+        this.auditTrailGridHelpers[i] = new GridHelper(this.angularDataService, this.auditTrailGridContainers[i], this.auditTrailGridContainers[i], this.auditGridComponents.get(i).getGridInstance());
+        this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i,  this.allAuditTrails[i].tableName);
+      }
+    }
+  }
+
   ngOnDestroy() {
     this.subscriptions.forEach(r => r.unsubscribe());
   }
@@ -83,10 +98,12 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
     this.moduleAuditTablesMapper = {};
     this.allAuditTrails = [];
     this.getAllAuditTrails(moduleName, moduleParam, businessUnit).then(data => {
+      this.allAuditTrailsLoaded = true;
       this.auditTrailModule = (moduleName == "GT_CAL_RESULT") ? "GT" : moduleName;
       this.initAuditTrailGridHeader();
       this.initAuditTrailGridContainers();
-      this.initAuditTrailGridConfigs();
+      this.initAuditTrailGridHelpersWithNullValues();
+      this.initAuditTrailGridConfigsWithNullValues();
       this.initAuditTrailGridData();
       this.initAuditTrailMemoAttach();
       this.currentResultRemarkMemoText = "";
@@ -160,10 +177,10 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
     }
   }
 
-  private initAuditTrailGridConfigs() {
+  private initAuditTrailGridConfigsWithNullValues() {
     this.auditTrailGridConfigs = [];
     for (let i = 0; i < this.allAuditTrails.length; i++) {
-      this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i, this.allAuditTrails[i].tableName);
+      this.auditTrailGridConfigs[i] = null;
     }
   }
 
@@ -171,6 +188,13 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
     this.auditTrailGridData = [];
     for (let i = 0; i < this.allAuditTrails.length; i++) {
       this.auditTrailGridData[i] = this.getAuditTrailGridData(i);
+    }
+  }
+
+  private initAuditTrailGridHelpersWithNullValues() {
+    this.auditTrailGridHelpers = [];
+    for (let i = 0; i < this.allAuditTrails.length; i++) {
+      this.auditTrailGridHelpers[i] = null;
     }
   }
 
@@ -210,6 +234,9 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit 
     gridConfig.columns = this.getAuditTrailGridColumns(index);
     gridConfig.columnAutoWidth = true;
     gridConfig.wordWrapEnabled = true;
+    gridConfig.stateStoring = this.auditTrailGridHelpers[index].initGridStateStoring();
+    gridConfig.toolbar = this.auditTrailGridHelpers[index].getToolBarConfig(gridConfig.columns);
+
     gridConfig.onSelectionChanged = (e) => {
       $log.info('onSelectionChanged', e);
       this.loadAuditGridMemoAttach(e, tableName);

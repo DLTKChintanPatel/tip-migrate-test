@@ -23,7 +23,8 @@ import { RiNcHistoryModule } from "../../receivingInspectionModals/RiNcHistory/R
 import { RIAssociatedSubTierSuppliersListingModule } from "../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.module";
 import { RiLabelModule } from "../../receivingInspectionModals/riLabel/riLabel.module";
 import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
-import { SpcPastResultsStandaloneModule } from "../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone.module";
+import { SpcPastResultsStandaloneModule } from "../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.module";
+import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.module";
 
 
 @NgModule({
@@ -57,6 +58,7 @@ import { SpcPastResultsStandaloneModule } from "../../../statisticalProcessContr
     LinkedNcCreationPromptModule,
     DxHtmlEditorModule,
     DataSegmentFindFormModule,
+    SpcPastResultsDetailsModule,
   ],
   entryComponents: [],
   declarations: [NonTraceableResult]
