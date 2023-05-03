@@ -213,7 +213,12 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 this.selectedRelationKey = key;
             } else {
-                e.component.selectRowsByIndexes([this.tmBusinessUnitListData.indexOf(this.selectedRelationKey)]);
+                e.component.selectRowsByIndexes([this.tmBusinessUnitListData.indexOf(this.selectedRelationKey)]); 
+                if(e && lodash.isEmpty(e.currentSelectedRowKeys[0].jobCode)) {
+                    let dataGrid = this.dataGrid.getGridInstance();
+                    dataGrid.focus(dataGrid.getCellElement(this.tmBusinessUnitListData.indexOf(this.selectedRelationKey), 'jobCode'));
+                    dataGrid.editCell(this.tmBusinessUnitListData.indexOf(this.selectedRelationKey), 'jobCode');  
+                }
             }
         };
         gridConfig.stateStoring = this.tmBusinessUnitListGridListHelper.initGridStateStoring(this.domain.gridSettings);
