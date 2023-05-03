@@ -461,6 +461,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadgridData();
+                            this.multiSelectFindForm = false;
                         }
                     } else if (data.message == "LOGIN_ID_NOT_CONFIGURED") {
                         let warningMessage = this.vari[0].LOGIN_ID_NOT_CONFIGURED;
@@ -471,6 +472,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadgridData();
+                            this.multiSelectFindForm = false;
                         }
                     } else {
                         let warningMessage = data.message;
