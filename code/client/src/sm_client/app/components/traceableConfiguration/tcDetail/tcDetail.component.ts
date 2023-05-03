@@ -4437,7 +4437,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             this.tipSharedService.uiRouter.stateService.go( "app.traceableconfiguration.tcdetail", {}, { "reload": 'app.traceableconfiguration.tcdetail' } );
                         }, 0);
                     }
-                   
+                    hideModal('#tcCreateModal');
                 }
             }
         });
@@ -6056,38 +6056,38 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 let elementInUpperView = this.upperLevelView.find(item => item.elementId && item.elementId == key);
                 if (!key.includes('ev2') && !key.includes('ev3') && elementInUpperView) {
                     let data: any = {};
-                    data.elementId = key;
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch (this.lookUpUIElementById.get(key).elementType) {
+                    data.elementId = parseInt(key);
+                    data.guiElementsFk = this.lookUpUIElementById.get(data.elementId).guiElementsPk;
+                    switch (this.lookUpUIElementById.get(data.elementId).elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
                             data.textValue = this.customElementData[key];
-                            this.setRequiredCustomElementFieldLabelForWarning(data.textValue, key);
+                            this.setRequiredCustomElementFieldLabelForWarning(data.textValue, data.elementId);
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            this.setRequiredCustomElementFieldLabelForWarning(data.memoText, key);
-                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
+                            this.setRequiredCustomElementFieldLabelForWarning(data.memoText, data.elementId);
+                            if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             } else {
-                                data.textMtsn = this.lookUpUIElementById.get(key).prevMtsn;
+                                data.textMtsn = this.lookUpUIElementById.get(data.elementId).prevMtsn;
                             }
-                            if (this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if (this.lookUpUIElementById.get(data.elementId).attachmentSettings && this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
                             data.numberValue = Number(this.customElementData[key]);
-                            this.setRequiredCustomElementFieldLabelForWarning(data.numberValue, key);
-                            this.toleranceValidation(data.numberValue, key);
+                            this.setRequiredCustomElementFieldLabelForWarning(data.numberValue, data.elementId);
+                            this.toleranceValidation(data.numberValue, data.elementId);
                             break;
                         case 'date':
                         case 'datetime':
                             data.dateValue = this.customElementData[key] ? frmtDateDetailedToDate(this.customElementData[key], true) : null;
-                            this.setRequiredCustomElementFieldLabelForWarning(data.dateValue, key);
+                            this.setRequiredCustomElementFieldLabelForWarning(data.dateValue, data.elementId);
                             break;
                         default:
                             break;
