@@ -417,8 +417,10 @@ public class LoginController {
                 UserSettingsRequestDTO userSettingsRequest = new UserSettingsRequestDTO();
                 userSettingsRequest.setLoginId(response.getLoginId());
                 UserSettingsResponseDTO userSettingsResponseDTO = userSettingsService.getUserPreferences(userSettingsRequest);
-                JsonNode jsonNode = JsonHelper.stringToJSON(userSettingsResponseDTO.getLData());
-                currentSession.setAttribute("showDashboard", jsonNode.get("ShowDashboard"));
+                if (userSettingsResponseDTO != null && !StringHelper.isNullorEmpty(userSettingsResponseDTO.getLData())) {
+                    JsonNode jsonNode = JsonHelper.stringToJSON(userSettingsResponseDTO.getLData());
+                    currentSession.setAttribute("showDashboard", jsonNode.get("ShowDashboard"));
+                }
                 currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
                 currentSession.setAttribute("userLogin", response.getLoginId());
             }
