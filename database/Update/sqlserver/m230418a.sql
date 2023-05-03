@@ -2,14 +2,14 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
    mods by: Enosis
-   date: 18/04/2023
+   date: 04/18/2023
    versions: 10.0.0.17
    issue: TWJ-8818
    desc: Add columns ATTACHMENT_GRP and COMMENTS_MTSN in IM_MATERIAL_ALLOCATION table
 */
 
 DECLARE @filename varchar(10)
-select @filename = 'm231804a'
+select @filename = 'm230418a'
 DECLARE @res int
 
 DECLARE @ex int
