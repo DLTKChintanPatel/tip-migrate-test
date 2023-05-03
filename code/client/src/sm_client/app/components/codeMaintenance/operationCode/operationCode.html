@@ -73,7 +73,7 @@
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [(ngModel)]="domain.commonOperationCheckbox"></dx-check-box><label>{{vari[0].COMMON_OPERATION}}</label>
+                <dx-check-box [(ngModel)]="domain.commonOperationCheckbox" [disabled]="true"></dx-check-box><label>{{vari[0].COMMON_OPERATION}}</label>
             </div>
             <div class="col-md-3 col-sm-3">
                 <div class="row">
