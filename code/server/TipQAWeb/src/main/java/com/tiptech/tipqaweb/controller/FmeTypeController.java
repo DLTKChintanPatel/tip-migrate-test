@@ -57,7 +57,7 @@ public class FmeTypeController {
     public FmeTypeResponseDTO getFmeTypeList(@RequestBody BaseRequestDTO request) {
         FmeTypeResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeType"};
+        String[] menuAccessMapValues = {"FMEfrmFmeType1111"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
@@ -408,7 +408,7 @@ public class FmeTypeController {
     public FmeTypesForReportResponseDTO getFmeTypesForReport(@RequestBody BaseRequestDTO request) {
         FmeTypesForReportResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeTracking"};
+        String[] menuAccessMapValues = {"FMEfrmFmeTracking1100"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
