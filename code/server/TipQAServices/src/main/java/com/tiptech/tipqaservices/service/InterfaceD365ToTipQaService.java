@@ -45,7 +45,6 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.ArrayList;
 
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "InterfaceD365ToTipQaService")
@@ -1242,6 +1241,90 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             throw ex;
         }
         return response;
+    }
+
+    @Override
+    Boolean processAgentBom(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        int totalBomUpperRecCount = 0;
+        int totalBomLowerRecCount = 0;
+        try {
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "BOM");
+            D365ToQAOptions d365ToQAOptions = agentInfo.getInterfaceOptions().d365ToQAOptions;
+//            if(isNullorEmpty(sapOptions.bomAllowablePlants)) {
+//                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+//                        "Bom agent Error: 'Plant Code' is empty");
+//                return false;
+//            }
+//
+//            if(isNullorEmpty(sapOptions.bomCategoryTypes)) {
+//                agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+//                        "Bom agent Error: 'Bom Category Types' is empty");
+//                return false;
+//            }
+
+            String [] plantCodes = null; // TODO: = sapOptions.bomAllowablePlants.split(";");
+//            String [] bomCategoryTypes = d365ToQAOptions.bomCategoryTypes.split(";");
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+//            String originalUrl = getUrlForSAPAgent(EnumTypes.BACKGROUND_AGENT.BOM, sapOptions.sapAgentServiceNames, lastRan, agentInfo);
+//            originalUrl = originalUrl.replace("%bomCategoryTypes%", getMultiOrConditionalParamForAgentsRequestUrl("Stlan", bomCategoryTypes));
+//            InterfaceRestService restService = getSAPRestService(agentInfo);
+//            SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
+            try {
+                for(String plantCode : plantCodes) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+//                    String url = originalUrl.replace("%plantCode%", plantCode);
+                    Date maxDateForCurrentPlantCode = lastRan;
+                    ArrayNode hostBomUpperList = null; // TODO: = getHostRecords(restService, url, logDTO);
+                    Date hostLastImportDate = dateUtils.getDateTime();
+                    for (JsonNode bomUpper : hostBomUpperList) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+                        StgBomUpper stgBomUpper = interfaceD365ViewsToTipQaDAO.populateBomUpperFromJSON(bomUpper, agentInfo);
+                        stgBomUpper.setHostOrganization(plantCode);
+                        agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Bom record: " + stgBomUpper.getBomUpperId());
+//                        response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logDTO.getLogs());
+                        totalBomUpperRecCount++;
+                        JsonNode bomLowerNode = bomUpper.get("BOMHearderToItem");
+                        saveStgBomLower(bomLowerNode, logDTO, stgBomUpper.getBomUpperId());
+                        totalBomLowerRecCount++;
+                        Date hostRecordDate = stgBomUpper.getHostLastModifiedDate();
+                        if (hostRecordDate != null) {
+                            maxDateForCurrentPlantCode = hostRecordDate;
+                        }
+                    }
+//                    currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
+                }
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceD365ToTipQaService.processAgentBom", logDTO);
+
+        } finally {
+            completeAgentLogForAgent("Bom", logDTO);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_UPPER.getValue(), totalBomUpperRecCount);
+            utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.BOM_LOWER.getValue(), totalBomLowerRecCount);
+        }
+        return response;
+    }
+
+    private void saveStgBomLower(JsonNode bomLowerNode, InterfaceAgentLogDTO logDTO, Long upperBomId) throws Exception {
+        ArrayNode bomLowerList = (ArrayNode) bomLowerNode.get("results");
+        for (JsonNode bomLower : bomLowerList) {
+            StgBomLower stgBomLower = interfaceD365ViewsToTipQaDAO.populateBomLowerFromJSON(bomLower, logDTO.getAgentInfo());
+            //stgBomDAO.saveBomLower(stgBomLower, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+        }
     }
 
     @Override
