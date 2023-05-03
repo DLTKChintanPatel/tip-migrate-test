@@ -46,6 +46,7 @@ public class UidLabelController {
     @RequestMapping(value = "generateUidLabel", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
     public ResponseEntity<byte[]> generateUidLabel(@ModelAttribute UidLabelRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        //this end-point is being called from tip-uid-form component
         try {
             if (req != null && req.validate()) {
                 ReportResponseDTO attachment = uidLabelService.generateUidLabel(req);

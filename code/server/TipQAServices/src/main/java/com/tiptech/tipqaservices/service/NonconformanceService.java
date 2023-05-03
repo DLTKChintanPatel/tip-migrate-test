@@ -58,6 +58,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
+import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcCaCoLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
@@ -190,6 +192,9 @@ import com.tiptech.tipqaservices.dto.RiResultSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberSaveDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcNumResultsRegisterRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SpcSessionUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
@@ -466,6 +471,9 @@ public class NonconformanceService {
     @Autowired
     private ApprovalGroupService approvalGroupService;
 
+    @Autowired
+    private SpcService spcService;
+    
     @Autowired
     private WorkOrderService workOrderService;
 
@@ -4637,7 +4645,7 @@ public class NonconformanceService {
     private void performClosingRitualsForLinkedRecords(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList, boolean isFromInterface) throws Exception{
         //Close ip if ModLink is ip
         if(("IP").equals(ncRec.getModLinkFrom())){
-            String canCompleteIP = doIpModLinkClose(ncRec, isFromInterface);
+            String canCompleteIP = doIpModLinkClose(ncRec, isFromInterface, response);
             response.setMessage(canCompleteIP);
         } else if(("RI").equals(ncRec.getModLinkFrom())) {
             String canCompleteRI = doRiModLinkClose(ncRec, businessUnitList, req.getUserAcceptedAllWarnings());
@@ -6675,7 +6683,8 @@ public class NonconformanceService {
         if(ncTypeObj.getUseEmailForNc() == null || ncTypeObj.getUseEmailForNc().isEmpty()) {
             ncTypeObj.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
         }
-        if("T".equals(ncTypeObj.getUseEmailForNc())) {
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        if("T".equals(ncTypeObj.getUseEmailForNc()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
             notificationTemplateService.writeEmailRecordForNc(session, nonconform, ncTypeObj.getNotiTempltReassigned(), req.getReassignComntText(), false, null, req.getCcLoginId(), false, false, false, null);
         }
         return response;
@@ -8001,7 +8010,7 @@ public class NonconformanceService {
                 );
     }
 
-    private String doIpModLinkClose(Nonconform nonconformRec, boolean isFromInterface) throws Exception{
+    private String doIpModLinkClose(Nonconform nonconformRec, boolean isFromInterface, NcProcessToNextStatusResponseDTO res) throws Exception{
         String response = new String();
         List<String> buList = businessUnitService.getBusinessUnitList(nonconformRec.getBusinessUnit());
         IPInspectDetailRequestDTO ipRequest = new IPInspectDetailRequestDTO(false, nonconformRec.getBusinessUnit(), nonconformRec.getModLinkSn());
@@ -8107,6 +8116,9 @@ public class NonconformanceService {
         inspectionRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
         inspectionRequest.setIpCompletingFromLinkedNcClosing(true);
         SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest, isFromInterface);
+        if(inspectionRequest.isIsCompleting()) {
+            createSpcSessionAfterCompletingIpFromNc(ipResponse);
+        }
         boolean isSerializedInspection = ( inspectionRequest.getSerialNumbers() != null && !inspectionRequest.getSerialNumbers().isEmpty() );
         if (isSerializedInspection && inspectionRequest.isIsCompleting()) {
             IpRecord ipRecord = inspectionDAO.getIpRecord(inspectionRequest.getBusinessUnit(), inspectionRequest.getIpsn() );
@@ -8136,6 +8148,40 @@ public class NonconformanceService {
         return response;
     }
 
+    private void createSpcSessionAfterCompletingIpFromNc(IPInspectionResponseDTO ipResponse) {
+        List<InspectionCriteriaDTO> critList = ipResponse.getSpecificCriteriaDTOList();
+        IPInspectRecord ipRecord = ipResponse.getIpRec();
+        HashMap<Long, ArrayList<BigDecimal>> spcCritSnMap = new HashMap<>();
+        HashMap<Long, Long> sessionMap= new HashMap<>();
+        SpcSession spcSession = new SpcSession(ipRecord.getWorkOrder(), ipRecord.getOperationCode()
+        ,ipRecord.getPartNumber(), ipRecord.getPartRevision(), "FROMIP", ipRecord.getBusinessUnit(), "IP", ipRecord.getWorkCenter(), ipRecord.getIpsn());
+
+        SpcSessionUpdateRequestDTO spcReq = new SpcSessionUpdateRequestDTO();
+        spcReq.setSpcSession(spcSession);
+        spcReq.setBusinessUnit(ipRecord.getBusinessUnit());
+        spcReq.setIsNew(true);
+        critList.forEach(crit -> {
+            if(crit.getSpcCritSn() != null && crit.getMeasure() != null && crit.getMeasure().longValue() > 0L) {
+                if(!spcCritSnMap.containsKey(crit.getSpcCritSn())) {
+                    SpcSessionUpdateResponseDTO res = spcService.updateSaveSession(spcReq);
+                    sessionMap.put(crit.getSpcCritSn(), res.getSpcSession().getSessionSn());
+                    spcCritSnMap.put(crit.getSpcCritSn(), new ArrayList<>(Arrays.asList(crit.getMeasure())));
+                } else {
+                    spcCritSnMap.get(crit.getSpcCritSn()).add(crit.getMeasure());
+                }
+            }
+        });
+
+        for (Long key : spcCritSnMap.keySet()) {
+            SpcNumResultsRegisterRequestDTO req = new SpcNumResultsRegisterRequestDTO();
+            req.setCritSn(key);
+            req.setSessionSn(sessionMap.get(key));
+            req.setMeasures(spcCritSnMap.get(key));
+            req.setBusinessUnit(ipRecord.getBusinessUnit());
+            spcService.registerNumResults(req);
+        }
+    }
+    
     private String doRiModLinkClose(Nonconform nonconformRec, List<String> businessUnitList, boolean userAcceptedAllWarnings) throws Exception {
 
         String response = new String();

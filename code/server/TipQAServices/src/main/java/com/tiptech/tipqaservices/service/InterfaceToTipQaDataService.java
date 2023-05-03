@@ -7240,7 +7240,7 @@ public class InterfaceToTipQaDataService {
                         ", Receiver Num: " + stgReceiver.getReceiverNum() +
                         ". Unable to process since the receiving inspection has already been started.";
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, infoMsg, logs);
-                interfaceAgentNotificationService.handleAgentNotifications(infoMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                interfaceAgentNotificationService.handleAgentNotifications(infoMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications(), true);
             }
             response = false;
         }

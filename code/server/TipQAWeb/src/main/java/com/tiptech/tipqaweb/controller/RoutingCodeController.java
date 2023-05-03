@@ -29,6 +29,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author rs
@@ -41,13 +47,22 @@ public class RoutingCodeController {
     
     @Autowired
     private RoutingCodeService routingCodeService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/getRoutingList", method = RequestMethod.PUT)
     public RoutingListResponseDTO getRoutingList(@RequestBody RoutingListRequestDTO req){
         RoutingListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953"};
         try {
-            if (req != null && req.validate()) {
-                response = routingCodeService.getRoutingList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = routingCodeService.getRoutingList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -62,9 +77,15 @@ public class RoutingCodeController {
     @RequestMapping(value = "/getRoutingData", method = RequestMethod.PUT)
     public RoutingDataResponseDTO getRoutingData(@RequestBody RoutingDataRequestDTO req){
         RoutingDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953","SFEfrmManufacturingPlan822"};
         try {
-            if (req != null && req.validate()) {
-                response = routingCodeService.getRoutingData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = routingCodeService.getRoutingData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -78,9 +99,15 @@ public class RoutingCodeController {
     @RequestMapping(value = "/createSaveRoutingData", method = RequestMethod.PUT)
     public RoutingUpdateResponseDTO createSaveRoutingData(@RequestBody RoutingUpdateRequestDTO req){
         RoutingUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822","MDfrmRouting953"};
         try {
-            if (req != null && req.validate()) {
-                response = routingCodeService.createSaveRoutingData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = routingCodeService.createSaveRoutingData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -94,9 +121,15 @@ public class RoutingCodeController {
     @RequestMapping(value = "/deleteRoutingData", method = RequestMethod.PUT)
     public BaseDTO deleteRoutingData(@RequestBody RoutingDataRequestDTO req){
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953"};
         try {
-            if (req != null && req.validate()) {
-                response = routingCodeService.deleteRoutingData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = routingCodeService.deleteRoutingData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -110,9 +143,15 @@ public class RoutingCodeController {
     @RequestMapping(value = "/getRoutingOpCodes", method = RequestMethod.PUT)
     public RoutingOpResponseDTO getRoutingOpCodes(@RequestBody RoutingOpRequestDTO req){
         RoutingOpResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGOperation828","MDfrmOperation953"};
         try {
-            if (req != null && req.validate()) {
-                response = routingCodeService.getRoutingOpCodes(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = routingCodeService.getRoutingOpCodes(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -126,9 +165,15 @@ public class RoutingCodeController {
     @RequestMapping(value = "/getAllRoutingOpCodes", method = RequestMethod.PUT)
     public RoutingOpResponseDTO getAllRoutingOpCodes(@RequestBody BaseRequestDTO req){
         RoutingOpResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953","SFEfrmGWorkOrders822"};
         try {
-            if (req != null && req.validate()) {
-                response = routingCodeService.getAllRoutingOpCodes(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = routingCodeService.getAllRoutingOpCodes(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -142,9 +187,15 @@ public class RoutingCodeController {
     @RequestMapping(value = "/reactivateRouting", method = RequestMethod.PUT)
     public RoutingUpdateResponseDTO reactivateRouting(@RequestBody RoutingUpdateRequestDTO req){
         RoutingUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try {
-            if (req != null && req.validate()) {
-                response = routingCodeService.reactivateRouting(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = routingCodeService.reactivateRouting(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -158,6 +209,7 @@ public class RoutingCodeController {
     @RequestMapping(value = "/getRoutingStepRelation", method = RequestMethod.PUT)
     public RoutingStepRelationResponseDTO getRoutingStepRelation(@RequestBody RoutingDataRequestDTO req){
         RoutingStepRelationResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = routingCodeService.getRoutingStepRelation(req, false);
@@ -174,9 +226,15 @@ public class RoutingCodeController {
     @RequestMapping(value = "/getRoutingAuditList", method = RequestMethod.PUT)
     public RoutingAuditListResponseDTO getRoutingAuditList(@RequestBody RoutingListRequestDTO req){
         RoutingAuditListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822", "MDfrmRouting953"};
         try {
-            if (req != null && req.validate()) {
-                response = routingCodeService.getRoutingAuditList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = routingCodeService.getRoutingAuditList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

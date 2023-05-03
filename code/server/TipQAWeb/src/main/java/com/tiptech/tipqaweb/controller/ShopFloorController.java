@@ -164,6 +164,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 
 /**
@@ -187,9 +193,13 @@ public class ShopFloorController {
     @Autowired
     private RecordLockingService recordLockingService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "sf/getWorkOrderList", method = RequestMethod.PUT)
     public SFEWorkOrderListResponseDTO getWorkOrderList(@RequestBody QueryRequestDTO req) {
         SFEWorkOrderListResponseDTO response;
+        //this end-point is not being called from front-end
         try {
             response = shopFloorService.getWorkOrderList(req);
         } catch (Throwable e) {
@@ -206,6 +216,7 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getTraceableItemList", method = RequestMethod.PUT)
     public SFETraceableItemListResponseDTO getTraceableItemList(@RequestBody QueryRequestDTO req) {
         SFETraceableItemListResponseDTO response;
+        //this end-point is not being called from front-end
         try {
             response = shopFloorService.getTraceableItemList(req);
         } catch (Throwable e) {
@@ -222,8 +233,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/supervisorValidate", method = RequestMethod.PUT)
     public SupervisorAuthenticateResponseDTO supervisorValidation(@RequestBody SupervisorAuthenticateRequestDTO req) {
         SupervisorAuthenticateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmLoginIdSetup318","SNfrmSnTestInsp5", "SFEfrmSfeProcess822", "TCMfrmMaterialAllocation998", "TCMfrmTransactionIn998", "TCMfrmTransactionOut998", "SNfrmSnConfiguration5",
+        "GTfrmGTCalibration231","IPfrmIpInspect4", "RIfrmRIInspect2"};
         try {
-            response = shopFloorService.validateSupervisor(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.validateSupervisor(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -236,6 +254,7 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/supervisorValidateForSamlUsers", method = RequestMethod.PUT)
     public SupervisorAuthenticateResponseDTO supervisorValidationForSamlUsers(@RequestBody SupervisorAuthenticateRequestDTO req) {
         SupervisorAuthenticateResponseDTO response = null;
+        //being called from the transfer component
         try {
             response = shopFloorService.validateSupervisorForSamlUsers(req);
         } catch (Exception e) {
@@ -250,8 +269,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sfe/loginValidate", method = RequestMethod.PUT)
     public SupervisorAuthenticateResponseDTO loginValidation(@RequestBody SupervisorAuthenticateRequestDTO req) {
         SupervisorAuthenticateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "IPfrmIpInspect4", "NCfrmNcProcess65", "SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.loginValidate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.loginValidate(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -265,8 +290,14 @@ public class ShopFloorController {
     public @ResponseBody
     AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody SerialNumberByStepRequestDTO req) {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGSerialAssignments822","SNfrmGSerialAssignments5", "SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.getAssignedSerialNumberForWOByStep(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getAssignedSerialNumberForWO(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -280,9 +311,15 @@ public class ShopFloorController {
     public @ResponseBody
     AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO(@RequestBody SerialAssignRequestDTO request) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGSerialAssignments822", "SNfrmGSerialAssignments5"};
         try {
-            if (request != null && request.validate()) {
-                response = shopFloorService.assignSerialNumbersToWO(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.assignSerialNumbersToWO(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(request.toString());
@@ -297,9 +334,15 @@ public class ShopFloorController {
     public @ResponseBody
     SerialAssignResponseDTO autoGenerateSerialNumbers(@RequestBody SerialAssignRequestDTO request) {
         SerialAssignResponseDTO response = new SerialAssignResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = shopFloorService.autoGenerateSerialNumbers(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.autoGenerateSerialNumbers(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(request.toString());
@@ -314,17 +357,23 @@ public class ShopFloorController {
     public @ResponseBody
     AssignedSerialNumberForWorkOrderResponseDTO autoAssignCustSerialNumbers(@RequestBody SerialAssignRequestDTO request) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGSerialAssignments822","SNfrmGSerialAssignments5"};
         try {
-            if (request != null && request.validate()) {
-                boolean success = shopFloorService.autoAssignCustSerialNumbers(request);
-                if (success == true) {
-                    WorkOrderRequestDTO req = new WorkOrderRequestDTO();
-                    req.setWorkOrder(request.getWorkOrder());
-                    req.setBusinessUnit(request.getBusinessUnit());
-                    response = shopFloorService.getAssignedSerialNumberForWO(req);
-                } else {
-                    
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    boolean success = shopFloorService.autoAssignCustSerialNumbers(request);
+                    if (success == true) {
+                        WorkOrderRequestDTO req = new WorkOrderRequestDTO();
+                        req.setWorkOrder(request.getWorkOrder());
+                        req.setBusinessUnit(request.getBusinessUnit());
+                        response = shopFloorService.getAssignedSerialNumberForWO(req);
+                    } else {
+
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(request.toString());
@@ -339,9 +388,15 @@ public class ShopFloorController {
     public @ResponseBody
     AssignedSerialNumberForWorkOrderResponseDTO reassignSerialNumbersToWO(@RequestBody SerialAssignRequestDTO request) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = shopFloorService.reassignSerialNumbersToWO(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.reassignSerialNumbersToWO(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(request.toString());
@@ -355,9 +410,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/unassignSerialNumbersFromWO", method = RequestMethod.PUT)
     public AssignedSerialNumberForWorkOrderResponseDTO unassignSerialNumbersFromWO(@RequestBody SerialAssignRequestDTO request) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = shopFloorService.unassignSerialNumbersFromWO(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.unassignSerialNumbersFromWO(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(request.toString());
@@ -371,9 +432,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getGSerialAssignRecord", method = RequestMethod.PUT)
     public SerialAssignGetResponseDTO getGSerialAssignRecord(@RequestBody SerialAssignGetRequestDTO request) {
         SerialAssignGetResponseDTO response = new SerialAssignGetResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnConfiguration5"};
         try {
-            if (request != null && request.validate()) {
-                response = shopFloorService.getGSerialAssignRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getGSerialAssignRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(request.toString());
@@ -388,8 +455,14 @@ public class ShopFloorController {
     public @ResponseBody
     SFEClockResponseDTO getViewTimeList(@RequestBody SFEClockRequestDTO req) {
         SFEClockResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.getViewTime(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getViewTime(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new SFEClockResponseDTO();
             logger.error(e.getMessage(), e);
@@ -403,8 +476,14 @@ public class ShopFloorController {
     public @ResponseBody
     SFEClockDTO getClockState(@RequestBody SFEClockRequestDTO req) {
         SFEClockDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502","IPfrmIpInspect4", "NCfrmNcProcess65", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5", "SNfrmSnConfiguration5"};
         try {
-            response = shopFloorService.getClockState(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getClockState(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new SFEClockDTO();
             logger.error(e.getMessage(), e);
@@ -418,10 +497,16 @@ public class ShopFloorController {
     SfeClockOnOffResponseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req, HttpServletRequest request) {
         SfeClockOnOffResponseDTO response = null;
         String machineName = request.getRemoteHost();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502","IPfrmIpInspect4", "NCfrmNcProcess65", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5", "SNfrmSnConfiguration5"};
         try {
-            if (req.validate()) {
-                req.getSfeClock().setClockFromMachine(machineName);
-                response = shopFloorService.saveDataWhenClockOnClockOffRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.validate()) {
+                    req.getSfeClock().setClockFromMachine(machineName);
+                    response = shopFloorService.saveDataWhenClockOnClockOffRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SfeClockOnOffResponseDTO();
@@ -435,8 +520,14 @@ public class ShopFloorController {
     public @ResponseBody
     SfeMultipleClockOnOffResponseDTO saveMultipleClockOnClockOffRecord(@RequestBody SaveMultipleDataClockOnClockOffRequestDTO req) {
         SfeMultipleClockOnOffResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502","IPfrmIpInspect4", "NCfrmNcProcess65", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5", "SNfrmSnConfiguration5"};
         try {
-            response = shopFloorService.saveDataWhenMultipleClockOnClockOffRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.saveDataWhenMultipleClockOnClockOffRecord(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new SfeMultipleClockOnOffResponseDTO();
             logger.error(e.getMessage(), e);
@@ -449,8 +540,14 @@ public class ShopFloorController {
     public @ResponseBody
     SfeClockOnOffResponseDTO saveMultiClockOffRecords(@RequestBody SaveClockOffRequestDTO req) {
         SfeClockOnOffResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502","IPfrmIpInspect4", "NCfrmNcProcess65", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5", "SNfrmSnConfiguration5"};
         try {
-            response = shopFloorService.saveMultiClockOffRecords(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.saveMultiClockOffRecords(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new SfeClockOnOffResponseDTO();
             logger.error(e.getMessage(), e);
@@ -463,8 +560,14 @@ public class ShopFloorController {
     public @ResponseBody
     BaseDTO startWorkOrderOperation(@RequestBody UpdateWorkOrderOperationStepsRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822", "SNfrmSnTestInsp5"};
         try {
-            shopFloorService.startWorkOrderOperation(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                shopFloorService.startWorkOrderOperation(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
@@ -476,8 +579,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/pwAdmin", method = RequestMethod.PUT)
     public sfePwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         sfePwAdminResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmGMotd326","SFEfrmManufacturingPlan822", "SFEfrmGOperation828", "MDfrmOperation953", "SFEfrmSnSpecInstruct828",
+        "SNfrmSnSpecInstruct218", "MDfrmRouting953", "MDfrmWorkOrder953", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5"};
         try {
-            response = shopFloorService.getPwAdmin(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getPwAdmin(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new sfePwAdminResponseDTO();
             logger.error(e.getMessage(), e);
@@ -489,8 +599,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/snSetup", method = RequestMethod.PUT)
     public snSetupResponseDTO getSnSetup() {
         snSetupResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953", "SNfrmSnSpecInstruct218","SFEfrmSnSpecInstruct828", "IPfrmIpInspect4", "RIfrmRIInspect2", "SNfrmSnTransHist214",
+        "SNfrmSnConfiguration5", "SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.getSnSetup();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getSnSetup();
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             response = new snSetupResponseDTO();
             logger.error(e.getMessage(), e);
@@ -502,10 +619,16 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getInstructionData", method = RequestMethod.PUT)
     public SFEInstructionDataResponseDTO getInstructionData(@RequestBody SFEInstructionDataRequestDTO req) {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822", "SFEfrmManufacturingPlan822", "MDfrmRouting953", "SNfrmSnTestInsp5"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.getInstructionData(req, null);
-                response.setInstructionsList(new ArrayList<>());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.getInstructionData(req, null);
+                    response.setInstructionsList(new ArrayList<>());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(req.toString());
@@ -521,9 +644,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getInstructionDataForGroupManagement", method = RequestMethod.PUT)
     public SfeInstructinoDataForGroupManagementResponseDTO getInstructionDataForGroupManagement(@RequestBody SfeInstructionDataForGroupManagementRequestDTO req) {
         SfeInstructinoDataForGroupManagementResponseDTO response = new SfeInstructinoDataForGroupManagementResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822", "SNfrmSnTestInsp5"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.getInstructionDataForGroupManagement(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.getInstructionDataForGroupManagement(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(req.toString());
@@ -539,9 +668,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/checkEligibilityToShowRevisionChangeWarning", method = RequestMethod.PUT)
     public CommonBooleanResponseDTO checkEligibilityToShowRevisionChangeWarning(@RequestBody SFEInstructionDataRequestDTO req) {
         CommonBooleanResponseDTO response = new CommonBooleanResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822", "SNfrmSnTestInsp5"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.checkEligibilityToShowRevisionChangeWarning(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.checkEligibilityToShowRevisionChangeWarning(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(req.toString());
@@ -557,9 +692,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/saveRevisionWarningAcknowledgment", method = RequestMethod.PUT)
     public CommonBooleanResponseDTO saveRevisionWarningAcknowledgment(@RequestBody SFEInstructionDataRequestDTO req) {
         CommonBooleanResponseDTO response = new CommonBooleanResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822", "SNfrmSnTestInsp5"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.saveRevisionWarningAcknowledgment(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.saveRevisionWarningAcknowledgment(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(req.toString());
@@ -575,7 +716,7 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/findWorkOrderList", method = RequestMethod.PUT)
     public SFEWorkOrderListResponseDTO findWorkOrderList(@RequestBody SFEFindWorkOrderRequestDTO req) {
         SFEWorkOrderListResponseDTO response;
-
+        //this method is being called from find-form
         try {
             response = shopFloorService.findWorkOrderList(req);
         } catch (Exception e) {
@@ -592,9 +733,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getOperationNotes", method = RequestMethod.PUT)
     public SFEOperationNotesResponseDTO getOperationNotes(@RequestBody SFEOperationNotesRequestDTO req) {
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmWorkOrder953", "SFEfrmSfeProcess822", "SNfrmSnTestInsp5"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.getOperationNotes(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.getOperationNotes(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(req.toString());
@@ -609,9 +756,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getMinStepSn", method = RequestMethod.PUT)
     public MinStepSnResponseDTO getMinStepSn(@RequestBody MinStepSnRequestDTO req) {
         MinStepSnResponseDTO response = new MinStepSnResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822", "SNfrmSnTestInsp5"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.getMinStepSn(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.getMinStepSn(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -624,9 +777,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getWorkOrderOperationStep", method = RequestMethod.PUT)
     public GWorkOrderOperationSteps getWorkOrderOperationStep(@RequestBody MinStepSnRequestDTO req) {
         GWorkOrderOperationSteps response = new GWorkOrderOperationSteps();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822", "SNfrmSnTestInsp5"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.getWorkOrderOperationStep(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.getWorkOrderOperationStep(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -638,8 +797,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getNoncompleteSnOperations")
     public WorkOrderSnOperationsListResponseDTO getNoncompleteSnOperations(@RequestBody WorkOrderSnOperationsListRequestDTO req) {
         WorkOrderSnOperationsListResponseDTO response = new WorkOrderSnOperationsListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"IPfrmIpInspect4", "SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.getOpenSnOperations(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getOpenSnOperations(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -652,9 +817,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/updateOperationNotes", method = RequestMethod.PUT)
     public SFEOperationNotesResponseDTO updateOperationNotes(@RequestBody SFEUpdateOperationNotesRequestDTO req) {
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.updateOperationNotes(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.updateOperationNotes(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(req.toString());
@@ -669,8 +840,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/woOperationStepCompletionQtyUpdate", method = RequestMethod.PUT)
     public WoOperationStepCompletionQtyUpdateResponseDTO updateWoOperationStepBasedOnCompletionQty(@RequestBody WoOperationStepCompletionQtyUpdateRequestDTO req) {
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.updateWoOperationStepBasedOnCompletionQty(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.updateWoOperationStepBasedOnCompletionQty(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error("Request Object Causing Error: " + req.toString());
@@ -684,8 +861,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/completeWorkOrderAfterCompeteAllWoSteps", method = RequestMethod.PUT)
     public WoOperationStepCompletionQtyUpdateResponseDTO completeWorkOrderAfterCompeteAllWoSteps(@RequestBody WoOperationStepCompletionQtyUpdateRequestDTO req) {
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.performCompletionWorkOrderUpdates(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.performCompletionWorkOrderUpdates(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -698,8 +881,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/changeWorkOrderStatusToWIPIfRel", method = RequestMethod.PUT)
     public BaseDTO changeWorkOrderStatusToWIPIfRel(@RequestBody GetWorkOrderOperationStepsForMassUpdateRequestDTO req) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65","SFEfrmSfeProcess822","SNfrmSnTestInsp5"};
         try {
-            response = shopFloorService.changeWorkOrderStatusToWIPIfRel(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.changeWorkOrderStatusToWIPIfRel(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -712,9 +901,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/shopRecordTools", method = RequestMethod.PUT)
     public SFEToolUsageResponseDTO getShopRecordTools(@RequestBody SFEToolUsageRequestDTO req) {
         SFEToolUsageResponseDTO response = new SFEToolUsageResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null) {
-                response = shopFloorService.getSFEToolUsage(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = shopFloorService.getSFEToolUsage(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             System.out.println(req.toString());
@@ -729,9 +924,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/saveTool", method = RequestMethod.PUT)
     public SFEToolUsageSaveResponseDTO sfeSaveTool(@RequestBody SFEToolUsageDTO req) {
         SFEToolUsageSaveResponseDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
-                resp = shopFloorService.saveTool(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    resp = shopFloorService.saveTool(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -745,9 +946,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/deleteTool", method = RequestMethod.PUT)
     public BaseDTO sfeDeleteTool(@RequestBody SFEToolUsageDTO req) {
         BaseDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            if (req.validate()) {
-                shopFloorService.deleteTool(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.validate()) {
+                    shopFloorService.deleteTool(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -761,8 +968,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting", method = RequestMethod.PUT)
     public RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO getRouteCodeAndOpenWOWithWaitingRoutingRecords(@RequestBody OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO req) {
         RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGOperation828","SFEfrmManufacturingPlan822", "SNfrmSnSpecInstruct218","SFEfrmSnSpecInstruct828"};
         try {
-            resp = shopFloorService.getRouteCodeAndOpenWOWithWaitingRoutingRecords(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                resp = shopFloorService.getRouteCodeAndOpenWOWithWaitingRoutingRecords(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO();
@@ -775,8 +988,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/updateRouteCodeTemplateList", method = RequestMethod.PUT)
     public RouteCodeTemplateListUpdateDTO updateRouteCodeTemplateList(@RequestBody RouteCodeTemplateListUpdateDTO req) {
         RouteCodeTemplateListUpdateDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnSpecInstruct218","SFEfrmSnSpecInstruct828", "SFEfrmGOperation828", "SFEfrmManufacturingPlan822"};
         try {
-            resp = shopFloorService.updateRouteCodeTemplateList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                resp = shopFloorService.updateRouteCodeTemplateList(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new RouteCodeTemplateListUpdateDTO();
@@ -789,8 +1008,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/updateOpenWOWithOperationRoutingRecords", method = RequestMethod.PUT)
     public OpenWOWithWaitingOperationRoutingRecordsUpdateDTO updateOpenWOWithOperationRoutingRecords(@RequestBody OpenWOWithWaitingOperationRoutingRecordsUpdateDTO req) {
         OpenWOWithWaitingOperationRoutingRecordsUpdateDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnSpecInstruct218","SFEfrmSnSpecInstruct828", "SFEfrmGOperation828", "SFEfrmManufacturingPlan822"};
         try {
-            resp = shopFloorService.updateOpenWOWithWaitingOperationRoutingRecords(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                resp = shopFloorService.updateOpenWOWithWaitingOperationRoutingRecords(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             resp = new OpenWOWithWaitingOperationRoutingRecordsUpdateDTO();
@@ -803,9 +1028,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getTransactionsHistory", method = RequestMethod.PUT)
     public SnTransactionsResponseDTO getTransactionsHistory(@RequestBody SnTransactionsRequestDTO req) {
         SnTransactionsResponseDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTransHist214"};
         try {
-            if (req.validate()) {
-                resp = shopFloorService.getTransactionsHistory(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req.validate()) {
+                    resp = shopFloorService.getTransactionsHistory(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
@@ -819,6 +1050,8 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/clockOnValidation", method = RequestMethod.PUT)
     public SFEClockOnValidationsResponseDTO clockOnValidation(@RequestBody SFEClockOnValidationsRequestDTO req) {
         SFEClockOnValidationsResponseDTO resp = null;
+        //"SNfrmSnTestInsp5", "SFEfrmSfeProcess822", "NCfrmNcProcess65", "IPfrmIpInspect4", "CHfrmChProcess502","CHfrmChType506"
+        //this end-point is being called from tip-sfe-clock generic component
         try {
             if (req.validate()) {
                 resp = shopFloorService.clockOnValidation(req);
@@ -835,8 +1068,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/witnessTransList", method = RequestMethod.PUT)
     public SFEWitnessTransResponseDTO getWitnessSerialNumberTransList(@RequestBody SFEWitnessTransRequestDTO req) {
         SFEWitnessTransResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.getWitnessOpTransListForWitness(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getWitnessOpTransListForWitness(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new SFEWitnessTransResponseDTO();
@@ -849,8 +1088,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getOpWitnessTransListWithLoginIdDetails", method = RequestMethod.PUT)
     public SFEWitnessTransResponseDTO getActiveWitnessTransListWithLoginIdDetails(@RequestBody SFEWitnessTransRequestDTO req) {
         SFEWitnessTransResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.getWitnessOpTransListForWitnessWithLoginIdDetails(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getWitnessOpTransListForWitnessWithLoginIdDetails(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new SFEWitnessTransResponseDTO();
@@ -863,8 +1108,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getOpWitnessTransList", method = RequestMethod.PUT)
     public SFEWitnessTransResponseDTO getActiveWitnessTransList(@RequestBody SFEWitnessTransRequestDTO req) {
         SFEWitnessTransResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5","SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.getActiveSfeOpWitnessTrans(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getActiveSfeOpWitnessTrans(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new SFEWitnessTransResponseDTO();
@@ -877,8 +1128,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/OperationNotWitnessedAssignedSNList", method = RequestMethod.PUT)//
     public SerialListResponseDTO getNotWitnessedAssignedSNForOperation(@RequestBody SFEWitnessTransRequestDTO req) {
         SerialListResponseDTO response = new SerialListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.getNotWitnessedAssignedSNForOperation(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getNotWitnessedAssignedSNForOperation(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new SerialListResponseDTO();
@@ -891,8 +1148,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/OperationNotWitnessedSNList", method = RequestMethod.PUT)
     public SerialListResponseDTO getNotWitnessedSNForOperation(@RequestBody SFEWitnessTransRequestDTO req) {
         SerialListResponseDTO response = new SerialListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.getNotWitnessedSNForOperation(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.getNotWitnessedSNForOperation(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new SerialListResponseDTO();
@@ -905,8 +1168,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/saveWitnessTrans", method = RequestMethod.PUT)
     public WitnessCompletionResponseDTO saveSfeWitnessTrans(@RequestBody SFEWitnessTransSaveRequestDTO req) {
         WitnessCompletionResponseDTO response = new WitnessCompletionResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.saveSfeWitnessTrans(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.saveSfeWitnessTrans(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new WitnessCompletionResponseDTO();
@@ -919,8 +1188,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/checkOpWitnessedComplete", method = RequestMethod.PUT)
     public SuccessDTO checkWitnessQuantityComplete(@RequestBody SFEWitnessTransRequestDTO req) {
         SuccessDTO response = new SuccessDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.checkOpWitnessedComplete(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.checkOpWitnessedComplete(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
             response = new SuccessDTO();
@@ -933,6 +1208,7 @@ public class ShopFloorController {
     @RequestMapping(value = "/getWorkInstructionList", method = RequestMethod.PUT)
     public WorkInstructionListResponseDTO getWorkInstructionList(@RequestBody WorkInstructionListRequestDTO req) {
         WorkInstructionListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.getWorkInstructionList(req);
@@ -949,6 +1225,7 @@ public class ShopFloorController {
     @RequestMapping(value = "/getOpenWorkOrdersForWorkInstructionMassUpdate", method = RequestMethod.PUT)
     public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForWorkInstructionMassUpdate(@RequestBody GetWorkOrderOperationStepsForMassUpdateRequestDTO req) {
         GetOpenWorkOrdersResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.getOpenWorkOrdersForWorkInstructionMassUpdate(req);
@@ -965,9 +1242,15 @@ public class ShopFloorController {
     @RequestMapping(value = "/getOpenWorkOrdersForRoutingScreenMassUpdate", method = RequestMethod.PUT)
     public GetOpenWorkOrdersResponseDTO getOpenWorkOrdersForRoutingScreenMassUpdate(@RequestBody GetRouteOperationStepsForMassUpdateRequestDTO req) {
         GetOpenWorkOrdersResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822", "MDfrmRouting953"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.getOpenWorkOrdersForRoutingScreenMassUpdate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.getOpenWorkOrdersForRoutingScreenMassUpdate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -981,9 +1264,15 @@ public class ShopFloorController {
     @RequestMapping(value = "/getWoOpStepRelForWorkInstrcutionMassUpdate", method = RequestMethod.PUT)
     public GetWorkOrderOperationStepsForMassUpdateResponseDTO getWoOpStepRelForWorkInstrcutionMassUpdate(@RequestBody GetWorkOrderOperationStepsForMassUpdateRequestDTO req) {
         GetWorkOrderOperationStepsForMassUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822", "MDfrmRouting953"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.getWoOpStepRelForWorkInstrcutionMassUpdate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.getWoOpStepRelForWorkInstrcutionMassUpdate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -997,9 +1286,15 @@ public class ShopFloorController {
     @RequestMapping(value = "/getSnTransHistForWoStep", method = RequestMethod.PUT)
     public SnTransHistReponseDTO getSnTransHistForWoStep(@RequestBody GetGSerialAssignRecordsRequestDTO req) {
         SnTransHistReponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null) {
-                response = shopFloorService.getSnTransHistForWoStep(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = shopFloorService.getSnTransHistForWoStep(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1013,6 +1308,7 @@ public class ShopFloorController {
     @RequestMapping(value = "/getRouteOpStepRelForWorkInstrcutionMassUpdate", method = RequestMethod.PUT)
     public GetRouteOperationStepsForMassUpdateResponseDTO getRouteOpStepRelForWorkInstrcutionMassUpdate(@RequestBody GetRouteOperationStepsForMassUpdateRequestDTO req) {
         GetRouteOperationStepsForMassUpdateResponseDTO response = null;
+        //this end-point is being called from find-form tip-route-code-find-form
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.getRouteOpStepRelForWorkInstrcutionMassUpdate(req);
@@ -1029,6 +1325,7 @@ public class ShopFloorController {
     @RequestMapping(value = "/massUpdateWorkInstructionForRouteCode", method = RequestMethod.PUT)
     public BaseDTO massUpdateWorkInstructionForRouteCode(@RequestBody MassUpdateWorkInstructionRouteCodeRequestDTO req) {
         BaseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.massUpdateWorkInstructionForRouteCode(req);
@@ -1045,6 +1342,7 @@ public class ShopFloorController {
     @RequestMapping(value = "/massUpdateWorkInstructionForWorkOrder", method = RequestMethod.PUT)
     public WorkOrderResponseDTO massUpdateWorkInstructionForWorkOrder(@RequestBody MassUpdateWorkInstructionWorkOrderRequestDTO req) {
         WorkOrderResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.massUpdateWorkInstructionForWorkOrder(req);
@@ -1091,41 +1389,47 @@ public class ShopFloorController {
     @RequestMapping(value = "/massUpdateRoutingForWorkOrder", method = RequestMethod.PUT)
     public GetWorkOrderOperationStepsForMassUpdateResponseDTO massUpdateRoutingForWorkOrder(@RequestBody MassUpdateRoutingWorkOrderRequestDTO req) {
         GetWorkOrderOperationStepsForMassUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822","MDfrmRouting953"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.massUpdateRoutingForWorkOrder(req);
-                List<WoOpStepResultDTO> stepList = response.getWorkOrderOperationStepList();
-                stepList.sort((WoOpStepResultDTO a, WoOpStepResultDTO b) -> a.getWorkOrder() != null ? a.getWorkOrder().compareTo(b.getWorkOrder()): -1);
-                for (int i=0; i<stepList.size(); i++) {
-                    WoOpStepResultDTO step = stepList.get(i);
-                    List<Long> steps = new ArrayList<>();
-                    for(int j=i;j<=stepList.size(); j++) {
-                        if(stepList.size() == j) {
-                            i=j;
-                            break;
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.massUpdateRoutingForWorkOrder(req);
+                    List<WoOpStepResultDTO> stepList = response.getWorkOrderOperationStepList();
+                    stepList.sort((WoOpStepResultDTO a, WoOpStepResultDTO b) -> a.getWorkOrder() != null ? a.getWorkOrder().compareTo(b.getWorkOrder()) : -1);
+                    for (int i = 0; i < stepList.size(); i++) {
+                        WoOpStepResultDTO step = stepList.get(i);
+                        List<Long> steps = new ArrayList<>();
+                        for (int j = i; j <= stepList.size(); j++) {
+                            if (stepList.size() == j) {
+                                i = j;
+                                break;
+                            }
+                            if (stepList.get(j).getWorkOrder() == null ? step.getWorkOrder() == null : stepList.get(j).getWorkOrder().equals(step.getWorkOrder())) {
+                                steps.add(stepList.get(j).getStepOrder());
+                            } else {
+                                i = j - 1;
+                                break;
+                            }
                         }
-                        if(stepList.get(j).getWorkOrder() == null ? step.getWorkOrder() == null : stepList.get(j).getWorkOrder().equals(step.getWorkOrder())) {
-                            steps.add(stepList.get(j).getStepOrder());
-                        } else {
-                            i=j-1;
-                            break;
-                        }
+                        final String businessUnit = userInfo.getBusinessUnit();
+                        WorkOrderUpdateNotificationDTO payload =
+                                new WorkOrderUpdateNotificationDTO();
+                        payload.setWorkOrder(step.getWorkOrder());
+                        payload.setRoutingRev(step.getRouteRev());
+                        payload.setBusinessUnit(businessUnit);
+                        payload.setForWOInst(false);
+                        payload.setAuthorInfo(userInfo);
+                        payload.setOperationStep(steps
+                                .stream()
+                                .map(n -> n.toString())
+                                .collect(Collectors.joining(", "))
+                        );
+                        pushNotificationService.publish(businessUnit, payload);
                     }
-                    final String businessUnit = userInfo.getBusinessUnit();
-                    WorkOrderUpdateNotificationDTO payload = 
-                            new WorkOrderUpdateNotificationDTO();
-                    payload.setWorkOrder(step.getWorkOrder());
-                    payload.setRoutingRev(step.getRouteRev());
-                    payload.setBusinessUnit(businessUnit);
-                    payload.setForWOInst(false);
-                    payload.setAuthorInfo(userInfo);
-                    payload.setOperationStep(steps
-                            .stream()
-                            .map(n -> n.toString())
-                            .collect(Collectors.joining(", "))
-                    );
-                    pushNotificationService.publish(businessUnit, payload);
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1139,9 +1443,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sfe/getTraceabilityValidationResult", method = RequestMethod.PUT)
     public SFETraceabilityValidationResponseDTO getTraceabilityValidationResult(@RequestBody SFETraceabilityValidationRequestDTO req) {
         SFETraceabilityValidationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.getTraceabilityValidationResult(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.getTraceabilityValidationResult(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1156,9 +1466,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getTimeLapseOperationData", method = RequestMethod.PUT)
     public @ResponseBody TimeLapseOperationDataForAllBatchesResponseDTO getTimeLapseOperationData(@RequestBody TimeLapseOperationDataRequestDTO request) {
         TimeLapseOperationDataForAllBatchesResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = shopFloorService.getTimeLapseOperationDataForAllBatches(request, false);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getTimeLapseOperationDataForAllBatches(request, false);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new TimeLapseOperationDataForAllBatchesResponseDTO();
@@ -1171,9 +1487,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getTimeLapseWarningData", method = RequestMethod.PUT)
     public @ResponseBody TimeLapseWarningDataResponseDTO getTimeLapseWarningData(@RequestBody TimeLapseWarningDataRequestDTO request) {
         TimeLapseWarningDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = shopFloorService.getTimeLapseWarningData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getTimeLapseWarningData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new TimeLapseWarningDataResponseDTO();
@@ -1186,9 +1508,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sfe/outboundRecordCreationNonTcm", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO outboundRecordCreationNonTcm(@RequestBody OutboundRecordCreationNonTcmReqDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = shopFloorService.outboundRecordCreationNonTcm(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.outboundRecordCreationNonTcm(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new BaseDTO();
@@ -1201,9 +1529,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getTransactionTypeList", method = RequestMethod.PUT)
     public @ResponseBody TCMAllocationStatusListResponseDTO getTransactionTypeList(@RequestBody BaseRequestDTO request) {
         TCMAllocationStatusListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = shopFloorService.getTransactionTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getTransactionTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new TCMAllocationStatusListResponseDTO();
@@ -1216,9 +1550,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getLowerLevelTransactMaterialGridData", method = RequestMethod.PUT)
     public @ResponseBody SFELowerLevelTransactMaterialGridDataResponseDTO getLowerLevelTransactMaterialGridData(@RequestBody SFELowerLevelTransactMaterialGridDataRequestDTO request) {
         SFELowerLevelTransactMaterialGridDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()){
-                response = shopFloorService.getLowerLevelTransactMaterialGridData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getLowerLevelTransactMaterialGridData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
@@ -1231,9 +1571,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/updateSnTransactionRecord", method = RequestMethod.PUT)
     public BaseDTO updateSnTransactionRecord(@RequestBody UpdateSnTransactionRecordRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.updateSnTransactionRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.updateSnTransactionRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1247,9 +1593,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/updateLotTransactionRecord", method = RequestMethod.PUT)
     public BaseDTO updateLotTransactionRecord(@RequestBody UpdateLotTransactionRecordRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
-                response = shopFloorService.updateLotTransactionRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.updateLotTransactionRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1263,9 +1615,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/updateGWorkOrdersPickList", method = RequestMethod.PUT)
     public BaseDTO createOrUpdateGWorkOrdersPickList(@RequestBody UpdateGWorkOrdersPickListRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(req != null && req.validate()) {
-                response = shopFloorService.createOrUpdateGWorkOrdersPickList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.createOrUpdateGWorkOrdersPickList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1279,6 +1637,7 @@ public class ShopFloorController {
     @RequestMapping(value = "/getWorkinstructionListForWorkOrder", method = RequestMethod.PUT)
     public WorkInstructionListResponseDTO getWorkinstructionListForWorkOrder(@RequestBody WorkinstructionListForWorkOrderRequestDTO req) {
         WorkInstructionListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.getWorkinstructionListForWorkOrder(req);
@@ -1295,6 +1654,7 @@ public class ShopFloorController {
     @RequestMapping(value = "sfe/getClockedInForWOStep", method = RequestMethod.PUT)
     public SFEClockResponseDTO getClockedInForWOStep(@RequestBody SFEClockedInForWOStepRequestDTO req, HttpServletRequest request) {
         SFEClockResponseDTO response = null;
+        //this end-point is being called from tip-sfe-clock component
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.getClockedInForWOStep(req);
@@ -1316,9 +1676,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getSfeBatchRecords", method = RequestMethod.PUT)
     public GetSfeBatchRecordsResponseDTO getSfeBatchRecords (@RequestBody GetSfeBatchRecordsRequestDTO request) {
         GetSfeBatchRecordsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = shopFloorService.getSfeBatchRecords(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getSfeBatchRecords(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1332,9 +1698,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/validateRecordAssetInput", method = RequestMethod.PUT)
     public BaseDTO  validateRecordAssetInput(@RequestBody RecordAssetNumberValidationRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = shopFloorService.validateRecordAssetInput(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.validateRecordAssetInput(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1348,9 +1720,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/validateAllRecordAssetElementData", method = RequestMethod.PUT)
     public BaseDTO  validateAllRecordAssetElementData(@RequestBody ValidateAllRecordAssetElementDataRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = shopFloorService.validateAllRecordAssetElementData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.validateAllRecordAssetElementData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1364,8 +1742,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/validateMaterialCureForWorkOrder", method = RequestMethod.PUT)
     public MatAllocCureValidationForWoResponseDTO validateMaterialCureForWorkOrder(@RequestBody  WoOperationStepCompletionQtyUpdateRequestDTO request) {
         MatAllocCureValidationForWoResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.validateMaterialCureForWorkOrder(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.validateMaterialCureForWorkOrder(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new MatAllocCureValidationForWoResponseDTO();
@@ -1378,9 +1762,15 @@ public class ShopFloorController {
      @RequestMapping(value = "sf/getBatchRecordsByPks", method =  RequestMethod.PUT)
     public GetSfeBatchRecordsByPksResponseDTO getSfeBatchrecordsByPks(@RequestBody GetSfeBatchesByPksRequestDTO request) {
         GetSfeBatchRecordsByPksResponseDTO response = null;
+         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+         String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try{
-            if(request != null && request.validate()) {
-                response = shopFloorService.getSfeBatchRecordsByPks(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getSfeBatchRecordsByPks(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -1394,9 +1784,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getGroupManagementWoListing", method =  RequestMethod.PUT)
     public GetGroupManagementWoListResponseDTO getSfeBatchManagementWoListing(@RequestBody GetGroupManagementWoListRequestDTO request) {
         GetGroupManagementWoListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try{
-            if(request != null && request.validate()) {
-                response = shopFloorService.getSfeBatchMangementWoListing(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getSfeBatchMangementWoListing(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -1410,8 +1806,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/createSfeWorkOrderGroups", method = RequestMethod.PUT)
     public SfeWorkOrderGroupsCreateResponseDTO createSfeWorkOrderGroups(@RequestBody SfeWorkOrderGroupsCreateRequestDTO request) {
         SfeWorkOrderGroupsCreateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.createSfeWorkOrderGroups(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.createSfeWorkOrderGroups(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SfeWorkOrderGroupsCreateResponseDTO();
@@ -1424,9 +1826,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/deleteSfeWorkOrderGroupRow", method = RequestMethod.PUT)
     public BaseDTO deleteSfeWorkOrderGroupRow(@RequestBody SfeWorkOrderGroupDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = shopFloorService.deleteSfeWorkOrderGroupRow(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.deleteSfeWorkOrderGroupRow(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1440,8 +1848,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/setWorkingQuantity", method = RequestMethod.PUT)
     public SfeSetWorkingQuantityResponseDTO setWorkingQuantity(@RequestBody SfeSetWorkingQuantityRequestDTO request) {
         SfeSetWorkingQuantityResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.createSfeBatchWithRemainingQuanitites(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.createSfeBatchWithRemainingQuanitites(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SfeSetWorkingQuantityResponseDTO();
@@ -1454,9 +1868,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/saveSfeGroupNotes", method =  RequestMethod.PUT)
     public SfeWorkOrderGroupsCreateResponseDTO saveSfeGroupNotes(@RequestBody SaveSfeGroupNotesRequestDTO request) {
         SfeWorkOrderGroupsCreateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try{
-            if(request != null && request.validate()) {
-                response = shopFloorService.saveSfeGroupNotes(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.saveSfeGroupNotes(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -1470,9 +1890,15 @@ public class ShopFloorController {
   @RequestMapping(value = "sf/verifyOpAndGetStepsListForGroupCreation", method = RequestMethod.PUT)
     public GetOpStepsInfoListForGroupCreationResponseDTO setWorkingQuantity(@RequestBody GetOpStepsInfoListForGroupCreationRequestDTO request) {
         GetOpStepsInfoListForGroupCreationResponseDTO response = null;
+      Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+      String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = shopFloorService.verifyOpAndGetStepsListForGroupCreation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.verifyOpAndGetStepsListForGroupCreation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new GetOpStepsInfoListForGroupCreationResponseDTO();
@@ -1485,9 +1911,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getAllOpenGroupsByBu", method = RequestMethod.PUT)
     public GetAllOpenGroupsResponseDTO getAllOpenGroupsByBusinessUnit(@RequestBody BaseRequestDTO request) {
         GetAllOpenGroupsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = shopFloorService.getAllOpenGroupsByBusinessUnit(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getAllOpenGroupsByBusinessUnit(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GetAllOpenGroupsResponseDTO();
@@ -1501,9 +1933,15 @@ public class ShopFloorController {
     public @ResponseBody
     ReverseOpStatusResponseDTO reverseWorkOrderOperation(@RequestBody UpdateWorkOrderOperationStepsRequestDTO req) {
         ReverseOpStatusResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(req != null && req.validate()) {
-                response = shopFloorService.reverseWorkOrderOperation(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = shopFloorService.reverseWorkOrderOperation(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ReverseOpStatusResponseDTO();
@@ -1516,20 +1954,26 @@ public class ShopFloorController {
     @RequestMapping(value = "/sfeProductIdentReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadProductIdentReport(@ModelAttribute SfeProductIdentRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (req != null && req.validate()) {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = shopFloorService.generateProductIdentFunction(req);
+                    ReportResponseDTO attachment = shopFloorService.generateProductIdentFunction(req);
 
-                byte[] contents = attachment.getAttachment();
+                    byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    headers.setContentDispositionFormData("attachment", filename);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
 
         } catch (Exception e) {
@@ -1546,9 +1990,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getDataSegmentExportListing", method = RequestMethod.PUT)
     public DataSegmentExportListResponseDTO getViewTransactionQueryList(@RequestBody QueryRequestDTO request) {
         DataSegmentExportListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeDataSegmentExport858"};
         try {
-            if(request != null && request.validate()) {
-                response = shopFloorService.getDataSegmentExportListing(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getDataSegmentExportListing(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1561,12 +2011,18 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/lockBatchRecord", method = RequestMethod.PUT)
     public RecordLockingResponseDTO lockSfeBatchRecord(@RequestBody SfeBatchLockRequestDTO request) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (request != null && request.validate()) {
-                response = recordLockingService.lockRecord(request.getSfeBatchRecordsPk(), request.getModuleCode(), request.getLoginId(), request.getBusinessUnit(), false);
-                if(response.isSuccess()) {
-                    pushNotificationService.publish("SNB" + request.getSfeBatchRecordsPk() + request.getBusinessUnit(), response.getLockStatus());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = recordLockingService.lockRecord(request.getSfeBatchRecordsPk(), request.getModuleCode(), request.getLoginId(), request.getBusinessUnit(), false);
+                    if (response.isSuccess()) {
+                        pushNotificationService.publish("SNB" + request.getSfeBatchRecordsPk() + request.getBusinessUnit(), response.getLockStatus());
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1580,9 +2036,16 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/unlockBatchRecord", method = RequestMethod.PUT)
     public RecordLockingResponseDTO unlockBatchRecord(@RequestBody SfeBatchLockRequestDTO request) {
         RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (request != null && request.validate()) {
-                response = recordLockingService.unLockRecord(request.getSfeBatchRecordsPk(), request.getModuleCode(), request.getLoginId(), request.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = recordLockingService.unLockRecord(request.getSfeBatchRecordsPk(), request.getModuleCode(), request.getLoginId(), request.getBusinessUnit());
+                }
+            }
+            else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1596,9 +2059,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/dataSegmentOverride", method = RequestMethod.PUT) //todo
     public BaseDTO dataSegmentOverride(@RequestBody DataSegmentOverrideRequestDTO request) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = shopFloorService.overrideDataSegment(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.overrideDataSegment(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1610,9 +2079,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getDataSegmentOverride", method = RequestMethod.PUT)
     public DataSegmentOverrideResponseDTO getDataSegmentOverrideList(@RequestBody DataSegmentOverrideRequestDTO request) {
         DataSegmentOverrideResponseDTO response = new DataSegmentOverrideResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = shopFloorService.getDataSegmentOverrideList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getDataSegmentOverrideList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception ex) {
             logger.error(ex.getMessage(), ex);
@@ -1624,6 +2099,7 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getMultipleOperationClockWarningData", method = RequestMethod.PUT)
     public GetSfeMultipleOperarionClockWarningDataResponseDTO getSfeMultipleOperarionClockWarningData(@RequestBody SFEClockRequestDTO req) {
         GetSfeMultipleOperarionClockWarningDataResponseDTO response = null;
+        //this end-point is being called from the app.component
         try {
             if(req != null && req.validate()) {
                 response = shopFloorService.getSfeMultipleOperarionClockWarningData(req);
@@ -1639,9 +2115,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getCustomElementsFromBothOpAndSpecInst", method = RequestMethod.PUT)
     public GetCustomElementsFromBothOpAndSpecInstResponseDTO getCustomElementsFromBothOpAndSpecInst(@RequestBody SFEInstructionDataRequestDTO request) {
         GetCustomElementsFromBothOpAndSpecInstResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = shopFloorService.getCustomElementsFromBothOpAndSpecInst(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getCustomElementsFromBothOpAndSpecInst(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GetCustomElementsFromBothOpAndSpecInstResponseDTO();
@@ -1654,6 +2136,7 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getExternalClockedInData", method = RequestMethod.PUT)
     public ExternalClockDataResponseDTO getExternalClockedInData(@RequestBody ExternalClockedInDataRequestDTO request) {
         ExternalClockDataResponseDTO response = null;
+        //this end-point is being called from tip-sfe-clock
         try {
             if (request != null && request.validate()) {
                 response = shopFloorService.getExtClockedInDataForCurrentLoggedInUser(request);
@@ -1669,6 +2152,7 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/externalClockInOut", method = RequestMethod.PUT)
     public BaseDTO externalClockInOut(@RequestBody ExternalClockDataRequestDTO request) {
         BaseDTO response = null;
+        //this end-point is being called from tip-sfe-clock
         try {
             if (request != null && request.validate()) {
                 response = shopFloorService.externalClockInOut(request);
@@ -1683,9 +2167,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getBatchInformationForWorkOrders", method = RequestMethod.PUT)
     public SFEWorkOrderListResponseDTO getBatchInformationForWorkOrders(@RequestBody BatchInformationForWorkOrdersRequestDTO request) {
         SFEWorkOrderListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (request != null && request.validate()) {
-                response = shopFloorService.getBatchInformationForWorkOrders(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getBatchInformationForWorkOrders(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SFEWorkOrderListResponseDTO();
@@ -1698,9 +2188,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/saveOrUpdateActionItem", method = RequestMethod.PUT)
     public ActionItemSaveUpdateResponseDTO saveOrUpdateActionItem(@RequestBody ActionItemSaveUpdateRequestDTO request) {
         ActionItemSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (request != null && request.validate()) {
-                response = shopFloorService.saveOrUpdateActionItem(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.saveOrUpdateActionItem(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ActionItemSaveUpdateResponseDTO();
@@ -1713,9 +2209,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getActionItemHistory", method = RequestMethod.PUT)
     public ActionItemHistoryResponseDTO getActionItemHistory(@RequestBody ActionItemHistoryRequestDTO request) {
         ActionItemHistoryResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (request != null && request.validate()) {
-                response = shopFloorService.getActionItemHistory(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.getActionItemHistory(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ActionItemHistoryResponseDTO();
@@ -1728,9 +2230,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/getOpAndWoSpecificStepsListForGroupCreation", method = RequestMethod.PUT)
     public GetOpStepsInfoListForGroupCreationResponseDTO getOpAndWoSpecificStepsListForGroupCreation(@RequestBody GetOpStepsInfoListForGroupCreationRequestDTO request) {
         GetOpStepsInfoListForGroupCreationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if(request != null && request.validate()) {
-                response = shopFloorService.verifyOpAndGetStepsListForGroupCreation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = shopFloorService.verifyOpAndGetStepsListForGroupCreation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new GetOpStepsInfoListForGroupCreationResponseDTO();
@@ -1743,9 +2251,15 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/validateOperationCodeForGroupCreation", method = RequestMethod.PUT)
     public GetOperationRecordResponseDTO validateOperationCodeForGroupCreation(@RequestBody OperationCodeRequestDTO request){
         GetOperationRecordResponseDTO operationCodeResponseDTO = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (request != null && request.validate()) {
-                operationCodeResponseDTO = shopFloorService.validateOperationCodeForGroupCreation(request.getOperation(), request.getBusinessUnit());
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    operationCodeResponseDTO = shopFloorService.validateOperationCodeForGroupCreation(request.getOperation(), request.getBusinessUnit());
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1760,6 +2274,7 @@ public class ShopFloorController {
     public @ResponseBody
     SFEClockStateForMultipleStepResponseDTO getClockStateForMultipleStep(@RequestBody SFEClockStateForMultipleStepRequestDTO req) {
         SFEClockStateForMultipleStepResponseDTO response = null;
+        //this end-point is being called from tip-sfe-clock
         try {
             response = shopFloorService.getClockStateForMultipleStep(req);
         } catch (Exception e) {
@@ -1773,8 +2288,14 @@ public class ShopFloorController {
     @RequestMapping(value = "sf/updateWoOperationStepMfgPctUpdate", method = RequestMethod.PUT)
     public WorkOrderOperationsListResponseDTO updateWoOperationStepMfgPctUpdate(@RequestBody WoOperationStepUpdateRequestDTO req) {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            response = shopFloorService.performWoOpStepUpdates(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = shopFloorService.performWoOpStepUpdates(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error("Request Object Causing Error: " + req.toString());
