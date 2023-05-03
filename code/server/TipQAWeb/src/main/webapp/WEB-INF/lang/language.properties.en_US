@@ -11647,3 +11647,4 @@ PLANNER_CODE=Planner Code
 STARTING_AND_ENDING_SERIAL_NUMBERS_NEED_TO_BE_THE_SAME_LENGTH=Starting and Ending Serial Numbers need to be the same length
 ENABLE_DISABLE_EMAIL_AGENT = Enable Disable Email Agent
 SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE = The %1% is a system generated code. Unable to remove
+CALIBRATION_SUPPLIER_NAME = Calibration Supplier Name
