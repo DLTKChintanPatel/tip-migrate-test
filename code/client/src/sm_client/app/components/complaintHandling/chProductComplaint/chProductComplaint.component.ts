@@ -1952,7 +1952,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         if (index > -1) {
             this.savedDataWarningMsgs.splice(index, 1);
         }
-        hideModal("warningMessYesNoValidation");
+        hideModal("#warningMessYesNoValidation");
         this.showNextWarningMessage();
         // }
     }
