@@ -182,6 +182,10 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
         } else if (this.fromModule == 'APQ') {
             this.queryData.appliesToAPQ = true;
             this.queryData.appliesToDM = undefined;
+        } else {
+            this.queryData.appliesToAPQ = undefined;
+            this.queryData.appliesToDM = undefined;
+
         }
     }
 

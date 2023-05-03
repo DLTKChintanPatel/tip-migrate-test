@@ -145,6 +145,7 @@ export class CmLoginIdRelationComponent extends ApprovalGroupCommonController im
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.relations) {
+                        this.multiSelectFindForm = false;
                         this.gridData = this.getLoginIdRelationByModule(data.relations, this.appliesToModule);
                     } else {
                         this.gridData = [];
