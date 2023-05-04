@@ -83,6 +83,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.saveJobDataDisable = true;
         this.jobRecordEdited = false;
         this.fromModule = "TM";
+        this.newRelation = false;
     }
 
     ngOnInit(): void {
@@ -167,7 +168,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.gridcanedit,
+            "allowUpdating": this.gridcanedit
         };
         gridConfig.export = {
             "enabled": true
@@ -194,7 +195,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             }
         };
 
-        gridConfig.onCellClick = (e) => {
+        gridConfig.onCellPrepared = (e) => {
             if (this.jobRecordEdited == false) {
                 e.component.selectRowsByIndexes([e.rowIndex]);
                 if (e.data) {
@@ -212,7 +213,12 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 this.selectedRelationKey = key;
             } else {
-                e.component.selectRowsByIndexes([this.tmBusinessUnitListData.indexOf(this.selectedRelationKey)]);
+                e.component.selectRowsByIndexes([this.tmBusinessUnitListData.indexOf(this.selectedRelationKey)]); 
+                if(e && lodash.isEmpty(e.currentSelectedRowKeys[0].jobCode)) {
+                    let dataGrid = this.dataGrid.getGridInstance();
+                    dataGrid.focus(dataGrid.getCellElement(this.tmBusinessUnitListData.indexOf(this.selectedRelationKey), 'jobCode'));
+                    dataGrid.editCell(this.tmBusinessUnitListData.indexOf(this.selectedRelationKey), 'jobCode');  
+                }
             }
         };
         gridConfig.stateStoring = this.tmBusinessUnitListGridListHelper.initGridStateStoring(this.domain.gridSettings);
@@ -242,7 +248,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             this.saveJobDataDisable = false;
         }
     }
-
+ 
     getTmBusinessUnitGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -337,7 +343,16 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                     }
                 }
                 if (repeatCount <= 1) {
-                    this.savePersonnelToJobCodeRelation(params);
+                    if(lodash.isEmpty(keyData.jobCode)) {
+                        this.warningMessage = this.getVariMessage('ENTER_VALID_VARIABLE').replace("%1%", "Job Code");
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                            let index = dataGrid.getRowIndexByKey(keyData);
+                            dataGrid.focus(dataGrid.getCellElement(index, 'jobCode'));
+                            dataGrid.editCell(index, 'jobCode');
+                        })
+                    } else {
+                        this.savePersonnelToJobCodeRelation(params);
+                    }
                 } else {
                     this.warningMessage = this.getVariMessage('DUPLICATE_JOB_CODE_EXIST');
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -554,6 +569,10 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     onjobCodeChanged(e: ValueChangedEvent) {
         this.selectedRelationKey.jobCode = e.value;
         this.jobRecordIsEdited();
+    }
+
+    isJobCodeEditable(index: number) {
+        return this.newRelation && ((this.tmBusinessUnitListData.length - 1) == index);
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

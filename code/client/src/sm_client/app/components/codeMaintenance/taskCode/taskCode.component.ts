@@ -141,7 +141,7 @@ import  { TaskCodeDomain } from './taskCode.domain'
                     } else {
                         this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
-                        this.navToQueryTab();
+                        this.navToListTab();
                     }
                 }
             } );

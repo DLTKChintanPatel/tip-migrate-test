@@ -28,7 +28,6 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
     
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent: CountryCodeFindFormComponent;
 
     
 
@@ -79,14 +78,5 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
                 }
             });
     }
-
-    openFindForm() {
-        this.countryCodeFindFormComponent.showFindForm();
-     }
-  
-     
-    findFormOkClicked(rows) {
-      this.domain.queryData.countryName = rows[0].countryName;
-     }
 
 }

@@ -110,7 +110,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     linkedNcCreationPrompt = new LazyLoadedChildHelper<TipLinkedNcCreationPromptComponent>();
     riNcHistoryModal = new LazyLoadedChildHelper<RiNcHistory>();
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
-    spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
+    
 
     constructor(public receivingInspectionService: ReceivingInspectionService, 
         public domain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
@@ -1293,31 +1293,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     warningClickOk() {
         this.resultAcceptedWarnings = [];
         this.doFocus();
-    }
-
-    viewSpcPastResults() {
-        if (this.getInspStatus() == 'C') {
-            this.actuallyViewSpcPastResults();
-        } else {
-            this.messageDialogBoxService.show(this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
-                if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.actuallyViewSpcPastResults();
-                }
-            });
-        }
-    }
-
-    actuallyViewSpcPastResults() {
-        let params: StandaloneSpcPastResultDetailParams = {
-            "partNumber":   this.domain.riIdentRec.riRecord.partNumber,
-            "machine":      'FROMRI',
-            "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
-        };
-        this.findFormLoaded.tipspcpastresultsdetails = true;
-
-        this.spcResultDetailsComponent.loadComponent().then(element => {
-            element.openStandaloneSpcPastResultsDetails(params);
-        })
     }
 
     saveMultiRow(rowData) {

@@ -3125,7 +3125,7 @@
                             <div class="row">
                                 <div class="col-md-6" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">
                                     <label> {{vari[0].TRACEABLE_ITEM}}
-                                        <select name="none" [(ngModel)]="traceableItemSelected" class="form-control"  [disabled]="domain.sfeViewOnly" [hidden]="hideTraceableItemAndValue()">
+                                        <select name="none" [(ngModel)]="traceableItemSelected" class="form-control"  [disabled]="domain.sfeViewOnly" [hidden]="!hideTraceableItemAndValue()">
                                                 <option *ngFor="let option of traceableItemOptions" [value]="option.value">
                                                     {{ option.label }}
                                                 </option>
@@ -3135,7 +3135,7 @@
                                 <div class="col-md-6" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">
                                     <label> {{vari[0].VALUE}}
                                         <input type="text" class="form-control"
-                                            [hidden]="hideTraceableItemAndValue()"
+                                            [hidden]="!hideTraceableItemAndValue()"
                                             [disabled]="domain.sfeViewOnly || !traceableItemSelected"
                                             name="none" [(ngModel)]="valueSelected" capitalize="true"/>
                                     </label>

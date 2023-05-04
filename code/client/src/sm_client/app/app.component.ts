@@ -993,8 +993,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     launchNewTab() {
         window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow? 'true' : 'false');
         window.localStorage.setItem('isSamlUser', this.userData.samlUser);
-        let url = this.uiRouter.stateService.href('app.transfer');
-        window.open(url, '_blank');
+        window.open("index.spa.html#!/app/transfer", '_blank');
     }
 
     updateDocumentTitleDefault() {
@@ -6295,7 +6294,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                     this.gtMenuItemAccess = data?.menuItemAccess;
                     this.userData.gtData.gtAccessMap = data?.menuItemAccess;
                     this.megaMenuItem = this.getGageTool(this.vari[0]);
+                    lodash.merge(this.userData.menuAccessMap, this.userData.gtData.gtAccessMap);
                     this.angularDataService.getUser().setUserData(this.userData);
+                    this.domain.dispatchEvent("GT_ASSET_TYPE_STOCK_ROOM_COMBO_CHANGED");
                     if (updateGtFlag) {
                         this.disableGT = !(this.getActiveMenuObjForMegaMennPerModule(this.megaMenuItem).activeMenus > 0);
                     }
