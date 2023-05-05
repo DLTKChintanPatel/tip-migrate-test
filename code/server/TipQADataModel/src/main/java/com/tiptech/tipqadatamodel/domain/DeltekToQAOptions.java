@@ -60,11 +60,14 @@ public class DeltekToQAOptions {
     @JsonProperty("ActivateWORouting")
     public Boolean activateWORouting;
 
-    @JsonProperty("ActivateWOBOM")
-    public Boolean activateWOBOM;
+    @JsonProperty("ActivateWOClsCmpUpdate")
+    public Boolean activateWOClsCmpUpdate;
 
     @JsonProperty("ActivateWorkOrderSNAssign")
     public Boolean activateWorkOrderSNAssign;
+
+    @JsonProperty("ActivateWOBOM")
+    public Boolean activateWOBOM;
     
     @JsonProperty("OrganizationID")
     public String organizationID; // TODO: need to be removed
@@ -122,6 +125,7 @@ public class DeltekToQAOptions {
                 ", activateWORouting=" + activateWORouting +
                 ", activateWOBOM=" + activateWOBOM +
                 ", activateWorkOrderSNAssign=" + activateWorkOrderSNAssign +
+                ", activateWOClsCmpUpdate=" + activateWOClsCmpUpdate +
                 ", organizationID='" + organizationID + '\'' +
                 ", warehouseID='" + warehouseID + '\'' +
                 ", numberOfLeftMostCharacters=" + numberOfLeftMostCharacters +

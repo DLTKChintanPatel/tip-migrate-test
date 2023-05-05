@@ -40,6 +40,7 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
     private String alwEditRouteInspStepOnly;
     private String allowReverseStartedOpStep;
     private String allowReverseCompletedOpStep;
+    private String alwEditMfgPlanHeader;
 
     public SfePwadmin() {
         super();
@@ -51,7 +52,7 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
                        String shopFloorManufacturing, String shopFloorOther, String allowViewAllWorkOrderTime,
                        String allowApprovalOverride, String alwEditWorkOrder, String alwEditApprType,
                        String allowClockOffOtherUser, String alwEditRouteInspStepOnly,String allowReverseStartedOpStep,
-                       String allowReverseCompletedOpStep) {
+                       String allowReverseCompletedOpStep, String alwEditMfgPlanHeader) {
        this.sfePwadminPk = sfePwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;
@@ -72,6 +73,7 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
        this.alwEditRouteInspStepOnly = alwEditRouteInspStepOnly;
        this.allowReverseStartedOpStep = allowReverseStartedOpStep;
        this.allowReverseCompletedOpStep = allowReverseCompletedOpStep;
+       this.alwEditMfgPlanHeader = alwEditMfgPlanHeader;
     }
 
     public String getAllowApprovalOverride() {
@@ -253,6 +255,14 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
         this.alwEditRouteInspStepOnly = alwEditRouteInspStepOnly;
     }
 
+    public String getAlwEditMfgPlanHeader() {
+        return alwEditMfgPlanHeader;
+    }
+
+    public void setAlwEditMfgPlanHeader(String alwEditMfgPlanHeader) {
+        this.alwEditMfgPlanHeader = alwEditMfgPlanHeader;
+    }
+
     @Override
     public String toString() {
         return "SfePwadmin{" + "sfePwadminPk=" + sfePwadminPk + ", securityGroup=" + securityGroup + ", " +
@@ -261,7 +271,8 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
                 ", workAssignmentsByDept=" + workAssignmentsByDept + ", workAssignmentsSupBy=" + workAssignmentsSupBy +
                 ", shopFloorInspection=" + shopFloorInspection + ", shopFloorManufacturing=" + shopFloorManufacturing +
                 ", shopFloorOther=" + shopFloorOther + ", allowViewAllWorkOrderTime=" + allowViewAllWorkOrderTime +
-                ", allowReverseStartedOpStep=" + allowReverseStartedOpStep + ", allowReverseCompletedOpStep=" + allowReverseCompletedOpStep + '}';
+                ", allowReverseStartedOpStep=" + allowReverseStartedOpStep + ", allowReverseCompletedOpStep=" + allowReverseCompletedOpStep +
+                ", alwEditRouteInspStepOnly=" + alwEditRouteInspStepOnly + ", alwEditMfgPlanHeader=" + alwEditMfgPlanHeader +'}';
     }
     
     

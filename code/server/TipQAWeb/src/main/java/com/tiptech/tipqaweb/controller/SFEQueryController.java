@@ -22,6 +22,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Paul
@@ -34,12 +40,21 @@ public class SFEQueryController {
     @Autowired
     private SFEQueryService sfeQueryService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping( value = "sfquery/getSetup", method = RequestMethod.PUT )
     public SFQuerySetupResponseDTO getSetup ( HttpServletRequest request ) {
         SFQuerySetupResponseDTO response;
         String remoteHost = request.getRemoteHost();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            response = sfeQueryService.getSetup( remoteHost );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = sfeQueryService.getSetup(remoteHost);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SFQuerySetupResponseDTO();
@@ -51,8 +66,14 @@ public class SFEQueryController {
     @RequestMapping( value = "sfquery/saveUserQuery", method = RequestMethod.PUT )
     public QuerySaveResponseDTO saveUserQuery ( @RequestBody QuerySaveRequestDTO req ) {
         QuerySaveResponseDTO response;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            response = sfeQueryService.saveUserQuery( req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = sfeQueryService.saveUserQuery(req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
@@ -66,8 +87,14 @@ public class SFEQueryController {
     public SFQueryMachineResponseDTO saveMachineQuery ( @RequestBody SFQuerySaveMachineRequestDTO req, HttpServletRequest request ) {
         String machineName = request.getRemoteHost();
         SFQueryMachineResponseDTO response;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         try {
-            response = sfeQueryService.saveMachineQuery( machineName, req );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = sfeQueryService.saveMachineQuery(machineName, req);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
@@ -80,9 +107,15 @@ public class SFEQueryController {
     @RequestMapping( value = "sfquery/deleteMachineQuery", method = RequestMethod.PUT )
     public SFQueryMachineResponseDTO deleteMachineQuery ( HttpServletRequest request ) {
         String machineName = request.getRemoteHost();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         SFQueryMachineResponseDTO response;
         try {
-            response = sfeQueryService.deleteMachineQuery( machineName );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = sfeQueryService.deleteMachineQuery(machineName);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SFQueryMachineResponseDTO();
@@ -94,9 +127,15 @@ public class SFEQueryController {
     @RequestMapping( value = "sfquery/getSavedQueries", method = RequestMethod.PUT )
     public SFQueryGetSavedResponseDTO getSavedQueries ( HttpServletRequest request ) {
         String machineName = request.getRemoteHost();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822"};
         SFQueryGetSavedResponseDTO response;
         try {
-            response = sfeQueryService.getSavedQueries( machineName );
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = sfeQueryService.getSavedQueries(machineName);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SFQueryGetSavedResponseDTO();

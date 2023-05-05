@@ -580,8 +580,7 @@ public class DMDocumentService {
                 req.getDocRev());
         if ( dMChildDocs != null ) {
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dMChildDocs.getChildUseGroup(),
-                    showAllDocs);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevel = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
@@ -703,8 +702,7 @@ public class DMDocumentService {
                 req.getDocRev());
         if ( dMChildDocs != null ) {
             List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments(
-                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dMChildDocs.getChildUseGroup(),
-                    showAllDocs);
+                    req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), showAllDocs);
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
                 DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument(lowerList1.getBusinessUnit(),
                         lowerList1.getChildDmsn(), true);
@@ -2837,7 +2835,8 @@ public class DMDocumentService {
         if(dmTypeExt.getUseEmailForDm() == null || dmTypeExt.getUseEmailForDm().isEmpty()) {           
             dmTypeExt.setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
         }
-        if("T".equals(dmTypeExt.getUseEmailForDm())) {
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        if("T".equals(dmTypeExt.getUseEmailForDm()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
 //            notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned()
             //            , req.getComments(), false);
             notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned(),

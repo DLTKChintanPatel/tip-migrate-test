@@ -28,6 +28,8 @@ public class QSavedQueryDTO {
     private String supervisedLoginId;
     private List<QSavedQueryAcIdRelDTO> loginIds;
 
+    private String additionalProperties;
+
     public QSavedQueryDTO () {
     }
 
@@ -125,5 +127,13 @@ public class QSavedQueryDTO {
 
     public void setSupervisedLoginId(String supervisedLoginId) {
         this.supervisedLoginId = supervisedLoginId;
+    }
+
+    public String getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    public void setAdditionalProperties(String additionalProperties) {
+        this.additionalProperties = additionalProperties;
     }
 }
