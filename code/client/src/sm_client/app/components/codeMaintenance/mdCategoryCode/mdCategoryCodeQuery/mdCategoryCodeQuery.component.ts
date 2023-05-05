@@ -37,6 +37,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.module = this.uiRouter.globals.params.module;
     }
 
     ngOnDestroy(): void {

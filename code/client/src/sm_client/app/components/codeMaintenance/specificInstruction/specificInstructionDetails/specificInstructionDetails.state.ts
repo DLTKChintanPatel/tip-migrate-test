@@ -8,6 +8,10 @@ import { SpecificInstructionDetailsComponent } from "./specificInstructionDetail
 export const specificInstructionDetailsState: Ng2StateDeclaration = { 
   name: "app.codemaintenance.specificinstruction.specificinstructiondetails",
   url: "/specificinstructiondetails",
-  component: SpecificInstructionDetailsComponent
+  component: SpecificInstructionDetailsComponent,
+  "params":   {
+    "invokeCreateNew": false,
+    "initialValues":   null
+  }
 };
 
