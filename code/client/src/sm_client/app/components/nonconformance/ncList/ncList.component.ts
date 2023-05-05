@@ -294,8 +294,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
         let datagrid = this.ncListGrid.getGridInstance();
         if (this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T') {
             datagrid.option("export.enabled", true);
+            datagrid.option("export.allowExportSelectedData", true);
         } else {
             datagrid.option("export.enabled", false);
+            datagrid.option("export.allowExportSelectedData", false);
         }
         if (this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessRptPrint == 'T') {
             datagrid.option("selection.mode", "multiple");

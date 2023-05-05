@@ -490,14 +490,14 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         if (index > -1) {
             this.savedDataWarningMsgs.splice(index, 1);
         }
-        hideModal("warningMessYesNoChIdent");
+        hideModal("#warningMessYesNoChIdent");
         this.showNextWarningMessage();
         // }
     }
 
     
     clickWarningNo(): void {
-        hideModal("warningMessYesNoChIdent");
+        hideModal("#warningMessYesNoChIdent");
         this.doFocus();
     }
 

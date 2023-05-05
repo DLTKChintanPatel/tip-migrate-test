@@ -140,7 +140,7 @@
 <ng-template #jobCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!domain.viewOnly && (options.data.businessUnit == userData.businessUnit)" 
+        <i *ngIf="isJobCodeEditable(options.rowIndex) && !domain.viewOnly && (options.data.businessUnit == userData.businessUnit)" 
             class="fa fa-ellipsis-v pull-right cell-findform" 
             (click)="openJobCodeFindForm(options.rowIndex)">
         </i>
@@ -155,7 +155,7 @@
             [inputAttr]="{'style': 'text-transform: uppercase'}" 
             (onValueChanged)="onjobCodeChanged($event)">
         </dx-text-box>
-        <i *ngIf="!domain.viewOnly && (options.data.businessUnit == userData.businessUnit)" 
+        <i *ngIf="isJobCodeEditable(options.rowIndex) && !domain.viewOnly && (options.data.businessUnit == userData.businessUnit)" 
             class="fa fa-ellipsis-v pull-right form-control-feedback" 
             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" 
             (click)="openJobCodeFindForm(options.rowIndex)">

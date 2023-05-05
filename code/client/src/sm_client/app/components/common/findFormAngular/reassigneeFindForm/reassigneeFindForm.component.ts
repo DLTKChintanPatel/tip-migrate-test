@@ -934,6 +934,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.isNewAssigneeValid = false;
         this.errorShow = false;
         this.isFromCC = false;
+        this.clearFieldsForAssigneeFindForm();
     }
 
     emptySupplier() {
