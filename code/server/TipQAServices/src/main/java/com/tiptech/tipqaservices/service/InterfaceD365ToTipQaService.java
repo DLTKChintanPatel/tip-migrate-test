@@ -6,11 +6,18 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
+import com.tiptech.tipqadatamodel.domain.GHostTableDates;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
-import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
@@ -27,10 +34,10 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -38,12 +45,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
-import java.util.ArrayList;
 
 import static java.util.Objects.isNull;
 
@@ -1549,4 +1556,60 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
         }
         return response;
     }
+
+    @Override
+    Boolean processAgentReceiver(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        Boolean response = false;
+        InterfaceAgentLogDTO logDTO = interfaceAgentLogDTO;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        try {
+            D365ToQAOptions d365Options = agentInfo.getInterfaceOptions().d365ToQAOptions;
+            agentLog.pushNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
+            String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+            GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "RECEIVER", interfaceTimeZoneId);
+            Date lastRan = hostDateObj.getDateModified();
+            Date currentDate = null;
+            Date hostLastImportDate = dateUtils.getCurrentUTCDate();
+
+            try {
+                Date maxDateForCurrentPlantCode = null;
+                maxDateForCurrentPlantCode = lastRan;
+                String url = "";//originalUrl.replace("%plantCode%", plantCode);
+                ObjectMapper objectMapper = new ObjectMapper();
+                JsonNode itemJson = objectMapper.createObjectNode();
+                List<JsonNode> hostReceiverList = new ArrayList<>();//sortJSONByDate(hostReceivers, "Bldat", null);
+                for(JsonNode hostReceiver : hostReceiverList) {
+                    if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                        break;
+                    }
+                    StgReceiver stgReceiver = interfaceD365ViewsToTipQaDAO.populateReceiverFromJSON(hostReceiver, agentInfo);
+                    stgReceiver.setHostOrganization("");
+                    stgReceiver.setHostLastImportDate(hostLastImportDate);
+
+                    agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Receiver record: " + stgReceiver.getReceiverNum());
+
+                    Date hostRecordDate = stgReceiver.getHostLastModifiedDate();
+                    if (hostRecordDate != null) {
+                        maxDateForCurrentPlantCode = hostRecordDate;
+                    }
+                }
+                currentDate = getMinimumHostDate(currentDate, maxDateForCurrentPlantCode);
+            } finally {
+                interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan, interfaceTimeZoneId);
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processAgentReceiver", logDTO);
+        } finally {
+            completeAgentLogForAgent("Receiver", logDTO);
+        }
+        return response;
+    }
+
+    private Date getMinimumHostDate(Date currentDate, Date hostRecordDate) {
+        return (currentDate == null || hostRecordDate.before(currentDate)) ? hostRecordDate : currentDate;
+    }
+
+
 }

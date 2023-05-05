@@ -1,16 +1,32 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.tiptech.tipqadatamodel.domain.*;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
+import com.tiptech.tipqadatamodel.domain.StgProject;
+import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
+import com.tiptech.tipqadatamodel.domain.StgRouting;
+import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
+import com.tiptech.tipqadatamodel.domain.StgWoPickList;
+import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.Date;
-import java.util.Objects;
 
 import static java.util.Objects.isNull;
 
@@ -384,4 +400,35 @@ public class InterfaceD365ViewsToTipQaDAO {
 
         return stgOperation;
     }
+
+    public StgReceiver populateReceiverFromJSON(JsonNode receiverObject, AgentInfoDTO agentInfo) {
+        StgReceiver stgReceiver = new StgReceiver();
+        stgReceiver.generateDefaultValues(agentInfo);
+        stgReceiver.setReceiverNum(receiverObject.get("PACKINGSLIPID").asText());
+        stgReceiver.setPartNumber(receiverObject.get("ITEMID").asText());
+        stgReceiver.setPartRevision(receiverObject.get("Revlv").asText()); // TODO
+        stgReceiver.setSupplier(receiverObject.get("ORDERACCOUNT").asText());
+        stgReceiver.setProject("PROJECTID");
+        stgReceiver.setPoNumber(receiverObject.get("ORIGPURCHID").asText());
+        stgReceiver.setLineNumber(receiverObject.get("LINENUM").asLong());
+        stgReceiver.setCommRefNum(receiverObject.get("ITEMRELATION").asText()); // TODO
+        stgReceiver.setInspRequired(receiverObject.get("Qmatv").asText());
+        //stgReceiver.setLotQty(getJsonNodeAsBigDecimal(receiverObject.get("QTY"))); TODO
+        //stgReceiver.setDateRec(parseDateFromJSON(receiverObject.get("DELIVERYDATE").asText()));
+        //stgReceiver.setPurchPrice(getJsonNodeAsBigDecimal(receiverObject.get("PURCHASEPRICE")));
+        stgReceiver.setLocation(receiverObject.get("INVENTSITEID").asText());
+        stgReceiver.setWarehouse("INVENTLOCATIONID");
+        //stgReceiver.setDateCompleted("CREATEDDATETIME_VENDPACKINGSLIPJOUR");
+        stgReceiver.setUnitOfMeasure(receiverObject.get("PURCHUNIT").asText());
+        stgReceiver.setSupplierPartNumber("EXTERNALITEMID");
+        //stgReceiver.setReceiptLine("LINENUM");
+        stgReceiver.setLotNumber("INVENTBATCHID");
+        stgReceiver.setTransactionType(EnumTypes.RECEIVER_TRANSACTION_TYPE.RECEIVE.getValue()); // TODO
+        stgReceiver.setShipmentNum(1L);
+        //stgReceiver.setProjectId("PROJECTID");
+        stgReceiver.setAttachmentOnlyUpdate("F");
+        stgReceiver.setHostLastModifiedDate(new Date(receiverObject.get("MODIFIED_DATETIME").asLong()));
+        return stgReceiver;
+    }
+
 }
