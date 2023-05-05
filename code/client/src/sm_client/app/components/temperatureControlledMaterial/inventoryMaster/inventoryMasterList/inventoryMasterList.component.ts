@@ -566,7 +566,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     onKeyPress(e: KeyboardEvent) {
-        return e.charCode > 47 && e.charCode < 58;
+        return parseInt(e.key) >= 0 && parseInt(e.key) <= 9;
     }
 
     checkBoxToggled(event: any): void {
