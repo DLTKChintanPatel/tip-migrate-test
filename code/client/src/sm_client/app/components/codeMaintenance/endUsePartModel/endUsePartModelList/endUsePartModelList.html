@@ -4,7 +4,7 @@
         <div class="col-md-2"></div>
         <div class="col-md-2"></div>
         <div class="col-md-3">
-            <button type="button" class="btn btn-primary" (click)="openMassUpdate()" [disabled] ="!domain.currentSelectedRecord || !domain.currentSelectedRecord.modelNumber || domain.screenReadOnly" [attr.title]="vari[0].MASS_UPDATE">{{vari[0].MASS_UPDATE}}</button>
+            <button type="button" class="btn btn-primary" (click)="openMassUpdate()" [disabled]="!domain.currentSelectedRecord || !domain.currentSelectedRecord.modelNumber || domain.screenReadOnly || domain.currentSelectedRecord.rstatus == 'I'" [attr.title]="vari[0].MASS_UPDATE">{{vari[0].MASS_UPDATE}}</button>
         </div>
         <div class="col-md-2"></div>
         <div class="col-md-2"></div>

@@ -315,21 +315,21 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		//For Accept/Cancel Button enable***
 		gridConfig.onEditorPreparing = (e) => {
 			if (e.dataField == "approvalGroup") {
-				e.editorOptions.onValueChanged = function (args) {
+				e.editorOptions.onValueChanged = (args) => {
 					e.row.data.approvalGroup = args.value;
 					this.gridValueChanged('approvalGroup', args.value);
 				};
-				e.editorOptions.onKeyDown = function (args) {
+				e.editorOptions.onKeyDown = (args) => {
 					this.gridKeyDown('approvalGroup', args);
 				};
 			}
 			if (e.dataField == "asmntOrder") {
-				e.editorOptions.onValueChanged = function (args) {
+				e.editorOptions.onValueChanged = (args) => {
 					$log.info('onValueChanged', args);
 					e.row.data.asmntOrder = args.value;
 					this.gridValueChanged('asmntOrder', args.value);
 				};
-				e.editorOptions.onKeyDown = function (args) {
+				e.editorOptions.onKeyDown = (args) => {
 					this.gridKeyDown('asmntOrder', args);
 				};
 			}
@@ -486,7 +486,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
 			await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
 			this.focusGridApprovalGroupField();
-			throw warningMessage;
+			return;
 		}
 
 		let saveParam = {
@@ -518,7 +518,6 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			let warningMessage = data2.message;
 			await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
 			this.focusGridApprovalGroupField();
-			throw this.getVariMessage(warningMessage);
 		} else {
 			this.domain.currentSelectedRecord.whoModified = data2.approvalType.whoModified;
 			this.domain.currentSelectedRecord.dateModified = data2.approvalType.dateModified;
