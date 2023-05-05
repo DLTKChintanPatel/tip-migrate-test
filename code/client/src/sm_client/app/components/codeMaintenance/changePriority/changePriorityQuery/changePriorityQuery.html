@@ -5,21 +5,23 @@
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
-        <div class="row">
-            <div class="col-sm-2">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].CHANGE_PRIORITY}}</label>
-                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.changePriority" name="none" autocomplete="off" capitalize="true"
-                           (focus)="helpModalListener(vari[0].CHANGE_PRIORITY, 'Change_Priority', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:027')" />
+        <div class="white-bk" (keyup.enter)="queryData()">
+            <div class="row">
+                <div class="col-sm-2">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel">{{vari[0].CHANGE_PRIORITY}}</label>
+                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.changePriority" name="none" autocomplete="off" capitalize="true"
+                            (focus)="helpModalListener(vari[0].CHANGE_PRIORITY, 'Change_Priority', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:027')" />
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="255" class="form-control" [(ngModel)]="domain.queryData.changePriorityDesc"  autocomplete="off" name="none"
-                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:028')" />
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="255" class="form-control" [(ngModel)]="domain.queryData.changePriorityDesc"  autocomplete="off" name="none"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:028')" />
+                    </div>
                 </div>
             </div>
         </div>
