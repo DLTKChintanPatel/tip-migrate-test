@@ -10,12 +10,12 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].STEP_ORDER}}">{{vari[0].STEP_ORDER}}</label>
-                <input type="text" validate-number step="1" min="0" max="999999999" class="form-control" [(ngModel)]="specificInstructionQuery.stepOrder"
+                <input type="text" validate-number step="1" min="0" max="999999999" class="form-control" [(ngModel)]="specificInstructionQuery.stepOrder" name="none"
                 (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'bf0b0fc15f147737db0decf1bbb203274e4d37b9b269a0e24df9330781d20a9d:1')">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SUB_STEP_ORDER}}">{{vari[0].SUB_STEP_ORDER}}</label>
-                <input type="text" validate-number step="1" min="0" max="999999999" class="form-control" [(ngModel)]="specificInstructionQuery.subStepOrder"
+                <input type="text" validate-number step="1" min="0" max="999999999" class="form-control" [(ngModel)]="specificInstructionQuery.subStepOrder" name="none"
                 (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'bf0b0fc15f147737db0decf1bbb203274e4d37b9b269a0e24df9330781d20a9d:2')" >
             </div>
             <div class="equal-margin has-feedback">
@@ -26,7 +26,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
-                <input type="text" validate-number max="999999999" min="0" class="form-control" [(ngModel)]="specificInstructionQuery.planNumber"
+                <input type="text" validate-number max="999999999" min="0" class="form-control" [(ngModel)]="specificInstructionQuery.planNumber" name="none"
                 (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', 'bf0b0fc15f147737db0decf1bbb203274e4d37b9b269a0e24df9330781d20a9d:4')" >
             </div>
         </div>
@@ -56,16 +56,16 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
-                <input type="text" validate-number max="999999999" min="0" class="form-control" [(ngModel)]="specificInstructionQuery.routeNumber"
+                <input type="text" validate-number max="999999999" min="0" class="form-control" [(ngModel)]="specificInstructionQuery.routeNumber" name="none"
                 (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', 'bf0b0fc15f147737db0decf1bbb203274e4d37b9b269a0e24df9330781d20a9d:8')" />
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                <dx-check-box  [(ngModel)]="domain.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
+                <dx-check-box  [value]="domain.usingChildren" class="dx-check-box-font-fix"></dx-check-box></span>
                 <!-- [(value)]="false" -->
-                <dx-check-box   [(ngModel)]="specificInstructionQuery.activeRecords"
+                <dx-check-box [value]="specificInstructionQuery.activeRecords"
                 (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'bf0b0fc15f147737db0decf1bbb203274e4d37b9b269a0e24df9330781d20a9d:9')" ></dx-check-box>
                 <!-- [(value)]="true" -->
                 <label>{{vari[0].ACTIVE}}</label>
@@ -79,7 +79,7 @@
 <tip-part-number-find-form [lang]='vari[0]' (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 <!-- Operation Code -->
-<tip-operation-find-form [lang]="vari[0]" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
+<tip-operation-find-form [lang]="vari[0]" (onOkClicked)="operationFindFormGridClickOK($event)" [lookupParams]="findFormParams"></tip-operation-find-form>
 
 <!-- Work Order -->
 <tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
