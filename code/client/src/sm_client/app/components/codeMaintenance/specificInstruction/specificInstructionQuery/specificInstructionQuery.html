@@ -79,7 +79,7 @@
 <tip-part-number-find-form [lang]='vari[0]' (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 <!-- Operation Code -->
-<tip-operation-find-form [lang]="vari[0]" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
+<tip-operation-find-form [lang]="vari[0]" (onOkClicked)="operationFindFormGridClickOK($event)" [lookupParams]="findFormParams"></tip-operation-find-form>
 
 <!-- Work Order -->
 <tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
@@ -100,5 +100,7 @@
         </div>
     </div>
 </div>
+
+
 
 
