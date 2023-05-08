@@ -491,7 +491,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                         this.dateModified = data.customRecordDetail.dateModified;
                         this.whoModified = data.customRecordDetail.whoModified;
                         this.customRecordRev = data.customRecordDetail.revision;
-                    }
+                    } else { this.enableCustomDataCapture = false; }
                     if (data.elements && data.elements.length > 0) {
                         // changing elementType from datetime to datetimewithstamp to enable stamp functionality
                         data.elements.forEach(element => {
@@ -1238,7 +1238,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     saveConfiguration () {
         let operationCode = this.operationRecord.operationCode;
         let revision = this.operationRecord.revision;
-        let customDataCaptureView = uiLayoutUtils.getViewWithoutDataSources( this.customDataCaptureView );
+        let customDataCaptureView = uiLayoutUtils.getViewWithoutDataSources(this.customDataCaptureView, true);
 
         let uiLayout = { "customDataCaptureView": customDataCaptureView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.

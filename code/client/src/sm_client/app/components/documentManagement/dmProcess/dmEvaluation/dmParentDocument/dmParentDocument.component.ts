@@ -931,7 +931,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "checkForCustomerRelation": true,
             };
             return this.tipDownloadFileComponent.downloadFileFromServer(
-                {method: "PUT", name: 'downloadDMDocument', fields: downloadFileParams});
+                {method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
         }
     }
 
@@ -2323,13 +2323,13 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     /** saveUILayout */
     saveDmUILayout(type: string) {
         //remove dataSource so the object is not saved in the json string in the database.
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let projectView = uiLayoutUtils.getViewWithoutDataSources(this.projectView);
-        let classificationView = uiLayoutUtils.getViewWithoutDataSources(this.classificationView);
-        let linkView = uiLayoutUtils.getViewWithoutDataSources(this.linkView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let confManagementView = uiLayoutUtils.getViewWithoutDataSources(this.confManagementView);
-        let nonconfomView = uiLayoutUtils.getViewWithoutDataSources(this.nonconfomView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let projectView = uiLayoutUtils.getViewWithoutDataSources(this.projectView, true);
+        let classificationView = uiLayoutUtils.getViewWithoutDataSources(this.classificationView, true);
+        let linkView = uiLayoutUtils.getViewWithoutDataSources(this.linkView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let confManagementView = uiLayoutUtils.getViewWithoutDataSources(this.confManagementView, true);
+        let nonconfomView = uiLayoutUtils.getViewWithoutDataSources(this.nonconfomView, true);
         //Create the layout object for persistence.
         let uiLayout = { "criticalView": criticalView, "projectView": projectView, "classificationView": classificationView, "linkView": linkView, "nonconfomView": nonconfomView, "confManagementView": confManagementView, "adminDrawerView": adminDrawerView };
         //Convert layout object to a string.

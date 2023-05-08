@@ -1009,7 +1009,7 @@
                         <label>{{vari[0].WO_QTY_TO_ADD}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" validateNumber class="form-control" [(ngModel)]="woQtyToAdd" min="1" max="{{woQtyMax}}"
+                        <input type="text" validate-number class="form-control" [(ngModel)]="woQtyToAdd" min="1" max="{{woQtyMax}}"
                         (focus)="helpModalListener(vari[0].WO_QTY_TO_ADD, 'WO_QTY_TO_ADD', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:37')"/>
                     </div>
                 </div>

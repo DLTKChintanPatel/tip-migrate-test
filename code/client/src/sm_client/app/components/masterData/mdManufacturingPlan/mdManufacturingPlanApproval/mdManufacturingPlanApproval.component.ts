@@ -109,6 +109,7 @@ export class MdManufacturingPlanApprovalComponent extends BaseComponentControlle
     ngOnInit() {
         super.onInit();
         this.activate();
+        this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
     }
 
     ngOnDestroy() {

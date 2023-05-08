@@ -24,7 +24,7 @@
                 </div>
                 <div class=" equal-margin ">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].SUB_STEP_ORDER }}</label>
-                    <input type="number" validateNumber max="9999999999" min="0" [(ngModel)]="domain.queryData.stepOrderSub" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
+                    <input type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.queryData.stepOrderSub" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
                     (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:2')" />
                 </div>
                 <div class="equal-margin has-feedback">
@@ -91,7 +91,7 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;">{{vari[0].STEP_ORDER}}</label>
-                    <input type="number" validateNumber max="9999999999" min="0" class="form-control" [(ngModel)]="domain.queryData.stepOrder"
+                    <input type="number" validate-number max="9999999999" min="0" class="form-control" [(ngModel)]="domain.queryData.stepOrder"
                     (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:8')" >
                 </div>
                 <div class=" equal-margin has-feedback">

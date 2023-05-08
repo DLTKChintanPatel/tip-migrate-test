@@ -13,7 +13,7 @@ import { RecordLockQueryService } from './recordLockQuery.service';
 import { RecordLockDomain } from '../recordLock.domain';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { RecordLockQueryRequestDTO } from '../../../../common/dataservice/dto/recordLockQueryRequestDTO.model';
-import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'record-lock-query',
@@ -77,6 +77,10 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
             lockDateTo = lockDateFrom;
         } else if (!lockDateFrom && lockDateTo) {
             lockDateFrom = lockDateTo;
+        } else if (lockDateFrom && lockDateTo && this.validateDateRange(lockDateFrom, lockDateTo) < 0) {
+            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
         }
         
         lockDateFrom = lockDateFrom ? new Date(lockDateFrom) : null;
@@ -86,8 +90,8 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
             lockSn:           this.domain.queryData.lockSn,
             lockValue:        this.domain.queryData.lockValue,
             lockBy:           this.domain.queryData.lockBy,
-            lockDateFrom:     lockDateFrom,
-            lockDateTo:       lockDateTo,
+            lockDateFrom:     lockDateFrom ? dateToFrmtDate(lockDateFrom) : null,
+            lockDateTo:       lockDateTo ? dateToFrmtDate(lockDateTo) : null,
             moduleCode:       this.domain.queryData.moduleCode,
             recordLocked:     this.domain.queryData.recordLocked == undefined ? undefined : (this.domain.queryData.recordLocked ? 'T' : 'F'),
             lockedForOffline: this.domain.queryData.lockedForOffline == undefined ? undefined : (this.domain.queryData.lockedForOffline ? 'T' : 'F'),

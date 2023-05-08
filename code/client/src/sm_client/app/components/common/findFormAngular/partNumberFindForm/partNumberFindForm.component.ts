@@ -47,7 +47,7 @@ export class PartNumberFindFormComponent implements OnInit {
     }
 
     loadAuxillaryData() {
-        if(this.auxillaryDataLoaded) {
+        if(!this.auxillaryDataLoaded) {
             this.auxillaryDataLoaded = true;
             this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
             this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");

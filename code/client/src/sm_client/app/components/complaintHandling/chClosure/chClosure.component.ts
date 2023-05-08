@@ -1095,9 +1095,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.updateRecordsToElementsRelation();
         let chType = this.chTypeObject.chType;
         let typeRev = this.chTypeObject.typeRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView );
-        let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView );
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView );
+        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView, true );
+        let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView, true );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
 
         let uiLayout = { "generalView": generalView, "standardView": standardView, "CHDrawerView": CHDrawerView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.

@@ -587,8 +587,8 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             return;
         }
         this.updateRecordsToElementsRelation().then(() => {
-            let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-            let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+            let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+            let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
             let uiLayout = {
                 "generalView":     generalView,

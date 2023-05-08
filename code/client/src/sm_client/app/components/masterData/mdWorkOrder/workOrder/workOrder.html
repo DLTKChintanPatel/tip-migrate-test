@@ -87,7 +87,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="orderQty">{{vari[0].ORDER_QUANTITY}}</label>
-                <input id="orderQty" type="text" validateNumber min="0" class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState"
+                <input id="orderQty" type="text" validate-number min="0" class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState"
                 [(ngModel)]="workOrderData.orderQty" (focus)="helpModalListener(vari[0].ORDER_QUANTITY, 'Order_Quantity', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:9')">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -97,7 +97,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label attr.title="{{vari[0].ROUTING_NUMBER}}">{{vari[0].ROUTING_NUMBER}}</label>
-                <input type="text" validateNumber="true" min="0" max="9999999999" 
+                <input type="text" validate-number="true" min="0" max="9999999999" 
                     [ngClass]="{'required-field': domain.newRecord && isManufacturingPlanRequired()}"
                     oninput="makeValidFloatingPointData(this, '10', '0')"
                     [(ngModel)]="workOrderData.routeNumber" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" class="form-control">
@@ -123,7 +123,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="woOffset">{{vari[0].WORKORDER_OFFSET}}</label>
-                <input type="text" validateNumber min="0" class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.woOffset" (focus)="helpModalListener(vari[0].WORKORDER_OFFSET, 'Work_Order_Offset', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:14')" >
+                <input type="text" validate-number min="0" class="form-control   input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.woOffset" (focus)="helpModalListener(vari[0].WORKORDER_OFFSET, 'Work_Order_Offset', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:14')" >
             </div>
         </div>
 
@@ -219,17 +219,17 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="partStdCost">{{vari[0].PART_STANDARD_COST}}</label>
-                <input type="text" validateNumber min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.partStdCost"
+                <input type="text" validate-number min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.partStdCost"
                        (focus)="helpModalListener(vari[0].PART_STANDARD_COST, 'Part_Standard_Cost', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:30')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="actualCost">{{vari[0].ACTUAL_COST}}</label>
-                <input type="text" validateNumber min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.actualCost"
+                <input type="text" validate-number min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState" [(ngModel)]="workOrderData.actualCost"
                        (focus)="helpModalListener(vari[0].ACTUAL_COST, 'Actual_Cost', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:31')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="totalIncurredCost">{{vari[0].TOTAL_INCUR_COST}}</label>
-                <input type="text" validateNumber min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState"
+                <input type="text" validate-number min="0" class="form-control input-sm" (ngModelChange)="dataChanged()" [disabled]="viewOnlyState"
                        [(ngModel)]="workOrderData.totalIncurredCost" (focus)="helpModalListener(vari[0].TOTAL_INCUR_COST, 'Total_Incurred_Cost', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:32')" >
             </div>
         </div>
@@ -306,7 +306,7 @@
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="mrpRouteRev">{{vari[0].ROUTING_HEADER_REVISION}}</label>
-                    <input type="text" validateNumber min="0" class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.routeRev"
+                    <input type="text" validate-number min="0" class="form-control input-sm" [disabled]="true" [(ngModel)]="workOrderData.routeRev"
                     (focus)="helpModalListener(vari[0].ROUTING_HEADER_REVISION, 'Route_Revision', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:38')" >
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
@@ -348,13 +348,13 @@
                 <!--planNumber-->
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="planNumber">{{vari[0].PLAN_NUMBER}}</label>
-                    <input class="form-control input-sm" [disabled]="true" type="text" validateNumber [(ngModel)]="workOrderData.planNumber"
+                    <input class="form-control input-sm" [disabled]="true" type="text" validate-number [(ngModel)]="workOrderData.planNumber"
                     (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:43')" >
                 </div>
                 <!--planRevision-->
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="planRevision">{{vari[0].PLAN_REVISION}}</label>
-                    <input class="form-control input-sm" [disabled]="true" type="text" validateNumber [(ngModel)]="workOrderData.planRevision"
+                    <input class="form-control input-sm" [disabled]="true" type="text" validate-number [(ngModel)]="workOrderData.planRevision"
                     (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', '049679ece851e6f2345b952f655756f5cb31884e27d512257ebe7b8d835b07cb:44')" >
                 </div>
             </div>

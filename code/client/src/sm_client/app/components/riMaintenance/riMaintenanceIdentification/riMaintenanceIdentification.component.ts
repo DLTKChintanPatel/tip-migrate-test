@@ -569,9 +569,9 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     updateRIIdentification(self) {
         console.log('updateRiIdentifciation');
-        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView);
-        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
+        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView, true);
+        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
 
         let uiLayout = {
             "RIDrawerView": RIDrawerView,
@@ -2356,7 +2356,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.findFormLoaded.partNumber = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
            this.partNumberFindForm.loadComponent().then(element => {
-            element.showFindForm(true);
+            element.showFindForm();
         })
         }, 0);
     }

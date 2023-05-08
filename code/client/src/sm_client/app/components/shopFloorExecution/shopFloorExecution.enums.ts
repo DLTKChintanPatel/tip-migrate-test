@@ -2,7 +2,7 @@ import { TipBooleanType, TipLanguageElementType } from "../../types/tipBasicType
 
 export enum WORK_ORDER_FIND_FORM_CONTEXT {
     TRACEABILITY_MULTIPLE_WORK_ORDER = "TRACEABILITY_MULTIPLE_WORK_ORDER"
-}; 
+};
 
 export enum MachineRetrievalMethods {
     'Static'=     'S',
@@ -48,10 +48,23 @@ export const QEBase: TipLanguageElementType[] = [
     }, {
         "key":     "LC",
         "display": "LOT_CODE"
-    }
+    },
+    {
+        "key":     "NWC",
+        "display": "NEXT_WORK_CENTER"
+    }, {
+        "key":     "LWC",
+        "display": "LAST_WORK_CENTER"
+    }, {
+        "key":     "PJ",
+        "display": "PROJECT"
+    }, {
+        "key":     "PLC",
+        "display": "PLANNER_CODE"
+    },
   ];
 
-  
+
 export enum GROUP_MANAGEMENT_VALIDATION {
     NOT_STARTED = "not started",
     COMPLETED = "completed",

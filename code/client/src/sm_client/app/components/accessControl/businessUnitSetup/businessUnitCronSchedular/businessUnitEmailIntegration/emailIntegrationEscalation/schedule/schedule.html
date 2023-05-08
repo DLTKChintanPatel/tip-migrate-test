@@ -63,7 +63,7 @@
                 </div>
                 <div *ngIf="TEscalationOptions.ScheduleType == 'Minutes' || TEscalationOptions.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <input [disabled]="screenIsViewOnly" type="text" validateNumber class="form-control"
+                        <input [disabled]="screenIsViewOnly" type="text" validate-number class="form-control"
                             (ngModelChange)="hourMinuteTimeValidation()"
                             onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                             [(ngModel)]="ScheduleIntervalNumber" style="color: rgb(153, 153, 153);"

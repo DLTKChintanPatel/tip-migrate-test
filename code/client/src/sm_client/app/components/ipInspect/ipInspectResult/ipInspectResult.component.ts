@@ -19,7 +19,7 @@ import { IpTypeParamsDomain } from '../../ipInspectAdministration/ipTypeParams/i
 import { TcDetailService } from 'src/sm_client/app/components/traceableConfiguration/tcDetail/tcDetail.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { InspectionCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionCriteriaDTO.model';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -217,6 +217,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild("selectCriteriaGrid") selectCriteriaGrid: GridComponent;
     @ViewChild("selectBOMPartRevGrid") selectBOMPartRevGrid: GridComponent;
     @ViewChild("traceableHistoryListGrid") traceableHistoryListGrid: GridComponent;
+    @ViewChild("inspectorRemarksAttach") inspectorRemarksAttach: TipAttachmentBarComponent;
+    @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
+    @ViewChild("traceHistoryAttach") traceHistoryAttach: TipAttachmentBarComponent;
     snSetup: any;
     inspByFlag: boolean;
     critListMessage: string;
@@ -284,8 +287,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     self: IpInspectResultComponent;
     
     @ViewChild(TipUidFormComponent) tipUidFormComponent: TipUidFormComponent;
+
     spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
-    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set spcResultDetailsComponentInit(element: SpcPastResultsDetailsStandaloneComponent) {
+    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
         this.spcResultDetailsComponent.componentSetter(element);
     }
 
@@ -1039,7 +1043,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         this.setupAttachBars( this.inspectorRemarksAttachSettings );
         this.setupAttachBars( this.traceHistoryAttachSettings );
-        this.domain.allAttachmentBarSettings = [ this.inspectorRemarksAttachSettings, this.traceHistoryAttachSettings ];
+        if(this.traceableRecord) {
+            this.domain.allAttachmentBars = [ this.inspectorRemarksAttach, this.traceHistoryAttach ];
+        } else {
+            this.domain.allAttachmentBars = [ this.inspectorRemarks, this.traceHistoryAttach ];
+        }
     }
 
     doFocus () {

@@ -8,4 +8,5 @@ export interface QuerySaveRequestDTO {
     supervisedLoginId?: string;
     securityGroups?: Array<number>;
     loginIds?: Array<string>;
+    additionalProperties?: string;
 }

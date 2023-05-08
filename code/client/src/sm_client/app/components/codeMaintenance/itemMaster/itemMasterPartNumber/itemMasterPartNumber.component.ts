@@ -429,14 +429,14 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.uiConfig = this.domain.uiConfigObject;
         this.updateRecordsToElementsRelation();
         let uiConfigRev = this.uiConfig.uiConfigRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView);
-        let durationView = uiLayoutUtils.getViewWithoutDataSources(this.durationView);
-        let traceView = uiLayoutUtils.getViewWithoutDataSources(this.traceView);
-        let extraView = uiLayoutUtils.getViewWithoutDataSources(this.extraView);
-        let temperatureControlView = uiLayoutUtils.getViewWithoutDataSources(this.temperatureControlView);
-        let fleetManagementView = uiLayoutUtils.getViewWithoutDataSources(this.fleetManagementView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView, true);
+        let durationView = uiLayoutUtils.getViewWithoutDataSources(this.durationView, true);
+        let traceView = uiLayoutUtils.getViewWithoutDataSources(this.traceView, true);
+        let extraView = uiLayoutUtils.getViewWithoutDataSources(this.extraView, true);
+        let temperatureControlView = uiLayoutUtils.getViewWithoutDataSources(this.temperatureControlView, true);
+        let fleetManagementView = uiLayoutUtils.getViewWithoutDataSources(this.fleetManagementView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = {
             "generalView": generalView,

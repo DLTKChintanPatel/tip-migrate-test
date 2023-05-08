@@ -15,21 +15,21 @@
         <div class="row equal-margin">
             <div class="col-md-3 col-sm-6">
                 <label>{{vari[0].SKIP_FREQUENCY}}</label>
-                <input type="text" validateNumber min="0" max="999999999" step="1" class="form-control" [(ngModel)]="record.skipFrequency" [disabled]='readOnly'
+                <input type="text" validate-number min="0" max="999999999" step="1" class="form-control" [(ngModel)]="record.skipFrequency" [disabled]='readOnly'
                 (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].SKIP_FREQUENCY, 'Skip_Lots', '3ff7a43be60198f835364a1a1321b01de8ca992d153a86a779501893aefbebe1:1')" />
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-3 col-sm-6">
                 <label>{{vari[0].OVERRIDE_DAYS}}</label>
-                <input type="text" validateNumber min="0" step="1" max="999999999" class="form-control" [(ngModel)]="record.overrideDays" [disabled]='readOnly'
+                <input type="text" validate-number min="0" step="1" max="999999999" class="form-control" [(ngModel)]="record.overrideDays" [disabled]='readOnly'
                 (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].OVERRIDE_DAYS, 'Override_Num_Days', '3ff7a43be60198f835364a1a1321b01de8ca992d153a86a779501893aefbebe1:2')" />
             </div>
         </div>
         <div class="row equal-margin">
             <div class="col-md-3 col-sm-6">
                 <label>{{vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                <input type="text" validateNumber min="0" max="999999999" step="1" class="form-control" [(ngModel)]="record.qualLotsReq" [disabled]='readOnly'
+                <input type="text" validate-number min="0" max="999999999" step="1" class="form-control" [(ngModel)]="record.qualLotsReq" [disabled]='readOnly'
                 (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd', '3ff7a43be60198f835364a1a1321b01de8ca992d153a86a779501893aefbebe1:3')" />
             </div>
         </div>

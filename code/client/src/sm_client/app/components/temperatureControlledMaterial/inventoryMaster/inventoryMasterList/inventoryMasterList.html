@@ -73,7 +73,7 @@
                     </div>
                     <div class = "col-md-6">
                         <label class="formText">{{vari[0].NEW_REMAINING_ROOM_MINUTES}}</label>
-                        <input id="newRoomMinutes" type="text" validateNumber class="form-control" [disabled]="!allowEditRemainingRoomMinutes || remainingRoomMinutesUpdate || statusUpdateOnly" 
+                        <input id="newRoomMinutes" type="text" validate-number class="form-control" [disabled]="!allowEditRemainingRoomMinutes || remainingRoomMinutesUpdate || statusUpdateOnly" 
                             [(ngModel)]="newRemainingRoomMinutes" (keypress)="onKeyPress($event)" style="width:80%">
                     </div>
                 </div>
@@ -106,7 +106,7 @@
                             <div class ="row">
                                 <div class = "col-md-6">
                                     <label class="formText">{{vari[0].REMAINING_ROOM_MINUTES_UPDATE}}</label>
-                                    <input type="text" validateNumber [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
+                                    <input type="text" validate-number [(ngModel)]="remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
                                             [disabled]="!allowEditRemainingRoomMinutes || newRemainingRoomMinutes || statusUpdateOnly" class="form-control" style="width:80%">
                                 </div>
                                 <div class ="col-md-6">

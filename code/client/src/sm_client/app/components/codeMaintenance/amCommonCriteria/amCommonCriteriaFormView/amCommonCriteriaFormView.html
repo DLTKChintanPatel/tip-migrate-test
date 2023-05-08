@@ -34,7 +34,7 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].DISPLAY_ORDER}}>{{vari[0].DISPLAY_ORDER }}</label>
-                <input type="text" validateNumber [(ngModel)]="record.critCodeOrder" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                <input type="text" validate-number [(ngModel)]="record.critCodeOrder" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                 onKeyPress="if(this.value.length==10) return false;" ngClass="{'required-field': drawRedBorder}"
                 (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Criteria', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:4')" />
             </div>
@@ -104,19 +104,19 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].MINIMUM}}>{{vari[0].MINIMUM }}</label>
-                            <input type="text" validateNumber [(ngModel)]="record.minScore" [disabled]="readOnly"
+                            <input type="text" validate-number [(ngModel)]="record.minScore" [disabled]="readOnly"
                                    class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:11')" />
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].MAXIMUM}}>{{vari[0].MAXIMUM }}</label>
-                            <input type="text" validateNumber [(ngModel)]="record.maxScore" [disabled]="readOnly"
+                            <input type="text" validate-number [(ngModel)]="record.maxScore" [disabled]="readOnly"
                                    class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:12')" />
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].WEIGHT}}>{{vari[0].WEIGHT }}</label>
-                            <input type="text" validateNumber [(ngModel)]="record.weight" [disabled]="readOnly"
+                            <input type="text" validate-number [(ngModel)]="record.weight" [disabled]="readOnly"
                                    class="form-control" ngClass="{'required-field': drawRedBorder}" makeValidFloatingPointData [integerLen]="6" [floatLen]="1"
                                    (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].WEIGHT, 'Weight_Score', '9d3e3d32f863522354bbee01dc615f2aa378950551a6ec8c495728137da72b8f:13')" />
                         </div>
