@@ -2321,7 +2321,7 @@ public class TCMInventoryMasterService {
                 tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
                 createResponseObjectOfMassUpdateReq(respObj, inventory);
                 updatedInfo.add(respObj);
-                if( "OUT".equals(invStatus.getStatus())){
+                if(!isNull(invStatus) && "OUT".equals(invStatus.getStatus())){
                     TcmTransaction transactionOutRecord = new TcmTransaction();
                     transactionOutRecord = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(
                             ((inventory!= null && inventory.getTransactionSn() != null) ?inventory.getTransactionSn() : 0L), buList);
