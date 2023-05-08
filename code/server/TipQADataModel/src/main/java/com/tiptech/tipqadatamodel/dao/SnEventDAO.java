@@ -70,56 +70,57 @@ public class SnEventDAO extends BaseDAO{
 
     public SnEvent getEvent (String eventType, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnEvent.class);
-        cr.add(Restrictions.eq("eventType", eventType));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
 
+        conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (!isNullorEmpty(RStatus)) {
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
 
-        SnEvent event = (SnEvent) cr.uniqueResult();
+        SnEvent event = querySingle(session, SnEvent.class, conditions);
         return event;
     }
 
     public List<SnEvent> getEventList(String eventType, String description, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnEvent.class);
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
 
         if (!isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
 
         if (!isNullorEmpty(eventType)){
             if (eventType.contains("%") || eventType.contains("_")) {
-                cr.add(Restrictions.like("eventType", eventType));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "eventType", eventType));
             } else {
-                cr.add(Restrictions.eq("eventType", eventType));
+                conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
             }
         }
 
         if (!isNullorEmpty(description)){
             if (description.contains("%") || description.contains("_")) {
-                cr.add(Restrictions.like("description", description));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "description", description));
             } else {
-                cr.add(Restrictions.eq("description", description));
+                conditions.add(new QueryCondition(ConditionType.EQ, "description", description));
             }
         }
 
-        List<SnEvent> events = cr.list();
+        List<SnEvent> events = queryList(SnEvent.class, conditions, session);
 
         return events;
     }
 
     public List<SnEventHist> getEventAudit(String eventType, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnEventHist.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("eventType", eventType));
-        cr.addOrder(Order.desc("revision"));
-        List<SnEventHist> events = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "eventType", eventType));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+        List<SnEventHist> events = queryList(SnEventHist.class, conditions, orders, session);
         return events;
     }
 

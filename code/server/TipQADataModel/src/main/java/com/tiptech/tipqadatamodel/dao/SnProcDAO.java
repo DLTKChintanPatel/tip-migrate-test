@@ -27,7 +27,6 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
@@ -399,17 +398,18 @@ public class SnProcDAO extends BaseDAO {
 
     public SnTransHist getRecentSNTransactionFromHistSerialized ( String workOrder, String operation, Long stepOrder, Long stepOrderSub, String serialNum, String businessUnit ) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnTransHist.class );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "operation", operation ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
-        cr.add( Restrictions.eq( "serialnum", serialNum ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.addOrder( Order.desc( "dateModified" ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
-        List<SnTransHist> snTransHist = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operation", operation));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
 
+        List<SnTransHist> snTransHist = queryList(SnTransHist.class, conditions, orders, session);
         if ( !snTransHist.isEmpty() ) {
             return snTransHist.get( 0 );
         } else {
@@ -419,15 +419,17 @@ public class SnProcDAO extends BaseDAO {
 
     public SnTransHist getRecentSNTransactionFromHistNonSerialized ( String workOrder, String operation, Long stepOrder, Long stepOrderSub, String businessUnit ) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnTransHist.class );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "operation", operation ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.addOrder( Order.desc( "dateModified" ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
-        List<SnTransHist> snTransHist = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operation", operation));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
+
+        List<SnTransHist> snTransHist = queryList(SnTransHist.class, conditions, orders, session);
 
         if ( !snTransHist.isEmpty() ) {
             return snTransHist.get( 0 );
@@ -450,7 +452,7 @@ public class SnProcDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 300 );
         sb.append( "select ROUTE_REV from G_WORK_ORDERS " );
         sb.append( " where (WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT) " );
-        SQLQuery query = session.createSQLQuery( sb.toString() );
+        NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "WORK_ORDER", workOrder );
         query.setParameter( "BUSINESS_UNIT", aRequest.getBusinessUnit() );
 //        BigDecimal rev  = (BigDecimal) query.uniqueResult();
@@ -473,7 +475,7 @@ public class SnProcDAO extends BaseDAO {
         sb.append( "and (BUSINESS_UNIT = :BUSINESS_UNIT) and (R_STATUS = 'A') " );
         sb.append( "order by STEP_ORDER, STEP_ORDER_SUB " );
 
-        SQLQuery opQuery = session.createSQLQuery( sb.toString() );
+        NativeQuery opQuery = session.createNativeQuery( sb.toString() );
         opQuery.setParameter( "WORK_ORDER", workOrder );
         opQuery.setParameter( "BUSINESS_UNIT", aRequest.getBusinessUnit() );
         //Execute query and get response:
@@ -516,7 +518,7 @@ public class SnProcDAO extends BaseDAO {
 //        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
         sql.append( " AND PART_NUMBER = :PART_NUMBER" );
 //        }
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "SERIALNUM", serialNum );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
 //        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
@@ -536,7 +538,7 @@ public class SnProcDAO extends BaseDAO {
         }
         sql.append( " and (BUSINESS_UNIT = :BUSINESS_UNIT) " );
 
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "WORK_ORDER", aRequest.getWorkOrder() );
         query.setParameter( "PART_NUMBER", aRequest.getPartNumber() );
         if ( !isNullorEmpty( dfltUnAsgnOpCde ) ) {
@@ -552,7 +554,7 @@ public class SnProcDAO extends BaseDAO {
         sql.setLength( 0 );
         sql.append( "select order_qty from g_work_orders " );
         sql.append( "where WORK_ORDER = :WORK_ORDER and BUSINESS_UNIT = :BUSINESS_UNIT " );
-        query = session.createSQLQuery( sql.toString() );
+        query = session.createNativeQuery( sql.toString() );
         query.setParameter( "WORK_ORDER", aRequest.getWorkOrder() );
         query.setParameter( "BUSINESS_UNIT", aRequest.getBusinessUnit() );
         BigDecimal orderQty = BigDecimal.ZERO;
@@ -570,7 +572,7 @@ public class SnProcDAO extends BaseDAO {
         sql.append( "Select MANAGE_BY_ASSET_NUMBER from G_ITEM_MASTER " );
         sql.append( "where (PART_NUMBER = :PART_NUMBER) and (BUSINESS_UNIT = :BUSINESS_UNIT) " );
 
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "PART_NUMBER", aRequest.getPartNumber() );
         query.setParameter( "BUSINESS_UNIT", aRequest.getBusinessUnit() );
         String manageByAsset = (String) query.uniqueResult();
@@ -591,7 +593,7 @@ public class SnProcDAO extends BaseDAO {
         sql.append( "Select ASSET_NUMBER from G_SERIAL_ASSIGN_AUDIT " );
         sql.append( "where (ASSET_NUMBER = :ASSET_NUMBER) " );
         sql.append( "and (BUSINESS_UNIT = :BUSINESS_UNIT) " );
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
 
         for ( int i = 0; i < 20; i++ ) {
             result = random.nextInt( upperLimit ) + lowerLimit;
@@ -602,7 +604,7 @@ public class SnProcDAO extends BaseDAO {
                 found = true;
                 break;
             }
-        };
+        }
 
         if ( !found ) {
             aRequest.setMessage( " Current Lower Limit: " + lowerLimit
@@ -619,7 +621,7 @@ public class SnProcDAO extends BaseDAO {
         sql.append( "where (SERIALNUM = :SERIALNUM) " );
         sql.append( "and (PART_NUMBER = :PART_NUMBER) " );
         sql.append( "and (BUSINESS_UNIT = :BUSINESS_UNIT) " );
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "SERIALNUM", serialnum );
         query.setParameter( "PART_NUMBER", aRequest.getPartNumber() );
         query.setParameter( "BUSINESS_UNIT", aRequest.getBusinessUnit() );
@@ -652,33 +654,37 @@ public class SnProcDAO extends BaseDAO {
 
     public GSerialAssign getGSerialAssignRecord ( String serialnum, String partNumber, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( GSerialAssign.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "serialnum", serialnum ) );
-        ca.add( Restrictions.eq( "partNumber", partNumber ) );
-        GSerialAssign records = (GSerialAssign) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialnum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+
+        GSerialAssign records = querySingle(session, GSerialAssign.class, conditions);
         return records;
     }
 
     public List<GSerialAssignAudit> getGSerialAssignAuditList ( String serialnum, String partNumber, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria( GSerialAssignAudit.class );
-        ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.eq( "serialnum", serialnum ) );
-        ca.add( Restrictions.eq( "partNumber", partNumber ) );
-        List<GSerialAssignAudit> gSerialAssignAudit = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialnum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+
+        List<GSerialAssignAudit> gSerialAssignAudit = queryList(GSerialAssignAudit.class, conditions, session);
         return gSerialAssignAudit;
     }
 
     public List<GSerialAssign> getGSerialAssignRecordsForPartSerialAndBUCombination ( String partNumber, String serialNumber, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        Criteria cr = session.createCriteria( GSerialAssign.class );
-        cr.add( Restrictions.eq( "partNumber", partNumber ) );
-        cr.add( Restrictions.eq( "serialnum", serialNumber ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
-        List<GSerialAssign> gSerialAssign = cr.list();
+        List<GSerialAssign> gSerialAssign = queryList(GSerialAssign.class, conditions, session);
         return gSerialAssign;
     }
     
@@ -762,7 +768,7 @@ public class SnProcDAO extends BaseDAO {
         sq1.append( "AND EXISTS (SELECT SERIALNUM FROM G_SERIAL_ASSIGN WHERE WORK_ORDER = :WO " );
         sq1.append( "AND BUSINESS_UNIT = :BU AND SERIALNUM = SN_TRANS_CURR.SERIALNUM)" );
         logger.info( "Serialnum query: " + sq1 );
-        SQLQuery query = session.createSQLQuery( sq1.toString() );
+        NativeQuery query = session.createNativeQuery( sq1.toString() );
         query.setParameter( "WO", workOrder );
         query.setParameter( "BU", businessUnit );
         List<Object> queryResponseList = query.list();
@@ -813,7 +819,7 @@ public class SnProcDAO extends BaseDAO {
         sql.append( " and BUSINESS_UNIT = :BUSINESS_UNIT) " );
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
 
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "SERIAL_NUMBER", serialNumber );
@@ -836,15 +842,15 @@ public class SnProcDAO extends BaseDAO {
     }
     
     public SnTransCurr getSnTranCurrRecord ( String partNumber, String serialNumber, String businessUnit, Session session ) {
-        
-        Criteria cr = session.createCriteria( SnTransCurr.class );
-        cr.add( Restrictions.eq( "partNumber", partNumber ) );
-        cr.add( Restrictions.eq( "serialnum", serialNumber ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.addOrder(Order.desc("snsn"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
-        List<SnTransCurr> snTransCurrList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "snsn"));
 
+        List<SnTransCurr> snTransCurrList = queryList(SnTransCurr.class, conditions, orders, session);
         if (!snTransCurrList.isEmpty()) {
             return snTransCurrList.get(0);
         } else {
@@ -870,29 +876,31 @@ public class SnProcDAO extends BaseDAO {
 
     public SnTransHist getSnTransHist ( String partNumber, String serialNumber, String businessUnit, String workOrder, Long stepOrder, Long stepOrderSub ) {
         Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        Criteria cr = session.createCriteria( SnTransHist.class );
-        cr.add( Restrictions.eq( "partNumber", partNumber ) );
-        cr.add( Restrictions.eq( "serialnum", serialNumber ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
-        cr.add( Restrictions.eq( "accepted", "T" ) );
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "accepted", "T"));
 
-        SnTransHist snTranHist = (SnTransHist) cr.uniqueResult();
+        SnTransHist snTranHist = querySingle(session, SnTransHist.class, conditions);
         return snTranHist;
     }
     
     public List<SnTransHist> getSnTransHistForWoStep ( String workOrder, String businessUnit, String operation, Long stepOrder, Long subStepOrder, String controlMfg ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnTransHist.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", subStepOrder ) );
-        cr.add( Restrictions.eq( "opControlManufacturing", controlMfg ) );
-        List<SnTransHist> snTranHist = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", subStepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "opControlManufacturing", controlMfg));
+
+        List<SnTransHist> snTranHist = queryList(SnTransHist.class, conditions, session);
         return snTranHist;
     }
 
@@ -923,16 +931,16 @@ public class SnProcDAO extends BaseDAO {
     // this function is being used by assignSerialNumbersToWO which is never being used
     public GOperation getOperation ( String operationCode, List<String> businessUnits ) {
         Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        Criteria cr = session.createCriteria( GOperation.class );
-        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
-        cr.add( Restrictions.eq( "operationCode", operationCode ) );
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
         // could not test since there is no way to invoke this function
-        cr.add(Restrictions.eq("planNumber", 0L));
-        cr.add(Restrictions.eq("planRevision", 0L));
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        return (GOperation) cr.uniqueResult();
+        return querySingle(session, GOperation.class, conditions);
     }
 
     private GSerialAssign getGSerialAssignFromDTO ( GSerialAssignDTO serialAssignDTO ) {
@@ -1259,7 +1267,7 @@ public class SnProcDAO extends BaseDAO {
 
     private boolean checkTableForTrans ( String sql, String businessUnit, String workOrder, String partNumber ) {
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery( sql );
+        NativeQuery query = session.createNativeQuery( sql );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "partNumber", partNumber );
         query.setParameter( "workOrder", workOrder );
@@ -1758,12 +1766,10 @@ public class SnProcDAO extends BaseDAO {
     
     public SnTransCurr getSnTransCurrRec ( String businessUnit, long snsn) {
         Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria( SnTransCurr.class );
-        cr.add( Restrictions.eq( "snsn", snsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-
-        SnTransCurr snTranCurr = (SnTransCurr) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        SnTransCurr snTranCurr = querySingle(session, SnTransCurr.class, conditions);
         return snTranCurr;
     }
     
@@ -1942,10 +1948,10 @@ public class SnProcDAO extends BaseDAO {
         if (session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        Criteria ca = session.createCriteria(SnTransHist.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("snsn", snsn));
-        SnTransHist record = (SnTransHist) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snsn));
+        SnTransHist record = querySingle(session, SnTransHist.class, conditions);
         return record;
     }
     
@@ -2080,11 +2086,11 @@ public class SnProcDAO extends BaseDAO {
     
     public List<SnTransHist> getSnTransHistList(String serialnum, String partNumber, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(SnTransHist.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("serialnum", serialnum));
-        ca.add(Restrictions.eq("partNumber", partNumber));
-        List<SnTransHist> records = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialnum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        List<SnTransHist> records = queryList(SnTransHist.class, conditions, session);
         return records;
     }
 
@@ -2724,28 +2730,32 @@ public class SnProcDAO extends BaseDAO {
 
     public List<SnTransHist> getSNTransHistRecordsForNC ( String workOrder, String operation, Long stepOrder, Long stepOrderSub, String businessUnit, Long ncsn ) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnTransHist.class );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "operation", operation ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "ncsn", ncsn ) );
-        cr.addOrder( Order.desc( "dateModified" ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
-        List<SnTransHist> snTransHistList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operation", operation));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
+
+        List<SnTransHist> snTransHistList = queryList(SnTransHist.class, conditions, orders, session);
         return snTransHistList;
     }
 
     public List<SnTransCurr> getSNTransCurrRecordsForNC ( String workOrder, String businessUnit, Long ncsn ) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnTransCurr.class );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "ncsn", ncsn ) );
-        cr.addOrder( Order.desc( "dateModified" ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
-        List<SnTransCurr> snTransCurrList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "dateModified"));
+
+        List<SnTransCurr> snTransCurrList = queryList(SnTransCurr.class, conditions, orders, session);
         return snTransCurrList;
     }
 
@@ -2777,13 +2787,15 @@ public class SnProcDAO extends BaseDAO {
 
     public List<SnTransSpecInstRel> getSnTransSpecInstRelForSnTransHist(SnTransHist snTransHistToUpdate) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnTransSpecInstRel.class );
-        cr.add( Restrictions.eq( "snsn", snTransHistToUpdate.getSnsn() ) );
-        cr.add( Restrictions.eq( "snrev", snTransHistToUpdate.getRevision()) );
-        cr.add( Restrictions.eq( "businessUnit",  snTransHistToUpdate.getBusinessUnit() ) );
-        cr.addOrder( Order.desc( "snsn" ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
 
-        List<SnTransSpecInstRel> snTransSpecInstRelList = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snsn", snTransHistToUpdate.getSnsn()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "snrev", snTransHistToUpdate.getRevision()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", snTransHistToUpdate.getBusinessUnit()));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "snsn"));
+
+        List<SnTransSpecInstRel> snTransSpecInstRelList = queryList(SnTransSpecInstRel.class, conditions, orders, session);
         return snTransSpecInstRelList;
     }
 
