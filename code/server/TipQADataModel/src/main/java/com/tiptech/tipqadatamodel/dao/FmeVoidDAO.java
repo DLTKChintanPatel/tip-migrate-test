@@ -29,7 +29,7 @@ public class FmeVoidDAO extends BaseDAO {
 
     public List<FmeVoidDTO> getFmeVoidDataList(List<String> businessUnitList, FmeVoidDataRequestDTO req) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append(" SELECT \n");
+        sql.append(" SELECT DISTINCT \n");
         sql.append(" 	arc.FMESN, \n");
         sql.append(" 	arc.FMENUMBER, \n");
         sql.append(" 	arc.FME_TYPE, \n");

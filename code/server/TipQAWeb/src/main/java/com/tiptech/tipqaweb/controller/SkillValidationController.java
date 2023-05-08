@@ -20,6 +20,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author rs
@@ -32,13 +38,22 @@ public class SkillValidationController {
     
     @Autowired
     private SkillValidationService skillValidationService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/skillValidation/getSkillLevelValidation", method = RequestMethod.PUT)
     public SkillLevelValidationResponseDTO getSkillLevelValidation(@RequestBody SkillLevelValidationRequestDTO request) {
         SkillLevelValidationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231","IPfrmIpInspect4", "RIfrmRIInspect2"};
         try {
-            if (request.validate()) {
-                response = skillValidationService.getSkillLevelValidation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request.validate()) {
+                    response = skillValidationService.getSkillLevelValidation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             response = new SkillLevelValidationResponseDTO();
@@ -52,6 +67,7 @@ public class SkillValidationController {
     @RequestMapping(value = "/saveSkillOverride", method = RequestMethod.PUT)
     public BaseDTO saveSkillOverride(@RequestBody SkillLevelOverrideDTO request) {
         BaseDTO response = null;
+        //this end-point is being called from transfer.component
         try {
             if (request.validate()) {
                 response = skillValidationService.saveSkillOverride(request);
@@ -67,9 +83,15 @@ public class SkillValidationController {
     @RequestMapping(value = "/skillValidation/checkSkillOverride", method = RequestMethod.PUT)
     public GSkillLevelOverrideListResponseDTO checkSkillOverride(@RequestBody SkillLevelOverrideDTO request) {
         GSkillLevelOverrideListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231","IPfrmIpInspect4", "RIfrmRIInspect2", "SNfrmSnTestInsp5", "SFEfrmSfeProcess822"};
         try {
-            if (request != null) {
-                response = skillValidationService.checkSkillOverride(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null) {
+                    response = skillValidationService.checkSkillOverride(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable th) {
             response = new GSkillLevelOverrideListResponseDTO();
