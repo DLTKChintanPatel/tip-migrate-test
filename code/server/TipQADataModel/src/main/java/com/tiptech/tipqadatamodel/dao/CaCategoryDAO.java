@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.domain.CaCategory;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
@@ -28,6 +30,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+
 
 /**
  *
@@ -36,37 +41,34 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "CaCategoryDAO")
 @Transactional
-public class CaCategoryDAO {
+public class CaCategoryDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
      
     public List<CaCategory> getCaCategoriesByQuery (CaCategoryListRequestDTO req, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaCategory.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList ));
         if(!isNullorEmpty(req.getCaCategory())){
-            cr.add(Restrictions.like("caCategory", req.getCaCategory()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "caCategory", req.getCaCategory()));
         }
         if(!isNullorEmpty(req.getCaCategoryDesc())){
-            cr.add(Restrictions.like("caCategoryDesc", req.getCaCategoryDesc()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "caCategoryDesc", req.getCaCategoryDesc()));
         }
         if("I".equals(req.getRStatus())){
-            cr.add(Restrictions.eq("RStatus", "I"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "I"));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        List<CaCategory> CaCategories = cr.list();   
-        return CaCategories;
+        return queryList(CaCategory.class, conditions);
       }
     
     public CaCategory getcaCategory(String caCategory, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaCategory.class);
-        cr.add(Restrictions.eq("caCategory", caCategory));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
-        CaCategory caCategoryRecord = (CaCategory) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "caCategory", caCategory));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        querySingle(CaCategory.class, conditions);
+        CaCategory caCategoryRecord = querySingle(CaCategory.class, conditions);
         if (isNull(caCategoryRecord)) {
             return null;
         }
@@ -97,20 +99,21 @@ public class CaCategoryDAO {
     }
 
     public List<CaCategory> getCaCategories (List<String> businessUnitList, String caType, String useCaToCategory){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaCategory.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
         if(useCaToCategory.equalsIgnoreCase("T")){
+            /* todo: need R&D add DetachedCriteria to conditions.
             DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeCategoryCdRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
             detachedCr.add(Restrictions.eq("caType", caType));
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("caCategory")));
             cr.add(Subqueries.propertyIn("caCategory", detachedCr));
+            */
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("caCategory"));
-        List<CaCategory> CaCategories = cr.list();
-        return CaCategories;
+        conditions.add(new QueryCondition(ConditionType.LIKE, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.LIKE, "RStatus", "A"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "caCategory"));
+        return queryList(CaCategory.class, conditions, orders);
     }
 
 

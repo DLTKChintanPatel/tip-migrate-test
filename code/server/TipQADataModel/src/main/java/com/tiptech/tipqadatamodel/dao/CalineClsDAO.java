@@ -15,13 +15,13 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.util.ArrayList;
 /**
  *
  * @author Anand
  */
 @Repository(value = "CalineClsDAO")
-public class CalineClsDAO {
+public class CalineClsDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -33,11 +33,15 @@ public class CalineClsDAO {
     }
 
     public List<CalineCls> getCaClosureForCa(Session session, String businessUnit, Long casn) {
-        Criteria ca = session.createCriteria(CalineCls.class);
-        ca.add(Restrictions.eq("businessUnit", businessUnit));
-        ca.add(Restrictions.eq("casn", casn));
-        List<CalineCls> CaClosure = ca.list();
-        return CaClosure;
+//        Criteria ca = session.createCriteria(CalineCls.class);
+//        ca.add(Restrictions.eq("businessUnit", businessUnit));
+//        ca.add(Restrictions.eq("casn", casn));
+//        List<CalineCls> CaClosure = ca.list();
+//        return CaClosure;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
+        return queryList(CalineCls.class, conditions);
     }
 
 }

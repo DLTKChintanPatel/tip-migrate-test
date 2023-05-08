@@ -9,6 +9,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -26,37 +28,47 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "CaHumanFactorCategoryDAO")
 @Transactional
 
-public class CaHumanFactorCategoryDAO {
+public class CaHumanFactorCategoryDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
 
     public List<CaHumanFactorCategory> getCaHumanFactorCategories(List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaHumanFactorCategory.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<CaHumanFactorCategory> list = cr.list();
-        return list;
+        //Session session = sessionFactory.getCurrentSession();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+
+        //Criteria cr = session.createCriteria(CaHumanFactorCategory.class);
+        //cr.add(Restrictions.in("businessUnit", businessUnitList));
+        //cr.add(Restrictions.eq("RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        //List<CaHumanFactorCategory> list = cr.list();
+        //return list;
+        return queryList(CaHumanFactorCategory.class, conditions);
     }
     
     public List<CaHumanFactorCategory> getCaHumanFactoryCategoriesByQuery(CaHumanFactoryCategoryListRequestDTO req, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(CaHumanFactorCategory.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        //cr.add(Restrictions.in("businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (!isNullorEmpty(req.getHumanFactorCategory())) {
-            cr.add(Restrictions.like("humanFactorCategory", req.getHumanFactorCategory()));
+            //cr.add(Restrictions.like("humanFactorCategory", req.getHumanFactorCategory()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "humanFactorCategory", req.getHumanFactorCategory()));
         }
         if (!isNullorEmpty(req.getHumanFactorCategoryDesc())) {
-            cr.add(Restrictions.like("humanFactorCategoryDesc", req.getHumanFactorCategoryDesc()));
+            //cr.add(Restrictions.like("humanFactorCategoryDesc", req.getHumanFactorCategoryDesc()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "humanFactorCategoryDesc", req.getHumanFactorCategoryDesc()));
         }
         if ("I".equals(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", "I"));
+            //cr.add(Restrictions.eq("RStatus", "I"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "I"));
         } else {
-            cr.add(Restrictions.eq("RStatus", "A"));
+            //cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        List<CaHumanFactorCategory> CaHumanFactoryCategories = cr.list();
-        return CaHumanFactoryCategories;
+        //List<CaHumanFactorCategory> CaHumanFactoryCategories = cr.list();
+        //return CaHumanFactoryCategories;
+        return queryList(CaHumanFactorCategory.class, conditions);
     }
     
     public Boolean updateHumanFactoryCategoryRecord(CaHumanFactorCategory caHumanFactorCategory) throws Exception{
