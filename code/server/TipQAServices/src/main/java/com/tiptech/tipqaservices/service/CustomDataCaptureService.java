@@ -959,7 +959,7 @@ public class CustomDataCaptureService {
                 customElement.setIsLocked(recordToElementRel.getIsLocked());
                 customElement.setCanFlowOver(recordToElementRel.getCanFlowOver());
                 customElement.setScreenName(recordToElementRel.getScreenName());
-                customElement.setCanPrint(recordToElementRel.getCanPrint().equals("T"));
+                customElement.setCanPrint(!isNull(recordToElementRel.getCanPrint()) && recordToElementRel.getCanPrint().equals("T"));
                 customElementsDto.add(customElement);
             }
         }

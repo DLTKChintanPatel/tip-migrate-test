@@ -8926,7 +8926,9 @@ public class ShopFloorService {
 
                 DataSegmentTypeReportDTO dataSegment = reportService.getFormattedCustomDataForReport(customElement, 0,
                         null, customData, null, null, null, null);
-                fieldLabelAndValueList.addAll(dataSegment.getFieldLabelAndValueList());
+                if (!isNull(dataSegment.getFieldLabelAndValueList())) {
+                    fieldLabelAndValueList.addAll(dataSegment.getFieldLabelAndValueList());
+                }
             }
         }
 
