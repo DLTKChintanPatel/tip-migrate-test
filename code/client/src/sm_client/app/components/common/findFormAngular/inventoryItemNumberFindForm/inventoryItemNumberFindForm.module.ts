@@ -10,6 +10,7 @@ import { ReceiverFindFormModule } from "../receiverFindForm/receiverFindForm.mod
 import { WorkOrderFindFormModule } from "../workOrderFindForm/workOrderFindForm.module";
 import { PartNumberFindFormModule } from "../partNumberFindForm/partNumberFindForm.module";
 import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { AssetNumberFindFormModule } from "../assetNumberFindForm/assetNumberFindForm.module";
 
 @NgModule({
     imports: [
@@ -23,6 +24,7 @@ import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDir
         WorkOrderFindFormModule,
         PartNumberFindFormModule,
         TipAttributeDirectivesModule,
+        AssetNumberFindFormModule,
     ],
     declarations: [
         InventoryItemNumberFindFormComponent
