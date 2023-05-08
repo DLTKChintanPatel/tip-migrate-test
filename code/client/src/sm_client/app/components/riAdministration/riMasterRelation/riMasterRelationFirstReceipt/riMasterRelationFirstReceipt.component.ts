@@ -90,4 +90,9 @@ export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonControll
         gridConfig.toolbar = this.auditRiMasterRelationListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
+
+    actuallyDataChanged () {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.domain.record.isFirstReceiptModified = true;
+    }
 }
