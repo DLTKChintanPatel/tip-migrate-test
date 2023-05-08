@@ -20,6 +20,7 @@ export class SurveyApprovalListService {
                 "caption":      lang['SURVEY_APPROVAL_CLASS']
             },
             {
+                "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'appDescription',
                 "caption":      lang['DESCRIPTION']

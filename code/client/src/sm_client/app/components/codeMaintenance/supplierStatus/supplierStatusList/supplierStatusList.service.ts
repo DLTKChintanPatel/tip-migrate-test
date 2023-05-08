@@ -26,6 +26,7 @@ export class SupplierStatusListService {
                 "caption":      lang['STATUS']
             },
             {
+                "allowEditing": false,
                 "alignment": 'center',
                 "dataField": 'statusDesc',
                 "caption":   lang['DESCRIPTION']
