@@ -20,7 +20,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].PROJECT}}</label>
-                    <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.project" maxlength='50'  name="domain.queryData.project" autocomplete="off"
+                    <input type="text" class="form-control" name="project" capitalize="true" [(ngModel)]="domain.queryData.project" maxlength='50'  name="domain.queryData.project" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:0')" />
                 </div>
             </div>
@@ -29,7 +29,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].PROJECT_DESCRIPTION}}</label>
-                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.projectDesc" maxlength='60'  name="domain.queryData.projectDesc" autocomplete="off"
+                    <input type="text" class="form-control" name="projectDesc" [(ngModel)]="domain.queryData.projectDesc" maxlength='60'  name="domain.queryData.projectDesc" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PROJECT_DESCRIPTION, 'Description', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:1')"/>
                 </div>
             </div>
@@ -38,7 +38,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].CONTRACT}}</label>
-                    <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.contract" maxlength='130'  name="domain.queryData.contract" autocomplete="off"
+                    <input type="text" class="form-control" name="contract" capitalize="true" [(ngModel)]="domain.queryData.contract" maxlength='130'  name="domain.queryData.contract" autocomplete="off"
                     (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:2')" />
                 </div>
             </div>
@@ -47,7 +47,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].PRIORITY_RATING}}</label>
-                    <input type="text" class="form-control" capitalize="true" [(ngModel)]="domain.queryData.priorityRating" maxlength='30'  name="domain.queryData.priorityRating" autocomplete="off"
+                    <input type="text" class="form-control" name="priorityRating" capitalize="true" [(ngModel)]="domain.queryData.priorityRating" maxlength='30'  name="domain.queryData.priorityRating" autocomplete="off"
                     (focus)="helpModalListener(vari[0].PRIORITY_RATING, 'Priority_Rating', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:3')" />
                 </div>
             </div>
@@ -56,7 +56,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].CONTRACT_TYPE}}</label>
-                    <select class="form-control" [(ngModel)]="domain.queryData.contractType" (ngModelChange)="valueChanged()"
+                    <select class="form-control" name="contractType" [(ngModel)]="domain.queryData.contractType"
                         (focus)="helpModalListener(vari[0].CONTRACT_TYPE, 'Contract', 'aef39d36db7d533348ac4edd4a9d707ac51a5a9483bfc138c210c213aa8ef000:4')" >
                         <option *ngFor="let option of domain.contractCodeOptions"> {{option}} </option>
                     </select>
