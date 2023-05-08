@@ -198,4 +198,9 @@ export class ApprovalGroupCommonController extends BaseComponentController {
     allowNext () {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
+
+    checkFieldOnEditorPreparation(key: string) {
+        let arr = ["useAsPrimary", "useAsEscalation", "appliesToApprovals", "appliesToDashboard"];
+        return arr.findIndex(val => val === key) >= 0;
+    }
 }

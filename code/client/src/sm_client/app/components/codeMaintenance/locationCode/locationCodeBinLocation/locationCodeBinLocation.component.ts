@@ -259,6 +259,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                         this.originalBinRelationData = lodash.cloneDeep(this.locationCodeBinLocationListData);
                         this.selectedRelation = {};
                         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+                        this.setRelationDataEdit(false)
                     }
                 });
             } else {

@@ -22,7 +22,7 @@ import {
     objectIsEmpty
 } from "../../utils/objectUtils";
 import {hideModal, showModal} from "../../utils/htmlComponentUtils";
-import {getGridInstance, GridComponent} from "../tipBasicComponents/grid/grid.component";
+import {GridComponent} from "../tipBasicComponents/grid/grid.component";
 import {TipGridConfig} from "../tipBasicComponents/grid/grid.types";
 import {firstValueFrom} from "../../utils/observableUtils";
 import {IpFirstReceipt} from "../../common/dataservice/domain/ipFirstReceipt.model";
@@ -1183,13 +1183,13 @@ export class IpInspectCommonController extends BaseComponentController {
             this.lotCode = null;
             this.heatCode = null;
             $log.info( "defaultTraceable: ", this.ipTraceGridData );
-            let dataGrid = getGridInstance( this.ipTraceGridContainer );
+            let dataGrid = this.domain.ipTraceGrid.getGridInstance();
             dataGrid.refresh();
         }
     }
 
     saveTraceable () {
-        getGridInstance(this.ipTraceGridContainer).saveEditData().then(() => {
+        this.domain.ipTraceGrid.getGridInstance().saveEditData().then(() => {
             let qtySum = 0;
             for (let item of this.ipTraceGridData) {
                 qtySum = parseFloat(qtySum.toString()) + parseFloat(item.quantity);
@@ -1844,13 +1844,13 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     addTraceRow () {
-        let dataGrid = getGridInstance( this.ipTraceGridContainer );
+        let dataGrid = this.domain.ipTraceGrid.getGridInstance();
         this.ipTraceGridData.push( {} );
         dataGrid.refresh();
     }
 
     removeTraceRow () {
-        let dataGrid = getGridInstance( this.ipTraceGridContainer );
+        let dataGrid = this.domain.ipTraceGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         let idx = this.ipTraceGridData.findIndex( function ( tran ) {
             return tran === selectedRows[0];
@@ -2959,8 +2959,8 @@ export class IpInspectCommonController extends BaseComponentController {
 
     selectWorkOrderFind ( rowData ) {
         if (rowData) {
-            this.newRec.workOrder = rowData[0].workOrder;
-            this.setWorkOrderRelatedData(rowData[0]);
+            this.newRec.workOrder = rowData.workOrder;
+            this.setWorkOrderRelatedData(rowData);
             $('#operationCode').focus();
         }
     }

@@ -88,7 +88,13 @@ import { map } from 'rxjs/operators';
     }
 
     reactivateSegment() {
-        this.deleteOrReactivateSegment("A");
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteOrReactivateSegment("A");
+            }
+        });
     }
 
  
@@ -126,7 +132,7 @@ import { map } from 'rxjs/operators';
                     } else {
                         this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
-                        this.navToQueryTab();
+                        this.navToListTab();
                     }
                 }
             } );

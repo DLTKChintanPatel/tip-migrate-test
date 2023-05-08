@@ -42,7 +42,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].REVISION}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6">
-                            <input type="text" validateNumber class="form-control" [(ngModel)]="domain.record.frstRcptRev" readOnly
+                            <input type="text" validate-number class="form-control" [(ngModel)]="domain.record.frstRcptRev" readOnly
                             (focus)="helpModalListener(vari[0].REVISION, 'Revision', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:3')" >
                         </div>
                         <div class="col-md-2 col-sm-6">
@@ -127,7 +127,7 @@
                         <label class="wrap-lablel" style="float: right">{{ vari[0].REVISION }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validateNumber class="form-control" [ngModel]="domain.record.partRevision" readonly
+                        <input type="text" validate-number class="form-control" [ngModel]="domain.record.partRevision" readonly
                         (focus)="helpModalListener(vari[0].REVISION, 'Revision', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:11')">
                     </div>
                 </div>

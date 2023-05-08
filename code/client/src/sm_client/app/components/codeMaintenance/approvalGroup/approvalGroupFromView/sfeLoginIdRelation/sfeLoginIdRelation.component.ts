@@ -145,6 +145,7 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.relations) {
+                        this.multiSelectFindForm = false;
                         this.gridData = this.getLoginIdRelationByModule(data.relations, this.appliesToModule);
                     } else {
                         this.gridData = [];
@@ -212,12 +213,6 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
         };
 
         return gridConfig;
-    }
-
-
-    checkFieldOnEditorPreparation(key: string) {
-        let arr = ["useAsPrimary", "useAsEscalation", "appliesToApprovals", "appliesToDashboard"];
-        return arr.findIndex(val => val === key) >= 0;
     }
 
     showFindFormEllipsis(data) {

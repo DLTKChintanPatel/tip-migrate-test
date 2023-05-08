@@ -145,7 +145,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         return gridConfig;
     }
 
-    getGridAndData(): Promise<void> {
+    getGridAndData() {
         if (this.domain.step) {
             if (this.domain.step.launchExternalType != 'S') {
                 this.uiRouter.stateService.go('app.shopfloorexecution.sfeinstructions');
@@ -163,8 +163,8 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                 "planNumber":         lodash.get(this.domain, "selectedWorkOrderData.planNumber", null),
                 "planRevision":       lodash.get(this.domain, "selectedWorkOrderData.planRevision", null),
             };
-            this.sfeTestInspectListService.getTestInspectionListing(parms)
-                .subscribe(data => {
+            return firstValueFrom(this.sfeTestInspectListService.getTestInspectionListing(parms))
+                .then(data => {
                     $log.info('Received: ', data);
                     this.results = data;
                     this.sfeTestInspectionGridData = data.testInspectList;

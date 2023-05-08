@@ -82,7 +82,7 @@
                     <label for="footerLines">{{vari[0].BLANK_LINES_IN_FOOTER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" validateNumber class="form-control input-sm" id="footerLines"
+                    <input type="text" validate-number class="form-control input-sm" id="footerLines"
                            [disabled]="isFieldReadOnly()" [(ngModel)]="domain.currentSelectedRecord.dfltLinesFooter"
                            (ngModelChange)="valueChanged()"
                            (focus)="helpModalListener(vari[0].BLANK_LINES_IN_FOOTER, 'In_Footer', '391e72a7fc993cd7cf0af13f4cd39a09b649ae57c97843ea5ab7540cd5bcad9f:4')">

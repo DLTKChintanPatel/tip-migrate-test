@@ -13,7 +13,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].DEPARTMENT_CODE}}</label>
-                <input type="text" class="form-control"  [(ngModel)]="record.deptCode" capitalize="true" (change)="domain.recordIsEdited()"
+                <input type="text" class="form-control"  [(ngModel)]="record.deptCode" capitalize="true" (ngModelChange)="domain.recordIsEdited()"
                 [disabled]="domain.viewOnly || record.businessUnit != userData.businessUnit || !(domain?.currentSelectedRecord?.rstatus != 'I')" maxlength="20" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DEPARTMENT_CODE, 'Department_Code', '8005b473aadfb208fda9346e5878ab8e1b6289cdffd0c6568653a5794b23199c:1')"/>
             </div>
@@ -24,7 +24,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vari[0].DEPARTMENT_NAME}}</label>
                 <input type="text" class="form-control"  [(ngModel)]="record.deptName" [disabled]="domain.viewOnly || record.businessUnit != userData.businessUnit || !(domain?.currentSelectedRecord?.rstatus != 'I')"
-                (change)="domain.recordIsEdited()" maxlength="20" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DEPARTMENT_NAME, 'Department_Name', '8005b473aadfb208fda9346e5878ab8e1b6289cdffd0c6568653a5794b23199c:2')"/>
+                (ngModelChange)="domain.recordIsEdited()" maxlength="20" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DEPARTMENT_NAME, 'Department_Name', '8005b473aadfb208fda9346e5878ab8e1b6289cdffd0c6568653a5794b23199c:2')"/>
             </div>
         </div>
     </div>

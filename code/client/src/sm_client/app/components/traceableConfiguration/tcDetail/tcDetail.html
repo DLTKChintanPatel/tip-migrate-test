@@ -82,7 +82,7 @@
             </div>
         </div>
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" *ngIf="!massDataEntry && !isFromUIConfig">
-            <li *ngFor="let item of domain.partList"><a (click)="onGetPart(item)">PN : {{item.partNo}} &nbsp&nbsp&nbsp&nbsp Desc : {{item.partDesc}}</a></li>
+            <li *ngFor="let item of domain.partList"><a (click)="onGetPart(item)">PN : {{item.partNo}} &nbsp;&nbsp;&nbsp;&nbsp; Desc : {{item.partDesc}}</a></li>
         </ul>  
         <form id="sfeTcDetailFrom" name="sfeTcDetailFrom" (keyup)="continueWithoutSaving = false"  novalidate>  
             <div *ngIf="!massDataEntry">

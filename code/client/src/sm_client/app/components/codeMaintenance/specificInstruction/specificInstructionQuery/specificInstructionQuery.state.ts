@@ -7,6 +7,9 @@ import { SpecificInstructionQueryComponent } from "./specificInstructionQuery.co
 export const specificInstructionQueryState: Ng2StateDeclaration = { 
   name: "app.codemaintenance.specificinstruction.specificinstructionquery",
   url: "/specificinstructionquery",
-  component: SpecificInstructionQueryComponent
+  component: SpecificInstructionQueryComponent,
+  params: {
+    operationCode : null,   //Used on create of new NC
+  },
 };
 
