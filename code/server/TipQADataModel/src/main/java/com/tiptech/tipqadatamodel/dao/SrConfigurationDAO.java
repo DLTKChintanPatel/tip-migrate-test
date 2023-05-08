@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Repository(value = "SrConfigurationDAO")
@@ -26,11 +27,11 @@ public class SrConfigurationDAO extends BaseDAO {
 
     public SrConfiguration getSrConfiguration(String categoryName, String businessUnit, Long srCategoryRev) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrConfiguration.class);
-        cr.add(Restrictions.eq("srCategory", categoryName));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srCategoryRev", srCategoryRev));
-        List<SrConfiguration> srConfigList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", categoryName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategoryRev", srCategoryRev));
+        List<SrConfiguration> srConfigList = queryList(SrConfiguration.class, conditions, session);
 
         if (srConfigList.size() == 0) {
             SrConfiguration srConfig = new SrConfiguration();
