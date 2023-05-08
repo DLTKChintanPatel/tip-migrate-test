@@ -7,11 +7,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SprType;
+
+import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,17 +23,17 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "SprTypeDAO")
 @Transactional
-public class SprTypeDAO {
+public class SprTypeDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
     
     public SprType getSprType( String type, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(SprType.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("typeCode", type));
-        SprType caTypes = (SprType) ca.uniqueResult();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeCode", type));
+        SprType caTypes = querySingle(session, SprType.class, conditions);
         return caTypes;
     }
     
