@@ -626,4 +626,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             }
         });
     }
+
+    updateNewShelfLifeCalcDateType(): boolean {
+        return (!this.newShelfLifeExpirationDate && this.dateOfInvManRecShiUpdated);
+    }
 }
