@@ -69,6 +69,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     shelfLifeCalcDateType: string;
     shelfLifeCalcDateTypeOptions: keyValueType[];
     dateOfInvManRecShi: string;
+    dateOfInvManRecShiUpdated: boolean;
 
     @ViewChild(GridComponent) inventoryMasterListGridComponent: GridComponent;
     @ViewChild(GridComponent) inventoryMasterMassListGridComponent: GridComponent;
@@ -367,6 +368,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.shelfLifeCalcDateTypeOptions = this.getShelfLifeCalcDateTypeOptions();
         this.shelfLifeCalcDateType = 'I';
         this.dateOfInvManRecShi = null;
+        this.dateOfInvManRecShiUpdated = false;
     }
 
     getInventoryMasterMassUpdateListGridConfig(self) {
@@ -431,6 +433,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         let dataGrid = this.inventoryMasterListGridComponent.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         this.selectedRowsDataForMassUpdate = lodash.cloneDeep(rows);
+        this.shelfLifeCalcDateType = this.selectedRowsDataForMassUpdate[0].shelfLifeCalcDateType;
         if (this.validateAllStatusTypeEqual(this.selectedRowsDataForMassUpdate)) {
             let outStatus = this.selectedRowsDataForMassUpdate.filter(row => row.statusType == "OUT");
             if (outStatus.length > 0) {
@@ -483,7 +486,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                     "massUpdateType": this.massUpdateType,
                     "commentUpdated": true,
                     "preReleaseNumber":      this.preReleaseNumberUpdate,
-                    "clearPreReleaseNumber": this.clearPreReleaseNumber
+                    "clearPreReleaseNumber": this.clearPreReleaseNumber,
+                    "shelfLifeCalcDateType": this.updateNewShelfLifeCalcDateType() ? this.shelfLifeCalcDateType : null,
+                    "manufactureDate": this.newShelfLifeExpirationDate ? null : dateToFrmtDate(this.dateOfInvManRecShi)
                 };
                 this.inventoryMasterListService.massUpdateInventoryList(params).subscribe(data =>{
                     if (data.message) {
@@ -597,6 +602,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     updateExpirationDatesForMassUpdateModal(): void {
         this.newShelfLifeExpirationDate = null;
+        this.dateOfInvManRecShiUpdated = true;
 
         this.selectedRowsDataForMassUpdate.forEach(row => {
             row.manufactureDate = this.dateOfInvManRecShi;
