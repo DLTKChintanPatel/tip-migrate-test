@@ -1,11 +1,11 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.relationDataEdited == true || domain.isViewOnly() || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit)" (click)="openCommonCriteriaFormMultiple()">Insert Multiple</button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="domain.relationDataEdited == true || domain.isViewOnly() || !canEditCommCritRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCriteriaFormMultiple()">Insert Multiple</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" [attr.title]="vari[0].NEW" [disabled]="domain.relationDataEdited == true || domain.isViewOnly() || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit)"
+                <button class="btn" [attr.title]="vari[0].NEW" [disabled]="domain.relationDataEdited == true || domain.isViewOnly() || !canEditCommCritRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
                         (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>

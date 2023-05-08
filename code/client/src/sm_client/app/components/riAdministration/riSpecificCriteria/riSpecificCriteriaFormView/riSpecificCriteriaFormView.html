@@ -43,7 +43,7 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
                 <label>{{vari[0].DISPLAY_ORDER }}</label>
-                <input type="number" validateNumber max="9999999999" min="0" [(ngModel)]="domain.record.displayOrder" [disabled]="readOnly" class="form-control"
+                <input type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.displayOrder" [disabled]="readOnly" class="form-control"
                 (ngModelChange)="dataChanged()" ngClass="{'required-field': drawRedBorder}" name="displayOrder" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:4')"/>
             </div>
@@ -197,7 +197,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                            <input type="number" validateNumber max="9999999999" min="0" [(ngModel)]="domain.record.percentQty" name="percentQty"
+                            <input type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.percentQty" name="percentQty"
                             [disabled]="readOnly || percentQtyDisable" (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': drawRedBorder}"
                             (focus)="helpModalListener(vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:20')"/>                
                         </div>
@@ -234,7 +234,7 @@
                             </div>
                             <div class="col-sm-12" >
                                 <label class="fixed-length">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                                <input type="number" validateNumber max="9999999999" min="0" [(ngModel)]="domain.record.minimumNumberToolsRequired" [disabled]="readOnly || isToolNumberDisable" class="form-control" 
+                                <input type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.minimumNumberToolsRequired" [disabled]="readOnly || isToolNumberDisable" class="form-control" 
                                 (ngModelChange)="dataChanged()" ngClass="{'required-field': drawRedBorder}" name="minimumNumberToolsRequired"
                                 (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:40')" />                     
                             </div>
@@ -420,7 +420,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label>{{vari[0].SPC_CRITERIA_SN }}</label>
-                            <input type="number" validateNumber [(ngModel)]="domain.record.spcCritSn" class="form-control" name="spcCritSn" readonly ngClass="{'required-field': drawRedBorder}"
+                            <input type="number" validate-number [(ngModel)]="domain.record.spcCritSn" class="form-control" name="spcCritSn" readonly ngClass="{'required-field': drawRedBorder}"
                             (focus)="helpModalListener(vari[0].SPC_CRITERIA_SN, 'SPC_Criteria_SN', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:60')" />   
                             <span (click)="showInfoDrilldownFrom(domain.record.spcCritSn)" 
                                     *ngIf="((domain.record.spcCritSn != null) && (domain.record.spcCritSn > 0))" 
@@ -461,7 +461,7 @@
                             </label> 
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <input type="number" validateNumber max="9999999999" min="1" step="1" id="numberRowsPerPiece" [disabled]="readOnly || domain.record.preloadQtyType != 'S'" [(ngModel)]="domain.record.numberRowsPerPiece" 
+                            <input type="number" validate-number max="9999999999" min="1" step="1" id="numberRowsPerPiece" [disabled]="readOnly || domain.record.preloadQtyType != 'S'" [(ngModel)]="domain.record.numberRowsPerPiece" 
                             (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': drawRedBorder}" name="numberRowsPerPiece" autocomplete="off"/>
                         </div>
                     </div>          
@@ -545,7 +545,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                            <input  type="number" validateNumber max="6" min="0" step="1" id="minDecimalPrecision" [disabled]="readOnly || toleranceControlDisable || toleranceControlDisable" 
+                            <input  type="number" validate-number max="6" min="0" step="1" id="minDecimalPrecision" [disabled]="readOnly || toleranceControlDisable || toleranceControlDisable" 
                             [(ngModel)]="domain.record.minimumDecimalPrecision" (ngModelChange)="precisionChanged()" class="form-control" name="minimumDecimalPrecision"
                             ngClass="{'required-field': drawRedBorder}" (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:50')"/>                      
                         </div>
@@ -553,14 +553,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].MINIMUM }}</label>
-                            <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue"
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||specMinDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()" [(ngModel)]="domain.record.specMin"
                             class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMin" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:51')"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].NEGATIVE_TOLERANCE }}</label>
-                            <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue"
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly || negativeToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()" [(ngModel)]="domain.record.negativeTolerance" 
                             class="form-control" ngClass="{'required-field': drawRedBorder}" name="negativeTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:52')" />                      
@@ -569,14 +569,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].TARGET }}</label>
-                            <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue"
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||targetDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"  [(ngModel)]="domain.record.target"
                             class="form-control" ngClass="{'required-field': drawRedBorder}" name="target" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].TARGET, 'Target', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:53')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].BILETERAL_TOLERANCE }}</label>
-                            <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue" 
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue" 
                             oninput = "makeValidFloatingPointData(this,7,6)" [disabled]="readOnly ||bilateralToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                             [(ngModel)]="domain.record.bilateralTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="bilateralTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:54')" />                      
@@ -585,14 +585,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].MAXIMUM }}</label>
-                            <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue"
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||specMaxDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                             [(ngModel)]="domain.record.specMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMax" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:55')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].POSITIVE_TOLERANCE }}</label>
-                            <input type="number" validateNumber max="9999999.999999" min="-9999999.999999" step="stepValue"
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||positiveToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                             [(ngModel)]="domain.record.positiveTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="positiveTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:56')"/>                      
@@ -674,7 +674,7 @@
                         </div> 
                         <div class="col-sm-6">
                             <label>{{vari[0].FREQUENCY }}</label>
-                            <input type="number" validateNumber min="0" max="9999" id="frequency" [(ngModel)]="domain.record.frequency"  [disabled]="readOnly || frequencyDisable"
+                            <input type="number" validate-number min="0" max="9999" id="frequency" [(ngModel)]="domain.record.frequency"  [disabled]="readOnly || frequencyDisable"
                             class="form-control" ngClass="{'required-field': drawRedBorder}" name="frequency"
                             (focus)="helpModalListener(vari[0].FREQUENCY, 'Frequency', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:67')" />                
                         </div>
@@ -687,7 +687,7 @@
                         </div>
                         <div class="col-sm-6">
                             <label>{{vari[0].QUANTITY }}</label>
-                            <input type="number" validateNumber id="quantity" step='0.0001' [(ngModel)]="domain.record.quantity" [disabled]="readOnly || quantityDisable" class="form-control" name="quantity"
+                            <input type="number" validate-number id="quantity" step='0.0001' [(ngModel)]="domain.record.quantity" [disabled]="readOnly || quantityDisable" class="form-control" name="quantity"
                             ngClass="{'required-field': drawRedBorder}" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:69')" />                
                         </div>
                         <div class="col-sm-6">

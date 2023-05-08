@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<div class="form-horizontal white-bk">
+<div class="white-bk">
     <div class="form-group">
         <div class="row">
             <div class="col-sm-12 col-md-6 col-lg-6">
@@ -77,7 +77,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdOrderQty">{{vari[0].ORDER_QUANTITY}}</label>
-                <input class="form-control   input-sm" [(ngModel)]="dataObject.mdOrderQty" type="text" validateNumber
+                <input class="form-control   input-sm" [(ngModel)]="dataObject.mdOrderQty" type="text" validate-number
                 (focus)="helpModalListener(vari[0].ORDER_QUANTITY, 'Order_Quantity', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:7')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -164,7 +164,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdWOPriority">{{vari[0].WORK_ORDER_PRIORITY}}</label>
-                <input type="text" validateNumber class="form-control input-sm" [(ngModel)]="dataObject.mdWOPriority"
+                <input type="text" validate-number class="form-control input-sm" [(ngModel)]="dataObject.mdWOPriority"
                 (focus)="helpModalListener(vari[0].WORK_ORDER_PRIORITY, 'Work_Order_Priority', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:17')">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -289,17 +289,17 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdPartStandardCost">{{vari[0].PART_STANDARD_COST}}</label>
-                <input type="text" validateNumber class="form-control input-sm" [(ngModel)]="dataObject.mdPartStandardCost"
+                <input type="text" validate-number class="form-control input-sm" [(ngModel)]="dataObject.mdPartStandardCost"
                 (focus)="helpModalListener(vari[0].PART_STANDARD_COST, 'Part_Standard_Cost', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:34')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdActualCost">{{vari[0].ACTUAL_COST}}</label>
-                <input type="text" validateNumber class="form-control input-sm" [(ngModel)]="dataObject.mdActualCost"
+                <input type="text" validate-number class="form-control input-sm" [(ngModel)]="dataObject.mdActualCost"
                 (focus)="helpModalListener(vari[0].ACTUAL_COST, 'Actual_Cost', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:35')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdTotalIncurCost">{{vari[0].TOTAL_INCUR_COST}}</label>
-                <input type="text" validateNumber class="form-control input-sm" [(ngModel)]="dataObject.mdTotalIncurCost"
+                <input type="text" validate-number class="form-control input-sm" [(ngModel)]="dataObject.mdTotalIncurCost"
                 (focus)="helpModalListener(vari[0].TOTAL_INCUR_COST, 'Total_Incurred_Cost', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:36')" >
             </div>
         </div>
@@ -313,12 +313,12 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="prioritySeq" >{{vari[0].PRIORITY_SEQ}}</label>
-                <input type="text" validateNumber  class="form-control input-sm"  [(ngModel)]="dataObject.prioritySequence"
+                <input type="text" validate-number  class="form-control input-sm"  [(ngModel)]="dataObject.prioritySequence"
                 (focus)="helpModalListener(vari[0].PRIORITY_SEQ, 'PRIORITY_SEQUENCE', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:38')" >
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="hostWorkOrderPriority">{{vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
-                <input type="text" validateNumber  class="form-control input-sm" [(ngModel)]="dataObject.hostWorkOrderPriority"
+                <input type="text" validate-number  class="form-control input-sm" [(ngModel)]="dataObject.hostWorkOrderPriority"
                 (focus)="helpModalListener(vari[0].HOST_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '885c0391d9c98a6d6bd22d507137d544ce1f37ca44d855bcc27153cd18779d2f:39')" >
             </div>
         </div>
@@ -357,7 +357,7 @@
             </div>
         </div>
 
-        <div class="grooveBorder row" style="margin-top: 10px;">
+        <div class="grooveBorder row" style="margin: 10px;">
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="mdRoutingTemplateUsed">{{vari[0].ROUTING_TEMPLATE_USED}}</label>

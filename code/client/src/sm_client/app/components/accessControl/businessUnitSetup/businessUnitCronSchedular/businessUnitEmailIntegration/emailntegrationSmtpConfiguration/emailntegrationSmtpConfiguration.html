@@ -34,7 +34,7 @@
                     attr.title="{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}">{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}</label>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                <input type="text" validateNumber class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
+                <input type="text" validate-number class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
                 (focus)="helpModalListener(vari[0].PURGE_SENT_RECORDS_OLDER_THAN, 'PURGE_SENT_RECORDS_OLDER_THAN')" ></div>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
@@ -85,7 +85,7 @@
                             <label style="float:right">{{vari[0].SMTP_PRT}}</label>
                         </div>
                         <div class="col-md-5 col-sm-6">
-                            <input type="text" validateNumber class="form-control" [disabled]="screenIsViewOnly"
+                            <input type="text" validate-number class="form-control" [disabled]="screenIsViewOnly"
                                 [(ngModel)]="TEmailOptions.SMTPPort" (ngModelChange)="valueChanged()"
                                 (focus)="helpModalListener(vari[0].SMTP_PRT, 'SMTP_PRT', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:5')"/>
                         </div>

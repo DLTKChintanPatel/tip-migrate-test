@@ -127,7 +127,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             let params : PartGroupToCommonCriteriaRequestDTO = {
                 "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup?.toUpperCase(),
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedPartGroupRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteriaList( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -314,7 +314,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             $log.info('Received: ', data);
             if (data.message) {
                 if (data.message == "No Operation Exists") {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                    this.warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_OPERATION");
                     //this.warningMessage = data.message; //update for vari[0] message;
                 } else {
                     this.warningMessage = this.getVariMessage(data.message);
