@@ -2161,9 +2161,19 @@ public class TCMInventoryMasterService {
         return jasperPrint;
     }
 
-    private void populateMassUpdateInventoryProperty(TcmInventory inventory, TCMInventoryMassUpdateRequestDTO req) {
+    private void populateMassUpdateInventoryProperty(TcmInventory inventory, TCMInventoryMassUpdateRequestDTO req, List<String> buList) {
         if(!isNull(req.getNewShelfLifeExpirationDate())) {
             inventory.setShelfLifeExpirationDate(req.getNewShelfLifeExpirationDate());
+        }
+
+        if(!isNull(req.getManufactureDate())) {
+            inventory.setManufactureDate(req.getManufactureDate());
+            TCMInventoryPartResponseDTO partData = tcmInventoryDAO.getAdditionalPartData(new TCMInventoryPartDataDTO(inventory.getPartNumber(), inventory.getSupplier()), buList);
+            calculateExpirationDates(inventory, partData);
+        }
+
+        if(!isNull(req.getShelfLifeCalcDateType())) {
+            inventory.setShelfLifeCalcDateType(req.getShelfLifeCalcDateType());
         }
 
         if(!isNull(req.getNewShelfLifeWipExpirationDate())) {
@@ -2182,6 +2192,22 @@ public class TCMInventoryMasterService {
 
         if(!isNull(req.getNewRemainingRoomMinutes())) {
             inventory.setRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
+        }
+    }
+
+    private void calculateExpirationDates(TcmInventory inventory, TCMInventoryPartResponseDTO partData) {
+        Calendar manufactureDate = Calendar.getInstance();
+        manufactureDate.setTime(inventory.getManufactureDate());
+        if(!isNull(partData.getShelfLife())) {
+            Calendar shelfLifeExpDate = (Calendar) manufactureDate.clone();
+            shelfLifeExpDate.add(Calendar.DAY_OF_MONTH, (int)partData.getShelfLife());
+            inventory.setShelfLifeExpirationDate(shelfLifeExpDate.getTime());
+        }
+
+        if(!isNull(partData.getLifeLimitDays())) {
+            Calendar lifeLimitExpDate = (Calendar) manufactureDate.clone();
+            lifeLimitExpDate.add(Calendar.DAY_OF_MONTH, partData.getLifeLimitDays().intValue());
+            inventory.setShelfLifeExpirationDate(lifeLimitExpDate.getTime());
         }
     }
 
@@ -2271,7 +2297,7 @@ public class TCMInventoryMasterService {
             invStatus = temperatureControlledMaterialDAO.getInventoryStatus(inventory.getInventoryStatus(), buList);
             if(!isNull(inventory)) {
                 TcmInventoryMassUpdateRespObj respObj = new TcmInventoryMassUpdateRespObj();
-                populateMassUpdateInventoryProperty(inventory, req);
+                populateMassUpdateInventoryProperty(inventory, req, buList);
                 if(!isNullorEmpty(req.getMassComments())){
                     String existingMemoText = "";
                     if(inventory.getCommentMtsn() > 0){
