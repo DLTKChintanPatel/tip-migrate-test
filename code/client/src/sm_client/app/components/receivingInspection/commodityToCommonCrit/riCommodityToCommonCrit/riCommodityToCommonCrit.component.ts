@@ -46,7 +46,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     riCommodityToCommonCritListGridData: RiCommodityToCommonDTO[];
     originalGridData: RiCommodityToCommonDTO[];
     relationDataEdited: boolean;
-    currentSelectedRecord: RiCommodityToCommonDTO;
+    currentSelectedRecord: RiCommodityToCommonDTO = {};
     selectedRelationIndex: number;
     oldRecord: RiCommodityToCommonDTO;
     gridDataCopyBeforeInserting: RiCommodityToCommonDTO[];

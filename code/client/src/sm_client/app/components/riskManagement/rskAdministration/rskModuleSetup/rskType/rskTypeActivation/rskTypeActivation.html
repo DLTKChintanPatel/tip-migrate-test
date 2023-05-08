@@ -26,7 +26,7 @@
                         <label>{{vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" validateNumber maxlength="10" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeOrder"
+                        <input type="text" validate-number maxlength="10" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeOrder"
                         (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Global')" />
                     </div>
                 </div>
@@ -128,7 +128,7 @@
                                 <label attr.title="{{vari[0].MEDIUM}}">{{vari[0].MEDIUM}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" id="riskPriorityMedThres" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityMedThres">
+                                <input type="text" id="riskPriorityMedThres" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityMedThres">
                             </div>
                             <div class="col-sm-3">
                                 <input type="color" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityMedColor">
@@ -147,7 +147,7 @@
                                 <label attr.title="{{vari[0].HIGH}}">{{vari[0].HIGH}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" id="riskPriorityHighThres" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityHighThres">
+                                <input type="text" id="riskPriorityHighThres" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityHighThres">
                             </div>
                             <div class="col-sm-3">
                                 <input type="color" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityHighColor">
@@ -166,7 +166,7 @@
                                 <label attr.title="{{vari[0].EXTREME}}">{{vari[0].EXTREME}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" id="riskPriorityExtrThres" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityExtrThres">
+                                <input type="text" id="riskPriorityExtrThres" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityExtrThres">
                             </div>
                             <div class="col-sm-3">
                                 <input type="color" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityExtrColor">
@@ -195,7 +195,7 @@
                                 <label attr.title="{{vari[0].SPECIFIED_RATIO}}">{{vari[0].SPECIFIED_RATIO}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()"(blur)="validateSpecifiedRatio" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPrioritySpecRatio">
+                                <input type="text" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()"(blur)="validateSpecifiedRatio" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPrioritySpecRatio">
                             </div>
                         </div>
                     </fieldset>
@@ -220,13 +220,13 @@
                                 <label attr.title="{{vari[0].ACCEPTABLE}}">{{vari[0].ACCEPTABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalAcceptable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalAcceptable">
+                                <input id = "riskEvalAcceptable" type="text" class="form-control" validate-number min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalAcceptable">
                             </div>
                             <div class="col-sm-3">
                                 <label attr.title="{{vari[0].RARE}}">{{vari[0].RARE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalRare" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalRare">
+                                <input id = "riskEvalRare" type="text" class="form-control" validate-number min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalRare">
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -234,13 +234,13 @@
                                 <label attr.title="{{vari[0].TOLERABLE}}">{{vari[0].TOLERABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalTolerable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalTolerable">
+                                <input id = "riskEvalTolerable" type="text" class="form-control" validate-number min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalTolerable">
                             </div>
                             <div class="col-sm-3">
                                 <label attr.title="{{vari[0].IMPROBABLE}}">{{vari[0].IMPROBABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalImprobable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalImprobable">
+                                <input id = "riskEvalImprobable" type="text" class="form-control" validate-number min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalImprobable">
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -248,13 +248,13 @@
                                 <label attr.title="{{vari[0].UNDESIRABLE}}">{{vari[0].UNDESIRABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalUndesirable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalUndesirable">
+                                <input id = "riskEvalUndesirable" type="text" class="form-control" validate-number min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalUndesirable">
                             </div>
                             <div class="col-sm-3">
                                 <label attr.title="{{vari[0].POSSIBLE}}">{{vari[0].POSSIBLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalPossible" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalPossible">
+                                <input id = "riskEvalPossible" type="text" class="form-control" validate-number min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalPossible">
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -262,13 +262,13 @@
                                 <label attr.title="{{vari[0].INTOLERABLE}}">{{vari[0].INTOLERABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalIntolerable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalIntolerable">
+                                <input id = "riskEvalIntolerable" type="text" class="form-control" validate-number min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalIntolerable">
                             </div>
                             <div class="col-sm-3">
                                 <label attr.title="{{vari[0].PROBABLE}}">{{vari[0].PROBABLE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input id = "riskEvalProbable" type="text" class="form-control" validateNumber min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalProbable">
+                                <input id = "riskEvalProbable" type="text" class="form-control" validate-number min="1" max="10" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskEvalProbable">
                             </div>
                         </div>
                     </fieldset>
