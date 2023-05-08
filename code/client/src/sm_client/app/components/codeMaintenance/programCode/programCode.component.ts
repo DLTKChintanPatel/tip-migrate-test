@@ -186,7 +186,7 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.saveCancel();
-            this.navToQueryTab();
+            this.navToListTab();
         }
     }
 

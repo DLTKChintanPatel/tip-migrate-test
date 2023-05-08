@@ -42,7 +42,7 @@
                             </div>
                             <div class="col-md-8 col-sm-12">
                                 <div class="equal-margin has-feedback form-group">
-                                        <input type="text" validateNumber class="form-control" [(ngModel)]="domain.gtType.typeOrder" [disabled]="domain.screenIsViewOnly"
+                                        <input type="text" validate-number class="form-control" [(ngModel)]="domain.gtType.typeOrder" [disabled]="domain.screenIsViewOnly"
                                         (ngModelChange)="domain.setEditedGTType('typeOrder', domain.gtType.typeOrder);" id="typeOrder"
                                         (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_local_GT', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:1')" >
                                 </div>
@@ -130,7 +130,7 @@
                             <label [attr.title]="vari[0].DEF_NO_DAY_ASSET_CHK_OUT">{{vari[0].DEF_NO_DAY_ASSET_CHK_OUT}}</label>     
                         </div>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
-                            <input type="text" validateNumber maxlength="5" id="alwChkoutLtZero" [disabled]="domain.screenIsViewOnly || domain.gtType.status == 'I'"
+                            <input type="text" validate-number maxlength="5" id="alwChkoutLtZero" [disabled]="domain.screenIsViewOnly || domain.gtType.status == 'I'"
                             class="form-control" [(ngModel)]="domain.gtType.dfltNumDysCkO" (ngModelChange)="domain.setEditedGTType('dfltNumDysCkO', domain.gtType.dfltNumDysCkO);" (focus)="helpModalListener(vari[0].DEF_NO_DAY_ASSET_CHK_OUT, 'Default_days_for_tools', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:7')">
                         </div>
                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
@@ -213,7 +213,7 @@
                                 <label [attr.title]="vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED"> {{vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED}}</label>
                             </div>
                             <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5">
-                                <input type="text" validateNumber id="toolNumIndex" class="form-control" [(ngModel)]="domain.gtType.toolNumIndex"
+                                <input type="text" validate-number id="toolNumIndex" class="form-control" [(ngModel)]="domain.gtType.toolNumIndex"
                                 (ngModelChange)="domain.setEditedGTType('toolNumIndex', domain.gtType.toolNumIndex);" [disabled]="domain.gtType.autoSequenceToolnumbers == 'F' || domain.screenIsViewOnly" name="toolNumIndex" autocomplete="off"
                                 (focus)="helpModalListener(vari[0].ASSET_NUMBER_SEQUENCE_LAST_USED, 'Asset_Number_Sequence_Last_Used', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:13')" />
                             </div>

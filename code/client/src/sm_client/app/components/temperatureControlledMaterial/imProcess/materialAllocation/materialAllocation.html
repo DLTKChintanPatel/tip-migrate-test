@@ -67,13 +67,13 @@
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label >{{vari[0].WO_QTY}}</label>
-                <input type="text" validateNumber [(ngModel)]="domain.currentUpperSelectedRecord.orderQty" class="form-control" readonly (focus)="helpModalListener(vari[0].WO_QTY, 'Work_Order_Qty', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:2')"/>
+                <input type="text" validate-number [(ngModel)]="domain.currentUpperSelectedRecord.orderQty" class="form-control" readonly (focus)="helpModalListener(vari[0].WO_QTY, 'Work_Order_Qty', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:2')"/>
             </div>
         </div>
         <div class="col-md-2">
             <div class="row no-gutters has-feedback">
                 <label>{{vari[0].WORKING_QUANTITY}}</label>
-                <input id="workingQty" type="text" validateNumber min="0" [disabled]="domain.currentUpperSelectedRecord.isSerialized || domain.isScreenReadOnly" [(ngModel)]="workingQty" (blur)="validateWorkingQty()" class="form-control" (focus)="helpModalListener(vari[0].WORKING_QUANTITY, 'Quantity', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:3')"/>
+                <input id="workingQty" type="text" validate-number min="0" [disabled]="domain.currentUpperSelectedRecord.isSerialized || domain.isScreenReadOnly" [(ngModel)]="workingQty" (blur)="validateWorkingQty()" class="form-control" (focus)="helpModalListener(vari[0].WORKING_QUANTITY, 'Quantity', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:3')"/>
             </div>
         </div>
     </div>
@@ -163,11 +163,11 @@
 
         <div class="col-md-offset-1 col-md-2">
             <label class="ng-binding">{{vari[0].UNIT_OF_MEASURE}}</label>
-            <input type="text" validateNumber [(ngModel)]="lowerItemMaster.unitOfMeasure" class="form-control" readonly/>
+            <input type="text" validate-number [(ngModel)]="lowerItemMaster.unitOfMeasure" class="form-control" readonly/>
         </div>
 		<div class="col-md-2">
             <label class="ng-binding">{{vari[0].QTY_PER_ASSEMBLY}}</label>
-            <input type="text" validateNumber [(ngModel)]="domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly
+            <input type="text" validate-number [(ngModel)]="domain.currentLowerSelectedRecord.snBomLower.llQuantity" class="form-control" readonly
             (focus)="helpModalListener(vari[0].QTY_PER_ASSEMBLY, 'Qty_Per_Assembly', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:5')"/>
         </div>
     </div>
@@ -185,12 +185,12 @@
         </div>
 		<div class="col-md-2">
             <label class="ng-binding">{{vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
-            <input type="text" validateNumber [(ngModel)]="domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" 
+            <input type="text" validate-number [(ngModel)]="domain.currentLowerSelectedRecord.totalWoQtyRequired" class="form-control" 
             readonly (focus)="helpModalListener(vari[0].TOTAL_WO_QTY_REQUIRED, 'Total_WO_Qty_Required', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:7')"/>
         </div>
         <div class="col-md-2">
             <label class="ng-binding">{{vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
-            <input type="number" value = 0 min = 0 validateNumber [(ngModel)]="domain.totalQtyToAllocate" (ngModelChange) = "assignQtyToAllocateValue()" 
+            <input type="number" value = 0 min = 0 validate-number [(ngModel)]="domain.totalQtyToAllocate" (ngModelChange) = "assignQtyToAllocateValue()" 
             class="form-control" (focus)="helpModalListener(vari[0].TOTAL_QTY_TO_ALLOCATE, 'Total', '93a92891629a40256924ca103de68c9f7f3ce6b3995e54799df91bb875d790e3:8')"/>
         </div>
     </div>

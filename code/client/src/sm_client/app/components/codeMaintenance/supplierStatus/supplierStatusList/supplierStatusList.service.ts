@@ -17,8 +17,7 @@ export class SupplierStatusListService {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'statusCode',
-                "caption":      lang['MRP_STATUS'],
-                "cellTemplate": 'mrpStatusViewTemplate',
+                "caption":      lang['MRP_STATUS']
             },
             {
                 "allowEditing": false,

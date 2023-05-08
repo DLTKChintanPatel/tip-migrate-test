@@ -6,137 +6,139 @@
 
     <div queryFields class="row">
         <div class="col-md-8 col-sm-8">
-            <div class="row">
-                <div class="col-md-6">
-                    <label>{{vari[0].RECEIVER_NUMBER}}</label>
-                    <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="receiverNumberMRUList" [(ngModel)]="domain.queryData.receiverNum" capitalize="true" name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:0')" >
-                        <span (click)="openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                        <datalist id="receiverNumberMRUList">
-                            <option *ngFor="let mruData of receiverNumberMRUValues" value="{{mruData}}"></option>
-                        </datalist>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <label>{{vari[0].PART_NUMBER}}</label>
-                    <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:1')" >
-                        <span (click)="openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                        <datalist id="partNumberMRUList">
-                            <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}"></option>
-                        </datalist>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <fieldset class="scheduler-border">
-                        <legend class="scheduler-border">{{vari[0].DATE_RECEIVED}}</legend>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label class="wrap-lablel">{{vari[0].FROM}}</label>
-                                <input type="date" class="form-control" max="9999-12-31" [(ngModel)]="domain.queryData.dateRecFrom"
-                                       (focus)="helpModalListener(vari[0].FROM, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:2')" >
-                            </div>
-                            <div class="col-md-6">
-                                <label class="wrap-lablel">{{vari[0].TO}}</label>
-                                <input type="date" class="form-control" max="9999-12-31" [(ngModel)]="domain.queryData.dateRecTo"
-                                       (focus)="helpModalListener(vari[0].TO, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:3')" >
-                            </div>
+            <div class="white-bk" (keyup.enter)="queryData()">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].RECEIVER_NUMBER}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control" list="receiverNumberMRUList" [(ngModel)]="domain.queryData.receiverNum" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:0')" >
+                            <span (click)="openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="receiverNumberMRUList">
+                                <option *ngFor="let mruData of receiverNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
                         </div>
-                    </fieldset>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <label>{{vari[0].SUPPLIER}}</label>
-                    <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="supplierMRUList" [(ngModel)]="domain.queryData.supplier" (ngModelChange)="updateSiteCode()"
-                               capitalize="true" name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:4')" >
-                        <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                        <datalist id="supplierMRUList">
-                            <option *ngFor="let mruData of supplierMRUValues" value="{{mruData}}"></option>
-                        </datalist>
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-2">
-                    <label>{{vari[0].SITE_CODE}}</label>
-                    <select [(ngModel)]="domain.queryData.siteCode" style="width: 100px;" class="form-control"
-                            (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:5')">
-                        <option *ngFor="let item of siteCodes" value="{{item}}">{{item}}</option>
-                    </select>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <label>{{vari[0].PO_NUMBER}}</label>
-                    <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="poNumberMRUList" [(ngModel)]="domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:6')" >
-                        <span (click)="openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                        <datalist id="poNumberMRUList">
-                            <option *ngFor="let mruData of poNumberMRUValues" value="{{mruData}}"></option>
-                        </datalist>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].PART_NUMBER}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:1')" >
+                            <span (click)="openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="partNumberMRUList">
+                                <option *ngFor="let mruData of partNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <label>{{vari[0].LOCATION_CODE}}</label>
-                    <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="locationMRUList" [(ngModel)]="domain.queryData.location" capitalize="true" name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:7')" >
-                        <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                        <datalist id="locationMRUList">
-                            <option *ngFor="let mruData of locationMRUValues" value="{{mruData}}"></option>
-                        </datalist>
+                <div class="row">
+                    <div class="col-md-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vari[0].DATE_RECEIVED}}</legend>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="wrap-lablel">{{vari[0].FROM}}</label>
+                                    <input type="date" class="form-control" max="9999-12-31" [(ngModel)]="domain.queryData.dateRecFrom"
+                                        (focus)="helpModalListener(vari[0].FROM, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:2')" >
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="wrap-lablel">{{vari[0].TO}}</label>
+                                    <input type="date" class="form-control" max="9999-12-31" [(ngModel)]="domain.queryData.dateRecTo"
+                                        (focus)="helpModalListener(vari[0].TO, 'Date_Received', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:3')" >
+                                </div>
+                            </div>
+                        </fieldset>
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <label>{{vari[0].WAREHOUSE}}</label>
-                    <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="warehouseMRUList" [(ngModel)]="domain.queryData.warehouse" capitalize="true" name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:8')" >
-                        <span (click)="openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                        <datalist id="warehouseMRUList">
-                            <option *ngFor="let mruData of warehouseMRUValues" value="{{mruData}}"></option>
-                        </datalist>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].SUPPLIER}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control" list="supplierMRUList" [(ngModel)]="domain.queryData.supplier" (ngModelChange)="updateSiteCode()"
+                                capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:4')" >
+                            <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="supplierMRUList">
+                                <option *ngFor="let mruData of supplierMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <label>{{vari[0].FACTORY_CODE}}</label>
-                    <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="factoryMRUList" [(ngModel)]="domain.queryData.factoryCode" capitalize="true" name="none" autocomplete="off"
-                               (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:9')" >
-                        <span (click)="openFactoryFindForm()" ng-hide="readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
-                            <i class="fa fa-ellipsis-v"></i>
-                        </span>
-                        <datalist id="factoryMRUList">
-                            <option *ngFor="let mruData of factoryCodeMRUValues" value="{{mruData}}"></option>
-                        </datalist>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label>{{vari[0].SITE_CODE}}</label>
+                        <select [(ngModel)]="domain.queryData.siteCode" style="width: 100px;" class="form-control"
+                                (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:5')">
+                            <option *ngFor="let item of siteCodes" value="{{item}}">{{item}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].PO_NUMBER}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control" list="poNumberMRUList" [(ngModel)]="domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:6')" >
+                            <span (click)="openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="poNumberMRUList">
+                                <option *ngFor="let mruData of poNumberMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].LOCATION_CODE}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control" list="locationMRUList" [(ngModel)]="domain.queryData.location" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:7')" >
+                            <span (click)="openLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="locationMRUList">
+                                <option *ngFor="let mruData of locationMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].WAREHOUSE}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control" list="warehouseMRUList" [(ngModel)]="domain.queryData.warehouse" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:8')" >
+                            <span (click)="openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="warehouseMRUList">
+                                <option *ngFor="let mruData of warehouseMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>{{vari[0].FACTORY_CODE}}</label>
+                        <div class="input-group add-on" style="width: 100%;">
+                            <input type="text" class="form-control" list="factoryMRUList" [(ngModel)]="domain.queryData.factoryCode" capitalize="true" name="none" autocomplete="off"
+                                (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '4f8fdd06f8659c06a9eca8d9b3f6e1a5370116db5c0d239a5026dea40211b41d:9')" >
+                            <span (click)="openFactoryFindForm()" ng-hide="readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
+                            <datalist id="factoryMRUList">
+                                <option *ngFor="let mruData of factoryCodeMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -260,7 +260,6 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
                     this.uiRouter.stateService.go('app.operationcode.operationcodedetails');
                     
                 } else {
-                    
                     this.uiRouter.stateService.go('app.operationcode.operationcodelist');
                 }
             }

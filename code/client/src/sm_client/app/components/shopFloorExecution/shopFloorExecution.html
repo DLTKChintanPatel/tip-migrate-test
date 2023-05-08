@@ -686,7 +686,7 @@
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].WORKING_QUANTITY}}</label>
-                                <input type="text" validateNumber min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" name="none" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
+                                <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" name="none" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
@@ -715,7 +715,7 @@
                             </div>
                             <div class="col-md-3">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].STEP_ORDER_DESCRIPTION}}</label>
-                                <input type="text" validateNumber id="workingQty" class="form-control" name="none" [(ngModel)]="domain.shopDataInfo.stepOrderDesc" [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
+                                <input type="text" validate-number id="workingQty" class="form-control" name="none" [(ngModel)]="domain.shopDataInfo.stepOrderDesc" [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SUB_STEP_ORDER}}">{{vari[0].SUB_STEP_ORDER}}</label>
@@ -1534,7 +1534,7 @@
                             <label >{{vari[0].QUANTITY}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validateNumber class="form-control" name="none" [(ngModel)]="completionQty" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:19')">
+                            <input type="text" validate-number class="form-control" name="none" [(ngModel)]="completionQty" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:19')">
                         </div>
                     </div>
                 </div>
@@ -1575,7 +1575,7 @@
                         <div class="col-md-3 col-sm-6">
                             <div *ngIf="!domain.workOrderSerializable">
                                 <label >{{vari[0].ENTER_QUANTITY_TO_COMPLETE}}</label>
-                                <input type="text" validateNumber class="form-control" name="none" [(ngModel)]="completionQty">
+                                <input type="text" validate-number class="form-control" name="none" [(ngModel)]="completionQty">
                             </div>
                             <div *ngIf="domain.workOrderSerializable">
                                 <label >{{vari[0].SELECT_SERIAL_NUMBERS_TO_COMPLETE}}</label>
@@ -1596,7 +1596,7 @@
                         <div class="col-md-3 col-sm-6">
                             <div>
                                 <label >{{vari[0].UPDATE_PERCENT_COMPLETE}}</label>
-                                <input type="text" validateNumber min="0" max="100"
+                                <input type="text" validate-number min="0" max="100"
                                 (keypress)="limitKeyPress($event)" class="form-control"
                                 (blur)="checkUpdatePctCompleteChng()" name="none" [(ngModel)]="updatePctCmplt">
                             </div>
@@ -1745,7 +1745,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label class="ng-binding">{{vari[0].WITNESS_QUANTITY}}</label>
-                                <input type="text" validateNumber id="witnessQuantity" [readOnly]="domain.selectedWorkOrderData.woSerialCount != 0 || !witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" name="none" [(ngModel)]="witnessQuantity" (ngModelChange)="checkWitnessQuantity()">
+                                <input type="text" validate-number id="witnessQuantity" [readOnly]="domain.selectedWorkOrderData.woSerialCount != 0 || !witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" name="none" [(ngModel)]="witnessQuantity" (ngModelChange)="checkWitnessQuantity()">
                             </div>
                             <div class="col-sm-4" style="padding-top:25px">
                                 <button type="button" class="btn btn-sm btn-primary" [disabled]="domain.selectedWorkOrderData.woSerialCount == 0 || !witnessAuthenticated" (click)="loadWitnessSNForm()">{{vari[0].SERIAL_NUMBERS}}</button>
@@ -2563,7 +2563,7 @@
                                     <label>{{vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" name="none" [(ngModel)]="totalQtyRequired" readonly/>
+                                    <input type="text" validate-number class="form-control no-spin" step="any" name="none" [(ngModel)]="totalQtyRequired" readonly/>
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2571,7 +2571,7 @@
                                     <label>{{vari[0].WORKING_QUANTITY}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id="workingQty" type="text" validateNumber min="0" step="any" class="form-control no-spin" [disabled]="isSerialized" (blur)="validateWorkingQty()" name="none" [(ngModel)]="workingQty" />
+                                    <input id="workingQty" type="text" validate-number min="0" step="any" class="form-control no-spin" [disabled]="isSerialized" (blur)="validateWorkingQty()" name="none" [(ngModel)]="workingQty" />
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2579,7 +2579,7 @@
                                     <label [hidden]="hideAvailableQuantity">{{vari[0].TOTAL_QTY_AVAILABLE}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" [hidden]="hideAvailableQuantity" [value]="currentLowerRecord?.availableQuantity" readonly/>
+                                    <input type="text" validate-number class="form-control no-spin" step="any" [hidden]="hideAvailableQuantity" [value]="currentLowerRecord?.availableQuantity" readonly/>
                                 </div>
                             </div>
                         </div>
@@ -2589,7 +2589,7 @@
                                     <label>{{vari[0].QTY_PER_ASSEMBLY}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" [value]="llQuantity" readonly/>
+                                    <input type="text" validate-number class="form-control no-spin" step="any" [value]="llQuantity" readonly/>
                                 </div>
                             </div>
                             <div class="row">
@@ -2597,7 +2597,7 @@
                                     <label>{{vari[0].TOTAL_QUANTITY_ISSUED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" [value]="totalQuantityIssued" readonly/>
+                                    <input type="text" validate-number class="form-control no-spin" step="any" [value]="totalQuantityIssued" readonly/>
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2605,7 +2605,7 @@
                                     <label>{{vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id="transactMaterialModalTransactionQuantity" type="text" [disabled]="disableToalQtyToAllocate" validateNumber class="form-control no-spin" step="any" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
+                                    <input id="transactMaterialModalTransactionQuantity" type="text" [disabled]="disableToalQtyToAllocate" validate-number class="form-control no-spin" step="any" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
                                 </div>
                             </div>
                         </div>
@@ -2800,7 +2800,7 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" name="none" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:37')">
+                                        <input type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" name="none" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:37')">
                                     </div>
                                 </div>
                             </form>
@@ -2852,7 +2852,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label >{{vari[0].UPDATE_PERCENT_COMPLETE}}</label>
-                                    <input type="text" validateNumber min="0" max="100" class="form-control" name="none" [(ngModel)]="updatePctCmplt"
+                                    <input type="text" validate-number min="0" max="100" class="form-control" name="none" [(ngModel)]="updatePctCmplt"
                                     (keypress)="limitKeyPress($event)">
                                 </div>
                             </div>
@@ -2900,7 +2900,7 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:39')">
+                                        <input type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:39')">
                                     </div>
                                 </div>
                             </form>
@@ -2947,7 +2947,7 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:40')">
+                                        <input type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:40')">
                                     </div>
                                 </div>
                             </form>
@@ -3685,7 +3685,7 @@
                             <label >{{vari[0].WORKING_QUANTITY}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validateNumber min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" class="form-control" name="name" [(ngModel)]="domain.nonSerializedWorkingQty">
+                            <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" class="form-control" name="name" [(ngModel)]="domain.nonSerializedWorkingQty">
                         </div>
                     </div>
                 </div>

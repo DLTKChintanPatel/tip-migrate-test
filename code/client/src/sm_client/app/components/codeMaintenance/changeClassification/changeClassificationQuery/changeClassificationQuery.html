@@ -5,21 +5,23 @@
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
-        <div class="row">
-            <div class="col-sm-2">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].CHANGE_CLASSIFICATION}}</label>
-                    <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.changeClassification" name="none" autocomplete="off" capitalize="true"
-                           (focus)="helpModalListener(vari[0].CHANGE_CLASSIFICATION, 'Change_Classification')"/>
+        <div class="white-bk" (keyup.enter)="queryData()">
+            <div class="row">
+                <div class="col-sm-2">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel">{{vari[0].CHANGE_CLASSIFICATION}}</label>
+                        <input type="text" maxlength="20" class="form-control" [(ngModel)]="domain.queryData.changeClassification" name="none" autocomplete="off" capitalize="true"
+                            (focus)="helpModalListener(vari[0].CHANGE_CLASSIFICATION, 'Change_Classification')"/>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="255" class="form-control" [(ngModel)]="domain.queryData.changeClassificationDesc"  autocomplete="off" name="none"
-                           (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="equal-margin has-feedback">
+                        <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                        <input type="text" maxlength="255" class="form-control" [(ngModel)]="domain.queryData.changeClassificationDesc"  autocomplete="off" name="none"
+                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
+                    </div>
                 </div>
             </div>
         </div>

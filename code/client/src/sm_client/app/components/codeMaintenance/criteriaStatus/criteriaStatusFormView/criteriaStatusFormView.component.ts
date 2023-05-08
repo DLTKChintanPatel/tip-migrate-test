@@ -121,22 +121,22 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
     getNewCriteriaStatusRecord() {
         return {
             "businessUnit":                   this.userData.businessUnit,
-            "appliesToAmValue":               true,
-            "appliesToGtValue":               true,
-            "appliesToIpValue":               true,
-            "appliesToRiValue":               true,
-            "amCompleteValue":                false,
-            "gtCompleteValue":                false,
-            "ipCompleteValue":                false,
-            "riCompleteValue":                false,
-            "excludeCriteriaReportsAmValue":  false,
-            "excludeCriteriaReportsGtValue":  false,
-            "excludeCriteriaReportsIpValue":  false,
-            "excludeCriteriaReportsRiValue":  false,
-            "suppressCriteriaMeasureIpValue": false,
-            "suppressCriteriaMeasureRiValue": false,
-            "suppressCriteriaMeasureAmValue": false,
-            "suppressCriteriaMeasureGtValue": false
+            "appliesToAm":               "T",
+            "appliesToGt":               "T",
+            "appliesToIp":               "T",
+            "appliesToRi":               "T",
+            "amComplete":                "F",
+            "gtComplete":                "F",
+            "ipComplete":                "F",
+            "riComplete":                "F",
+            "excludeCriteriaReportsAm":  "F",
+            "excludeCriteriaReportsGt":  "F",
+            "excludeCriteriaReportsIp":  "F",
+            "excludeCriteriaReportsRi":  "F",
+            "suppressCriteriaMeasureIp": "F",
+            "suppressCriteriaMeasureRi": "F",
+            "suppressCriteriaMeasureAm": "F",
+            "suppressCriteriaMeasureGt": "F"
         };
     }
 

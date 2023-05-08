@@ -9,12 +9,6 @@
                 <input type="text" class="form-control" [(ngModel)]="routeCodeRowData.routeCode" readonly>
             </div>
         </div>
-        <div class="pull-right">
-            <button class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back"  (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward"  (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        </div>
         <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="routeCodeGridClickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="findRouteCode()" >
         </find-form-button-row>

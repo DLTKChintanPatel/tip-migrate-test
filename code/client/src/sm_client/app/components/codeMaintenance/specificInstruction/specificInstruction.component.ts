@@ -20,6 +20,8 @@ import { OperationFindFormComponent } from '../../common/findFormAngular/operati
 import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { RouteCodeFindFormComponent } from '../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 export interface StateInfoObjectType  {
@@ -52,7 +54,7 @@ export class SpecificInstructionComponent extends BaseComponentController implem
   urlNavigateToQuery: string;
   urlNavigateToList: string;
   urlNavigateToDetails: string;
-  findFormParams: any;
+  findFormParams: any = {};
   showSpecificInstruction: boolean;
   @ViewChild('operationStepsGridComponent') operationStepsGridComponent: GridComponent;
   @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
@@ -191,12 +193,22 @@ export class SpecificInstructionComponent extends BaseComponentController implem
     }
 
     getSfeSetup() {
-        return this.angularDataService.getSFEPwAdmin(this.messageDialogBoxService)
-            .pipe(map(response => response.body )).subscribe(data => {
-                if (isNullOrEmptyString(data.message)) {
+        let params: pwAdminRequestDTO = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+        };
+        return firstValueFrom(this.angularDataService.getSFEPwAdmin(params)
+            .pipe(map(response => response.body )))
+            .then(data => {
+                $log.info('get sfepwadmin: ', data);
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
                 }
+                
             });
     }
 

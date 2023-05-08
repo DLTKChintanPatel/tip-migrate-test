@@ -59,7 +59,6 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         this.operationCodeListGridCanEdit = false;
         this.warningMessage = "";
         this.domain.createNewDisable = false;
-        let self1 = this;
         this.filter = null;
         this.sortOptions = null;
         this.domain.firstLoad = true;
@@ -67,33 +66,8 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         this.tipSharedService = tipSharedService;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.angularDataService = angularDataService;
-        self1.vari = this.angularDataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         
-        this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
-            self1.changeSelectedRow();
-        });
-        this.subscribeToEventQueueService(this.domain, 'PLAN_ADDED_TO_OPERATION_CODE', () => {
-            self1.loadData();
-        });
-        //uncomment the following line after migration of the mdManufacturingPlan Module
-        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-            self1.domain.clearDomain();
-            self1.loadData();
-        });
-        this.subscribeToEventQueueService(this.domain, 'REFRESH_OPERATION_CODE_LIST', () => {
-            self1.domain.clearDomain();
-            self1.getOperationCodeForPlan();
-        });
-        this.subscribeToEventQueueService(this.domain, 'CHANGE_CURRENT_PLAN', () => {
-            self1.filterChange(self1);
-        });
-        if (!this.uiRouter.globals.current.name.includes("app.operationcode")) {
-            if (!tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                this.domain.clearDomain();
-            }
-        } else if (!tipSharedService.stateInfoService.getPreviousState().includes("app.operationcode")) {
-            this.domain.clearDomain();
-        }
         //this.loadData();
        // this.mapSource = this.getMapsource();
         // this.mapSource = new DevExpress.data.DataSource({
@@ -103,6 +77,35 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         // if (!this.domain.gridSettings) {
         //     this.domain.gridSettings = {};
         // }
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+        this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
+            this.changeSelectedRow();
+        });
+        this.subscribeToEventQueueService(this.domain, 'PLAN_ADDED_TO_OPERATION_CODE', () => {
+            this.loadData();
+        });
+        //uncomment the following line after migration of the mdManufacturingPlan Module
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.domain.clearDomain();
+            this.loadData();
+        });
+        this.subscribeToEventQueueService(this.domain, 'REFRESH_OPERATION_CODE_LIST', () => {
+            this.domain.clearDomain();
+            this.getOperationCodeForPlan();
+        });
+        this.subscribeToEventQueueService(this.domain, 'CHANGE_CURRENT_PLAN', () => {
+            this.filterChange(this);
+        });
+        if (!this.uiRouter.globals.current.name.includes("app.operationcode")) {
+            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                this.domain.clearDomain();
+            }
+        } else if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.operationcode")) {
+            this.domain.clearDomain();
+        }
     }
 
     ngAfterViewInit(): void {
@@ -263,19 +266,19 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    if (self.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                        self.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
+                    if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                        this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
                     } else {
-                        self.$state.go("app.operationcode.operationcodedetails");
+                        this.uiRouter.stateService.go("app.operationcode.operationcodedetails");
                     }
                 } else {
-                    self.domain.currentSelectedOperationRecord = lodash.cloneDeep(e.data);
-                    self.domain.currentRecordIndex = self.domain.currentOperationCodeGridResults.findIndex(row =>
-                        self.domain.currentSelectedOperationRecord
-                            && row.operationCode == self.domain.currentSelectedOperationRecord.operationCode
-                            && row.planNumber == self.domain.currentSelectedOperationRecord.planNumber
-                            && row.planRevision == self.domain.currentSelectedOperationRecord.planRevision);
-                    self.domain.commonOperationCheckbox = self.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
+                    this.domain.currentSelectedOperationRecord = lodash.cloneDeep(e.data);
+                    this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.findIndex(row =>
+                        this.domain.currentSelectedOperationRecord
+                            && row.operationCode == this.domain.currentSelectedOperationRecord.operationCode
+                            && row.planNumber == this.domain.currentSelectedOperationRecord.planNumber
+                            && row.planRevision == this.domain.currentSelectedOperationRecord.planRevision);
+                    this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
                     this.changeSelectedRow();
                 }
             }
@@ -351,11 +354,6 @@ export class OperationCodeListComponent extends BaseComponentController implemen
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    ngOnInit(): void {
-        super.onInit();
-       
     }
 }
 

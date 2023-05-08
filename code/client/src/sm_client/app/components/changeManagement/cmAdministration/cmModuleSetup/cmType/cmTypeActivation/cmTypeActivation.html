@@ -34,7 +34,7 @@
                         <label>{{vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" validateNumber maxlength="10" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeOrder" (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Global', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:4')" />
+                        <input type="text" validate-number maxlength="10" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeOrder" (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Global', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:4')" />
                     </div>
                 </div>
             </fieldset>
@@ -89,7 +89,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-5">
-                        <input type="text" validateNumber maxlength="2" min="0" max="99" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.defaultDateDue" (focus)="helpModalListener(vari[0].DEFAULT_DATE_DUE, 'Date_Due', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:10')" />
+                        <input type="text" validate-number maxlength="2" min="0" max="99" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.defaultDateDue" (focus)="helpModalListener(vari[0].DEFAULT_DATE_DUE, 'Date_Due', '876b574da34028017d7d67fbf680628e07ed828ecba26d999d3226ef43e5bf90:10')" />
                     </div>
                 </div>
             </fieldset>

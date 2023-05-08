@@ -84,7 +84,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         this.selectedRelation = {};
         this.selectedRelationCopy = {};
         this.ipCommodityToCommonCriteriaGridData = [];
-        this.readOnly =  this.domain.isViewOnly() || (objectIsEmpty(this.domain.currentSelectedRecord)) || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+        this.readOnly =  this.domain.isViewOnly() || (objectIsEmpty(this.domain.currentSelectedRecord)) || !this.canEditCommCritRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     ngAfterViewInit() {

@@ -54,7 +54,7 @@
                         <label>{{ vari[0].OPERATION_CODE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" [(ngModel)]="domain.currentSelectedOperationRecord.operationCode"
+                        <input type="text" [value]="domain.currentSelectedOperationRecord.operationCode"
                             class="form-control" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'ea15635a64acb21e048a6965185e794c4f24d1862685ca24ad08da961dd8c5fe:0')" >
                     </div>
@@ -66,14 +66,14 @@
                         <label>{{ vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-md-7">
-                        <input type="text" [(ngModel)]="domain.currentSelectedOperationRecord.operationDesc"
+                        <input type="text" [value]="domain.currentSelectedOperationRecord.operationDesc"
                             class="form-control" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'ea15635a64acb21e048a6965185e794c4f24d1862685ca24ad08da961dd8c5fe:1')" >
                     </div>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
-                <dx-check-box [(ngModel)]="domain.commonOperationCheckbox" [disabled]="true"></dx-check-box><label>{{vari[0].COMMON_OPERATION}}</label>
+                <dx-check-box [value]="domain.commonOperationCheckbox" disabled="true"></dx-check-box><label>{{vari[0].COMMON_OPERATION}}</label>
             </div>
             <div class="col-md-3 col-sm-3">
                 <div class="row">
@@ -92,7 +92,7 @@
                             <label>{{ vari[0].APPROVAL_STATUS}}</label>
                         </div>
                         <div class="col-md-4">
-                            <input type="text" [(ngModel)]="domain.currentSelectedOperationRecord.planApprovalStatus"
+                            <input type="text" [value]="domain.currentSelectedOperationRecord.planApprovalStatus"
                                 class="form-control" readonly>
                         </div>
                     </div>
@@ -103,7 +103,7 @@
                             <label>{{ vari[0].PLAN_NUMBER}}</label>
                         </div>
                         <div class="col-md-7">
-                            <input type="text" [(ngModel)]="domain.currentSelectedOperationRecord.planNumber"
+                            <input type="text" [value]="domain.currentSelectedOperationRecord.planNumber"
                                 class="form-control" readonly>
                         </div>
                     </div>
@@ -114,7 +114,7 @@
                                 <label>{{ vari[0].APPROVAL_TYPE}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input type="text" [(ngModel)]="domain.currentSelectedOperationRecord.planningApprovalType"
+                                <input type="text" [value]="domain.currentSelectedOperationRecord.planningApprovalType"
                                     class="form-control" readonly>
                             </div>
                     </div>
@@ -255,7 +255,7 @@
                         <label>{{ vari[0].OLD_PLAN_NUMBER }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" validate-number class="form-control" readonly [(ngModel)]="domain.currentSelectedOperationRecord.planNumber">
+                        <input type="text" validate-number class="form-control" readonly [(ngModel)]="domain.currentSelectedOperationRecord.planNumber" name="none">
                     </div>
                 </div>
                 <div class="margin-btn-rows">
@@ -282,7 +282,7 @@
                         <label>{{ vari[0].NEW_PLAN_NUMBER }}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" validate-number readonly class="form-control" [(ngModel)]="newPlanNumber">
+                        <input type="text" validate-number readonly class="form-control" [(ngModel)]="newPlanNumber" name="none" >
                     </div>
                 </div>
             </div>
