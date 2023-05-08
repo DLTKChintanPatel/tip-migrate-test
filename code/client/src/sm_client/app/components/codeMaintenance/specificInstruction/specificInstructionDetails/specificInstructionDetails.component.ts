@@ -892,8 +892,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.setupAttachBars( this.auditTrailVisibleAttachmentSettings );
         this.setupAttachBars( this.specificInstructionAuditTrailAttachmentSettings );
         this.domain.allAttachmentBarSettings = [
-            this.visibleAttachmentComponent,
-            this.specificInstructionAttachmentComponent
+            this.visibleAttachmentSettings,
+            this.specificInstructionAttachmentSettings
         ];
         this.domain.allAttachmentBarComponents = [this.visibleAttachement, this.specificInstructionAttachment];
     }
