@@ -12642,7 +12642,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     areAllPrintingDataSegmentsPopulated(): boolean {
         for (let dataSegment of this.customDataCaptureView) {
-            if (dataSegment.canPrint && isNullOrEmpty(dataSegment.dataSource[dataSegment.bindValue])) { // not sure
+            if (dataSegment.canPrint && isNullOrEmpty(dataSegment.dataSource[dataSegment.bindValue])) {
                 return false;
             }
         }
@@ -12654,7 +12654,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "businessUnit":           this.userData.businessUnit,
             "labelHeader":            isNullOrUndefined(this.labelHeader) ? "" : this.labelHeader,
             "workOrder":              !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrder : this.domain.selectedWorkOrderData.workOrder,
-            "groupNumber":            !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.groupNumber : null,
+            "groupNumber":            !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.groupNumber : this.domain.shopDataInfo.groupNumber,
             "stepOrder":              !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrder : this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
             "stepOrderSub":           !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepOrderSub : this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
             "operationCode":          !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.operationCode : this.domain.currentOperationInfo.woOperationStepRecord.operationCode,

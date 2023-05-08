@@ -536,7 +536,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                                 this.disableEditPieceLevelData = false;
                             }
                         }
-                        this.enableDisablePrintIcon();
+                        this.modifyPrintIcons();
                         this.loadUILayoutOerationCustomDataCapture();
                     }
                  //   this.loadPieceLevelDataCaptureGrid();
@@ -977,6 +977,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 } else {
                     let newElementToAdd: TipQaUiElement = lodash.cloneDeep( selectedElements[i] );
                     newElementToAdd.isPrintIconVisible = true;
+                    newElementToAdd.isValidationIconDisabled = this.printLabel != "T";
                     if (newElementToAdd.elementType === 'sectionHeader') {
                         newElementToAdd.isRequired = 'F';
                     } else {
@@ -1927,15 +1928,16 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     printLabelChanged(): void {
         this.labelHeader = '';
-        this.enableDisablePrintIcon();
+        this.modifyPrintIcons();
         this.dataModified();
     }
 
-    enableDisablePrintIcon(): void {
+    modifyPrintIcons(): void {
         if (this.printLabel == 'T') {
             uiLayoutUtils.enableValidationIcons(this.customDataCaptureView);
         } else {
             uiLayoutUtils.disableValidationIcons(this.customDataCaptureView);
+            this.customDataCaptureView.forEach(element => element.canPrint = false);
         }
     }
 }
