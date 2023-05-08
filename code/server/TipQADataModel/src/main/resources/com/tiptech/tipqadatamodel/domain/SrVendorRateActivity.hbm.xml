@@ -3,9 +3,9 @@
 <!-- Generated Aug 16, 2017 5:59:12 PM  -->
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.SrVendorRateActivity" optimistic-lock="version" table="SR_VENDOR_RATE_ACTIVITY">
-    <property name="rateFk" type="long">
+    <id name="rateFk" type="long">
       <column name="RATE_FK" precision="10" scale="0" not-null="true"/>
-    </property>
+    </id>
     <property name="ratingType" type="string">
       <column length="1" name="RATING_TYPE" not-null="true">
         <comment>Rating Type: S-Supplier, P-PartNumber, or C-Commodity.</comment>
