@@ -790,7 +790,10 @@ public class ShopFloorService {
                 SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
 //Change now
             Long totalAssignedQty = shopFloorDAO.getSumOfBatchRecordBySnsnQuantity(operationData.getMinStepSn(), businessUnitList);
-               BigDecimal availableQty = operationData.getStepQty().subtract(new BigDecimal(totalAssignedQty));
+            BigDecimal availableQty = new BigDecimal(0);
+            if(operationData.getStepQty() != null) {
+                availableQty = operationData.getStepQty().subtract(new BigDecimal(totalAssignedQty));
+            }
             
 // from 4619    
 //List<SfeBatchRecords> batchesCreatedForStep = shopFloorDAO.getBatchRecordsBySnsn(operationData.getMinStepSn(), businessUnitList);
