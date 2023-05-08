@@ -26,7 +26,7 @@
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DISPLAY_ORDER">{{vari[0].DISPLAY_ORDER }}</label>
-                        <input type="text" validateNumber class="form-control"
+                        <input type="text" validate-number class="form-control"
                             [(ngModel)]="domain.currentSelectedRecord.typeOrder"
                             [disabled]="domain.isScreenReadOnly"
                             (ngModelChange)="dataChanged()"
@@ -154,7 +154,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].AUDIT_FREQUENCY">{{vari[0].AUDIT_FREQUENCY }}</label>
-                        <input type="text" validateNumber class="form-control" 
+                        <input type="text" validate-number class="form-control" 
                             [(ngModel)]="domain.currentSelectedRecord.freqNumber"
                             (ngModelChange)="dataChanged()"
                             [disabled]="domain.isScreenReadOnly"

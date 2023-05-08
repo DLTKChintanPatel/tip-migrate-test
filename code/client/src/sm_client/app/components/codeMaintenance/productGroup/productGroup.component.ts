@@ -161,7 +161,7 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = {};
             this.domain.saveCancel();
-            this.navToQueryTab();
+            this.navToListTab();
         }
     }
 

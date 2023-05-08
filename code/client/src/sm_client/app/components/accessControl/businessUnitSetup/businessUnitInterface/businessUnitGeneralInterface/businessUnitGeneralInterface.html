@@ -356,7 +356,7 @@
                         <label style="float:right" attr.title="{{vari[0].SAP_CLIENT_ID}}">{{vari[0].SAP_CLIENT_ID}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" validateNumber [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.sapClientId"/>
+                        <input type="input" validate-number [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.sapClientId"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="queryData.mrpType == 'SAP'">
