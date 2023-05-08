@@ -1232,7 +1232,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                             .show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.gtLocationList = data.gtLocationList;
-                        this.domain.gtLocationList.unshift({});
+                        this.domain.gtLocationList.unshift({location: ""});
                         this.gtLocationList = lodash.cloneDeep(data.gtLocationList);
                     }
                 });
@@ -1257,12 +1257,12 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                         if (this.gtLocationList.length === 1) {
                             this.currentRecord.stockRoomLocation = this.gtLocationList[0].location;
                         }
-                        this.gtLocationList.unshift({});
+                        this.gtLocationList.unshift({location: ""});
                     }
                 });
         } else {
             this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
-            this.gtLocationList.unshift({});
+            this.gtLocationList.unshift({location: ""});
         }
     }
 
