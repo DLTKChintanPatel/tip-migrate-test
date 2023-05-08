@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { SpecificInstructionDetailsService } from './specificInstructionDetails.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -36,7 +36,7 @@ import { SpecificInstructionCommonController } from '../specificInstructionCommo
 	selector: 'specific-instruction-details',
     templateUrl: './specificInstructionDetails.html'
 })
-export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
+export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy, AfterViewChecked {
     specificInstructionDetailsService: SpecificInstructionDetailsService;
     angularDataService: AngularDataService;
     domain: SpecificInstructionDomain;
@@ -117,12 +117,15 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     summernoteDisabled: boolean;
     renderer: Renderer2;
     htmlElementTemp: any;
-    summernoteOptions: any;
+    @ViewChild('visibleAttachment') visibleAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('auditTrailVisibleAttachment') auditTrailVisibleAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('specificInstructionAuditTrailAttachment') specificInstructionAuditTrailAttachmentComponent: TipAttachmentBarComponent;
+    opCodeCustomDataCalcGridLoaded: boolean;
+	summernoteOptions: any;
     elementRef: ElementRef;
-    
-    constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef) {
+constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef) {
         super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain);
-    
         super.activate();
         this.specificInstructionDetailsService = specificInstructionDetailsService;
         this.domain = specificInstructionDomain;
@@ -298,15 +301,22 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     }
   
     ngOnInit(): void {
-          super.onInit();
+        super.onInit();
+        this.opCodeCustomDataCalcGridLoaded = false;
     }
 
     ngAfterViewInit(): void{
         this.initAttachmentBars();
         this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
         $('#summernote').summernote(this.summernoteOptions );
-        this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
-        this.initializeCustomVariable();
+    }
+
+    ngAfterViewChecked(): void {
+        if(!this.opCodeCustomDataCalcGridLoaded && !lodash.isEmpty(this.customDataCalcGridComponent)) {
+            this.opCodeCustomDataCalcGridLoaded = true;
+            this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
+            this.initializeCustomVariable();
+        }
     }
 
     getSummerNoteConfig() {
@@ -458,7 +468,6 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
             this.specificInstructionRecord.stepOrderSub = this.specificInstructionRecord.stepOrderSub ?
                 this.specificInstructionRecord.stepOrderSub : null;
         }
-        this.initAttachmentBars();
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
@@ -539,10 +548,10 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord : {};
         this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
         this.dateModified = this.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
-        this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
-        this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
-        this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp;
-        this.specificInstructionAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
+        this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable: 0;
+        this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit ? this.specificInstructionRecord.businessUnit : null;
+        this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp ? this.specificInstructionRecord.attachmentGrp : 0;
+        this.specificInstructionAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit ? this.specificInstructionRecord.businessUnit : null;
         this.originalRStatus = !this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
         this.checkForEditable();
         this.loadSpecificInstrucion();
@@ -883,8 +892,8 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
         this.setupAttachBars( this.auditTrailVisibleAttachmentSettings );
         this.setupAttachBars( this.specificInstructionAuditTrailAttachmentSettings );
         this.domain.allAttachmentBarSettings = [
-            this.visibleAttachmentSettings,
-            this.specificInstructionAttachmentSettings
+            this.visibleAttachmentComponent,
+            this.specificInstructionAttachmentComponent
         ];
         this.domain.allAttachmentBarComponents = [this.visibleAttachement, this.specificInstructionAttachment];
     }

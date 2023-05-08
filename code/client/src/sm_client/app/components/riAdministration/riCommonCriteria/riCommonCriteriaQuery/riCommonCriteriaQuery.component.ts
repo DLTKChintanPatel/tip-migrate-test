@@ -52,7 +52,7 @@ export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController impl
 	ngOnInit(): void {
 		super.onInit();
 		this.stateParams = this.uiRouter.globals.params;
-		this.domain.queryObject = {};
+		this.domain.queryObject = this.domain.queryObject ? this.domain.queryObject : {};
         if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }

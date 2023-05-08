@@ -944,8 +944,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         if (!this.dataLoading) {
             if (this.domain.selectedListRow.toleranceType == "B" && !isNullOrEmpty(this.domain.selectedListRow.target)
                 && !isNullOrEmpty(this.domain.selectedListRow.bilateralTolerance)) {
-                this.domain.selectedListRow.specMin = this.domain.selectedListRow.target - this.domain.selectedListRow.bilateralTolerance;
-                this.domain.selectedListRow.specMax = this.domain.selectedListRow.target + this.domain.selectedListRow.bilateralTolerance;
+                this.domain.selectedListRow.specMin = (+this.domain.selectedListRow.target) - (+this.domain.selectedListRow.bilateralTolerance);
+                this.domain.selectedListRow.specMax = (+this.domain.selectedListRow.target) + (+this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
                 this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
                 this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
@@ -953,8 +953,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             }
             if (this.domain.selectedListRow.toleranceType == "U" && !isNullOrEmpty(this.domain.selectedListRow.target)) {
-                this.domain.selectedListRow.specMin = this.domain.selectedListRow.target - this.domain.selectedListRow.negativeTolerance;
-                this.domain.selectedListRow.specMax = this.domain.selectedListRow.target + this.domain.selectedListRow.positiveTolerance;
+                this.domain.selectedListRow.specMin = (+this.domain.selectedListRow.target) - (+this.domain.selectedListRow.negativeTolerance);
+                this.domain.selectedListRow.specMax = (+this.domain.selectedListRow.target) + (+this.domain.selectedListRow.positiveTolerance);
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
                 this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
                 this.domain.selectedListRow.negativeTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.negativeTolerance);

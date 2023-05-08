@@ -63,21 +63,21 @@
                         <div class="col-sm-4">
                             <label>
                                 <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activatePurchDetail" value="D"
-                                    [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                                    [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" name="activatePurchDetail"
                                     (focus)="helpModalListener(vari[0].DISABLED, 'Activate_Purchasing_Detail_button', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:5')"/>
                                     {{vari[0].DISABLED }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
                                 <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activatePurchDetail" value="O"
-                                    [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                                    [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" name="activatePurchDetail"
                                     (focus)="helpModalListener(vari[0].OPTIONAL, 'Activate_Purchasing_Detail_button', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:6')" />
                                     {{vari[0].OPTIONAL }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
                                 <input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activatePurchDetail" value="R"
-                                    [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()"
+                                    [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" name="activatePurchDetail"
                                     (focus)="helpModalListener(vari[0].REQUIRED, 'Activate_Purchasing_Detail_button', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:7')" />
                                     {{vari[0].REQUIRED }}</label>
                         </div>
@@ -91,17 +91,17 @@
                         <legend class="scheduler-border">{{vari[0].ACTIVATE_SUB_TIER_SUPPLIER_ENTRY}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-4">
-                                <label><input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="D"
+                                <label><input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="D" name="activateSubTierSupplier"
                                         [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (focus)="helpModalListener(vari[0].DISABLED, 'Disabled', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:8')" />
                                     {{vari[0].DISABLED }}</label>
                             </div>
                             <div class="col-sm-4">
-                                <label><input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="O"
+                                <label><input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="O" name="activateSubTierSupplier"
                                         [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (focus)="helpModalListener(vari[0].OPTIONAL, 'Optional', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:9')" />
                                     {{vari[0].OPTIONAL }}</label>
                             </div>
                             <div class="col-sm-4">
-                                <label><input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="R"
+                                <label><input type="radio" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.activateSubTierSupplier" value="R" name="activateSubTierSupplier"
                                         [disabled]="isFieldDisabled()" [disabled]="isFieldReadOnly()" (focus)="helpModalListener(vari[0].REQUIRED, 'Required', '064ec2bc61aef0b6897b0b064d268067277e5b6b7d652a6db09f06d691893a43:10')" />
                                     {{vari[0].REQUIRED }}</label>
                             </div>

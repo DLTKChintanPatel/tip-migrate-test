@@ -1901,6 +1901,14 @@ class BaseComponentController {
             }
         }
 
+    canEditCommCritRelationRecordBasedOnBu(recordBu: string): boolean {
+        let canEdit: boolean = true;
+        if(recordBu != this.userData.businessUnit) {
+            canEdit = this.userData.masterBusinessUnit == recordBu;
+        }
+        return canEdit;
+    }
+
 }
 
 export default BaseComponentController;

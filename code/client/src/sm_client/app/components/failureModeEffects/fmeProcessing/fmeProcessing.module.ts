@@ -11,6 +11,7 @@ import { FmeProcessingComponent } from "./fmeProcessing.component";
 import { fmeProcessingState } from "./fmeProcessing.state";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 
 @NgModule({
     imports: [
@@ -26,6 +27,7 @@ import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-
         TipQaUiModule,
         TipValidationTypeInfoModule,
         TipAttachmentBarModule,
+        ReassigneeFindFormModule
     ],
     declarations: [FmeProcessingComponent]
 })
