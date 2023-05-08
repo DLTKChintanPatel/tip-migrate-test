@@ -3,7 +3,7 @@
     <div class="row">
         <div class="col-md-3 col-sm-3" style="padding-top: 20px">
             <div class="equal-margin">
-                <input type="checkbox" [(ngModel)]="enableCustomDataCapture"  (ngModelChange)="dataModified()" attr.title="{{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.launchExternalType != 'N'" /> <label> {{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
+                <input type="checkbox" [(ngModel)]="enableCustomDataCapture" (ngModelChange)="enableDisableCustomDataCapture()" attr.title="{{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}" [disabled]="screenIsViewOnly || domain.currentSelectedOperationRecord.launchExternalType != 'N'" /> <label> {{vari[0].ENABLE_CUSTOM_DATA_CAPTURE_OPERATION}}</label>
             </div>
         </div>   
         <div class="col-md-4 col-sm-4">
@@ -45,6 +45,20 @@
                         </button>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 col-sm-3" style="padding-top: 20px">
+            <div class="equal-margin">
+                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="printLabel" (ngModelChange)="printLabelChanged()" [disabled]="screenIsViewOnly || enableCustomDataCapture != true" attr.title="{{vari[0].PRINT_LABEL}}"/>
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PRINT_LABEL}}">{{vari[0].PRINT_LABEL}}</label>
+            </div>
+        </div>   
+        <div class="col-md-6 col-sm-6">
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].LABEL_HEADER}}">{{vari[0].LABEL_HEADER }}</label>
+                <input type="text" class="form-control" maxlength="100" [(ngModel)]="labelHeader" (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly || printLabel != 'T'" attr.title="{{vari[0].LABEL_HEADER}}"/>
             </div>
         </div>
     </div>
