@@ -22,7 +22,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { InventoryItemNumberFindFormComponent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
+import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -116,6 +116,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     @ViewChild(GridComponent) tcmTransactionInGridComponent: GridComponent;
     @ViewChild('resultsAttachment') resultsAttachmentBarComponent: TipAttachmentBarComponent;
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
+    forcedPartNumber: string;
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
         this.workOrderFindForm.componentSetter(element);
     }
@@ -172,6 +173,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
         this.materialExpirSupOverrides = [];
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         this.domain.supplierRestricted = this.domain.supplierRestrictionObj.supplierRestricted;
+        this.forcedPartNumber = null;
     }
     
     ngAfterViewInit(): void {
@@ -688,17 +690,16 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
 
     openInventoryItemNumberFindForm() {
-        // this.findFormLoaded.tipInventoryItemNumberFindForm = true;
-        // this.findFormQueryInventoryActiveStatus = "A";
-        // setTimeout(() => {
-        //     openInventoryItemNumberFindForm(this, null, null, null, "OUT", true);
-        // }, 0);
-        // TODO: have to implement after completing Inventory Item Number Find Form
+        this.inventoryItemNumberFindForm.loadComponent().then(component => {
+            component.showFindForm(true);
+        });
     }
 
-    // selectInventoryItemNumberFind(data) {
-    //     this.setParamsAndFetchTransactionList(data);
-    // }
+    selectInventoryItemNumberFind(data: InventoryItemNumberFindFormEvent): void {
+        if(!lodash.isEmpty(data)) {
+            this.setParamsAndFetchTransactionList(data);
+        }
+    }
 
     clearInventoryItemNumber() {
         this.currentRecord.inventoryItemNumber = '';
