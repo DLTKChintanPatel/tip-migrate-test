@@ -280,10 +280,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
             this.saveCustomElementsData(this.chEvaluation.chLetter);
-            // this.validateChEvaluationData().then( () => {   //Uncommented in current commit
-            this.saveData();
-            // }, () => {
-            // } );
+            this.validateChEvaluationData().then( () => {   //Uncommented in current commit
+                this.saveData();
+            }, () => { } );
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
@@ -1099,14 +1098,13 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     validateChEvaluationData (): Promise<any> {
-        // $log.info("validateChEvaluationData");
+        this.origIdx = this.currentNumber;
+        let promise1 = this.preloadAllMemos();
         return new Promise<any>((resolve, reject) => {
-            this.origIdx = this.currentNumber;
-            let promise1 = this.preloadAllMemos();
             promise1.then( () => {
                 this.validateChEvaluationRequired( 0, resolve, reject );
             }, () => {
-                reject( "chEvaluation not valid" );
+                reject("chEvaluation not valid");
             } );
         });
     }
@@ -1168,16 +1166,20 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
             this.validateChEvaluationRequired( index + 1, resolve, reject );
         } else {
-            // let previousLetter = lodash.cloneDeep(this.chEvaluation.chLetter);
-            this.currentNumber = this.origIdx;
-            this.chEvaluation = this.getChEvaluation( this.currentNumber );
-            // if( previousLetter != this.chEvaluation.chLetter ) {
-            this.loadCustomElementsData(this.chEvaluation.chLetter);
-            // }
-            // this.checkModifyChEvaluation();   ////TODO
-            this.updateViews();
-            resolve( [] );
+            this.loadSavedChEvaluation(resolve);
         }
+    }
+
+    loadSavedChEvaluation(resolve: Function): void {
+        // let previousLetter = lodash.cloneDeep(this.chEvaluation.chLetter);
+        this.currentNumber = this.origIdx;
+        this.chEvaluation = this.getChEvaluation( this.currentNumber );
+        // if( previousLetter != this.chEvaluation.chLetter ) {
+        this.loadCustomElementsData(this.chEvaluation.chLetter);
+        // }
+        // this.checkModifyChEvaluation();   ////TODO
+        this.updateViews();
+        resolve( [] );
     }
 
     validateQty (): Promise<any> {
@@ -1879,10 +1881,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.updateRecordsToElementsRelation();
         let chType = this.chTypeObject.chType;
         let typeRev = this.chTypeObject.typeRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView );
-        let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView );
-        let commentView = uiLayoutUtils.getViewWithoutDataSources( this.commentView );
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView );
+        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView, true );
+        let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView, true );
+        let commentView = uiLayoutUtils.getViewWithoutDataSources( this.commentView, true );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
 
         let uiLayout = { "generalView": generalView, "standardView": standardView, "commentView": commentView, "adminDrawerView": CHDrawerView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.

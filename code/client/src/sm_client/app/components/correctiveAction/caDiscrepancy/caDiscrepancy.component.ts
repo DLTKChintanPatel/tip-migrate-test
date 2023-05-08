@@ -812,7 +812,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "ERA_IMPLEMENTED",
 				"isVisible": true,
 				"isReadOnly": false,
-				"isRequired": true,
+				"isRequired": false,
 				"dataSource": this.caLineItem,
 				"dataSourceName": "caLineItem",
 				"bindValue": "eraImplemented",
@@ -919,7 +919,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "CONTAINMENT_IMPLEMENTED",
 				"isVisible": true,
 				"isReadOnly": false,
-				"isRequired": true,
+				"isRequired": false,
 				"dataSource": this.caLineItem,
 				"dataSourceName": "caLineItem",
 				"bindValue": "containImplemented",
@@ -1495,18 +1495,21 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             // if(self.lookUpUIElementById["containmentText"].isRequired && self.isZeroNullOrEmpty(self.caLineItem.containmentText)){
                 this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
+			// TWJ-8387 only warn when containment text is filled out
+			if ( this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' && !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
+				this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + this.caDiscrepancyData.calineD[i].caLetter);
+			}
             if ( this.lookUpUIElementById.get("riskAssessmentLevel").isRequired && this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
                 this.addWarningMessageToList(this.vari[0].WARN_RISK_ASSESSMENT_LEVEL_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
             if ( this.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T' ) {
                 this.addWarningMessageToList(this.vari[0].WARN_RISK_ASSESSMENT_COMPLETE_LETTER + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
-            if ( this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' ) {
-                this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + this.caDiscrepancyData.calineD[i].caLetter);
-            }
-            if ( this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T' ) {
-                this.addWarningMessageToList(this.vari[0].WARN_ERA_IMPLEMENTED_LETTER  + ": " + this.caDiscrepancyData.calineD[i].caLetter);
-            }
+            
+			// TWJ-8387 Shall no longer warn is ERA CHECKBOX IS CHECKED OR NOT
+            // if ( this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T' ) {
+            //     this.addWarningMessageToList(this.vari[0].WARN_ERA_IMPLEMENTED_LETTER  + ": " + this.caDiscrepancyData.calineD[i].caLetter);
+            // }
             if ( this.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T' ) {
                 this.addWarningMessageToList(this.vari[0].WARN_D2_PROBLEM_DEFINED_LETTER  + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
@@ -1646,12 +1649,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.updateRecordsToElementsRelation();
 		let caType = this.caType.type;
 		let typeRev = this.caType.typeRev;
-		let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-		let responseActionView = uiLayoutUtils.getViewWithoutDataSources(this.responseActionView);
-		let containmentActionView = uiLayoutUtils.getViewWithoutDataSources(this.containmentActionView);
-		let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView);
-		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+		let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+		let responseActionView = uiLayoutUtils.getViewWithoutDataSources(this.responseActionView, true);
+		let containmentActionView = uiLayoutUtils.getViewWithoutDataSources(this.containmentActionView, true);
+		let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView, true);
+		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
 		let uiLayout = { "generalView": generalView, "responseActionView": responseActionView, "containmentActionView": containmentActionView, "riskAssessmentView": riskAssessmentView, "adminDrawerView": adminDrawerView, "popupView": popupView };
 		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

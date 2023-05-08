@@ -195,7 +195,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.saveCancel();
-            this.navToQueryTab();
+            this.navToListTab();
         }
     }
 

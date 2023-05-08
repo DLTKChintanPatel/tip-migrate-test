@@ -12,7 +12,7 @@
                                 <label>{{vari[0].CALIBRATION}}</label>
                             </div>
                             <div class="col-md-5 col-sm-5">
-                                <input type="text" validateNumber class="form-control" max="999"
+                                <input type="text" validate-number class="form-control" max="999"
                                 [disabled]="domain.screenIsViewOnly || domain.gtType.activateApp == 'F'"
                                     [(ngModel)]="domain.gtType.escNotifyCalib" (ngModelChange)="domain.setEditedGTType('escNotifyCalib', domain.gtType.escNotifyCalib);"
                                     (focus)="helpModalListener(vari[0].CALIBRATION, 'Warn_User_local_GT', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:0')" />
@@ -23,7 +23,7 @@
                                 <label>{{vari[0].TRANSACTION}}</label>
                             </div>
                             <div class="col-md-5 col-sm-5">
-                                <input type="text" validateNumber class="form-control" max="999"
+                                <input type="text" validate-number class="form-control" max="999"
                                 [disabled]="domain.screenIsViewOnly || domain.gtType.activateNca == 'F'"
                                     [(ngModel)]="domain.gtType.escNotifyTran" (ngModelChange)="domain.setEditedGTType('escNotifyTran', domain.gtType.escNotifyTran);"
                                     (focus)="helpModalListener(vari[0].TRANSACTION, 'Warn_User_local_GT', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:1')" />
@@ -34,7 +34,7 @@
                                 <label>{{vari[0].PREVENTIVE_MAINTENANCE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-5">
-                                <input type="text" validateNumber class="form-control" max="999"
+                                <input type="text" validate-number class="form-control" max="999"
                                 [disabled]="domain.screenIsViewOnly || domain.gtType.activateCls == 'F'"
                                     [(ngModel)]="domain.gtType.escNotifyPm" (ngModelChange)="domain.setEditedGTType('escNotifyPm', domain.gtType.escNotifyPm);"
                                     (focus)="helpModalListener(vari[0].PREVENTIVE_MAINTENANCE, 'Warn_User_local_GT', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:2')" />
@@ -63,7 +63,7 @@
                                 <label>{{vari[0].CALIBRATION}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validateNumber class="form-control" max="999"
+                                <input type="text" validate-number class="form-control" max="999"
                                 [disabled]="domain.screenIsViewOnly || domain.gtType.activateApp == 'F'"
                                     [(ngModel)]="domain.gtType.escOverdueCalib" (ngModelChange)="domain.setEditedGTType('escOverdueCalib', domain.gtType.escOverdueCalib);"
                                     (focus)="helpModalListener(vari[0].CALIBRATION, 'Escalation_local_GT', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:4')" />
@@ -74,7 +74,7 @@
                                 <label>{{vari[0].TRANSACTION}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validateNumber class="form-control" max="999"
+                                <input type="text" validate-number class="form-control" max="999"
                                 [disabled]="domain.screenIsViewOnly || domain.gtType.activateNca == 'F'"
                                     [(ngModel)]="domain.gtType.escOverdueTran" (ngModelChange)="domain.setEditedGTType('escOverdueTran', domain.gtType.escOverdueTran);"
                                     (focus)="helpModalListener(vari[0].TRANSACTION, 'Escalation_local_GT', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:5')" />
@@ -85,7 +85,7 @@
                                 <label>{{vari[0].PREVENTIVE_MAINTENANCE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validateNumber class="form-control" max="999"
+                                <input type="text" validate-number class="form-control" max="999"
                                 [disabled]="domain.screenIsViewOnly || domain.gtType.activateCls == 'F'"
                                     [(ngModel)]="domain.gtType.escOverduePm" (ngModelChange)="domain.setEditedGTType('escOverduePm', domain.gtType.escOverduePm);"
                                     (focus)="helpModalListener(vari[0].PREVENTIVE_MAINTENANCE, 'Escalation_local_GT', 'dec28a9f9b90bba893b3e917f4506727988e439ee2f2105a68f751b26064a341:6')" />
@@ -130,7 +130,7 @@
     <div class="row">
         <div class="col-md-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" [attr.title]="vari[0].ESCALATION">{{vari[0].SEND_ESCALATION_TO_LOCATION_CODE_CONTRACTS}}</legend>
+                <legend class="scheduler-border" [attr.title]="vari[0].ESCALATION">{{vari[0].SEND_ESCALATION_TO_LOCATION_CODE_CONTACTS}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
                         <div class="row margin-btn-rows">

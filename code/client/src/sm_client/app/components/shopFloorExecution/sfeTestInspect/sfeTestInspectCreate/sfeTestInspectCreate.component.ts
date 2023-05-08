@@ -20,7 +20,7 @@ import { SupplierFromReceiverRequestDTO } from 'src/sm_client/app/common/dataser
 import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
 import { SfeTestInspCreateSetup, ShopFloorWorkOrderStep, ValidateToolNumberPromiseType } from '../../shopFloorExecution.types';
 import { TestInspectSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectSaveRequestDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { WorkOrderOperationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderOperationRequestDTO.model';
 import { WorkOrderOperationsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderOperationsResponseDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -199,8 +199,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
     
     ngAfterViewInit(): void {
-        this.activate();
         this.initAttachSettingsObjects();
+        this.activate();
     }
 
 
@@ -370,6 +370,13 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         data.snSpecialInstructionHtmlText = stripedHTML;
         $("#instructionsMemo").html(data.snSpecialInstructionHtmlText);
         this.dataObject = data ? data : this.dataObject;
+        if (this.dataObject && objectIsEmpty(this.dataObject.serialNumberList)) {
+            this.dataObject.serialNumberList = [];
+        }
+        if (this.dataObject && objectIsEmpty(this.dataObject.operationCustomPopup)) {
+            this.dataObject.operationCustomPopup = {};
+        }
+
         this.dataObject.isTraceBySerialNumber = this.domain.workOrderSerializable;
         this.isMultiple = data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain;
         this.inpsectImage = data.attachment;
@@ -436,6 +443,12 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.shopfloorexecution.sfenonconformance") && this.entryStateParams.ncsn) {
             this.componentDetails = this.domain.currentTestInspection.componentDetails;
             this.dataObject = this.domain.currentTestInspection.dataObject;
+            if (this.dataObject && objectIsEmpty(this.dataObject.serialNumberList)) {
+                this.dataObject.serialNumberList = [];
+            }
+            if (this.dataObject && objectIsEmpty(this.dataObject.operationCustomPopup)) {
+                this.dataObject.operationCustomPopup = {};
+            }
             this.dataObject.ncsn = this.entryStateParams.ncsn;
             this.ncCreationDone = true;
             this.doTestInspectComplete();
@@ -495,7 +508,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     clearPartial(): void {
         $log.info('Reset Partial Data');
 
-        this.dataObject.serialNumberList = null;
+        this.dataObject.serialNumberList = [];
         this.domain.currentOperationInfo.woOperationStepRecord.workCenter = null;
         this.domain.selectedWorkOrderData.partNumber = null;
         this.dataObject.resultRemarks = '';
@@ -890,7 +903,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let stringFields = [];
         let decimalFieldsEnableStatus = [];
         let stringFieldsEnableStatus = [];
-        if (this.dataObject.operationCustomPopup) {
+        if (!objectIsEmpty(this.dataObject.operationCustomPopup)) {
             if (this.dataObject.operationCustomPopup.numericFields) {
                 decimalFields = this.dataObject.operationCustomPopup.numericFields.map(item => {
                     return item.value;
@@ -1716,7 +1729,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.openNcSnList = result.openNcList;
             if (this.openNcSnList && this.openNcSnList.length == 0) {
                 //if no openSn, just complete
-                if (this.dataObject.serialNumberList) {
+                if (!objectIsEmpty(this.dataObject.serialNumberList)) {
                     this.checkforNotCompeteSnOperations(this.dataObject.serialNumberList);
                 }
             } else {
@@ -1737,7 +1750,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 }  // eslint-disable-line
                 //if warn is false, and allow is true, just do it.
                 else if ((this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T") || allowOpenNc) {
-                    if (this.dataObject.serialNumberList) {
+                    if (!objectIsEmpty(this.dataObject.serialNumberList)) {
                         this.checkforNotCompeteSnOperations(this.dataObject.serialNumberList);
                     }
                 }

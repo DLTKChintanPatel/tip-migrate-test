@@ -15,7 +15,7 @@ import { TipSfeClockModule } from "../../common/tipSfeClockAngular/tipSfeClock.m
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipUidFormModule } from "../../common/uidForm/tipUidForm.module";
-import { SpcPastResultsStandaloneModule } from "../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.standalone.module";
+import { SpcPastResultsStandaloneModule } from "../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.module";
 
 
 @NgModule({

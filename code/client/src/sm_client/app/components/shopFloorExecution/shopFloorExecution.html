@@ -16,7 +16,7 @@
                         <span [ngClass]="domain.selectedWorkOrderData.planApprovalStatus == 'NEW' ? 'sfe-change-event-wo' : ''">{{woNumber}}</span>
                     </div>
                 </div>
-    
+
                 <div class="col-sm-2">
                     <label (focus)="helpModalListener(vari[0].ORDER_QUANTITY, 'Order_Quantity', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:2')" >{{vari[0].ORDER_QUANTITY }} :</label>
                     <span>{{orderQty}}</span>
@@ -34,7 +34,7 @@
                 <div class="col-sm-4">
                     <div class="row">
                         <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -18px">
-                            <select name="QEChoice" [(ngModel)]="domain.QEChoice" class="form-control" 
+                            <select name="QEChoice" [(ngModel)]="domain.QEChoice" class="form-control"
                                 (ngModelChange)="changeQEChoice()">
                                     <option *ngFor="let temp of domain.QEChoices" [value]="temp.id">
                                         {{temp.name}}
@@ -45,7 +45,7 @@
                             <input id="qeInput" type="text" [(ngModel)]="QEValue" class="form-control" list="mruList" style="text-transform:uppercase" (keydown.enter)="qeQueryBegin()" (keydown.tab)="qeQueryBegin()" autofocus name="qeInput" autocomplete="off"/>
                             <datalist id="mruList">
                                 <option *ngFor="let mruData of mruValues" value="{{mruData}}"></option>
-                            </datalist> 
+                            </datalist>
                         </div>
                         <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px">
                             <button *ngIf="allowQEFind" class="btn btn-md btn-default " attr.title="{{vari[0].QUERY}}" (click)="openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
@@ -77,10 +77,10 @@
                 </div>
             </div>
         </div>
-    
+
         <div class="col-sm-1" *ngIf="domain.selectedWorkOrderData.shopFloorHeaderEnable === 'T'">
             <div id="sfHeaderImageDiv" style='height: 72px; width: 100%;'>
-                <div style='display:inline-block;width:100%; height:inherit' > 
+                <div style='display:inline-block;width:100%; height:inherit' >
                     <img src="data:image/*;base64,{{sfHeaderAttachImage}}" id="sfHeaderAttachImageId" style="height:inherit;display: block; margin-left: auto;margin-right: auto;" />
                 </div>
             </div>
@@ -93,7 +93,7 @@
             ></dx-html-editor>
         </div>
     </div>
-    
+
     <div class="header-menu detail-wrapper collapse">
         <p *ngIf="sfePwadmin?.allowViewWorkOrderNotes == 'T'">
             <label >{{vari[0].WO_NOTES}}:</label>
@@ -222,7 +222,7 @@
                         {{vari[0].CONFIGURATION}}
                 </a>
             </li>
-    
+
         </ul>
     </div>
     </div>
@@ -233,7 +233,7 @@
         </div> -->
         <div class="col-md-12 col-sm-12 col-xs-12">
                 <button class="btn btn-md btn-sm btn-primary" (click)="sideBar()" [disabled]="domain.originalOperationGridData.length < 1 || tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfeoperations' || tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfelist'" [hidden]=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
-    
+
             <i class="tasks"></i>
             <button style="margin-left: 10px;" class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="First" (click)="moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == 'app.shopfloorexecution.sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Previous" (click)="movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -250,12 +250,12 @@
             <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableGroupManagement() || domain.readonlyOpSteps || domain.isMultipleOperationStepSelected"  (click)="groupManagementClicked()" [hidden]="userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vari[0].GROUP_MANAGEMENT }}</button>
             <button id="reverseButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableReverseFunction() || domain.isMultipleOperationStepSelected "  (click)="performReverse()"> {{ vari[0].REVERSE }}</button>
             <div class="pull-right" style="display: -webkit-inline-box">
-                <button id="multiTimeClockOnButton" class="btn btn-md btn-sm" 
-                    [ngClass]="domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? 'btn-primary' : 'btn-default'" 
+                <button id="multiTimeClockOnButton" class="btn btn-md btn-sm"
+                    [ngClass]="domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? 'btn-primary' : 'btn-default'"
                     [disabled]="domain.originalOperationGridData.length < 1 || domain.disableWOButtons || !domain.userHasSkill
-                    || domain.readonlyOpSteps || domain.readonlyGroupOpStep || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected" 
-                    [hidden]="userData.businessUnitObj.activateTimeCharging == 'F' || (userData.businessUnitObj.allowMultiTime != 'T' && userData.businessUnitObj.allowClockMultipleOp != 'T')"  
-                    *ngIf="!domain.sfeViewOnly" 
+                    || domain.readonlyOpSteps || domain.readonlyGroupOpStep || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected"
+                    [hidden]="userData.businessUnitObj.activateTimeCharging == 'F' || (userData.businessUnitObj.allowMultiTime != 'T' && userData.businessUnitObj.allowClockMultipleOp != 'T')"
+                    *ngIf="!domain.sfeViewOnly"
                     attr.title="{{domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? vari[0].CLOCK_OFF : vari[0].CLOCK_ON}}"
                     (click)="initiateMultiClock()"> <span class="glyphicon glyphicon-time"></span></button>
                 <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" *ngIf="!domain.sfeViewOnly" attr.title="{{vari[0].CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected"> <span class="glyphicon glyphicon-time"></span></button>
@@ -264,20 +264,20 @@
                 <button class="btn btn-md btn-sm btn-default" attr.title="{{vari[0].LEGEND}}" (click)="openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
                 <button class="btn btn-md btn-sm btn-default" attr.title="{{vari[0].FULLSCREEN}}" (click)="fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
                 <input id="barCodeInput" type="text" size="1" (keydown)="barCodeInputChanged($event)" name="barCodeInput" [(ngModel)]="barCodeInput" autofocus />
-            </div>            
+            </div>
         </div>
     </div>
-   
+
     <div style="height: 900px; width: 100%">
         <as-split direction="horizontal" (dragEnd)="afterSplitterDrag()">
             <as-split-area minSize="10" [visible]="domain.firstPaneVisible" [order]="0">
                 <div id="operationQuickView"><!--</div> style="height:100%;z-index: 1;overflow-x: hidden;"> -->
                     <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
                         <tip-grid #sfeOperationQuickGrid
-                            [gridContainer]="domain.sfeOperationQuickGridContainer" 
+                            [gridContainer]="domain.sfeOperationQuickGridContainer"
                             [gridConfig]="domain.sfeOperationQuickGridConfig"
-                            [results]="domain.sfeOperationQuickGridData" 
-                            [stateGenericName]="domain.sfeOperationQuickListGenericName" 
+                            [results]="domain.sfeOperationQuickGridData"
+                            [stateGenericName]="domain.sfeOperationQuickListGenericName"
                             [gridHelper]="domain.sfeOperationQuickGridHelper"
                             [lang]="vari[0]">
                         </tip-grid>
@@ -323,10 +323,10 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <tip-grid #skillLevelInfoGrid
-                                [gridContainer]="skillLevelInfoGridContainer" 
+                                [gridContainer]="skillLevelInfoGridContainer"
                                 [gridConfig]="skillLevelInfoGridConfig"
-                                [results]="skillLevelInfoGridData" 
-                                [stateGenericName]="skillLevelInfoGridGenericName" 
+                                [results]="skillLevelInfoGridData"
+                                [stateGenericName]="skillLevelInfoGridGenericName"
                                 [gridHelper]="skillLevelInfoGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -340,8 +340,8 @@
             </div>
         </div>
     </div>
-    
-    
+
+
     <!-- Skill Level Warning Modal -->
     <div class="modal2" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -394,10 +394,10 @@
             </div>
         </div>
     </div>
-    
-    
-    
-    
+
+
+
+
     <!-- data segment override modal -->
     <div class="modal2" id="supervisorOverrideForDataSegment" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -447,8 +447,8 @@
             </div>
         </div>
     </div>
-    
-    
+
+
     <!-- Assigned Serial Numbers Modal -->
     <div class="modal" id="serialNumbersModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -457,16 +457,16 @@
                     <h5 class="modal-title">{{vari[0].WORK_ORDER_ASSIGNED_TRACEABILITY}}</h5>
                     <div class="pull-right">
                         <input id="barCodeInputSerialModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'serialNumbersModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
-                    </div> 
+                    </div>
                 </div>
                 <div class="modal-body">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <tip-grid #serialNumberGrid
-                                [gridContainer]="serialNumbersGridContainer" 
+                                [gridContainer]="serialNumbersGridContainer"
                                 [gridConfig]="serialNumbersGridConfig"
-                                [results]="serialNumbersGridData" 
-                                [stateGenericName]="serialNumberGridGenericName" 
+                                [results]="serialNumbersGridData"
+                                [stateGenericName]="serialNumberGridGenericName"
                                 [gridHelper]="serialNumberGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -484,7 +484,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Product Ident Report -->
     <div class="modal" id="productIdentReportModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -499,7 +499,7 @@
                                 <h5 class="modal-title">{{vari[0].BARCODE_LABEL_OPTION}}</h5>
                             </div>
                             <div class="row">
-                                <input type="radio" name="barcodeLabelOption" [(ngModel)]="productIdentReport.barcodeLabelOption" 
+                                <input type="radio" name="barcodeLabelOption" [(ngModel)]="productIdentReport.barcodeLabelOption"
                                     value="C">
                                 <label>{{vari[0].CODE_39}}</label>
                             </div>
@@ -514,7 +514,7 @@
                                 <h5 class="modal-title">{{vari[0].LABEL_OPTION}}</h5>
                             </div>
                             <div class="row">
-                                <input type="radio" name="labelOption" [(ngModel)]="productIdentReport.labelOption" 
+                                <input type="radio" name="labelOption" [(ngModel)]="productIdentReport.labelOption"
                                     value="S" [disabled]="productIdentReport.optionDisabled"/>
                                 <label>{{vari[0].SERIAL_NUMBER}}</label>
                             </div>
@@ -529,7 +529,7 @@
                                 <h5 class="modal-title">{{vari[0].PRINT_OPTION}}</h5>
                             </div>
                             <div class="row">
-                                <input type="radio" name="pdfType" [(ngModel)]="productIdentReport.pdfType" 
+                                <input type="radio" name="pdfType" [(ngModel)]="productIdentReport.pdfType"
                                     value="S" [disabled]="productIdentReport.optionDisabled || productIdentReport.labelOption == 'Q'">
                                 <label>{{vari[0].SINGLE_PAGE}}</label>
                             </div>
@@ -548,7 +548,7 @@
             </div>
         </div>
     </div>
-    
+
     <!--View Time Modal-->
     <div class="modal" id="viewClockedTime" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog modal-lg" role="document" style="margin-top: 5px !important; width: 1400px">
@@ -558,7 +558,7 @@
                         <div class="fixed-length" style="width: 270px;"><label>{{vari[0].VIEW_CLOCKED_TIME}}</label></div>
                         <div class="pull-right">
                             <input id="barCodeInputViewTimeModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'viewClockedTime')" name="none" [(ngModel)]="barCodeInput" autofocus />
-                        </div> 
+                        </div>
                     </h5>
                     <div class="pull-right">
                         <label>{{vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
@@ -603,10 +603,10 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <tip-grid #viewTimeGrid
-                                [gridContainer]="viewTimeGridContainer" 
+                                [gridContainer]="viewTimeGridContainer"
                                 [gridConfig]="viewTimeGridConfig"
-                                [results]="viewTimeGridData" 
-                                [stateGenericName]="viewTimeGridGenericName" 
+                                [results]="viewTimeGridData"
+                                [stateGenericName]="viewTimeGridGenericName"
                                 [gridHelper]="viewTimeGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -617,7 +617,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Shop Data Modal -->
     <div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static" style="overflow: auto;z-index: 1048;">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
@@ -626,7 +626,7 @@
                     <h5 class="modal-title">{{vari[0].SHOP_DATA_COLLECTION}}</h5>
                     <div class="pull-right">
                         <input id="barCodeInputShopDataModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'shopDataModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
-                    </div> 
+                    </div>
                 </div>
                 <div class="modal-body">
                     <ul class="nav nav-tabs" role="tablist">
@@ -663,10 +663,10 @@
                                 <button class="btn" title="New" (click)="createBatchClicked()" [hidden]="domain.shopDataOpenedFromGroupManagement" [disabled]="shopDataBatchCreateDisabled()"
                                  ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="save" (click)="saveInitCustomElementsData()" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelCustomElementsData(domain.selectedGroupManagementWoTabListingRow, domain.customElementsAssociatedToTheGroupOp)" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                                <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelCustomElementsData(domain.selectedGroupManagementWoTabListingRow, domain.customElementsAssociatedToTheGroupOp)" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                             </div>
                         </div>
-                        <div class="col-xs-1 col-sm-1 col-md-1"> 
+                        <div class="col-xs-1 col-sm-1 col-md-1">
                             <button type="button" class="btn btn-sm btn-primary pull-right" (click)="okShopDataCollection()" [disabled]="unsavedChangesInDataCollectionTab()">{{vari[0].OK}}</button>
                         </div>
                         </div>
@@ -686,7 +686,7 @@
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].WORKING_QUANTITY}}</label>
-                                <input type="text" validateNumber min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" name="none" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
+                                <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" name="none" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
@@ -715,7 +715,7 @@
                             </div>
                             <div class="col-md-3">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].STEP_ORDER_DESCRIPTION}}</label>
-                                <input type="text" validateNumber id="workingQty" class="form-control" name="none" [(ngModel)]="domain.shopDataInfo.stepOrderDesc" [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
+                                <input type="text" validate-number id="workingQty" class="form-control" name="none" [(ngModel)]="domain.shopDataInfo.stepOrderDesc" [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SUB_STEP_ORDER}}">{{vari[0].SUB_STEP_ORDER}}</label>
@@ -746,7 +746,7 @@
                                                 <label >{{vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                                                 <div class="row">
                                                     <div class="col-sm-12">
-                                                        <input type="text" class="form-control" readonly [value]="element.label" autocomplete="off" (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:13')" 
+                                                        <input type="text" class="form-control" readonly [value]="element.label" autocomplete="off" (focus)="helpModalListener(vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:13')"
                                                         id="{{'shopData_' + element.id}}" (ngInit)="customElementInit(element.id)"/>
                                                     </div>
                                                 </div>
@@ -776,11 +776,11 @@
                                     <div class="row margin-btn-rows" *ngIf="element.elementType === 'customDataCalculation'" >
                                             <!-- <div *ngIf="customDataLoadStatus.get('shopData_' + element.id.toString())" class='col-xs-12 margin-btn-rows' style="height: 400px"> -->
                                             <div class='col-xs-12 margin-btn-rows' style="height: 400px">
-                                                <tip-grid #customDataCalcGridOnShopData 
-                                                    [gridContainer]="customDataCalcGridContainer + element.id" 
+                                                <tip-grid #customDataCalcGridOnShopData
+                                                    [gridContainer]="customDataCalcGridContainer + element.id"
                                                     [gridConfig]="customDataCalcGridConfig"
-                                                    [results]="customDataCalcGridData.get(element.id)" 
-                                                    [stateGenericName]="customDataCalcGridGenericName + element.id" 
+                                                    [results]="customDataCalcGridData.get(element.id)"
+                                                    [stateGenericName]="customDataCalcGridGenericName + element.id"
                                                     [gridHelper]="customDataCalcGridHelper.get(element.id)"
                                                     [lang]="vari[0]">
                                                 </tip-grid>
@@ -796,11 +796,11 @@
                                                     [disabled]="element.ovenAutoclaveNeeded != 'T'"  name="none" autocomplete="off" (click)="element.ngClickEvent()"/>
                                             </div>
                                             <div class="col-sm-6">
-                                                <label >{{vari[0].OVEN_AUTOCLAVE}}</label>	
+                                                <label >{{vari[0].OVEN_AUTOCLAVE}}</label>
                                             </div>
                                         </div>
                                         <div class="row margin-btn-rows" *ngIf="element.elementType === 'timeControlled'">
-                                            <label style="padding-left: 15px;">{{vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
+                                            <label style="padding-left: 15px;">{{vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label>
                                             <div class='col-xs-12 text-right'>
                                                 <div class="col-md-5 text-left" style="padding-left: 0px">
                                                     <input type="text" id="invItemNumberMaterialAllocation" name="none" [(ngModel)]="domain.submitData.invItemNumber"
@@ -808,7 +808,7 @@
                                                         class="form-control"
                                                         (keydown)="keypressOnInvItemNumber($event, element)" name="invItemNumberMaterialAllocation" autocomplete="off" (click)="element.ngClickEvent()">
                                                     <span
-                                                        (click)="openInvFindFormShopDataCustomElement('mtffresult')" 
+                                                        (click)="openInvFindFormShopDataCustomElement('mtffresult')"
                                                         style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
                                                         class="form-control-feedback">
                                                         <i class="fa fa-ellipsis-v">
@@ -842,10 +842,10 @@
                                             </div>
                                             <div class='col-xs-12 margin-btn-rows'>
                                                 <tip-grid #invItemNumberGridOnShopData
-                                                    [gridContainer]="invItemNumberGridContainer + element.id" 
+                                                    [gridContainer]="invItemNumberGridContainer + element.id"
                                                     [gridConfig]="invItemNumberGridConfig"
-                                                    [results]="customElementMaterialAllocation.get(element.id)" 
-                                                    [stateGenericName]="invItemNumberGridGenericName" 
+                                                    [results]="customElementMaterialAllocation.get(element.id)"
+                                                    [stateGenericName]="invItemNumberGridGenericName"
                                                     [gridHelper]="invItemNumberGridHelper.get(element.id)"
                                                     [lang]="vari[0]">
                                                 </tip-grid>
@@ -901,12 +901,12 @@
                                                     <input class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.segmentName" />
                                                 </div>
                                                 <div class="col-sm-3">
-                                                    <tip-date-field 
+                                                    <tip-date-field
                                                         type="datetime"
                                                         max="2999-12-31 11:59 PM"
                                                         min="1753-01-01 12:00 AM"
                                                         [(value)]="element.dateTimeRow.completionDate"
-                                                        className="col-sm-12" 
+                                                        className="col-sm-12"
                                                         [readOnly]="true">
                                                     </tip-date-field>
                                                 </div>
@@ -921,12 +921,12 @@
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-sm-6">
-                                                            <tip-date-field 
+                                                            <tip-date-field
                                                                 type="datetime"
                                                                 max="2999-12-31 11:59 PM"
                                                                 min="1753-01-01 12:00 AM"
                                                                 [(value)]="customElementData[element.id]"
-                                                                className="col-sm-12" 
+                                                                className="col-sm-12"
                                                                 [readOnly]="!element.dateTimeRow.completionDate || element.isReadOnly"
                                                                 (onFocusIn)="helpModalListener(vari[0].END_TIME, 'End_Time', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:16')">
                                                             </tip-date-field>
@@ -946,10 +946,10 @@
                                                 <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                                                     <!--+ element.id-->
                                                     <tip-grid #sfeTimeLapseInfoGridOnShopData
-                                                        [gridContainer]="sfeTimeLapseInfoGridContainer + element.id" 
+                                                        [gridContainer]="sfeTimeLapseInfoGridContainer + element.id"
                                                         [gridConfig]="timeLapseInfoGridConfig"
-                                                        [results]="timeLapseInfoGridDataCollection.get(element.id)" 
-                                                        [stateGenericName]="sfeTimeLapseInfoGridGenericName" 
+                                                        [results]="timeLapseInfoGridDataCollection.get(element.id)"
+                                                        [stateGenericName]="sfeTimeLapseInfoGridGenericName"
                                                         [gridHelper]="sfeTimeLapseInfoGridHelper.get(element.id)"
                                                         [lang]="vari[0]">
                                                     </tip-grid>
@@ -960,7 +960,7 @@
                                 </div>
                             </div>
                         </div>
-    
+
                         <div *ngIf="enableCustomDataCapture && pieceLevelElementsGridData  && pieceLevelDataCaptureView && pieceLevelDataCaptureView.length > 0">
                             <label class="wrap-lablel" style="font-size: large;" attr.title="{{vari[0].PIECE_LEVEL_DATA}}">{{vari[0].PIECE_LEVEL_DATA}}</label>
                             <hr style="margin-top: 0px;"/>
@@ -976,10 +976,10 @@
                             </div>
                             <div class="col-xs-12 col-sm-12 col-md-12">
                                 <tip-grid #pieceLevelDataCaptureGrid
-                                    [gridContainer]="pieceLevelDataCaptureGridContainer" 
+                                    [gridContainer]="pieceLevelDataCaptureGridContainer"
                                     [gridConfig]="pieceLevelElementsGridConfig"
-                                    [results]="pieceLevelElementsGridData" 
-                                    [stateGenericName]="pieceLevelElementsConfigGenericName" 
+                                    [results]="pieceLevelElementsGridData"
+                                    [stateGenericName]="pieceLevelElementsConfigGenericName"
                                     [gridHelper]="pieceLevelDataCaptureGridHelper"
                                     [lang]="vari[0]">
                                 </tip-grid>
@@ -990,7 +990,7 @@
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="pull-right" style='display:inline-block; margin-left:10px'>
                                 <button class="btn btn-md btn-sm btn-default" title="save" (click)="saveOperationData()" [disabled]="domain.sfeViewOnly || !isOperationNotesEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                <button class="btn btn-md btn-sm btn-default" title="cancel" (click)="cancelOperationData()" [disabled]="domain.sfeViewOnly || !isOperationNotesEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                                <button class="btn btn-md btn-sm btn-default" title="cancel" (click)="cancelOperationData()" [disabled]="domain.sfeViewOnly || !isOperationNotesEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                             </div>
                         </div>
                         <br/>
@@ -1079,10 +1079,10 @@
                                 <br>
                                 <div class="col-sm-12">
                                     <tip-grid #actionItemGrid
-                                        [gridContainer]="actionItemsGridContainer" 
+                                        [gridContainer]="actionItemsGridContainer"
                                         [gridConfig]="actionItemsGridConfig"
-                                        [results]="actionItemRecordsList" 
-                                        [stateGenericName]="actionItemsListGridGenericName" 
+                                        [results]="actionItemRecordsList"
+                                        [stateGenericName]="actionItemsListGridGenericName"
                                         [gridHelper]="actionItemGridHelper"
                                         [lang]="vari[0]">
                                     </tip-grid>
@@ -1107,7 +1107,7 @@
                                                         <option *ngFor="let temp of categoryCodeList" [value]="temp.id">
                                                             {{temp.name}}
                                                         </option>
-                                                    </select> 
+                                                    </select>
                                             </div>
                                         </div>
                                     </div>
@@ -1185,7 +1185,7 @@
                                         <div class="col-sm-12">
                                             <label>{{vari[0].ACTION_ITEM}}</label>
                                             <dx-html-editor #actionItemHtmlEditor
-                                                class="form-control"    
+                                                class="form-control"
                                                 [(value)]="actionItemText"
                                                 [readOnly]="false"
                                                 [disabled]="!canEditActionItem()"
@@ -1207,7 +1207,7 @@
                                         <div class="col-sm-12">
                                             <label>{{vari[0].RESOLUTION}}</label>
                                             <dx-html-editor #resolutionTextHtmlEditor
-                                                class="form-control"   
+                                                class="form-control"
                                                 [(value)]="resolutionText"
                                                 [readOnly]="false"
                                                 [disabled]="!canEditActionItem()"
@@ -1261,8 +1261,8 @@
             </div>
         </div>
     </div>
-    
-    
+
+
     <!-- Action Item Audit Trail Modal -->
     <div class="modal" id="actionItemAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
@@ -1271,13 +1271,13 @@
                     <h5 class="modal-title text-center">{{vari[0].ACTION_ITEM_HISTORY}}</h5>
                 </div>
                 <div class="modal-body">
-                    <div class="row">   
+                    <div class="row">
                         <div class="col-md-12 col-sm-12 col-xs-12">
                             <tip-grid #actionItemHistoryGrid
-                                [gridContainer]="actionItemHistoryListGridContainer" 
+                                [gridContainer]="actionItemHistoryListGridContainer"
                                 [gridConfig]="actionItemHistoryListGridConfig"
-                                [results]="actionItemHistoryList" 
-                                [stateGenericName]="actionItemHistoryListGridGenericName" 
+                                [results]="actionItemHistoryList"
+                                [stateGenericName]="actionItemHistoryListGridGenericName"
                                 [gridHelper]="actionItemHistoryListGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -1287,7 +1287,7 @@
                         <div class="col-sm-12">
                             <label>{{vari[0].ACTION_ITEM}}</label>
                             <dx-html-editor #actionItemHistTextHtmlEditor
-                                class="form-control"   
+                                class="form-control"
                                 [(value)]="actionItemHistText"
                                 [readOnly]="true"
                                 [disabled]="true"
@@ -1307,7 +1307,7 @@
                         <div class="col-sm-12">
                             <label>{{vari[0].RESOLUTION}}</label>
                             <dx-html-editor #resolutionHistTextHtmlEditor
-                                class="form-control"   
+                                class="form-control"
                                 [(value)]="resolutionHistText"
                                 [readOnly]="true"
                                 [disabled]="true"
@@ -1330,7 +1330,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Serial Number Completion Modal -->
     <div class="modal" id="inventoryItemAllocationModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -1342,10 +1342,10 @@
                     <div class="row">
                         <div class='col-xs-12 margin-btn-rows'>
                             <tip-grid #promptInvItemNumberGrid
-                                [gridContainer]="promptInvItemNumberGridContainer" 
+                                [gridContainer]="promptInvItemNumberGridContainer"
                                 [gridConfig]="invItemNumberMultipleSelectGridConfig"
-                                [results]="promptInvItemNumberGridData" 
-                                [stateGenericName]="promptInvItemNumberGridGenericName" 
+                                [results]="promptInvItemNumberGridData"
+                                [stateGenericName]="promptInvItemNumberGridGenericName"
                                 [gridHelper]="promptInvItemNumberGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -1359,7 +1359,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Serial Number Completion Modal -->
     <div class="modal" id="serialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 2000;">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -1383,7 +1383,7 @@
                             <label>{{vari[0].UNASSIGNED}}</label>
                             <select style="width:100%" id="unassignedSerial" size="15" multiple >
                                 <option *ngFor="let options of domain.serialNumbers" [value]="options" [ngClass]="{ 'red-bg' : domain.scrapStatusBySerial[options] || domain.failedPreReleaseMaterialSerialNumbers[options] || domain.failedOpSerialNumbers[options] || domain.openNcSerialNumbers[options] }" [disabled]="domain.scrapStatusBySerial[options]">
-                                    {{options}}   
+                                    {{options}}
                                 </option>
                             </select>
                         </div>
@@ -1408,7 +1408,7 @@
                                     {{options}}
                                 </option>
                             </select>
-    
+
                         </div>
                     </div>
                     <div class="row">
@@ -1440,7 +1440,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="modal3" id="sfeWarningMsgWithDomainMessage" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -1453,7 +1453,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="modal3" id="sfeWarningMessWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -1463,7 +1463,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <!--This grid previously did not have any othe configuration, for consistency we kept it as it is while migrating-->
-                            <tip-sfe-incomplete-operation [lang]="vari[0]" gridId="incompOpGridContainer" 
+                            <tip-sfe-incomplete-operation [lang]="vari[0]" gridId="incompOpGridContainer"
                                 [gridData]="domain.sfeIncompleteOpGridData">
                             </tip-sfe-incomplete-operation>
                         </div>
@@ -1489,7 +1489,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Custome data Warning Model -->
     <div class="modal3" id="customeDataWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" style="width:50%;" role="document">
@@ -1504,7 +1504,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Custome data Warning Model -->
     <div class="modal3" id="viewSpcPastResultsWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
@@ -1519,9 +1519,9 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Non Serialized WO Completions -->
-    
+
     <div class="modal" id="nonSerializedCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
@@ -1534,7 +1534,7 @@
                             <label >{{vari[0].QUANTITY}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validateNumber class="form-control" name="none" [(ngModel)]="completionQty" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:19')">
+                            <input type="text" validate-number class="form-control" name="none" [(ngModel)]="completionQty" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:19')">
                         </div>
                     </div>
                 </div>
@@ -1545,7 +1545,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="modal" id="partialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="width: 80em">
             <div class="modal-content" *ngIf="domain.currentOperationInfo && domain.currentOperationInfo.woOperationStepRecord">
@@ -1575,7 +1575,7 @@
                         <div class="col-md-3 col-sm-6">
                             <div *ngIf="!domain.workOrderSerializable">
                                 <label >{{vari[0].ENTER_QUANTITY_TO_COMPLETE}}</label>
-                                <input type="text" validateNumber class="form-control" name="none" [(ngModel)]="completionQty">
+                                <input type="text" validate-number class="form-control" name="none" [(ngModel)]="completionQty">
                             </div>
                             <div *ngIf="domain.workOrderSerializable">
                                 <label >{{vari[0].SELECT_SERIAL_NUMBERS_TO_COMPLETE}}</label>
@@ -1589,20 +1589,20 @@
                         <div class="col-md-3 col-sm-6">
                             <div>
                                 <label >{{vari[0].CURRENT_PERCENT_COMPLETE}}</label>
-                                <input type="text" readonly class="form-control" 
+                                <input type="text" readonly class="form-control"
                                 [value]="domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
                             <div>
                                 <label >{{vari[0].UPDATE_PERCENT_COMPLETE}}</label>
-                                <input type="text" validateNumber min="0" max="100"  
-                                (keypress)="limitKeyPress($event)" class="form-control" 
+                                <input type="text" validate-number min="0" max="100"
+                                (keypress)="limitKeyPress($event)" class="form-control"
                                 (blur)="checkUpdatePctCompleteChng()" name="none" [(ngModel)]="updatePctCmplt">
                             </div>
                         </div>
                     </div>
-                    
+
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="clearPartialCompleteModalFlags()">{{vari[0].CANCEL}}</button>
@@ -1614,7 +1614,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Legend Modal -->
     <div class="modal" id="legendModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -1630,7 +1630,7 @@
                                     <span style="display: block;text-align: center">C = {{ vari[0].COMPLETED}}</span>
                                     <span style="display: block;text-align: center">S = {{ vari[0].STARTED}}</span>
                                     <span style="display: block;text-align: center">W = {{ vari[0].WAITING}}</span>
-                                    <span style="display: block;text-align: center">A = {{ vari[0].ALTERNATE}}</span> 
+                                    <span style="display: block;text-align: center">A = {{ vari[0].ALTERNATE}}</span>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -1678,7 +1678,7 @@
                     <h5 class="modal-title">{{vari[0].OPERATION_WITNESS}}</h5>
                     <div class="pull-right">
                         <input id="barCodeInputWitnessModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'witnessModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
-                    </div> 
+                    </div>
                 </div>
                 <div class="modal-body">
                     <ul class="nav nav-tabs" role="tablist">
@@ -1745,7 +1745,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label class="ng-binding">{{vari[0].WITNESS_QUANTITY}}</label>
-                                <input type="text" validateNumber id="witnessQuantity" [readOnly]="domain.selectedWorkOrderData.woSerialCount != 0 || !witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" name="none" [(ngModel)]="witnessQuantity" (ngModelChange)="checkWitnessQuantity()">
+                                <input type="text" validate-number id="witnessQuantity" [readOnly]="domain.selectedWorkOrderData.woSerialCount != 0 || !witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" name="none" [(ngModel)]="witnessQuantity" (ngModelChange)="checkWitnessQuantity()">
                             </div>
                             <div class="col-sm-4" style="padding-top:25px">
                                 <button type="button" class="btn btn-sm btn-primary" [disabled]="domain.selectedWorkOrderData.woSerialCount == 0 || !witnessAuthenticated" (click)="loadWitnessSNForm()">{{vari[0].SERIAL_NUMBERS}}</button>
@@ -1758,17 +1758,17 @@
                     </div>
                     <div id="witnessHistory" class="tabcontent white-bk">
                         <div class="row margin-btn-rows">
-                            <div class="pull-right">             
-                                <button type="button" class="btn btn-primary"  (click)="witnessHistClickOk($event)" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>                            
+                            <div class="pull-right">
+                                <button type="button" class="btn btn-primary"  (click)="witnessHistClickOk($event)" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12">
                                 <tip-grid #witnessHistGrid
-                                    [gridContainer]="witnessHistContainer" 
+                                    [gridContainer]="witnessHistContainer"
                                     [gridConfig]="witnessHistConfig"
-                                    [results]="witnessHistGridData" 
-                                    [stateGenericName]="witnessHistGridGenericName" 
+                                    [results]="witnessHistGridData"
+                                    [stateGenericName]="witnessHistGridGenericName"
                                     [gridHelper]="witnessHistGridHelper"
                                     [lang]="vari[0]">
                                 </tip-grid>
@@ -1793,7 +1793,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- witness same as user error modal-->
     <div class="modal2" id="witnessSameUserPrevModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" data-keyboard="false">
         <div class="modal-dialog" role="document">
@@ -1807,7 +1807,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- witness previously clocked on error modal
     <div class="modal" id="witnessPreviousClockOnModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -1822,7 +1822,7 @@
             </div>
         </div>
     </div>-->
-    
+
     <!-- Serial Number Witness Modal -->
     <div class="modal2" id="witnessSerialModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -1867,7 +1867,7 @@
                             <select style="width:100%" id="witnessAssignedSerial" size="15" multiple>
                                 <option *ngFor="let options of witnessSerialNumbers" [value]="options">{{options}}</option>
                             </select>
-    
+
                         </div>
                     </div>
                     <div class="row">
@@ -1921,7 +1921,7 @@
                         {{warningMessage}}
                     </div>
                 </div>
-                <div class="modal-footer">                
+                <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
                 </div>
             </div>
@@ -1967,7 +1967,7 @@
                         {{warningMessage}}
                     </div>
                 </div>
-                <div class="modal-footer">                
+                <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ngclick="genericWarningModalClose()">{{vari[0].OK}}</button>
                 </div>
             </div>
@@ -1986,7 +1986,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Yes No warning model for serial validation -->
     <div class="modal3" id="serialValidationYesNoModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -2001,7 +2001,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Traveler Report model -->
     <div class="modal" id="travelerReportModal" tabindex="-1" role="dialog">
         <div class="modal-lg;tab-pane" role="document" style="margin-top: 31px;margin-left: 160px; margin-right: 160px; margin-bottom: 300px">
@@ -2100,21 +2100,21 @@
                             <label>{{vari[0].SELECT_STEPS_TO_INCLUDE_IN_TRAVELER_REPORT}}</label>
                             <div class="col-sm-12">
                                 <tip-grid #travelerReportGrid
-                                    [gridContainer]="domain.opGridContainer" 
+                                    [gridContainer]="domain.opGridContainer"
                                     [gridConfig]="domain.travelerReportGridConfig"
-                                    [results]="domain.originalOperationGridData" 
-                                    [stateGenericName]="domain.sfeOperationsGenericName" 
+                                    [results]="domain.originalOperationGridData"
+                                    [stateGenericName]="domain.sfeOperationsGenericName"
                                     [gridHelper]="domain.traverReportGridHelper"
                                     [lang]="vari[0]">
                                 </tip-grid>
                             </div>
-                        </div>  
+                        </div>
                     </div>
-                </div>    
+                </div>
             </div>
         </div>
     </div>
-    
+
     <!-- Yes No warning model for serial validation -->
     <div class="modal3" id="ovenAutoclaveModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
         <div class="modal-dialog modal-sm" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -2149,10 +2149,10 @@
                     <div class="row">
                         <div class='col-xs-12 margin-btn-rows'>
                             <tip-grid #materialExpirationViewOverrideGrid
-                                [gridContainer]="materialExpirViewOverrideGridContainer" 
+                                [gridContainer]="materialExpirViewOverrideGridContainer"
                                 [gridConfig]="materialExpirViewOverrideGridConfig"
-                                [results]="domain.materialExpirViewOverrideGridData" 
-                                [stateGenericName]="materialExpirViewOverrideGridGenericName" 
+                                [results]="domain.materialExpirViewOverrideGridData"
+                                [stateGenericName]="materialExpirViewOverrideGridGenericName"
                                 [gridHelper]="materialExpirationViewOverrideGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -2171,7 +2171,7 @@
         </div>
     </div>
     <!-- Added for Traceable Result generation -->
-    
+
     <div class="modal" id="sfeSnCreateConfigModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: -80px;">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -2214,7 +2214,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Yes/No Use default operation code -->
     <div class="modal" id="warningMessYesNoUseDefaultOperation" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
         <div class="modal-dialog" role="document">
@@ -2229,7 +2229,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Yes/No Use Traceable BOM -->
     <div class="modal" id="warningMessYesNoUseTraceableBom" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
         <div class="modal-dialog" role="document">
@@ -2244,7 +2244,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Validation warring message model -->
     <div class="modal3" id="validationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
@@ -2271,7 +2271,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Select BOM Part Revision Modal -->
     <div class="modal" id="bomPartRevisionModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
@@ -2281,27 +2281,27 @@
                 </div>
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-sm-4"> 
+                        <div class="col-sm-4">
                             <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                         </div>
-                        <div class="col-sm-3"> 
+                        <div class="col-sm-3">
                             <input type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
                         </div>
                     </div>
                     <br/>
                     <div class="row">
-                        <div class="col-sm-12"> 
+                        <div class="col-sm-12">
                             <label>{{vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
                         </div>
                     </div>
                     <br/>
                     <div class="row">
-                        <div class="col-sm-12"> 
+                        <div class="col-sm-12">
                             <tip-grid #bomPartRevGrid
-                                [gridContainer]="selectBOMPartRevContainer" 
+                                [gridContainer]="selectBOMPartRevContainer"
                                 [gridConfig]="bomPartRevGridConfig"
-                                [results]="snBOMUpperList" 
-                                [stateGenericName]="selectBOMPartRevGridGenericName" 
+                                [results]="snBOMUpperList"
+                                [stateGenericName]="selectBOMPartRevGridGenericName"
                                 [gridHelper]="selectBOMPartRevGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -2315,7 +2315,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- noTCBomWarningMessYesNo -->
     <div class="modal" id="noTcBomWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
@@ -2330,7 +2330,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- singleTCBomWarningMessYesNo -->
     <div class="modal" id="singleTcBomWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
@@ -2345,7 +2345,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Time Lapse Warning Prompt -->
     <div class="modal" id="timeLapseWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
@@ -2371,7 +2371,7 @@
                         </div>
                         <div class="col-sm-2 pull-right">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
-                            <input type="text" id="label" class="form-control" 
+                            <input type="text" id="label" class="form-control"
                                 [value]="(timeLapseCommencementGridData && timeLapseCommencementGridData.length > 0) ? timeLapseCommencementGridData[0].batchNumber : ''" readonly>
                         </div>
                     </div>
@@ -2381,10 +2381,10 @@
                     <div class="row">
                         <div class='col-xs-12 col-sm-9 margin-btn-rows'>
                             <tip-grid #sfeTimeLapseCommencementGrid
-                                [gridContainer]="sfeTimeLapseCommencementGridContainer" 
+                                [gridContainer]="sfeTimeLapseCommencementGridContainer"
                                 [gridConfig]="timeLapseCommencementGridConfig"
-                                [results]="timeLapseCommencementGridData" 
-                                [stateGenericName]="sfeTimeLapseCommencementGridGenericName" 
+                                [results]="timeLapseCommencementGridData"
+                                [stateGenericName]="sfeTimeLapseCommencementGridGenericName"
                                 [gridHelper]="sfeTimeLapseCommencementGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -2424,12 +2424,12 @@
                                     [value]="domain.currentOperationInfo.woOperationStepRecord.stepOrderSub" />
                             </div>
                             <div class="col-sm-5">
-                                <tip-date-field 
+                                <tip-date-field
                                     type="datetime"
                                     max="2999-12-31 11:59 PM"
                                     min="1753-01-01 12:00 AM"
                                     [(value)]="timeLapseWarningData.currentTime"
-                                    className="col-sm-12" 
+                                    className="col-sm-12"
                                     [readOnly]="true">
                                 </tip-date-field>
                             </div>
@@ -2448,22 +2448,22 @@
                     <div class="row">
                         <div class="col-sm-7 pull-right" style="padding:0px;">
                             <div class="col-sm-6">
-                                <tip-date-field 
+                                <tip-date-field
                                     type="datetime"
                                     max="2999-12-31 11:59 PM"
                                     min="1753-01-01 12:00 AM"
                                     [(value)]="timeLapseWarningData.warningDate"
-                                    className="col-sm-12" 
+                                    className="col-sm-12"
                                     [readOnly]="true">
                                 </tip-date-field>
                             </div>
                             <div class="col-sm-6">
-                                <tip-date-field 
+                                <tip-date-field
                                     type="datetime"
                                     max="2999-12-31 11:59 PM"
                                     min="1753-01-01 12:00 AM"
                                     [(value)]="timeLapseWarningData.mustCompletionDate"
-                                    className="col-sm-12" 
+                                    className="col-sm-12"
                                     [readOnly]="true">
                                 </tip-date-field>
                             </div>
@@ -2475,10 +2475,10 @@
                     <div class="row">
                         <div class='col-xs-12 col-sm-12 margin-btn-rows'>
                             <tip-grid #timeLapseCompletionGrid
-                                [gridContainer]="sfeTimeLapseCompletionGridContainer" 
+                                [gridContainer]="sfeTimeLapseCompletionGridContainer"
                                 [gridConfig]="timeLapseCompletionGridConfig"
-                                [results]="timeLapseCompletionGridData" 
-                                [stateGenericName]="timeLpaseCompletionGridGenericName" 
+                                [results]="timeLapseCompletionGridData"
+                                [stateGenericName]="timeLpaseCompletionGridGenericName"
                                 [gridHelper]="timeLapseCompletionGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -2491,13 +2491,13 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Transact Material Modal -->
     <div class="modal" id="transactMaterialModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">{{vari[0].TRANSACT_MATERIAL}}</h5>    
+                    <h5 class="modal-title">{{vari[0].TRANSACT_MATERIAL}}</h5>
                     <button type="button" class="btn btn-sm btn-primary pull-right" (click)="transactMaterialModalClickCancel()">{{vari[0].CANCEL}}</button>
                     <button type="button" class="btn btn-sm btn-primary pull-right" [disabled]="!lowerLevelTransactMaterialRowsSelected && suppressingMatAllocForInventory != true" (click)="transactMaterialModalClickTransact()">{{vari[0].TRANSACT}}</button>
                 </div>
@@ -2563,7 +2563,7 @@
                                     <label>{{vari[0].TOTAL_WO_QTY_REQUIRED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" name="none" [(ngModel)]="totalQtyRequired" readonly/>
+                                    <input type="text" validate-number class="form-control no-spin" step="any" name="none" [(ngModel)]="totalQtyRequired" readonly/>
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2571,7 +2571,7 @@
                                     <label>{{vari[0].WORKING_QUANTITY}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id="workingQty" type="text" validateNumber min="0" step="any" class="form-control no-spin" [disabled]="isSerialized" (blur)="validateWorkingQty()" name="none" [(ngModel)]="workingQty" />
+                                    <input id="workingQty" type="text" validate-number min="0" step="any" class="form-control no-spin" [disabled]="isSerialized" (blur)="validateWorkingQty()" name="none" [(ngModel)]="workingQty" />
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2579,7 +2579,7 @@
                                     <label [hidden]="hideAvailableQuantity">{{vari[0].TOTAL_QTY_AVAILABLE}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" [hidden]="hideAvailableQuantity" [value]="currentLowerRecord?.availableQuantity" readonly/>
+                                    <input type="text" validate-number class="form-control no-spin" step="any" [hidden]="hideAvailableQuantity" [value]="currentLowerRecord?.availableQuantity" readonly/>
                                 </div>
                             </div>
                         </div>
@@ -2589,7 +2589,7 @@
                                     <label>{{vari[0].QTY_PER_ASSEMBLY}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" [value]="llQuantity" readonly/>
+                                    <input type="text" validate-number class="form-control no-spin" step="any" [value]="llQuantity" readonly/>
                                 </div>
                             </div>
                             <div class="row">
@@ -2597,7 +2597,7 @@
                                     <label>{{vari[0].TOTAL_QUANTITY_ISSUED}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" validateNumber class="form-control no-spin" step="any" [value]="totalQuantityIssued" readonly/>
+                                    <input type="text" validate-number class="form-control no-spin" step="any" [value]="totalQuantityIssued" readonly/>
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2605,22 +2605,22 @@
                                     <label>{{vari[0].TOTAL_QTY_TO_ALLOCATE}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input id="transactMaterialModalTransactionQuantity" type="text" [disabled]="disableToalQtyToAllocate" validateNumber class="form-control no-spin" step="any" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
+                                    <input id="transactMaterialModalTransactionQuantity" type="text" [disabled]="disableToalQtyToAllocate" validate-number class="form-control no-spin" step="any" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off" oninput="makeValidFloatingPointData(this, 10, 4)"/>
                                 </div>
                             </div>
                         </div>
                     </div>
-    
+
                     <div class="row">
                         <div *ngIf = "suppressingMatAllocForInventory == true" class='col-xs-12 margin-btn-rows'>
                             <h4 style="text-align:right;">{{vari[0].PLEASE_ENTER_TOTAL_QTY_TO_ALLOC}}</h4>
                         </div>
                         <div *ngIf = "suppressingMatAllocForInventory == false" class='col-xs-12 margin-btn-rows'>
                             <tip-grid #sfeTransactMaterialGrid
-                                [gridContainer]="sfeTransactMaterialGridContainer" 
+                                [gridContainer]="sfeTransactMaterialGridContainer"
                                 [gridConfig]="lowerLevelTransactMaterialGridConfig"
-                                [results]="lowerLevelTransactMaterialGridData" 
-                                [stateGenericName]="sfeTransactMaterialGridGenericName" 
+                                [results]="lowerLevelTransactMaterialGridData"
+                                [stateGenericName]="sfeTransactMaterialGridGenericName"
                                 [gridHelper]="sfeTransactMaterialGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -2632,7 +2632,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Inventory ItemNumber Prompt -->
     <div class="modal" id="inventoryItemNumberPrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -2646,9 +2646,9 @@
                             <label>{{vari[0].INVENTORY_ITEM_NUMBER}}</label>
                         </div>
                         <div class="col-md-8">
-                            <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60" 
-                            name="none" [(ngModel)]="selectedInventoryItemNumber" (blur)="checkAndPrepInventoryItemDataOnBlur()" 
-                            (keydown)="inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off" 
+                            <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60"
+                            name="none" [(ngModel)]="selectedInventoryItemNumber" (blur)="checkAndPrepInventoryItemDataOnBlur()"
+                            (keydown)="inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off"
                             [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                         </div>
                     </div>
@@ -2674,13 +2674,13 @@
                         </div>
                         <div class="col-md-8">
                             <!--TODO: Migration: step property in tipDateField-->
-                            <tip-date-field 
+                            <tip-date-field
                                 type="datetime"
                                 [attr.title]="vari[0].DATE_CONTAINER_OPENED"
                                 max="2999-12-31 11:59 PM"
                                 min="1753-01-01 12:00 AM"
                                 [(value)]="tempInventoryItemData.dateContainerOpened"
-                                className="form-control" 
+                                className="form-control"
                                 (onValueChanged)="dateContainerOpenedChanged()"
                                 [readOnly]="!isDateContainerOpenedEdit">
                             </tip-date-field>
@@ -2707,7 +2707,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Transact Material Lot Code Prompt -->
     <div class="modal" id="transactMaterialLotCodePrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px; max-width: 450px;">
@@ -2721,7 +2721,7 @@
                             <label>{{vari[0].LOT_CODE}}</label>
                         </div>
                     </div>
-    
+
                     <div class="row">
                         <div class="col-md-12">
                             <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
@@ -2739,7 +2739,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Transact Material Serial Number / Lot Code Prompt -->
     <div class="modal" id="transactMaterialSerialLotCodePrompt" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px; max-width: 450px;">
@@ -2753,7 +2753,7 @@
                             <label>{{vari[0].SERIAL_NUMBER}}</label>
                         </div>
                     </div>
-    
+
                     <div class="row">
                         <div class="col-md-12">
                             <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" (ngModelChange)="selectedSerialNumberChanged()" name="none" [(ngModel)]="selectedSerialNumber" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
@@ -2766,7 +2766,7 @@
                             <label>{{vari[0].LOT_CODE}}</label>
                         </div>
                     </div>
-    
+
                     <div class="row">
                         <div class="col-md-12">
                             <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" [disabled]="selectedLotCodeDisabled" capitalize="true" readonly autocomplete="off">
@@ -2784,7 +2784,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="modal" id="inventoryItemNumberPrompt" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:40%;">
             <div class="modal-content">
@@ -2800,31 +2800,31 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" name="none" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:37')">
+                                        <input type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" name="none" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:37')">
                                     </div>
                                 </div>
                             </form>
                         </div>
                     </div>
-                    
+
                     <div class="row">
                         <div class='col-xs-12 margin-btn-rows'>
                             <tip-grid #timeLapseNonSerializedBatchSelectGrid
-                                [gridContainer]="domain.timeLapseNonSerializedBatchSelectGridContainer" 
+                                [gridContainer]="domain.timeLapseNonSerializedBatchSelectGridContainer"
                                 [gridConfig]="domain.timeLapseNonSerializedBatchSelectGridConfig"
-                                [results]="domain.timeLapseBatchSelectGridData" 
-                                [stateGenericName]="domain.timeLapseNonSerializedBatchSelectGenericName" 
+                                [results]="domain.timeLapseBatchSelectGridData"
+                                [stateGenericName]="domain.timeLapseNonSerializedBatchSelectGenericName"
                                 [gridHelper]="domain.timeLapseNonSerializedSelectGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
                         </div>
                     </div>
-                    <div class="row">  
-                        <div class="col-md-12">   
+                    <div class="row">
+                        <div class="col-md-12">
                             <span style="color: red">{{ vari[0].NOTE_PLEASE_SELECT_ONE_BATCH_ROW_TO_COMPLETE }}</span>
                         </div>
-                    </div> 
-                </div> 
+                    </div>
+                </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseNonSerializedBatchSelectPromptClickOk()" [disabled]="!domain.currentSelectedTimeLapseBatchRecord">{{vari[0].OK}}</button>
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
@@ -2832,7 +2832,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Complete Partial Batch Selection Prompt -->
     <div class="modal3" id="sfeCompletePartialBatchSelctionPrompt" tabindex="-1" role="dialog" data-backdrop="static">
             <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
@@ -2847,12 +2847,12 @@
                             <div class="col-md-6 pull-right">
                                 <div class="col-md-6">
                                     <label >{{vari[0].CURRENT_PERCENT_COMPLETE}}</label>
-                                    <input type="text" readonly class="form-control" 
+                                    <input type="text" readonly class="form-control"
                                     [value]="domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt">
                                 </div>
                                 <div class="col-md-6">
                                     <label >{{vari[0].UPDATE_PERCENT_COMPLETE}}</label>
-                                    <input type="text" validateNumber min="0" max="100" class="form-control" name="none" [(ngModel)]="updatePctCmplt"
+                                    <input type="text" validate-number min="0" max="100" class="form-control" name="none" [(ngModel)]="updatePctCmplt"
                                     (keypress)="limitKeyPress($event)">
                                 </div>
                             </div>
@@ -2862,20 +2862,20 @@
                         <div class = "row">
                             <div class='col-xs-12 margin-btn-rows'>
                                 <tip-grid #sfeBatchPartialCompletionGrid
-                                    [gridContainer]="sfeBatchPartialCompletionGridContainer" 
+                                    [gridContainer]="sfeBatchPartialCompletionGridContainer"
                                     [gridConfig]="sfeBatchPartialCompletionGridConfig"
-                                    [results]="domain.batchList" 
-                                    [stateGenericName]="sfeBatchPartialCompletionGridGenericName" 
+                                    [results]="domain.batchList"
+                                    [stateGenericName]="sfeBatchPartialCompletionGridGenericName"
                                     [gridHelper]="sfeBatchPartialCompletionGridHelper"
                                     [lang]="vari[0]">
                                 </tip-grid>
                             </div>
                         </div>
-                        <div class="row">  
-                            <div class="col-md-12">   
+                        <div class="row">
+                            <div class="col-md-12">
                                 <span style="color: red">{{ vari[0].NOTE_PLEASE_SELECT_ONE_OPEN_BATCH_ROW_TO_COMPLETE }}</span>
                             </div>
-                        </div> 
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="completePartialModalClickCancel()" >{{vari[0].CANCEL}}</button>
@@ -2884,14 +2884,14 @@
                 </div>
             </div>
         </div>
-    
-    
+
+
     <!-- Time Lapse Non Serialized Batch Select Prompt -->
     <div class="modal" id="timeLapseNonSerializedBatchSelectPrompt" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:40%;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">{{vari[0].TIME_LAPSE_BATCHS}}</h5>    
+                    <h5 class="modal-title">{{vari[0].TIME_LAPSE_BATCHS}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="margin-btn-rows">
@@ -2900,31 +2900,31 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:39')">
+                                        <input type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:39')">
                                     </div>
                                 </div>
                             </form>
                         </div>
                     </div>
-                    
+
                     <div class="row">
                         <div class='col-xs-12 margin-btn-rows'>
                             <tip-grid #sfeTimeLapseNonSerializedBatchSelectGrid
-                                [gridContainer]="domain.timeLapseNonSerializedBatchSelectGridContainer" 
+                                [gridContainer]="domain.timeLapseNonSerializedBatchSelectGridContainer"
                                 [gridConfig]="domain.timeLapseNonSerializedBatchSelectGridConfig"
-                                [results]="domain.timeLapseBatchSelectGridData" 
-                                [stateGenericName]="domain.timeLapseNonSerializedBatchSelectGenericName" 
+                                [results]="domain.timeLapseBatchSelectGridData"
+                                [stateGenericName]="domain.timeLapseNonSerializedBatchSelectGenericName"
                                 [gridHelper]="domain.timeLapseNonSerializedBatchSelectGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
                         </div>
                     </div>
-                    <div class="row">  
-                        <div class="col-md-12">   
+                    <div class="row">
+                        <div class="col-md-12">
                             <span style="color: red">{{ vari[0].NOTE_PLEASE_SELECT_ONE_BATCH_ROW_TO_COMPLETE }}</span>
                         </div>
-                    </div> 
-                </div> 
+                    </div>
+                </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseNonSerializedBatchSelectPromptClickOk()" [disabled]="!domain.currentSelectedTimeLapseBatchRecord">{{vari[0].OK}}</button>
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
@@ -2932,13 +2932,13 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Time Lapse Serialized Batch Select Prompt -->
     <div class="modal" id="timeLapseSerializedBatchSelectPrompt" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:40%;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">{{vari[0].SELECT_TIME_LAPSE_MANAGED_SERIAL_NUMBERS}}</h5>    
+                    <h5 class="modal-title">{{vari[0].SELECT_TIME_LAPSE_MANAGED_SERIAL_NUMBERS}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="margin-btn-rows">
@@ -2947,30 +2947,30 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{vari[0].WO_QUANTITY}} </label>
-                                        <input type="text" validateNumber class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:40')">
+                                        <input type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" [value]="orderQty" readonly (focus)="helpModalListener(vari[0].WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:40')">
                                     </div>
                                 </div>
                             </form>
                         </div>
                     </div>
-                    
+
                     <div class="row">
                         <div class='col-xs-12 margin-btn-rows'>
                             <tip-grid #timeLapseSerializedBatchSelectGrid
-                                [gridContainer]="domain.timeLapseSerializedBatchSelectGridContainer" 
+                                [gridContainer]="domain.timeLapseSerializedBatchSelectGridContainer"
                                 [gridConfig]="domain.timeLapseSerializedBatchSelectGridConfig"
-                                [results]="domain.timeLapseBatchSelectGridData" 
-                                [stateGenericName]="domain.timeLapseSerializedBatchSelectGenericName" 
+                                [results]="domain.timeLapseBatchSelectGridData"
+                                [stateGenericName]="domain.timeLapseSerializedBatchSelectGenericName"
                                 [gridHelper]="domain.timeLapseSerializedBatchSelectGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
                         </div>
                     </div>
-                    <div class="row">  
-                        <div class="col-md-12">   
+                    <div class="row">
+                        <div class="col-md-12">
                             <span style="color: red">{{ vari[0].NOTE_PLEASE_SELECT_ONE_OR_MORE_SERIAL_NUMBER_TO_COMPLETE }}</span>
                         </div>
-                    </div> 
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="timeLapseSerializedBatchSelectPromptClickOk()" [disabled]="!domain.currentSelectedTimeLapseBatchRecords || domain.currentSelectedTimeLapseBatchRecords.length == 0">{{vari[0].OK}}</button>
@@ -2979,7 +2979,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="modal" style="z-index: 1200 !important;"  id="sfeMachineModal" tabindex="-2" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
         <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
             <div class="modal-content" >
@@ -3000,12 +3000,12 @@
                         <div class="col-sm-4" >
                             <label class="fixed-length">
                                 <input type="radio" [disabled]="true" [value]="machineDataRetrievalMethod" value="S" > {{ vari[0].STATIC }}
-                            </label>                
+                            </label>
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
                                 <input type="radio" [disabled]="true" [value]="machineDataRetrievalMethod" value="P"> {{ vari[0].POLLING }}
-                            </label>                
+                            </label>
                         </div>
                     </div>
                     <div>
@@ -3032,7 +3032,7 @@
                         <div class="col-md-3">
                         </div>
                         <div class="col-md-2">
-                            <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "machineDataPromptClickOk(currentMachineElement)" 
+                            <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "machineDataPromptClickOk(currentMachineElement)"
                             [disabled]="disableMachineDataPromptOk(deviceId)"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
                         </div>
                         <div class="col-md-2"></div>
@@ -3046,7 +3046,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Asset Usage Modal -->
     <div class="modal" id="assetUsageModal" style="z-index: 1049;" styletabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
@@ -3055,7 +3055,7 @@
                     <h5 class="modal-title">{{vari[0].TOOL_USAGE_ENTRY}}</h5>
                     <div class="pull-right">
                         <input id="barCodeInputAssetUsageModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'assetUsageModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
-                    </div> 
+                    </div>
                 </div>
                 <div class="modal-body">
                     <div class="row">
@@ -3064,7 +3064,7 @@
                             <input type="text" id="txtToolNumber" name="none" [(ngModel)]="toolNumEntry.toolNum" class="form-control" [readOnly]="toolNumEntry.toolBeingValidated || recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off" (focus)="helpModalListener(vari[0].TOOL_NUMBER, 'Tool_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:41')"/>
                             <span (click)="!recordIsViewOnly && openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
-                        <div class="col-sm-2" style="margin-top:24px;"> 
+                        <div class="col-sm-2" style="margin-top:24px;">
                             <button type="button" class="btn btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly || domain.sfeViewOnly">Add</button>
                         </div>
                         <div class="col-sm-5" style="margin-top: 30px;">
@@ -3074,10 +3074,10 @@
                     <div class="row">
                         <div class="col-sm-6" style="height: 300px">
                             <tip-grid #shopToolGrid
-                                [gridContainer]="shopToolsGridContainer" 
+                                [gridContainer]="shopToolsGridContainer"
                                 [gridConfig]="shopToolsGridConfig"
-                                [results]="shopToolsGridData" 
-                                [stateGenericName]="shopToolGridGenericName" 
+                                [results]="shopToolsGridData"
+                                [stateGenericName]="shopToolGridGenericName"
                                 [gridHelper]="shopToolGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -3085,10 +3085,10 @@
                         <div class="col-sm-6" style="height: 300px">
                             <label>{{vari[0].REQUIRED_TOOLS_LISTING}}</label>
                             <tip-grid #sfeRequiredToolListingGrid
-                                [gridContainer]="sfeRequiredToolListingGridContainer" 
+                                [gridContainer]="sfeRequiredToolListingGridContainer"
                                 [gridConfig]="sfeRequiredToolListingGridConfiguration"
-                                [results]="reqToolListingData" 
-                                [stateGenericName]="sfeRequiredToolListingGridGenericName" 
+                                [results]="reqToolListingData"
+                                [stateGenericName]="sfeRequiredToolListingGridGenericName"
                                 [gridHelper]="sfeRequiredToolListingGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -3102,7 +3102,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Record Traceability Modal -->
     <div class="modal modal-auto-scroll" id="recordTraceabilityModal" style="z-index: 1049;" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:100%;">
@@ -3111,13 +3111,13 @@
                     <h5 class="modal-title" style="display: inline-block;" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">{{vari[0].RECORD_TRACEABILITY}}</h5>
                     <div style="display: inline-block; padding-left: 10px;" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">
                         <input id="barCodeInputTraceabilityModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'recordTraceabilityModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
-                    </div> 
+                    </div>
                     <button type="button" class="btn btn-sm btn-primary pull-right ng-binding" (click)="okRecordTraceability()">Ok</button>
                 </div>
                 <div class="modal-body">
                     <div class="row margin-btn-rows">
                         <div class="col-md-1">
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" 
+                            <button class="btn btn-primary btn-sm btn-inline" type="button"
                                 (click)="openWoBomModal()"> {{vari[0].BOM}}
                             </button>
                         </div>
@@ -3125,7 +3125,7 @@
                             <div class="row">
                                 <div class="col-md-6" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">
                                     <label> {{vari[0].TRACEABLE_ITEM}}
-                                        <select name="none" [(ngModel)]="traceableItemSelected" class="form-control"  [disabled]="domain.sfeViewOnly" [hidden]="hideTraceableItemAndValue()">
+                                        <select name="none" [(ngModel)]="traceableItemSelected" class="form-control"  [disabled]="domain.sfeViewOnly" [hidden]="!hideTraceableItemAndValue()">
                                                 <option *ngFor="let option of traceableItemOptions" [value]="option.value">
                                                     {{ option.label }}
                                                 </option>
@@ -3134,15 +3134,15 @@
                                 </div>
                                 <div class="col-md-6" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">
                                     <label> {{vari[0].VALUE}}
-                                        <input type="text" class="form-control" 
-                                            [hidden]="hideTraceableItemAndValue()"
-                                            [disabled]="domain.sfeViewOnly || !traceableItemSelected" 
+                                        <input type="text" class="form-control"
+                                            [hidden]="!hideTraceableItemAndValue()"
+                                            [disabled]="domain.sfeViewOnly || !traceableItemSelected"
                                             name="none" [(ngModel)]="valueSelected" capitalize="true"/>
                                     </label>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-5 text-center"> 
+                        <div class="col-md-5 text-center">
                             <label attr.title="{{vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}">{{vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}</label>
                             <label style="margin-right: 8px;" class="switch">
                                 <input id="showCurrentOp" id="tiOnly" type="checkbox" (ngModelChange)="filterChange()" name="none" [(ngModel)]="tiOnly" attr.title="{{vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY}}" (focus)="helpModalListener(vari[0].TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
@@ -3166,31 +3166,31 @@
                         </div>
                         <div [ngClass]="{'col-md-3': userData.businessUnitObj.materialTransaction != 'T', 'col-md-4': userData.businessUnitObj.materialTransaction == 'T'}" style="display: inline-block;">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-sm btn-primary btn-inline" 
-                                    [disabled]="domain.sfeViewOnly || !doesUserHaveSkill()" 
+                                <button type="button" class="btn btn-sm btn-primary btn-inline"
+                                    [disabled]="domain.sfeViewOnly || !doesUserHaveSkill()"
                                     (click)="traceabilityMultipleWorkOrderClicked()">{{vari[0].MULTIPLE_WORK_ORDER}}
                                 </button>
-                                <button type="button" class="btn btn-sm btn-primary btn-inline" 
-                                    [disabled]="domain.sfeViewOnly || !valueSelected || !traceableItemSelected || !doesUserHaveSkill()" 
+                                <button type="button" class="btn btn-sm btn-primary btn-inline"
+                                    [disabled]="domain.sfeViewOnly || !valueSelected || !traceableItemSelected || !doesUserHaveSkill()"
                                     (click)="applyValue()">{{vari[0].APPLY_VALUE}}
                                 </button>
                                 <button type="button" class="btn btn-sm btn-primary btn-inline"
                                     [disabled]="showTcmItemsOnly || !lowerLevelRowsSelected || !doesUserHaveSkill()" (click)="openTransactMaterialModal()" *ngIf="userData.businessUnitObj.materialTransaction == 'T'">{{vari[0].TRANSACT_MATERIAL}}
                                 </button>
-                                <button class="btn btn-primary btn-sm btn-inline" type="button" 
-                                    (mousedown)="cancelRecordTraceability()" 
+                                <button class="btn btn-primary btn-sm btn-inline" type="button"
+                                    (mousedown)="cancelRecordTraceability()"
                                     [disabled]="disableRecordTraceabilityApply()">{{vari[0].CANCEL}}
                                 </button>
-                                <button class="btn btn-primary btn-sm btn-inline" type="button" (click)="clickApplyChanges()" 
+                                <button class="btn btn-primary btn-sm btn-inline" type="button" (click)="clickApplyChanges()"
                                     [disabled]="disableRecordTraceabilityApply()">{{vari[0].APPLY}}
                                 </button>
-                                <button class="btn btn-md btn-sm btn-default btn-inline" title="save" 
-                                    (click)="saveRecordTraceabilityGridChanges()" 
+                                <button class="btn btn-md btn-sm btn-default btn-inline" title="save"
+                                    (click)="saveRecordTraceabilityGridChanges()"
                                     [disabled]="domain.sfeViewOnly || !traceabilityEdited || !doesUserHaveSkill()">
                                     <i class="glyphicon glyphicon-ok noMargin"></i>
                                 </button>
-                                <button class="btn btn-md btn-sm btn-default btn-inline" title="cancel" 
-                                    (mousedown)="cancelRecordTraceability()" 
+                                <button class="btn btn-md btn-sm btn-default btn-inline" title="cancel"
+                                    (mousedown)="cancelRecordTraceability()"
                                     [disabled]="domain.sfeViewOnly || !traceabilityEdited || !doesUserHaveSkill()">
                                     <i class="glyphicon glyphicon-remove noMargin"></i>
                                 </button>
@@ -3200,10 +3200,10 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <tip-grid #tcLowerLevelGrid
-                                [gridContainer]="tcLowerLevelGridContainer" 
+                                [gridContainer]="tcLowerLevelGridContainer"
                                 [gridConfig]="tcLowerLevelGridConfig"
-                                [results]="tcLowerLevelList" 
-                                [stateGenericName]="tcLowerLevelConfigGenericName" 
+                                [results]="domain.tcLowerLevelList"
+                                [stateGenericName]="tcLowerLevelConfigGenericName"
                                 [gridHelper]="tcLowerLevelGridHelper"
                                 [templates]="[
                                     {
@@ -3240,7 +3240,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Yes No warning model Tracibility -->
     <div class="modal2" id="warningMessageYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -3255,7 +3255,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="modal2" id="warningMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
@@ -3268,7 +3268,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="modal2" id="groupManagementModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
@@ -3286,14 +3286,14 @@
                         <div class="col-md-2">
                             <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                         </div>
-    
+
                     </div>
-                    
+
                 </div>
             </div>
         </div>
     </div>
-    
+
     <!--Group Creation Prompt-->
     <div class="modal2" id="createGroupModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -3316,13 +3316,13 @@
                         <div class="col-md-2 pull-right">
                             <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
                         </div>
-                    </div>               
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-    
-    
+
+
     <div class="modal" id="createGroupBySelectSerialModal" tabindex="-1" style="z-index: 1049;" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div id="createGroupBySelectSerialDocument" class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
             <div id="createGroupBySelectSerialContent" class="modal-content">
@@ -3357,10 +3357,10 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <tip-grid #sfeSerialListingForGroupCreationGrid
-                                [gridContainer]="domain.sfeSerialListingForGroupCreationGridContainer" 
+                                [gridContainer]="domain.sfeSerialListingForGroupCreationGridContainer"
                                 [gridConfig]="domain.sfeSerialListingForGroupCreationGridConfig"
-                                [results]="domain.sfeSerialListingForGroupCreationGridData" 
-                                [stateGenericName]="domain.sfeSerialListingForGroupCreationGenericName" 
+                                [results]="domain.sfeSerialListingForGroupCreationGridData"
+                                [stateGenericName]="domain.sfeSerialListingForGroupCreationGenericName"
                                 [gridHelper]="domain.sfeSerialListingForGroupCreationGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -3381,17 +3381,17 @@
             </div>
         </div>
     </div>
-    
+
     <!--SFE GROUP MANAGEMENT MODAL  START-->
-    
+
     <div class="modal" id="sfeGroupManagement" tabindex="-1"  style="z-index: 1045;" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div id="groupManagementModalDocument" class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
             <div id="groupManagementModalContent" class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title text-left pull-left">{{vari[0].WORK_ORDER_GROUP_MANAGEMENT}}</h5>
                     <div class="pull-right">
-                        <button id="multiTimeClockOnButton" class="btn btn-md btn-sm" 
-                        [disabled]="!domain.selectedGroupManagementWoTabListingRow?.startLoginId || !disableSetWorkingQuantity() || domain.serializedGroup" 
+                        <button id="multiTimeClockOnButton" class="btn btn-md btn-sm"
+                        [disabled]="!domain.selectedGroupManagementWoTabListingRow?.startLoginId || !disableSetWorkingQuantity() || domain.serializedGroup"
                         [hidden]="userData.businessUnitObj.allowClockMultipleOp != 'T' || !inGroupManagementWoTab"
                         attr.title="{{vari[0].CLOCK_ON}}"
                         (click)="initiateClockFromGroupManagement()"> <span class="glyphicon glyphicon-time"></span></button>
@@ -3422,16 +3422,16 @@
                                 <button class="btn btn-md btn-sm btn-default" title="Beginning" [disabled]="disableGroupNavFirst('groupListing')" (click)="navThroughGroupListFirst('groupListing')"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="Back" [disabled]="disableGroupNavFirst('groupListing')" (click)="navThroughGroupListPrev('groupListing')"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="Forward" [disabled]="disableGroupNavLast('groupListing')" (click)="navThroughGroupListNext('groupListing')"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                                <button class="btn btn-md btn-sm btn-default" title="End" [disabled]="disableGroupNavLast('groupListing')" (click)="navThroughGroupListLast('groupListing')"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>         
+                                <button class="btn btn-md btn-sm btn-default" title="End" [disabled]="disableGroupNavLast('groupListing')" (click)="navThroughGroupListLast('groupListing')"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12">
                                 <tip-grid #sfeGroupListingGrid
-                                    [gridContainer]="domain.sfeGroupListingGridContainer" 
+                                    [gridContainer]="domain.sfeGroupListingGridContainer"
                                     [gridConfig]="domain.sfeGroupListingGridConfig"
-                                    [results]="domain.groupListingGridData" 
-                                    [stateGenericName]="domain.sfeGroupListingGenericName" 
+                                    [results]="domain.groupListingGridData"
+                                    [stateGenericName]="domain.sfeGroupListingGenericName"
                                     [gridHelper]="domain.sfeGroupListingGridHelper"
                                     [lang]="vari[0]">
                                 </tip-grid>
@@ -3449,18 +3449,18 @@
                                 <button class="btn btn-md btn-sm btn-default" title="Forward" [disabled]="disableGroupNavLast('groupManagementWo')" (click)="navThroughGroupListNext('groupManagementWo')"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="End" [disabled]="disableGroupNavLast('groupManagementWo')" (click)="navThroughGroupListLast('groupManagementWo')"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="New" [hidden]="!domain.serializedGroup" [disabled]="!domain.allowGroupManagementOperation || disableNewGroupWoRow()" (click)="addNewRowUnderAGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                <button class="btn btn-md btn-sm btn-default" title="Delete" [disabled]="!domain.allowGroupManagementOperation || disableDeleteGroupWoRow()" (click)="deleteGroupManagementWoRow()"><i class="glyphicon glyphicon-minus noMargin"></i></button> 
+                                <button class="btn btn-md btn-sm btn-default" title="Delete" [disabled]="!domain.allowGroupManagementOperation || disableDeleteGroupWoRow()" (click)="deleteGroupManagementWoRow()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                                 <button class="btn btn-md btn-sm btn-default" title="save" [disabled]="!domain.allowGroupManagementWoGridCellEdit"  (click)="makeParamForSfeWorkOrderGroupCreation('addNewRowUnderGroup')"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                <button class="btn btn-md btn-sm btn-default" title="cancel" [disabled]="!domain.allowGroupManagementWoGridCellEdit" (click)="cancelGroupMangementWoGridChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>      
+                                <button class="btn btn-md btn-sm btn-default" title="cancel" [disabled]="!domain.allowGroupManagementWoGridCellEdit" (click)="cancelGroupMangementWoGridChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12">
                                 <tip-grid #sfeGroupManagementWoGrid
-                                    [gridContainer]="domain.sfeGroupManagementWoGridContainer" 
+                                    [gridContainer]="domain.sfeGroupManagementWoGridContainer"
                                     [gridConfig]="domain.sfeGroupManagementWoGridConfig"
-                                    [results]="domain.groupManagementWoGridData" 
-                                    [stateGenericName]="domain.sfeGroupManagementWoGridGenericName" 
+                                    [results]="domain.groupManagementWoGridData"
+                                    [stateGenericName]="domain.sfeGroupManagementWoGridGenericName"
                                     [gridHelper]="domain.sfeGroupManagementWoGridHelper"
                                     [lang]="vari[0]">
                                 </tip-grid>
@@ -3510,7 +3510,7 @@
                                             <button class="btn" title="New" (click)="createBatchClicked(domain.selectedGroupManagementWoTabListingRow)" [disabled]="groupBatchCreateDisable()"
                                             ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                            <button class="btn btn-md btn-sm btn-default" title="save" (click)="saveInitCustomElementDataFrmGroupMangement()"    [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                           <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelChangesFromGroupManagement()" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                                           <button class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelChangesFromGroupManagement()" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                         </div>
                                         <div class="col-md-3">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WO_QUANTITY}}" >{{vari[0].WO_QUANTITY}}</label>
@@ -3522,9 +3522,9 @@
                                         </div>
                                         <div class="col-md-2">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
-                                            <input type="text" id="batchNumber" class="form-control" name="batchNumber" [value]="domain.currentSelectedBatch.batchNumber" readonly/>  
+                                            <input type="text" id="batchNumber" class="form-control" name="batchNumber" [value]="domain.currentSelectedBatch.batchNumber" readonly/>
                                         </div>
-                                    </div> 
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -3563,32 +3563,32 @@
                     </div>
                     <div class="row" style="margin-top: 10px" *ngIf="domain.showGroupManagementFooter">
                         <div class="col-md-2">
-                            <button class="btn btn-md btn-sm btn-primary" [hidden]="domain.serializedGroup" [disabled]="!domain.allowGroupManagementOperation || disableSetWorkingQuantity()" (click)="setWorkingQuantity()"> {{ vari[0].SET_WORKING_QUANTITY }}</button>                        
+                            <button class="btn btn-md btn-sm btn-primary" [hidden]="domain.serializedGroup" [disabled]="!domain.allowGroupManagementOperation || disableSetWorkingQuantity()" (click)="setWorkingQuantity()"> {{ vari[0].SET_WORKING_QUANTITY }}</button>
                         </div>
                         <div class="col-md-2">
-                            <button class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation || disableStartGroup()" (click)="startOrStopGroup('start')"> {{ vari[0].START_GROUP }}</button>                        
+                            <button class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation || disableStartGroup()" (click)="startOrStopGroup('start')"> {{ vari[0].START_GROUP }}</button>
                         </div>
                         <!--
                         <div class="col-md-2" *ngIf="!domain.serializedGroup">
-                            <button class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation || disableStopAndCompleteGroup()" (click)="startOrStopGroup('stop')"> {{ vari[0].STOP_GROUP }}</button>                        
+                            <button class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation || disableStopAndCompleteGroup()" (click)="startOrStopGroup('stop')"> {{ vari[0].STOP_GROUP }}</button>
                         </div>
                         -->
                         <div class="col-md-2">
-                            <button class="btn btn-md btn-sm btn-primary" (click)="openGroupNoteModal()"> {{ vari[0].GROUP_NOTE }}</button>                        
+                            <button class="btn btn-md btn-sm btn-primary" (click)="openGroupNoteModal()"> {{ vari[0].GROUP_NOTE }}</button>
                         </div>
                         <div class="col-md-2">
-                            <button class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation || disableStopAndCompleteGroup()" (click)="confirmCompleteGroup()"> {{ vari[0].COMPLETE_GROUP }}</button>                        
+                            <button class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation || disableStopAndCompleteGroup()" (click)="confirmCompleteGroup()"> {{ vari[0].COMPLETE_GROUP }}</button>
                         </div>
-                        <div class="col-md-2">                      
+                        <div class="col-md-2">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    
+
     <!--SFE GROUP MANAGEMENT MODAL  END-->
-    
+
     <!-- Group Note Modal -->
     <div class="modal2" id="groupNoteModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index:1050;">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -3616,7 +3616,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Duplicate inventory for single use part number warning modal for TC Lower Level -->
     <div class="modal" id="duplicateInventoryWarningModalForTCLower" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 100px; margin-bottom: 5px; width: 80%;">
@@ -3630,10 +3630,10 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <tip-grid #duplicateInventoryTcLowerGrid
-                                [gridContainer]="duplicateInventoryForTcLowerGridContainer" 
+                                [gridContainer]="duplicateInventoryForTcLowerGridContainer"
                                 [gridConfig]="duplicateInventoryModalGridConfig"
-                                [results]="duplicateInventoryModalGridData" 
-                                [stateGenericName]="duplicateInventoryForTcLowerGridGenericName" 
+                                [results]="duplicateInventoryModalGridData"
+                                [stateGenericName]="duplicateInventoryForTcLowerGridGenericName"
                                 [gridHelper]="duplicateInventoryTcLowerGridHelper"
                                 [lang]="vari[0]">
                             </tip-grid>
@@ -3646,7 +3646,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="modal2" id="serialGroupStepSelectModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index:1050;">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
@@ -3661,10 +3661,10 @@
                 <div class="modal-body">
                     <div class="row margin-btn-rows">
                         <tip-grid #serialGroupStepSelectGrid
-                            [gridContainer]="serialGroupStepSelectGridContainer" 
+                            [gridContainer]="serialGroupStepSelectGridContainer"
                             [gridConfig]="serialGroupStepSelectGridConfig"
-                            [results]="serialGroupStepSelectGridData" 
-                            [stateGenericName]="serialGroupStepSelectGridGenericName" 
+                            [results]="serialGroupStepSelectGridData"
+                            [stateGenericName]="serialGroupStepSelectGridGenericName"
                             [gridHelper]="serialGroupStepSelectGridHelper"
                             [lang]="vari[0]">
                         </tip-grid>
@@ -3673,9 +3673,9 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Working Quantity Modal -->
-    
+
     <div class="modal" id="nonSerializedWorkingQuantityModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
@@ -3685,7 +3685,7 @@
                             <label >{{vari[0].WORKING_QUANTITY}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validateNumber min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" class="form-control" name="name" [(ngModel)]="domain.nonSerializedWorkingQty">
+                            <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" class="form-control" name="name" [(ngModel)]="domain.nonSerializedWorkingQty">
                         </div>
                     </div>
                 </div>
@@ -3696,7 +3696,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- WO BOM Modal -->
     <div class="modal" id="sfeWoBOMGrid" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-left: 80px; margin-bottom: 5px; width: 90%;">
@@ -3708,10 +3708,10 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <tip-grid #woBOMGrid
-                            [gridContainer]="domain.woBOMGridContainer" 
+                            [gridContainer]="domain.woBOMGridContainer"
                             [gridConfig]="domain.woBOMGridConfig"
-                            [results]="domain.woBOMGridData" 
-                            [stateGenericName]="domain.woBOMGridGenericName" 
+                            [results]="domain.woBOMGridData"
+                            [stateGenericName]="domain.woBOMGridGenericName"
                             [gridHelper]="domain.woBOMGridHelper"
                             [lang]="vari[0]">
                         </tip-grid>
@@ -3724,17 +3724,19 @@
             </div>
         </div>
     </div>
-    
+
     <!--TODO: Migrate: need to check controller method and add onOkClicked property if needed-->
-    <tip-item-master-control-find-form [lang]="vari[0]" [loginId]="userData.loginId" [businessUnit]="userData.businessUnit" 
+    <tip-item-master-control-find-form [lang]="vari[0]" [loginId]="userData.loginId" [businessUnit]="userData.businessUnit"
         *ngIf="domain.itemMasterControlFindFormComponent.componentLoaded" ></tip-item-master-control-find-form>
 
     <!-- Work Order Find Form -->
     <tip-work-order-find-form [lang]="vari[0]" *ngIf="domain.workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
     
+    <tip-work-center-find-form [lang]="vari[0]" *ngIf="domain.workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+    <tip-project-find-form [lang]="vari[0]" *ngIf="domain.projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormOkClicked($event)"></tip-project-find-form>
     <!-- Part Number Find Form -->
     <tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-    
+
     <!-- Operation Find Form -->
     <tip-operation-find-form [lang]="vari[0]" [lookupParams]="domain.operationFindFormParams"  *ngIf="domain.operationFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 
@@ -3744,17 +3746,17 @@
     <tip-inventory-item-number-find-form [lang]="vari[0]" *ngIf="domain.inventoryItemNumberFindFormComponent.componentLoaded" (onOkClicked)="selectInventoryItemNumberFind($event)"></tip-inventory-item-number-find-form>
     <!--TODO: Migration: Dependency: Spc past result details not yet migrated -->
     <!-- <tipspcpastresultsdetails lang='vari[0]' *ngIf="domain.spcModalLoaded" pagescope='vm'></tipspcpastresultsdetails> -->
-    <tip-material-expiration-warning-messages [lang]="vari[0]" 
-        *ngIf="domain.materialExpirationWarningMessageComponent.componentLoaded" 
+    <tip-material-expiration-warning-messages [lang]="vari[0]"
+        *ngIf="domain.materialExpirationWarningMessageComponent.componentLoaded"
         (onOverrideClicked)="openMaterialExpirSupervisorOverrideModal($event)"
         (onCancelClicked)="cancelClickedFromWarnModal($event)">
     </tip-material-expiration-warning-messages>
     <tip-asset-number-find-form [lang]="vari[0]" *ngIf="domain.assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-    
+
     <nc-work-flow-hold-status-prompt [lang]="vari[0]" *ngIf="domain.ncWorkFlowHoldStatusComponent.componentLoaded" (promptOkClicked)="ncWorkFlowHoldStatusPromptOkClicked()"></nc-work-flow-hold-status-prompt>
-    <tip-ri-trace-select [lang]="vari[0]"  
-        (onOkClicked)="riTraceSelectGridClickOK($event)" 
-        (onCancelClicked)="riTraceSelectGridClickCancel()" 
+    <tip-ri-trace-select [lang]="vari[0]"
+        (onOkClicked)="riTraceSelectGridClickOK($event)"
+        (onCancelClicked)="riTraceSelectGridClickCancel()"
         (onEditReceiverNumber)="editReceiverNumber()">
     </tip-ri-trace-select>  <!-- Note: no formLoaded because this has to be able to be opened from within Traceable Configuration-->
 
@@ -3773,7 +3775,7 @@
                 (click)="openItemNumberFindForm(options.rowIndex)"></i>
         </div>
     </ng-template>
-    
+
     <ng-template #inventoryItemNumberEditTemplate let-options="options" class="cell-findform-editbox">
         <div class="cell-findform-editbox">
             <dx-text-box [value]="options.data.inventoryItemNumber"
@@ -3786,6 +3788,6 @@
 
     <tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
     <tip-download-file [vari]="vari"></tip-download-file>
-    <tip-sfe-clock [lang]="vari[0]" (refreshMultiClockState)="refreshMultiClockState()" 
+    <tip-sfe-clock [lang]="vari[0]" (refreshMultiClockState)="refreshMultiClockState()"
         (startOperationIfNotStarted)="startOperationIfNotStarted()"></tip-sfe-clock>
 <tip-sfe-multi-op-clock [vari]="vari[0]">  </tip-sfe-multi-op-clock>

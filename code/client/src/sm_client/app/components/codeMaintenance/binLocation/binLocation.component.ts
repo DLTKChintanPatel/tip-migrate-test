@@ -84,8 +84,11 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSegment();
+            }
+        });
     }
 
     isRecordInactive() {
@@ -167,7 +170,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
                                 } else {
                                     this.domain.currentSelectedRecord = {};
                                     this.domain.saveCancel();
-                                    this.navToQueryTab();
+                                    this.navToListTab();
                                 }
                             }
                         } );

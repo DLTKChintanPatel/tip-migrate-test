@@ -50,19 +50,22 @@
         <div class="row">
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <dx-check-box id="appliesToDmViewer" [(value)]="record.appliesToDM" (onValueChanged)="checkBoxHelper($event)" [disabled]="readOnly" (focus)="helpModalListener(vari[0].APPLIES_TO_DM, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:7')"></dx-check-box>
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="readOnly" [(ngModel)]="record.appliesToDM" (ngModelChange)="checkBoxHelper"
+                    (focus)="helpModalListener(vari[0].APPLIES_TO_DM, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:7')" />
                     <label [attr.title]="vari[0].APPLIES_TO_DOCUMENT_MANAGEMENT">{{vari[0].APPLIES_TO_DM}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <dx-check-box id="appliesToCmViewer" [(value)]="record.appliesToCM" (onValueChanged)="checkBoxHelper($event)" [disabled]="readOnly"></dx-check-box>
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="record.appliesToCM" (ngModelChange)="checkBoxHelper()" 
+                        [disabled]="readOnly"/>
                     <label [attr.title]="vari[0].APPLIES_TO_CHANGE_MANAGEMENT">{{vari[0].APPLIES_TO_CM}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                    <dx-check-box id="appliesToApqViewer" [(value)]="appliesToAPQ" (onValueChanged)="appliesToAPQChanged($event)" [disabled]="readOnly" (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')"></dx-check-box>
+                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="record.appliesToAPQ" (ngModelChange)="appliesToAPQChanged()" 
+                        [disabled]="readOnly" (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')"/>
                     <label [attr.title]="vari[0].APPLIES_TO_ADV_PRODUCT_QUALITY">{{vari[0].APPLIES_TO_APQ}}</label>
                 </div>
             </div>
@@ -96,25 +99,29 @@
                         <div class="col-md-12 col-sm-12 padding-0">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                                    <dx-check-box id="header" [(value)]="record.header" [disabled]="readOnly || !record.appliesToAPQ" (onValueChanged)="headerChanged($event)"></dx-check-box>
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" id="header" [(ngModel)]="record.header" 
+                                    [disabled]="readOnly || record.appliesToAPQ == 'F'" (ngModelChange)="headerChanged()"/>
                                     <label [attr.title]="vari[0].HEADER">{{vari[0].HEADER}}</label>
                                 </div>
                             </div>
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                                    <dx-check-box id="riskAssesmentRequired" [(value)]="riskAssesmentRequired" [disabled]="readOnly || !record.appliesToAPQ || record.header" (onValueChanged)="checkBoxHelper($event)"></dx-check-box>
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" id="riskAssesmentRequired" [(ngModel)]="record.riskAssesmentRequired" 
+                                    [disabled]="readOnly || record.appliesToAPQ == 'F' || record.header == 'T'" (ngModelChange)="checkBoxHelper()"/>
                                     <label [attr.title]="vari[0].RISK_ASSESMENT_REQUIRED">{{vari[0].RISK_ASSESMENT_REQUIRED}}</label>
                                 </div>
                             </div>
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                                    <dx-check-box id="alwScheduleStatImpactApq" [(value)]="alwScheduleStatImpactApq" [disabled]="readOnly || !record.appliesToAPQ"  (onValueChanged)="checkBoxHelper($event)"></dx-check-box>
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" id="alwScheduleStatImpactApq" [(ngModel)]="record.alwScheduleStatImpactApq" 
+                                    [disabled]="readOnly || record.appliesToAPQ == 'F'"  (ngModelChange)="checkBoxHelper()"/>
                                     <label [attr.title]="vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS">{{vari[0].ALLOW_PENDING_OR_LATE_SCHEDULE_STATUS_IMPACT_APQ_SCHEDULE_STATUS}}</label>
                                 </div>
                             </div>
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin form-group-checkbox pl128 active-box">
-                                    <dx-check-box id="taskApprovalRequired" [(value)]="taskApprovalRequired" [disabled]="readOnly || !record.appliesToAPQ || record.header" (onValueChanged)="checkBoxHelper($event)"></dx-check-box>
+                                    <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" id="taskApprovalRequired" [(ngModel)]="record.taskApprovalRequired" 
+                                    [disabled]="readOnly || record.appliesToAPQ == 'F' || record.header == 'T'" (ngModelChange)="checkBoxHelper()"/>
                                     <label [attr.title]="vari[0].TASK_APPROVAL_REQUIRED">{{vari[0].TASK_APPROVAL_REQUIRED}}</label>
                                 </div>
                             </div>

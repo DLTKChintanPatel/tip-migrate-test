@@ -3,12 +3,12 @@
     <div id="" class="white-bk">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="isScreenReadOnly || relationDataEdited || (userData.businessUnit != domain.currentCommodityCodeData.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="isScreenReadOnly || relationDataEdited || !canEditCommCritRelationRecordBasedOnBu(domain.currentCommodityCodeData.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
                     <button class="btn" attr.title="{{vari[0].NEW}}"
-                            [disabled]="(!domain.getCurrentCommodityCodeData() || relationDataEdited || isScreenReadOnly) || (userData.businessUnit != domain.currentCommodityCodeData.businessUnit)"
+                            [disabled]="(!domain.getCurrentCommodityCodeData() || relationDataEdited || isScreenReadOnly) || !canEditCommCritRelationRecordBasedOnBu(domain.currentCommodityCodeData.businessUnit)"
                             (click)="addCommodityCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>

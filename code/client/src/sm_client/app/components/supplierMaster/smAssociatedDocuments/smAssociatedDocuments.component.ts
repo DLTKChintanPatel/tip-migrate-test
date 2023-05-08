@@ -59,6 +59,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     restrictCustomer: boolean;
     userCanEdit: boolean;
     isSmAssocViewOnly: boolean;
+    performClickOk: any;
     disableSubmitBtn: boolean;
     initViewOnlyDocSubmittal: boolean;
     enablePoNumberFindForm: boolean;
@@ -183,12 +184,20 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         let associatedDocumentsRequestDTO: DmDocumentRequestDTO = {
             "businessUnit":   this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.domain.currentSiteCode
+            "siteCode":       this.domain.getCurrentSiteCode()
         };
         this.smAssociatedDocumentsService.getDmDocumentList(associatedDocumentsRequestDTO).subscribe(data => {
             $log.info('Received: ', data);
             if (data.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
+                    this.warningMessage =this.vari[0][data.message];
+                    this.performClickOk = this.navToAddressTab;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.clickedOk();
+                    });
+                } else {
+                    this.uiRouter.stateService.go('error', { "data": data.message });
+                }
             } else {
                 this.smAssociatedDocumentsGridData = [];
                 data.resultList.forEach(element => {
@@ -203,6 +212,12 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 });
             }
         });
+    }
+
+    clickedOk(): void {
+        if (this.performClickOk) {
+            this.performClickOk();
+        }
     }
 
     getListGridConfig(): TipGridConfig<DmDocumentResultDTO> {

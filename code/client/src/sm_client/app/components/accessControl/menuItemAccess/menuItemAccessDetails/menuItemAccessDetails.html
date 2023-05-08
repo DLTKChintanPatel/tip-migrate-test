@@ -73,24 +73,23 @@
 
 <tip-download-file [vari]="vari"></tip-download-file>
 
-<!-- TODO: Need to add the module setup components when they are migrated. -->
-<!-- <accesscontrolmodule lang="vari[0]" pagescope="vm"></accesscontrolmodule>
-<nonconformancemodule lang="vari[0]" pagescope="vm"></nonconformancemodule>
-<receivinginspectionmodule lang="vari[0]" pagescope="vm"></receivinginspectionmodule>
-<correctiveactionmodule lang="vari[0]" pagescope="vm"></correctiveactionmodule>
-<complainthandlingmodule lang="vari[0]" pagescope="vm"></complainthandlingmodule>
-<auditmanagementmodule lang="vari[0]" pagescope="vm"></auditmanagementmodule>
-<documentmanagementmodule lang="vari[0]" pagescope="vm"></documentmanagementmodule>
-<supplierratingmodule lang="vari[0]" pagescope="vm"></supplierratingmodule>
-<trainingmanagementmodule lang="vari[0]" pagescope="vm"></trainingmanagementmodule>
-<serialnumbermodulesetup lang="vari[0]" pagescope="vm"></serialnumbermodulesetup>
-<inprocessinspectionmodule lang="vari[0]" pagescope="vm"></inprocessinspectionmodule>
-<statisticalprocesscontrolmodule lang="vari[0]" pagescope="vm"></statisticalprocesscontrolmodule>
-<gageandtoolmodule lang="vari[0]" pagescope="vm"></gageandtoolmodule>
-<shopfloorexecutionmodule lang="vari[0]" pagescope="vm"></shopfloorexecutionmodule>
-<temperaturecontrolledinventorymodulesetup lang="vari[0]" pagescope="vm"></temperaturecontrolledinventorymodulesetup>
-<masterdatamodule lang="vari[0]" pagescope="vm"></masterdatamodule>
-<advproductqualitymodule lang="vari[0]" pagescope="vm"></advproductqualitymodule>
-<riskmanagementmodule lang="vari[0]" pagescope="vm"></riskmanagementmodule>
-<failuremodeeffectsmodule lang="vari[0]" pagescope="vm"></failuremodeeffectsmodule>
-<changemanagementmodule lang="vari[0]" pagescope="vm"></changemanagementmodule> -->
+<access-control-module [lang]="vari" *ngIf="accessControlModule.componentLoaded"></access-control-module>
+<adv-product-quality-module [lang]="vari" *ngIf="advProductQualityModule.componentLoaded"></adv-product-quality-module>
+<audit-management-Module [lang]="vari" *ngIf="auditManagementModule.componentLoaded"></audit-management-Module>
+<change-management-module  [lang]="vari" *ngIf="changeManagementModule.componentLoaded"></change-management-module>
+<non-conformance-module [lang]="vari" *ngIf="nonConformanceModule.componentLoaded"></non-conformance-module>
+<master-data-module [lang]="vari" *ngIf="masterDataModule.componentLoaded"></master-data-module>
+<gage-and-tool-module [lang]="vari" *ngIf="gageAndToolModule.componentLoaded"></gage-and-tool-module>
+<corrective-action-module [lang]="vari" *ngIf="correctiveActionModule.componentLoaded" ></corrective-action-module>
+<complaint-handling-module [lang]="vari" *ngIf="complaintHandlingModule.componentLoaded"></complaint-handling-module>
+<document-management-module [lang]="vari" *ngIf="documentManagementModule.componentLoaded"></document-management-module>
+<supplier-rating-module [lang]="vari" *ngIf="supplierRatingModule.componentLoaded"></supplier-rating-module>
+<receiving-inspection-module [lang]="vari" *ngIf="receivingInspectionModule.componentLoaded"></receiving-inspection-module>
+<training-management-module [lang]="vari" *ngIf="trainingManagementModule.componentLoaded"></training-management-module>
+<failure-mode-effects-module [lang]="vari" *ngIf="failureModeEffectsModule.componentLoaded"></failure-mode-effects-module>
+<temperature-controlled-inventory-module [lang]="vari" *ngIf="temperatureControlledInventoryModule.componentLoaded"></temperature-controlled-inventory-module>
+<risk-management-module [lang]="vari" *ngIf="riskManagementModule.componentLoaded"></risk-management-module>
+<serial-number-module [lang]="vari" *ngIf="serialNumberModule.componentLoaded"></serial-number-module>
+<in-process-inspection-module [lang]="vari" *ngIf="inProcessInspectionModule.componentLoaded"></in-process-inspection-module>
+<shop-floor-execution-module [lang]="vari" *ngIf="shopFloorExecutionModule.componentLoaded"></shop-floor-execution-module>
+<statistical-process-control-module [lang]="vari" *ngIf="statisticalProcessControlModule.componentLoaded"></statistical-process-control-module>

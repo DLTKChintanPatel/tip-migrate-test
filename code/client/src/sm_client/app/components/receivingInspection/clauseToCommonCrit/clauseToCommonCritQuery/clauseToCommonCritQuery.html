@@ -4,7 +4,7 @@
     <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
-    <div queryFields class="row">
+    <div queryFields class="row" (keyup.enter)="queryData()">
         <div role="tabpanel" class="tab-pane active" id="tab_clause_query">
             <div id="" class="white-bk">
                 <div class="row margin-btn-rows">

@@ -1,5 +1,6 @@
+import { BaseRequestDTO } from "./baseRequestDTO.model";
 
-export interface IpCommodityToCommonCritRequestDTO {
+export interface IpCommodityToCommonCritRequestDTO extends Omit<BaseRequestDTO, "rStatus"> {
     ipCommToCritPk?: number;
     commRefNum?: string;
     critCode?: string;

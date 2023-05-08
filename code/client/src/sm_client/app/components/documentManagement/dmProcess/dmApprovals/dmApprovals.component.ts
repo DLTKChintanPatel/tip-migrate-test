@@ -355,7 +355,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     this.domain.dmData.approvals = data.dmApprGroup;
                     //reset domain copy
                     this.domain.makeDmCopy();
-                    // this.scope.$emit("PROCESS_DM", "PROCESS_DM");
+                    this.domain.dispatchEvent("PROCESS_DM")
+
                 } else if (data.message === "ASSIGN_LOGIN") {
                     this.forceLoginIdOpen(data.loginIdList).then(loginId => {
                         params.reassignTo = loginId;

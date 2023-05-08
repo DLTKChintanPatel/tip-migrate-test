@@ -44,6 +44,8 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.fromModule = this.uiRouter.globals.params.module;
+        this.domain.setDefaultFieldValues();
     }
 
     ngOnDestroy(): void {

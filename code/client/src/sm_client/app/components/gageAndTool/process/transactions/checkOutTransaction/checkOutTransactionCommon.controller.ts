@@ -176,6 +176,9 @@ export class CheckOutTransactionCommonController extends BaseComponentController
                 this.domain.checkOutCanceled = false;
                 this.removeTransactionFromCheckOut();
             }
+            if (this.domain.originalTreeListData && this.domain.originalTreeListData.length > 0 && !this.currentSelectedKey) {
+                this.navigateGrid(0);
+            }
         };
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys: string[] = event.selectedRowKeys;

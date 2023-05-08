@@ -5,7 +5,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].FRACAS_IDENTIFIER}}</label>
                     <input type="text" maxlength="15" [disabled]="domain.viewOnly || !(domain?.currentSelectedRecord?.rstatus != 'I') || domain.newRecord != true"
-                    class="form-control uppercase" [(ngModel)]="record.fracasIdentifier" (change)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                    class="form-control uppercase" [(ngModel)]="record.fracasIdentifier" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(vari[0].FRACAS_IDENTIFIER, 'FRACAS_Identifier', 'c9f48e677cb1d761e302a1f500c854714f318095379e31970903c4bbce331e6e:0')" >
                 </div>
             </div>
@@ -15,7 +15,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="30" [disabled]="domain.viewOnly || !(domain?.currentSelectedRecord?.rstatus != 'I') || record.businessUnit != userData.businessUnit"
-                    class="form-control" [(ngModel)]="record.description" (change)="domain.recordIsEdited()"  autocomplete="off" name="none"
+                    class="form-control" [(ngModel)]="record.description" (ngModelChange)="domain.recordIsEdited()"  autocomplete="off" name="none"
                     (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c9f48e677cb1d761e302a1f500c854714f318095379e31970903c4bbce331e6e:1')"/>
                 </div>
             </div>

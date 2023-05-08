@@ -123,7 +123,7 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
 
         
         gridConfig.onSelectionChanged = (e) => {
-            
+            this.domain.deleteDisable = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
         };
 
         gridConfig.onRowClick = (e) => {
