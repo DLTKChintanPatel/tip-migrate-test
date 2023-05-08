@@ -258,14 +258,19 @@ public class DMDocumentController {
     DMTypeListResponseDTO getDmTypeList(@RequestBody DmTypeListRequestDTO request) {
         DMTypeListResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+
         String[] menuAccessMapValues = {"DMfrmDmVoid657", "SRfrmSupplier3"};
         try {
-            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                if (request.validate()) {
-                    response = dmDocumentService.getDmTypeList(request);
+            if (request.getForDmViewerQuery()) {
+                response = dmDocumentService.getDmTypeList(request);
+            } else {
+                if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                    if (request.validate()) {
+                        response = dmDocumentService.getDmTypeList(request);
+                    }
+                }else {
+                    throw new IllegalStateException("Unauthorized Access");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new DMTypeListResponseDTO();
