@@ -53,6 +53,7 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -907,14 +908,23 @@ public class AccessControlDAO extends BaseDAO {
     }
 
     public AcIdsBum getAcIdsBumByLoginIdAndBusinessUnit(Session session, String loginid, String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid));
-        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
-        AcIdsBum acIdsBum = querySingle(AcIdsBum.class, conditions);
-        conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid));
-        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
-        AcIdsBumExt acIdsBumExt = querySingle(AcIdsBumExt.class, conditions);
+//        List<QueryCondition> conditions = new ArrayList<>();
+//        conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid));
+//        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+//        AcIdsBum acIdsBum = querySingle(AcIdsBum.class, conditions);
+//        conditions = new ArrayList<>();
+//        conditions.add(new QueryCondition(ConditionType.IN,"loginid", loginid));
+//        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
+//        AcIdsBumExt acIdsBumExt = querySingle(AcIdsBumExt.class, conditions);
+        Criteria cr = session.createCriteria(AcIdsBum.class);
+        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+
+        cr = session.createCriteria(AcIdsBumExt.class);
+        cr.add(Restrictions.in("loginid", loginid));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcIdsBumExt acIdsBumExt = (AcIdsBumExt)cr.uniqueResult();
         if (acIdsBumExt!= null) {
             acIdsBum.setMdAccess(acIdsBumExt.getMdAccess());
             acIdsBum.setTcmAccess(acIdsBumExt.getTcmAccess());
