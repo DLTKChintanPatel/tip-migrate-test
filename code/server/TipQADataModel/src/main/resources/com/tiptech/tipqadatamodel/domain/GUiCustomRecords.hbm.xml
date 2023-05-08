@@ -33,6 +33,12 @@
         <property name="enableCustomDataCapture" type="string">
             <column length="1" name="ENABLE_CUSTOM_DATA_CAPTURE" not-null="true" default="'F'"/>
         </property>
+        <property name="printLabel" type="string">
+            <column length="1" name="PRINT_LABEL"/>
+        </property>
+        <property name="labelHeader" type="string">
+            <column length="100" name="LABEL_HEADER"/>
+        </property>
     </class>
 
   <database-object>

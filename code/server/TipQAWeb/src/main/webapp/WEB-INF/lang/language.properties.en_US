@@ -11649,3 +11649,5 @@ ENABLE_DISABLE_EMAIL_AGENT = Enable Disable Email Agent
 SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE = The %1% is a system generated code. Unable to remove
 CALIBRATION_SUPPLIER_NAME = Calibration Supplier Name
 KEY_WORD = code
+LABEL_HEADER = Label Header
+DATA_SEGMENT_EMPTY_WARNING = Warning: Not all printable Data Segments have been populated. Do you wish to continue?
