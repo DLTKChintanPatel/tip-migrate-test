@@ -49,9 +49,9 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
     performQuery () {
 
         let params : GetPartGroupForAMRequestDTO = {
-            "description":   this.domain.queryObject.partGroupDesc,
-            "partGroup":     this.domain.queryObject.partGroup ? this.domain.queryObject.partGroup.toUpperCase() : this.domain.queryObject.partGroup,
-            "queryLbu":      this.domain.usingChildren
+            "description":   this.domain.queryData.partGroupDesc,
+            "partGroup":     this.domain.queryData.partGroup ? this.domain.queryData.partGroup.toUpperCase() : this.domain.queryData.partGroup,
+            "queryLbu":      this.domain.queryData.usingChildren
         };
       
         this.partGroupToCommonQueryService.findPartGroupList( params ).subscribe( data =>{
@@ -70,8 +70,8 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
         } );
     }
     clear () {
-        //queryObject declaration???
-        //this.domain.queryObject = {};
+        //queryData declaration???
+        //this.domain.queryData = {};
         this.domain.usingChildren = false;
     }
 

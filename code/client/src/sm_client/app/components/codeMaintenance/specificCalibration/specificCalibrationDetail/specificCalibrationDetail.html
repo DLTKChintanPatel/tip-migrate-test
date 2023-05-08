@@ -51,7 +51,7 @@
             </div>
             <div class="col-md-4">
                 <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].DISPLAY_ORDER}}">{{vari[0].DISPLAY_ORDER}}</label>
-                <input type="text" validateNumber [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.critCodeOrder" class="form-control"
+                <input type="text" validate-number [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.critCodeOrder" class="form-control"
                     (change)="dataChanged()" ngClass="{'required-field': element.drawRedBorder}"
                     (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_local_GT', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:6')" />
             </div>
@@ -387,7 +387,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM_DECIMAL_PRECISION}}">{{vari[0].MINIMUM_DECIMAL_PRECISION}}</label>
-                            <input type="text" validateNumber (change)="minimumDecimalPrecisionValueChanged(critRecord.minimumDecimalPrecision)" id="minimumDecimalPrecision" [disabled]="toleranceControlDisable || isScreenReadOnly"
+                            <input type="text" validate-number (change)="minimumDecimalPrecisionValueChanged(critRecord.minimumDecimalPrecision)" id="minimumDecimalPrecision" [disabled]="toleranceControlDisable || isScreenReadOnly"
                                 [(ngModel)]="critRecord.minimumDecimalPrecision" class="form-control" ngClass="{'required-field':element.drawRedBorder}"
                                 (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:42')"/>
                         </div>
@@ -488,7 +488,7 @@
                                     </div>
                                     <div class="col-sm-12">
                                         <label class="fixed-length" attr.title="{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}</label>
-                                        <input type="text" validateNumber [(ngModel)]="critRecord.minimumNumberToolsRequired"
+                                        <input type="text" validate-number [(ngModel)]="critRecord.minimumNumberToolsRequired"
                                             [disabled]="isScreenReadOnly" class="form-control"
                                             (change)="dataChanged()" ngClass="{'required-field':element.drawRedBorder}"
                                             (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tolerance_Control_GB', '297dd83b0414220b88c58379b2b29cb9a4a1482171375906ef412e01fda926c9:55')" />

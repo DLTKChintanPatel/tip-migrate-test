@@ -271,7 +271,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6 col-sm-6 col-xs-12">
-                                <input type="number" validateNumber [(ngModel)]="critRecord.numberRowsPerPiece" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || numberRowsPerPieceDisable"
+                                <input type="number" validate-number [(ngModel)]="critRecord.numberRowsPerPiece" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || numberRowsPerPieceDisable"
                                     class="form-control"  name="" autocomplete="off"
                                     (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:27')"/>
                             </div>
@@ -373,7 +373,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM_DECIMAL_PRECISION}}">{{vari[0].MINIMUM_DECIMAL_PRECISION}}</label>
-                        <input type="number" validateNumber [(ngModel)]="critRecord.minimumDecimalPrecision" (ngModelChange)="dataChanged()" id="minimumDecimalPrecision"
+                        <input type="number" validate-number [(ngModel)]="critRecord.minimumDecimalPrecision" (ngModelChange)="dataChanged()" id="minimumDecimalPrecision"
                             [disabled]="isScreenReadOnly || minimumDecimalDisable" (blur)="calculateToleranceFieldValues()" class="form-control" 
                             (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:40')" />
                     </div>
@@ -381,13 +381,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM}}">{{vari[0].MINIMUM}}</label>
-                        <input type="number" validateNumber [(ngModel)]="critRecord.specMin" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                        <input type="number" validate-number [(ngModel)]="critRecord.specMin" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
                             [disabled]="isScreenReadOnly || specMinDisable || toleranceControlDisable" class="form-control"   name="none" autocomplete="off" 
                             (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:41')" />
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].NEGATIVE_TOLERANCE}}" >{{vari[0].NEGATIVE_TOLERANCE}}</label>
-                        <input type="number" validateNumber [(ngModel)]="critRecord.negativeTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                        <input type="number" validate-number [(ngModel)]="critRecord.negativeTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
                             [disabled]="isScreenReadOnly || negativeToleranceDisable || toleranceControlDisable" class="form-control"  
                             (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:42')" />
                     </div>
@@ -395,13 +395,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].TARGET}}">{{vari[0].TARGET}}</label>
-                        <input type="number" validateNumber [(ngModel)]="critRecord.target" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                        <input type="number" validate-number [(ngModel)]="critRecord.target" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
                             [disabled]="isScreenReadOnly || targetDisable || toleranceControlDisable" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].TARGET, 'Target', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:43')"/>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].BILETERAL_TOLERANCE}}">{{vari[0].BILETERAL_TOLERANCE}}</label>
-                        <input type="number" validateNumber [(ngModel)]="critRecord.bilateralTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                        <input type="number" validate-number [(ngModel)]="critRecord.bilateralTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
                             [disabled]="isScreenReadOnly || bilateralToleranceDisable || toleranceControlDisable" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:44')" />
                     </div>
@@ -409,13 +409,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MAXIMUM}}">{{vari[0].MAXIMUM}}</label>
-                        <input type="number" validateNumber [(ngModel)]="critRecord.specMax" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                        <input type="number" validate-number [(ngModel)]="critRecord.specMax" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
                             [disabled]="isScreenReadOnly || specMaxDisable || toleranceControlDisable" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:45')" />
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].POSITIVE_TOLERANCE}}">{{vari[0].POSITIVE_TOLERANCE}}</label>
-                        <input type="number" validateNumber [(ngModel)]="critRecord.positiveTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
+                        <input type="number" validate-number [(ngModel)]="critRecord.positiveTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()" 
                             [disabled]="isScreenReadOnly || positiveToleranceDisable || toleranceControlDisable" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:46')" />
                     </div>
@@ -470,7 +470,7 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <label class="fixed-length" attr.title="{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}</label>
-                                    <input type="number" validateNumber [(ngModel)]="critRecord.minimumNumberToolsRequired" [disabled]="isScreenReadOnly"
+                                    <input type="number" validate-number [(ngModel)]="critRecord.minimumNumberToolsRequired" [disabled]="isScreenReadOnly"
                                         class="form-control" (ngModelChange)="dataChanged()"
                                         (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:53')" />
                                 </div>

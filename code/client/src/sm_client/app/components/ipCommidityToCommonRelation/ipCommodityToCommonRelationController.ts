@@ -5,6 +5,7 @@ import { IpCommodityToCommonRelationDomain } from "./commodityToCommonRelation.d
 import {UIRouter} from '@uirouter/angular';
 import { firstValueFrom } from "../../utils/observableUtils";
 import { CommodityToCommonRelationService } from "./commodityToCommonRelation.service";
+import { IpCommodityToCommonCritRequestDTO } from "../../common/dataservice/dto/ipCommodityToCommonCritRequestDTO.model";
 
 
 export class IpCommodityToCommonRelationController extends BaseComponentController {
@@ -28,7 +29,7 @@ export class IpCommodityToCommonRelationController extends BaseComponentControll
 
     loadIpCommodityCommonCriteriaListFromDb () {
         if ( this.domain.currentSelectedRecord ) {
-            let params = {
+            let params: IpCommodityToCommonCritRequestDTO = {
                 "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
                 "queryLbu":     this.domain.queryData.usingChildren

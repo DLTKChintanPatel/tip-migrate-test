@@ -58,7 +58,7 @@
                 </div>    
                 <div *ngIf="interfaceAgentOptionsData.ScheduleType == 'Minutes' || interfaceAgentOptionsData.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <input [disabled]="screenIsViewOnly" type="text" validateNumber class="form-control" (ngModelChange)="hourMinuteTimeValidation()" onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="ScheduleIntervalNumber" style="color: rgb(153, 153, 153);"
+                        <input [disabled]="screenIsViewOnly" type="text" validate-number class="form-control" (ngModelChange)="hourMinuteTimeValidation()" onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="ScheduleIntervalNumber" style="color: rgb(153, 153, 153);"
                         (focus)="helpModalListener(vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:6')">
                     </div>
                 </div>  
@@ -86,7 +86,7 @@
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                    <input type="text" validateNumber class="form-control" min="1" max="90" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeLog"
+                    <input type="text" validate-number class="form-control" min="1" max="90" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeLog"
                     (focus)="helpModalListener(vari[0].PURGE_LOG_ENTRIES_OLDER_THAN, 'PURGE_LOG_ENTRIES_OLDER_THAN', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:9')"></div>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
@@ -98,7 +98,7 @@
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                    <input type="text" validateNumber class="form-control" min="0" max="9999999999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec"
+                    <input type="text" validate-number class="form-control" min="0" max="9999999999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec"
                     (focus)="helpModalListener(vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN, 'PURGE_SUCCESSFUL_RECORDS_OLDER_THAN', 'f4cdc44f3a8ff92e6969fe982ab271eb818094ee39cd421495e0e4db3419f451:10')"></div>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">

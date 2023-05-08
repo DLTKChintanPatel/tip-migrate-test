@@ -34,7 +34,7 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
 
     constructor () {
         super();
-        this.buIndependent = true;
+        this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmAuditToCrit389';
         this.tabInfoList = this.getDefaultTabInfoList("app.amaudittypetocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();

@@ -37,7 +37,7 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
     @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent: WorkOrderFindFormComponent;
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
-    findFormParams: any;
+    findFormParams: any = {};
 
     constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionComponent: SpecificInstructionComponent){
         super("specificinstructionquery", angularDataService, uiRouter, specificInstructionDomain,  tipSharedService);
