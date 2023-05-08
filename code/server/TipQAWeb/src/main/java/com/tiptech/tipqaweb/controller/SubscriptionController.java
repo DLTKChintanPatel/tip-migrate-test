@@ -53,6 +53,12 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author lgh
@@ -65,13 +71,22 @@ public class SubscriptionController {
     @Autowired
     private SubscriptionService subscriptionService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/subscription/getNcSubscriptionList", method = RequestMethod.PUT)
     public @ResponseBody
     NcSubscriptionListResponseDTO getNcSubscriptionList(@RequestBody NcSubscriptionListRequestDTO aRequest) {
         NcSubscriptionListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.getNcSubscriptionList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.getNcSubscriptionList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -86,9 +101,15 @@ public class SubscriptionController {
     public @ResponseBody
     BaseDTO updateNcSubscriptionRelation(@RequestBody NcSubscriptionUpdateRequestDTO aRequest) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.updateNcSubscriptionRelation(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.updateNcSubscriptionRelation(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -103,9 +124,15 @@ public class SubscriptionController {
     public @ResponseBody
     BaseDTO saveNcSubscriptionRelation(@RequestBody NcSubscriptionSaveRequestDTO aRequest) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.saveNcSubscriptionRelation(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.saveNcSubscriptionRelation(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -120,9 +147,15 @@ public class SubscriptionController {
     public @ResponseBody
     BaseDTO deleteNcSubscriptionRelation(@RequestBody NcSubscriptionDeleteRequestDTO aRequest) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"NCfrmNcProcess65"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.deleteNcSubscriptionRelation(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.deleteNcSubscriptionRelation(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -137,9 +170,15 @@ public class SubscriptionController {
     public @ResponseBody
     CaSubscriptionListResponseDTO getCaSubscriptionList(@RequestBody CaSubscriptionListRequestDTO aRequest) {
         CaSubscriptionListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.getCaSubscriptionList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.getCaSubscriptionList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -154,9 +193,15 @@ public class SubscriptionController {
     public @ResponseBody
     BaseDTO updateCaSubscriptionRelation(@RequestBody CaSubscriptionUpdateRequestDTO aRequest) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.updateCaSubscriptionRelation(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.updateCaSubscriptionRelation(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -171,9 +216,15 @@ public class SubscriptionController {
     public @ResponseBody
     BaseDTO saveCaSubscriptionRelation(@RequestBody CaSubscriptionSaveRequestDTO aRequest) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.saveCaSubscriptionRelation(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.saveCaSubscriptionRelation(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -188,9 +239,15 @@ public class SubscriptionController {
     public @ResponseBody
     BaseDTO deleteCaSubscriptionRelation(@RequestBody CaSubscriptionDeleteRequestDTO aRequest) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.deleteCaSubscriptionRelation(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.deleteCaSubscriptionRelation(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -205,9 +262,15 @@ public class SubscriptionController {
     public @ResponseBody
     ChSubscriptionListResponseDTO getChSubscriptionList(@RequestBody ChSubscriptionListRequestDTO aRequest) {
         ChSubscriptionListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.getChSubscriptionList(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.getChSubscriptionList(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -222,9 +285,15 @@ public class SubscriptionController {
     public @ResponseBody
     BaseDTO updateChSubscriptionRelation(@RequestBody ChSubscriptionUpdateRequestDTO aRequest) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.updateChSubscriptionRelation(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.updateChSubscriptionRelation(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -239,9 +308,15 @@ public class SubscriptionController {
     public @ResponseBody
     BaseDTO saveChSubscriptionRelation(@RequestBody ChSubscriptionSaveRequestDTO aRequest) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.saveChSubscriptionRelation(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.saveChSubscriptionRelation(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -256,9 +331,15 @@ public class SubscriptionController {
     public @ResponseBody
     BaseDTO deleteChSubscriptionRelation(@RequestBody ChSubscriptionDeleteRequestDTO aRequest) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502"};
         try {
-            if (aRequest != null && aRequest.validate()) {
-                response = subscriptionService.deleteChSubscriptionRelation(aRequest);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (aRequest != null && aRequest.validate()) {
+                    response = subscriptionService.deleteChSubscriptionRelation(aRequest);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -272,9 +353,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/getApqSubscriptionList", method = RequestMethod.PUT)
     public ApqSubscriptionListResponseDTO getApqSubscriptionList(@RequestBody ApqSubscriptionListRequestDTO request) {
         ApqSubscriptionListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.getApqSubscriptionList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.getApqSubscriptionList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -288,9 +375,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/updateSaveApqSubscriptionRelation", method = RequestMethod.PUT)
     public ApqSubscriptionSaveUpdateResponseDTO updateSaveApqSubscriptionRelation(@RequestBody ApqSubscriptionSaveUpdateRequestDTO request) {
         ApqSubscriptionSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.updateSaveApqSubscriptionRelation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.updateSaveApqSubscriptionRelation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -304,9 +397,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/deleteApqSubscriptionRelation", method = RequestMethod.PUT)
     public BaseDTO deleteApqSubscriptionRelation(@RequestBody ApqSubscriptionDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.deleteApqSubscriptionRelation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.deleteApqSubscriptionRelation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -320,9 +419,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/getCmSubscriptionList", method = RequestMethod.PUT)
     public CmSubscriptionListResponseDTO getCmSubscriptionList(@RequestBody CmSubscriptionListRequestDTO request) {
         CmSubscriptionListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.getCmSubscriptionList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.getCmSubscriptionList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -336,9 +441,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/updateSaveCmSubscriptionRelation", method = RequestMethod.PUT)
     public CmSubscriptionSaveUpdateResponseDTO updateSaveCmSubscriptionRelation(@RequestBody CmSubscriptionSaveUpdateRequestDTO request) {
         CmSubscriptionSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.updateSaveCmSubscriptionRelation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.updateSaveCmSubscriptionRelation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -352,9 +463,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/deleteCmSubscriptionRelation", method = RequestMethod.PUT)
     public BaseDTO deleteCmSubscriptionRelation(@RequestBody CmSubscriptionDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CMfrmCmProcess1130"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.deleteCmSubscriptionRelation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.deleteCmSubscriptionRelation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -368,9 +485,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/getFmeSubscriptionList", method = RequestMethod.PUT)
     public FmeSubscriptionListResponseDTO getFmeSubscriptionList(@RequestBody FmeSubscriptionListRequestDTO request) {
         FmeSubscriptionListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeProcess1098"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.getFmeSubscriptionList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.getFmeSubscriptionList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -384,9 +507,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/updateSaveFmeSubscriptionRelation", method = RequestMethod.PUT)
     public FmeSubscriptionSaveUpdateResponseDTO updateSaveFmeSubscriptionRelation(@RequestBody FmeSubscriptionSaveUpdateRequestDTO request) {
         FmeSubscriptionSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeProcess1098"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.updateSaveFmeSubscriptionRelation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.updateSaveFmeSubscriptionRelation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -400,9 +529,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/deleteFmeSubscriptionRelation", method = RequestMethod.PUT)
     public BaseDTO deleteFmeSubscriptionRelation(@RequestBody FmeSubscriptionDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"FMEfrmFmeProcess1098"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.deleteFmeSubscriptionRelation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.deleteFmeSubscriptionRelation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -416,9 +551,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/getRskSubscriptionList", method = RequestMethod.PUT)
     public RskSubscriptionListResponseDTO getRskSubscriptionList(@RequestBody RskSubscriptionListRequestDTO request) {
         RskSubscriptionListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.getRskSubscriptionList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.getRskSubscriptionList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -432,9 +573,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/updateSaveRskSubscriptionRelation", method = RequestMethod.PUT)
     public RskSubscriptionSaveUpdateResponseDTO updateSaveRskSubscriptionRelation(@RequestBody RskSubscriptionSaveUpdateRequestDTO request) {
         RskSubscriptionSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.updateSaveRskSubscriptionRelation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.updateSaveRskSubscriptionRelation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -448,9 +595,15 @@ public class SubscriptionController {
     @RequestMapping(value = "/subscription/deleteRskSubscriptionRelation", method = RequestMethod.PUT)
     public BaseDTO deleteRskSubscriptionRelation(@RequestBody RskSubscriptionDeleteRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (request != null && request.validate()) {
-                response = subscriptionService.deleteRskSubscriptionRelation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = subscriptionService.deleteRskSubscriptionRelation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

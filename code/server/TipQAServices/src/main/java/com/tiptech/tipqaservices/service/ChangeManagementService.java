@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mchange.v1.util.ArrayUtils;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeClassificationDAO;
 import com.tiptech.tipqadatamodel.dao.CmChangeDispositionDAO;
@@ -40,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.CmType;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
@@ -260,11 +262,13 @@ public class ChangeManagementService {
 
     @Autowired
     private UtilService utilService;
-    
+
     @Autowired
     private ProjectDAO projectDAO;
-    
-    
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
     public CmListResponseDTO queryCmList(QueryRequestDTO request) throws Throwable {
         CmListResponseDTO response = new CmListResponseDTO();
 
@@ -830,7 +834,7 @@ public class ChangeManagementService {
         CmTaskPlanListResponseDTO response = new CmTaskPlanListResponseDTO();
         response.setCmTaskPlanList(cmTaskPlanDAO.getCmTaskPlanListByCmsn(request.getBusinessUnit(), request.getCmsn()));
         return response;
-    } 
+    }
 
     @Transactional
     public CmCreateOrUpdateResponseDTO processToNextStatus(CmProcessStatusRequestDTO req) throws Exception {
@@ -1541,8 +1545,10 @@ public class ChangeManagementService {
                 cmRecord.setLastEscLoginid(null);
 
                 List<CmAppr> cmApprList = changeManagementDAO.getApprovalsForCmRecord(session, cmRecord.getCmsn(), cmRecord.getBusinessUnit(), false);
+                GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+                boolean sendEmail = "T".equals(typeHist.getUseEmailForCm()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent());
                 populateReassignFieldsAndSendEmail(cmRecord, typeHist, req.getNewCmWhoResp(), req.getCcLoginId(),
-                        req.getReassignCommentText(), "T".equals(typeHist.getUseEmailForCm()), false, cmApprList);
+                        req.getReassignCommentText(), sendEmail, false, cmApprList);
 
                 changeManagementDAO.saveOrUpdateCmRecord(session, cmRecord);
 

@@ -1640,12 +1640,14 @@ public class AuditService {
             //get assigned_to name
             fullName = utilService.loginOrGroup(amRecord.getAssignedTo(), amRecord.getBusinessUnit());
             // send Email?
-
-            emailService.createEmailRecord(null,Long.toString(amRecord.getAmsn()), "AM", amRecord.getAssignedTo(), amRecord.getAuditStatus(),
-                                  userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null,
-                                  null, amRecord.getAmsn(), 0, null,  null,
-                                  null, null,  false,
-                                  false,"", "", "", null, null, null);
+            GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+            if ("T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
+                emailService.createEmailRecord(null,Long.toString(amRecord.getAmsn()), "AM", amRecord.getAssignedTo(), amRecord.getAuditStatus(),
+                                      userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null,
+                                      null, amRecord.getAmsn(), 0, null,  null,
+                                      null, null,  false,
+                                      false,"", "", "", null, null, null);
+            }
 
             transactionManagementService = transactionManagementService.getInstance();
             transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
@@ -1667,9 +1669,10 @@ public class AuditService {
             if(amTypeExObj == null) {
                 amTypeExObj = new AmTypeExt();
             }
-
-            boolean result = notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false, "", "");
-            logger.debug(result);
+            if ("T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
+                boolean result = notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false, "", "");
+                logger.debug(result);
+            }
 //            if(result &&  "T".equals(amType.getResetEscIfReassign())){ // we should reset the next esc date not clear. This operation has been done in above before saving the amRecord
 //                 amRecord.setNextEscDate(null);
 //                 amRecord.setLastEscLoginid(null);

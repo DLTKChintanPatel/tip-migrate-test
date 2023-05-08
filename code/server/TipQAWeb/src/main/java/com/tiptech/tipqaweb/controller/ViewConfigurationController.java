@@ -24,6 +24,7 @@ public class ViewConfigurationController {
     @RequestMapping(value = "/viewTracableConfiguration", method = RequestMethod.PUT)
     public ViewConfigurationResponseDTO viewTracableConfiguration(@RequestBody ViewConfigurationRequestDTO request) {
         ViewConfigurationResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = viewConfigurationService.viewConfiguration(request);

@@ -581,25 +581,22 @@ public class GEscalationDocumentDAO extends BaseDAO {
     
     public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {
         Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass( DmChildDocs.class );
-        Projection proj = Projections.max( "childUseGroup" );
-        maxRevisionQuery.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        maxRevisionQuery.add( Restrictions.eq( "dmsn", dmsn ) );
-        maxRevisionQuery.add( Restrictions.eq( "docRev", docRev ) );
-        maxRevisionQuery.setProjection( proj );
 
         Criteria cr = session.createCriteria( DmChildDocs.class );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         cr.add( Restrictions.eq( "dmsn", dmsn ) );
         cr.add( Restrictions.eq( "docRev", docRev ) );
-        cr.add( Subqueries.propertyEq( "childUseGroup", maxRevisionQuery ) );
 
-        DmChildDocs dmChildDocs = (DmChildDocs) cr.uniqueResult();
-        return dmChildDocs;
+        List<DmChildDocs> dmChildDocs = cr.list();
+        if(!dmChildDocs.isEmpty()) {
+            return dmChildDocs.get(0);
+        } else {
+            return null;
+        }
     }
     
     // Need to verify
-    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, Long dMChildUseGroup ) {
+    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId ) {
 
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT C.DMSN, \n" );
@@ -677,14 +674,12 @@ public class GEscalationDocumentDAO extends BaseDAO {
         sb.append( "AND ( (D.DM_STATUS <> 'VD')) \n" );
         sb.append( "AND (C.DMSN = :DMSN) \n" );
         sb.append( "AND (C.BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
-        sb.append( "AND (C.CHILD_USE_GROUP = :DM_CHILD_USE_GROUP) \n" );
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery( sb.toString() );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "LOGIN_ID", loginId );
         query.setParameter( "DMSN", dmsn );
-        query.setParameter( "DM_CHILD_USE_GROUP", dMChildUseGroup );
 
         //Execute query and get lowerLevelResponseDTO:
         List<Object[]> queryResponseList = query.list();
