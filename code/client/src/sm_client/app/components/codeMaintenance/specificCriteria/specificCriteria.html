@@ -37,13 +37,13 @@
             </div>
             <div class="col-md-3 col-sm-3">
                 <label>{{ vari[0].STEP_ORDER}}</label>
-                <input type="number" validateNumber max="9999999999" min="0" [(ngModel)]="domain.record.stepOrder" class="form-control"
+                <input type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.stepOrder" class="form-control"
                 [disabled]="!domain.isNewRecord()"
                 (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:1')" >
             </div>
             <div class="col-md-3 col-sm-3">
                 <label>{{ vari[0].SUB_STEP_ORDER}}</label>
-                <input type="number" validateNumber max="9999999999" min="0" [(ngModel)]="domain.record.stepOrderSub" class="form-control"
+                <input type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.stepOrderSub" class="form-control"
                 [disabled]="!domain.isNewRecord()"
                 (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:2')">
             </div>
@@ -169,14 +169,14 @@
                             <label>{{vari[0].STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validateNumber class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.stepOrder"
+                            <input type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.stepOrder"
                             (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:9')"/>
                         </div>
                         <div class="col-sm-2">
                             <label>{{vari[0].SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validateNumber class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.stepOrderSub"
+                            <input type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.stepOrderSub"
                             (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:10')" />
                         </div>
                     </div>
@@ -272,14 +272,14 @@
                             <label>{{vari[0].STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validateNumber class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.stepOrder"
+                            <input type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.stepOrder"
                             (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:15')" />
                         </div>
                         <div class="col-sm-2">
                             <label>{{vari[0].SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validateNumber class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.stepOrderSub"
+                            <input type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.stepOrderSub"
                             (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:16')" />
                         </div>
                     </div>

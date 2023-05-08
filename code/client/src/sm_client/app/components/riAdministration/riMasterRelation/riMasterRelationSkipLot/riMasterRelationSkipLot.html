@@ -38,7 +38,7 @@
                                 <label class="wrap-lablel pull-right">{{vari[0].LOTS_SKIPPED}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
-                                <input type="text" validateNumber min="0" class="form-control" [(ngModel)]="domain.record.lotsSkipped" (blur)="verifyNumber('lotsSkipped')"
+                                <input type="text" validate-number min="0" class="form-control" [(ngModel)]="domain.record.lotsSkipped" (blur)="verifyNumber('lotsSkipped')"
                                 (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly" 
                                 (focus)="helpModalListener(vari[0].LOTS_SKIPPED, 'Lot_Skipped', '6413bee22333f340de992d08871e854cc76aafc7e63e54964b1cd6fd8f8f65de:2')" >
                             </div>
@@ -48,7 +48,7 @@
                                 <label class="wrap-lablel pull-right">{{vari[0].QUALIFICATION_LOTS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
-                                <input type="text" validateNumber min="0" class="form-control" [(ngModel)]="domain.record.qualLotsCompl" (blur)="verifyNumber('qualLotsCompl')"
+                                <input type="text" validate-number min="0" class="form-control" [(ngModel)]="domain.record.qualLotsCompl" (blur)="verifyNumber('qualLotsCompl')"
                                 (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly" 
                                 (focus)="helpModalListener(vari[0].QUALIFICATION_LOTS, 'Qualification_Lots', '6413bee22333f340de992d08871e854cc76aafc7e63e54964b1cd6fd8f8f65de:3')" >
                             </div>
@@ -67,7 +67,7 @@
                                 <label class="wrap-lablel pull-right">{{vari[0].LAST_SEQUENCE_NUMBER_SKIPPED}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
-                                <input type="text" validateNumber class="form-control" [ngModel]="domain.record.lastSkipSn" readOnly
+                                <input type="text" validate-number class="form-control" [ngModel]="domain.record.lastSkipSn" readOnly
                                 (focus)="helpModalListener(vari[0].LAST_SEQUENCE_NUMBER_SKIPPED, 'Last_Skip_SN', '6413bee22333f340de992d08871e854cc76aafc7e63e54964b1cd6fd8f8f65de:5')" >
                             </div>
                         </div>
@@ -94,7 +94,7 @@
                                 <label class="wrap-lablel pull-right">{{vari[0].SKIP}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
-                                <input type="text" validateNumber min="0" class="form-control" [(ngModel)]="domain.record.skipFrequency" (blur)="verifyNumber('skipFrequency')"
+                                <input type="text" validate-number min="0" class="form-control" [(ngModel)]="domain.record.skipFrequency" (blur)="verifyNumber('skipFrequency')"
                                 (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly" 
                                 (focus)="helpModalListener(vari[0].SKIP, 'Skip_Lots', '6413bee22333f340de992d08871e854cc76aafc7e63e54964b1cd6fd8f8f65de:7')">
                             </div>
@@ -107,7 +107,7 @@
                                 <label class="wrap-lablel pull-right">{{vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6 ">
-                                <input type="text" validateNumber min="0" class="form-control" [(ngModel)]="domain.record.qualLotsReq" (blur)="verifyNumber('qualLotsReq')"
+                                <input type="text" validate-number min="0" class="form-control" [(ngModel)]="domain.record.qualLotsReq" (blur)="verifyNumber('qualLotsReq')"
                                 (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly" 
                                 (focus)="helpModalListener(vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd', '6413bee22333f340de992d08871e854cc76aafc7e63e54964b1cd6fd8f8f65de:8')" >
                             </div>
@@ -117,7 +117,7 @@
                                 <label class="wrap-lablel pull-right">{{vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6 ">
-                                    <input type="text" validateNumber min="0" class="form-control" [(ngModel)]="domain.record.overrideDays" (blur)="verifyNumber('overrideDays')"
+                                    <input type="text" validate-number min="0" class="form-control" [(ngModel)]="domain.record.overrideDays" (blur)="verifyNumber('overrideDays')"
                                     (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly" 
                                     (focus)="helpModalListener(vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days', '6413bee22333f340de992d08871e854cc76aafc7e63e54964b1cd6fd8f8f65de:9')" >
                                 </div>

@@ -114,12 +114,14 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
         this.domain.setOriginalGridData(this.domain.getOriginalGridData().filter((item) => item !== this.domain.getCurrentSelectedRecord()));
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);
-            this.domain.setCurrentSelectedRecord(null);
+            this.domain.setCurrentSelectedRecord({});
             this.navToTab(CODE_MAINTENANCE_TABS.LIST);
         } else if (this.domain.getCurrentRecordIndex() == this.domain.getCurrentGridResults().length) {
             this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
         }
-        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
+        if(this.domain.getCurrentGridResults().length > 0) {
+            this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
+        }
     }
 
     createNewRecord() {

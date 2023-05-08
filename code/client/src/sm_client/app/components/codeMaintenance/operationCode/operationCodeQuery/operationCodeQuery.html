@@ -92,8 +92,8 @@
                                 <label>{{vari[0].ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM}}</label>
                             </div>
                             <div>
-                                <select class="form-control" [(ngModel)]="alwProcOpenActionItem" name="none">
-                                    <options *ngFor="let x of nmpOptions" [value]="x.id">{{x.id}}</options>
+                                <select class="form-control" [(ngModel)]="alwProcOpenActionItem" >
+                                    <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                                 </select>
                             </div>
                         </div>
@@ -156,8 +156,8 @@
             </div>
             <div class="equal-margin">
                 <label>{{vari[0].SEGMENT_TYPE }}</label>
-                <select [(ngModel)]="segmentType" class="form-control"  (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:20')" name="none">
-                    <options *ngFor="let option of segmentTypeList; trackBy: trackTabBy" [value]="option">{{option}}</options>
+                <select [(ngModel)]="segmentType" class="form-control"  (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:20')">
+                    <option *ngFor="let option of segmentTypeList; trackBy: trackTabBy" [value]="option.name">{{option.name}}</option>
                 </select>
             </div>
             <div class="equal-margin">
@@ -189,7 +189,7 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <dx-check-box (onValueChanged)="checkBoxToggled($event)" [value]="activeRecords"></dx-check-box>
+                <dx-check-box [(ngModel)]="activeRecords"></dx-check-box>
                 <label (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:25')" >{{vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>

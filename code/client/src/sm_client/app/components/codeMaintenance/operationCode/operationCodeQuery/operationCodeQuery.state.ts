@@ -7,4 +7,10 @@ export const operationCodeQueryState: Ng2StateDeclaration = {
   name: "app.operationcode.operationcodequery",
   url: "/operationcodequery",
   component: OperationCodeQueryComponent,
+  params:   {
+      accessType:    null,
+      operationCode: null,
+      planNumber:    null,
+      planRevision:  null
+  },
 };

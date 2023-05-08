@@ -95,6 +95,7 @@ import { map } from 'rxjs/operators';
                 this.deleteOrReactivateSegment("A");
             }
         });
+ 
     }
 
  

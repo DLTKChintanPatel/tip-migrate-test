@@ -105,7 +105,7 @@
                                     <label>{{vari[0].ESCALATION_LEVEL_LIMIT}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="text" validateNumber min="0" class="form-control" [disabled]="screenIsViewOnly" (blur)="escLevelLimitBlurred()" [(ngModel)]="domain.currentBuRecord.escLevelLimit" (focus)="helpModalListener(vari[0].ESCALATION_LEVEL_LIMIT, 'Escalation_Level_Limit', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:7')"/>
+                                    <input type="text" validate-number min="0" class="form-control" [disabled]="screenIsViewOnly" (blur)="escLevelLimitBlurred()" [(ngModel)]="domain.currentBuRecord.escLevelLimit" (focus)="helpModalListener(vari[0].ESCALATION_LEVEL_LIMIT, 'Escalation_Level_Limit', '11acf17cc65ebbeccb90a9da5bb7ba43a728eb462801a47035e7917cb84bded2:7')"/>
                                 </div>
                             </div>
                         </div>

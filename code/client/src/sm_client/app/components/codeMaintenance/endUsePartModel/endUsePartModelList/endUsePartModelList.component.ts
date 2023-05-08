@@ -111,7 +111,6 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
             });
             e.component.endUpdate();
             this.endUsePartModelGridDataSource.storeState(e.component, this.domain.setEndUsePartModelGridState.bind(this.domain));
-            this.setAccess();
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {

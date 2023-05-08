@@ -22,7 +22,7 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
     currentSelectedRecord: GPartGroup;
     originalGridData: (GPartGroup) [];
     newRecord: boolean;
-    queryData: PartGroupToCommonCritQuery //Add properties, or create a separate type for queryData
+    queryData: PartGroupToCommonCritQuery 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,8 +34,7 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
-        this.buIndependent = true;
+        this.buIndependent = false;
         
         // Set your menu access param key here
         this.menuAccessKey = 'AMfrmAmPgrpToCrit389';
@@ -182,7 +181,8 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
     clearQueryData(){
         this.queryData = {
             partGroup: "",
-            partGroupDesc: ""
+            partGroupDesc: "",
+            usingChildren: false
         };
     }
 
@@ -190,5 +190,6 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
 
 type PartGroupToCommonCritQuery = {
     partGroup?: string,
-    partGroupDesc?: string
+    partGroupDesc?: string,
+    usingChildren?: boolean
 }

@@ -108,10 +108,10 @@
         <div class="col-sm-10">
             <div class="col-sm-5">
                 <label for="ratingMonth">{{vari[0].MONTH}}</label>
-                <input type="text" validateNumber size="2" min="1" max="12" class="form-control input-sm" [(ngModel)]="domain.ratingMonth" (ngModelChange)="dateChange()" id="ratingMonth"
+                <input type="text" validate-number size="2" min="1" max="12" class="form-control input-sm" [(ngModel)]="domain.ratingMonth" (ngModelChange)="dateChange()" id="ratingMonth"
                 (focus)="helpModalListener(vari[0].MONTH, 'Month', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:8')">
                 <label for="ratingYear">{{vari[0].YEAR}}</label>
-                <input type="text" validateNumber size="4" min="1899" max="2100" class="form-control input-sm" [(ngModel)]="domain.ratingYear" (ngModelChange)="dateChange()" id="ratingYear"
+                <input type="text" validate-number size="4" min="1899" max="2100" class="form-control input-sm" [(ngModel)]="domain.ratingYear" (ngModelChange)="dateChange()" id="ratingYear"
                 (focus)="helpModalListener(vari[0].YEAR, 'Year', 'c0fdacb0cee8c437424ea1bd990366ab3d82e9720eadcd8cc8f0f6d5d16a58c6:9')" >
             </div>
             <div class="col-sm-7">

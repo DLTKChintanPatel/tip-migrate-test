@@ -23,7 +23,7 @@
                 <label >{{lang.RELEASE_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" validateNumber step="1" class="form-control input-sm " list="releaseNumberMRUList" [(ngModel)]="findFormData.releaseNumber" />
+                <input type="text" validate-number step="1" class="form-control input-sm " list="releaseNumberMRUList" [(ngModel)]="findFormData.releaseNumber" />
                 <datalist id="releaseNumberMRUList">
                     <option *ngFor="let mruData of releaseNumberMRUValues" value="{{mruData}}"></option>
                 </datalist>
@@ -34,7 +34,7 @@
                 <label >{{lang.PO_LINE_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" validateNumber step="1" class="form-control input-sm " list="poLineNumberMRUList" [(ngModel)]="findFormData.poLineNumber" />
+                <input type="text" validate-number step="1" class="form-control input-sm " list="poLineNumberMRUList" [(ngModel)]="findFormData.poLineNumber" />
                 <datalist id="poLineNumberMRUList">
                     <option *ngFor="let mruData of poLineNumberMRUValues" value="{{mruData}}"></option>
                 </datalist>
