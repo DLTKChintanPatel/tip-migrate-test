@@ -20,7 +20,7 @@
                 <div class="row">
                     <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
                         <label class="wrap-lablel" [attr.title]="vari[0].DATE_NEXT_ESC_DUE">{{vari[0].DATE_NEXT_ESC_DUE}}</label> 
-                        <input type="date" class="form-control" [ngModel]="record.nextEscDate | date:'yyyy-MM-dd'" (ngModelChange)="record.nextEscDate = $event" [disabled]="readOnly" (change)="codeMaintenanceFormViewComponent.valueChanged()"
+                        <input type="date" class="form-control" [ngModel]="record.nextEscDate | date:'yyyy-MM-dd'" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="readOnly" (change)="codeMaintenanceFormViewComponent.valueChanged()"
                         (focus)="helpModalListener(vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', 'eb7a76a36d7b8d909c135cd8d55968c31ca95a1b92c36401989e1aa263c43687:6')" />
                         <!-- <tip-date-field type="date" class-name="form-control" 
                             [(ngModel)]="nextEscDate"
