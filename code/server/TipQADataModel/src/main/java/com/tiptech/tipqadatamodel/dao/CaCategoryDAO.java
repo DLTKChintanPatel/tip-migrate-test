@@ -102,7 +102,7 @@ public class CaCategoryDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
         if(useCaToCategory.equalsIgnoreCase("T")){
-            /* todo:
+            /* todo: need R&D add DetachedCriteria to conditions.
             DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeCategoryCdRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
             detachedCr.add(Restrictions.eq("caType", caType));

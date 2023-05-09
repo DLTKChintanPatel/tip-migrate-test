@@ -31,12 +31,16 @@ public class CaLinkedDocumentsDAO extends BaseDAO {
     private SessionFactory sessionFactory;
     
     public List<CaLinkedDocuments> getCaDocuments (String businessUnit, Long casn){
-        Session session = sessionFactory.getCurrentSession();
+        /*Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaLinkedDocuments.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("casn", casn));
         List<CaLinkedDocuments> CaDocuments = ca.list();   
-        return CaDocuments;
+        return CaDocuments;*/
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
+        return queryList(CaLinkedDocuments.class, conditions);
     }
       
     public CaLinkedDocuments getCaLinkedDocument(long casn, String modLinkFrom, long modLinkSn, String businessUnit) {
