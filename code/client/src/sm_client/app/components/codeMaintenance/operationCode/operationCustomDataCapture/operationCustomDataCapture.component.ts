@@ -1921,7 +1921,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         }
     }
 
-    enableDisableCustomDataCapture(): void {
+    customDataCaptureCheckBoxToggled(): void {
         this.printLabel = 'F';
         this.printLabelChanged();
     }
