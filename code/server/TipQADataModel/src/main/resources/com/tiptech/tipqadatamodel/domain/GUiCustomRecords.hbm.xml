@@ -34,10 +34,14 @@
             <column length="1" name="ENABLE_CUSTOM_DATA_CAPTURE" not-null="true" default="'F'"/>
         </property>
         <property name="printLabel" type="string">
-            <column length="1" name="PRINT_LABEL"/>
+            <column length="1" name="PRINT_LABEL">
+                <comment>Data segments will be printed to report, if valuse is 'T'.</comment>
+            </column>
         </property>
         <property name="labelHeader" type="string">
-            <column length="100" name="LABEL_HEADER"/>
+            <column length="100" name="LABEL_HEADER">
+                <comment>Report label header to print in report.</comment>
+            </column>
         </property>
     </class>
 
