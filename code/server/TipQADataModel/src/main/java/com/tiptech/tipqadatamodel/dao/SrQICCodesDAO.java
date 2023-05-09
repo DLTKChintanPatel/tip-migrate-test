@@ -14,11 +14,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.lang.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,48 +31,54 @@ public class SrQICCodesDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-     public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList, String RStatus) {
+    public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList, String RStatus) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQICCodes.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+
         if(StringUtils.isNotEmpty(RStatus) && "A".equals(RStatus)){
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        return (List<SrQICCodes>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
+        return queryList(SrQICCodes.class, conditions, session);
     }
      
     public List<SrQICCodes> getSrQICCodesList(List<String> businessUnitList, String RStatus, String code, String desc) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQICCodes.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+
         if(StringUtils.isNotEmpty(RStatus) && "I".equals(RStatus)){
-            cr.add(Restrictions.eq("RStatus", "I"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "I"));
         } else {
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
+
         if(!StringHelper.isNullorEmpty(code)){
             if(code.contains("%") || code.contains("_")){
-                cr.add(Restrictions.like("qicCode", code));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "qicCode", code));
             }else{
-                cr.add(Restrictions.eq("qicCode", code));
+                conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", code));
             }
         }
+
         if(!StringHelper.isNullorEmpty(desc)){
             if(desc.contains("%") || desc.contains("_")){
-                cr.add(Restrictions.like("qicDesc", desc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "qicDesc", desc));
             }else{
-                cr.add(Restrictions.eq("qicDesc", desc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "qicDesc", desc));
             }
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        return (List<SrQICCodes>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
+        return queryList(SrQICCodes.class, conditions, session);
     }
     
     public SrQICCodes getSrQICCode(String qicCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQICCodes.class);
-        cr.add(Restrictions.eq("qicCode", qicCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        SrQICCodes srQICCode = (SrQICCodes) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", qicCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        SrQICCodes srQICCode = querySingle(session, SrQICCodes.class, conditions);
         return srQICCode;
     }
     
@@ -103,19 +107,19 @@ public class SrQICCodesDAO extends BaseDAO{
     
     public boolean isQICCodeUsedBySupplier(String qicCode, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQicRanks.class);
-        cr.add(Restrictions.eq("qicCode", qicCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<SrQicRanks> srQICRanks = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", qicCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<SrQicRanks> srQICRanks = queryList(SrQicRanks.class, conditions, session);
         return srQICRanks.size() > 0;
     }
     
     public boolean isQICCodeUsedBySrCategory(String qicCode, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQicWeights.class);
-        cr.add(Restrictions.eq("qicCode", qicCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<SrQicWeights> srQICWeights = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", qicCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<SrQicWeights> srQICWeights = queryList(SrQicWeights.class, conditions, session);
         return srQICWeights.size() > 0;
     }
 

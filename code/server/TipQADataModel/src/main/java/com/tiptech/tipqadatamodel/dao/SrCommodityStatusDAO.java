@@ -13,12 +13,10 @@ import com.tiptech.tipqadatamodel.domain.SrCommodityStatusAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.type.DateType;
 import org.hibernate.type.LongType;
 import org.hibernate.type.StringType;
@@ -50,11 +48,11 @@ public class SrCommodityStatusDAO extends BaseDAO {
 
     public SrCommodityStatus getCommodityStatus(String commRefNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrCommodityStatus.class);
-        cr.add(Restrictions.eq("commRefNum", commRefNum));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commRefNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         try {
-            return (SrCommodityStatus) cr.uniqueResult();
+            return querySingle(session, SrCommodityStatus.class, conditions);
         } catch (Exception e) {
             throw e;
         }
@@ -62,12 +60,12 @@ public class SrCommodityStatusDAO extends BaseDAO {
 
     public SrCommodityStatus getCommodityStatus(String commRefNum, String supplierNumber, String siteCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrCommodityStatus.class);
-        cr.add(Restrictions.eq("commRefNum", commRefNum));
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("siteCode", siteCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        SrCommodityStatus srCommodityStatus = (SrCommodityStatus) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commRefNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        SrCommodityStatus srCommodityStatus = querySingle(session, SrCommodityStatus.class, conditions);
         return srCommodityStatus;
     }
 
@@ -157,7 +155,7 @@ public class SrCommodityStatusDAO extends BaseDAO {
         sql.append("and s.site_code = :siteCode ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString())
+        NativeQuery query = session.createNativeQuery(sql.toString())
                 .addScalar("SUPPLIER_NUMBER", StringType.INSTANCE)
                 .addScalar("SITE_CODE", StringType.INSTANCE)
                 .addScalar("COMM_REF_NUM", StringType.INSTANCE)
@@ -194,11 +192,11 @@ public class SrCommodityStatusDAO extends BaseDAO {
 
     public List<SrCommodityStatus> getCommodityStatuses(String supplierNumber, String siteCode, String businessUnit) { 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrCommodityStatus.class);
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("siteCode", siteCode));
-        List response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        List response = queryList(SrCommodityStatus.class, conditions, session);
         return response;
     }
     
@@ -229,12 +227,12 @@ public class SrCommodityStatusDAO extends BaseDAO {
 
     private GHostVendorCommodityStatus getGHostVendorCommodityStatus(String businessUnit, String supplier, String site, String commRef) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostVendorCommodityStatus.class);
-        cr.add(Restrictions.eq("commRefNum", commRef));
-        cr.add(Restrictions.eq("supplierNumber", supplier));
-        cr.add(Restrictions.eq("siteCode", site));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GHostVendorCommodityStatus gHost = (GHostVendorCommodityStatus) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "commRefNum", commRef));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplier));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", site));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GHostVendorCommodityStatus gHost = querySingle(session, GHostVendorCommodityStatus.class, conditions);
         return gHost;
     }
 
