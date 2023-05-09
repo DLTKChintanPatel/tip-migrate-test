@@ -837,38 +837,6 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return isSuccess;
     }
 
-    public String getInvStatDesription(String invStat, String businessUnit){
-        StringBuilder sql = new StringBuilder();
-        sql.append(" SELECT DESCRIPTION FROM ");
-        sql.append("    TCM_INV_STAT WHERE ");
-        sql.append(" 	INVENTORY_STATUS= :invStat AND ");
-        sql.append("    AND BUSINESS_UNIT = :businessUnit");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("invStat", invStat);
-        query.setParameter("businessUnit", businessUnit);
-        List<String> records = query.list();
-
-        return (records.size() > 0) ? records.get(0) : null;
-    }
-
-    public String getallocStatDesription(String allocStat, String businessUnit){
-        StringBuilder sql = new StringBuilder();
-        sql.append(" SELECT DESCRIPTION FROM ");
-        sql.append("    TCM_ALLOC_STAT WHERE ");
-        sql.append(" 	ALLOCATION_STATUS= :allocStat AND ");
-        sql.append("    AND BUSINESS_UNIT = :businessUnit");
-
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("allocStat", allocStat);
-        query.setParameter("businessUnit", businessUnit);
-        List<String> records = query.list();
-
-        return (records.size() > 0) ? records.get(0) : null;
-    }
-
     public InvStateAllocStatInfoDTO getStatusDescOfInvStatAndAllocStat(String inventoryItemNumber, String partNumber, String businessUnit){
 
         StringBuilder sql = new StringBuilder();
