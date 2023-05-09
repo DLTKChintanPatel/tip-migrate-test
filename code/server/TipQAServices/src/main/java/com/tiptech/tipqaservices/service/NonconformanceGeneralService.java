@@ -579,8 +579,8 @@ public class NonconformanceGeneralService extends BaseDAO {
         
         if(request.getTemplateUlsn() == 0) {
             //If new
-            List<NcTaskPlanTemplateUpper> entries = nonconformanceGeneralDAO.getTemplateNameList(request.getTemplateName(), null, businessUnits);
-            if(!entries.isEmpty()) {
+            NcTaskPlanTemplateUpper entries = nonconformanceGeneralDAO.getTaskPlanTemplateRecord(request.getTemplateName(), businessUnits);
+            if(entries != null) {
                 response.setMessage("DUPLICATE_RECORD");
                 response.setMessageType(MESSAGE_TYPE.ERROR);
                 return response;
