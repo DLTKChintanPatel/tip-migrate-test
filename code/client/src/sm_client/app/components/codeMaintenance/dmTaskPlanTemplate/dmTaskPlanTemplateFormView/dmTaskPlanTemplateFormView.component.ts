@@ -426,20 +426,6 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         this.saveDmTaskPlanTemplateLower(isResequencing ? [] : [param]);
     }
 
-    isTaskCodeAlreadyExists(taskCode: string) {
-        let exists = false;
-        for (let j = 0; j < this.currentDmTaskPlanTemplateRelationGridData.length; j++) {
-            if (j == this.selectedRelationIndex) {
-                continue;
-            }
-            exists = this.currentDmTaskPlanTemplateRelationGridData[j].taskCode == taskCode;
-            if (exists) {
-                break;
-            }
-        }
-        return exists;
-    }
-
     prepareSaveRequestParams(recordsToSave: GTaskPlanTemplateLowerDetailsDTO[]) {
         let params: GTaskPlanTemplateLowerListResponseDTO = {
             lowerTemplateList:      [ ...this.updatedDmTaskPlanTemplateRelationGridData ],
@@ -451,28 +437,21 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             multipleInsert:         this.multiSelectFormViewFindForm,
         }
         this.updatedDmTaskPlanTemplateRelationGridData = [];
-        let exists = false;
+        let valid = true;
         let warningMessage = "";
         for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].taskCode) {
                 recordsToSave[i].templateULSN = this.record.templateULSN;
-                exists = this.isTaskCodeAlreadyExists(recordsToSave[i].taskCode);
-                if (!exists) {
-                    let loginIdRelation: GTaskPlanTemplateLowerDetailsDTO = {
-                        ...recordsToSave[i]
-                    };
-                    params.lowerTemplateList.push(loginIdRelation);
-                } else {
-                    warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_RECORD_EXIST);
-                    exists = true;
-                    break;
-                }
+                let loginIdRelation: GTaskPlanTemplateLowerDetailsDTO = {
+                    ...recordsToSave[i]
+                };
+                params.lowerTemplateList.push(loginIdRelation);
             } else {
                 warningMessage = this.getVariMessage(this.vari[0].INVALID_TASK_CODE);
-                exists = true;
+                valid = false;
                 break;
             }
-            if (exists) {
+            if (!valid) {
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 if (this.relationNewRecord) {
                     this.setParamOnError();
@@ -483,7 +462,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         }
         return {
-            exists: exists,
+            valid: valid,
             params: params,
         }
     }
@@ -491,8 +470,8 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     saveDmTaskPlanTemplateLower(recordsToSave: GTaskPlanTemplateLowerDetailsDTO[]) {
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
         let params: GTaskPlanTemplateLowerListResponseDTO = requestParams.params;
-        let exists = requestParams.exists;
-        if (!exists) {
+        let valid = requestParams.valid;
+        if (valid) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
             TipAttachmentBarComponent.saveAttachmentBars([this.instructionAttachment])
                 .then(() => {

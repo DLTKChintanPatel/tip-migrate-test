@@ -40,6 +40,7 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
     customStore: CustomStore;
     agentLogGridHelper: GridHelper;
     gridAgentLogConfig: TipGridConfig<AgentLogDTO>;
+    daysList: string[];
 
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;
 
@@ -62,6 +63,7 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
         this.agentLogGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridAgentLogContainer, 
         this.gridAgentLogGenericName, this.agentLogGridComponent.getGridInstance());
         this.gridAgentLogConfig = this.getGridConfigs();
+        this.getAgentDetailForEscalation();
 
     }
 
@@ -76,6 +78,7 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
         this.gridAgentLogContainer = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_GENERIC_NAME;
         this.configAgentGrid();
+        this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
        
     }
 
@@ -207,9 +210,11 @@ export class AgentLogComponent extends EmailIntegrationEscalationCommonControlle
     }
 
     refreshLogs(): void {
-        this.agentLogGridComponent.getGridInstance().refresh();
-        if (this.domain.agentData) {
-            this.refreshDataFields();
+        if(this.agentLogGridComponent && this.agentLogGridComponent.getGridInstance()) {
+            this.agentLogGridComponent.getGridInstance().refresh();
+            if (this.domain.agentData) {
+                this.refreshDataFields();
+            }
         }
     }
 

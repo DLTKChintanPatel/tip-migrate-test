@@ -92,7 +92,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
-        gridConfig.keyExpr = [ 'auditTypeCode', 'businessUnit' ];
+        gridConfig.keyExpr = [ 'auditTypeCode', 'typeRev' ];
         gridConfig.focusedRowEnabled = true;
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -163,7 +163,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
     changeSelectedRow() {
         let dataGrid = this.amTypeListGrid.getGridInstance();
 
-        let key = [ this.domain.currentSelectedRecord.auditTypeCode, this.domain.currentSelectedRecord.businessUnit ];
+        let key = [ this.domain.currentSelectedRecord.auditTypeCode, this.domain.currentSelectedRecord.typeRev ];
         dataGrid.selectRows([ key ], false);
         dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
     }

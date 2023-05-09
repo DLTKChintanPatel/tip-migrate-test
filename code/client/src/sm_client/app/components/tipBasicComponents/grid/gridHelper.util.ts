@@ -189,7 +189,7 @@ export class GridHelper extends TipDxListHelper{
             "widget":   "dxCheckBox",
             "options":  {
                 "value":          showRouteOperations,
-                "text":           lang["SHOW_ROUTE_OPERATIONS"],
+                "text":           lang["SHOW_ROUTING_STEPS"],// Previously it was named Show Route Opearations
                 "checkOnClick":   true,
                 "onValueChanged":  (data) => {
                     onValueChangedFunction(data);

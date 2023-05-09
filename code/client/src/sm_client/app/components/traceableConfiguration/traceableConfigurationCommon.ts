@@ -280,7 +280,9 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         return;
                     }
                     if ( element.allowRevDifference == "F" ) {
-                        if ( element.llDesignRevision != element.llPartRevision ) {
+                        let llDesignRevision = isNullOrEmptyString(element.llDesignRevision) ? null : element.llDesignRevision;
+                        let llPartRevision = isNullOrEmptyString(element.llPartRevision) ? null : element.llPartRevision;
+                        if (llDesignRevision != llPartRevision) {
                             elementList.push( element.llPartNumber );
                         }
                     }

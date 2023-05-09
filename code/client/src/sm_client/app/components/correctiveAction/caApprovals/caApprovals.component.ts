@@ -1041,7 +1041,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     }
 
 	saveComments(): void {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.updateCommentsAttachment]).then(() => {
 			let coRecordParams = lodash.clone( this.caRecord );
             super.formatDatesDB ( coRecordParams );
             // coRecordParams.caDateReq = coRecordParams.caDateReq ? this.dateToFrmtDate( coRecordParams.caDateReq ) : null;
@@ -1070,7 +1070,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
     }
 
 	clearComments(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.updateCommentsAttachment]).then(() => {
             this.caData.descriptionText = this.previousComments;
             this.caRecord.attachGrpAppr = this.previousMemoAttachement;
         });

@@ -347,7 +347,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     assignTypeCodeChangeEvent() {
         let combinedArrayOfAllSection = [ this.RIDrawerView, this.criticalView, this.revisionView ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateRiSetup);
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateRiSetup.bind(this));
     }
 
     setTypeCodes() {
@@ -399,54 +399,53 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         }
     }
 
-    updateRiSetup(scope) {
-        let self = scope;
-        if (!self.isFromRiUIConfig) {
-            self.setTypeCodes();
+    updateRiSetup() {
+        if (!this.isFromRiUIConfig) {
+            this.setTypeCodes();
             return;
         }
-        self.updateCustomElementValidations(self);
-        self.riParametersDomain.recordIsEdited = true;
-        self.domain.riSetup.lockSiteCode = self.domain.lookUpUIElementById.get("siteCode").isLocked ? 'T' : 'F';
-        self.domain.riSetup.lockPoFld = self.domain.lookUpUIElementById.get("poNumber").isLocked ? 'T' : 'F';
-        self.domain.riSetup.lockPoLineFld = self.domain.lookUpUIElementById.get("lineNumber").isLocked ? 'T' : 'F';
-        self.domain.riSetup.lockProjectFld = self.domain.lookUpUIElementById.get("wdsProject").isLocked ? 'T' : 'F';
-        self.domain.riSetup.lockContractFld = self.domain.lookUpUIElementById.get("contract").isLocked ? 'T' : 'F';
-        self.domain.riSetup.lockPartCritCodeFld = self.domain.lookUpUIElementById.get("partCriticalityCode").isLocked ? 'T' : 'F';
-        self.domain.riSetup.lockPartGroupFld = self.domain.lookUpUIElementById.get("partGroup").isLocked ? 'T' : 'F';
+        this.updateCustomElementValidations(this);
+        this.riParametersDomain.recordIsEdited = true;
+        this.domain.riSetup.lockSiteCode = this.domain.lookUpUIElementById.get("siteCode").isLocked ? 'T' : 'F';
+        this.domain.riSetup.lockPoFld = this.domain.lookUpUIElementById.get("poNumber").isLocked ? 'T' : 'F';
+        this.domain.riSetup.lockPoLineFld = this.domain.lookUpUIElementById.get("lineNumber").isLocked ? 'T' : 'F';
+        this.domain.riSetup.lockProjectFld = this.domain.lookUpUIElementById.get("wdsProject").isLocked ? 'T' : 'F';
+        this.domain.riSetup.lockContractFld = this.domain.lookUpUIElementById.get("contract").isLocked ? 'T' : 'F';
+        this.domain.riSetup.lockPartCritCodeFld = this.domain.lookUpUIElementById.get("partCriticalityCode").isLocked ? 'T' : 'F';
+        this.domain.riSetup.lockPartGroupFld = this.domain.lookUpUIElementById.get("partGroup").isLocked ? 'T' : 'F';
 
-        self.domain.riSetup.supplierValidate = self.domain.lookUpUIElementById.get("supplier").validationType;
-        self.domain.riSetup.poNumberValidate = self.domain.lookUpUIElementById.get("poNumber").validationType;
-        self.domain.riSetup.commCodeValidate = self.domain.lookUpUIElementById.get("commRefNum").validationType;
-        self.domain.riSetup.projectValidate = self.domain.lookUpUIElementById.get("wdsProject").validationType;
-        self.domain.riSetup.contractValidate = self.domain.lookUpUIElementById.get("contract").validationType;
-        self.domain.riSetup.partGroupValidate = self.domain.lookUpUIElementById.get("partGroup").validationType;
-        self.domain.riSetup.hostOrderNumValidate = self.domain.lookUpUIElementById.get("hostOrderNumber").validationType;
-        self.domain.riSetup.factoryValidate = self.domain.lookUpUIElementById.get("factoryCode").validationType;
-        self.domain.riSetup.programValidate = self.domain.lookUpUIElementById.get("programCode").validationType;
-        self.domain.riSetup.locationValidate = self.domain.lookUpUIElementById.get("location").validationType;
-        self.domain.riSetup.warehouseValidate = self.domain.lookUpUIElementById.get("warehouse").validationType;
-        self.domain.riSetup.supplierPartNumValidate = self.domain.lookUpUIElementById.get("supplierPartNumber").validationType;
-        self.domain.riSetup.manufactrValidate = self.domain.lookUpUIElementById.get("manufacturer").validationType;
-        self.domain.riSetup.salesOrdNumValidate = self.domain.lookUpUIElementById.get("salesOrderNumber").validationType;
-        self.domain.riSetup.salesOrdLineNumValidate = self.domain.lookUpUIElementById.get("salesOrderLineNumber").validationType;
-        self.domain.riSetup.manProcessRefValidate = self.domain.lookUpUIElementById.get("mfgProcessRef").validationType;
-        self.domain.riSetup.manPartNumValidate = self.domain.lookUpUIElementById.get("mfgPartNumber").validationType;
-        self.domain.riSetup.partFamilyValidate = self.domain.lookUpUIElementById.get("partFamily").validationType;
-        self.domain.riSetup.partCritCodeValidate = self.domain.lookUpUIElementById.get("partCriticalityCode").validationType;
+        this.domain.riSetup.supplierValidate = this.domain.lookUpUIElementById.get("supplier").validationType;
+        this.domain.riSetup.poNumberValidate = this.domain.lookUpUIElementById.get("poNumber").validationType;
+        this.domain.riSetup.commCodeValidate = this.domain.lookUpUIElementById.get("commRefNum").validationType;
+        this.domain.riSetup.projectValidate = this.domain.lookUpUIElementById.get("wdsProject").validationType;
+        this.domain.riSetup.contractValidate = this.domain.lookUpUIElementById.get("contract").validationType;
+        this.domain.riSetup.partGroupValidate = this.domain.lookUpUIElementById.get("partGroup").validationType;
+        this.domain.riSetup.hostOrderNumValidate = this.domain.lookUpUIElementById.get("hostOrderNumber").validationType;
+        this.domain.riSetup.factoryValidate = this.domain.lookUpUIElementById.get("factoryCode").validationType;
+        this.domain.riSetup.programValidate = this.domain.lookUpUIElementById.get("programCode").validationType;
+        this.domain.riSetup.locationValidate = this.domain.lookUpUIElementById.get("location").validationType;
+        this.domain.riSetup.warehouseValidate = this.domain.lookUpUIElementById.get("warehouse").validationType;
+        this.domain.riSetup.supplierPartNumValidate = this.domain.lookUpUIElementById.get("supplierPartNumber").validationType;
+        this.domain.riSetup.manufactrValidate = this.domain.lookUpUIElementById.get("manufacturer").validationType;
+        this.domain.riSetup.salesOrdNumValidate = this.domain.lookUpUIElementById.get("salesOrderNumber").validationType;
+        this.domain.riSetup.salesOrdLineNumValidate = this.domain.lookUpUIElementById.get("salesOrderLineNumber").validationType;
+        this.domain.riSetup.manProcessRefValidate = this.domain.lookUpUIElementById.get("mfgProcessRef").validationType;
+        this.domain.riSetup.manPartNumValidate = this.domain.lookUpUIElementById.get("mfgPartNumber").validationType;
+        this.domain.riSetup.partFamilyValidate = this.domain.lookUpUIElementById.get("partFamily").validationType;
+        this.domain.riSetup.partCritCodeValidate = this.domain.lookUpUIElementById.get("partCriticalityCode").validationType;
 
         // applies to SI
-        self.domain.riSetup.appliesToSiLoc = self.domain.lookUpUIElementById.get("location").appliesToSi ? 'T' : 'F';
-        self.domain.riSetup.appliesToSiMan = self.domain.lookUpUIElementById.get("manufacturer").appliesToSi ? 'T' : 'F';
-        self.domain.riSetup.appliesToSiFac = self.domain.lookUpUIElementById.get("factoryCode").appliesToSi ? 'T' : 'F';
-        self.domain.riSetup.appliesToSiProj = self.domain.lookUpUIElementById.get("wdsProject").appliesToSi ? 'T' : 'F';
-        self.domain.riSetup.appliesToSiSup = self.domain.lookUpUIElementById.get("supplier").appliesToSi ? 'T' : 'F';
-        self.domain.riSetup.appliesToSiPoNumber = self.domain.lookUpUIElementById.get("poNumber").appliesToSi ? 'T' : 'F';
-        self.domain.riSetup.appliesToSiProgram = self.domain.lookUpUIElementById.get("programCode").appliesToSi ? 'T' : 'F';
-        self.domain.riSetup.appliesToSiPartFamily = self.domain.lookUpUIElementById.get("partFamily").appliesToSi ? 'T' : 'F';
-        self.domain.riSetup.appliesToSiContract = self.domain.lookUpUIElementById.get("contract").appliesToSi ? 'T' : 'F';
-        self.domain.riSetup.appliesToSiPartCritCode = self.domain.lookUpUIElementById.get("partCriticalityCode").appliesToSi ? 'T' : 'F';
-        self.domain.riSetup.appliesToSiPartGroup = self.domain.lookUpUIElementById.get("partGroup").appliesToSi ? 'T' : 'F';
+        this.domain.riSetup.appliesToSiLoc = this.domain.lookUpUIElementById.get("location").appliesToSi ? 'T' : 'F';
+        this.domain.riSetup.appliesToSiMan = this.domain.lookUpUIElementById.get("manufacturer").appliesToSi ? 'T' : 'F';
+        this.domain.riSetup.appliesToSiFac = this.domain.lookUpUIElementById.get("factoryCode").appliesToSi ? 'T' : 'F';
+        this.domain.riSetup.appliesToSiProj = this.domain.lookUpUIElementById.get("wdsProject").appliesToSi ? 'T' : 'F';
+        this.domain.riSetup.appliesToSiSup = this.domain.lookUpUIElementById.get("supplier").appliesToSi ? 'T' : 'F';
+        this.domain.riSetup.appliesToSiPoNumber = this.domain.lookUpUIElementById.get("poNumber").appliesToSi ? 'T' : 'F';
+        this.domain.riSetup.appliesToSiProgram = this.domain.lookUpUIElementById.get("programCode").appliesToSi ? 'T' : 'F';
+        this.domain.riSetup.appliesToSiPartFamily = this.domain.lookUpUIElementById.get("partFamily").appliesToSi ? 'T' : 'F';
+        this.domain.riSetup.appliesToSiContract = this.domain.lookUpUIElementById.get("contract").appliesToSi ? 'T' : 'F';
+        this.domain.riSetup.appliesToSiPartCritCode = this.domain.lookUpUIElementById.get("partCriticalityCode").appliesToSi ? 'T' : 'F';
+        this.domain.riSetup.appliesToSiPartGroup = this.domain.lookUpUIElementById.get("partGroup").appliesToSi ? 'T' : 'F';
     }
 
     loadUILayoutRIIdent() {
@@ -515,9 +514,9 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.updateRecordsToElementsRelation();
 
-        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView);
-        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
+        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView, true);
+        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
 
         let uiLayout = { "RIDrawerView": RIDrawerView, "revisionView": revisionView, "criticalView": criticalView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

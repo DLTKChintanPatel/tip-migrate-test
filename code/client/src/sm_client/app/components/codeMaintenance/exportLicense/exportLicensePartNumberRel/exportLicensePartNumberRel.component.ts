@@ -190,7 +190,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                         this.selectedRelation = newRecord[0];
                     }
                 }
-                e.component.selectRows([this.selectedRelation], false);
+                e.component.selectRows(e.key, false);
 
                 if ((this.selectedRelation.businessUnit != this.userData.businessUnit)) {
                     this.disableDeleteButton = true;
@@ -283,7 +283,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                         this.selectedRelationLower = newRecord[0];
                     }
                 }
-                e.component.selectRows([this.selectedRelationLower], false);
+                e.component.selectRows([e.key], false);
 
                 if ((this.selectedRelationLower.businessUnit != this.userData.businessUnit)) {
                     this.disableDeleteButtonLower = true;
@@ -512,7 +512,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
         if (this.domain.exportLicenseRelations) {
             let alreadyAdded = new Map<string, boolean>();
             for (let i = 0;i < this.partNumberRelationList.length;i++) {
-                if (this.partNumberRelationList[i].acExportLicenseDetailPk == 0 && this.partNumberRelationList[i].partNumber && !alreadyAdded.get(this.partNumberRelationList[0].partNumber)) {
+                if (this.partNumberRelationList[i].acExportLicenseDetailPk == 0 && this.partNumberRelationList[i].partNumber && !alreadyAdded.get(this.partNumberRelationList[i].partNumber)) {
                     this.domain.exportLicenseRelations.push(this.partNumberRelationList[i]);
                     alreadyAdded.set(this.partNumberRelationList[i].partNumber, true);
                 } else if (this.partNumberRelationList[i].acExportLicenseDetailPk > 0) {

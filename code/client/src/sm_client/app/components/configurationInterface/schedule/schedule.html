@@ -56,7 +56,7 @@
                 <div
                     *ngIf="interfaceAgentOptionsData.ScheduleType == 'Minutes' || interfaceAgentOptionsData.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <input [disabled]="screenIsViewOnly || domain.disableAgent" type="text" validateNumber class="form-control"
+                        <input [disabled]="screenIsViewOnly || domain.disableAgent" type="text" validate-number class="form-control"
                             (ngModelChange)="hourMinuteTimeValidation()" placeholder="Default: {{defaultIntervalTime}}"
                             onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="ScheduleIntervalNumber"
                             style="color: rgb(153, 153, 153); min-width: 100px;"/>
@@ -84,7 +84,7 @@
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                    <input type="text" validateNumber class="form-control" min="1" max="90" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeLog"/>
+                    <input type="text" validate-number class="form-control" min="1" max="90" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeLog"/>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>
@@ -95,7 +95,7 @@
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
                 </div>
                 <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                    <input type="text" validateNumber class="form-control" min="0" max="9999999999" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec"/>
+                    <input type="text" validate-number class="form-control" min="0" max="9999999999" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec"/>
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>

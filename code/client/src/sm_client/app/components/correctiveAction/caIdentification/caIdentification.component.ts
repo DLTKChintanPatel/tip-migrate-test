@@ -3959,12 +3959,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.updateRecordsToElementsRelation();
 		let caType = this.caType.type;
 		let typeRev = this.caType.typeRev;
-		let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-		let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView);
-		let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-		let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
-		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+		let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+		let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView, true);
+		let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+		let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView, true);
+		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
 		let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": adminDrawerView, "popupView": popupView };
 		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

@@ -10,6 +10,7 @@ import {UIRouter} from '@uirouter/angular';
 import { EndUsePartModelDomain } from './endUsePartModel.domain';
 import lodash from "lodash";
 import { objectIsEmpty } from '../../../utils/objectUtils'
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 
 @Component({
@@ -119,7 +120,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
     }
 
     openDeleteConfirmModal() {
-        this.showWarningMessage("DELETE_REC_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.showWarningMessage("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord(false);
@@ -128,7 +129,14 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
     }
 
     reactivateSelectedRecord() {
-        this.deleteSelectedRecord(true);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].END_USE_PARTMODEL);
+        this.showWarningMessage(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        .then(response => {
+            if (response == MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSelectedRecord(true);
+            }
+        });
     }
 
     deleteSelectedRecord(reactivate: boolean) {

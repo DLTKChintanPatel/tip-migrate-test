@@ -72,7 +72,9 @@ export class BusinessUnitComponent implements OnInit {
     }
 
     expandRow(businessUnit: string) {
-        this.selectBuGrid.getGridInstance().expandRow(businessUnit);
+        if (this.selectBuGrid) {
+            this.selectBuGrid.getGridInstance().expandRow(businessUnit);
+        }
     }
 
     getGridColumns(): TipGridColumn[] {
