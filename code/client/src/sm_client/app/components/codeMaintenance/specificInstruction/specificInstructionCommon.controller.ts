@@ -1,0 +1,280 @@
+import { UIRouter } from "@uirouter/core";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import BaseComponentController from "../../baseComponent.controller";
+import { SpecificInstructionDomain } from "./specificInstruction.domain";
+import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
+import { MdManufacturingPlanDomain } from "../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import lodash from "lodash";
+import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { isNullOrEmpty } from "../../../utils/objectUtils";
+import { map } from "rxjs/operators";
+
+export class SpecificInstructionCommonController extends BaseComponentController {
+
+    domain: SpecificInstructionDomain;
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
+    tipSharedService: TipSharedService;
+    messageDialogBoxService: any;
+    isFromMfgPlan: boolean;
+    urlNavigateToDetails: any;
+    urlNavigateToQuery: any;
+    urlNavigateToList: any;
+    operationStepsGridContainer: string;
+    operationStepsGridGenericName: string;
+    operationStepsGridConfig: any;
+
+    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain){
+        super(name, angularDataService, uiRouter, specificInstructionDomain, tipSharedService);
+        this.tipSharedService = tipSharedService;
+        this.domain = specificInstructionDomain;
+        this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
+        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
+        this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
+        this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
+        this.operationStepsGridConfig = this.getOperationStepsGridConfig();  
+    }
+
+    onInit(): void{
+        super.onInit();
+        this.initStateForManufacturingPlan();
+    }
+
+    isInMfgPlanSpecificInstruction() {
+        let currentUrl = this.tipSharedService.stateInfoService.stateInfo.currentState;
+        return !(currentUrl.includes('app.codemaintenance.specificinstruction'));
+    }
+
+    setCurrentOpFilter(flag) {
+        this.domain.showCurrentOperationSelected  = flag;
+    }
+
+    getOperationStepsOfRoutingUnderMFGPlan() {
+        if (this.isInMfgPlanSpecificInstruction()
+         && this.domain.reloadOpSteps) {
+            this.domain.reloadOpSteps = false;
+            if (this.mdManufacturingPlanDomain) {
+                let params = {
+                    "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+                    "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
+                    "businessUnit": this.userData.businessUnit
+                };
+                if (params.planNumber && params.planRevision && params.businessUnit) {
+                    this.angularDataService.getManufacturingPlanRouteCode(params).pipe(map(response => response.body )).subscribe(data=> {
+                        console.log(data);
+                        if (data.message) {
+                            this.warningMessage = data.message;
+                            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (!data) {
+                                data = {};
+                            }
+                            this.domain.operationStepsGridData = data.operationSteps ? data.operationSteps : [];
+                            if (this.domain.operationStepsGridData.length > 0) {
+                                this.domain.selectedStep = this.domain.operationStepsGridData[0];
+                                this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+                                this.domain.deleteDisable = !this.canEditSpecInst();
+                                this.domain.operationStepsLoaded = true;
+                                let dataGrid = this.domain.operationStepsGridComponent.getGridInstance();
+                                if (dataGrid) {
+                                    dataGrid.refresh();
+                                }
+                            }
+                        }
+                    });
+                }
+            } else {
+                this.domain.operationStepsGridData = [];
+            }
+        }
+    }
+
+    canCreateSpecificInstruction() {
+        return !(
+            this.domain.accessType != 'E' ||
+            lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
+            (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
+        ) && (!this.isFromMfgPlan || this.canEditSpecInstBasedOnSfeParam());
+    }
+
+    canEditSpecInst() {
+        return this.canEditSpecInstBasedOnSfeParam();
+    }
+
+    canEditSpecInstBasedOnSfeParam() {
+        let record = this.isFromMfgPlan ? this.domain.selectedStep : this.domain.currentSelectedSpecificInstructionRecord;
+        return !this.domain.alwEditRouteInspStepOnly
+                || this.domain.allowedOpMethods.includes(lodash.get(record, "launchExternalType", ""));
+    }
+
+    getSplitScreenOpStepsGridColums(lang : Map<string, string>) {
+        let columns: Array<TipGridColumn> = [ {
+              "alignment": 'center',
+              "dataField": 'stepOrder',
+              "caption":   lang["STEP_ORDER"]
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'stepOrderDesc',
+              "caption":   lang["STEP_ORDER_DESCRIPTION"]
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'stepOrderSub',
+              "caption":   lang["SUB_STEP_ORDER"]
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'operationCode',
+              "caption":   lang["OPERATION_CODE"]
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'operationDesc',
+              "caption":   lang["OPERATION_CODE_DESCRIPTION"]
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'launchExternalType',
+              "caption":   lang["OPERATION_METHOD"]
+          }
+          ];
+          return columns;
+      }
+
+    getOperationStepsGridConfig() {
+        var self = this;
+        let gridConfig = GridComponent.getGridDefaultConfig(this.operationStepsGridContainer); //Load default config from Grid Component
+        //When user reload the page then vari is null that's why we are passing empty object to prevent exception
+        gridConfig.columns = this.getSplitScreenOpStepsGridColums(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['selection'] = { "mode": 'single' };
+        
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e);
+            if ((!e.component.getSelectedRowsData() || (e.component.getSelectedRowsData() && e.component.getSelectedRowsData().length < 1)) && !self.objectIsEmpty(self.domain.selectedStep)) {
+                let selectedIndex = self.domain.operationStepsGridData.indexOf(self.domain.selectedStep);
+                e.component.selectRowsByIndexes([ selectedIndex ]);
+            }
+            let selectedOperationStepInPlanRouting = lodash.get(this, 'mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose', null);
+            if (this.domain.operationStepsLoaded && selectedOperationStepInPlanRouting) {
+                let indexOfSelectedStep = e.component.getVisibleRows()
+                    .filter(row => row.rowType == 'data')
+                    .findIndex(row => row.data.stepOrder == selectedOperationStepInPlanRouting.stepOrder
+                        && row.data.stepOrderSub == selectedOperationStepInPlanRouting.stepOrderSub
+                        && row.data.operationCode == selectedOperationStepInPlanRouting.operationCode);
+                if (indexOfSelectedStep > -1) {
+                    e.component.selectRowsByIndexes([ indexOfSelectedStep ]);
+                    lodash.set(this, 'mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose', null);
+                }
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            let selectedIndex = self.domain.operationStepsGridData.indexOf(e.selectedRowsData[0]);
+            self.domain.selectedStep = self.domain.operationStepsGridData[selectedIndex];
+            // e.component.selectRowsByIndexes([selectedIndex]);
+            self.domain.syncSpecificInstructionSelection = (self.isInMfgPlanSpecificInstruction()
+                && !self.domain.showCurrentOperationSelected
+                && !self.domain.syncOperationStepSelection);
+            self.domain.createNewDisable = !self.canCreateSpecificInstruction();
+            self.domain.deleteDisable = !self.canEditSpecInst();
+            self.domain.dispatchEvent("OPERATION_STEP_SELECTION_CHANGED");
+            self.domain.syncOperationStepSelection = false;
+        };
+        gridConfig.onRowClick = ( e ) => {
+        };
+        return gridConfig;
+    }
+
+    broadCastToRefreshSpecList() {
+        this.domain.goToFormViewWithSingleInst = true;
+        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+    }
+
+    initStateForManufacturingPlan() {
+        if (this.isInMfgPlanSpecificInstruction()) {
+            this.domain.hideField = {
+                "planNumber":     false,
+                "approvalStatus": false,
+                "approvalType":   false,
+                "planRevision":   false
+            };
+
+            this.urlNavigateToQuery = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery";
+            this.urlNavigateToList = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist";
+            this.urlNavigateToDetails = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails";
+        } else {
+            this.domain.hideField = {
+                "planNumber":     true,
+                "approvalStatus": true,
+                "approvalType":   true,
+                "planRevision":   true
+            };
+
+            this.urlNavigateToQuery = "app.codemaintenance.specificinstruction.specificinstructionquery";
+            this.urlNavigateToList = "app.codemaintenance.specificinstruction.specificinstructionlist";
+            this.urlNavigateToDetails = "app.codemaintenance.specificinstruction.specificinstructiondetails";
+        }
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedSpecificInstructionRecord = record;
+        this.domain.dispatchEvent("SPECIFIC_INSTRUCTION_RECORD_CHANGED");
+        if (this.domain.syncOperationStepSelection) {
+            this.selectOperationStepBasedOnSelectedInstructionRecord();
+        }
+    }
+
+    selectOperationStepBasedOnSelectedInstructionRecord() {
+        if (this.isInMfgPlanSpecificInstruction() && this.domain.isListCreatedOutsideOfPlan) {
+            return;
+        }
+
+        let curSpecificInst = this.domain.currentSelectedSpecificInstructionRecord;
+        let selectedRowsData = this.getMatchedOperationStepRows(curSpecificInst);
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            let selectedIndex = this.domain.operationStepsGridData.indexOf(selectedRowsData[0]);
+            this.domain.selectedStep = this.domain.operationStepsGridData[selectedIndex];
+            let dataGrid = this.domain.operationStepsGridComponent.getGridInstance();
+            dataGrid.selectRows(this.domain.selectedStep, false);
+        } else {
+            this.domain.selectedStep = {};
+            this.deselectAllOperationStepRows();
+        }
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+        this.domain.deleteDisable = !this.canEditSpecInst();
+        this.domain.syncOperationStepSelection = false;
+    }
+
+    getMatchedOperationStepRows(curSpecificInst) {
+        let selectedRowsData = this.domain.operationStepsGridData.filter(item => item.operationCode == curSpecificInst.operationCode
+            && item.stepOrder == curSpecificInst.stepOrder
+            && item.stepOrderSub == curSpecificInst.stepOrderSub);
+
+        if (isNullOrEmpty(curSpecificInst.stepOrder) && isNullOrEmpty(curSpecificInst.stepOrderSub) && selectedRowsData.length == 0) {
+            selectedRowsData = this.domain.operationStepsGridData.filter(item => item.operationCode == curSpecificInst.operationCode);
+        }
+        return selectedRowsData;
+    }
+
+    deselectAllOperationStepRows() {
+        let dataGrid = this.domain.operationStepsGridComponent.getGridInstance();
+        let keys = dataGrid.getSelectedRowKeys();
+        dataGrid.deselectRows(keys);
+    }
+
+    checkGoingToStateToSaveModifiedData (transitionInfo) {
+        let goingToState = transitionInfo.goingToState;
+        if ( goingToState == "app.codemaintenance.specificinstruction.specificinstructiondetails" ) {
+            return false;
+        }
+        return true;
+    }
+
+}   

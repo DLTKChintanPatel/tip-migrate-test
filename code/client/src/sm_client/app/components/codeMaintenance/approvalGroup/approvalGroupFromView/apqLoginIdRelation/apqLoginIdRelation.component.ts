@@ -206,6 +206,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
                         e.component.selectRows([this.selectedRelation], false);
                         this.selectedRelationIndex = e.row.rowIndex; 
                     } else {
+                        args.component.option('value', !args.value);
                         e.cancel = true;
                     }
                 };

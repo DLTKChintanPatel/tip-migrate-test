@@ -975,7 +975,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                         if (this.gtLocationList.length === 1) {
                             this.record.stockRoomLocation = this.gtLocationList[0].location;
                         }
-                        this.gtLocationList.unshift({});
+                        this.gtLocationList.unshift({location: ""});
                     }
                 });
         } else {
@@ -984,7 +984,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             } else {
                 this.gtLocationList = [];
             }
-            this.gtLocationList.unshift({});
+            this.gtLocationList.unshift({location: ""});
         }
     }
 
