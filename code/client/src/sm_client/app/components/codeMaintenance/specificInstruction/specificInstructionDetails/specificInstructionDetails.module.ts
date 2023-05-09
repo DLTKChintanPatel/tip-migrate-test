@@ -30,7 +30,6 @@ import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
       AssetFamilyFindFormModule,
       TipOperationUpdateFormModule,
       DxTextBoxModule,
-      NgxSummernoteModule,
       TipQaUiModule,
       UIRouterModule.forChild({
         states: [

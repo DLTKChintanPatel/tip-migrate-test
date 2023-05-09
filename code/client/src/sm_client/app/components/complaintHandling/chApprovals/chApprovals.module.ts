@@ -8,6 +8,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { ChApprovalsComponent } from "./chApprovals.component";
 import { chApprovalsState } from "./chApprovals.state";
+import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 @NgModule ({
     imports: [
@@ -16,6 +17,7 @@ import { chApprovalsState } from "./chApprovals.state";
         FormsModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
+        TipInfoDrilldownModule,
         ReassigneeFindFormModule,
         UIRouterModule.forChild({
             states: [
