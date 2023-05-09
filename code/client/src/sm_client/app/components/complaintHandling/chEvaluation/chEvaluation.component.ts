@@ -1097,27 +1097,15 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         } );
     }
 
-    validateChEvaluationData(): Promise<any> {
+    validateChEvaluationData (): Promise<any> {
+        this.origIdx = this.currentNumber;
+        let promise1 = this.preloadAllMemos();
         return new Promise<any>((resolve, reject) => {
-            this.origIdx = this.currentNumber;
-            let promise1 = this.preloadAllMemos();
-            promise1.then(() => {
-                new Promise<void>((innerResolve, innerReject) => {
-                    this.validateChEvaluationRequired( 0, innerResolve, innerReject );
-                    innerResolve();
-                }).then(() => {
-                    new Promise<void>((innerResolve, innerReject) => {
-                        this.validateComplaintCode(0, innerResolve, innerReject);
-                        innerResolve();
-                    }).catch(() => {
-                        reject("chEvaluation not valid");
-                    });
-                }).catch(() => {
-                    reject("chEvaluation not valid");
-                });
-            }).catch(() => {
+            promise1.then( () => {
+                this.validateChEvaluationRequired( 0, resolve, reject );
+            }, () => {
                 reject("chEvaluation not valid");
-            });
+            } );
         });
     }
 
@@ -1128,36 +1116,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 this.validateChEvaluationRequired( 0, resolve, reject );
             },  1 );
         })
-    }
-
-    validateComplaintCode(index: number, resolve: Function, reject: Function): void {
-        if($('#warningMessChDiscrep').is(':visible')){
-            //* do not continue validation if there are other warning being shown to user
-            return;
-        }
-
-        if (index<this.chData.chEvaluation.length) {
-            this.currentNumber = index;
-            this.chEvaluation = this.getChEvaluation(index);
-            let complaintValidate: string = this.domain.getChData().chTypeObject.complaintValidate;
-            if(this.chEvaluation.complaintCode==''){
-                if(complaintValidate=='L'){
-                    this.messageDialogBoxService.show("No Complaint Code selected. Do you want to continue?", MESSAGE_DIALOG_BOX.YESNO).then(response=>{
-                        if (response == MESSAGE_DIALOG_BOX.YES){
-                            this.clickWarningYes();
-                        }
-                    });
-                    reject("continue editing chEvaluation");
-                } else if(complaintValidate=='V'){
-                    this.messageDialogBoxService.show("Please select a Complaint Code.", MESSAGE_DIALOG_BOX.OK);
-                    reject("continue editing chEvaluation");
-                }
-                return;
-            }
-            this.validateComplaintCode(index+1, resolve, reject);
-        } else {
-            this.loadSavedChEvaluation(resolve);
-        }
     }
 
     validateChEvaluationRequired ( index: number, resolve: Function, reject: Function ): void {
