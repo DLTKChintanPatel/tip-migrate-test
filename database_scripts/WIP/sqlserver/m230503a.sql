@@ -286,7 +286,7 @@ Begin
     if @cnt < 1
     BEGIN
       INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, MRU_NAME, MODAL_NAME)
-      VALUES ('TCM', 1410, 12, null, null);
+      VALUES ('TCM', 1410, 15, null, null);
     End;
 
     select @cnt = count(1) from Q_FIELD where ID = 1411;
@@ -329,6 +329,20 @@ Begin
     BEGIN
       INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, MRU_NAME, MODAL_NAME)
       VALUES ('GT_MS', 1412, 106, null, null);
+    End;
+
+    select @cnt = count(1) from Q_FIELD where ID = 1413;
+    if @cnt < 1
+    BEGIN
+      INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) 
+      VALUES (1413, 'SUPPLIER', 'TCM_INFO_GROUP', 'text', 'TCM_INVENTORY.SUPPLIER', 'T');
+    End;
+	
+	select @cnt = count(1) from Q_TYPE_QUICKFIELD where Q_TYPE = 'TCM' and Q_FIELD_ID = 1413;
+    if @cnt < 1
+    BEGIN
+      INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, MRU_NAME, MODAL_NAME)
+      VALUES ('TCM', 1413, 12, null, null);
     End;
   
 	-- ----------------------------------------------------------------------
