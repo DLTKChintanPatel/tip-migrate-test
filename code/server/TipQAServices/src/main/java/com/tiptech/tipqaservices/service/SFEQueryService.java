@@ -82,7 +82,7 @@ public class SFEQueryService {
         }
 
         QSavedQuery sq = queryDAO.saveQuery(session, userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(),
-                req.getqDefault(), req.getConditions(), req.getSavePublic(), userInfo.getBusinessUnit(), req.getSupervisedLoginId());
+                req.getqDefault(), req.getConditions(), req.getSavePublic(), userInfo.getBusinessUnit(), req.getSupervisedLoginId(),req.getAdditionalProperties());
 
         if (!isNull(sq)) {
             Date currentDate = dateUtils.getCurrentUTCDate();

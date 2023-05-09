@@ -36,6 +36,7 @@ public class QueryUserSavedResponseDTO extends BaseDTO {
             newQ.setSavePublic(q.getSavePublic());
             newQ.setBusinessUnit(q.getBusinessUnit());
             newQ.setSupervisedLoginId(q.getSupervisedLoginId());
+            newQ.setAdditionalProperties(q.getAdditionalProperties());
             queries.add(newQ);
         }
     }

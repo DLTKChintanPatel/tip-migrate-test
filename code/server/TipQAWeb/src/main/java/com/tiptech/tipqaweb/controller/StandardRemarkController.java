@@ -13,6 +13,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 @RestController(value = "StandardRemarkController")
 public class StandardRemarkController {
     
@@ -20,13 +26,22 @@ public class StandardRemarkController {
     
     @Autowired
     StandardRemarkService standardRemarkService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "/getStandardRemarks", method = RequestMethod.PUT)
     public StandardRemarkResponseDTO findPersonOrApprGrp(@RequestBody StandardRemarkRequestDTO request) {
         StandardRemarkResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RIfrmRIInspect2", "AMfrmAMAudit384", "CHfrmChProcess502", "SFEfrmIpFirstReceipt827", "IPfrmIpFirstReceipt121", "GTfrmGTCalibration231"};
         try {
-            if (request != null && request.validate()) {
-                response = standardRemarkService.getStandardRemarks(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = standardRemarkService.getStandardRemarks(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

@@ -252,7 +252,7 @@ public class FailureModeEffectsController {
     public ResponseEntity<byte[]> getFmeTrackingReport(@RequestBody FmeTrackingReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"FMEfrmFmeTracking"};
+        String[] menuAccessMapValues = {"FMEfrmFmeTracking1100"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 ReportResponseDTO attachment = failureModeEffectsService.getFmeTrackingReport(req);

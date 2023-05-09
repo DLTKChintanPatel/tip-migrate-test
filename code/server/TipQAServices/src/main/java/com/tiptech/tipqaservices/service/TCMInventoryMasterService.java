@@ -429,9 +429,12 @@ public class TCMInventoryMasterService {
         }
 
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(session, buList, reqInventory.getPartNumber(), reqInventory.getInventoryItemNumber(), null);
-        String previousLocationCode = inventory.getLocationCode();
+        String previousLocationCode = null;
+        if(inventory != null) {
+            previousLocationCode = inventory.getLocationCode();
+        }
 
-        if(!newLocationCode.equals(previousLocationCode)) {
+        if(newLocationCode != null && !newLocationCode.equals(previousLocationCode)) {
             TcmTransaction latestTransaction = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventory.getTransactionSn(), buList);
             latestTransaction.setLocationCode(newLocationCode);
             List<Object> updatedObjects = new ArrayList<>();

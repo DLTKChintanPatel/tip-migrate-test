@@ -20,6 +20,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -396,5 +397,20 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
         query.setParameter("approvalGroup", approvalGroup);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
+    }
+
+    public List<String> getApprovalGrpListByLoginIdFromApprovalGrpRel(String loginId, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( GApprGroupsToLoginRel.class );
+
+        cr.setProjection( Projections.property( "approvalGroup" ) );
+        cr.add( Restrictions.eq( "loginid", loginId ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "appliesToModule", "SFE" ) );
+        cr.add( Restrictions.eq( "appliesToDashboard", "T" ) );
+
+        List<String> approvalGroupList = cr.list();
+
+        return approvalGroupList;
     }
 }

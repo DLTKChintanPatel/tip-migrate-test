@@ -12,6 +12,9 @@ public class InterfaceAgentLogDTO {
 
     List<ProcessedStgRecordCountDTO> processedStgRecordCountList;
 
+    private String manifestOracleViewVersion;
+    private String manifestCostpointViewVersion;
+
     public InterfaceAgentLogDTO() {
         logs = new ArrayList<>();
         processedStgRecordCountList = new ArrayList<>();
@@ -28,7 +31,6 @@ public class InterfaceAgentLogDTO {
     public InterfaceAgentLogDTO(AgentInfoDTO agentInfo, long logId, List<InterfaceAgentNotificationDTO> notifications) {
         this.agentInfo = agentInfo;
         this.logId = logId;
-        logs = new ArrayList<>();
         agentNotifications = notifications;
         processedStgRecordCountList = new ArrayList<>();
     }
@@ -71,5 +73,21 @@ public class InterfaceAgentLogDTO {
 
     public void setAgentNotifications(List<InterfaceAgentNotificationDTO> agentNotifications) {
         this.agentNotifications = agentNotifications;
+    }
+
+    public String getManifestOracleViewVersion() {
+        return manifestOracleViewVersion;
+    }
+
+    public void setManifestOracleViewVersion(String manifestOracleViewVersion) {
+        this.manifestOracleViewVersion = manifestOracleViewVersion;
+    }
+
+    public String getManifestCostpointViewVersion() {
+        return manifestCostpointViewVersion;
+    }
+
+    public void setManifestCostpointViewVersion(String manifestCostpointViewVersion) {
+        this.manifestCostpointViewVersion = manifestCostpointViewVersion;
     }
 }
