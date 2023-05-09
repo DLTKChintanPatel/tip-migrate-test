@@ -211,8 +211,8 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         dataGrid.endUpdate();
     }
 
-    canEditOpStep(self?, data?) {
-        return !self.domain.alwEditRouteInspStepOnly || self.domain.allowedOpMethods.includes(lodash.get(data, "launchExternalType", ""));
+    canEditOpStep(data) {
+        return !this.domain.alwEditRouteInspStepOnly || this.domain.allowedOpMethods.includes(lodash.get(data, "launchExternalType", ""));
     }
 
     addStepRelation() {
@@ -455,6 +455,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
+            "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -612,7 +613,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
             $log.info( 'onEditorPreparing', e );
 
             if ( e.parentType == 'dataRow' ) {
-                let canEditStep = self.canEditOpStep(self, e.row.data);
+                let canEditStep = self.canEditOpStep(e.row.data);
                 if ( e.dataField == 'launchExternalType' ) {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.readOnly = !canEditStep;
@@ -781,7 +782,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
     }
 
     checkAndAddReadOnlyToCellTemplate(container, data, additionalCondition) {
-        if (!this.canEditOpStep(this, data) || additionalCondition) {
+        if (!this.canEditOpStep(data) || additionalCondition) {
             container.classList.add('readonly');
         } else {
             container.classList.remove('readonly');
@@ -1073,7 +1074,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                     return;
                 }
             }
-            if (!this.canEditOpStep(this, this.gridKey)) {
+            if (!this.canEditOpStep(this.gridKey)) {
                 return;
             }
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1150,7 +1151,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                     return;
                 }
             }
-            if (!this.canEditOpStep(this, this.gridKey)) {
+            if (!this.canEditOpStep(this.gridKey)) {
                 return;
             }
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
@@ -1179,7 +1180,7 @@ export class MdRoutingOpStepComponent extends BaseComponentController implements
                     return;
                 }
             }
-            if (!this.canEditOpStep(this, this.gridKey)) {
+            if (!this.canEditOpStep(this.gridKey)) {
                 return;
             }
             this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);

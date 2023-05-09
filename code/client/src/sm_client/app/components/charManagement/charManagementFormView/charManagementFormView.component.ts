@@ -42,7 +42,7 @@ import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriter
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
 import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSample.model';
-
+import * as pdfjsLib from 'pdfjs-dist';
 
 
 @Component({
@@ -1104,8 +1104,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     renderPdf(typedarray) {
         let self = this;
-
-        let pdfjsLib = window['pdfjs-dist/build/pdf'];
         pdfjsLib.GlobalWorkerOptions.workerSrc = './scripts/pdf.worker.min.js';
 
         let loadingTask = pdfjsLib.getDocument(typedarray);
