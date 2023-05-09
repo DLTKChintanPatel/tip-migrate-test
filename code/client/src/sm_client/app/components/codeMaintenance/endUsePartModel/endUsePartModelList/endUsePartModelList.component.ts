@@ -4,7 +4,7 @@ import { EndUsePartModelCommonController } from '../endUsePartModelCommon.contro
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelListService } from './endUsePartModelList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -15,6 +15,8 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { showModal, hideModal } from '../../../../utils/htmlComponentUtils';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 
 @Component({
 	selector: 'end-use-part-model-list',
@@ -33,10 +35,14 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
     modelNumbers: string[];
     massUpLoginIdFrm: string;
     massUpLoginIdTo: string;
+    loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
+        this.loginIdFindForm.componentSetter(element);
+    }
 
-    constructor(endUsePartModelListService: EndUsePartModelListService, dataService: DataService, 
+    constructor(endUsePartModelListService: EndUsePartModelListService, angularDataService: AngularDataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelList", dataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        super("endUsePartModelList", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.endUsePartModelListService = endUsePartModelListService;
 
@@ -55,7 +61,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.endUsePartModelGridHelper = new GridHelper(this.dataService, this.endUsePartModelGridContainer, this.endUsePartModelListGridGenericName, this.dataGrid.getGridInstance());
+        this.endUsePartModelGridHelper = new GridHelper(this.angularDataService, this.endUsePartModelGridContainer, this.endUsePartModelListGridGenericName, this.dataGrid.getGridInstance());
         this.endUsePartModelGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),
@@ -105,7 +111,6 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
             });
             e.component.endUpdate();
             this.endUsePartModelGridDataSource.storeState(e.component, this.domain.setEndUsePartModelGridState.bind(this.domain));
-            this.setAccess();
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -126,23 +131,23 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         return gridConfig;
     }
 
-    openLoginIdFindForm(massUpdateField) {
+    openLoginIdFindForm(massUpdateField: string): void {
         this.massUpdateLoginIdFind = massUpdateField;
-        // TODO: after login id find form is migrated
-        // angular.element("#loginIdQuery").modal("show");
-        // openLoginIdFindForm(this);
+        this.loginIdFindForm.loadComponent()
+            .then(element => {
+                element.showFindForm();
+            })
     }
 
-    // loginIdFindFormGridClickOK(selectedRow) {
-    //     angular.element('#loginIdQuery').modal('hide');
-    //     if (selectedRow && selectedRow[0].loginId) {
-    //         if (this.massUpdateLoginIdFind == "loginIdFrom") {
-    //             this.massUpLoginIdFrm = selectedRow[0].loginId;
-    //         } else {
-    //             this.massUpLoginIdTo = selectedRow[0].loginId;
-    //         }
-    //     }
-    // }
+    loginIdFindFormGridClickOK(selectedRow: LoginIdFindFormEvent): void {
+        if (selectedRow && selectedRow[0].loginId) {
+            if (this.massUpdateLoginIdFind == "loginIdFrom") {
+                this.massUpLoginIdFrm = selectedRow[0].loginId;
+            } else {
+                this.massUpLoginIdTo = selectedRow[0].loginId;
+            }
+        }
+    }
 
     massUpdateClickOk(markConfirmed, recordsToBeSaved) {
         var dataGrid = this.domain.dataGrid.getGridInstance();

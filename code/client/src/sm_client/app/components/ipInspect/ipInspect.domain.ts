@@ -96,7 +96,6 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     ncHoldStatusWorkflow: boolean;
     validationMap: Map<string, any>;
     processCodeByOperationStep: any;
-    allAttachmentBarSettings: TipAttachmentSettings[];
     recordLockStatusMessage:string;
     currentIpInspectInspectionGridData:InspectionSaveCritDTO[];
     selectedCriteria: InspectionSaveCritDTO;
@@ -189,6 +188,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
     gridSettings: any;
     ipInspectListGridDataSource: TipGridDataSource<IPInspectRecord>;
     createElementComponentList!: QueryList<TipQaUiComponent>;
+    ipTraceGrid: GridComponent
 
     constructor () {
         super();
@@ -211,7 +211,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
         this.ncHoldStatusWorkflow = false;
         this.validationMap = new Map();
         this.processCodeByOperationStep = null;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBars = [];
         this.woInfo = {};
         this.displayLabelID = {
             "workOrder":         'WORK_ORDER',
@@ -259,7 +259,7 @@ export class IpInspectDomain extends EventQueueService<IpDomainEvents, any> impl
         this.clearMemoText();
         this.clearQueryCheckBoxData();
         this.processCodeByOperationStep = null;
-        this.allAttachmentBarSettings = [];
+        this.allAttachmentBars = [];
     }
 
     clearQueryCheckBoxData() {

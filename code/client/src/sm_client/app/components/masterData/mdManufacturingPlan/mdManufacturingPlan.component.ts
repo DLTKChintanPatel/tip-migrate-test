@@ -4,11 +4,10 @@
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MdManufacturingPlanService } from './mdManufacturingPlan.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
 
 import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../common/enums-angular';
@@ -23,7 +22,7 @@ import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SaveUpdateManufacturingPlanRequestDTO } from '../../../common/dataservice/dto/saveUpdateManufacturingPlanRequestDTO.model';
 import { FindFormComponent } from '../../common/findFormAngular/genericFindForm/findForm.component';
-import { cancelAttachmentBars, saveAttachmentBars } from '../../attachmentBar/attachmentBar';
+// import { cancelAttachmentBars, saveAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';
 
@@ -56,11 +55,10 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     API_BASE_URL: any;
 
-    constructor(mdManufacturingPlanService : MdManufacturingPlanService, dataService : DataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService) {
-       super("mdmanufacturingplan", dataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
+    constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+       super("mdmanufacturingplan", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
        
-        this.dataService = dataService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdManufacturingPlanService = mdManufacturingPlanService;
@@ -111,7 +109,7 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     }
 
     ngAfterViewInit(): void {
-        this.mfgPlanGridHelper = new GridHelper(this.dataService, this.domain.mfgPlanReportOpStepGridContainer, this.domain.mfgPlanReportOpStepGridGenericName, this.mfgPlanReportGrid.getGridInstance());
+        this.mfgPlanGridHelper = new GridHelper(this.angularDataService, this.domain.mfgPlanReportOpStepGridContainer, this.domain.mfgPlanReportOpStepGridGenericName, this.mfgPlanReportGrid.getGridInstance());
     }
 
     loadPlanningTypeList() {
@@ -241,11 +239,12 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        //! TODO - Migrate AttachmentBar
+        // cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             this.domain.clearFlags();
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
             this.domain.dispatchEvent("CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES");
-        });
+        // });
     }
     addNewRecord() {
         this.domain.recordEdited = true;
@@ -277,9 +276,10 @@ export class MdManufacturingPlanComponent extends BaseComponentController implem
         } else if (!this.domain.currentSelectedRecord.partRevision) {
             this.showWarningMessage('PARTREV_REQUIRED', this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+            //! TODO - Migrate AttachmentBar
+            // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.domain.dispatchEvent("SAVE_MANUFACTURING_PLAN_RECORD_CHANGES");
-            });
+            // });
         }
     }
 
@@ -803,6 +803,16 @@ cancelTravelerReport() {
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
        // this.recordChanged();
+    }
+
+    disableMfgPlanHeaderSelectedFields() {
+        // Disable MRP Revision
+        // Disable Alternate   
+        return this.domain.isScreenReadOnly 
+        || !this.isMfgPlanFormView()
+        || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'F' && !this.domain.newRecord) 
+        || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T' 
+        && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
     }
 
 }

@@ -99,8 +99,8 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             this.cancelChanges();
         });
 
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.angularDataService.returnLanguage();
             this.dmReleaseGridConfig = this.getDmReleaseGridConfig();
         });
 	}

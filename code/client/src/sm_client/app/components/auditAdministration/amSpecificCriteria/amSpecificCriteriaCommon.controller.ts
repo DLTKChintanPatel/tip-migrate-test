@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { AmSpecificCriteriaDomain } from './amSpecificCriteria.domain';
@@ -8,8 +8,8 @@ import { AmSpecificCriteriaDomain } from './amSpecificCriteria.domain';
 export class AmSpecificCriteriaCommonController extends BaseComponentController {
     domain: AmSpecificCriteriaDomain;
 
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, amSpecificCriteriaDomain: AmSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, null, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, amSpecificCriteriaDomain: AmSpecificCriteriaDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, null, tipSharedService);
         this.domain = amSpecificCriteriaDomain;
     }
 }

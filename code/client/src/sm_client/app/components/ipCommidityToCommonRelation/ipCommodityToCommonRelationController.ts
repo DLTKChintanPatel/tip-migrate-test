@@ -1,11 +1,11 @@
-import DataService from "../../common/dataservice/dataService";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { IpCommodityToCommonRelationDomain } from "./commodityToCommonRelation.domain";
 import {UIRouter} from '@uirouter/angular';
 import { firstValueFrom } from "../../utils/observableUtils";
 import { CommodityToCommonRelationService } from "./commodityToCommonRelation.service";
-import { DOMAIN_EVENT_TYPES } from "../common/enums-angular";
+import { IpCommodityToCommonCritRequestDTO } from "../../common/dataservice/dto/ipCommodityToCommonCritRequestDTO.model";
 
 
 export class IpCommodityToCommonRelationController extends BaseComponentController {
@@ -14,8 +14,8 @@ export class IpCommodityToCommonRelationController extends BaseComponentControll
     ipCommodityToCommonRelationService: CommodityToCommonRelationService;
     
 
-    constructor(name: string,ipCommodityToCommonRelationService: CommodityToCommonRelationService | null, dataService: DataService, uiRouter: UIRouter, domain: IpCommodityToCommonRelationDomain, tipSharedService: TipSharedService,    ) {
-        super(name, dataService, uiRouter, domain, tipSharedService);
+    constructor(name: string,ipCommodityToCommonRelationService: CommodityToCommonRelationService | null, angularDataService: AngularDataService, uiRouter: UIRouter, domain: IpCommodityToCommonRelationDomain, tipSharedService: TipSharedService,    ) {
+        super(name, angularDataService, uiRouter, domain, tipSharedService);
         this.ipCommodityToCommonRelationService = ipCommodityToCommonRelationService;
     }
 
@@ -29,7 +29,7 @@ export class IpCommodityToCommonRelationController extends BaseComponentControll
 
     loadIpCommodityCommonCriteriaListFromDb () {
         if ( this.domain.currentSelectedRecord ) {
-            let params = {
+            let params: IpCommodityToCommonCritRequestDTO = {
                 "commRefNum":   this.domain.currentSelectedRecord.commRefNum,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
                 "queryLbu":     this.domain.queryData.usingChildren

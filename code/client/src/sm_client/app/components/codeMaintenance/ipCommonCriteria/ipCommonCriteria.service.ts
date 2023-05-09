@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { SaveIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveIpCommonCriteriaRequestDTO.model";
 import { ValidatePermissionToDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model";
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
@@ -44,6 +45,12 @@ export class IpCommonCriteriaService {
     validatePermissionToDelete(params: ValidatePermissionToDeleteRequestDTO) {
         return this.angularDataService.validatePermissionToDelete(params).pipe(
             map(response => response.body)
+        );
+    }
+
+    getAllCustomElements(params: CustomElementGetRequestDTO) {
+        return this.angularDataService.getAllCustomElements(params ).pipe(
+            map(res => res.body)
         );
     }
 

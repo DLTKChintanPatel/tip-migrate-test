@@ -25,7 +25,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label>{{vari[0].DISPLAY_ORDER}}</label>
-                    <input type="text" validateNumber class="form-control" [(ngModel)]="record.planOrder" [disabled]="readOnly"
+                    <input type="text" validate-number class="form-control" [(ngModel)]="record.planOrder" [disabled]="readOnly"
                         (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" maxlength='10' (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', '9a4d1d759e79157f78de1e714bd1e4a1753f1a0ab688ff387c608cc192f8ea21:2')"/>
                 </div>
             </div>

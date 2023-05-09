@@ -4,7 +4,7 @@ import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { UIRouter } from '@uirouter/angular'; 
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MachineCodeDomain } from './machineCode.domain';
 import { MachineCodeService } from './machineCode.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -18,23 +18,23 @@ import { MachineCodeCommonController } from './machineCodeCommon.controller';
 
 export class MachineCode extends MachineCodeCommonController implements OnInit, OnDestroy {
     machineCodeService: MachineCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(machineCodeService: MachineCodeService, dataService: DataService,
+    constructor(machineCodeService: MachineCodeService, angularDataService: AngularDataService,
         machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('machineCode', dataService, uiRouter, machineCodeDomain, tipSharedService);
+            super('machineCode', angularDataService, uiRouter, machineCodeDomain, tipSharedService);
             
             this.machineCodeService = machineCodeService;
-            this.dataService = dataService;
+            this.angularDataService = angularDataService;
             this.domain = machineCodeDomain;
-            this.userData = this.dataService.getUser().getUserData();
+            this.userData = this.angularDataService.getUser().getUserData();
             this.messageDialogBoxService = messageDialogBoxService;
             this.uiRouter = uiRouter;
-            this.vari = this.dataService.languageObject;
+            this.vari = this.angularDataService.languageObject;
 
             this.setAccess();
     }

@@ -5,33 +5,31 @@ import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { SpecificInstructionComponent } from '../specificInstruction.component';
 import { SpecificInstructionDomain } from '../specificInstruction.domain';
 import { SpecificInstructionApprovalsService } from './specificInstructionApprovals.service';
+import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 @Component({
 	selector: 'specific-instruction-approvals',
     templateUrl: './specificInstructionApprovals.html'
 })
-export class SpecificInstructionApprovalsComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class SpecificInstructionApprovalsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionApprovalsService: SpecificInstructionApprovalsService;
     domain: SpecificInstructionDomain;
     angularDataService: AngularDataService;
-    specificInstructionComponent: SpecificInstructionComponent;
     uiRouter: UIRouter;
     screenIsViewOnly: boolean;
     isFromMfgPlan: any;
    
-    constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, dataService: DataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, angularDataService: AngularDataService, specificInstructionComponent: SpecificInstructionComponent) {
-        super("specificInstructionApprovals", dataService, uiRouter, specificInstructionDomain,  tipSharedService);
+    constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter) {
+        super("specificInstructionApprovals", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain);
         super.activate();
         this.specificInstructionApprovalsService = specificInstructionApprovalsService;
         this.domain = specificInstructionDomain;
         this.angularDataService = angularDataService;
-        this.specificInstructionComponent = specificInstructionComponent;
         this.uiRouter = uiRouter;
         this.vari = this.angularDataService.returnLanguage();
         let self = this;
@@ -43,7 +41,7 @@ export class SpecificInstructionApprovalsComponent extends BaseComponentControll
         
         this.viewOnlyCheck();
         this.subscribeToEventQueueService(this.domain, 'OPERATION_STEP_SELECTION_CHANGED', () => {
-            self.specificInstructionComponent.broadCastToRefreshSpecList();
+            self.broadCastToRefreshSpecList();
         });
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
@@ -54,7 +52,7 @@ export class SpecificInstructionApprovalsComponent extends BaseComponentControll
         
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             self.domain.clearDomain();
-            self.specificInstructionComponent.getOperationStepsOfRoutingUnderMFGPlan();
+            self.getOperationStepsOfRoutingUnderMFGPlan();
         });
 
     }
@@ -72,7 +70,7 @@ export class SpecificInstructionApprovalsComponent extends BaseComponentControll
         this.screenIsViewOnly = false;
         if (this.domain.currentSelectedSpecificInstructionRecord.RStatus == "I"
         || this.domain.currentSelectedSpecificInstructionRecord.businessUnit != this.userData.businessUnit
-        || this.domain.accessType == "V" || !this.domain.accessType || !this.specificInstructionComponent.canEditSpecInst()) {
+        || this.domain.accessType == "V" || !this.domain.accessType || !this.canEditSpecInst()) {
             this.screenIsViewOnly = true;
         }
     }

@@ -8,4 +8,6 @@ export interface TCMViewAllocationMassUpdateRequestDTO extends BaseRequestDTO {
     newRemainingRoomMinutes?: number;
     newRemainingCoolerMinutes?: number;
     imMaterialAllocationPkList?: number[];
+    massComments?: string;
+    attachmentGroup?: number;
 }

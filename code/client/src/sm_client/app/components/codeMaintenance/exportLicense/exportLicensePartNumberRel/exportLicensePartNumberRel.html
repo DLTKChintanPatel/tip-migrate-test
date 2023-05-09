@@ -19,7 +19,7 @@
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <tip-grid-angular 
+                <tip-grid 
                     #partNumberUpperGrid
                     [gridContainer]="partNumberRelationListGridContainer"
                     [gridConfig]="partNumberRelationListGridConfig"
@@ -31,7 +31,7 @@
                         {templateName: 'partNumberEditTemplate', template: partNumberEditTemplate},
                     ]"
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
     
@@ -51,7 +51,7 @@
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <tip-grid-angular 
+                <tip-grid 
                     #partNumberLowerGrid
                     [gridContainer]="lowerPartNumberRelationListGridContainer"
                     [gridConfig]="lowerPartNumberRelationListGridConfig"
@@ -63,7 +63,7 @@
                         {templateName: 'lowerPartNumberEditTemplate', template: lowerPartNumberEditTemplate},
                     ]"
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
     </div>    
@@ -139,7 +139,7 @@
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <tip-grid-angular 
+                        <tip-grid 
                             #bomPartRevGrid
                             [gridContainer]="bomPartRevListGridContainer"
                             [gridConfig]="bomPartRevListGridConfig"
@@ -147,7 +147,7 @@
                             [stateGenericName]="bomPartRevListGenericName"
                             [gridHelper]="bomPartRevListGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

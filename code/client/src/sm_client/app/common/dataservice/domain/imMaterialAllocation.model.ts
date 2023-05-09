@@ -24,4 +24,6 @@ export interface ImMaterialAllocation {
     remRoomMinAtCure?: number;
     shelfLifeWipExpirationDate?: string;
     shelfLifeExpirationDate?: string;
+    commentMtsn?: number;
+    attachmentGrp?: number;
 }

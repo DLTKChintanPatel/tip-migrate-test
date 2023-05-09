@@ -29,7 +29,7 @@ export class CustomerMasterQuery extends CustomerMasterCommonController implemen
 
     ngOnInit(): void {
         super.onInit();
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
     }
 
     ngOnDestroy(): void {
@@ -38,7 +38,7 @@ export class CustomerMasterQuery extends CustomerMasterCommonController implemen
 
     queryData() : void {
         if (this.domain.queryData.customerNumber) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customerNumber);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customerNumber);
         }
         let params : CustomerMasterQueryRequestDTO = {
             "customerNumber":       this.domain.queryData.customerNumber,

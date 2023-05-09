@@ -9,12 +9,13 @@ export class TmPersonnelToSkillRelationCommonController extends BaseComponentCon
         public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService,
         public domain: TmPersonnelToSkillRelationDomain,
         public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
     }
 
     isTmSkillRelationByPersonnelViewOnly() {
         let isViewOnly = false;
-        if (this.domain.accessType != 'E' || objectIsEmpty(this.domain.selectedListRow) || this.domain.selectedListRow.businessUnit != this.userData.businessUnit) {
+        if (this.domain.accessType != 'E' || objectIsEmpty(this.domain.selectedListRow) || 
+        this.domain.selectedListRow.businessUnit != this.userData.businessUnit || this.domain.selectedListRow.rStatus == 'I') {
             isViewOnly = true;
         }
         return isViewOnly;

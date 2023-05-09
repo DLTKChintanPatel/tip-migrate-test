@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -31,7 +31,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 })
 export class DmCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmCategoryFormViewService: DmCategoryFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DmCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -54,14 +54,14 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     readOnly: boolean;
     gridDataSource: TipGridDataSource<DmCatToAprovals>;
 
-    constructor(dmCategoryFormViewService: DmCategoryFormViewService, dataService: DataService,
+    constructor(dmCategoryFormViewService: DmCategoryFormViewService, angularDataService: AngularDataService,
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmCategoryFormView", dataService, uiRouter, dmCategoryDomain, tipSharedService);
+        super("dmCategoryFormView", angularDataService, uiRouter, dmCategoryDomain, tipSharedService);
 
         this.dmCategoryFormViewService = dmCategoryFormViewService;
         this.domain = dmCategoryDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationDataEdited = false;
         this.currentDmCategoryApprovalGridData = [];
@@ -99,7 +99,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     ngAfterViewInit() {
-        this.dmCategoryApprovalGridHelper = new GridHelper(this.dataService, this.dmCategoryApprovalGridContainer, 
+        this.dmCategoryApprovalGridHelper = new GridHelper(this.angularDataService, this.dmCategoryApprovalGridContainer, 
                 this.dmCategoryApprovalGridGenericName, this.dataGrid.getGridInstance());
         this.setGridDataSource();
         this.loadGridConfigAndData();
@@ -146,12 +146,12 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmCategoryApprovalGridContainer);
-        gridConfig.columns = this.dmCategoryFormViewService.getListGridColumns(this.vari[0], this.readOnly);
+        gridConfig.columns = this.dmCategoryFormViewService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": !this.readOnly,
+            "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
             let keys = e.component.getSelectedRowKeys();
@@ -200,27 +200,31 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             if (e.parentType == 'dataRow') {
-                e.editorOptions.onValueChanged = (args => {
-                    if (lodash.isEqual(e.row.data, this.selectedRelation)) {
-                        if (!this.relationDataEdited) {
-                            this.selectedRelationCopy = lodash.cloneDeep(e.row.data);
+                if (this.readOnly || this.domain.isRecordEdited()) {
+                    e.editorOptions.disabled = true;
+                } else {
+                    e.editorOptions.onValueChanged = (args => {
+                        if (lodash.isEqual(e.row.data, this.selectedRelation)) {
+                            if (!this.relationDataEdited) {
+                                this.selectedRelationCopy = lodash.cloneDeep(e.row.data);
+                            }
+                            if (e.dataField == "asmntOrder") {
+                                e.row.data.asmntOrder = args.value;
+                            }
+                            if (e.dataField == "approvals") {
+                                e.row.data.approvals = args.value ? 'T' : 'F';
+                            }
+                            if (e.dataField == "notification") {
+                                e.row.data.notification = args.value ? 'T' : 'F';
+                            }
+                            this.setRelationRecord(e.row.data);
+                            e.component.selectRowsByIndexes([e.row.rowIndex]);
+                            this.relationDataEdited = true;
+                        } else {
+                            e.cancel = true;
                         }
-                        if (e.dataField == "asmntOrder") {
-                            e.row.data.asmntOrder = args.value;
-                        }
-                        if (e.dataField == "approvals") {
-                            e.row.data.approvals = args.value ? 'T' : 'F';
-                        }
-                        if (e.dataField == "notification") {
-                            e.row.data.notification = args.value ? 'T' : 'F';
-                        }
-                        this.setRelationRecord(e.row.data);
-                        e.component.selectRowsByIndexes([e.row.rowIndex]);
-                        this.relationDataEdited = true;
-                    } else {
-                        e.cancel = true;
-                    }
-                });
+                    });
+                }
             }
         };
         return gridConfig;

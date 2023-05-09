@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { KeywordRequestDTO } from '../../../../common/dataservice/dto/keywordRequestDTO.model';
 import { DMCategoryRequestDTO } from '../../../../common/dataservice/dto/dmCategoryRequestDTO.model';
 
@@ -35,7 +34,6 @@ export class DmDocumentFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -92,10 +90,10 @@ export class DmDocumentFindFormComponent implements OnInit {
     findDmDocumentQueryResult: boolean;
     additionalInfo?: { useCase?: any };
     auxillaryDataLoaded: boolean = false;
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
     }
@@ -113,8 +111,8 @@ export class DmDocumentFindFormComponent implements OnInit {
     loadAuxiliaryData() {
         if(!this.auxillaryDataLoaded) {
             this.auxillaryDataLoaded = true;
-            this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-            this.dmNumberMRUValues = this.dataService.getMRUList("dmNumberMRU");
+            this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+            this.dmNumberMRUValues = this.angularDataService.getMRUList("dmNumberMRU");
             this.populateDMTypeList();
             this.populateKeywordList();
             this.populateDMCategoryList();
@@ -277,10 +275,10 @@ export class DmDocumentFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         if (this.findFormData.partNumber) {
-            this.dataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
+            this.angularDataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
         }
         if (this.findFormData.dmsn) {
-            this.dataService.addMRUEntry('dmNumberMRU', this.findFormData.dmsn);
+            this.angularDataService.addMRUEntry('dmNumberMRU', this.findFormData.dmsn);
         }
 
         if (this.findFormData.dateCreatedFrom && !this.findFormData.dateCreatedTo) {
@@ -294,8 +292,8 @@ export class DmDocumentFindFormComponent implements OnInit {
         }
 
         let params : ListDMDocumentsRequestDTO= {
-            businessUnit:           this.dataService.getUser().getUserData().businessUnit,
-            loginId:                this.dataService.getUser().getUserData().loginId,
+            businessUnit:           this.angularDataService.getUser().getUserData().businessUnit,
+            loginId:                this.angularDataService.getUser().getUserData().loginId,
             dmsn:                   this.findFormData.dmsn ? this.findFormData.dmsn : undefined,
             title:                  this.findFormData.title ? this.findFormData.title : undefined,
             dmType:                 this.findFormData.dmType ? this.findFormData.dmType : undefined,

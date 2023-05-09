@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="CmTaskPlan" class="white-bk">
         <div class="tipitem margin-betn-divs">
-            <tip-grid-angular
+            <tip-grid
                 #cmTaskPlanGrid
                 [gridContainer]="cmTaskPlanGridContainer"
                 [gridConfig]="cmTaskPlanGridConfig"
@@ -17,7 +17,7 @@
                     {templateName: 'assignToViewTemplate', template: assignToViewTemplate},
                     {templateName: 'assignToEditTemplate', template: assignToEditTemplate},
                 ]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
 
         <div class="tipitem margin-betn-divs">
@@ -176,13 +176,13 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular
+                                <tip-grid
                                     #cmTaskCodeGrid
                                     [gridContainer]="cmTaskCodeGridContainer"
                                     [gridConfig]="cmTaskCodeGridConfig"
                                     [results]="cmTaskCodeGridData"
                                     [lang]="vari[0]"
-                                ></tip-grid-angular>
+                                ></tip-grid>
                             </div>
                             <div class="col-sm-12">
                                 <dx-html-editor
@@ -219,22 +219,22 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row">
-                            <tip-grid-angular
+                            <tip-grid
                                 #taskPlanTemplateUpperGrid
                                 [gridContainer]="taskPlanTemplateUpperGridContainer"
                                 [gridConfig]="taskPlanTemplateUpperGridConfig"
                                 [results]="taskPlanTemplateUpper"
                                 [lang]="vari[0]"
-                            ></tip-grid-angular>
+                            ></tip-grid>
                         </div>
                         <div class="col-sm-12">
-                            <tip-grid-angular
+                            <tip-grid
                                 #taskPlanTemplateLowerGrid
                                 [gridContainer]="taskPlanTemplateLowerGridContainer"
                                 [gridConfig]="taskPlanTemplateLowerGridConfig"
                                 [results]="taskPlanTemplateLower"
                                 [lang]="vari[0]"
-                            ></tip-grid-angular>
+                            ></tip-grid>
                         </div>
                         <div class="col-sm-12">
                             <div class="form-control input-md"

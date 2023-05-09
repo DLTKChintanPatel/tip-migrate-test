@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
@@ -21,7 +21,7 @@ import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehou
 
 export class WarehouseList extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit {
     warehouseListService: WarehouseListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -35,15 +35,15 @@ export class WarehouseList extends WarehouseCommonController implements OnInit, 
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(warehouseListService: WarehouseListService, dataService: DataService, warehouseDomain: WarehouseDomain,
+    constructor(warehouseListService: WarehouseListService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("warehouseList", dataService, uiRouter, warehouseDomain, tipSharedService);
+        super("warehouseList", angularDataService, uiRouter, warehouseDomain, tipSharedService);
         this.warehouseListService = warehouseListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.WAREHOUSE_LIST_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.WAREHOUSE_LIST_GRID_GENERIC_NAME;
@@ -67,7 +67,7 @@ export class WarehouseList extends WarehouseCommonController implements OnInit, 
 
     ngAfterViewInit() : void {
         this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentWarehouseGridResults.bind(this.domain),

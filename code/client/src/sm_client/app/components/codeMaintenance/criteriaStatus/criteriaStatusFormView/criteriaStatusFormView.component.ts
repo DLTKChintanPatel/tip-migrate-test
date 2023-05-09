@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CriteriaStatusFormViewService } from './criteriaStatusFormView.service';
 import { CriteriaStatusService } from '../criteriaStatus.service';
@@ -19,6 +19,9 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'defect-code-form-view',
@@ -27,7 +30,7 @@ import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipI
 export class CriteriaStatusFormView extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusFormViewService: CriteriaStatusFormViewService;
     criteriaStatusService: CriteriaStatusService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CriteriaStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -44,11 +47,11 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
-    constructor(criteriaStatusFormViewService: CriteriaStatusFormViewService, dataService: DataService,
+    constructor(criteriaStatusFormViewService: CriteriaStatusFormViewService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, criteriaStatusService: CriteriaStatusService, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
 
-        super("criteriaStatusFormView", dataService, uiRouter, criteriaStatusDomain, tipSharedService);
+        super("criteriaStatusFormView", angularDataService, uiRouter, criteriaStatusDomain, tipSharedService);
         
         this.criteriaStatusFormViewService = criteriaStatusFormViewService;
         this.criteriaStatusService = criteriaStatusService;
@@ -59,8 +62,8 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         }
-        this.criteriaStatusAuditTrailGridContainer = this.enums.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER;
-        this.criteriaStatusAuditTrailGridGenericName = this.enums.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME;
+        this.criteriaStatusAuditTrailGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CRITERIA_STATUS_AUDIT_TRAIL_GRID_CONTAINER;
+        this.criteriaStatusAuditTrailGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CRITERIA_STATUS_AUDIT_TRAIL_GRID_GENERIC_NAME;
 
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewCriteriaStatusRecord());
@@ -88,7 +91,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
     ngAfterViewInit() {
         this.domain.criteriaStatusAuditTrailDataGrid = this.dataGrid;
-        this.criteriaStatusAuditTrailGridHelper = new GridHelper(this.dataService, this.criteriaStatusAuditTrailGridContainer, this.criteriaStatusAuditTrailGridGenericName, this.dataGrid.getGridInstance());
+        this.criteriaStatusAuditTrailGridHelper = new GridHelper(this.angularDataService, this.criteriaStatusAuditTrailGridContainer, this.criteriaStatusAuditTrailGridGenericName, this.dataGrid.getGridInstance());
         this.criteriaStatusAuditTrailGridDataSource = new TipGridDataSource(
             this.domain.getOriginalCriteriaStatusAuditTrailGridData.bind(this.domain),
             this.domain.getCurrentCriteriaStatusAuditTrailGridResults.bind(this.domain),
@@ -119,23 +122,23 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
     getNewCriteriaStatusRecord() {
         return {
-            "businessUnit":                   this.userData.businessUnit,
-            "appliesToAmValue":               true,
-            "appliesToGtValue":               true,
-            "appliesToIpValue":               true,
-            "appliesToRiValue":               true,
-            "amCompleteValue":                false,
-            "gtCompleteValue":                false,
-            "ipCompleteValue":                false,
-            "riCompleteValue":                false,
-            "excludeCriteriaReportsAmValue":  false,
-            "excludeCriteriaReportsGtValue":  false,
-            "excludeCriteriaReportsIpValue":  false,
-            "excludeCriteriaReportsRiValue":  false,
-            "suppressCriteriaMeasureIpValue": false,
-            "suppressCriteriaMeasureRiValue": false,
-            "suppressCriteriaMeasureAmValue": false,
-            "suppressCriteriaMeasureGtValue": false
+            "businessUnit":               this.userData.businessUnit,
+            "appliesToAm":               'T',
+            "appliesToGt":               'T',
+            "appliesToIp":               'T',
+            "appliesToRi":               'T',
+            "amComplete":                'F',
+            "gtComplete":                'F',
+            "ipComplete":                'F',
+            "riComplete":                'F',
+            "excludeCriteriaReportsAm":  'F',
+            "excludeCriteriaReportsGt":  'F',
+            "excludeCriteriaReportsIp":  'F',
+            "excludeCriteriaReportsRi":  'F',
+            "suppressCriteriaMeasureIp": 'F',
+            "suppressCriteriaMeasureRi": 'F',
+            "suppressCriteriaMeasureAm": 'F',
+            "suppressCriteriaMeasureGt": 'F'
         };
     }
 
@@ -165,7 +168,6 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         if (!this.validationCheck()) {
             return;
         }
-
         let params: CriteriaStatusUpdateRequestDTO = {
             "criteriaStatus": this.record,
             "businessUnit": this.userData.businessUnit,
@@ -283,7 +285,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         if (!this.record.whoModified) {
             return;
         }
-        if (!this.isNullOrEmpty(fieldData) && type != null) {
+        if (!isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
                 "businessUnit":   this.userData.businessUnit,
@@ -313,3 +315,5 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         return true;
     }
 }
+
+

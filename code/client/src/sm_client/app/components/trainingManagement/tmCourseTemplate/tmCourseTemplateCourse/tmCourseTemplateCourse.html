@@ -1,3 +1,4 @@
+<!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <label class="wrap-lablel" [attr.title]="vari[0].COURSE_ID" >{{vari[0].COURSE_ID}}</label>
     <span class="required">*</span>
@@ -53,7 +54,7 @@
                 <div class="row">
                     <div class="col-md-4">
                         <label >{{vari[0].COURSE_DURATION}}</label>
-                        <input type="text" class="form-control" validateNumber min="-99999999" max="999999999" [(ngModel)]="domain.currentSelectedRecord.courseDuration"  [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"  (ngModelChange)="dataChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COURSE_DURATION, 'Duration', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:4')"/>
+                        <input type="text" class="form-control" validate-number min="-99999999" max="999999999" [(ngModel)]="domain.currentSelectedRecord.courseDuration"  [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"  (ngModelChange)="dataChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COURSE_DURATION, 'Duration', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:4')"/>
                     </div>
                     <div class="col-md-8">
                         <label >{{vari[0].TRAINING_METHOD}}</label>
@@ -108,7 +109,7 @@
                     </div>
                     <div class="col-md-4">
                         <label >{{vari[0].MIN_ATTENDEES}}</label>
-                        <input type="text" validateNumber min="-9999" max="99999" class="form-control" [(ngModel)]="domain.currentSelectedRecord.minAttendees"  [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"  (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].MIN_ATTENDEES, 'Min_Attendees', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:11')"/>
+                        <input type="text" validate-number min="-9999" max="99999" class="form-control" [(ngModel)]="domain.currentSelectedRecord.minAttendees"  [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"  (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].MIN_ATTENDEES, 'Min_Attendees', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:11')"/>
                     </div>
                 </div>
                 <div class="row">
@@ -118,7 +119,7 @@
                     </div>
                     <div class="col-md-4">
                         <label >{{vari[0].MAX_ATTENDEES}}</label>
-                        <input type="text" validateNumber min="-9999" max="99999" class="form-control" [(ngModel)]="domain.currentSelectedRecord.maxAttendees"  [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].MAX_ATTENDEES, 'Max_Attendees', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:13')"/>
+                        <input type="text" validate-number min="-9999" max="99999" class="form-control" [(ngModel)]="domain.currentSelectedRecord.maxAttendees"  [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].MAX_ATTENDEES, 'Max_Attendees', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:13')"/>
                     </div>
                 </div>
                 <div class="row">
@@ -128,7 +129,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label >{{vari[0].COURSE_BUDGET}}</label>
-                                    <input type="text" class="form-control" validateNumber min="-9999999999" max="99999999999" [(ngModel)]="domain.currentSelectedRecord.courseBudget"  [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"  (ngModelChange)="dataChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COURSE_BUDGET, 'Class_Budget_Costs_GB', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:14')"/>
+                                    <input type="text" class="form-control" validate-number min="-9999999999" max="99999999999" [(ngModel)]="domain.currentSelectedRecord.courseBudget"  [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit"  (ngModelChange)="dataChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COURSE_BUDGET, 'Class_Budget_Costs_GB', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:14')"/>
                                 </div>
                             </div>
                             <div class="row">
@@ -140,7 +141,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label >{{vari[0].ACTUAL_COST}}</label>
-                                    <input type="text" class="form-control" validateNumber min="-9999999999" max="99999999999" [(ngModel)]="domain.currentSelectedRecord.actualCost"  [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (ngModelChange)="dataChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:16')"/>
+                                    <input type="text" class="form-control" validate-number min="-9999999999" max="99999999999" [(ngModel)]="domain.currentSelectedRecord.actualCost"  [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.RStatus == 'I' || domain.currentSelectedRecord.businessUnit != userData.businessUnit" (ngModelChange)="dataChanged()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', '1792cca744fa3e8a5d7f58b54cd35810d630300ee16d2784ef3cfa3766cac619:16')"/>
                                 </div>
                             </div>
                         </fieldset>

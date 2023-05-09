@@ -8,8 +8,8 @@ import { ReceivingInspectionCommonController } from '../../receivingInspectionCo
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
-import { MessageDialogBoxAngularService } from '../../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -24,7 +24,7 @@ import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/da
     templateUrl: './riTraceableElementSelect.html'
 })
 export class RiTraceableElementSelect extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     parentScope: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     riTraceableElementSelectGridContainer: string;
@@ -48,12 +48,12 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     constructor(public domain: ReceivingInspectionDomain,  public riTraceableElementSelectService: RiTracebleElementSelectService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
 		super('riTraceableElementSelect', receivingInspectionService, domain, notificationService, tipSharedService, false);
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
-        this.riTraceableElementSelectGridContainer = this.enums.RI_TRACEABLE_ELEMENT_SELECT_GRID_CONTAINER;
-        this.riTraceableElementSelectGridGenericName = this.enums.RI_TRACEABLE_ELEMENT_SELECT_GRID_GENERIC_NAME;
+        this.riTraceableElementSelectGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TRACEABLE_ELEMENT_SELECT_GRID_CONTAINER;
+        this.riTraceableElementSelectGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TRACEABLE_ELEMENT_SELECT_GRID_GENERIC_NAME;
         this.uniqueTraceableElementList = [];
         this.riTraceableSelectGridData = [];
         this.currentSelectedTraceableElement = {};
@@ -61,7 +61,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     }
     
     ngAfterViewInit(): void {
-        this.riTraceableElementSelectGridHelper = new GridHelper(this.dataService, this.riTraceableElementSelectGridContainer, 
+        this.riTraceableElementSelectGridHelper = new GridHelper(this.angularDataService, this.riTraceableElementSelectGridContainer, 
             this.riTraceableElementSelectGridGenericName, this.dataGrid.getGridInstance());
         this.loadTraceableElementGrid();
     }

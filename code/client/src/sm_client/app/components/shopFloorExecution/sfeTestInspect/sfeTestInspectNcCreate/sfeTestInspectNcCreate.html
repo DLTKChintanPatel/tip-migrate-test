@@ -8,13 +8,13 @@
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <tip-grid-angular #sourceNcListGrid 
+                <tip-grid #sourceNcListGrid 
                     [gridContainer]="sourceNcGridContainer" 
                     [gridConfig]="gridConfiguration"
                     [results]="defectList" 
                     [stateGenericName]="sourceNCGenericName" 
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
         <div class="row">        
@@ -37,12 +37,12 @@
                             <div class="col-sm-12">
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <tip-grid-angular #ncTypeListGrid 
+                                        <tip-grid #ncTypeListGrid 
                                             [gridContainer]="ncTypeListGridContainer" 
                                             [gridConfig]="ncTypeListGridConfig"
                                             [results]="ncTypeListGridData" 
                                             [lang]="vari[0]">
-                                        </tip-grid-angular>
+                                        </tip-grid>
                                     </div>
                                 </div>
                             </div>

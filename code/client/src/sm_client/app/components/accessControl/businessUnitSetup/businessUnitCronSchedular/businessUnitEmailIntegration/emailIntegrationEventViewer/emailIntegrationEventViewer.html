@@ -28,7 +28,7 @@
                     attr.title="{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS}}">{{vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS}}:</label>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                <input type="text" validateNumber class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
+                <input type="text" validate-number class="form-control" min="1" max="999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="TEmailOptions.SMTPEmailPurgeDays"
                 maxlength="3" (focus)="helpModalListener(vari[0].PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS, 'PURGE_SENT_RECORDS_OLDER_THAN_SPECIFIC_DAYS')"></div>
             </div>
         </div>
@@ -37,7 +37,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-12">
             
-                <tip-grid-angular
+                <tip-grid
                 [gridConfig]="eventViewerEmailRecordGridConfig"
                 [gridContainer]="eventViewerEmailRecordGridContainer"
                 [stateGenericName]="eventViewerEmailRecordGenericName"
@@ -46,7 +46,7 @@
                 [results]="eventViewerEmailRecords"
                 >
 
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
 </div>

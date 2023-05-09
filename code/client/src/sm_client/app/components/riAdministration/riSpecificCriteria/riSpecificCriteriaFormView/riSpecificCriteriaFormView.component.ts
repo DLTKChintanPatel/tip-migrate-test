@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
@@ -47,7 +47,7 @@ import { CharManagementFormView } from '../../../charManagement/charManagementFo
     templateUrl: './riSpecificCriteriaFormView.html'
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: RiSpecificCriteriaDomain;
@@ -155,7 +155,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService)
         this.riSpecificCriteriaFormViewService = riSpecificCriteriaFormViewService;
         this.domain = riSpecificCriteriaDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.setAttachmentBarsInCommon(this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar);
         this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
@@ -219,11 +219,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     ngAfterViewInit(): void {
-        this.riSpecificCriteriaHistoryListGridHelper = new GridHelper(this.dataService, this.riSpecificCriteriaHistoryListGridContainer, 
+        this.riSpecificCriteriaHistoryListGridHelper = new GridHelper(this.angularDataService, this.riSpecificCriteriaHistoryListGridContainer, 
             this.riSpecificCriteriaHistoryListGenericName, this.auditDataGrid.getGridInstance());
-        this.requiredToolsGridHelper = new GridHelper(this.dataService, this.requiredToolsGridContainer, 
+        this.requiredToolsGridHelper = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, 
             this.requiredToolsGenericName, this.requiredToolDataGrid.getGridInstance());
-        this.customDataCalcGridHelper = new GridHelper(this.dataService, this.customDataCalcGridContainer, 
+        this.customDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, 
             this.customDataCalcGridGenericName, this.customDataGrid.getGridInstance());
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
@@ -410,7 +410,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.changeMeasurementReq();
-            this.handleTolearenceTypeSelection();
+            this.handleTolearenceTypeSelection(true);
             this.pepareCharDimProperties();
             this.isToleranceControlCustom = this.domain.record.toleranceType == "C";
             this.methodChanged();
@@ -860,7 +860,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.handleTolearenceTypeSelection();
     }
 
-    handleTolearenceTypeSelection () {
+    handleTolearenceTypeSelection (preventToEmptyCharecteristicFields?: boolean) {
         if (this.domain.record) {
             if ( this.domain.record.toleranceType == "T" ) {
                 this.specMinDisable = true;
@@ -936,7 +936,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 this.positionDimEnabled = false;
                 this.domain.record.gdtPrimary = "#";
             }
-            this.emptyCharecteristicFields();
+            this.emptyCharecteristicFields(preventToEmptyCharecteristicFields);
         }
     }
 
@@ -946,8 +946,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 case "B":
                     if (this.domain.record.target != null) {
                         this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
-                        this.domain.record.specMin = this.domain.record.target - this.domain.record.bilateralTolerance;
-                        this.domain.record.specMax = this.domain.record.target + this.domain.record.bilateralTolerance;
+                        this.domain.record.specMin = (+this.domain.record.target) - (+this.domain.record.bilateralTolerance);
+                        this.domain.record.specMax = (+this.domain.record.target) + (+this.domain.record.bilateralTolerance);
                         this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
                         this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
                         this.domain.record.bilateralTolerance = this.convertToDecimalPlaces(this.domain.record.bilateralTolerance);
@@ -957,8 +957,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 case "U":
                     if (this.domain.record.target != null) {
                         this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
-                        this.domain.record.specMin = this.domain.record.target - this.domain.record.negativeTolerance;
-                        this.domain.record.specMax = this.domain.record.target + this.domain.record.positiveTolerance;
+                        this.domain.record.specMin = (+this.domain.record.target) - (+this.domain.record.negativeTolerance);
+                        this.domain.record.specMax = (+this.domain.record.target) + (+this.domain.record.positiveTolerance);
                         this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
                         this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
                         this.domain.record.negativeTolerance = this.convertToDecimalPlaces(this.domain.record.negativeTolerance);
@@ -973,17 +973,19 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         }
     }
 
-    emptyCharecteristicFields() {
-        this.domain.record.specMin = null;
-        this.domain.record.specMax = null;
-        this.domain.record.negativeTolerance = null;
-        this.domain.record.positiveTolerance = null;
-        this.domain.record.bilateralTolerance = null;
-        this.domain.record.target = null;
-        this.domain.charDimProperties.dimXMax = null;
-        this.domain.charDimProperties.dimXMin = null;
-        this.domain.charDimProperties.dimYMax = null;
-        this.domain.charDimProperties.dimYMin = null;
+    emptyCharecteristicFields(preventToEmptyCharecteristicFields: boolean) {
+        if (!preventToEmptyCharecteristicFields) {
+            this.domain.record.specMin = null;
+            this.domain.record.specMax = null;
+            this.domain.record.negativeTolerance = null;
+            this.domain.record.positiveTolerance = null;
+            this.domain.record.bilateralTolerance = null;
+            this.domain.record.target = null;
+            this.domain.charDimProperties.dimXMax = null;
+            this.domain.charDimProperties.dimXMin = null;
+            this.domain.charDimProperties.dimYMax = null;
+            this.domain.charDimProperties.dimYMin = null;
+        }
     }
 
     convertToDecimalPlaces(fieldValue: number) {

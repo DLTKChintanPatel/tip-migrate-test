@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 import $log from 'hlog';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -21,7 +21,6 @@ import { GetTmJobCodeListRequestDTO } from 'src/sm_client/app/common/dataservice
   })
 export class TmJobToSkillQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmJobToSkillQueryService: TmJobToSkillQueryService;
-    dataService: DataService;
     vari: any[];
     domain: TmJobToSkillDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -30,16 +29,16 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(tmJobToSkillQueryService: TmJobToSkillQueryService, dataService: DataService, 
+    constructor(tmJobToSkillQueryService: TmJobToSkillQueryService,
         tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkillQuery", dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        super("tmJobToSkillQuery", tipSharedService.angularDataService, uiRouter, tmJobToSkillDomain, tipSharedService);
         
         this.tmJobToSkillQueryService = tmJobToSkillQueryService;
-        this.dataService = dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmJobToSkillDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

@@ -2,7 +2,6 @@
 import $log from 'hlog';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import DataService from '../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 @Component({
@@ -14,7 +13,6 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
     @Input() fieldName: any;
     @Input() visibleImage: any;
     @ViewChild("sfeInstructionImageDiv") sfeInstructionImageDiv: ElementRef;
-    dataService: DataService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
@@ -22,14 +20,14 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
     expanded: boolean = false;
     isVisible: boolean = true;
 
-    constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-		this.dataService = dataService;
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+		this.angularDataService = angularDataService;
 		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
     }
 
     ngOnInit(): void {
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.zoom = 1;
         this.expanded = false;
         this.isVisible = true;

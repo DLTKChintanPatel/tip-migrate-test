@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { IndustrialSecurityClassificationFormViewService } from './industrialSecurityClassificationFormView.service';
 import { IndustrialSecurityClassificationDomain } from '../industrialSecurityClassification.domain';
@@ -16,7 +16,7 @@ import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/datase
     templateUrl: './industrialSecurityClassificationFormView.html'
 })
 export class IndustrialSecurityClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: IndustrialSecurityClassificationDomain;
     uiRouter: UIRouter;
     record: GtIndustrialSecClassResponseDTO;
@@ -24,13 +24,13 @@ export class IndustrialSecurityClassificationFormView extends BaseComponentContr
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(private industrialSecurityClassificationFormViewService: IndustrialSecurityClassificationFormViewService, dataService: DataService,
+    constructor(private industrialSecurityClassificationFormViewService: IndustrialSecurityClassificationFormViewService, angularDataService: AngularDataService,
         industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("industrialSecurityClassificationFormView", dataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService)
+        super("industrialSecurityClassificationFormView", angularDataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService)
 
         this.domain = industrialSecurityClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = {};
     }
 

@@ -95,7 +95,7 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].WORKING_QUANTITY}}">{{vari[0].WORKING_QUANTITY}}</label>
-                            <input type="text" validateNumber min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
+                            <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].BATCH_NUMBER}}">{{vari[0].BATCH_NUMBER}}</label>
@@ -258,14 +258,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tip-grid-angular #dataSegmentSupOverrideGrid
+                        <tip-grid #dataSegmentSupOverrideGrid
                             [gridContainer]="dataSegmentSupOverrideViewOverrideGridContainer" 
                             [gridConfig]="materialExpirViewOverrideGridConfig"
                             [results]="domain.materialExpirViewOverrideGridData" 
                             [stateGenericName]="dataSegmentSupOverrideGridGenericName" 
                             [gridHelper]="dataSegmentSupOverrideGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                         <tip-attachment-bar #viewOverrideAttachment
                             class="dropdown"
                             [vari]="vari"

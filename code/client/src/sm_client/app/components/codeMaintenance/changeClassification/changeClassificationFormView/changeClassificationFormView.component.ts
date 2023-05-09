@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ChangeClassificationFormViewService } from './changeClassificationFormView.service';
 import { ChangeClassificationDomain } from '../changeClassification.domain';
@@ -20,7 +20,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 })
 export class ChangeClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     changeClassificationFormViewService: ChangeClassificationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class ChangeClassificationFormView extends BaseComponentController implem
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(changeClassificationFormViewService: ChangeClassificationFormViewService, dataService: DataService,
+    constructor(changeClassificationFormViewService: ChangeClassificationFormViewService, angularDataService: AngularDataService,
         changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("changeClassificationFormView", dataService, uiRouter, changeClassificationDomain, tipSharedService);
+        super("changeClassificationFormView", angularDataService, uiRouter, changeClassificationDomain, tipSharedService);
 
         this.changeClassificationFormViewService = changeClassificationFormViewService;
         this.domain = changeClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

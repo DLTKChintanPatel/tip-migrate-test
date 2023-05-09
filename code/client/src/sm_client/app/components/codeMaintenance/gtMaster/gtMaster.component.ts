@@ -5,7 +5,7 @@ import { Component, DoCheck, OnDestroy, OnInit, ViewChild } from "@angular/core"
 import { GtMasterCommonController } from "./gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterService } from "./gtMaster.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedGtMaster, GtMasterDomain } from "./gtMaster.domain";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -53,8 +53,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
-        this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.focusId = "";
         this.domain.allAttachmentBarSettings = [];
         if (!this.vari) {
@@ -65,8 +65,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.getAssetStatusList();
         this.getStockRoomLocationsList();
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
     }
 
@@ -109,6 +109,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                 this.domain.dispatchEvent('CANCEL_DATA');
                 this.unlockGtMaster(this.domain.gtMaster.toolNum);
             }
+            this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
         });
     }
 
@@ -237,6 +238,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                     this.domain.saveCancel();
                     this.navToQueryTab();
                 }
+                this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
             });
     }
 
@@ -283,6 +285,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                     this.domain.saveCancel();
                     this.navToQueryTab();
                 }
+                this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
             });
     }
 
@@ -316,6 +319,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     setRecord(record: ExtendedGtMaster) {
         this.domain.currentSelectedRecord = record;
+        this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
         this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
         this.domain.dispatchEvent('RECORD_CHANGED');
     }
@@ -467,7 +471,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             'businessUnit':                 this.userData.businessUnit
         };
         let warningMessage = this.vari[0].GT_MASTER_COPY_WIZARD_END_SESSION_WARNING_MESSAGE;
-        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                 this.gtMasterService.saveCopyWizardGtMasterRecords(params).subscribe(result => {
                     let data = result as any;
@@ -484,7 +488,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                                 message += "  Status: ";
                                 message += response.message ? this.vari[0].FAIL : this.vari[0].PASS;
                             });
-                            this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.clearAllCopy();
                             this.tipSharedService.uiRouter.stateService.go("app.gtmaster.gtmastergridview", { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
                         }

@@ -1,6 +1,6 @@
 import DataSource from 'devextreme/data/data_source';
 import { AmType } from './../../../common/dataservice/domain/amType.model';
-import { LocalizationService } from './../../../common/localizationServiceAngular/localizationService';
+import { LocalizationService } from '../../../common/localizationService/localizationService';
 import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";

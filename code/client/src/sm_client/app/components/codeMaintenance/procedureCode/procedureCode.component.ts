@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ProcedureCodeService} from './procedureCode.service';
@@ -18,7 +18,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
   })
 export class ProcedureCode extends BaseComponentController implements OnInit, OnDestroy{
     procedureCodeService: ProcedureCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -26,17 +26,17 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
     statusFieldName: string;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(procedureCodeService: ProcedureCodeService, dataService: DataService,
+    constructor(procedureCodeService: ProcedureCodeService, angularDataService: AngularDataService,
         procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("procedureCode", dataService, uiRouter, procedureCodeDomain, tipSharedService);
+        super("procedureCode", angularDataService, uiRouter, procedureCodeDomain, tipSharedService);
 
         this.domain = procedureCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.procedureCodeService = procedureCodeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
         this.statusFieldName = "status";
     }

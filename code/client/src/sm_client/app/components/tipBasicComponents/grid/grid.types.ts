@@ -86,6 +86,10 @@ export type RowDraggingConfig = {
     onReorder?: DxoRowDraggingComponent["onReorder"],
     showDragIcons?: DxoRowDraggingComponent["showDragIcons"],
 }
+export type MasterDetailConfig = {
+    enabled?: boolean,
+    template?: string
+}
 export type TipGridConfig<TRowData> = {
     // Grid types
     dataSource?: DxDataGridComponent["dataSource"];
@@ -148,6 +152,7 @@ export type TipGridConfig<TRowData> = {
     stateStoring?: StateStoringConfig,
     toolbar?: ToolbarConfig,
     rowDragging?: RowDraggingConfig,
+    masterDetail?: MasterDetailConfig
     // preLoadEnabled?: PreLoadEnabled
 }
 

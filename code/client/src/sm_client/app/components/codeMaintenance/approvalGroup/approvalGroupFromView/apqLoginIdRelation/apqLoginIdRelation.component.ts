@@ -83,7 +83,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -96,7 +96,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadgridData();
     }
@@ -206,6 +206,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
                         e.component.selectRows([this.selectedRelation], false);
                         this.selectedRelationIndex = e.row.rowIndex; 
                     } else {
+                        args.component.option('value', !args.value);
                         e.cancel = true;
                     }
                 };
@@ -213,12 +214,6 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         };
 
         return gridConfig;
-    }
-
-
-    checkFieldOnEditorPreparation(key: string) {
-        let arr = ["useAsPrimary", "useAsEscalation", "appliesToApprovals"];
-        return arr.findIndex(val => val === key) >= 0;
     }
 
     showFindFormEllipsis(data) {
@@ -243,7 +238,8 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
             "appliesToModule":    this.appliesToModule,
             "useAsPrimary":       "F",
             "useAsEscalation":    "F",
-            "appliesToApprovals": "F"
+            "appliesToApprovals": "F",
+            "appliesToDashboard": "F",
         };
         return params;
     }
@@ -346,7 +342,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         }
 
         if ( !isNullOrEmpty( loginId )) {
-            let userData = this.tipSharedService.dataService.getUser().getUserData();
+            let userData = this.tipSharedService.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": loginId,
                 "businessUnit":   userData.businessUnit,
@@ -466,6 +462,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadgridData();
+                            this.multiSelectFindForm = false;
                         }
                     } else if (data.message == "LOGIN_ID_NOT_CONFIGURED") {
                         let warningMessage = this.vari[0].LOGIN_ID_NOT_CONFIGURED;
@@ -476,6 +473,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadgridData();
+                            this.multiSelectFindForm = false;
                         }
                     } else {
                         let warningMessage = data.message;

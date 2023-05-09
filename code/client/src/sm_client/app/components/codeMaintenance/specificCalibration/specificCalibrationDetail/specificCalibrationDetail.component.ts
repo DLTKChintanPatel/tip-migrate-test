@@ -212,7 +212,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.historyGridHelper = new GridHelper(this.tipSharedService.dataService, this.specificCalibrationHistoryListGridContainer, this.specificCalibrationHistoryListGenericName, this.historyGrid.getGridInstance());
+        this.historyGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.specificCalibrationHistoryListGridContainer, this.specificCalibrationHistoryListGenericName, this.historyGrid.getGridInstance());
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
         this.initAttachmentBars();
         this.updateButtons();

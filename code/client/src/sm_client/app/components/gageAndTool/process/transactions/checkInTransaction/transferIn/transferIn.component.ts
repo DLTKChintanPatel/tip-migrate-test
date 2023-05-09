@@ -5,7 +5,7 @@ import { CheckInTransactionCommonController } from '../checkInTransactionCommon.
 import { CheckInTransactionTransferInService } from './transferIn.service';
 import { CheckInTransactionService } from '../checkInTransaction.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
@@ -19,7 +19,7 @@ import dxTreeList from "devextreme/ui/tree_list";
     templateUrl: './transferIn.html',
 })
 export class CheckInTranssactionTransferInComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     stockRoomFindFormComponent = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
     @ViewChild(StockRoomFindFormComponent) set stockRoomFindFormInit(element: StockRoomFindFormComponent) {
         this.stockRoomFindFormComponent.componentSetter(element);

@@ -2,7 +2,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiClauseToCommonCritService } from './riClauseToCommonCrit.service';
 import { ClauseToCommonCritDomain } from '../clauseToCommonCrit.domain';
@@ -33,7 +33,7 @@ import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClause
 })
 export class RiClauseToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy {
     riClauseToCommonCritService: RiClauseToCommonCritService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ClauseToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -76,11 +76,11 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
 
     constructor(riClauseToCommonCritService: RiClauseToCommonCritService,
         clauseToCommonCritDomain: ClauseToCommonCritDomain, tipSharedService: TipSharedService) {
-        super("riClauseToCommonCrit", tipSharedService.dataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
+        super("riClauseToCommonCrit", tipSharedService.angularDataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
 
         this.riClauseToCommonCritService = riClauseToCommonCritService;
         this.domain = clauseToCommonCritDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -106,7 +106,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         this.relationDataEdited = false;
         this.record = {};
         this.riClauseToCommonCritListGridConfig = this.getClauseToCommonCritGridConfig();
-        this.riClauseToCommonCritListGridHelper = new GridHelper(this.dataService, this.riClauseToCommonCritListGridContainer, 
+        this.riClauseToCommonCritListGridHelper = new GridHelper(this.angularDataService, this.riClauseToCommonCritListGridContainer, 
                 this.riClauseToCommonCritListGridGenericName, this.dataGrid.getGridInstance());
     }
 
@@ -124,7 +124,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             let params : GetRiClauseToCommonCritListRequestDTO = {
                 "clauseCode":   currentClauseCode.clauseCode,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentClauseCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             this.riClauseToCommonCritService.getRiClauseToCommonCritRelList(params).subscribe(data =>{
                 if (data.message) {
@@ -220,6 +220,9 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         };
 
         gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false && e.data) {
+                self.currentSelectedRecord = e.data;
+            }
             if ((!self.canEditRecord()) || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 e.component.columnOption("critCode", "allowEditing", false);
                 e.component.columnOption("warehouse", "allowEditing", false);

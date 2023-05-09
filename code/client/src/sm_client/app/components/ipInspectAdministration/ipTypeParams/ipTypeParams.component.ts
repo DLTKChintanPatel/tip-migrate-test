@@ -5,9 +5,8 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpTypeParamsService } from './ipTypeParams.service';
 import { IpTypeParamsDomain } from './ipTypeParams.domain';
@@ -16,8 +15,8 @@ import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice
 import { IpTypeBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeBaseRequestDTO.model';
 import { OperationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationStatusListRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LocalizationServiceType } from 'src/sm_client/app/common/localizationServiceAngular/localizationService.type';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 @Component({
 	selector: 'ip-type-params',
     templateUrl: './ipTypeParams.html'
@@ -27,13 +26,12 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     uiRouter: UIRouter;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    dataService: DataService;
 
     constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 
             tipSharedService: TipSharedService) {
         super("ipTypeParams", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
         this.domain = ipTypeParamsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
@@ -85,7 +83,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         }
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
 
         this.getOperationStatusList();
@@ -468,6 +466,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.domain.showIpTypeHistory = true;
                 this.domain.ipTypeParamsGridData = data.types ? data.types : [];
                 this.domain.selectedListRow = {};
+                this.resetFlags();
                 this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
             }
         });

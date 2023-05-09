@@ -19,14 +19,14 @@
     </div>
 </div>
 <br/>
-<tip-grid-angular
+<tip-grid
     [gridContainer]= "dataManagerGridContainer"
     [gridConfig]= "dataManagerGridConfig"
     [results]= "dataManagerGridData"
     [stateGenericName]= "dataManagerConfigGenericName"
     [lang]= "vari[0]"
     >
-</tip-grid-angular>
+</tip-grid>
 
 <div class="modal" id="AddDataSetModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -272,16 +272,16 @@
                                             <label> {{vari[0].VALUES }}</label>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmHigh"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertHigh"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertLow"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alertLow"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmLow"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.alarmLow"> </span>
                                         </div>
                                     </div>
                                     <div class="row margin-btn-rows">
@@ -289,11 +289,11 @@
                                             <label> {{vari[0].TRENDS }}</label>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendHigh"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendHigh"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2"></div>
                                         <div class="col-md-2 col-sm-2 col-xs-2">
-                                            <span><input size="8px" type="text" validateNumber [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendLow"> </span>
+                                            <span><input size="8px" type="text" validate-number [disabled]="screenIsViewOnly" n [(ngModel)]="addDataSet.trendLow"> </span>
                                         </div>
                                         <div class="col-md-2 col-sm-2 col-xs-2"></div>
                                     </div>

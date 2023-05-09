@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ProcedureCodeFormViewService } from './procedureCodeFormView.service';
 import { ProcedureCodeDomain } from '../procedureCode.domain';
@@ -18,7 +18,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 })
 export class ProcedureCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     procedureCodeFormViewService: ProcedureCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -29,20 +29,23 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(procedureCodeFormViewService: ProcedureCodeFormViewService, dataService: DataService,
+    constructor(procedureCodeFormViewService: ProcedureCodeFormViewService, angularDataService: AngularDataService,
         procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("procedureCodeFormView", dataService, uiRouter, procedureCodeDomain, tipSharedService);
+        super("procedureCodeFormView", angularDataService, uiRouter, procedureCodeDomain, tipSharedService);
 
         this.procedureCodeFormViewService = procedureCodeFormViewService;
         this.domain = procedureCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }
 
     ngOnInit(): void {
         super.onInit();
+        if(!this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord = {};
+        }
     }
 
     ngOnDestroy(): void {

@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import lodash from "lodash";
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -290,8 +290,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
 
-        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
+        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let standardView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
         let uiLayout: any = { "adminDrawerView": adminDrawerView, "standardView": standardView };
         let uiLayoutString: string = JSON.stringify(uiLayout);
 

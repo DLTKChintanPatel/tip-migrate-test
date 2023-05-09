@@ -2,7 +2,7 @@
 
 import BaseComponentController from "../../baseComponent.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {UIRouter} from "@uirouter/core";
 import {ProgramCodeDomain} from "./programCode.domain";
@@ -10,9 +10,9 @@ import {ProgramCodeDomain} from "./programCode.domain";
 export class ProgramCodeCommonController extends BaseComponentController {
     uiRouter: UIRouter;
     domain: ProgramCodeDomain;
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, programCodeDomain: ProgramCodeDomain,
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, programCodeDomain: ProgramCodeDomain,
                 messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, programCodeDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, programCodeDomain, tipSharedService);
         this.uiRouter = uiRouter;
         this.domain = programCodeDomain;
     }

@@ -28,7 +28,7 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
         private dmTypeCommentsService: DmTypeCommentsService, dmTypeService: DmTypeService) {
 		super("dmTypeComments", domain, tipSharedService, dmTypeService);
-			this.dataService = tipSharedService.dataService;
+			this.angularDataService = tipSharedService.angularDataService;
 			this.hasSavedAttachmentBars = false;
 			
 		}
@@ -37,7 +37,7 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
 			super.onInit();
 			this.manageScreenAccess();
 			this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-				this.vari = this.dataService.returnLanguage();
+				this.vari = this.angularDataService.returnLanguage();
 			});
 
 			this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {

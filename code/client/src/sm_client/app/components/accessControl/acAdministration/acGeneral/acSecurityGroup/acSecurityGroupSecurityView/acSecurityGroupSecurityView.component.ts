@@ -2,13 +2,12 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import BaseComponentController from "../../../../../baseComponent.controller";
 import { AcSecurityGroupDomain } from "../acSecurityGroup.domain";
 import { AcSecurityGroupSecurityViewService } from "./acSecurityGroupSecurityView.service";
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AcSecurityGroupComponent } from "../acSecurityGroup.component";
 import { GSetupDTO } from "../../../../../../common/dataservice/dto/gSetupDTO.model";
@@ -21,24 +20,22 @@ import { map } from "rxjs/operators";
     templateUrl: './acSecurityGroupSecurityView.html',
 })
 export class AcSecurityGroupSecurityViewComponent extends BaseComponentController implements OnInit, OnDestroy {
-     dataService : DataService;
+     angularDataService : AngularDataService;
      domain: AcSecurityGroupDomain;
     acSecurityGroupSecurityViewService: AcSecurityGroupSecurityViewService;
-    angularDataService: AngularDataService;
     gSetup: GSetupDTO;
     messageDialogBoxService: MessageDialogBoxService;
     acSecurityGroupComponent: AcSecurityGroupComponent;
     uiRouter: UIRouter
 
-    constructor(acSecurityGroupSecurityViewService : AcSecurityGroupSecurityViewService, dataService: DataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupSecurityView", dataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupSecurityViewService : AcSecurityGroupSecurityViewService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService,  acSecurityGroupComponent: AcSecurityGroupComponent){
+        super("acSecurityGroupSecurityView", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
   
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupSecurityViewService = acSecurityGroupSecurityViewService;
-        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.gSetup = this.dataService.getGSetup();
+        this.gSetup = this.angularDataService.getGSetup();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.acSecurityGroupComponent = acSecurityGroupComponent;
         this.uiRouter = uiRouter;

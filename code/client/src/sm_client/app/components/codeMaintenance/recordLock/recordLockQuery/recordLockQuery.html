@@ -48,15 +48,33 @@
                         <label class="wrap-lablel">{{vari[0].DATE_FROM}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="date" class="form-control" [(ngModel)]="domain.queryData.lockDateFrom" (blur)="dateChanged('lockDateFrom')"
-                        (focus)="helpModalListener(vari[0].DATE_FROM, 'Date_Locked', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:4')" >
+                        <tip-date-field
+                            class-name="form-control"
+                            class="margin-btn-rows"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            [showMessageInModal]="true"
+                            [(value)]="domain.queryData.lockDateFrom"
+                            [elementTitle]="vari[0].DATE_FROM"
+                            (onValueChanged)="dateChanged('lockDateFrom')"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_FROM, 'Date_Locked', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:4')">
+                        </tip-date-field>
                     </div>
                     <div class="col-sm-1">
                         <label class="wrap-lablel">{{vari[0].DATE_TO}}</label>
                     </div>
                     <div class="col-sm-5" style="padding-left: 0 !important;">
-                        <input type="date" class="form-control" [(ngModel)]="domain.queryData.lockDateTo" (blur)="dateChanged('lockDateTo')"
-                        (focus)="helpModalListener(vari[0].DATE_TO, 'Date_Locked', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:5')" >
+                        <tip-date-field
+                            class-name="form-control"
+                            class="margin-btn-rows"
+                            min="1900-01-01"
+                            max="9999-12-31"
+                            [showMessageInModal]="true"
+                            [(value)]="domain.queryData.lockDateTo"
+                            [elementTitle]="vari[0].DATE_TO"
+                            (onValueChanged)="dateChanged('lockDateTo')"
+                            (onFocusIn)="helpModalListener(vari[0].DATE_TO, 'Date_Locked', '323e63d6bb9b00859a2b1dd1710639eb6ba1c2883eea33bd6fb7e2856f31b61a:5')">
+                        </tip-date-field>
                     </div>
                 </div>
             </div>

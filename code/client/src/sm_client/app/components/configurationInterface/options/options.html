@@ -222,7 +222,7 @@
                     <div class="col-md-12">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border">{{vari[0].WIP_OPERATIONS}}</legend>
-                            <tip-grid-angular
+                            <tip-grid
 
                                 [gridContainer]="gridAgentWipOperationContainer"
                                 [gridConfig]="gridAgentWipOperationConfig"
@@ -234,7 +234,7 @@
                                     ]"
                                     
                              >
-                            </tip-grid-angular>
+                            </tip-grid>
                         </fieldset>
                     </div>
                 </div>
@@ -544,6 +544,19 @@
                                 />
                             </label>
                         </div>
+                        <div class="col-md-3">
+                            <label
+                                attr.title="{{vari[0].WO_CLS_CMP_UPDATES}}">
+                                {{vari[0].WO_CLS_CMP_UPDATES}}
+                                <input
+                                    type="checkbox"
+                                    attr.title="{{vari[0].WO_CLS_CMP_UPDATES}}"
+                                    [(ngModel)]="interfaceAgentOptionsData.ActivateWOClsCmpUpdate"
+                                    [disabled]="screenIsViewOnly || domain.disableAgent"
+                                    (ngModelChange)="valueChanged()"
+                                />
+                            </label>
+                        </div>
                     </div>
                 </fieldset>
             </div>
@@ -830,7 +843,7 @@
                         <legend class="scheduler-border" attr.title="{{vari[0].ACTIVE_DIRECTORY_AGENT_MAPPING}}">{{vari[0].ACTIVE_DIRECTORY_AGENT_MAPPING}}</legend>
                         <div class="row">
                             <div class = "col-sm-12">
-                                <tip-grid-angular
+                                <tip-grid
                                     [gridContainer]="activeDirectoryAgentDBMappingGridContainer"
                                     [gridConfig]="activeDirectoryAgentDBMappingGridConfig"
                                     [results]="interfaceAgentOptionsData.ActiveDirDatabaseFieldMapForPersonnel"
@@ -839,7 +852,7 @@
                                     {templateName: 'ActiveDirectoryFieldEditTemplate', template: ActiveDirectoryFieldEditTemplate}
                                     ]"
                                   >
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </fieldset>    

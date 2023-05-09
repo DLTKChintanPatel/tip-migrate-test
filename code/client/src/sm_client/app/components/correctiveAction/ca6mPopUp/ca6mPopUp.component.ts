@@ -2,10 +2,10 @@ import { CaLineItem } from './../correctiveActionCommon.controller';
 import { ExtendedCaRecord } from './../correctiveAction.domain';
 import { AfterViewInit, Component, OnInit, ViewChild, Input } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import Enums from '../../common/enums';
+import { Enums } from '../../common/enums-angular';
 import { Ca6mPopUpService } from './ca6mPopUp.service';
 import { Ca6MPopupDataDTO } from 'src/sm_client/app/common/dataservice/dto/ca6MPopupDataDTO.model';
 import { CaClsLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model';
@@ -20,7 +20,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 })
 export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     userData: any;
     vari: any[];
     enums: Enums;
@@ -54,7 +54,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     @ViewChild('ca6mPopUpAddCodesGridTree') popUpAddCodesGridTreeListComponent: TipTreeListComponent;   
     
     constructor(public ca6mPopUpService: Ca6mPopUpService, public tipSharedService: TipSharedService) {   
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.name = 'ca6mPopUp';
 
         this.enums = new Enums();
@@ -63,8 +63,8 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     }
     
     ngOnInit(): void {
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.initialize();
     }
     
@@ -143,7 +143,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     }
 
     showWarningMessage(msg: string) {        
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.vari[0][msg] ? this.vari[0][msg] : msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.vari[0][msg] ? this.vari[0][msg] : msg, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     getPopupData() {

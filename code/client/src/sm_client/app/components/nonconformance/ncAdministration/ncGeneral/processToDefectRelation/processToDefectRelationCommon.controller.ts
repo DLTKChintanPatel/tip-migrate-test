@@ -1,6 +1,6 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {ProcessToDefectRelationDomain} from './processToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -18,9 +18,9 @@ export class ProcessToDefectRelationCommonController extends BaseComponentContro
     processToDefectRelationService: ProcessToDefectRelationService;
     domain: ProcessToDefectRelationDomain;
 
-    constructor(name: string, processToDefectRelationService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, 
+    constructor(name: string, processToDefectRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, processToDefectRelationDomain: ProcessToDefectRelationDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, processToDefectRelationDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, processToDefectRelationDomain, tipSharedService);
         this.domain = processToDefectRelationDomain;
         this.processToDefectRelationService = processToDefectRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

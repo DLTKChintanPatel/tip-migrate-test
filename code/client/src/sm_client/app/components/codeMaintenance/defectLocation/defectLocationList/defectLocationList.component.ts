@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DefectLocationListService } from './defectLocationList.service';
 import {DefectLocationDomain} from '../defectLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -30,15 +30,15 @@ export class DefectLocationList extends DefectLocationCommonController implement
     domain: DefectLocationDomain;
     gridListConfig: TipGridConfig<any>;
     defectLocationGridHelper: GridHelper;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(defectLocationListService: DefectLocationListService, dataService: DataService,
+    constructor(defectLocationListService: DefectLocationListService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocationList", dataService, uiRouter, defectLocationDomain, tipSharedService);
+        super("defectLocationList", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
 
         this.defectLocationListService = defectLocationListService;
 
@@ -48,9 +48,9 @@ export class DefectLocationList extends DefectLocationCommonController implement
         this.domain = defectLocationDomain;
         this.defectLocationGridData = [];
         this.uiRouter = uiRouter;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -62,7 +62,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
     
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.defectLocationGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.defectLocationGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.defectLocationGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getGridDataResults.bind(this.domain),

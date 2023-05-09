@@ -3,7 +3,7 @@
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import lodash from 'lodash';
@@ -18,27 +18,27 @@ import { CriteriaStatusDeleteOrReactivateRequestDTO } from '../../../common/data
   })
 export class CriteriaStatus extends CriteriaStatusCommonController implements OnInit, OnDestroy{
     criteriaStatusService: CriteriaStatusService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CriteriaStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
 
-    constructor(criteriaStatusService: CriteriaStatusService, dataService: DataService,
+    constructor(criteriaStatusService: CriteriaStatusService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("criteriaStatus", dataService, uiRouter, criteriaStatusDomain, tipSharedService);
+        super("criteriaStatus", angularDataService, uiRouter, criteriaStatusDomain, tipSharedService);
 
         this.domain = criteriaStatusDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.criteriaStatusService = criteriaStatusService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        if (!tipSharedService.rootScope.previousState.includes("app.codemaintenance.criteriastatus")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.criteriastatus")) {
             this.domain.clear();
         }
     }

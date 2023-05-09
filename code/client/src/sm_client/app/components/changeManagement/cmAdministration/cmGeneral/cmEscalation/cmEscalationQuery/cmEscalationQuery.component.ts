@@ -7,7 +7,7 @@ import {CmEscalationDomain} from '../cmEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -20,20 +20,20 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 	templateUrl: './cmEscalationQuery.html'
   })
 export class CmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CmEscalationDomain;
     uiRouter: UIRouter;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(private cmEscalationQueryService: CmEscalationQueryService, dataService: DataService, 
+    constructor(private cmEscalationQueryService: CmEscalationQueryService, angularDataService: AngularDataService, 
         cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmEscalationQuery", dataService, uiRouter, cmEscalationDomain, tipSharedService);
+        super("cmEscalationQuery", angularDataService, uiRouter, cmEscalationDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = cmEscalationDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
     }
 

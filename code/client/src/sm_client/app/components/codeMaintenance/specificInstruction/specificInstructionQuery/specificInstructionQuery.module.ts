@@ -14,6 +14,8 @@ import { OperationFindFormModule } from "../../../common/findFormAngular/operati
 import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
+import { SpecificInstructionModule } from "../specificInstruction.module";
+
 
 @NgModule({
     imports: [
@@ -33,7 +35,10 @@ import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/
         ]
       }),
     ],
-    declarations: [SpecificInstructionQueryComponent]
+    declarations: [SpecificInstructionQueryComponent],
+    exports:[
+      SpecificInstructionQueryComponent
+    ]
   })
 
 class SpecificInstructionQueryModule { }

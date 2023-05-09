@@ -5,7 +5,7 @@
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
-        <div class="row">   
+        <div class="row" (keyup.enter)="queryData()">   
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].PART_NUMBER }}</label>
@@ -62,7 +62,7 @@
                 </div>
                 <div class=" equal-margin ">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].PO_LINE_NUMBER }}</label>
-                    <input type="number" validateNumber [(ngModel)]="domain.queryData.poLine" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="poLine"
+                    <input type="number" validate-number [(ngModel)]="domain.queryData.poLine" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="poLine"
                     (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '5e5396cefbe7284563c55078a60c38818b73052a73b49efabae0e36cf50d9946:6')" />
                 </div>
                 <div class=" equal-margin ">

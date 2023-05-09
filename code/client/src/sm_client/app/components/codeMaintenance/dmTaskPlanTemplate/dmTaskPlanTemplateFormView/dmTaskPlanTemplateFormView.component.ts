@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -39,7 +39,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 })
 export class DmTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DmTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -77,14 +77,14 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     multiSelectFormViewFindForm: boolean;
     memoLoading: boolean;
 
-    constructor(dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService, dataService: DataService,
+    constructor(dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmTaskPlanTemplateFormView", dataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
+        super("dmTaskPlanTemplateFormView", angularDataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
 
         this.dmTaskPlanTemplateFormViewService = dmTaskPlanTemplateFormViewService;
         this.domain = dmTaskPlanTemplateDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationDataEdited = false;
         this.currentDmTaskPlanTemplateRelationGridData = [];
@@ -138,7 +138,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     ngAfterViewInit() {
-        this.dmTaskPlanTemplateLowerGridHelper = new GridHelper(this.dataService, this.dmTaskPlanTemplateLowerGridContainer, 
+        this.dmTaskPlanTemplateLowerGridHelper = new GridHelper(this.angularDataService, this.dmTaskPlanTemplateLowerGridContainer, 
                 this.dmTaskPlanTemplateLowerGridGenericName, this.dataGrid.getGridInstance());
         this.setGridDataSource();
         this.loadGridConfigAndData();
@@ -317,7 +317,6 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 e.cancel = true;
             } else {
                 e.component.selectRows([this.selectedRelation], false);
-                e.cancel = true;
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
@@ -427,20 +426,6 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         this.saveDmTaskPlanTemplateLower(isResequencing ? [] : [param]);
     }
 
-    isTaskCodeAlreadyExists(taskCode: string) {
-        let exists = false;
-        for (let j = 0; j < this.currentDmTaskPlanTemplateRelationGridData.length; j++) {
-            if (j == this.selectedRelationIndex) {
-                continue;
-            }
-            exists = this.currentDmTaskPlanTemplateRelationGridData[j].taskCode == taskCode;
-            if (exists) {
-                break;
-            }
-        }
-        return exists;
-    }
-
     prepareSaveRequestParams(recordsToSave: GTaskPlanTemplateLowerDetailsDTO[]) {
         let params: GTaskPlanTemplateLowerListResponseDTO = {
             lowerTemplateList:      [ ...this.updatedDmTaskPlanTemplateRelationGridData ],
@@ -452,28 +437,21 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             multipleInsert:         this.multiSelectFormViewFindForm,
         }
         this.updatedDmTaskPlanTemplateRelationGridData = [];
-        let exists = false;
+        let valid = true;
         let warningMessage = "";
         for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].taskCode) {
                 recordsToSave[i].templateULSN = this.record.templateULSN;
-                exists = this.isTaskCodeAlreadyExists(recordsToSave[i].taskCode);
-                if (!exists) {
-                    let loginIdRelation: GTaskPlanTemplateLowerDetailsDTO = {
-                        ...recordsToSave[i]
-                    };
-                    params.lowerTemplateList.push(loginIdRelation);
-                } else {
-                    warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_RECORD_EXIST);
-                    exists = true;
-                    break;
-                }
+                let loginIdRelation: GTaskPlanTemplateLowerDetailsDTO = {
+                    ...recordsToSave[i]
+                };
+                params.lowerTemplateList.push(loginIdRelation);
             } else {
                 warningMessage = this.getVariMessage(this.vari[0].INVALID_TASK_CODE);
-                exists = true;
+                valid = false;
                 break;
             }
-            if (exists) {
+            if (!valid) {
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 if (this.relationNewRecord) {
                     this.setParamOnError();
@@ -484,7 +462,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         }
         return {
-            exists: exists,
+            valid: valid,
             params: params,
         }
     }
@@ -492,8 +470,8 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     saveDmTaskPlanTemplateLower(recordsToSave: GTaskPlanTemplateLowerDetailsDTO[]) {
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
         let params: GTaskPlanTemplateLowerListResponseDTO = requestParams.params;
-        let exists = requestParams.exists;
-        if (!exists) {
+        let valid = requestParams.valid;
+        if (valid) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
             TipAttachmentBarComponent.saveAttachmentBars([this.instructionAttachment])
                 .then(() => {

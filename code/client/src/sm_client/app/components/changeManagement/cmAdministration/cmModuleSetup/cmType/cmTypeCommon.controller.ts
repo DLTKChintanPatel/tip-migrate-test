@@ -16,7 +16,7 @@ export class CmTypeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, cmTypeDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, cmTypeDomain, tipSharedService);
         this.domain = cmTypeDomain;
         this.cmTypeService = cmTypeService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

@@ -4,7 +4,7 @@ import { TmJobTypeQueryService } from './tmJobTypeQuery.sevice';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
@@ -17,20 +17,19 @@ import $log from 'hlog';
   })
   export class TmJobTypeQuery extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeQueryService: TmJobTypeQueryService;
-    dataService: DataService;
     vari: any[];
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    constructor(tmJobTypeQueryService: TmJobTypeQueryService, dataService: DataService, 
+    constructor(tmJobTypeQueryService: TmJobTypeQueryService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobTypeQuery",tmJobTypeQueryService, dataService,messageDialogBoxService, uiRouter, tmJobTypeDomain, tipSharedService);
+        super("tmJobTypeQuery",tmJobTypeQueryService,messageDialogBoxService, uiRouter, tmJobTypeDomain, tipSharedService);
         this.tmJobTypeQueryService = tmJobTypeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmJobTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
     ngOnInit(): void {
@@ -49,6 +48,7 @@ import $log from 'hlog';
             "jobCode": '',
             "jobCodeDesc":''
         }
+        this.domain.active = true;
         this.domain.usingChildren = false;
     }
 

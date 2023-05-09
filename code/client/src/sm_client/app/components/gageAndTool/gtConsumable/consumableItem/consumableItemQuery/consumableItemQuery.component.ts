@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ConsumableItemQueryService } from './consumableItemQuery.service';
 import {ConsumableItemDomain} from '../consumableItem.domain';
@@ -22,7 +22,7 @@ import { GtConsumablesListRequestDTO } from '../../../../../common/dataservice/d
   })
 export class ConsumableItemQuery extends BaseComponentController implements OnInit, OnDestroy {
     consumableItemQueryService: ConsumableItemQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ConsumableItemDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,16 +33,16 @@ export class ConsumableItemQuery extends BaseComponentController implements OnIn
     @ViewChild(AssetCategoryFindFormComponent) assetCategoryFindFormComponent: AssetCategoryFindFormComponent;
     @ViewChild(ManufacturerFindFormComponent) manufacturerFindFormComponent: ManufacturerFindFormComponent;
 
-    constructor(consumableItemQueryService: ConsumableItemQueryService, dataService: DataService, 
+    constructor(consumableItemQueryService: ConsumableItemQueryService, angularDataService: AngularDataService, 
         consumableItemDomain: ConsumableItemDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("consumableItemQuery", dataService, uiRouter, consumableItemDomain, tipSharedService);
+        super("consumableItemQuery", angularDataService, uiRouter, consumableItemDomain, tipSharedService);
         
         this.consumableItemQueryService = consumableItemQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = consumableItemDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
