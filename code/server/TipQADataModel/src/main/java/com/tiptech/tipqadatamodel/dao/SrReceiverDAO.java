@@ -102,10 +102,10 @@ public class SrReceiverDAO extends BaseDAO {
 
     public List<SrReceiver> getSrReceiverByHostOrderNumber(String hostOrderNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrReceiver.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
-        return (List<SrReceiver>)cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", hostOrderNumber));
+        return queryList(SrReceiver.class, conditions, session);
     }
 
     public SrReceiver getSrReciverRecord(String receiverNum, Long shipmentNum, List<String> businessUnits) {
@@ -123,13 +123,15 @@ public class SrReceiverDAO extends BaseDAO {
 
     public SrReceiver getSrReciverRecordbyHostOrderNumber(String receiverNum, String hostOrderNumber, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrReceiver.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("receiverNum",receiverNum));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
         if(hostOrderNumber != null){
-            cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", hostOrderNumber));
         }
-        return (SrReceiver) cr.uniqueResult();
+
+        return querySingle(session, SrReceiver.class, conditions);
     }
 
 //    public Boolean deleteSrReceiver(String receiverNum, String businessUnit) throws Exception {
@@ -147,9 +149,9 @@ public class SrReceiverDAO extends BaseDAO {
 
     public SrReceiver getSrReceiverByPk(long srReceiverPk) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrReceiver.class);
-        cr.add(Restrictions.eq("srReceiverPk", srReceiverPk));
-        return (SrReceiver) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "srReceiverPk", srReceiverPk));
+        return querySingle(session, SrReceiver.class, conditions);
     }
 
 

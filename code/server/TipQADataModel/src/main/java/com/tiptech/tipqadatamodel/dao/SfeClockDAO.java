@@ -17,13 +17,9 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -56,14 +52,17 @@ public class SfeClockDAO extends BaseDAO {
 
     public List<SfeClock> getSfeClock ( String loginid, String workOrder, String businessUnit, String allTimeCharges ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SfeClock.class );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if ( "F".equals( allTimeCharges ) ) {
-            cr.add( Restrictions.eq( "loginid", loginid ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
         }
-        cr.addOrder( Order.asc( "clockInOutTime" ) );
-        List<SfeClock> sfeClockList = cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "clockInOutTime"));
+
+        List<SfeClock> sfeClockList = queryList(SfeClock.class, conditions, orders, session);
         return sfeClockList;
     }
 
@@ -241,7 +240,7 @@ public class SfeClockDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
         if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
@@ -384,8 +383,8 @@ public class SfeClockDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sb.toString() );
         query.setParameter( "workOrder", workOrder );
         query.setParameter( "operationCode", operationCode );
-        query.setParameter( "stepOrder", new Long( stepOrder ) );
-        query.setParameter( "stepOrderSub", new Long( stepOrderSub ) );
+        query.setParameter( "stepOrder", Long.valueOf( stepOrder ) );
+        query.setParameter( "stepOrderSub", Long.valueOf( stepOrderSub ) );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "loginId", loginid );
         long clockOnCount = ( (Number) query.uniqueResult() ).longValue();
@@ -403,8 +402,8 @@ public class SfeClockDAO extends BaseDAO {
         NativeQuery query2 = session.createNativeQuery( sb2.toString() );
         query2.setParameter( "workOrder", workOrder );
         query2.setParameter( "operationCode", operationCode );
-        query2.setParameter( "stepOrder", new Long( stepOrder ) );
-        query2.setParameter( "stepOrderSub", new Long( stepOrderSub ) );
+        query2.setParameter( "stepOrder", Long.valueOf( stepOrder ) );
+        query2.setParameter( "stepOrderSub", Long.valueOf( stepOrderSub ) );
         query2.setParameter( "businessUnit", businessUnit );
         query2.setParameter( "loginId", loginid );
         long clockOffCount = ( (Number) query2.uniqueResult() ).longValue();

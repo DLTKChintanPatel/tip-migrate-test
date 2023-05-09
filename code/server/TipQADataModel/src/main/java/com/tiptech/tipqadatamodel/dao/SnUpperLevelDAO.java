@@ -10,11 +10,9 @@ import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.LowerLevelAuditTrailDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelAuditTrailDTO;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -191,12 +189,11 @@ public class SnUpperLevelDAO extends BaseDAO {
      
     public SnUpperLevel getSnUpperLevel(long ulsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("ulsn", ulsn));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
-
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulsn", ulsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        SnUpperLevel snUpperLevel = querySingle(session, SnUpperLevel.class, conditions);
         return snUpperLevel;
     }
 

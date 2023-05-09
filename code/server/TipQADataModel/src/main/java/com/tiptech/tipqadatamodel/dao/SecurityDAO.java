@@ -82,10 +82,10 @@ public class SecurityDAO extends BaseDAO {
 
     public List<SnPwadmin> getSnPwadminList(List securityGroupList, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnPwadmin.class);
-        cr.add(Restrictions.in("securityGroup", securityGroupList));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<SnPwadmin> snPwadminList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroupList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<SnPwadmin> snPwadminList = queryList(SnPwadmin.class, conditions, session);
         return snPwadminList;
     }
 
@@ -97,10 +97,10 @@ public class SecurityDAO extends BaseDAO {
 
     public List<IpPwadmin> getIpPwadminList(List securityGroupList, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpPwadmin.class);
-        cr.add(Restrictions.in("securityGroup", securityGroupList));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        List<IpPwadmin> IpPwadminList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroupList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<IpPwadmin> IpPwadminList = queryList(IpPwadmin.class, conditions, session);
         return IpPwadminList;
     }
 
@@ -136,10 +136,10 @@ public class SecurityDAO extends BaseDAO {
     public <T> T getPwadmin(Session session, List securityGroupList, String businessUnit, Class<T> classType) throws Exception {
         List<T> pwAdminObjList = new ArrayList<>();
         if(securityGroupList != null && !securityGroupList.isEmpty()) {
-            Criteria cr = session.createCriteria(classType);
-            cr.add(Restrictions.in("securityGroup", securityGroupList));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            pwAdminObjList = (List<T>) cr.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroupList));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            pwAdminObjList = queryList(classType, conditions, session);
         }
         T consolidatedAdmin = PropertyHelper.consolidateSecurityProperties(pwAdminObjList, classType);
         return consolidatedAdmin;
@@ -316,12 +316,11 @@ public class SecurityDAO extends BaseDAO {
     }
 
     public List<AcSecurityGroup> getSecurityGroupsByNames(List<String> securityGroups, String businessUnit) {
-
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcSecurityGroup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.in("securityGroup", securityGroups));
-        List<AcSecurityGroup> acSecurityGroups = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroups));
+        List<AcSecurityGroup> acSecurityGroups = queryList(AcSecurityGroup.class, conditions, session);
         return acSecurityGroups;
     }
 
@@ -581,20 +580,20 @@ public class SecurityDAO extends BaseDAO {
     
     public List<AcIdSupplierRel> getAcidSupplierRel(String loginId, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIdSupplierRel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("loginid", loginId));
-        List acIdSupplierRel = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        List acIdSupplierRel = queryList(AcIdSupplierRel.class, conditions, session);
         return acIdSupplierRel;
     }
 
     //# Module Setup Methods Starts
     public AcPwadmin getAccessControlModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcPwadmin.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        AcPwadmin acPwadmin = (AcPwadmin) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        AcPwadmin acPwadmin = querySingle(session, AcPwadmin.class, conditions);
         return acPwadmin;
     }
 
@@ -648,10 +647,10 @@ public class SecurityDAO extends BaseDAO {
 
     public NcPwadmin getNonConformanceModuleData(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcPwadmin.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        NcPwadmin ncPwadmin = (NcPwadmin) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        NcPwadmin ncPwadmin = querySingle(session, NcPwadmin.class, conditions);
         return ncPwadmin;
     }
 
@@ -1281,10 +1280,10 @@ public class SecurityDAO extends BaseDAO {
 
     public AcSecurityGroup getSecurityGroup(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcSecurityGroup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        AcSecurityGroup acSecurityGroup = (AcSecurityGroup) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        AcSecurityGroup acSecurityGroup = querySingle(session, AcSecurityGroup.class, conditions);
         return acSecurityGroup;
     }
 
@@ -1399,48 +1398,48 @@ public class SecurityDAO extends BaseDAO {
 
     public GSecToApprGrp getSecGrpToApprRel(String securityGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSecToApprGrp.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        GSecToApprGrp secGrpToApp = (GSecToApprGrp) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        GSecToApprGrp secGrpToApp = querySingle(session, GSecToApprGrp.class, conditions);
         return secGrpToApp;
     }
     
     public List<GSecToApprGrp> getSecGrpAssociatedToApprovalGrp(String approvalGroup, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GSecToApprGrp.class);
-        cr.add(Restrictions.eq("approvalGroup", approvalGroup));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<GSecToApprGrp> secGrpToAppList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        List<GSecToApprGrp> secGrpToAppList = queryList(GSecToApprGrp.class, conditions, session);
         return secGrpToAppList;
     }
 
     public <T> List<T> getActiveTypeList(List<String> businessUnitList, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(classType);
+        List<QueryCondition> conditions = new ArrayList<>();
         if (classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.ChType") || classType.getCanonicalName().equals("com.tiptech.tipqadatamodel.domain.AmType")) {
-            cr.add(Restrictions.in("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.IN, "RStatus", "A"));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<T> objectList = (List<T>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<T> objectList = queryList(classType, conditions, session);
         return objectList;
     }
 
     public <T> List<T> getSecGrpRelList(String securityGroup, String businessUnit, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(classType);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<T> securityGroupRelObjList = (List<T>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        List<T> securityGroupRelObjList = queryList(classType, conditions, session);
         return securityGroupRelObjList;
     }
     
     public <T> List<T> getSecGrpRelList(List<String> securityGroup, String businessUnit, Class<T> classType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(classType);
-        cr.add(Restrictions.in("securityGroup", securityGroup));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<T> securityGroupRelObjList = (List<T>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        List<T> securityGroupRelObjList = queryList(classType, conditions, session);
         return securityGroupRelObjList;
     }
     
@@ -1450,11 +1449,11 @@ public class SecurityDAO extends BaseDAO {
     }
 
     public AcIdSecgrpRel getAcIdSecgrpRel(Session session, String businessUnit, String loginid) {
-        Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
-        cr.add(Restrictions.eq("securityGroup", "SUPERUSER"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.in("loginid", loginid));
-        AcIdSecgrpRel acIdSecgrpRel = (AcIdSecgrpRel) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", "SUPERUSER"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "loginid", loginid));
+        AcIdSecgrpRel acIdSecgrpRel = querySingle(session, AcIdSecgrpRel.class, conditions);
         return acIdSecgrpRel;
     }
 
@@ -1464,11 +1463,11 @@ public class SecurityDAO extends BaseDAO {
     }
 
     public AcIdSecgrpRel getAcIdSecgrpRel(Session session, String businessUnit, String loginid, String securityGroup) {
-        Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.in("loginid", loginid));
-        AcIdSecgrpRel acIdSecgrpRel = (AcIdSecgrpRel) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "loginid", loginid));
+        AcIdSecgrpRel acIdSecgrpRel = querySingle(session, AcIdSecgrpRel.class, conditions);
         return acIdSecgrpRel;
     }
 
@@ -1478,10 +1477,12 @@ public class SecurityDAO extends BaseDAO {
     }
 
     public AcIdSecgrpRel getPrimarySecurityGroup (Session session, String businessUnit, String loginid) {
-        Criteria cr = session.createCriteria(AcIdSecgrpRel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.in("loginid", loginid));
-        List<AcIdSecgrpRel> acIdSecgrpRelList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "loginid", loginid));
+
+        List<AcIdSecgrpRel> acIdSecgrpRelList = queryList(AcIdSecgrpRel.class, conditions, session);
         if(!isNull(acIdSecgrpRelList) && !acIdSecgrpRelList.isEmpty()) {
             for (AcIdSecgrpRel acIdSecgrpRel : acIdSecgrpRelList) {
                 if ("T".equals(acIdSecgrpRel.getPrimarySecGroup())) {

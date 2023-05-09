@@ -33,13 +33,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
 @Repository(value = "StgCustomerDAO")
 @Transactional
-public class StgCustomerDAO {
+public class StgCustomerDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(StgCustomer.class);
     @Autowired
     private SessionFactory sessionFactory;
@@ -52,12 +53,12 @@ public class StgCustomerDAO {
 
     public List<StgCustomer> getCustomers(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgCustomer.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgCustomer> response = (List<StgCustomer>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        List<StgCustomer> response = queryList(StgCustomer.class, conditions, session);
         return response;
     }
 
@@ -102,10 +103,10 @@ public class StgCustomerDAO {
 
     public GCustomer getGCustomer(String businessUnit, String customerNumber){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCustomer.class);
-        cr.add(Restrictions.eq("customerNumber", customerNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GCustomer customer = (GCustomer) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GCustomer customer = querySingle(session, GCustomer.class, conditions);
         if (Objects.isNull(customer)) {
             customer = new GCustomer();
             customer.setCustomerNumber(customerNumber);
@@ -120,12 +121,12 @@ public class StgCustomerDAO {
 
     public List<StgCustomerSites> getCustomerSites(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgCustomerSites.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgCustomerSites> response = (List<StgCustomerSites>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        List<StgCustomerSites> response = queryList(StgCustomerSites.class, conditions, session);
         return response;
     }
 
@@ -170,11 +171,11 @@ public class StgCustomerDAO {
 
     public GCustomerSites getGCustomerSites(String businessUnit, String customerNumber, String hostAddressId ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCustomerSites.class);
-        cr.add(Restrictions.eq("customerNumber", customerNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("hostAddressId", hostAddressId));
-        GCustomerSites customerSites = (GCustomerSites) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostAddressId", hostAddressId));
+        GCustomerSites customerSites = querySingle(session, GCustomerSites.class, conditions);
         if(Objects.isNull(customerSites)) {
             customerSites = new GCustomerSites();
             customerSites.setCustomerNumber(customerNumber);
@@ -186,24 +187,24 @@ public class StgCustomerDAO {
 
     public List<StgCustomerSiteContacts> getCustomerSiteContacts(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgCustomerSiteContacts.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgCustomerSiteContacts> response = (List<StgCustomerSiteContacts>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        List<StgCustomerSiteContacts> response = queryList(StgCustomerSiteContacts.class, conditions, session);
         return response;
     }
 
     public GCustomerSiteContacts getGCustomerSiteContacts(String businessUnit, String customerNumber, String hostAddressId, String hostContactId ) {
         //@TODO: update query paramaeter from comment reply
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCustomerSiteContacts.class);
-        cr.add(Restrictions.eq("customerNumber", customerNumber));
-        cr.add(Restrictions.eq("hostAddressId", hostAddressId));
-        cr.add(Restrictions.eq("hostContactId", hostContactId));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GCustomerSiteContacts customerSiteContacts = (GCustomerSiteContacts) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostAddressId", hostAddressId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostContactId", hostContactId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GCustomerSiteContacts customerSiteContacts = querySingle(session, GCustomerSiteContacts.class, conditions);
         if(Objects.isNull(customerSiteContacts)) {
             customerSiteContacts = new GCustomerSiteContacts();
             customerSiteContacts.setCustomerNumber(customerNumber);
