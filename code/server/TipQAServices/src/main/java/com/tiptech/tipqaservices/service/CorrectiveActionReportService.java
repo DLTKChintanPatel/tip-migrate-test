@@ -1332,7 +1332,7 @@ public class CorrectiveActionReportService {
 
     private void fillTaskPlanData(Session session, List<CaTaskPlanReportDTO> response, Correct caRecord,
                                   AttachmentManager attachMgr, CaReportRequestDTO request) throws SQLException {
-        List<CaTaskPlan> getCaTaskPlans = caTaskPlanDAO.getCaTaskPlans(session, caRecord.getBusinessUnit(),
+        List<CaTaskPlan> getCaTaskPlans = caTaskPlanDAO.getCaTaskPlans(caRecord.getBusinessUnit(),
                 caRecord.getCasn(), null);
         Collections.sort(getCaTaskPlans, new Comparator() {
             @Override

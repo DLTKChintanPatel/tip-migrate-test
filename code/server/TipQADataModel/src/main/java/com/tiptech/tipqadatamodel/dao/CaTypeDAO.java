@@ -93,26 +93,23 @@ public class CaTypeDAO extends BaseDAO {
             BeanUtils.copyProperties(caTypeExtHist, caTypeExt, PropertyHelper.getNullPropertyNames(caTypeExtHist));
             caType.setCaTypeExt(caTypeExt);
         } else { //lgh 12/9/2015: get current type from NC_TYPE
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(CaType.class);
-
-            cr.add(Restrictions.eq("type", aTypeCode));
-            cr.add(Restrictions.in("businessUnit", aBusinessUnitList));
-            CaType caTypeFromDb = (CaType) cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "type", aTypeCode));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", aBusinessUnitList));
+            CaType caTypeFromDb = querySingle(CaType.class, conditions);
             caType = setDfltCaTypeExtIfExtIsNull(caTypeFromDb);
         }
         return caType;
     }
      
     public CaTypeHist getCaType(List<String> businessUnitList,long typeRev, String type ){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaTypeHist.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (typeRev > 0L) {
-            ca.add(Restrictions.eq("typeRev", typeRev));
+            conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", typeRev));
         }
-        ca.add(Restrictions.eq("type", type));
-        CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
+        CaTypeHist caTypes = querySingle(CaTypeHist.class, conditions);
         CaTypeHist caTypeHistToReturn = setDfltCaTypeExtHistIfExtIsNull(caTypes);
         return caTypeHistToReturn;
     }
@@ -121,11 +118,11 @@ public class CaTypeDAO extends BaseDAO {
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
-        Criteria ca = session.createCriteria(CaTypeHist.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("typeRev", typeRev));
-        ca.add(Restrictions.eq("type", type));
-        CaTypeHist caTypes = (CaTypeHist) ca.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", typeRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
+        CaTypeHist caTypes = querySingle(CaTypeHist.class, conditions);
         CaTypeHist caTypeHistToReturn = setDfltCaTypeExtHistIfExtIsNull(caTypes);
         return caTypeHistToReturn;
     }

@@ -34,6 +34,7 @@ public class CaStdLinesDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(CaStdLines.class);
         if(useCaToStdText.equalsIgnoreCase("T")){
+            // todo: DetachedCriteria
             DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeStdLnRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
             detachedCr.add(Restrictions.eq("caType", caType));
