@@ -22,6 +22,8 @@ import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLock
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdentificationRecordDTO.model';
 
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
@@ -1326,7 +1328,7 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
     }
 
     saveRiRecord () {
-        let params = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+        let params: RIIdentificationRecordDTO = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
         params.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateInsp);
         params.riRecord.dateCreated =dateToFrmtDateDetailedWithoutAmPm(params.riRecord.dateCreated);
         if (params.riRecord.srcDateInserted && params.riRecord.srcDateInserted != null && params.riRecord.srcDateInserted != undefined) {
@@ -1497,11 +1499,12 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
             let Promises = [];
             let preventCancelChanges = false;
             if (this.domain.isIdentificationTabEdited || this.domain.isResultsTabEdited) {
-                let params = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+                let params: RIIdentificationRecordDTO = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
                 this.domain.suffixFocusId = '';
                 this.saveFunction = this.saveChanges;
                 params.riRecord.dateInsp = dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
                 params.riRecord.dateCreated = dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+                params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
                 params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
                 lodash.forEach(params.transactList, item => {
                     item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
@@ -1610,11 +1613,13 @@ import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-
                 this.warningMessage = errorMsg;
             // angular.element('#riinspwarningmodal').modal('show');
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
-                if(res.OK){
+                if(res == this.enums.MESSAGE_DIALOG_BOX.OK){
                     this.warningClickOk();
+                    this.domain.dispatchEvent("EDIT_RECEIVING_INSPECTION_IDENTIFICATION");
                 }
-            });
                 this.unlockRecord(this.domain.currentSelectedRI.risn);
+            });
+                
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs && this.domain.savedDataConfirmMsgs.length > 0) {
