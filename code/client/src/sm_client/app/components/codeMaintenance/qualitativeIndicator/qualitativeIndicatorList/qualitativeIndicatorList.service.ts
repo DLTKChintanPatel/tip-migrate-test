@@ -20,6 +20,7 @@ export class QualitativeIndicatorListService {
                 "caption":              lang['QUALITATIVE_CODE']
             },
             {
+                "allowEditing":         false,
                 "alignment":            'center',
                 "dataField":            'qicDesc',
                 "caption":              lang['DESCRIPTION']

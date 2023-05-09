@@ -53,7 +53,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].VISIBLE_ATTACHMENT}}">{{vari[0].VISIBLE_ATTACHMENT}}</label>
-                <tip-attachment-bar #visibleAttachment
+                <tip-attachment-bar #visibleAttachement
                     [vari]="vari"
                     [(settings)]="visibleAttachmentSettings"
                     (saveAttachmentGrp)="saveVisibleAttachment($event)"
@@ -62,7 +62,7 @@
             </div>
         </div>
         <div class="col-md-2 col-sm-2">
-                <button class="btn btn-md" *ngIf="specificInstructionComponent.isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displaySpecInstHeader == false, 'btn-primary': displaySpecInstHeader == true}" (click)="toggleSpecInstHeader()">{{vari[0].HEADER}}</button>
+                <button class="btn btn-md" *ngIf="isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displaySpecInstHeader == false, 'btn-primary': displaySpecInstHeader == true}" (click)="toggleSpecInstHeader()">{{vari[0].HEADER}}</button>
         </div>
     </div>
     <!-- <div class="row">
@@ -73,16 +73,18 @@
             </div>
         </div>
     </div> -->
+    <!-- [disabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit" -->
     <div class="row">
         <div class="col-md-12 col-sm-12">
-            <button class="btn btn-md btn-primary" [disabled]="domain.screenIsViewOnly || domain.isSpecficInstructionAddToPlan || specificInstructionRecord.businessUnit != userData.businessUnit" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
-            <!-- <summernote class="form-control input-md" id="summernote" height="450" style="margin-bottom: 0px;" config="summerNoteConfig" [(ngModel)]="specificInstructionRecord.specificInstruction"></summernote>  -->
-            <div id="summernote" #summernoteElementRef 
-                    [(ngModel)]="htmlElementTemp"
+            <button class="btn btn-md btn-primary" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
+            <summernote class="form-control input-md" name="summernote" id="summernote" height="450" style="margin-bottom: 0px;"  [(ngModel)]="specificInstructionRecord.specificInstruction"></summernote> 
+            <!-- <div id="summernote" #summernoteElementRef 
+                    [innerHTML] = "htmlElementTemp"
+                    [(ngModel)]="specificInstructionRecord.specificInstruction"
                     [ngxSummernote]="summerNoteConfig"
                     [ngxSummernoteDisabled]="summernoteDisabled"
             >
-            </div>
+            </div> -->
             <tip-attachment-bar #specificInstructionAttachment
                     [vari]="vari"
                     [(settings)]="specificInstructionAttachmentSettings"
@@ -133,7 +135,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].VISIBLE_ATTACHMENT}}">{{vari[0].VISIBLE_ATTACHMENT}}</label>
-                            <tip-attachment-bar #auditTrailVisibleAttachment
+                            <tip-attachment-bar #auditTrailVisibleAttachement
                                         [vari]="vari"
                                         [(settings)]="auditTrailVisibleAttachmentSettings"
                                         (focus)="helpModalListener(vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:7')"
@@ -146,7 +148,7 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}">{{vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                            <div id="auditTrialDataSegment" [(ngModel)]="specificInstructionAuditTrailSelectedRecord.specificInstruction" class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
+                            <div id="auditTrialDataSegment" name="auditTrialDataSegment" [(ngModel)]="specificInstructionAuditTrailSelectedRecord.specificInstruction" class="form-control" style="height:200px; overflow: auto;" contenteditable="false"></div>
                             <tip-attachment-bar #specificInstructionAuditTrailAttachment
                             [vari]="vari"
                             [(settings)]="specificInstructionAuditTrailAttachmentSettings"
@@ -234,52 +236,6 @@
         <i class="fa fa-ellipsis-v pull-right cell-findform"
             (click)="openAssetFamilyFindForm(options.rowIndex)"></i>
     </div>
-</ng-template>
-
-<ng-template #extraElementArguments>
-<div id="cdc-{{element.id}}" class="equal-margin" *ngIf="element.elementType == 'customDataCalculation' && element.updateElement">
-    <div class="scheduler-border"  [hidden]="false">
-        <div class="row margin-btn-rows" [hidden]="false">
-            <div class = "col-md-6">
-                <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
-            </div>
-            <div class = "col-md-3">
-                <input type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="element.isRequired" />
-                <label>{{vari[0].REQUIRED}}</label>
-            </div>
-            <div class='col-xs-12' >
-                <tip-grid #customDataCalcGridComponent
-                    [gridContainer]="customDataCalcGridContainer"
-                    [gridconfig]="customDataCalcGridConfig"
-                    [stateGenericName]="customDataCalcGridGenericName"
-                    [results]="customDataCalcGridData[element.elementId]"
-                    [lang]= "vari[0]"
-                    >
-                </tip-grid>
-            </div>
-        </div>
-    </div>
-</div>
-<div id="tle-{{element.id}}" class="equal-margin" *ngIf="element.elementType == 'timeLapseEvent' && element.updateElement">
-    <div class="scheduler-border"  [hidden]="false">
-        <div class="row margin-btn-rows" [hidden]="false">
-            <div class='col-xs-6 text-left'>
-                <div class="col-sm-4 col-xs-4"><label style="font-size: large;">{{vari[0].TIME_LAPSE_EVENT}}</label></div>
-                <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
-            </div>
-            <div class='col-xs-12 margin-btn-rows'>
-                <tip-grid #timeLapseEventListGridComponent
-                    [gridContainer]= "element.timeLapseEventListGridConainer" 
-                    [gridConfig]= "element.timeLapseEventListGridConfig" 
-                    [results]= "element.attributes" 
-                    [stateGenericName]= "element.timeLapseEventListGenericName"
-                    [lang]= "vari[0]"
-                    >
-                </tip-grid>
-            </div>
-        </div>
-    </div>
-</div>
 </ng-template>
 
 <!-- Data segment find form -->

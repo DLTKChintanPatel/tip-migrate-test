@@ -20,6 +20,7 @@ import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/rea
 import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { DataSegmentService } from '../../dataSegment/dataSegment.service';
 
 
 @Component({
@@ -34,7 +35,6 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
     uiRouter : UIRouter;
-    dataSegmentService: any;
     warningMessage:string;
     segmentTypeList: any;
     operationMethodList: any;
@@ -93,7 +93,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     nmpOptions: { id: string; name: any; }[];
     
 
-    constructor(operationCodeQueryService : OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+    constructor(operationCodeQueryService : OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, public dataSegmentService: DataSegmentService) {
         super("operationCodeQuery", angularDataService, uiRouter, operationcodedomain,  tipSharedService);
         super.activate();
         this.operationCodeQueryService = operationCodeQueryService;
@@ -147,8 +147,8 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     }
 
     initializeVariables() {
-       // this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
-        //this.segmentTypeList = this.segmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        this.segmentTypeList = this.segmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         this.operationMethodList = {
             "":  this.vari[0].BLANK,
             "I": this.vari[0].IN_PROCESS_INSPECTION,
@@ -299,7 +299,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
 
     openApprovalGroupFindForm(field) {
         this.approvalGrpField = field;
-        this.personApprovalFindFormComponent.showPersonApprovalFindForm(true);
+        this.personApprovalFindFormComponent.showPersonApprovalFindForm(false);
        // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
     }
 

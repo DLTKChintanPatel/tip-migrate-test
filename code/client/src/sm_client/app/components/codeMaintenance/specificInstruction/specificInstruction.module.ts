@@ -27,7 +27,7 @@ import { SpecificInstructionApprovalsModule } from "./specificInstructionApprova
       GridModule,
       //child modules
      // DxCheckBoxModule,
-     // TipAttachmentBarModule,
+      TipAttachmentBarModule,
       AngularSplitModule,
       FindFormModule,
       PartNumberFindFormModule,
@@ -44,7 +44,10 @@ import { SpecificInstructionApprovalsModule } from "./specificInstructionApprova
         ]
       }),
     ],
-    declarations: [SpecificInstructionComponent]
+    declarations: [SpecificInstructionComponent],
+    exports: [
+      SpecificInstructionComponent
+    ]
   })
 
 class SpecificInstructionModule { }
