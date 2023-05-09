@@ -553,14 +553,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].MINIMUM }}</label>
-                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" 
                             [disabled]="readOnly ||specMinDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()" [(ngModel)]="domain.record.specMin"
                             class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMin" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:51')"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].NEGATIVE_TOLERANCE }}</label>
-                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" 
                             [disabled]="readOnly || negativeToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()" [(ngModel)]="domain.record.negativeTolerance" 
                             class="form-control" ngClass="{'required-field': drawRedBorder}" name="negativeTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:52')" />                      
@@ -569,15 +569,15 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].TARGET }}</label>
-                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" 
                             [disabled]="readOnly ||targetDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"  [(ngModel)]="domain.record.target"
                             class="form-control" ngClass="{'required-field': drawRedBorder}" name="target" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].TARGET, 'Target', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:53')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].BILETERAL_TOLERANCE }}</label>
-                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue" 
-                            oninput = "makeValidFloatingPointData(this,7,6)" [disabled]="readOnly ||bilateralToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999"  
+                            makeValidFloatingPointData [integerLen]="7" [floatLen]="6" [disabled]="readOnly ||bilateralToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                             [(ngModel)]="domain.record.bilateralTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="bilateralTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:54')" />                      
                         </div>
@@ -585,14 +585,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].MAXIMUM }}</label>
-                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" 
                             [disabled]="readOnly ||specMaxDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                             [(ngModel)]="domain.record.specMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMax" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:55')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{vari[0].POSITIVE_TOLERANCE }}</label>
-                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
+                            <input type="number" validate-number max="9999999.999999" min="-9999999.999999" 
                             [disabled]="readOnly ||positiveToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                             [(ngModel)]="domain.record.positiveTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="positiveTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:56')"/>                      

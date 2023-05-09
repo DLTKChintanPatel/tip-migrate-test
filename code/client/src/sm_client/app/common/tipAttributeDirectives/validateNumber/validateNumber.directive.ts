@@ -36,7 +36,7 @@ export class ValidateNumber{
         }
       }
       if (decimalIndex == 0 && valid) {
-        this.element.nativeElement.value('0' + value);
+        this.element.nativeElement.value = '0' + value;
       }
     }
     if (!valid) {

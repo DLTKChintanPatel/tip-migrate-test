@@ -12,6 +12,7 @@ import {SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE} from "../common/enums-angular";
 import {SpNcRate} from "../../common/dataservice/domain/spNcRate.model";
 import {isNullOrUndefined} from "../../utils/objectUtils";
 import {SupplierNameRequestDTO} from "../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { SpSettings } from "../../common/dataservice/domain/spSettings.model";
 
 export class ProcessMonthlyResultsCommonController extends BaseComponentController {
     domain: ProcessMonthlyResultsDomain;
@@ -184,6 +185,13 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
                     }
                 });
         }
+    }
+
+    setSettings(spSettings: SpSettings) {
+        this.domain.settings = spSettings;
+        this.domain.settings.srNcScales = this.domain.settings.srNcScales ? this.domain.settings.srNcScales : [];
+        this.domain.settings.srPoScales = this.domain.settings.srPoScales ? this.domain.settings.srPoScales : [];
+        this.domain.settings.srRiScales = this.domain.settings.srRiScales ? this.domain.settings.srRiScales : [];
     }
 
     validateRequestData(fromRatingHistory) : boolean {
