@@ -397,6 +397,21 @@ public class NonconformanceGeneralDAO extends BaseDAO {
         return templateNameData;
     }
 
+    public NcTaskPlanTemplateUpper getTaskPlanTemplateRecord(String templateName, List<String> businessUnit) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskPlanTemplateUpper.class);
+        cr.add(Restrictions.eq("templateName", templateName));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.addOrder(Order.asc("templateName"));
+        List<NcTaskPlanTemplateUpper> templateNameData = cr.list();
+        NcTaskPlanTemplateUpper response = null;
+        if(templateNameData.size() > 0){
+            response = templateNameData.get(0);
+        }
+        return response;
+    }
+
     public NcTaskCode getNcTaskCodeData(String taskCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTaskCode.class);

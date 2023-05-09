@@ -2147,7 +2147,7 @@ public class GageAndToolService {
                 gtMaster.setStockRoom(transaction.getInStockRoom());
                 gtMaster.setLocation(transaction.getLocation());
                 gtMaster.setLastActivityDate(currentDbDate);
-                gtMaster.setGtStatusCode(transaction.getGtStatusCode());
+                gtMaster.setGtStatusCode(transaction.getGtStatusCode().compareTo("OE") == 0 ? "IE" : transaction.getGtStatusCode());
                 gtMaster.setStatusCodeDate(currentDbDate);
                 gtMaster.setDueDate(null);
                 gtMaster.setDateModified(currentDbDate);
