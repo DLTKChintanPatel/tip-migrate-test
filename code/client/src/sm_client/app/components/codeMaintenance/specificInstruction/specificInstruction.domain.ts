@@ -3,6 +3,10 @@ import { Injectable } from '@angular/core';
 import $log from 'hlog';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
+import { SpecificInstructionComponent } from './specificInstruction.component';
 
 export type SpecificInstructionEventTypes = 'HIDE_HEADER' | 'MANUFACTURING_PLAN_RECORD_CHANGED' | 'SPECIFIC_INSTRUCTION_RECORD_CHANGED' | 'AUDIT_TRAIL' | 'COPY_HEADER' | 'CREATE_SPECIFIC_INSTRUCTION' | 'DELETE_SPECIFIC_INSTRUCTION' | 'REACTIVATE_SPECIFIC_INSTRUCTION' | 'SAVE_DATA' | 'CANCEL_CHANGES' | 'OPERATION_STEP_SELECTION_CHANGED' | 'CURRENT_OPERATION_SWITCH_TOGGLED' | 'SPECIFIC_INSTRUCTION_RECORD_UPDATED' | 'ESCAPE_PRESSED_MODAL_CLOSED' | 'APPROVAL_PARENT_RECORD_CHANGED';
 const OC = new WeakMap();
@@ -34,7 +38,7 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     syncSpecificInstructionSelection: boolean;
     isListCreatedOutsideOfPlan: boolean;
     operationStepsLoaded: boolean;
-    allAttachmentBarSettings: any[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     alwEditRouteInspStepOnly: boolean;
     allowedOpMethods: string[];
     usingChildren: boolean;
@@ -52,6 +56,9 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     recreateDisable: any;
     recordAssetGroupsGridData: any;
     originalSpecificInstructionData: any;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    operationStepsGridComponent: GridComponent;
+    
 
     constructor() {
         super();
@@ -88,6 +95,7 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
         this.alwEditRouteInspStepOnly = false;
         this.allowedOpMethods = [ "I", "S" ];
         this.usingChildren = false;
+        //this.allAttachmentBarComponents = [];
     }
 
     clearDomain() {
@@ -111,8 +119,8 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
 
     cancelDataModified(self) {
         this.isDataModified = false;
-        this.createNewDisable = !self.specificInstructionComponent.canCreateSpecificInstruction();
-        this.deleteDisable = !self.specificInstructionComponent.canEditSpecInst();
+        this.createNewDisable = !self.canCreateSpecificInstruction();
+        this.deleteDisable = !self.canEditSpecInst();
         this.saveDataDisable = true;
     }
 

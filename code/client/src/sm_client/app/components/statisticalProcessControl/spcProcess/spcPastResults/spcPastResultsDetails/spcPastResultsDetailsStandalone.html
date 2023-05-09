@@ -1,6 +1,7 @@
   <!-- --ignore-html-conversion -->
-<div class="modal3" id="standalonewSpcPartResultsDetails" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 90px; width: 1200px; height: 600px;">
+  
+<div class="modal3" #standalonewSpcPartResultsDetails id="standalonewSpcPartResultsDetails" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px; width: auto; height: auto;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vari[0].SPC_PAST_RESULTS}}</h5>
@@ -13,13 +14,13 @@
                                 <label >{{vari[0].WORK_CENTER}}</label>
                             </div>
                             <div class="col-sm-3" *ngIf="showWorkCenter" >
-                                <input type="text" class="form-control"  [(ngModel)]="domain.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off">
+                                <input type="text" class="form-control"  [(ngModel)]="domainStandalone.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off">
                             </div>
                             <div  [ngClass]="{'text-right col-sm-1 ': showWorkCenter, 'text-right col-sm-3': !showWorkCenter}">
                                 <label>{{vari[0].CRITERIA_CODE}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
+                                <input type="text" class="form-control" [(ngModel)]="domainStandalone.currentSelectedRecord.critCode" readonly name="none" autocomplete="off">
                             </div>
                             <div  [ngClass]="{'col-sm-4': showWorkCenter, 'col-sm-6': !showWorkCenter}">
                                 <button class="btn" title="Beginning" [disabled]="!allowFirstRecord()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -231,42 +232,42 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedPointData.workOrder ? selectedPointData.workOrder : ''}}
+                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedPointData?.workOrder ? selectedPointData?.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedPointData.operationCode ? selectedPointData.operationCode : ''}}
+                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedPointData?.operationCode ? selectedPointData?.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedPointData.partNumber ? selectedPointData.partNumber : ''}}
+                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedPointData?.partNumber ? selectedPointData?.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].MACHINE}}</label>: {{selectedPointData.machine ? selectedPointData.machine : ''}}
+                        <label>{{vari[0].MACHINE}}</label>: {{selectedPointData?.machine ? selectedPointData?.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedPointData.sessionSn ? selectedPointData.sessionSn : ''}}
+                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedPointData?.sessionSn ? selectedPointData?.sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].REVISION}}</label>: {{selectedPointData.sessionDate ? selectedPointData.sessionDate : ''}}
+                        <label>{{vari[0].REVISION}}</label>: {{selectedPointData?.sessionDate ? selectedPointData?.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedPointData.employee ? selectedPointData.employee : ''}}
+                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedPointData?.employee ? selectedPointData?.employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].MEASURE}}</label>: {{selectedPointData.measure ? selectedPointData.measure : ''}}
+                        <label>{{vari[0].MEASURE}}</label>: {{selectedPointData?.measure ? selectedPointData?.measure : ''}}
                     </div>
                 </div>
             </div>
@@ -287,47 +288,47 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData.workOrder ? selectedSubgroupData.workOrder : ''}}
+                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData?.workOrder ? selectedSubgroupData?.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData.operationCode ? selectedSubgroupData.operationCode : ''}}
+                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData?.operationCode ? selectedSubgroupData?.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData.partNumber ? selectedSubgroupData.partNumber : ''}}
+                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData?.partNumber ? selectedSubgroupData?.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].MACHINE}}</label>: {{selectedSubgroupData.machine ? selectedSubgroupData.machine : ''}}
+                        <label>{{vari[0].MACHINE}}</label>: {{selectedSubgroupData?.machine ? selectedSubgroupData?.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData.sessionSn ? selectedSubgroupData.sessionSn : ''}}
+                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData?.sessionSn ? selectedSubgroupData?.sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].REVISION}}</label>: {{selectedSubgroupData.sessionDate ? selectedSubgroupData.sessionDate : ''}}
+                        <label>{{vari[0].REVISION}}</label>: {{selectedSubgroupData?.sessionDate ? selectedSubgroupData?.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData.employee ? selectedSubgroupData.employee : ''}}
+                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData?.employee ? selectedSubgroupData?.employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].XBAR}}</label>: {{selectedSubgroupData.xbar ? selectedSubgroupData.xbar : ''}}
+                        <label>{{vari[0].XBAR}}</label>: {{selectedSubgroupData?.xbar ? selectedSubgroupData?.xbar : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].XBARBAR}}</label>: {{selectedSubgroupData.xbarBar ? selectedSubgroupData.xbarBar : ''}}
+                        <label>{{vari[0].XBARBAR}}</label>: {{selectedSubgroupData?.xbarBar ? selectedSubgroupData?.xbarBar : ''}}
                     </div>
                 </div>
             </div>
@@ -348,47 +349,47 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData.workOrder ? selectedSubgroupData.workOrder : ''}}
+                        <label>{{vari[0].WORK_ORDER}}</label>: {{selectedSubgroupData?.workOrder ? selectedSubgroupData?.workOrder : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData.operationCode ? selectedSubgroupData.operationCode : ''}}
+                        <label>{{vari[0].OPERATION_CODE}}</label>: {{selectedSubgroupData?.operationCode ? selectedSubgroupData?.operationCode : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData.partNumber ? selectedSubgroupData.partNumber : ''}}
+                        <label>{{vari[0].PART_NUMBER}}</label>: {{selectedSubgroupData?.partNumber ? selectedSubgroupData?.partNumber : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].MACHINE}}</label>: {{selectedSubgroupData.machine ? selectedSubgroupData.machine : ''}}
+                        <label>{{vari[0].MACHINE}}</label>: {{selectedSubgroupData?.machine ? selectedSubgroupData?.machine : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData.sessionSn ? selectedSubgroupData.sessionSn : ''}}
+                        <label>{{vari[0].SESSION_NUMBER}}</label>: {{selectedSubgroupData?.sessionSn ? selectedSubgroupData?.sessionSn : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].REVISION}}</label>: {{selectedSubgroupData.sessionDate ? selectedSubgroupData.sessionDate : ''}}
+                        <label>{{vari[0].REVISION}}</label>: {{selectedSubgroupData?.sessionDate ? selectedSubgroupData?.sessionDate : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData.employee ? selectedSubgroupData.employee : ''}}
+                        <label>{{vari[0].EMPLOYEE}}</label>: {{selectedSubgroupData?.employee ? selectedSubgroupData?.employee : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].RANGE}}</label>: {{selectedSubgroupData.range ? selectedSubgroupData.range : ''}}
+                        <label>{{vari[0].RANGE}}</label>: {{selectedSubgroupData?.range ? selectedSubgroupData?.range : ''}}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].RBAR}}</label>: {{selectedSubgroupData.rbar ? selectedSubgroupData.rbar : ''}}
+                        <label>{{vari[0].RBAR}}</label>: {{selectedSubgroupData?.rbar ? selectedSubgroupData?.rbar : ''}}
                     </div>
                 </div>
             </div>

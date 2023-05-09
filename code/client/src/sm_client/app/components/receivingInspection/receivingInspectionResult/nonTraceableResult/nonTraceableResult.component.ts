@@ -37,10 +37,11 @@ import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.compone
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
-import { SpcPastResultsDetailsStandaloneComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
+import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { map } from 'rxjs/operators';
+import { SpcPastResultsDetailsComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.component';
 
 @Component({
     templateUrl: './nonTraceableResult.html',
@@ -129,9 +130,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set spcResultDetailsComponentInit(element: SpcPastResultsDetailsStandaloneComponent) {
+    
+    spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
+    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
         this.spcResultDetailsComponent.componentSetter(element);
     }
+    
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
@@ -1476,5 +1480,30 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if ( selectedRow ) {
             this.tccData.operationCode = selectedRow[0].operationCode;
         }
+    }
+
+    viewSpcPastResults() {
+        if (this.getInspStatus() == 'C') {
+            this.actuallyViewSpcPastResults();
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+                if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.actuallyViewSpcPastResults();
+                }
+            });
+        }
+    }
+
+    actuallyViewSpcPastResults() {
+        let params: StandaloneSpcPastResultDetailParams = {
+            "partNumber":   this.domain.riIdentRec.riRecord.partNumber,
+            "machine":      'FROMRI',
+            "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
+        };
+        this.findFormLoaded.tipspcpastresultsdetails = true;
+
+        this.spcResultDetailsComponent.loadComponent().then(element => {
+            element.openStandaloneSpcPastResultsDetails(params);
+        })
     }
 }

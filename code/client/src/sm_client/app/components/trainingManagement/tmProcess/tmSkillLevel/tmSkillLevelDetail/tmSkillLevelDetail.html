@@ -103,7 +103,7 @@
                             </fieldset>
                         </div>   
                         <div class="col-md-3">
-                            <label >{{vari[0].FREQUENCY}} </label> <input type="text" validateNumber class="form-control" [(ngModel)]="domain.currentSelectedRecord.frequency" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].FREQUENCY, 'Frequency', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:15')">
+                            <label >{{vari[0].FREQUENCY}} </label> <input type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.frequency" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].FREQUENCY, 'Frequency', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:15')">
                         </div>   
                     </div>
                     <div class="row">
@@ -141,7 +141,7 @@
                         <label >{{vari[0].REVISION}} </label>  
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validateNumber class="form-control" [(ngModel)]="domain.currentSelectedRecord.revision" readonly (focus)="helpModalListener(vari[0].REVISION, 'Revision', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:16')">
+                        <input type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.revision" readonly (focus)="helpModalListener(vari[0].REVISION, 'Revision', '84d0d67f33cc984bbe6652e6e56442303317848fa135ee8cfab28046337299c9:16')">
                     </div>
                 </div>
                 <div class="row">

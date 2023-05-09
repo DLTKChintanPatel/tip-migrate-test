@@ -22,6 +22,7 @@ export interface DeltekToQAOptions {
     ActivateWORouting?: boolean;
     ActivateWOBOM?: boolean;
     ActivateWorkOrderSNAssign?: boolean;
+    ActivateWOClsCmpUpdate?: boolean;
     OrganizationID?: string;
     WarehouseID?: string;
     NumberOfLeftMostCharacters?: number;

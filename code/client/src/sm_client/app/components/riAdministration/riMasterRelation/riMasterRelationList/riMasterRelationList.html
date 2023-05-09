@@ -60,7 +60,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].SKIP_LOTS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
-                                <input type="text" validateNumber id="skipLotsFld" class="form-control" [(ngModel)]="massUpdateParams.skipFrequency" [disabled]="domain.isViewOnly()"
+                                <input type="text" validate-number id="skipLotsFld" class="form-control" [(ngModel)]="massUpdateParams.skipFrequency" [disabled]="domain.isViewOnly()"
                                 (focus)="helpModalListener(vari[0].SKIP_LOTS, 'Skip_Lots', 'dc78c852fd7a3ad39ccaee6ff2bff29b09bef6dc5ba19cbf83c6e9003e8baa4d:2')" >
                             </div>
                         </div>
@@ -69,7 +69,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6 ">
-                                <input type="text" validateNumber class="form-control" [(ngModel)]="massUpdateParams.qualLotsReq" [disabled]="domain.isViewOnly()"
+                                <input type="text" validate-number class="form-control" [(ngModel)]="massUpdateParams.qualLotsReq" [disabled]="domain.isViewOnly()"
                                 (focus)="helpModalListener(vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd', 'dc78c852fd7a3ad39ccaee6ff2bff29b09bef6dc5ba19cbf83c6e9003e8baa4d:3')" >
                             </div>
                         </div>
@@ -78,7 +78,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6 ">
-                                    <input type="text" validateNumber class="form-control" [(ngModel)]="massUpdateParams.overrideDays" [disabled]="domain.isViewOnly()"
+                                    <input type="text" validate-number class="form-control" [(ngModel)]="massUpdateParams.overrideDays" [disabled]="domain.isViewOnly()"
                                     (focus)="helpModalListener(vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days', 'dc78c852fd7a3ad39ccaee6ff2bff29b09bef6dc5ba19cbf83c6e9003e8baa4d:4')" >
                                 </div>
                         </div>
@@ -94,7 +94,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].LOTS_SKIPPED}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
-                                <input type="text" validateNumber class="form-control" [(ngModel)]="massUpdateParams.lotsSkipped" [disabled]="domain.isViewOnly()"
+                                <input type="text" validate-number class="form-control" [(ngModel)]="massUpdateParams.lotsSkipped" [disabled]="domain.isViewOnly()"
                                 (focus)="helpModalListener(vari[0].LOTS_SKIPPED, 'Lot_Skipped', 'dc78c852fd7a3ad39ccaee6ff2bff29b09bef6dc5ba19cbf83c6e9003e8baa4d:5')" >
                             </div>
                         </div>
@@ -103,7 +103,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].QUALIFICATION_LOTS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
-                                <input type="text" validateNumber class="form-control" [(ngModel)]="massUpdateParams.qualLotsCompl" [disabled]="domain.isViewOnly()"
+                                <input type="text" validate-number class="form-control" [(ngModel)]="massUpdateParams.qualLotsCompl" [disabled]="domain.isViewOnly()"
                                 (focus)="helpModalListener(vari[0].QUALIFICATION_LOTS, 'Qualification_Lots', 'dc78c852fd7a3ad39ccaee6ff2bff29b09bef6dc5ba19cbf83c6e9003e8baa4d:6')" >
                             </div>
                         </div>

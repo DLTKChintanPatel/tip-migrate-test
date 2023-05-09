@@ -1821,7 +1821,7 @@ export class TcDetailService {
             }
         }
         thisScope.domain.tcLowerLevelList.push(...tcLowerLevelListForResultList);
-        thisScope.domain.tcLowerLevelListGridDataSource.refreshMapSource();
+        thisScope.domain.tcLowerLevelListGridDataSource?.refreshMapSource();
     }
 
     convertRow ( row, isDeleted, isModified, isInserted ) {

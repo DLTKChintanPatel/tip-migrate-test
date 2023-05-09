@@ -931,7 +931,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "checkForCustomerRelation": true,
             };
             return this.tipDownloadFileComponent.downloadFileFromServer(
-                {method: "PUT", name: 'downloadDMDocument', fields: downloadFileParams});
+                {method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
         }
     }
 

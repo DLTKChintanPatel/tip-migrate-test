@@ -68,7 +68,7 @@
                     <div class="row">
                         <div class="col-md-4 col-sm-10">
                             <label class="wrap-lablel" attr.title="{{vari[0].DURATION_ONLY}}" >{{vari[0].DURATION_ONLY}}</label>
-                            <input type="text" validateNumber makeValidFloatingPointData [integerLen]="3" [floatLen]="2" max="999" min="0" class="form-control" [(ngModel)]="record.courseDuration"
+                            <input type="text" validate-number makeValidFloatingPointData [integerLen]="3" [floatLen]="2" max="999" min="0" class="form-control" [(ngModel)]="record.courseDuration"
                                 (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DURATION_ONLY, 'Duration', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:2')">
                         </div>
                         <div class="col-md-8 col-sm-12">
@@ -143,7 +143,7 @@
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].MIN_ATTENDEES}}" >{{vari[0].MIN_ATTENDEES}}</label>
-                            <input type="text" validateNumber max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" [(ngModel)]="record.minAttendees"
+                            <input type="text" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" [(ngModel)]="record.minAttendees"
                                 (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MIN_ATTENDEES, 'Min_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:10')"> 
                         </div>
                     </div>
@@ -169,7 +169,7 @@
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" attr.title="{{vari[0].MAX_ATTENDEES}}" >{{vari[0].MAX_ATTENDEES}}</label>
-                            <input type="text" validateNumber max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" [(ngModel)]="record.maxAttendees"
+                            <input type="text" validate-number max="99999" min="0" onkeypress="if(this.value.length == 5) return false;" class="form-control" [(ngModel)]="record.maxAttendees"
                                 (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MAX_ATTENDEES, 'Max_Attendees', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:13')">
                         </div>
                     </div>
@@ -228,7 +228,7 @@
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
                                 <label class="wrap-lablel" attr.title="{{vari[0].BUDGET}}" >{{vari[0].BUDGET}}</label>
-                                <input type="text" validateNumber  class="form-control" [(ngModel)]="record.courseBudget"
+                                <input type="text" validate-number  class="form-control" [(ngModel)]="record.courseBudget"
                                     (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" (focus)="helpModalListener(vari[0].BUDGET, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:19')">
                             </div>
                         </div>
@@ -241,7 +241,7 @@
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
                                 <label class="wrap-lablel" attr.title="{{vari[0].ACTUAL_COST}}" >{{vari[0].ACTUAL_COST}}</label>
-                                <input type="text" validateNumber  class="form-control" [(ngModel)]="record.actualCost"
+                                <input type="text" validate-number  class="form-control" [(ngModel)]="record.actualCost"
                                     (ngModelChange)="valChanged()" [disabled] ="isTmClassReadOnly()" (focus)="helpModalListener(vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:21')">
                             </div>
                         </div>
