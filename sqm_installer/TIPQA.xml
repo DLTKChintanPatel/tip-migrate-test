@@ -876,6 +876,11 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </deleteFile>
             </actionList>
         </actionGroup>
+		<addEnvironmentVariable>
+			<name>TIPWEB_INSTALL_DIR</name>
+			<scope>system</scope>
+			<value>${installDir}</value>
+		</addEnvironmentVariable>
         <addEnvironmentVariable>
             <name>JRE_HOME</name>
             <scope>system</scope>

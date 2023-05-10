@@ -212,14 +212,12 @@ public class AccessController {
 //        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437 - Identified following Access Control Strings
-             * ACfrmAcAccessSetup318
-             * SFEfrmSfeProcess822
-             * TCMfrmInventoryMaster998
-             * TCMfrmViewAllocations998
+             * TWJ-9437 - Identified following Access Control Strings
              *
              * usage in components.controller.js has no access control string
              * usage in masterDataModule.controller.js has no access control string
+             *
+             * No need for access check
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
 //                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) {
@@ -631,12 +629,8 @@ public class AccessController {
     @RequestMapping(value = "/savemasterdatamoduledata", method = RequestMethod.PUT)
     public MdPwadminResponseDTO saveOrUpdateMasterDataModule(@RequestBody MdPwadminResponseDTO request) throws Exception {
         MdPwadminResponseDTO response = null;
-
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437
-             *
              * usage in masterDataModule.controller.js has no access control string
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS,
@@ -706,22 +700,14 @@ public class AccessController {
     public @ResponseBody
     MenuItemAccessMapRespDTO getGtMenuItemAccess(@RequestBody GtMenuItemAccessRequestDTO request) {
         MenuItemAccessMapRespDTO response = null;
-
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437 - exists in app controller w/o access control string. Using GTfrmGtMaintBase231 for now.
-             * GTfrmGtMaintBase231
-             *
+             * TWJ-9437 - exists in app controller w/o access control string.
              * usage in app.controller.js has no access control string.
              */
-            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
-                    (menuAccessMap != null && menuAccessMap.containsKey("GTfrmGtMaintBase231")) ? menuAccessMap.get("GTfrmGtMaintBase231").getAccessType() : null)) {
-                if (request != null && request.validate()) {
-                    response = userService.getMenuItemAccessForGT(request);
-                }
-            } else {
-                throw new IllegalStateException("Unauthorized Access");
+            if (request != null && request.validate()) {
+                response = userService.getMenuItemAccessForGT(request);
             }
         } catch (Exception e) {
             response = new MenuItemAccessMapRespDTO();
@@ -737,17 +723,14 @@ public class AccessController {
         MassDocReassignQueryResponseDTO response = null;
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmMassDocReassign326"};
         try {
-            /**
-             * TODO TWJ-9437 - access control string hidden by $$stateParams
-             */
-//            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
-//                    (menuAccessMap != null && menuAccessMap.containsKey("")) ? menuAccessMap.get("").getAccessType() : null)) {
-//            } else {
-//                throw new IllegalStateException("Unauthorized Access");
-//            }
-            if (request != null && request.validate()) {
-                response = accessControlService.getMassDocsReassignmentQueryResult(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = accessControlService.getMassDocsReassignmentQueryResult(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new MassDocReassignQueryResponseDTO();
@@ -765,8 +748,7 @@ public class AccessController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437 - no access control string present
-             *
+             * TWJ-9437 - no access control string present
              * usage in components.controller.js has no access control string
              */
 //            if(StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
@@ -856,11 +838,10 @@ public class AccessController {
     public @ResponseBody
     MotdLastReadResponseDTO getMotdLastRead(@RequestBody MotdLastReadRequestDTO request) {
         MotdLastReadResponseDTO response = null;
-
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437 - Handle not currently being called from iframe, no access control string.
+             * TWJ-9437 - Handle not currently being called from iframe, no access control string.
              */
             if (request != null && request.validate()) {
                 response = accessControlService.getMotdLastRead(request);
@@ -880,7 +861,7 @@ public class AccessController {
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             /**
-             * TODO TWJ-9437 - Handle not currently being called from iframe, no access control string.
+             * TWJ-9437 - Handle not currently being called from iframe, no access control string.
              */
             response = accessControlService.saveOrUpdateMotdLastRead(request);
         } catch (Exception e) {
@@ -1082,20 +1063,8 @@ public class AccessController {
     @RequestMapping(value = "/validateDocumentReassignmentUser", method = RequestMethod.PUT)
     public ValidateFieldsResponseDTO validateDocumentReassignmentUser(@RequestBody PortalRequestDTO request) {
         ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
-
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        //this end-point is being called from tip-reassignee-find-form
         try {
-            /** TODO TWJ-9437 -
-             * APQfrmApqProcess1075
-             * AMfrmAMAudit384
-             * CMfrmCmProcess1130
-             * CAfrmCaType416
-             * FMEfrmFmeProcess
-             * NCfrmNcProcess65
-             * RSKfrmRskProcess1114
-             *
-             * ReassigneeFindFormController - more than likely need to add Access Control String for each controller that uses this find form.
-             */
             response.setValid(accessControlService.validateDocumentReassignmentUser(request));
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1109,14 +1078,7 @@ public class AccessController {
     @RequestMapping(value = "/validateDmDocumentReassignmentUser", method = RequestMethod.PUT)
     public ValidateFieldsResponseDTO validateDmDocumentReassignmentUser(@RequestBody PortalRequestDTO request) {
         ValidateFieldsResponseDTO response = new ValidateFieldsResponseDTO();
-
-        /**
-         * TODO TWJ-9437
-         * DMfrmDmType651
-         *
-         * ReassigneeFindFormController - more than likely need to add Access Control String for Each controller that uses this find form.
-         */
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        //this end-point is being called from tip-reassignee-find-form
         try {
             response.setValid(accessControlService.validateDmDocumentReassignmentUser(request));
         } catch (Exception e) {

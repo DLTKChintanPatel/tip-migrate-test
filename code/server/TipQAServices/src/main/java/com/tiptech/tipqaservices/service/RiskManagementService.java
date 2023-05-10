@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.GCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
@@ -19,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.RskVoidDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -235,6 +237,9 @@ public class RiskManagementService extends BaseDAO {
     
     @Autowired
     private ProjectDAO projectDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public RskListResponseDTO queryRskList(QueryRequestDTO request) throws Throwable {
         RskListResponseDTO response = new RskListResponseDTO();
@@ -1230,8 +1235,10 @@ public class RiskManagementService extends BaseDAO {
                 rskRecord.setRevision(rskRecord.getRevision() + 1);
 
                 List<RskAppr> rskApprList = riskManagementDAO.getApprovalsForRskRecord(session, rskRecord.getRsksn(), rskRecord.getBusinessUnit(), false);
+                GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+                boolean sendEmail = "T".equals(typeHist.getUseEmailForRsk()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent());
                 populateReassignFieldsAndSendEmail(rskRecord, typeHist, req.getNewRskWhoResp(), req.getCcLoginId(),
-                        req.getReassignCommentText(), "T".equals(typeHist.getUseEmailForRsk()), false, rskApprList);
+                        req.getReassignCommentText(), sendEmail, false, rskApprList);
                 riskManagementDAO.updateRskRecord(session, rskRecord);
                 updateActionHistory(session, rskRecord, rskRecord.getBusinessUnit(), rskRecord.getWhoModified(), rskRecord.getRskStatus(),
                         rskRecord.getRskStatus(), req.getReassignCommentText(), 0L);

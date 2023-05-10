@@ -297,6 +297,7 @@ public class InfoDrilldownService {
                 response.put("RECORD_NOT_FOUND", "");
             } else {
                 response.put("LOGIN_ID", temp.getLoginId());
+                response.put("LOGIN_ID_ALIAS", temp.getLoginIdAlias());
                 response.put("NAME", temp.getFirstname() + " " + temp.getLastname());
                 response.put("PHONE_NUMBER", temp.getPhone());
                 response.put("DEPARTMENT", temp.getDeptNum());
@@ -315,6 +316,7 @@ public class InfoDrilldownService {
             response.put("RECORD_NOT_FOUND", "");
         } else {
             response.put("LOGIN_ID", (String) temp[0]);
+            response.put("LOGIN_ID_ALIAS", (String) temp[11]);
             response.put("LOGIN_NAME", (String) temp[1] + " " + (String) temp[2]);
             response.put("DEPARTMENT", (String) temp[9]);
             response.put("PHONE_NUMBER", (String) temp[5]);

@@ -33,6 +33,7 @@ public class VersionInfoService {
         response.setCiBuildNumber(info.get("CIBuildNumber"));
         response.setCanonicalHostName(InetAddress.getLocalHost().getCanonicalHostName());
         response.setCostpointViewVersion(info.get("Costpoint-View-Version"));
+        response.setOracleViewVersion(info.get("Oracle-View-Version"));
         return response;
     }
 }

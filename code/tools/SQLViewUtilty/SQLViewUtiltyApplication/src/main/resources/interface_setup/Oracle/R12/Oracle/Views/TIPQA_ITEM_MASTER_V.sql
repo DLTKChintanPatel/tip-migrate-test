@@ -1,6 +1,7 @@
 -- TIPWEB Default Item Master view --
 CREATE OR REPLACE FORCE VIEW <TIPQAWEBVIEW>.TIPQA_ITEM_MASTER_V AS
 SELECT
+    [TIPQA_VIEW_ORA_VERSION] 							AS TIPQA_VIEW_VERSION,
     S.ORGANIZATION_ID                                   AS ORGANIZATION_ID
   , IP.ORGANIZATION_CODE                                AS WAREHOUSE
   , S.INVENTORY_ITEM_ID                                 AS INVENTORY_ITEM_ID

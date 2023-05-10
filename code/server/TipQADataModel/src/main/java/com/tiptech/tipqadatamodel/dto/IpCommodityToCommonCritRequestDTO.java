@@ -9,7 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author Dhaivat
  */
-public class IpCommodityToCommonCritRequestDTO {
+public class IpCommodityToCommonCritRequestDTO extends BaseRequestDTO {
     private long ipCommToCritPk;
     private String commRefNum;
     private String critCode;
@@ -100,6 +100,6 @@ public class IpCommodityToCommonCritRequestDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
-    
-    
+
+
 }
