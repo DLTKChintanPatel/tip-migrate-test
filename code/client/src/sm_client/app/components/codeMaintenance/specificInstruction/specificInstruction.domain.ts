@@ -28,6 +28,7 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     reactivateDisable: boolean;
     auditTrailDisable: boolean;
     isCreatingNewSpecificInstruction: boolean;
+    specificInstructionQuery: any;
     snSetupObj: any;
     selectedStep: any;
     showCurrentOperationSelected: boolean;
