@@ -9,14 +9,12 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GAppClass;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.lang.StringUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,51 +28,40 @@ import org.springframework.transaction.annotation.Transactional;
 public class GApprovalClassDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
-    
-    public List<GAppClass> getSurveyApprovalClasses(List<String> businessUnitList, String rStatus) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GAppClass.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        if(StringUtils.isNotEmpty(rStatus) && "A".equals(rStatus)){
-            cr.add(Restrictions.eq("RStatus", "A"));
-        }
-        return (List<GAppClass>) cr.list();
-    }
         
     public List<GAppClass> getSurveyApprovalClasses(List<String> businessUnitList, String rStatus, String appClass, String appDescription) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GAppClass.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(StringUtils.isNotEmpty(rStatus) && "A".equals(rStatus)){
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         } else if (StringUtils.isNotEmpty(rStatus) && "I".equals(rStatus)){
-            cr.add(Restrictions.eq("RStatus", "I"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "I"));
         }
         if(!StringHelper.isNullorEmpty(appClass)){
             if(appClass.contains("%") || appClass.contains("_")){
-                cr.add(Restrictions.like("appClass", appClass));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "appClass", appClass));
             }else{
-                cr.add(Restrictions.eq("appClass", appClass));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appClass", appClass));
             }
         }
         if(!StringHelper.isNullorEmpty(appDescription)){
             if(appDescription.contains("%") || appDescription.contains("_")){
-                cr.add(Restrictions.like("appDescription", appDescription));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "appDescription", appDescription));
             }else{
-                cr.add(Restrictions.eq("appDescription", appDescription));
+                conditions.add(new QueryCondition(ConditionType.EQ, "appDescription", appDescription));
             }
         }
-        cr.addOrder(Order.asc("appClass"));
-        return (List<GAppClass>) cr.list();
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "appClass"));
+        return queryList(GAppClass.class, conditions, orders);
     }
     
     
     public GAppClass getSurveyApprovalClass(String approvalClass, String businessUnit){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GAppClass.class);
-        cr.add(Restrictions.eq("appClass", approvalClass));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GAppClass surveyApprovalClasses = (GAppClass) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "appClass", approvalClass));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        GAppClass surveyApprovalClasses = querySingle(GAppClass.class, conditions);
         return surveyApprovalClasses;
     }
     

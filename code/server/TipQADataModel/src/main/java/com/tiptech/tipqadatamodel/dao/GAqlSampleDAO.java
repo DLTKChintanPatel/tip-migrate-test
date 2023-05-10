@@ -95,28 +95,26 @@ public class GAqlSampleDAO extends BaseDAO{
             return new ArrayList<>();
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GAqlSample.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if(!isNullorEmpty(planCode)) {
-            ca.add(Restrictions.like("planCode", planCode + "%"));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "planCode", planCode + "%"));
         }
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("rStatus", "A"));
-        ca.add(Restrictions.isNotNull("aql"));
-//        ca.setProjection(Projections.distinct(Projections.property("aql")));
-        ca.addOrder(Order.asc("aql"));
-        List<GAqlSample> repsonse = ca.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.NOT_NULL, "aql", null));
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "aql"));
+        List<GAqlSample> repsonse = queryList(GAqlSample.class, conditions, orders, session);
         return repsonse;
     }
     
     public List<GAqlSample> getAQLListByPlanCodeWithAQL(List<String> businessUnitList, String planCode) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GAqlSample.class);
-        ca.add(Restrictions.eq("planCode", planCode));
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("rStatus", "A"));
-//        ca.add(Restrictions.isNotNull("aql"));
-//        ca.setProjection(Projections.distinct(Projections.property("aql")));
-        List<GAqlSample> repsonse = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        List<GAqlSample> repsonse = queryList(GAqlSample.class, conditions, session);
         return repsonse;
     }
     
@@ -187,22 +185,6 @@ public class GAqlSampleDAO extends BaseDAO{
         ca.add(Restrictions.eq("gAqlSamplePk", gAqlSamplePk));
         GAqlSampleExt repsonse = (GAqlSampleExt) ca.uniqueResult();
         return repsonse;
-    }
-    
-       
-    public GAqlSample getAqlSample(List<String> businessUnitList, BigDecimal aql, String sampleCode) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GAqlSample.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("aql", aql));
-        ca.add(Restrictions.eq("sampleCode", sampleCode));
-        ca.add(Restrictions.eq("rStatus", "A"));
-        List<GAqlSample> list = ca.list();
-        if(list.size() == 0) {
-            return null;
-        } else {
-            return list.get(0);
-        }
     }
 
     public List<GAqlSampleExt> getGAqlSampleExtListByPkList(List<Long> aqlSamplePkList, List<String> businessUnitList) {
