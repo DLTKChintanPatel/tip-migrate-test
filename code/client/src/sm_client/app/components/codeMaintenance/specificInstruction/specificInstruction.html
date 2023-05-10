@@ -1,4 +1,5 @@
 <!-- --ignore-html-conversion -->
+<div #specificInstruction id="specificInstruction">
 <div class="page-bar" *ngIf="urlNavigateToQuery == 'app.codemaintenance.specificinstruction.specificinstructionquery'">
     <ul class="page-breadcrumb">
         <li>
@@ -203,7 +204,7 @@
 <tip-part-number-find-form [lang]='vari[0]' (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 <!-- Operation Code -->
-<tip-operation-find-form [lookupParams]="findFormParams" [lang]="vari[0]" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-operation-find-form *ngIf="operationFindFormComponent.componentLoaded" [lookupParams]="findFormParams" [lang]="vari[0]" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 
 <!-- Work Order -->
 <tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
@@ -223,4 +224,5 @@
             </div>
         </div>
     </div>
+</div>
 </div>

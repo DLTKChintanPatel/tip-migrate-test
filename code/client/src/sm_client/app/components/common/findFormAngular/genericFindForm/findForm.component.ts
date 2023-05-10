@@ -16,6 +16,7 @@ export class FindFormComponent implements AfterViewInit {
 	@Input() additionalTabTitle: string;
 	@Input() gridOnlyFindForm: boolean = false;
 	@Input() modalClass: string = "modal";
+	@Input() width: number = 400;
 	@ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
 	@ViewChild('queryTab', { static: false }) queryTabElement: ElementRef;
 	@ViewChild('listTab', { static: false }) listTabElement: ElementRef;
@@ -32,7 +33,10 @@ export class FindFormComponent implements AfterViewInit {
 
 	ngAfterViewInit(): void {
 		if (!this.ignoreResize) {
-			($(this.findFormElement.nativeElement).find('.modal-content') as any).resizable({ "minWidth": 400, "handles": 'e' });
+			($(this.findFormElement.nativeElement).find('.modal-content') as any).resizable({ "minWidth": this.width, "handles": 'e' });
+		}
+		if (this.width > 400) {
+			($(this.findFormElement.nativeElement).find('.modal-content') as any).width(this.width);
 		}
 		if (!this.ignoreDrag) {
 			($(this.findFormElement.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });

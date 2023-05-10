@@ -13,7 +13,7 @@
                         <input id="clauseCode" type="text" class="form-control" maxlength="20" [(ngModel)]="domain.queryData.partGroup"
                             capitalize="true"  name="clauseCode" autocomplete="off"
                             (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', '39365acd1603b67d68e12c38abee4460f2551ea08d0a6bd28da150a649cd6032:0')" />
-                            <span ng-click="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -40,6 +40,6 @@
             </div>
         </div>
     </div>
-
-    <tip-part-group-find-form [lang]="vari[0]"  (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>    
 </tip-code-maintenance-query>
+
+<tip-part-group-find-form [lang]="vari[0]"  (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>    
