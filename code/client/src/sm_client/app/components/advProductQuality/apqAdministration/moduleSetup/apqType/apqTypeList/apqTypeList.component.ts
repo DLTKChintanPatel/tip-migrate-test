@@ -14,11 +14,12 @@ import { ApqTypeListService } from './apqTypeList.service';
 import { ApqTypeService } from '../apqType.service';
 import {ApqTypeDomain} from '../apqType.domain';
 import ApqTypeCommonController from '../apqTypeCommonController';
-
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { downloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
 	selector: 'apq-type-list',
@@ -39,7 +40,9 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     vari: any[];
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
+    selectedModuleType: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(downloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: downloadModuleTypeSettingsComponent;
 
     constructor(apqTypeListService: ApqTypeListService, 
         apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -168,5 +171,10 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance(this.apqTypeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+    }
+
+    openDownloadModuleTypeSettingsModal(type: string): void {
+        this.selectedModuleType = type;
+        this.downloadModuleTypeSettingsComponent.showdownloadModuleTypeSettingsModal();
     }
 }
