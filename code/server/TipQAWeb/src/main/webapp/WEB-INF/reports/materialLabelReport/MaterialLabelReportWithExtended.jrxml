@@ -744,25 +744,25 @@ com.google.zxing.BarcodeFormat.QR_CODE, 1000, 1000))]]></imageExpression>
 				<textFieldExpression><![CDATA[$F{comments}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
-				<reportElement isPrintRepeatedValues="false" x="129" y="182" width="111" height="17" uuid="ab7e2f06-7c88-45b2-b60f-da6ce6f3b183"/>
+				<reportElement isPrintRepeatedValues="false" x="109" y="182" width="111" height="17" uuid="ab7e2f06-7c88-45b2-b60f-da6ce6f3b183"/>
 				<textFieldExpression><![CDATA[$F{inventoryStatus}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="280" y="180" width="105" height="20" uuid="487641df-c85f-4211-8b57-cdec1473139e"/>
+				<reportElement x="280" y="180" width="90" height="20" uuid="487641df-c85f-4211-8b57-cdec1473139e"/>
 				<textElement verticalAlignment="Middle">
 					<font size="10"/>
 				</textElement>
 				<text><![CDATA[Allocation Status:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="385" y="180" width="158" height="20" uuid="bdfe7061-7cdf-49f4-b714-aa04d9cc944c"/>
+				<reportElement x="375" y="180" width="158" height="20" uuid="bdfe7061-7cdf-49f4-b714-aa04d9cc944c"/>
 				<textElement verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{allocationStatus}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="9" y="179" width="105" height="20" uuid="05903e9c-748e-4982-ad05-e1d281310983"/>
+				<reportElement x="9" y="179" width="91" height="20" uuid="05903e9c-748e-4982-ad05-e1d281310983"/>
 				<textElement verticalAlignment="Middle">
 					<font size="10"/>
 				</textElement>

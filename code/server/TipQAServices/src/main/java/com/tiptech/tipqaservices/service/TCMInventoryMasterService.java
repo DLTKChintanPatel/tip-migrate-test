@@ -2041,8 +2041,6 @@ public class TCMInventoryMasterService {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
         MaterialLabel label = new MaterialLabel();
-       //String invStateDescription =  temperatureControlledMaterialDAO.getInvStatDesription(request.getInventoryStatus(), request.getBusinessUnit());
-        //String allocStateDescription =  temperatureControlledMaterialDAO.getallocStatDesription(request.getAllocationStatus(), request.getBusinessUnit());
         InvStateAllocStatInfoDTO invStateAllocStatInfoDTO = temperatureControlledMaterialDAO.getStatusDescOfInvStatAndAllocStat(request.getInventoryItemNumber(),
                                                            request.getPartNumber(), request.getBusinessUnit());
        label.setLotCode(isNullorEmpty(request.getSupplierLotCode()) ? "-" : request.getSupplierLotCode());
