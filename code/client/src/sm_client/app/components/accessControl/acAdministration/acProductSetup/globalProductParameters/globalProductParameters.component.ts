@@ -1,5 +1,5 @@
 'use strict';
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {GlobalProductParametersCommonController} from "./globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "./globalProductParameters.domain";
@@ -9,6 +9,7 @@ import {
 } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
 import {GSetupDTO} from "../../../../../common/dataservice/dto/gSetupDTO.model";
+import { downloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'global-product-parameters',
@@ -18,6 +19,8 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     globalProductParametersService: GlobalProductParametersService;
     domain: GlobalProductParametersDomain;
     tipSharedService: TipSharedService;
+    
+    @ViewChild(downloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: downloadModuleTypeSettingsComponent;
 
     constructor(globalProductParametersService: GlobalProductParametersService,
                 globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
@@ -129,5 +132,9 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
 
     navToHistory() : void {
         this.navToTab('app.accesscontrol.globalproductparameters.globalproductparametershistory');
+    }
+
+    openDownloadModuleTypeSettingsModal(): void {
+        this.downloadModuleTypeSettingsComponent.showdownloadModuleTypeSettingsModal();
     }
 }

@@ -22,6 +22,7 @@ import {
 import {
     GlobalProductParametersPasswordRequirementsModule
 } from "./globalProductParametersPasswordRequirements/globalProductParametersPasswordRequirements.module";
+import { DownloadModuleTypeSettingsModule } from "../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({
     imports: [
@@ -38,6 +39,7 @@ import {
             ]
         }),
         GenericCodeMaintenanceTabsModule,
+        DownloadModuleTypeSettingsModule,
     ],
     declarations: [ GlobalProductParametersComponent ],
 })
