@@ -1510,7 +1510,7 @@ public class TrainingManagementDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
-        List<TmPersonnelBumAudit> response = (List<TmPersonnelBumAudit>) cr.list();
+        List<TmPersonnelBumAudit> response = queryList(TmPersonnelBumAudit.class, conditions);
         return response;
     }
 
@@ -1554,10 +1554,8 @@ public class TrainingManagementDAO extends BaseDAO {
 
     public TmSetup getTmSetup (String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
-        List<OrderCondition> orders = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "tmsetupSn"));
-        TmSetup tmSetup = querySingle(TmSetup.class, conditions, orders, 1);
+        TmSetup tmSetup = querySingle(TmSetup.class, conditions);
         return tmSetup;
     }
 
