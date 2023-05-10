@@ -20,6 +20,8 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'defect-code-form-view',
@@ -120,23 +122,23 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
     getNewCriteriaStatusRecord() {
         return {
-            "businessUnit":                   this.userData.businessUnit,
-            "appliesToAmValue":               true,
-            "appliesToGtValue":               true,
-            "appliesToIpValue":               true,
-            "appliesToRiValue":               true,
-            "amCompleteValue":                false,
-            "gtCompleteValue":                false,
-            "ipCompleteValue":                false,
-            "riCompleteValue":                false,
-            "excludeCriteriaReportsAmValue":  false,
-            "excludeCriteriaReportsGtValue":  false,
-            "excludeCriteriaReportsIpValue":  false,
-            "excludeCriteriaReportsRiValue":  false,
-            "suppressCriteriaMeasureIpValue": false,
-            "suppressCriteriaMeasureRiValue": false,
-            "suppressCriteriaMeasureAmValue": false,
-            "suppressCriteriaMeasureGtValue": false
+            "businessUnit":               this.userData.businessUnit,
+            "appliesToAm":               'T',
+            "appliesToGt":               'T',
+            "appliesToIp":               'T',
+            "appliesToRi":               'T',
+            "amComplete":                'F',
+            "gtComplete":                'F',
+            "ipComplete":                'F',
+            "riComplete":                'F',
+            "excludeCriteriaReportsAm":  'F',
+            "excludeCriteriaReportsGt":  'F',
+            "excludeCriteriaReportsIp":  'F',
+            "excludeCriteriaReportsRi":  'F',
+            "suppressCriteriaMeasureIp": 'F',
+            "suppressCriteriaMeasureRi": 'F',
+            "suppressCriteriaMeasureAm": 'F',
+            "suppressCriteriaMeasureGt": 'F'
         };
     }
 
@@ -166,7 +168,6 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         if (!this.validationCheck()) {
             return;
         }
-
         let params: CriteriaStatusUpdateRequestDTO = {
             "criteriaStatus": this.record,
             "businessUnit": this.userData.businessUnit,
@@ -284,7 +285,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         if (!this.record.whoModified) {
             return;
         }
-        if (!this.isNullOrEmpty(fieldData) && type != null) {
+        if (!isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
                 "businessUnit":   this.userData.businessUnit,
@@ -314,3 +315,5 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         return true;
     }
 }
+
+

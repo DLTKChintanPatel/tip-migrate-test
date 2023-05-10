@@ -356,6 +356,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setLanguageFromUiConfiguration();
 		});
 
+		if (this.stateParams && this.stateParams.amIdentificationParams) {
+            this.domain.setAmIdentificationParams(this.stateParams.amIdentificationParams);
+        }
+
 	}
 
 	ngOnDestroy(): void {
@@ -447,7 +451,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	loadDataBasedOnPreviousState(): void {
-		if (this.tipSharedService.stateInfoService.getPreviousState().name == "app.auditprocess.auditresult" && !this.stateParams.casn) {    //Do not go inside if we have casn already
+		if (this.tipSharedService.stateInfoService.getPreviousState() == "app.auditprocess.auditresult" && !this.stateParams.casn) {    //Do not go inside if we have casn already
 			console.log("Generated Ca Info:", this.stateParams);
 			super.updateDomainData(this.stateParams.caParams);
 			this.insertAssociateDocRec("AM", this.stateParams.caParams.caResults.modLinkSn);
@@ -3955,12 +3959,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.updateRecordsToElementsRelation();
 		let caType = this.caType.type;
 		let typeRev = this.caType.typeRev;
-		let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-		let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView);
-		let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-		let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
-		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+		let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+		let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView, true);
+		let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+		let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView, true);
+		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
 		let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": adminDrawerView, "popupView": popupView };
 		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

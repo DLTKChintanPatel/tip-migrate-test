@@ -13,7 +13,7 @@
                     <div class="col-md-4">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" title="{{vari[0].WARN_USER_SUPERVISOR}}" >{{vari[0].WARN_USER_SUPERVISOR}}</label>
-                            <input type="text" validateNumber [disabled]="!domain.setScreenAccess()" class="form-control" 
+                            <input type="text" validate-number [disabled]="!domain.setScreenAccess()" class="form-control" 
                             [(ngModel)]="domain.currentSelectedRecord.escNotify"
                             (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].WARN_USER_SUPERVISOR, 'Warn_User_local_TM', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:0')">
                         </div>
@@ -28,7 +28,7 @@
                     <div class="col-md-4">
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" title="{{vari[0].ESCALATION}}" >{{vari[0].ESCALATION}}</label>
-                            <input type="text" validateNumber [disabled]="!domain.setScreenAccess()" class="form-control"
+                            <input type="text" validate-number [disabled]="!domain.setScreenAccess()" class="form-control"
                                 [(ngModel)]="domain.currentSelectedRecord.escOverdue" (keyup)="validateNumberLen('Escalation')"
                                 (focus)="helpModalListener(vari[0].ESCALATION, 'Escalation_local_TM', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:1')">
                         </div>
@@ -104,7 +104,7 @@
             <div class="col-md-3">
                 <div class="equal-margin">
                     <label class="wrap-lablel" title="{{vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}" >{{vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS}}</label>
-                    <input type="text" validateNumber class="form-control" [(ngModel)]="domain.currentSelectedRecord.daysToSkillExpire" 
+                    <input type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.daysToSkillExpire" 
                     (ngModelChange)="dataChanged()"
                     (focus)="helpModalListener(vari[0].DEFAULT_LOOK_AHEAD_PERIOD_IN_DAYS_FOR_ALL_EXPIRED_SKILLS_WHEN_SCHEDULING_A_CLASS, 'Number_of_Days', '2c2696d67e344720fbe111a05a0f55bef9de9a02d46d454f043b15addd910c85:9')">
                 </div>

@@ -11,11 +11,13 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
+import { BrowserModule } from "@angular/platform-browser";
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
+    BrowserModule,
     GridModule,
     TipAttributeDirectivesModule,
     DxHtmlEditorModule,

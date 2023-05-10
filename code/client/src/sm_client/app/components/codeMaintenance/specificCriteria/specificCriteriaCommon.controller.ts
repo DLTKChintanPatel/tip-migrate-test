@@ -375,15 +375,13 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 });
             } else {
                 // If there are Warnings, user must accept them to continue
-                if ( this.domain.savedDataWarningMsgs.length == 0 ) {
-                    this.showNextWarningMessage();
-                }
+                this.showNextWarningMessage();
             }
         }
     }
 
     showNextWarningMessage () {
-        if ( this.domain.savedDataWarningMsgs.length ) {
+        if (this.domain.savedDataWarningMsgs.length ) {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
             let dkey = this.lookupObj[key];
@@ -391,9 +389,12 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             this.domain.focusId = key;
             let warningMessage = this.vari[0][ekey];
             warningMessage = warningMessage.replace("%1%", this.vari[0][dkey]);
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.handleFocus(warningMessage);
-            });
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.handleFocus(warningMessage);
+                    }
+                });
             return false;
         } else {
             this.saveDataToDb();

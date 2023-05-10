@@ -124,7 +124,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             let params : GetRiClauseToCommonCritListRequestDTO = {
                 "clauseCode":   currentClauseCode.clauseCode,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentClauseCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             this.riClauseToCommonCritService.getRiClauseToCommonCritRelList(params).subscribe(data =>{
                 if (data.message) {
@@ -220,6 +220,9 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         };
 
         gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false && e.data) {
+                self.currentSelectedRecord = e.data;
+            }
             if ((!self.canEditRecord()) || (e.data && e.data.businessUnit != self.userData.businessUnit)) {
                 e.component.columnOption("critCode", "allowEditing", false);
                 e.component.columnOption("warehouse", "allowEditing", false);

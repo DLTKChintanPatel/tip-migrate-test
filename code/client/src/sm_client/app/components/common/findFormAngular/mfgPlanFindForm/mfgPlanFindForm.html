@@ -45,7 +45,7 @@
                 <label>{{lang.PLAN_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " validateNumber [(ngModel)]="findFormData.planNumber"
+                <input type="text" class="form-control input-sm " validate-number [(ngModel)]="findFormData.planNumber"
                        name="none" autocomplete="off"/>
             </div>
         </div>
@@ -54,7 +54,7 @@
                 <label>{{lang.PLAN_REVISION}}</label>
             </div>
             <div class="col-sm-9">
-                <input type="text" class="form-control input-sm " validateNumber maxlength="9" [(ngModel)]="findFormData.planRevision"
+                <input type="text" class="form-control input-sm " validate-number maxlength="9" [(ngModel)]="findFormData.planRevision"
                        name="none" autocomplete="off"/>
             </div>
         </div>

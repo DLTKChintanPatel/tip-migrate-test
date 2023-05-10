@@ -601,21 +601,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         this.domain.partNumberOnly = this.isPartNumberOnly();
                                     }
                                 });
-
-                                if(this.locationCodeEdited) {
-                                    let updateParams: TCMTransactionUpdateLocationCodeDTO = {
-                                        'businessUnit': this.record.businessUnit,
-                                        'itemNumber': this.record.inventoryItemNumber,
-                                        'locationCode': this.record.locationCode,
-                                        'transactionType': this.record.statusType
-                                    }
-                                    this.inventoryService.updateLocationCodeForOutTransaction(updateParams).subscribe(data => {
-                                        if(data.message) {
-                                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                                        }
-                                    });
-                                    this.locationCodeEdited = false;
-                                }
                             }
                         });
                     } else {
@@ -990,7 +975,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                         if (this.gtLocationList.length === 1) {
                             this.record.stockRoomLocation = this.gtLocationList[0].location;
                         }
-                        this.gtLocationList.unshift({});
+                        this.gtLocationList.unshift({location: ""});
                     }
                 });
         } else {
@@ -999,7 +984,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             } else {
                 this.gtLocationList = [];
             }
-            this.gtLocationList.unshift({});
+            this.gtLocationList.unshift({location: ""});
         }
     }
 

@@ -46,7 +46,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     riCommodityToCommonCritListGridData: RiCommodityToCommonDTO[];
     originalGridData: RiCommodityToCommonDTO[];
     relationDataEdited: boolean;
-    currentSelectedRecord: RiCommodityToCommonDTO;
+    currentSelectedRecord: RiCommodityToCommonDTO = {};
     selectedRelationIndex: number;
     oldRecord: RiCommodityToCommonDTO;
     gridDataCopyBeforeInserting: RiCommodityToCommonDTO[];
@@ -119,7 +119,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
             let params : GetRiCommodityToCommonCritListRequestDTO = {
                 "commRefNum":   currentCommodityCode.commRefNum,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? currentCommodityCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             this.riCommodityToCommonCritService.getRiCommodityToCommonCritRelList(params).subscribe(data =>{
                 if (data.message) {
@@ -241,9 +241,14 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         }
     }
 
+    processCriteriaListForSave(criteriaList){
+        criteriaList.forEach( criteria => criteria.warehouse = criteria.warehouse?.trim() ? criteria.warehouse : null);
+        return criteriaList;
+    }
+
     saveCommodityToCommonCritList(criteriaList,isDragging?: boolean) {
         let params : RiCommodityToCritSaveOrUpdateRequestDTO = {
-            "riCommodityToCommList": criteriaList,
+            "riCommodityToCommList": this.processCriteriaListForSave(criteriaList),
             "commRefNum":            this.domain.currentSelectedRecord.commRefNum,
             "businessUnit":          this.userData.businessUnit,
         };
