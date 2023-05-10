@@ -2925,7 +2925,7 @@ export class AngularDataService {
     editedFiles: any[] = [];
     lastUserActivityUpdated: number;
     vari: any;
-    listDelimiters: any;
+    listDelimiters: any = ',';
     caReturning: boolean;
     nonconformSavedData: any;
 

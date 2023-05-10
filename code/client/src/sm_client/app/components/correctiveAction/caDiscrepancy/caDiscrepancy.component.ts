@@ -41,6 +41,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
 import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
+import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHist.model";
 
 
 @Component({
@@ -413,7 +414,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	/** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
 	loadUILayoutDiscrepancy() {
-		this.defaultUiFields();
+		let caTypeObj = this.domain.getCaType();
+		this.defaultUiFields(caTypeObj);
 		let loadCustomElementPromise = this.loadCustomElements();
 		Promise.all([loadCustomElementPromise]).then(() => {
 			let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
@@ -596,7 +598,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		return attachmentSettingsArray.filter(settings => settings);
 	}
 
-	defaultUiFields() {
+	defaultUiFields(caTypeObj?: CaTypeHist) {
 		this.adminDrawerView = [];
 		this.popupView = [];
 		this.generalView = [
@@ -749,7 +751,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			{
 				"id": "descriptionText",
 				"elementType": "attachmentbarWithTextarea",
-				"displayLabelID": "DISCREPANCY_DESCRIPTION",
+				"displayLabelID": !lodash.isEmpty(caTypeObj) && caTypeObj.typeStyle == "T"? "D2_DISCREPANCY_DESCRIPTION" : "DISCREPANCY_DESCRIPTION",
 				"isVisible": true,
 				"isReadOnly": false,
 				"dataSource": this.caLineItem,
@@ -1244,8 +1246,6 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	enableDisableFields(): void {
 		let caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
 		if (caType) {
-			caType.typeStyle === 'T' ? this.lookUpUIElementById.get("descriptionText").displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.get("descriptionText").displayLabelID = "DISCREPANCY_DESCRIPTION";
-
 			this.setElementState("descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F", this.caType.editDiscDescOnDiscrepTab);
 			this.setElementState("d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", this.caType.typeStyle == "T" ? "T" : "F");
 			this.setElementState("dateContainmentDue", this.caPwadmin?.allowDateContainEdit == "F" ? "T" : "F", "O", "F");
