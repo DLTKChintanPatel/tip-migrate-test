@@ -117,7 +117,11 @@ public class CriteriaService {
 
     public IpCommodityCodeToCommonCriteriaResponseListDTO getIpCommodityToCommonCritList(IpCommodityToCommonCritRequestDTO request) throws Exception{
         List<String> businessUnits = null;
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         IpCommodityCodeToCommonCriteriaResponseListDTO response = criteriaDAO.getIpCommodityToCommonCriteriaList(request.getCommRefNum(), businessUnits,null, userInfo.getMasterBusinessUnit());
         return response;
     }

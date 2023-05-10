@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2023
    mods by: Enosis
-   date: 18/04/2023
+   date: 04/18/2023
    versions: 10.0.0.17
    issue: TWJ-8818
    desc: Add columns ATTACHMENT_GRP and COMMENTS_MTSN in IM_MATERIAL_ALLOCATION table
@@ -15,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o231804a';
+  filename := 'o230418a';
   res := update_begin_step(filename, '10.0.0.17');
   if res = 1 then
     Begin

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCreatePredispSubreport4" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.4641000000000008"/>
@@ -37,6 +38,8 @@
 	<field name="parentDocumentSN" class="java.lang.String"/>
 	<field name="subassyInfo" class="java.util.List"/>
 	<field name="dataSegmentList" class="java.util.List"/>
+	<field name="showCauseCode" class="java.lang.Boolean"/>
+	<field name="showPreDisp" class="java.lang.Boolean"/>
 	<group name="ReportContents"/>
 	<background>
 		<band splitType="Stretch"/>
@@ -133,7 +136,9 @@
 		<band height="19">
 			<printWhenExpression><![CDATA[new Boolean(($F{disposition} != null && !$F{disposition}.trim().isEmpty()) || ($F{canumber} != null && !$F{canumber}.trim().isEmpty()))]]></printWhenExpression>
 			<staticText>
-				<reportElement x="0" y="0" width="89" height="18" uuid="45067494-4895-48e4-aceb-65ab8ce63167"/>
+				<reportElement x="0" y="0" width="89" height="18" uuid="45067494-4895-48e4-aceb-65ab8ce63167">
+					<printWhenExpression><![CDATA[$F{showPreDisp}]]></printWhenExpression>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
@@ -144,7 +149,9 @@
 				<textFieldExpression><![CDATA[$F{dispositionDesc}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="97" y="0" width="69" height="18" uuid="a52cacda-10d6-41d3-8650-a265f33f64e7"/>
+				<reportElement x="97" y="0" width="69" height="18" uuid="a52cacda-10d6-41d3-8650-a265f33f64e7">
+					<printWhenExpression><![CDATA[$F{showPreDisp}]]></printWhenExpression>
+				</reportElement>
 				<textFieldExpression><![CDATA[$F{disposition}]]></textFieldExpression>
 			</textField>
 			<staticText>
@@ -173,11 +180,15 @@
 				<text><![CDATA[Defect Location]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="97" y="0" width="69" height="18" uuid="57ba0a30-c7c2-424a-97c5-7eda679abdb6"/>
+				<reportElement x="97" y="0" width="69" height="18" uuid="57ba0a30-c7c2-424a-97c5-7eda679abdb6">
+					<printWhenExpression><![CDATA[$F{showCauseCode}]]></printWhenExpression>
+				</reportElement>
 				<textFieldExpression><![CDATA[$F{causeCode}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="0" width="89" height="18" uuid="bcff8c3f-acc4-4d8d-a540-d2168c54f7d2"/>
+				<reportElement x="0" y="0" width="89" height="18" uuid="bcff8c3f-acc4-4d8d-a540-d2168c54f7d2">
+					<printWhenExpression><![CDATA[$F{showCauseCode}]]></printWhenExpression>
+				</reportElement>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>

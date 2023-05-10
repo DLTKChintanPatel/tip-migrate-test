@@ -2,7 +2,8 @@
 create or replace view <TIPQAWEBVIEW>.TIPQA_PO_ATTACHMENTS_V
 as
   select /*GET PO HEADER ATTACHMENTS */
-	  AD.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
+     [TIPQA_VIEW_ORA_VERSION] 			  TIPQA_VIEW_VERSION
+	, AD.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
 	, 'A'                                 TRANS_TYPE
 	, D.SECURITY_ID                       ORG_ID
 	, PO.SEGMENT1                         PO_NUMBER
@@ -53,7 +54,8 @@ as
 	AND AD.ENTITY_NAME IN ('PO_HEAD', 'PO_HEADERS')
 union all
   select /*GET PO RELEASE HEADER ATTACHMENTS */
-	  AD.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
+	  [TIPQA_VIEW_ORA_VERSION] 			  TIPQA_VIEW_VERSION
+	, AD.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
 	, 'A'                                 TRANS_TYPE
 	, D.SECURITY_ID                       ORG_ID
 	, PO.SEGMENT1                         PO_NUMBER
@@ -105,7 +107,8 @@ union all
 	AND AD.ENTITY_NAME                  = 'PO_RELEASES'
 union all
   select /*GET PO LINE ATTACHMENTS (STANDARD AND RELEASE PO LINES) */
-	  AD.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
+      [TIPQA_VIEW_ORA_VERSION] 			  TIPQA_VIEW_VERSION
+	, AD.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
 	, 'A'                                 TRANS_TYPE
 	, D.SECURITY_ID                       ORG_ID
 	, PO.SEGMENT1                         PO_NUMBER
@@ -158,7 +161,8 @@ union all
 	AND PO.TYPE_LOOKUP_CODE             IN ('BLANKET', 'STANDARD')
 union all
   select /* FIND PO LINE ITEM CLAUSES (BOTH STANDARD AND BLANKET POS) */
-	  PL.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
+      [TIPQA_VIEW_ORA_VERSION] 			  TIPQA_VIEW_VERSION
+	, PL.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
 	, 'A'                                 TRANS_TYPE
 	, D.SECURITY_ID                       ORG_ID
 	, PO.SEGMENT1                         PO_NUMBER
@@ -212,7 +216,8 @@ union all
 	AND PO.TYPE_LOOKUP_CODE             IN ('BLANKET', 'STANDARD')
 union all
   select /*FIND STANDARD PO SHIPMENT CLAUSES*/
-	  AD.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
+      [TIPQA_VIEW_ORA_VERSION] 			  TIPQA_VIEW_VERSION
+	, AD.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
 	, 'A'                                 TRANS_TYPE
 	, D.SECURITY_ID                       ORG_ID
 	, PO.SEGMENT1                         PO_NUMBER
@@ -268,7 +273,8 @@ union all
 	AND AD.ENTITY_NAME                  = 'PO_SHIPMENTS'
 union all
   select /*FIND BLANKET PO RELEASE SHIPMENT CLAUSES*/
-	  AD.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
+      [TIPQA_VIEW_ORA_VERSION] 			  TIPQA_VIEW_VERSION
+	, AD.LAST_UPDATE_DATE                 LAST_UPDATE_DATE
 	, 'A'                                 TRANS_TYPE
 	, D.SECURITY_ID                       ORG_ID
 	, PO.SEGMENT1                         PO_NUMBER
