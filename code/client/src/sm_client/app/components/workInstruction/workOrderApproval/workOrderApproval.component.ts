@@ -7,6 +7,7 @@ import lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from '../../../utils/htmlComponentUtils';
+import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'work-order-approval',
@@ -58,13 +59,13 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
                 "workOrder":    this.domain.workInstructions.selectedWo.workOrder
             };
 
-            this.dataService.getWOQueryResult( params ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = this.getVariMessage( data.data.message );
+            this.angularDataService.getWOQueryResult( params ).pipe(map(response => response.body)).subscribe( data => {
+                if ( data.message ) {
+                    this.warningMessage = this.getVariMessage( data.message );
                     showModal( '#generalWorkInstructionQueryWarningModal' );
                 } else {
-                    if (data.data.workOrderQueryResult && data.data.workOrderQueryResult.length > 0) {
-                        this.refreshWorkOrder(data.data.workOrderQueryResult[0], []);
+                    if (data.workOrderQueryResult && data.workOrderQueryResult.length > 0) {
+                        this.refreshWorkOrder(data.workOrderQueryResult[0], []);
                     }
                 }
             } );

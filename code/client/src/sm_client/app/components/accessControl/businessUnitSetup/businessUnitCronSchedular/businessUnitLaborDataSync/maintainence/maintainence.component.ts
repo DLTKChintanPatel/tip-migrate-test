@@ -63,7 +63,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
      }
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.interfaceServer = [];
         this.queryData = this.domain.agentData ? lodash.cloneDeep(this.domain.agentData) : {};
         this.gridLabel = new Map();
@@ -121,7 +121,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         this.maintainenceService.getAgentMaintenanceGridColumns(params).subscribe(data => {
             let message = data.message;
             if (message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.columns && data.columns.length > 0) {
                     let agentClasses = data.columns;
@@ -210,7 +210,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 if (index !== e.rowIndex) {
                     e.component.selectRowsByIndexes([index]);
                     let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
-                    this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
             } else {
@@ -318,7 +318,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         this.maintainenceService.saveAgentMaintenanceGridData(params).subscribe(data => {
             let message = data.message;
             if (message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.refreshGrids();
                 this.editedGridRows.clear();
@@ -585,7 +585,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         return firstValueFrom(this.maintainenceService.getAgentMaintenanceGridData(params)).then(data => {
             let message = data.message;
             if (message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return Promise.resolve({
                     "data":       [],
                     "totalCount": 0
@@ -763,7 +763,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
             let validationResult = this.getUpdatedRowsValidationResult(rowsToValidate);
             if (validationResult) {
                 let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%', validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
             if (fromResend || fromPurge) {

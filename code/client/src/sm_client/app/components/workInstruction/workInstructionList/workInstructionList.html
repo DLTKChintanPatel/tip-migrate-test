@@ -19,7 +19,7 @@
     </div>
     <div [hidden]="domain.workInstructions.queryType != 'routing'" class="row">
         <div class='col-xs-12'>   
-            <tip-grid-angular
+            <tip-grid
                 #routeListGrid
                 [gridContainer]="routeListGridContainer"
                 [gridConfig]="routeListGridConfig"
@@ -27,11 +27,11 @@
                 [stateGenericName]="routeListGridGenericName"
                 [gridHelper]="routeListGridHelper"
                 [lang]="vari[0]">
-            </tip-grid-angular> 
+            </tip-grid> 
         </div>
     </div>
     <div [hidden]="domain.workInstructions.queryType != 'workOrder'" class="row">
-        <tip-grid-angular
+        <tip-grid
             #woListGrid
             [gridContainer]="woListGridContainer"
             [gridConfig]="woListGridConfig"
@@ -39,7 +39,7 @@
             [stateGenericName]="woListGridGenericName"
             [gridHelper]="woListGridHelper"
             [lang]="vari[0]">
-        </tip-grid-angular> 
+        </tip-grid> 
     </div>
 </div>
 

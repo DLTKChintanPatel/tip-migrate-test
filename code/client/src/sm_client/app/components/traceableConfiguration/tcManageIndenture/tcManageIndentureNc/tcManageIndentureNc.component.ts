@@ -5,10 +5,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import $log from "hlog";
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {gridDoubleClick} from "../../../grid/grid.controller";
 import {TcManageIndentureNcService} from "./tcManageIndentureNc.service";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
 import {Nonconform} from "../../../../common/dataservice/domain/nonconform.model";
@@ -58,7 +57,7 @@ export class TcManageIndentureNcComponent extends TcManageIndentureCommmonContro
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getIpListGridConfig();
     }
 

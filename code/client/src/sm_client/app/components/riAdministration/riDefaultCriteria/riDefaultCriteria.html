@@ -235,7 +235,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label attr.title="{{vari[0].ATTRIBUTE }}" class="fixed-length">
-                                <input type="radio"  (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.measurementType" value="A"
+                                <input type="radio"  (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.measurementType" value="A" name="measurementType"
                                 (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:19')" >
                                 {{ vari[0].ATTRIBUTE }}
                             </label>              
@@ -253,7 +253,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6" >
                             <label attr.title="{{vari[0].VARIABLE }}" class="fixed-length">
-                                <input type="radio"  (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.measurementType" value="V"
+                                <input type="radio"  (ngModelChange)="enableDisableMeasurmentReq()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.measurementType" value="V" name="measurementType"
                                 (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:21')" >
                                 {{ vari[0].VARIABLE }}
                             </label>                
@@ -279,14 +279,14 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label attr.title="{{vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
-                                <input type="radio"  (ngModelChange)="dataChanged()"  [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="1"
+                                <input type="radio"  (ngModelChange)="dataChanged()"  [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="1" name="preloadQtyType"
                                 (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:24')">
                                 {{ vari[0].ONE_ROW_PER_CRITERIA }}
                             </label>  
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12"> 
                             <label attr.title="{{vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
-                                <input type="radio"  (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="M"
+                                <input type="radio"  (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="M" name="preloadQtyType"
                                 (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:25')" >
                                 {{ vari[0].MINIMUM_SMAPLE_QUANTITY }}
                             </label>                     
@@ -295,7 +295,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label attr.title="{{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
-                                <input type="radio"  (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="S"
+                                <input type="radio"  (ngModelChange)="dataChanged()" [disabled]="domain.isViewOnly()" [(ngModel)]="critRecord.preloadQtyType" value="S" name="preloadQtyType"
                                 (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:26')" >
                                 {{ vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                             </label> 
@@ -340,14 +340,14 @@
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].BI_LATETERAL }}">
-                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable"
+                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
                                 [(ngModel)]="critRecord.toleranceType" value="B" (focus)="helpModalListener(vari[0].BI_LATETERAL, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:31')" >
                                 {{ vari[0].BI_LATETERAL }}
                             </label>                      
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].UNILATERAL }}">
-                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable"
+                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
                                 [(ngModel)]="critRecord.toleranceType" value="U" (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:32')" >
                                 {{ vari[0].UNILATERAL }}
                             </label> 
@@ -355,7 +355,7 @@
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label attr.title="{{vari[0].UNILATERAL_MAX_ONLY }}">
-                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable"
+                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
                                 [(ngModel)]="critRecord.toleranceType" value="X" (focus)="helpModalListener(vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:33')">
                                 {{ vari[0].UNILATERAL_MAX_ONLY }}
                             </label>                   
@@ -364,28 +364,28 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].UNILATERAL_MIN_ONLY }}">
-                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable"
+                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
                                 [(ngModel)]="critRecord.toleranceType" value="N" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:34')" >
                                 {{ vari[0].UNILATERAL_MIN_ONLY }}
                             </label> 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label attr.title="{{vari[0].UNILATERAL_MIN_MAX }}">
-                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable"
+                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
                                 [(ngModel)]="critRecord.toleranceType" value="M" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:35')" >
                                 {{ vari[0].UNILATERAL_MIN_MAX }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label attr.title="{{vari[0].TARGET_ONLY }}">
-                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable"
+                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
                                 [(ngModel)]="critRecord.toleranceType" value="T" (focus)="helpModalListener(vari[0].TARGET_ONLY, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:36')" >
                                 {{ vari[0].TARGET_ONLY }}
                             </label> 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label attr.title="{{vari[0].DATA_COLLECTION }}">
-                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable"
+                                <input type="radio"  (ngModelChange)="handleTolearenceTypeSelection()" [disabled]="domain.isViewOnly() || toleranceControlDisable" name="toleranceControl"
                                 [(ngModel)]="critRecord.toleranceType" value="D" (focus)="helpModalListener(vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', '80ccdd801752bce8344fc21f6caa2836851d6da7230a37a767566a90cce31786:37')" >
                                 {{ vari[0].DATA_COLLECTION }}
                             </label>                   
@@ -563,7 +563,7 @@
             <div class="modal-body" >
                     <div class="row">   
                         <div class="col-md-12 col-sm-12 col-xs-12">
-                            <tip-grid-angular 
+                            <tip-grid 
                                 [gridContainer]="riDefaultCriteriaHistoryListGridContainer"
                                 [gridConfig]="riDefaultCriteriaHistoryListGridConfig"
                                 [results]="riDefaultCriteriaHistoryList"
@@ -573,7 +573,7 @@
                                     {templateName: 'gdtPrimaryViewTemplate', template: gdtPrimaryViewTemplate},
                                 ]"
                                 [lang]="vari[0]">
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
             </div>

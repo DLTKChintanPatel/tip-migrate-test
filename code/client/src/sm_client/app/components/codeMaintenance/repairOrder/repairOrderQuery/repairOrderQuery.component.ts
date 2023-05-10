@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RepairOrderQueryService } from './repairOrderQuery.service';
 import {RepairOrderDomain} from '../repairOrder.domain';
@@ -20,7 +20,7 @@ import lodash from 'lodash';
 	templateUrl: './repairOrderQuery.html'
   })
 export class RepairOrderQuery extends RepairOrderCommonController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RepairOrderDomain;
     uiRouter: UIRouter;
@@ -33,14 +33,14 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
     constructor(private repairOrderQueryService: RepairOrderQueryService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
         super("repairOrderQuery", repairOrderDomain, tipSharedService);
         
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = repairOrderDomain;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
-        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.domain.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.domain.viewOnly = !(this.userData.menuAccessMap.MDfrmRepairOrders953 && this.userData.menuAccessMap.MDfrmRepairOrders953.accessType == 'E');
         this.domain.queryData.customerNumber = this.userData.restrictCustomer ? this.userData.restrictCustomer : "";
     }
@@ -56,10 +56,10 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
     queryData(){
         $log.info( 'queryData' );
         if ( this.domain.queryData.partNumber ) {
-            this.dataService.addMRUEntry( "partNumberMRU", this.domain.queryData.partNumber );
+            this.angularDataService.addMRUEntry( "partNumberMRU", this.domain.queryData.partNumber );
         }
         if ( this.domain.queryData.customerNumber ) {
-            this.dataService.addMRUEntry( "customerNumberMRU", this.domain.queryData.customerNumber );
+            this.angularDataService.addMRUEntry( "customerNumberMRU", this.domain.queryData.customerNumber );
         }
         let queryDateCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDateCopy);

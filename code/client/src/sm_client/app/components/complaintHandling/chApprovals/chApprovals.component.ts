@@ -39,8 +39,11 @@ import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChApprovalsService } from "./chApprovals.service";
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
+import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 
 @Component({
     selector: 'ch-approvals',
@@ -90,6 +93,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     @ViewChild("instructionsMemoForModal") instructionsMemoForModalComponent: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsAttachmentFormModal") commentsAttachmentFormModalComponent: TipAttachmentBarComponent;
+    
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
+    
     constructor (public chApprovalsService: ChApprovalsService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService,
         public chTypeDomain: ChTypeDomain, public complaintHandlingService: ComplaintHandlingService ) {
         super( 'chApprovals', domain, tipSharedService, notificationService, complaintHandlingService, chTypeDomain);
@@ -131,8 +140,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         this.chPwAdmin = this.domain.getPwadmin();
 
         let self = this;
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', function () {
-            self.vari = self.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
+            self.vari = self.tipSharedService.angularDataService.returnLanguage();
             self.chApprovalsGridConfig = self.getApprovalsGridConfig();
         });
 
@@ -159,15 +168,15 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     }
     
     ngAfterViewInit(): void {
-        this.chApprovalsGridHelper = new GridHelper(this.tipSharedService.dataService, this.chApprovalsGridContainer, this.chApprovalsGridGenericName, this.chApprovalsDataGrid.getGridInstance());
-        this.loginIdGridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdGridContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
+        this.chApprovalsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.chApprovalsGridContainer, this.chApprovalsGridGenericName, this.chApprovalsDataGrid.getGridInstance());
+        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdGridContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
         this.loadData();
 
         if ( this.vari ) {
             this.chApprovalsGridConfig = this.getApprovalsGridConfig();
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', function () {
-                this.vari = this.tipSharedService.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', ()=> {
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.chApprovalsGridConfig = this.getApprovalsGridConfig();
             } );
         }
@@ -1104,8 +1113,23 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         }
     }
 
+
+    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
+        this.infoDrillDownComponent
+            .loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(caption, {
+                    drilldownType,
+                    drilldownValue: drilldownValue,
+                    businessUnit: this.userData.businessUnit
+                });
+            });
+    }
+
+
     drilldownApprovedBy(index: number): void {
-        let datagrid: dxDataGrid = getGridInstance(this.chApprovalsGridContainer);
+        let datagrid: dxDataGrid  = getGridInstance(this.chApprovalsGridContainer);
+        
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -1115,7 +1139,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                     businessUnit: data.businessUnit
                 });
             });
-        }        
+        }
+                
     }
 
     setInstructionsMemoEditorConfig(): void {

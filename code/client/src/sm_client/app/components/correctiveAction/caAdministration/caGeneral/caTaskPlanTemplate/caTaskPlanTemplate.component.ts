@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CaTaskPlanTemplateNameDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanTemplateNameDeleteRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
@@ -15,19 +15,19 @@ import { CaTaskPlanTemplateService } from "./caTaskPlanTemplate.service";
     templateUrl: './caTaskPlanTemplate.html'
   })
 export class CaTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CaTaskPlanTemplateDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(dataService: DataService, caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, uiRouter : UIRouter,
+    constructor(angularDataService: AngularDataService, caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, uiRouter : UIRouter,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private caTaskPlanTemplateService: CaTaskPlanTemplateService) {
-        super("caTaskPlanTemplate", dataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
+        super("caTaskPlanTemplate", angularDataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
 
         this.domain = caTaskPlanTemplateDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

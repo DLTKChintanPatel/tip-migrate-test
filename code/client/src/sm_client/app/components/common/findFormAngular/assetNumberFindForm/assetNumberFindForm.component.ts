@@ -3,12 +3,11 @@ import lodash from 'lodash';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetCategoryFindFormComponent } from '../assetCategoryFindForm/assetCategoryFindForm.component';
 import { SupplierFindFormComponent } from '../supplierFindForm/supplierFindForm.component';
 import { CustomerFindFormComponent } from '../customerFindForm/customerFindForm.component';
@@ -37,7 +36,6 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     @Output() onOkClicked= new EventEmitter<AssetNumberFindFormResponseType>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -71,10 +69,10 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
     
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 	}
@@ -117,9 +115,9 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     }
     
     getMRUItems() {
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        this.customerMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.customerMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
     }
 
     getAssetStatusList() {
@@ -416,13 +414,13 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 
     saveMRUItems() {
         if (this.findFormData.partNumber) {
-            this.dataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
+            this.angularDataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
         }
         if (this.findFormData.vnumber) {
-            this.dataService.addMRUEntry("supplierMRU", this.findFormData.vnumber);
+            this.angularDataService.addMRUEntry("supplierMRU", this.findFormData.vnumber);
         }
         if (this.findFormData.owningOrganization) {
-            this.dataService.addMRUEntry("customerNumberMRU", this.findFormData.owningOrganization);
+            this.angularDataService.addMRUEntry("customerNumberMRU", this.findFormData.owningOrganization);
         }
     }
 

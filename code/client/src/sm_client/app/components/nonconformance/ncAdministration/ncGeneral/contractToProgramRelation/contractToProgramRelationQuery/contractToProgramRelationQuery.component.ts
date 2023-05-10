@@ -8,7 +8,7 @@ import { ContractToProgramRelationQueryService } from './contractToProgramRelati
 import {ContractToProgramRelationDomain} from '../contractToProgramRelation.domain';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {GenericCodeMaintenanceQueryComponent} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {CODE_MAINTENANCE_TABS} from "../../../../../common/enums-angular";
 import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import lodash from 'lodash';
@@ -24,7 +24,7 @@ import { ContractToProgramRelationService } from '../contractToProgramRelation.s
   })
 export class ContractToProgramRelationQuery extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
     contractToProgramRelationQueryService: ContractToProgramRelationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ContractToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -34,17 +34,17 @@ export class ContractToProgramRelationQuery extends ContractToProgramRelationCom
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
-    constructor(contractToProgramRelationQueryService: ContractToProgramRelationQueryService, dataService: DataService,
+    constructor(contractToProgramRelationQueryService: ContractToProgramRelationQueryService, angularDataService: AngularDataService,
         contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
-        super("contractToProgramRelationQuery", contractToProgramRelationService, dataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
+        super("contractToProgramRelationQuery", contractToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
 
         this.contractToProgramRelationQueryService = contractToProgramRelationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = contractToProgramRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

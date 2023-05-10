@@ -2,14 +2,14 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row">
         <div class="col-sm-12">
-            <tip-grid-angular #receivingDeliveryGridData
+            <tip-grid #receivingDeliveryGridData
                     [gridContainer]="gridListContainer"
                     [gridConfig]="gridListConfig"
                     [results]="domain.receivingDeliveryGridData"
                     [stateGenericName]="gridListGenericName"
                     [gridHelper]="gridHelper"
                     [lang]="vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
         <div class="col-sm-12 form-inline">
             <div class="col-md-4 col-sm-12">
@@ -215,13 +215,13 @@
                     </div>
                 </div>
                 <fieldset class="scheduler-border col-md-8 col-sm-12" style="padding: 13px !important;">
-                    <tip-grid-angular
+                    <tip-grid
                             [gridContainer]="gridContainerEarlyLate"
                             [gridConfig]="gridConfigEarlyLate"
                             [results]="domain.settings.srRiScales"
                             [stateGenericName]="gridGenericNameEarlyLate"
                             [lang]="vari[0]">
-                    </tip-grid-angular>
+                    </tip-grid>
                 </fieldset>
             </div>
 

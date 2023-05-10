@@ -1,442 +1,468 @@
+<!-- --ignore-html-conversion -->
 <!-- NC Copy/Multi Modal Form -->
-<div class="modal" id="copyMultiNcModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" #copyMultiNcModal  tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 90px;width: 90%; margin-left: 5%">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].COPY_NC_LONG}}</h5>
+                <h5 class="modal-title text-center">{{lang.COPY_NC_LONG}}</h5>
                 <div class="pull-right">
-                    <button class="btn btn-sm btn-primary" type="button" name="purchButton" title="{{vm.vari[0].PURCH_DETAIL}}" ng-click="vm.getPurchasingDetailInfo()" ng-disabled="!vm.isPurchasingDetailEnabled()" >{{vm.vari[0].PURCH_DETAIL }}</button>
-                    <button class="btn btn-sm btn-primary" type="button" name="copyNCButton" ng-attr-title="{{vm.vari[0].COPY_NC}}" ng-disabled="!vm.canCopy()" ng-click="vm.copyNC()" >{{vm.vari[0].COPY_NC }}</button>
-                    <button class="btn" title="Beginning" ng-disabled="!vm.cmnfAllowPrev()" ng-click="vm.cmnfFirstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                    <button class="btn" title="Back" ng-disabled="!vm.cmnfAllowPrev()" ng-click="vm.cmnfPrevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                    <button class="btn" title="Forward" ng-disabled="!vm.cmnfAllowNext()" ng-click="vm.cmnfNextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                    <button class="btn" title="End" ng-disabled="!vm.cmnfAllowNext()" ng-click="vm.cmnfLastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                    <button class="btn" title="New" ng-disabled="!vm.canCreate()" ng-click="vm.createNc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                    <button class="btn" title="Delete" ng-disabled="!vm.canDelete()" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                    <button class="btn" title="Save" ng-disabled="!vm.canSaveOrCancel()" ng-click="vm.saveToListCheck()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button class="btn" title="Cancel" ng-disabled="!vm.canSaveOrCancel()" ng-mousedown="vm.cancelChangesWarn()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button class="btn btn-sm btn-primary" type="button" name="purchButton" title="{{lang.PURCH_DETAIL}}" (click)="getPurchasingDetailInfo()" [disabled]="!isPurchasingDetailEnabled()" >{{lang.PURCH_DETAIL }}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="copyNCButton" attr.title="{{lang.COPY_NC}}" [disabled]="!canCopy()" (click)="copyNC()" >{{lang.COPY_NC }}</button>
+                    <button class="btn" title="Beginning" [disabled]="!cmnfAllowPrev()" (click)="cmnfFirstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                    <button class="btn" title="Back" [disabled]="!cmnfAllowPrev()" (click)="cmnfPrevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                    <button class="btn" title="Forward" [disabled]="!cmnfAllowNext()" (click)="cmnfNextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                    <button class="btn" title="End" [disabled]="!cmnfAllowNext()" (click)="cmnfLastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                    <button class="btn" title="New" [disabled]="!canCreate()" (click)="createNc()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                    <button class="btn" title="Save" [disabled]="!canSaveOrCancel()" (click)="saveToListCheck()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" (mousedown)="cancelChangesWarn()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 </div>
             </div>
-            <div class="modal-body" ng-style="vm.pheight">
+            <div class="modal-body" [style]="pheight">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="copyCreateTab" role="presentation" class="tablinks active" onclick="openTab(event, 'copyEntryForm', 'copyEntryTab')">
-                        <a id="copy_Entry" ng-attr-title="{{vm.vari[0].DATA_ENTRY_FORM}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.vari[0].DATA_ENTRY_FORM}}
+                    <li id="copyCreateTab" role="presentation" class="tablinks active" (click)="openTab($event, 'copyEntryForm', 'copyEntryTab')">
+                        <a #copy_Entry id="copy_Entry" attr.title="{{lang.DATA_ENTRY_FORM}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{lang.DATA_ENTRY_FORM}}
                         </a>
                     </li>
-                    <li id="copyListTab" role="presentation" class="tablinks" onclick="openTab(event, 'copyListDisplay', 'copyListTab')">
-                        <a id="copy_List" ng-attr-title="{{vm.vari[0].LIST}}" ng-click="vm.refreshCmnfGrid()" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.vari[0].LIST}}
+                    <li id="copyListTab" role="presentation" class="tablinks" (click)="openTab($event, 'copyListDisplay', 'copyListTab')">
+                        <a id="copy_List" attr.title="{{lang.LIST}}" (click)="refreshCmnfGrid()" class="inner_tab wrap-lablel " aria-controls="">
+                            {{lang.LIST}}
                         </a>
                     </li>
                 </ul>
                 <div id="copyEntryForm" class="copyEntryTab white-bk" style="display: block;">
                     <div class="row">
                         <div class="col-md-1 col-sm-3" >
-                            <label >{{vm.vari[0].NCSN}}</label>
-                            <input id="ncsn" type="text" readonly class="form-control input-sm" ng-model="vm.newNc.ncsn"  name="ncsn" name="ncsn" autocomplete="off"/>
+                            <label >{{lang.NCSN}}</label>
+                            <input id="ncsn" type="text" readonly class="form-control input-sm" [(ngModel)]="newNc.ncsn"  name="ncsn" name="ncsn" autocomplete="off"/>
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <label >{{vm.vari[0].NC_NUMBER}}</label>
-                            <input id="ncnumber" type="text" readonly class="form-control input-sm " ng-model="vm.newNc.ncnumber"  name="ncnumber" name="ncnumber" autocomplete="off"/>
+                            <label >{{lang.NC_NUMBER}}</label>
+                            <input id="ncnumber" type="text" readonly class="form-control input-sm " [(ngModel)]="newNc.ncnumber"  name="ncnumber" name="ncnumber" autocomplete="off"/>
                         </div>
                         <div class="col-md-1 col-sm-3">
-                            <label >{{vm.vari[0].NC_TYPE}}</label><span class="required">*</span>
-                            <select id="ncType" class="form-control" ng-readonly="vm.newNc.isCopy" ng-model="vm.typeCode" ng-options="option.typeCode for option in vm.typeCodeList" ng-change="vm.ncTypeChanged()" />
+                            <label >{{lang.NC_TYPE}}</label><span class="required">*</span>
+                            <select id="ncType" class="form-control" [disabled]="newNc.isCopy" [(ngModel)]="typeCodeValue" (ngModelChange)="ncTypeChanged()">
+                                <option *ngFor="let option of typeCodeList" [value]="option.typeCode">{{option.typeCode}}</option>
+                            </select>
                         </div>
                         <div class="col-md-1 col-sm-3">
-                            <label >{{vm.vari[0].TYPE_REV}}</label>
-                            <input id="ncTypeRev" type="text" readonly class="form-control input-sm " ng-model="vm.newNc.ncTypeRev"  name="ncTypeRev" name="ncTypeRev" autocomplete="off"/>
+                            <label >{{lang.TYPE_REV}}</label>
+                            <input id="ncTypeRev" type="text" readonly class="form-control input-sm " [(ngModel)]="newNc.ncTypeRev"  name="ncTypeRev" name="ncTypeRev" autocomplete="off"/>
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <label >{{vm.vari[0].DATE_CREATED}}</label>
-                            <input id="ncDateCreat" type="datetime" class="form-control input-sm" ng-model="vm.newNc.ncDateCreat" ng-readonly="vm.typeCode.lockDateCreFld == 'T'" ng-change="vm.setChanged()"/>
+                            <label >{{lang.DATE_CREATED}}</label>
+                            <input id="ncDateCreat" type="datetime" class="form-control input-sm" [(ngModel)]="newNc.ncDateCreat" [disabled]="typeCode?.lockDateCreFld == 'T'" (ngModelChange)="setChanged()"/>
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <label >{{vm.vari[0].ASSIGNED_TO}}</label>
+                            <label >{{lang.ASSIGNED_TO}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncWhoResp" type="text" class="form-control input-sm " ng-model="vm.newNc.ncWhoResp" ng-class="[{'required-field': vm.redBorder['ncWhoResp']}]" ng-change="vm.setChanged()" name="ncWhoResp" autocomplete="off"/>
+                                        <input id="ncWhoResp" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncWhoResp" [ngClass]="{'required-field': redBorder['ncWhoResp']}" (ngModelChange)="setChanged()" name="ncWhoResp" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_ASSIGNED_TO}}" ng-click="vm.lookupAssignedTo()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_ASSIGNED_TO}}" (click)="lookupAssignedTo()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <label >{{vm.vari[0].DATE_DUE}}</label>
-                            <input id="dueDate" type="date" class="form-control input-sm " ng-model="vm.newNc.dueDate" ng-class="[{'required-field': vm.redBorder['dueDate']}]" ng-change="vm.setChanged()"/>
+                            <label >{{lang.DATE_DUE}}</label>
+                            <input id="dueDate" type="date" class="form-control input-sm " [(ngModel)]="newNc.dueDate" [ngClass]="{'required-field': redBorder['dueDate']}" (ngModelChange)="setChanged()"/>
                         </div>
                         <div class="col-md-1 col-sm-3">
-                            <label >{{vm.vari[0].AUTHOR}}</label>
-                            <input id="ncInspector" type="text" readonly class="form-control input-sm " ng-model="vm.newNc.ncInspector"  name="ncInspector" name="ncInspector" autocomplete="off"/>
+                            <label >{{lang.AUTHOR}}</label>
+                            <input id="ncInspector" type="text" readonly class="form-control input-sm " [(ngModel)]="newNc.ncInspector"  name="ncInspector" name="ncInspector" autocomplete="off"/>
                         </div>
                     </div> 
                     <div class="row">
                         <div class="col-md-1 col-sm-3" >
-                            <label >{{vm.vari[0].NC_LETTER}}</label>
-                            <input id="ncLetter" type="text" readonly class="form-control input-sm" ng-model="vm.newNcLines[0].ncLetter" ng-class="[{'required-field': vm.redBorder['ncLetter']}]" name="ncLetter" name="ncLetter" autocomplete="off"/>
+                            <label >{{lang.NC_LETTER}}</label>
+                            <input id="ncLetter" type="text" readonly class="form-control input-sm" [(ngModel)]="newNcLines[0].ncLetter" [ngClass]="{'required-field': redBorder['ncLetter']}" name="ncLetter" name="ncLetter" autocomplete="off"/>
                         </div>
                         <div class="col-md-2 col-sm-6" >
-                            <label >{{vm.vari[0].DEFECT_CODE}}</label>
-                            <select id="defectCode" class="form-control" ng-model="vm.newNcLines[0].defectCode" ng-class="[{'required-field': vm.redBorder['defectCode']}]" ng-options="option.defectCode as option.defLongDesc for option in vm.defectCodeList" ng-change="vm.setChanged()" />
+                            <label >{{lang.DEFECT_CODE}}</label>
+                            <select id="defectCode" class="form-control" [(ngModel)]="newNcLines[0].defectCode" [ngClass]="{'required-field': redBorder['defectCode']}" (ngModelChange)="setChanged()">
+                                <option *ngFor="let option of defectCodeList" [value]="option.defectCode">{{option.defLongDesc}}</option>
+                            </select>
                         </div>
                         <div class="col-md-2 col-sm-6" >
-                            <label >{{vm.vari[0].PREDISPOSITION}}</label>
-                            <select id="disposition" class="form-control" ng-model="vm.newNcLines[0].disposition" ng-class="[{'required-field': vm.redBorder['disposition']}]" ng-options="option.disCode as option.disLongDesc for option in vm.dispCodeList" ng-change="vm.setChanged()" />
+                            <label >{{lang.PREDISPOSITION}}</label>
+                            <select id="disposition" class="form-control" [(ngModel)]="newNcLines[0].disposition" [ngClass]="{'required-field': redBorder['disposition']}" (ngModelChange)="setChanged()">
+                                <option *ngFor="let option of dispCodeList" [value]="option.disCode">{{option.disLongDesc}}</option>
+                            </select>
                         </div>
                         <div class="col-md-2 col-sm-6" >
-                            <label >{{vm.vari[0].CAUSE_CODE}}</label>
-                            <select id="causeCode" class="form-control" ng-model="vm.newNcLines[0].causeCode" ng-class="[{'required-field': vm.redBorder['causeCode']}]" ng-options="option.causeCode as option.causeLongDesc for option in vm.causeCodeList" ng-change="vm.setChanged()" />
+                            <label >{{lang.CAUSE_CODE}}</label>
+                            <select id="causeCode" class="form-control" [(ngModel)]="newNcLines[0].causeCode" [ngClass]="{'required-field': redBorder['causeCode']}" (ngModelChange)="setChanged()">
+                                <option *ngFor="let option of causeCodeList" [value]="option.causeCode">{{option.causeLongDesc}}</option>
+                            </select>
                         </div>
                         <div class="col-md-2 col-sm-6" >
-                            <label >{{vm.vari[0].PROCESS_CODE}}</label>
-                            <select class="form-control" ng-model="vm.newNcLines[0].processCode" ng-options="option.processCode as option.processDesc for option in vm.processCodeList" ng-change="vm.setChanged()" />
+                            <label >{{lang.PROCESS_CODE}}</label>
+                            <select class="form-control" [(ngModel)]="newNcLines[0].processCode" (ngModelChange)="setChanged()">
+                                <option *ngFor="let option of processCodeList" [value]="option.processCode">{{option.processDesc}}</option>
+                            </select>
                         </div>
                         <div class="col-md-3 col-sm-9">
                             <div class="col-sm-6" style="padding: 0;">
-                                <label >{{vm.vari[0].LINE_QUANTITY}}</label>
-                                <input id="lineQty" type="text" validate-number class="form-control input-sm" ng-model="vm.newNcLines[0].lineQty" ng-class="[{'required-field': vm.redBorder['lineQty']}]" ng-change="vm.setChanged()" min="0"/>
+                                <label >{{lang.LINE_QUANTITY}}</label>
+                                <input id="lineQty" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNcLines[0].lineQty" [ngClass]="{'required-field': redBorder['lineQty']}" (ngModelChange)="setChanged()" min="0"/>
                             </div>
                             <div class="col-sm-6" style="padding: 0;">
-                                <label >{{vm.vari[0].DEFECT_QTY}}</label><span ng-show="vm.typeCode.forceDefectQty == 'T'" class="required">*</span>
-                                <input id="defectQty" type="text" validate-number class="form-control input-sm" ng-model="vm.newNcLines[0].defectQty" ng-class="[{'required-field': vm.redBorder['defectQty']}]" ng-change="vm.setChanged()" min="0"/>
+                                <label >{{lang.DEFECT_QTY}}</label><span *ngIf="typeCode?.forceDefectQty == 'T'" class="required">*</span>
+                                <input id="defectQty" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNcLines[0].defectQty" [ngClass]="{'required-field': redBorder['defectQty']}" (ngModelChange)="setChanged()" min="0"/>
                             </div>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-6"  ng-hide="vm.typeCode.woValidate == 'D'">
-                            <label >{{vm.vari[0].WORK_ORDER}}</label>
+                        <div class="col-md-2 col-sm-6"  *ngIf="!(typeCode?.woValidate == 'D')">
+                            <label >{{lang.WORK_ORDER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="workOrder" list="workOrderMRUList" type="text" class="form-control input-sm " ng-model="vm.newNc.workOrder" ng-class="[{'required-field': vm.redBorder['workOrder']}]" ng-change="vm.setChanged()" name="workOrder" autocomplete="off"/>
+                                        <input id="workOrder" list="workOrderMRUList" type="text" class="form-control input-sm " [(ngModel)]="newNc.workOrder" [ngClass]="{'required-field': redBorder['workOrder']}" (ngModelChange)="setChanged()" name="workOrder" autocomplete="off"/>
                                         <datalist id="workOrderMRUList">
-                                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                            <option *ngFor="let mruData of workOrderMRUValues" [value]="mruData"></option>
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_WORK_ORDER}}" ng-click="vm.lookupWorkOrder()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_WORK_ORDER}}" (click)="lookupWorkOrder()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3 col-sm-9" ng-hide="vm.typeCode.pnValidate == 'D'">
-                            <label >{{vm.vari[0].PART_NUMBER}}</label>
+                        <div class="col-md-3 col-sm-9" *ngIf="!(typeCode?.pnValidate == 'D')">
+                            <label >{{lang.PART_NUMBER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncPn" list="partNumberMRUList" type="text" class="form-control input-sm " ng-model="vm.newNc.ncPn" ng-class="[{'required-field': vm.redBorder['ncPn']}]" ng-change="vm.setChanged()" name="ncPn" autocomplete="off"/>
+                                        <input id="ncPn" list="partNumberMRUList" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncPn" [ngClass]="{'required-field': redBorder['ncPn']}" (ngModelChange)="setChanged()" name="ncPn" autocomplete="off"/>
                                         <datalist id="partNumberMRUList">
-                                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_PART_NUM}}" ng-click="vm.lookupPartNumber()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PART_NUM}}" (click)="lookupPartNumber()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-1 col-sm-3" ng-hide="vm.typeCode.pnValidate == 'D'">
-                            <label >{{vm.vari[0].PART_REVISION}}</label><span ng-show="vm.typeCode.forcePartRevision == 'T'" class="required">*</span>
-                            <input id="ncPnRev" maxlength = "20" type="text" class="form-control input-sm" ng-model="vm.newNc.ncPnRev" ng-class="[{'required-field': vm.redBorder['ncPnRev']}]" ng-change="vm.setChanged()" name="ncPnRev" autocomplete="off"/>
+                        <div class="col-md-1 col-sm-3" *ngIf="!(typeCode?.pnValidate == 'D')">
+                            <label >{{lang.PART_REVISION}}</label><span *ngIf="typeCode?.forcePartRevision == 'T'" class="required">*</span>
+                            <input id="ncPnRev" maxlength = "20" type="text" class="form-control input-sm" [(ngModel)]="newNc.ncPnRev" [ngClass]="{'required-field': redBorder['ncPnRev']}" (ngModelChange)="setChanged()" name="ncPnRev" autocomplete="off"/>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.contractValidate == 'D'">
-                            <label >{{vm.vari[0].CONTRACT}}</label>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.contractValidate == 'D')">
+                            <label >{{lang.CONTRACT}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncContract" type="text" class="form-control input-sm " ng-model="vm.newNc.ncContract" ng-class="[{'required-field': vm.redBorder['ncContract']}]" ng-change="vm.setChanged()" name="ncContract" autocomplete="off"/>
+                                        <input id="ncContract" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncContract" [ngClass]="{'required-field': redBorder['ncContract']}" (ngModelChange)="setChanged()" name="ncContract" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_CONTRACT}}" ng-click="vm.lookupContract()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_CONTRACT}}" (click)="lookupContract()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.projectValidate == 'D'">
-                            <label >{{vm.vari[0].PROJECT}}</label>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.projectValidate == 'D')">
+                            <label >{{lang.PROJECT}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncProject" type="text" class="form-control input-sm " ng-model="vm.newNc.ncProject" ng-class="[{'required-field': vm.redBorder['ncProject']}]" ng-change="vm.setChanged()" name="ncProject" autocomplete="off"/>
+                                        <input id="ncProject" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncProject" [ngClass]="{'required-field': redBorder['ncProject']}" (ngModelChange)="setChanged()" name="ncProject" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_PROJECT}}" ng-click="vm.lookupProject()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PROJECT}}" (click)="lookupProject()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.priorityValidate == 'D'">
-                            <label >{{vm.vari[0].PRIORITY_RATING}}</label>
-                            <input id="ncPriority" type="text" class="form-control input-sm" ng-model="vm.newNc.ncPriority" ng-class="[{'required-field': vm.redBorder['ncPriority']}]" ng-change="vm.setChanged()" name="ncPriority" autocomplete="off"/>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.priorityValidate == 'D')">
+                            <label >{{lang.PRIORITY_RATING}}</label>
+                            <input id="ncPriority" type="text" class="form-control input-sm" [(ngModel)]="newNc.ncPriority" [ngClass]="{'required-field': redBorder['ncPriority']}" (ngModelChange)="setChanged()" name="ncPriority" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-sm-12" >
-                            <label >{{vm.vari[0].SUMMARY}}</label><span ng-show="vm.typeCode.forceNcSummary == 'T'" class="required">*</span>
-                            <input id="ncSummary" type="text" maxlength="255" class="form-control input-sm" ng-model="vm.newNc.ncSummary" ng-class="[{'required-field': vm.redBorder['ncSummary']}]" ng-change="vm.setChanged()" name="ncSummary" autocomplete="off"/>
+                            <label >{{lang.SUMMARY}}</label><span *ngIf="typeCode?.forceNcSummary == 'T'" class="required">*</span>
+                            <input id="ncSummary" type="text" maxlength="255" class="form-control input-sm" [(ngModel)]="newNc.ncSummary" [ngClass]="{'required-field': redBorder['ncSummary']}" (ngModelChange)="setChanged()" name="ncSummary" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.customerNumberValidate == 'D'">
-                            <label >{{vm.vari[0].CUSTOMER}}</label>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.customerNumberValidate == 'D')">
+                            <label >{{lang.CUSTOMER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="customerNumber" type="text" class="form-control input-sm " list="customerNumberMRUList" ng-model="vm.newNc.customerNumber" ng-class="[{'required-field': vm.redBorder['customerNumber']}]" ng-change="vm.setChanged()" name="customerNumber" autocomplete="off"/>
+                                        <input id="customerNumber" type="text" class="form-control input-sm " list="customerNumberMRUList" [(ngModel)]="newNc.customerNumber" [ngClass]="{'required-field': redBorder['customerNumber']}" (ngModelChange)="setChanged()" name="customerNumber" autocomplete="off"/>
                                         <datalist id="customerNumberMRUList">
-                                            <option ng-repeat="customerNumberMRUData in vm.customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                                            <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" [value]="customerNumberMRUData"></option>
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_CUSTOMER}}" ng-click="vm.lookupCustomer()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_CUSTOMER}}" (click)="lookupCustomer()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.lotNumValidate == 'D'">
-                            <label >{{vm.vari[0].LOT_CODE}}</label><span ng-show="vm.typeCode.forceLotCode == 'T'" class="required">*</span>
-                            <input id="lotNumber" type="text" class="form-control input-sm" ng-model="vm.newNc.lotNumber" ng-class="[{'required-field': vm.redBorder['lotNumber']}]" ng-change="vm.setChanged()" name="lotNumber" autocomplete="off"/>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.lotNumValidate == 'D')">
+                            <label >{{lang.LOT_CODE}}</label><span *ngIf="typeCode?.forceLotCode == 'T'" class="required">*</span>
+                            <input id="lotNumber" type="text" class="form-control input-sm" [(ngModel)]="newNc.lotNumber" [ngClass]="{'required-field': redBorder['lotNumber']}" (ngModelChange)="setChanged()" name="lotNumber" autocomplete="off"/>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.enditemSnValidate == 'D'">
-                            <label >{{vm.vari[0].END_ITEM_SN}}</label>
-                            <input id="ncEndItemSn" type="text" class="form-control input-sm" ng-model="vm.newNc.ncEndItemSn" ng-class="[{'required-field': vm.redBorder['ncEndItemSn']}]" ng-change="vm.setChanged()" name="ncEndItemSn" autocomplete="off"/>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.enditemSnValidate == 'D')">
+                            <label >{{lang.END_ITEM_SN}}</label>
+                            <input id="ncEndItemSn" type="text" class="form-control input-sm" [(ngModel)]="newNc.ncEndItemSn" [ngClass]="{'required-field': redBorder['ncEndItemSn']}" (ngModelChange)="setChanged()" name="ncEndItemSn" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-6"ng-hide="vm.typeCode.rNmbrValidate == 'D'">
-                            <label >{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <div class="col-md-2 col-sm-6"*ngIf="!(typeCode?.rNmbrValidate == 'D')">
+                            <label >{{lang.RECEIVER_NUMBER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncRecNum" type="text" class="form-control input-sm " list="receiverNumberMRUList" ng-model="vm.newNc.ncRecNum" ng-class="[{'required-field': vm.redBorder['ncRecNum']}]" ng-change="vm.setChanged()" name="ncRecNum" autocomplete="off"/>
+                                        <input id="ncRecNum" type="text" class="form-control input-sm " list="receiverNumberMRUList" [(ngModel)]="newNc.ncRecNum" [ngClass]="{'required-field': redBorder['ncRecNum']}" (ngModelChange)="setChanged()" name="ncRecNum" autocomplete="off"/>
                                         <datalist id="receiverNumberMRUList">
-                                            <option ng-repeat="receiverNumberMRUData in vm.receiverNumberMRUValues" value="{{receiverNumberMRUData}}"></option>
+                                            <option *ngFor="let receiverNumberMRUData of receiverNumberMRUValues" [value]="receiverNumberMRUData"></option>
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_RCVR_NUM}}" ng-click="vm.lookupReceiver()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_RCVR_NUM}}" (click)="lookupReceiver()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.poNumberValidate == 'D'">
-                            <label >{{vm.vari[0].PO}}</label>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.poNumberValidate == 'D')">
+                            <label >{{lang.PO}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncPo" type="text" class="form-control input-sm " ng-model="vm.newNc.ncPo" ng-class="[{'required-field': vm.redBorder['ncPo']}]" ng-change="vm.setChanged()" name="ncPo" autocomplete="off"/>
+                                        <input id="ncPo" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncPo" [ngClass]="{'required-field': redBorder['ncPo']}" (ngModelChange)="setChanged()" name="ncPo" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_PO}}" ng-click="vm.lookupPO()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PO}}" (click)="lookupPO()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.poNumberValidate == 'D'">
-                            <label >{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                            <input id="ncLn" type="text" class="form-control input-sm" ng-model="vm.newNc.ncLn" ng-class="[{'required-field': vm.redBorder['ncLn']}]" ng-change="vm.setChanged()" name="ncLn" autocomplete="off"/>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.poNumberValidate == 'D')">
+                            <label >{{lang.PO_LINE_NUMBER}}</label>
+                            <input id="ncLn" type="text" class="form-control input-sm" [(ngModel)]="newNc.ncLn" [ngClass]="{'required-field': redBorder['ncLn']}" (ngModelChange)="setChanged()" name="ncLn" autocomplete="off"/>
                         </div>
-                        <div class="col-md-6 col-sm-12" ng-hide="vm.typeCode.locationValidate == 'D'">
-                            <label >{{vm.vari[0].LOCATION_CODE}}</label>
+                        <div class="col-md-6 col-sm-12" *ngIf="!(typeCode?.locationValidate == 'D')">
+                            <label >{{lang.LOCATION_CODE}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncLocation" type="text" class="form-control input-sm " ng-model="vm.newNc.ncLocation" ng-class="[{'required-field': vm.redBorder['ncLocation']}]" ng-change="vm.setChanged()" name="ncLocation" autocomplete="off"/>
+                                        <input id="ncLocation" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncLocation" [ngClass]="{'required-field': redBorder['ncLocation']}" (ngModelChange)="setChanged()" name="ncLocation" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_LOC_CODE}}" ng-click="vm.lookupLocation()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_LOC_CODE}}" (click)="lookupLocation()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row" ng-hide="vm.typeCode.binLocationValidate == 'D'">
+                    <div class="row" *ngIf="!(typeCode?.binLocationValidate == 'D')">
                         <div class="col-md-6 col-sm-12" >
                         </div>
                         <div class="col-md-6 col-sm-12" >
-                            <label >{{vm.vari[0].BIN_LOC_CODE}}</label>
+                            <label >{{lang.BIN_LOC_CODE}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="binLocationCode" type="text" class="form-control input-sm " ng-model="vm.newNc.binLocationCode" ng-class="[{'required-field': vm.redBorder['binLocationCode']}]" ng-change="vm.setChanged()" name="binLocationCode" autocomplete="off"/>
+                                        <input id="binLocationCode" type="text" class="form-control input-sm " [(ngModel)]="newNc.binLocationCode" [ngClass]="{'required-field': redBorder['binLocationCode']}" (ngModelChange)="setChanged()" name="binLocationCode" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_BIN_LOC}}" ng-click="vm.lookupBinLocation()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_BIN_LOC}}" (click)="lookupBinLocation()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-7" ng-hide="vm.typeCode.wcValidate == 'D'">
-                            <label >{{vm.vari[0].WORK_CENTER}}</label>
+                        <div class="col-md-2 col-sm-7" *ngIf="!(typeCode?.wcValidate == 'D')">
+                            <label >{{lang.WORK_CENTER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="workCenter" type="text" class="form-control input-sm " list="workCenterMRUList" ng-model="vm.newNc.workCenter" ng-class="[{'required-field': vm.redBorder['workCenter']}]" ng-change="vm.changeWorkOrder()" name="workCenter" autocomplete="off"/>
+                                        <input id="workCenter" type="text" class="form-control input-sm " list="workCenterMRUList" [(ngModel)]="newNc.workCenter" [ngClass]="{'required-field': redBorder['workCenter']}" (ngModelChange)="changeWorkOrder()" name="workCenter" autocomplete="off"/>
                                         <datalist id="workCenterMRUList">
-                                            <option ng-repeat="workCenterMRUData in vm.workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                                            <option *ngFor="let workCenterMRUData of workCenterMRUValues" [value]="workCenterMRUData"></option>
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_WORK_CNTR}}" ng-click="vm.lookupWorkCenter()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_WORK_CNTR}}" (click)="lookupWorkCenter()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-7" ng-hide="vm.typeCode.wcValidate == 'D'">
-                            <label >{{vm.vari[0].WORK_CENTER_DESCRIPTION}}</label>
+                        <div class="col-md-2 col-sm-7" *ngIf="!(typeCode?.wcValidate == 'D')">
+                            <label >{{lang.WORK_CENTER_DESCRIPTION}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="workCenterDesc" type="text" class="form-control input-sm " ng-model="vm.newNc.workCenterDesc" ng-change="vm.changeWorkOrderDesc()" name="workCenterDesc" autocomplete="off"/>
+                                        <input id="workCenterDesc" type="text" class="form-control input-sm " [(ngModel)]="newNc.workCenterDesc" (ngModelChange)="changeWorkOrderDesc()" name="workCenterDesc" autocomplete="off"/>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.factryCdValidate == 'D'">
-                            <label >{{vm.vari[0].FACTORY_CODE}}</label>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.factryCdValidate == 'D')">
+                            <label >{{lang.FACTORY_CODE}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncFactoryCode" type="text" class="form-control input-sm " ng-model="vm.newNc.ncFactoryCode" ng-class="[{'required-field': vm.redBorder['ncFactoryCode']}]" ng-change="vm.setChanged()" name="ncFactoryCode" autocomplete="off"/>
+                                        <input id="ncFactoryCode" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncFactoryCode" [ngClass]="{'required-field': redBorder['ncFactoryCode']}" (ngModelChange)="setChanged()" name="ncFactoryCode" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_FACTORY}}" ng-click="vm.lookupFactory()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_FACTORY}}" (click)="lookupFactory()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-2 col-sm-6" >
-                            <label >{{vm.vari[0].LOT_QTY}}</label>
-                            <input id="ncLotQty" type="text" validate-number class="form-control input-sm" ng-model="vm.newNc.ncLotQty" ng-class="[{'required-field': vm.redBorder['ncLotQty']}]" ng-change="vm.setChanged()" min="0" />
+                            <label >{{lang.LOT_QTY}}</label>
+                            <input id="ncLotQty" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNc.ncLotQty" [ngClass]="{'required-field': redBorder['ncLotQty']}" (ngModelChange)="setChanged()" min="0" />
                         </div>
                         <div class="col-md-2 col-sm-6" >
-                            <label >{{vm.vari[0].QUANTITY_INSPECTED}}</label><span ng-show="vm.typeCode.forceInspectQty == 'T'" class="required">*</span>
-                            <input id="ncQtyInsp" type="text" validate-number class="form-control input-sm" ng-model="vm.newNc.ncQtyInsp" ng-class="[{'required-field': vm.redBorder['ncQtyInsp']}]" ng-change="vm.setChanged()" min="0"/>
+                            <label >{{lang.QUANTITY_INSPECTED}}</label><span *ngIf="typeCode?.forceInspectQty == 'T'" class="required">*</span>
+                            <input id="ncQtyInsp" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNc.ncQtyInsp" [ngClass]="{'required-field': redBorder['ncQtyInsp']}" (ngModelChange)="setChanged()" min="0"/>
                         </div>
                         <div class="col-md-2 col-sm-6" >
-                            <label >{{vm.vari[0].QTY_NC}}</label>
-                            <input id="ncQtyNc" type="text" validate-number class="form-control input-sm" ng-model="vm.newNc.ncQtyNc" ng-class="[{'required-field': vm.redBorder['ncQtyNc']}]" ng-change="vm.setChanged()" min="0" />
+                            <label >{{lang.QTY_NC}}</label>
+                            <input id="ncQtyNc" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNc.ncQtyNc" [ngClass]="{'required-field': redBorder['ncQtyNc']}" (ngModelChange)="setChanged()" min="0" />
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.operValidate == 'D'">
-                            <label >{{vm.vari[0].OPERATION}}</label>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.operValidate == 'D')">
+                            <label >{{lang.OPERATION}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="operationCode" type="text" class="form-control input-sm " ng-model="vm.newNc.operationCode" ng-class="[{'required-field': vm.redBorder['operationCode']}]" ng-change="vm.setChanged()" name="operationCode" autocomplete="off"/>
+                                        <input id="operationCode" type="text" class="form-control input-sm " [(ngModel)]="newNc.operationCode" [ngClass]="{'required-field': redBorder['operationCode']}" (ngModelChange)="setChanged()" name="operationCode" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_OPERATION}}" ng-click="vm.lookupOperation()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_OPERATION}}" (click)="lookupOperation()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.mfgValidate == 'D'">
-                            <label >{{vm.vari[0].MANUFACTURER}}</label>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.mfgValidate == 'D')">
+                            <label >{{lang.MANUFACTURER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="manufacturer" type="text" class="form-control input-sm " ng-model="vm.newNc.manufacturer" ng-class="[{'required-field': vm.redBorder['manufacturer']}]" ng-change="vm.setChanged()" name="manufacturer" autocomplete="off"/>
+                                        <input id="manufacturer" type="text" class="form-control input-sm " [(ngModel)]="newNc.manufacturer" [ngClass]="{'required-field': redBorder['manufacturer']}" (ngModelChange)="setChanged()" name="manufacturer" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_MFG}}" ng-click="vm.lookupManufacturer()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_MFG}}" (click)="lookupManufacturer()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3 col-sm-9" ng-hide="vm.typeCode.snValidate == 'D'">
-                            <label >{{vm.vari[0].SUPPLIER}}</label>
+                        <div class="col-md-3 col-sm-9" *ngIf="!(typeCode?.snValidate == 'D')">
+                            <label >{{lang.SUPPLIER}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncSupplier" type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.newNc.ncSupplier" ng-class="[{'required-field': vm.redBorder['ncSupplier']}]" ng-change="vm.setChanged()" name="ncSupplier" autocomplete="off"/>
+                                        <input id="ncSupplier" type="text" class="form-control input-sm " list="supplierMRUList" [(ngModel)]="newNc.ncSupplier" [ngClass]="{'required-field': redBorder['ncSupplier']}" (ngModelChange)="setChanged()" name="ncSupplier" autocomplete="off"/>
                                         <datalist id="supplierMRUList">
-                                            <option ng-repeat="supplierMRUData in vm.supplierMRUValues" value="{{supplierMRUData}}"></option>
+                                            <option *ngFor="let supplierMRUData of supplierMRUValues" [value]="supplierMRUData"></option>
                                         </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_SUPPLIER}}" ng-click="vm.lookupSupplier()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_SUPPLIER}}" (click)="lookupSupplier()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.supplierPartValidate == 'D'">
-                            <label >{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
-                            <input id="ncSupPn" type="text" class="form-control input-sm" ng-model="vm.newNc.ncSupPn" ng-class="[{'required-field': vm.redBorder['ncSupPn']}]" ng-change="vm.setChanged()" name="ncSupPn" autocomplete="off"/>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.supplierPartValidate == 'D')">
+                            <label >{{lang.SUPPLIER_PART_NUMBER}}</label>
+                            <input id="ncSupPn" type="text" class="form-control input-sm" [(ngModel)]="newNc.ncSupPn" [ngClass]="{'required-field': redBorder['ncSupPn']}" (ngModelChange)="setChanged()" name="ncSupPn" autocomplete="off"/>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.drawingNumValidate == 'D'">
-                            <label >{{vm.vari[0].DRAWING_NUMBER}}</label><span ng-show="vm.typeCode.forceDrawingNum == 'T'" class="required">*</span>
-                            <input id="ncDrawNum" type="text" maxlength="30" class="form-control input-sm" ng-model="vm.newNc.ncDrawNum" ng-class="[{'required-field': vm.redBorder['ncDrawNum']}]" ng-change="vm.setChanged()" name="ncDrawNum" autocomplete="off"/>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.drawingNumValidate == 'D')">
+                            <label >{{lang.DRAWING_NUMBER}}</label><span *ngIf="typeCode?.forceDrawingNum == 'T'" class="required">*</span>
+                            <input id="ncDrawNum" type="text" maxlength="30" class="form-control input-sm" [(ngModel)]="newNc.ncDrawNum" [ngClass]="{'required-field': redBorder['ncDrawNum']}" (ngModelChange)="setChanged()" name="ncDrawNum" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.drawingRevValidate == 'D'">
-                            <label >{{vm.vari[0].DRAWING_REVISION}}</label><span ng-show="vm.typeCode.forceDrawingRev == 'T'" class="required">*</span>
-                            <input id="ncDrawRev" type="text" maxlength="10" class="form-control input-sm" ng-model="vm.newNc.ncDrawRev" ng-class="[{'required-field': vm.redBorder['ncDrawRev']}]" ng-change="vm.setChanged()" name="ncDrawRev" autocomplete="off"/>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.drawingRevValidate == 'D')">
+                            <label >{{lang.DRAWING_REVISION}}</label><span *ngIf="typeCode?.forceDrawingRev == 'T'" class="required">*</span>
+                            <input id="ncDrawRev" type="text" maxlength="10" class="form-control input-sm" [(ngModel)]="newNc.ncDrawRev" [ngClass]="{'required-field': redBorder['ncDrawRev']}" (ngModelChange)="setChanged()" name="ncDrawRev" autocomplete="off"/>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.programValidate == 'D'">
-                            <label >{{vm.vari[0].PROGRAM_CODE}}</label>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.programValidate == 'D')">
+                            <label >{{lang.PROGRAM_CODE}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncProgramcode" type="text" class="form-control input-sm " ng-model="vm.newNc.ncProgramcode" ng-class="[{'required-field': vm.redBorder['ncProgramcode']}]" ng-change="vm.setChanged()" name="ncProgramcode" autocomplete="off"/>
+                                        <input id="ncProgramcode" type="text" class="form-control input-sm " [(ngModel)]="newNc.ncProgramcode" [ngClass]="{'required-field': redBorder['ncProgramcode']}" (ngModelChange)="setChanged()" name="ncProgramcode" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_PROG_CODE}}" ng-click="vm.lookupProgramCode()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PROG_CODE}}" (click)="lookupProgramCode()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.processValidate == 'D'">
-                            <label >{{vm.vari[0].PROCESS_CODE}}</label>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.processValidate == 'D')">
+                            <label >{{lang.PROCESS_CODE}}</label>
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="processCode" type="text" class="form-control input-sm " ng-model="vm.newNc.processCode" ng-class="[{'required-field': vm.redBorder['processCode']}]" ng-change="vm.setChanged()" name="processCode" autocomplete="off"/>
+                                        <input id="processCode" type="text" class="form-control input-sm " [(ngModel)]="newNc.processCode" [ngClass]="{'required-field': redBorder['processCode']}" (ngModelChange)="setChanged()" name="processCode" autocomplete="off"/>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
-                                        <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_PROC_CODE }}" ng-click="vm.lookupProcessCode()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                        <button class="btn btn-sm btn-default " attr.title="{{lang.LKUP_PROC_CODE }}" (click)="lookupProcessCode()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2 col-sm-6" ng-hide="vm.typeCode.refDocValidate == 'D'">
-                            <label >{{vm.vari[0].REFERENCE_DOCUMENT}}</label><span ng-show="vm.typeCode.forceReferenceDoc == 'T'" class="required">*</span>
-                            <input id="ncReferenceDoc" type="text" validate-number class="form-control input-sm" ng-model="vm.newNc.ncReferenceDoc" ng-class="[{'required-field': vm.redBorder['ncReferenceDoc']}]" ng-change="vm.setChanged()"/>
+                        <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.refDocValidate == 'D')">
+                            <label >{{lang.REFERENCE_DOCUMENT}}</label><span *ngIf="typeCode?.forceReferenceDoc == 'T'" class="required">*</span>
+                            <input id="ncReferenceDoc" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNc.ncReferenceDoc" [ngClass]="{'required-field': redBorder['ncReferenceDoc']}" (ngModelChange)="setChanged()"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-sm-12" >
-                            <label >{{vm.vari[0].NONCONFORMANCE_DESCRIPTION}}</label>
-                            <div id="descriptionContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                            <!-- <textarea id="description" class="form-control textarea" rows="3" ng-model="vm.newNcLines[0].description" ng-class="[{'required-field': vm.redBorder['description']}]" ng-change="vm.setChanged()"/> -->
+                            <label >{{lang.NONCONFORMANCE_DESCRIPTION}}</label>
+                            <!-- <div id="descriptionContainer" dx-html-editor="getEditorConfig()"></div> -->
+                            <dx-html-editor #descriptionEditor
+                            [(value)]="newNcLines[0].description"
+                            ></dx-html-editor>
+                            <!-- <textarea id="description" class="form-control textarea" rows="3" [(ngModel)]="newNcLines[0].description" [ngClass]="{'required-field': redBorder['description']}" (ngModelChange)="setChanged()"/> -->
                         </div>
                     </div>
                 </div>
                 <div id="copyListDisplay" class="copyListTab white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
-                            <tipgrid 
-                                gridcontainer="vm.copyMultiNcListGridContainer" 
-                                gridconfig="vm.copyMultiNcListGridConfig" 
-                                results="vm.newNcList"
-                                lang="vm.vari[0]"
-                                pagescope="vm"></tipgrid>
+                            <!-- <tipgrid 
+                                gridcontainer="copyMultiNcListGridContainer" 
+                                gridconfig="copyMultiNcListGridConfig" 
+                                results="newNcList"
+                                lang="lang"
+                                pagescope="vm"></tipgrid> -->
+                            <tip-grid #copyMultiNcListGrid
+                                [gridContainer]="copyMultiNcListGridContainer"
+                                [gridConfig]="copyMultiNcListGridConfig"
+                                [results]="newNcList"
+                                [lang]="lang">
+                            </tip-grid> 
                         </div>
                         <div class="col-sm-12">
-                            <tipgrid 
-                                gridcontainer="vm.copyMultiNcListLineGridContainer" 
-                                gridconfig="vm.copyMultiNcListLineGridConfig" 
-                                results="vm.cmnfCurrentLines"
-                                lang="vm.vari[0]"
-                                pagescope="vm"></tipgrid>
+                            <!-- <tipgrid 
+                                gridcontainer="copyMultiNcListLineGridContainer" 
+                                gridconfig="copyMultiNcListLineGridConfig" 
+                                results="cmnfCurrentLines"
+                                lang="lang"
+                                pagescope="vm"></tipgrid> -->
+                            <tip-grid #copyMultiNcListLineGrid
+                                [gridContainer]="copyMultiNcListLineGridContainer"
+                                [gridConfig]="copyMultiNcListLineGridConfig"
+                                [results]="cmnfCurrentLines"
+                                [lang]="lang">
+                            </tip-grid> 
                         </div>
                     </div>
                 </div>
@@ -444,8 +470,8 @@
             <div class="modal-footer">
                 <div>
                     <div class="center">
-                        <button class="btn btn-sm btn-primary" type="button" name="okEndSessionButton"  ng-attr-title="{{vm.vari[0].OK_END}}" ng-click="vm.endSession()" ng-disabled="vm.newNcList.length == 0 || vm.changed">{{vm.vari[0].OK_END }}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="cancelButton"  ng-attr-title="{{vm.vari[0].CANCEL}}" ng-mousedown="vm.cancelSessionWarn()">{{vm.vari[0].CANCEL }}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="okEndSessionButton"  attr.title="{{lang.OK_END}}" (click)="endSession()" [disabled]="newNcList.length == 0 || changed">{{lang.OK_END }}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="cancelButton"  attr.title="{{lang.CANCEL}}" (mousedown)="cancelSessionWarn()">{{lang.CANCEL }}</button>
                     </div>
                 </div>
             </div>
@@ -454,111 +480,105 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2" id="copyMultiNcWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" #copyMultiNcWarningMess tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px !important;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;" ng-click="vm.clickWarningOk()">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.OK}}"><div class="fixed-length" style="width: 30px;" (click)="clickWarningOk()">{{lang.OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- YesNo Warning Modal -->
-<div class="modal2" id="copyMultiNcYesNoWarnMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" #copyMultiNcYesNoWarnMess tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
+                {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang.NO}}" (click)="softWarningMessageClickNo()"><div class="fixed-length" style="width: 30px;">{{lang.NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang.YES}}" (click)="softWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{lang.YES}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- purchasingDetailModal Modal -->
-<div class="modal2" id="purchasingDetailModal2" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" #purchasingDetailModal2 tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].RECEIPTS}}</h5>
+                <h5 class="modal-title text-center">{{lang.RECEIPTS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                            <tipgrid 
-                            gridcontainer="vm.purchasingDetailGridContainer" 
-                            gridconfig="vm.purchasingDetailGridConfig" 
-                            results="vm.purchasingDetailsData"
+                            <!-- <tipgrid 
+                            gridcontainer="purchasingDetailGridContainer" 
+                            gridconfig="purchasingDetailGridConfig" 
+                            results="purchasingDetailsData"
                             gridcanedit= "false"
-                            stategenericname= "vm.purchasingDetailGenericName"
-                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.purchasingDetailGridContainer]" 
-                            lang= "vm.vari[0]"
-                            securitygroups= "vm.securityGroups"
-                            savestate= "vm.saveGridConfigOkClick"
-                            deletestate= "vm.onGridConfigDeleteClick"
+                            stategenericname= "purchasingDetailGenericName"
+                            selectedgridlayoutconfig= "selectedGridLayoutConfig[purchasingDetailGridContainer]" 
+                            lang= "lang"
+                            securitygroups= "securityGroups"
+                            savestate= "saveGridConfigOkClick"
+                            deletestate= "onGridConfigDeleteClick"
                             pagescope= "vm">
-                        </tipgrid>
+                        </tipgrid> -->
+                        <tip-grid #purchasingDetailGrid
+                            [gridContainer]="purchasingDetailGridContainer"
+                            [gridConfig]="purchasingDetailGridConfig"
+                            [results]="purchasingDetailsData"
+                            [lang]="lang">
+                        </tip-grid> 
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" data-dismiss="modal" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" >
-                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                <button type="button" data-dismiss="modal" class="btn btn-primary" attr.title="{{lang.OK }}" >
+                    <div class="fixed-length" style="width: 30px;">{{ lang.OK }}</div>
                 </button>
             </div>
         </div>
     </div>
 </div>
 
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
+<tip-login-id-find-form [lang]="lang" *ngIf="loginIdFindFormComponent.componentLoaded"(onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+ 
+<tip-part-number-find-form [lang]="lang" style="z-index: 1070;" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
+<tip-factory-find-form [lang]="lang" style="z-index: 1070;" *ngIf="factoryFindFormComponent.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
 
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipfactoryfindform>
+<tip-location-find-form [lang]="lang" style="z-index: 1070;" *ngIf="locationFindFormComponent.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiplocationfindform>
+<tip-project-find-form [lang]="lang" style="z-index: 1070;" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
 
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipprojectfindform>
+<tip-work-order-find-form [lang]="lang" style="z-index: 1070;" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipworkorderfindform>
+<tip-operation-find-form [lang]="lang" style="z-index: 1070;" *ngIf="operationFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="operationFindFormParams"></tip-operation-find-form>
 
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
+<tip-work-center-find-form [lang]="lang" style="z-index: 1070;" *ngIf="workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
 
-<tipworkcenterfind lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipworkcenterfind>
+<tip-program-find-form [lang]="lang" style="z-index: 1070;" *ngIf="programFindFormComponent.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
 
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipprogramfindform>
+<tip-contract-find-form [lang]="lang" style="z-index: 1070;" *ngIf="contractFindFormComponent.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
 
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcontractfindform>
+<tip-receiver-find-form [lang]="lang" *ngIf="receiverFindFormComponent.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
 
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
+<tip-supplier-find-form [lang]="lang" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
 
-<tipreceiverfindform lang='vm.vari[0]' pagescope='vm'></tipreceiverfindform>
+<tip-customer-find-form [lang]="lang" *ngIf="customerFindFormComponent.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
 
-<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
+<tip-manufacturer-find-form [lang]="lang" *ngIf="manufacturerFindFormComponent.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
 
-<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+<tip-po-number-find-form [lang]="lang" *ngIf="poNumberFindFormComponent.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
 
-<tipcommodityfindform lang='vm.vari[0]' pagescope='vm'></tipcommodityfindform>
+<tip-process-find-form [lang]="lang" *ngIf="processFindFormComponent.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
 
-<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
-
-<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
-
-<tipcustomerfindform lang='vm.vari[0]' pagescope='vm'></tipcustomerfindform>
-
-<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
-
-<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>
-
-<tippartcriticalityfindform lang='vm.vari[0]' pagescope='vm'></tippartcriticalityfindform>
-
-<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
-
-<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
+<tip-bin-location-find-form [lang]="lang" *ngIf="binLocationFindFormComponent.componentLoaded" (onOkClicked)="binLocFindFormGridClickOK($event)"></tip-bin-location-find-form>

@@ -53,8 +53,8 @@
             *ngIf="isFromCaUIConfig || (generalView && generalView.length > 0)">
             <b>{{vari[0].GENERAL}}</b><br/><br/>
             <div *ngFor="let element of generalView"
-                class="tip-ui-sortable-item"
-                [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                class="tip-ui-sortable-item {{element.width}}"
+                [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
                 <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
             </div>
             <div style="clear: both;"></div>
@@ -66,7 +66,7 @@
             [(list)]="responseActionView"
             [options]="sortableOptionsResponseActionView"
             *ngIf="caData?.caTypes?.emergencyResponse == 'T' && (isFromCaUIConfig || (responseActionView && responseActionView.length > 0))">
-            <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D3 </span>{{vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
+            <b><span *ngIf="caData?.caTypes?.typeStyle === 'T'">D0 </span>{{vari[0].EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
             <div *ngFor="let element of responseActionView"
                 class="tip-ui-sortable-item"
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
@@ -166,13 +166,13 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular
+                                <tip-grid
                                 #standardTextListGrid
                                 [gridContainer]="standardTextGridContainer"
                                 [gridConfig]="standardTextGridConfig"
                                 [lang]="vari[0]"
                                 [results]="standardTextGridData"
-                            ></tip-grid-angular>
+                            ></tip-grid>
                             </div>
                         </div>
                     </div>
@@ -225,14 +225,14 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular #caTypeUpdateListGrid
+                                <tip-grid #caTypeUpdateListGrid
                                     [gridContainer]="caTypeListGridContainer"
                                     [gridConfig]="caTypeListGridConfig"
                                     [results]="caTypeListGridData"
                                     [stateGenericName]="caTypeListConfigGenericName" 
                                     [gridHelper]="caTypeListGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -256,12 +256,12 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #forceLoginIdListGrid
+                        <tip-grid #forceLoginIdListGrid
                         [gridContainer]="loginIdContainer"
                         [gridConfig]="loginIdGridConfig"
                         [results]="loginIdGridData"
                         [lang]="vari[0]">
-                    </tip-grid-angular>
+                    </tip-grid>
                     </div>
                 </div>
             </div>

@@ -7,7 +7,7 @@ import { ViewAllocationsListService } from './viewAllocationsList.service';
 import {ViewAllocationsDomain} from '../viewAllocations.domain';
 
 import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -31,6 +31,9 @@ import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '
 import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { WOMaterialInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/wOMaterialInfoRequestDTO.model';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { getDefaultHtmlEditorConfig, removeHeadAndBodyTagsFromHTML, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Component({
 	selector: 'view-allocations-list',
@@ -50,6 +53,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     materialExpirViewOverrideGridData: MaterialExpirSupOverride[];
     currentSelectedViewOverrideRecord: MaterialExpirSupOverride;
     viewOverrideAttachSettings: TipAttachmentSettings; 
+    viewAllocMassUpdateAttachmentSettings: TipAttachmentSettings; 
+    viewAllocChangeAttachmentSettings: TipAttachmentSettings; 
     materialExpViewOverGridContainer: string;
     materialExpViewOverGridGenericName: string;
     viewAllocationsMassUpdateGridGenericName: string;
@@ -62,6 +67,9 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     newShelfLifeWipExpirationDate: Date;
     newRemainingRoomMinutes: number;
     newRemainingCoolerMinutes: number;
+    massAttachmentGrp: number;
+    changeCommentsText: string;
+    massCommentsText: string;
     viewAllocationsMassUpdateGridConfig: TipGridConfig<ViewAllocationQueryResponseDTO>;
     viewAllocationsMassUpdateGridHelper: GridHelper;
     @ViewChild('viewAllocMassUpdateGrid') viewAllocationsMassUpdateGrid: GridComponent;
@@ -73,6 +81,10 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     @ViewChild("viewOverrideAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
+    @ViewChild('changeCommentsEditor') changeCommentsContainerComponent: DxHtmlEditorComponent;
+    @ViewChild('viewAllocChangeAttachement') viewAllocChangeAttachementComponent: TipAttachmentBarComponent;
+    @ViewChild('massCommentsEditor') massCommentsEditorComponent: DxHtmlEditorComponent;
+    @ViewChild('viewAllocMassUpdateAttachement') viewAllocMassUpdateAttachementComponent: TipAttachmentBarComponent;
     
     constructor(viewAllocationsListService: ViewAllocationsListService, viewAllocationsService: ViewAllocationsService,
         viewAllocationsDomain: ViewAllocationsDomain, tipSharedService: TipSharedService) {
@@ -108,23 +120,24 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     }
     
     ngAfterViewInit() {
-        this.viewAllocationsListGridHelper = new GridHelper(this.dataService, 
+        this.viewAllocationsListGridHelper = new GridHelper(this.angularDataService, 
             this.gridContainer, this.gridGenericName, this.viewAllocationsListGrid.getGridInstance());
         
-        this.viewAllocationsMassUpdateGridHelper = new GridHelper(this.dataService, 
+        this.viewAllocationsMassUpdateGridHelper = new GridHelper(this.angularDataService, 
                 this.viewAllocationsMassUpdateGridContainer, this.viewAllocationsMassUpdateGridGenericName, this.viewAllocationsMassUpdateGrid.getGridInstance());
         if ( this.vari ) {
             this.viewAllocationsGridConfig = this.getListGridConfig();
             this.matAllocOvrrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
         } else {
-            this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.viewAllocationsGridConfig = this.getListGridConfig();
                 this.matAllocOvrrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
             } );
         }
         this.conditionFormatComponent.setupConditionFormat();
-        this.initViewOverrideAttachmentBar();
+        this.setCommentsEditorConfig();
+        this.initAttachmentBars();
     }
 
     printTransactionReport() {
@@ -200,6 +213,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         let dataGrid = this.viewAllocationsListGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         dataGrid.getSelectedRowsData();
+        this.getMemo();
+        this.viewAllocChangeAttachmentSettings.attachmentGrp = this.domain.currentSelectedRecord? this.domain.currentSelectedRecord.attachmentGrp : 0;
     }
 
     getSelectedRowsForViewAllocationGrid() {
@@ -233,7 +248,9 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                 this.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                 this.domain.currentGridResults = e.component.getDataSource().items();
                 this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(this.domain.currentSelectedRecord);
+                this.updateGridRow();
             }
+            
         };
 
         gridConfig.onSelectionChanged = (e) => {
@@ -250,6 +267,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                this.updateGridRow();
             }
         };
 
@@ -286,8 +304,19 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         } );
     }
 
+    initAttachmentBars() {
+        this.viewAllocChangeAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "TCM",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       this.domain.currentSelectedRecord? this.domain.currentSelectedRecord.attachmentGrp : 0,
+            "viewingDoc":          false
+        };
 
-    initViewOverrideAttachmentBar() {
         this.viewOverrideAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "G",
@@ -299,7 +328,26 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+        
+        this.setupAttachBars(this.viewAllocChangeAttachmentSettings);
         this.setupAttachBars(this.viewOverrideAttachSettings);
+    }
+    
+    initMassUpdateAttachmentBar() {
+
+        this.viewAllocMassUpdateAttachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "TCM",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        this.userData.businessUnit,
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.setupAttachBars(this.viewAllocMassUpdateAttachmentSettings);
     }
 
     getMaterialExpirViewOverrideGridConfig(self): TipGridConfig<MaterialExpirSupOverride> {
@@ -401,6 +449,9 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         this.newShelfLifeWipExpirationDate = null;
         this.newRemainingRoomMinutes = null;
         this.newRemainingCoolerMinutes = null;
+        this.massAttachmentGrp = 0;
+        this.massCommentsText = "";
+        this.initMassUpdateAttachmentBar();
     }
 
     allowMassUpdate () {
@@ -431,7 +482,9 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             "newRemainingRoomMinutes":       this.newRemainingRoomMinutes,
             "newRemainingCoolerMinutes":     this.newRemainingCoolerMinutes,
             "businessUnit":                  this.userData.businessUnit,
-            "imMaterialAllocationPkList":    this.selectedRowsDataForMassUpdate.map(row=> row.imMaterialAllocationPk)
+            "imMaterialAllocationPkList":    this.selectedRowsDataForMassUpdate.map(row=> row.imMaterialAllocationPk),
+            "massComments":                  this.massCommentsText ? removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
+            "attachmentGroup":               this.massAttachmentGrp
         };
         if (this.newShelfLifeExpirationDate || this.newRoomTempExpirationDate || this.newCoolerExpirationDate || this.newMatHandLifeExpirationDate
             || this.newShelfLifeWipExpirationDate || this.newRemainingRoomMinutes || this.newRemainingCoolerMinutes) {
@@ -459,8 +512,44 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                     this.domain.currentGridResults[index].shelfLifeWipExpirationDate = element.shelfLifeWipExpirationDate;
                     this.domain.currentGridResults[index].remainingRoomMinutes = element.remainingRoomMinutes;
                     this.domain.currentGridResults[index].remainingCoolerMinutes = element.remainingCoolerMinutes;
+                    this.domain.currentGridResults[index].commentMtsn = element.commentMtsn;
+                    this.domain.currentGridResults[index].attachmentGrp = element.attachmentGrp;
                 }
             });
+        }
+    }
+
+    viewAllocMassUpdateAttachSaveEvent(massAttachmentGrp: number): void {
+        this.massAttachmentGrp = massAttachmentGrp;
+    }
+    
+    setCommentsEditorConfig(): void  {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        setHtmlConfigToComponent(this.massCommentsEditorComponent, editorConfig);
+        setHtmlConfigToComponent(this.changeCommentsContainerComponent, editorConfig);
+    }
+
+    getMemo(): void {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.commentMtsn && this.domain.currentSelectedRecord.commentMtsn > 0) {
+            let params: MemoRequestDTO = {
+                "rStatus":      'A',
+                "mtsn":         this.domain.currentSelectedRecord.commentMtsn,
+                "moduleType":   'TCM',
+                "businessUnit": this.userData.businessUnit
+            };
+            this.viewAllocationsListService.getMemo(params)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        setTimeout(()=>{
+                            this.changeCommentsText = data.memoHtml;
+                        });
+                    }
+                });
+        } else {
+            this.changeCommentsText = '';
         }
     }
 }

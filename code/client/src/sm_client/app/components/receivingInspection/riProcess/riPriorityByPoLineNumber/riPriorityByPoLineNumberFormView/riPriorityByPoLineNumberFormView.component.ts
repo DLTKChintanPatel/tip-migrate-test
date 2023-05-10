@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiPriorityByPoLineNumberFormViewService } from './riPriorityByPoLineNumberFormView.service';
 import { RiPriorityByPoLineNumberDomain } from '../riPriorityByPoLineNumber.domain';
@@ -21,7 +21,7 @@ import { RiPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
 })
 export class RiPriorityByPoLineNumberFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPoLineNumberFormViewService: RiPriorityByPoLineNumberFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiPriorityByPoLineNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -35,19 +35,19 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
 
     poNumberMRUValues?: string[];
     priorityComboList?: string[];
-    constructor(riPriorityByPoLineNumberFormViewService: RiPriorityByPoLineNumberFormViewService, dataService: DataService,
+    constructor(riPriorityByPoLineNumberFormViewService: RiPriorityByPoLineNumberFormViewService, angularDataService: AngularDataService,
         riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPoLineNumberFormView", dataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
+        super("riPriorityByPoLineNumberFormView", angularDataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
 
         this.riPriorityByPoLineNumberFormViewService = riPriorityByPoLineNumberFormViewService;
         this.domain = riPriorityByPoLineNumberDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 
         
-        this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
+        this.poNumberMRUValues = this.angularDataService.getMRUList('poNumberMRU');
         this.priorityComboList = ['0','1','2','3','4','5','6','7','8','9'];
     }
 
@@ -84,7 +84,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
         if (this.validationCheck()) {
             
             if (this.record.poNumber) {
-                this.dataService.addMRUEntry('poNumberMRU', this.record.poNumber);
+                this.angularDataService.addMRUEntry('poNumberMRU', this.record.poNumber);
             }
 
             let params : RiPriorityUpdateRequestDTO = {
@@ -140,7 +140,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
 
     copyAndConvertDataForServer(item) {
         let newItem = lodash.cloneDeep(item);
-        newItem.clearDate = this.dataService.dateToFrmtDateDetailed(item.clearDate);
+        newItem.clearDate = this.angularDataService.dateToFrmtDateDetailed(item.clearDate);
         delete newItem.addedByName;
         delete newItem.editByName;
         return newItem;

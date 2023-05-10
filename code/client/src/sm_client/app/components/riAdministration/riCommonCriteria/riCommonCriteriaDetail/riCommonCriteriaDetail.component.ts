@@ -1,6 +1,4 @@
 import $log from 'hlog';
-
-import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
@@ -11,7 +9,7 @@ import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -164,6 +162,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     @ViewChild("dmTemplateAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("auditTrailAttachment") auditTrailAttachmentBar: TipAttachmentBarComponent;
+    @ViewChild('customDataCalcGrid') customDataCalcGridComponent: GridComponent;
 
    	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
 		public riCommonCriteriaDetailService: RiCommonCriteriaDetailService, public riCommonCriteriaService: RiCommonCriteriaService) {
@@ -172,7 +171,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 	ngOnInit(): void {
 		super.onInit();
-		this.userData = this.dataService.getUser().getUserData();
+		this.userData = this.angularDataService.getUser().getUserData();
         this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
 
 
@@ -187,8 +186,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             "save":   true,
             "cancel": true
         };
-		this.tipSharedService.rootScope.$on('LANGUAGE_READY',() =>{
-			this.vari = this.dataService.returnLanguage();
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+			this.vari = this.angularDataService.returnLanguage();
 		} );
 		this.subscribeToEventQueueService(this.domain, 'CREATE_NEW_CRIT', () =>{
             this.createNewCrit();
@@ -945,8 +944,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         if (!this.dataLoading) {
             if (this.domain.selectedListRow.toleranceType == "B" && !isNullOrEmpty(this.domain.selectedListRow.target)
                 && !isNullOrEmpty(this.domain.selectedListRow.bilateralTolerance)) {
-                this.domain.selectedListRow.specMin = this.domain.selectedListRow.target - this.domain.selectedListRow.bilateralTolerance;
-                this.domain.selectedListRow.specMax = this.domain.selectedListRow.target + this.domain.selectedListRow.bilateralTolerance;
+                this.domain.selectedListRow.specMin = (+this.domain.selectedListRow.target) - (+this.domain.selectedListRow.bilateralTolerance);
+                this.domain.selectedListRow.specMax = (+this.domain.selectedListRow.target) + (+this.domain.selectedListRow.bilateralTolerance);
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
                 this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
                 this.domain.selectedListRow.bilateralTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.bilateralTolerance);
@@ -954,8 +953,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 this.domain.selectedListRow.target = this.convertToDecimalPlaces(this.domain.selectedListRow.target);
             }
             if (this.domain.selectedListRow.toleranceType == "U" && !isNullOrEmpty(this.domain.selectedListRow.target)) {
-                this.domain.selectedListRow.specMin = this.domain.selectedListRow.target - this.domain.selectedListRow.negativeTolerance;
-                this.domain.selectedListRow.specMax = this.domain.selectedListRow.target + this.domain.selectedListRow.positiveTolerance;
+                this.domain.selectedListRow.specMin = (+this.domain.selectedListRow.target) - (+this.domain.selectedListRow.negativeTolerance);
+                this.domain.selectedListRow.specMax = (+this.domain.selectedListRow.target) + (+this.domain.selectedListRow.positiveTolerance);
                 this.domain.selectedListRow.specMin = this.convertToDecimalPlaces(this.domain.selectedListRow.specMin);
                 this.domain.selectedListRow.specMax = this.convertToDecimalPlaces(this.domain.selectedListRow.specMax);
                 this.domain.selectedListRow.negativeTolerance = this.convertToDecimalPlaces(this.domain.selectedListRow.negativeTolerance);
@@ -1050,7 +1049,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 } else {
 					showModal("#riCommonCriteriaAuditTrailModal");
                     setTimeout(() => {
-                        this.riCommonCritHistGridHelper = new GridHelper(this.dataService, this.riCommonCriteriaHistoryListGridContainer, 
+                        this.riCommonCritHistGridHelper = new GridHelper(this.angularDataService, this.riCommonCriteriaHistoryListGridContainer, 
                             this.riCommonCriteriaHistoryListGenericName, this.riCommonCritHistGrid.getGridInstance());
                         this.riCommonCriteriaHistoryListGridConfig = this.listGetHistoryGridConfig();
                         this.auditMemoText = "";
@@ -1422,7 +1421,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     saveCustomDataChanges(): void {
         //Attributes for custom data calculation
-        let customDataCalcDataGrid = getGridInstance(this.customDataCalcGridContainer);
+        let customDataCalcDataGrid = this.customDataCalcGridComponent.getGridInstance();
         customDataCalcDataGrid.saveEditData().then(() => {
             let customAttributes: any = {};
             if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {

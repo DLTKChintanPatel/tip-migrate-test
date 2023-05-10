@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TmSurveyFollowUpFreqQueryService } from './tmSurveyFollowUpFreqQuery.service';
 import {TmSurveyFollowUpFreqDomain} from '../tmSurveyFollowUpFreq.domain';
@@ -18,7 +18,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
   })
 export class TmSurveyFollowUpFreqQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmSurveyFollowUpFreqQueryService: TmSurveyFollowUpFreqQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TmSurveyFollowUpFreqDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,16 +27,16 @@ export class TmSurveyFollowUpFreqQuery extends BaseComponentController implement
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(tmSurveyFollowUpFreqQueryService: TmSurveyFollowUpFreqQueryService, dataService: DataService, 
+    constructor(tmSurveyFollowUpFreqQueryService: TmSurveyFollowUpFreqQueryService, angularDataService: AngularDataService, 
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmSurveyFollowUpFreqQuery", dataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService);
+        super("tmSurveyFollowUpFreqQuery", angularDataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService);
         
         this.tmSurveyFollowUpFreqQueryService = tmSurveyFollowUpFreqQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = tmSurveyFollowUpFreqDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

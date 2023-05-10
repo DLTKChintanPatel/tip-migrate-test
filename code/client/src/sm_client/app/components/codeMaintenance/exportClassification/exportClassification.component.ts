@@ -3,7 +3,7 @@
 import {ExportClassificationCommonController} from "./exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {ExportClassificationDomain} from "./exportClassification.domain";
@@ -17,20 +17,20 @@ import {AcExportClassificationSaveRequestDTO} from "../../../common/dataservice/
 
 export class ExportClassification extends ExportClassificationCommonController implements OnInit, OnDestroy{
     exportClassificationService: ExportClassificationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
-    constructor(exportClassificationService: ExportClassificationService, dataService: DataService, uiRouter : UIRouter,
+    constructor(exportClassificationService: ExportClassificationService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('exportClassification', dataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+        super('exportClassification', angularDataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
         this.exportClassificationService = exportClassificationService;
         this.domain = exportClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.exportClassificationService = exportClassificationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit() {

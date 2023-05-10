@@ -2,7 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { StateParams, UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
@@ -20,7 +20,7 @@ import { GSampleLevelsDTO } from "src/sm_client/app/common/dataservice/domain/gS
 
 export class InspectionLevelList extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{
     inspectionLevelListService: InspectionLevelListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: InspectionLevelToLotQtyDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -34,26 +34,26 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
     inspectionLevelRowData: any;
     isFilteredOrSorted: any;
 
-    constructor(inspectionLevelListService: InspectionLevelListService, dataService: DataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
+    constructor(inspectionLevelListService: InspectionLevelListService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionLevelList", dataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
+        super("inspectionLevelList", angularDataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
         this.inspectionLevelListService = inspectionLevelListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = inspectionLevelToLotQtyDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngAfterViewInit(): void {
-       this.gridHelper = new GridHelper(this.dataService, this.inspectionLevelListGridContainer, this.inspectionLevelListGenericName, this.dataGrid.getGridInstance());
+       this.gridHelper = new GridHelper(this.angularDataService, this.inspectionLevelListGridContainer, this.inspectionLevelListGenericName, this.dataGrid.getGridInstance());
     }
 
     ngOnInit(): void {
         super.onInit();
 
-        this.inspectionLevelListGridContainer = "ri" + this.enums.INSPECTION_LEVEL_LIST_GRID_CONTAINER;
-        this.inspectionLevelListGenericName = "ri" + this.enums.INSPECTION_LEVEL_LIST_GENERIC_NAME;
+        this.inspectionLevelListGridContainer = "ri" + this.enums.GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_LEVEL_LIST_GRID_CONTAINER;
+        this.inspectionLevelListGenericName = "ri" + this.enums.GRID_CONTAINERS_GENERIC_NAMES.INSPECTION_LEVEL_LIST_GENERIC_NAME;
         this.domain.inspectionLevelGridData = [];
         let self = this;
 

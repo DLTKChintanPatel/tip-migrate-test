@@ -18,7 +18,7 @@
         </div>
         <div class="row" [hidden]="instructionsExpanded || resultRemarksExpanded">
             <div class="col-xs-12">
-                <tip-grid-angular
+                <tip-grid
                     #ipInspectInspectionGrid
                     [gridContainer]= "ipInspectInspectionGridContainer"
                     [gridConfig]= "ipInspectInspectionGridConfig"
@@ -34,7 +34,7 @@
                         {templateName: 'gdtPrimaryTemplate', template: gdtPrimaryTemplate},
                     ]"
                     >
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
         <div style="display: flex; justify-content: center;" [hidden]="instructionsExpanded || resultRemarksExpanded">
@@ -93,6 +93,7 @@
                          (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:0')" >
                              <dx-html-editor #InstructionsCommentsTextEditor
                                              [(value)]="domain.selectedCriteria.instructions"
+                                             [readOnly]="true"
                                              [disabled]="false">
                              </dx-html-editor>
                              <!--                                             [readOnly]="true"-->
@@ -133,7 +134,7 @@
                         (focus)="helpModalListener(vari[0].RESULT_REMARKS, 'Results', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:2')" >
                            <dx-html-editor #ResultsCommentsTextEditor
                                             [(value)]="domain.selectedCriteria.result"
-
+                                            [readOnly]="!getResultTextEditingState()"
                                             [disabled]="false">
                             </dx-html-editor>
                         </div>
@@ -163,14 +164,14 @@
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
-                     <tip-grid-angular
+                     <tip-grid
                          #ipFaiDetailGrid
                         [gridContainer]= "ipFaiDetailGridContainer"
                         [gridConfig]= "ipFaiDetailGridConfig"
                         [results]= "ipFaiDetailGridData"
                         [lang]= "vari[0]"
                         >
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="slimAttachmentBar col-md-12 col-sm-12" id="faiTextArea" >
@@ -354,13 +355,13 @@
 
             </div>
             <div class="modal-body">
-                 <tip-grid-angular
+                 <tip-grid
                      #customDataCalcGrid
                      [gridContainer]="customDataCalcGridContainer"
                      [gridConfig]="customDataCalcGridConfig"
                      [results]="customDataCalcGridData"
                      [lang]= "vari[0]"
-                 ></tip-grid-angular>
+                 ></tip-grid>
             </div>
             <div class="modal-footer">
             </div>

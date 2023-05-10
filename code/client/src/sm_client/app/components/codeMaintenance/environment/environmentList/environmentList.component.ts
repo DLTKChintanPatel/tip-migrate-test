@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EnvironmentListService } from './environmentList.service';
 import {EnvironmentDomain, EnvironmentDomainEventTypes} from '../environment.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -13,6 +13,7 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { ChEnvironment } from '../../../../common/dataservice/domain/chEnvironment.model';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'environment-list',
@@ -21,15 +22,15 @@ import { ChEnvironment } from '../../../../common/dataservice/domain/chEnvironme
 export class EnvironmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     environmentListService: EnvironmentListService;
     domain: EnvironmentDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ChEnvironment> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(environmentListService: EnvironmentListService, dataService: DataService,
+    constructor(environmentListService: EnvironmentListService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, 
-        uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("environmentList", dataService, uiRouter, environmentDomain, rootScope);
+        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("environmentList", angularDataService, uiRouter, environmentDomain, tipSharedService);
 
         this.environmentListService = environmentListService;
 
@@ -38,9 +39,9 @@ export class EnvironmentList extends BaseComponentController implements OnInit, 
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ENVIRONMENT_GRID_GENERIC_NAME;
 
         this.domain = environmentDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +50,7 @@ export class EnvironmentList extends BaseComponentController implements OnInit, 
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ChEnvironment, EnvironmentDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<ChEnvironment, EnvironmentDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.environmentListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

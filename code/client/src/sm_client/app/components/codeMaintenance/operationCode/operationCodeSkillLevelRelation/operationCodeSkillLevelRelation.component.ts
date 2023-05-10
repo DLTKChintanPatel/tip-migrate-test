@@ -18,7 +18,6 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
 import { InspectionSkillLevelFindFormComponent } from "../../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component";
-import DataService from '../../../../common/dataservice/dataService';
 import { OperationSkillRelationDTO } from '../../../../common/dataservice/dto/operationSkillRelationDTO.model';
 import { ParentChileBuListResponseDTO } from '../../../../common/dataservice/dto/parentChileBuListResponseDTO.model';
 import { FindFormComponent } from '../../../common/findFormAngular/genericFindForm/findForm.component';
@@ -31,7 +30,7 @@ import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common
   })
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
-    dataService : DataService; 
+    angularDataService : AngularDataService; 
     vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
@@ -51,10 +50,9 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     @ViewChild('skillRelationGrid') skillRelationGrid: GridComponent;
     @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
-    angularDataService : AngularDataService;
 
-    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, dataService : DataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, angularDataService : AngularDataService ) {
-        super("operationCodeSkillLevelRelation", dataService, uiRouter, operationcodedomain, tipSharedService);   
+    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService) {
+        super("operationCodeSkillLevelRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeSkillLevelRelationService = operationCodeSkillLevelRelationService;
         this.domain = operationcodedomain;
@@ -95,7 +93,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.operationCodeSkillLevelRelationListGridContainer, this.operationCodeSkillLevelRelationListGenericName, this.skillRelationGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.operationCodeSkillLevelRelationListGridContainer, this.operationCodeSkillLevelRelationListGenericName, this.skillRelationGrid.getGridInstance());
         this.getParentOrChildBuAndLoadData(this.userData.businessUnit);
     }
 
@@ -318,7 +316,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     deleteSkillLevel () {
-        let dataGrid = getGridInstance( this.operationCodeSkillLevelRelationListGridContainer );
+        let dataGrid = this.skillRelationGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
             $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
@@ -330,8 +328,8 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             let self = this;
             lodash.forEach( rowKeys, ( row, key ) => {
                 $log.info( 'clickDelete row', row );
-                let rIndex = dataGrid.gridGetRowIndexByKey( self.operationCodeSkillLevelRelationListGridContainer, row );
-                dataGrid.gridDeleteRow( self.operationCodeSkillLevelRelationListGridContainer, rIndex );
+                let rIndex = dataGrid.getRowIndexByKey( row );
+                dataGrid.deleteRow(rIndex);
             } );
         }
     }

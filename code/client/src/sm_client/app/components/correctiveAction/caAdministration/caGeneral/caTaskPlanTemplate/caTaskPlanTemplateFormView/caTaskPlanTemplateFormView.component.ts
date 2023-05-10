@@ -4,7 +4,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { UIRouter } from '@uirouter/core';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -38,7 +38,7 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
 })
 export class CaTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CaTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -77,14 +77,14 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     multiSelectFormViewFindForm: boolean;
     memoLoading: boolean;
 
-    constructor(caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService, dataService: DataService,
+    constructor(caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caTaskPlanTemplateFormView", dataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
+        super("caTaskPlanTemplateFormView", angularDataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
 
         this.caTaskPlanTemplateFormViewService = caTaskPlanTemplateFormViewService;
         this.domain = caTaskPlanTemplateDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationDataEdited = false;
         this.currentCaTaskPlanTemplateRelationGridData = [];
@@ -138,7 +138,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     ngAfterViewInit() {
-        this.caTaskPlanTemplateLowerGridHelper = new GridHelper(this.dataService, this.caTaskPlanTemplateLowerGridContainer, 
+        this.caTaskPlanTemplateLowerGridHelper = new GridHelper(this.angularDataService, this.caTaskPlanTemplateLowerGridContainer, 
                 this.caTaskPlanTemplateLowerGridGenericName, this.dataGrid.getGridInstance());
         this.setGridDataSource();
         this.loadGridConfigAndData();
@@ -411,20 +411,6 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         this.saveCaTaskPlanTemplateLower([param]);
     }
 
-    isCorrectCodeAlreadyExists(correctCode: string) {
-        let exists = false;
-        for (let j = 0; j < this.currentCaTaskPlanTemplateRelationGridData.length; j++) {
-            if (j == this.selectedRelationIndex) {
-                continue;
-            }
-            exists = this.currentCaTaskPlanTemplateRelationGridData[j].correctCode == correctCode;
-            if (exists) {
-                break;
-            }
-        }
-        return exists;
-    }
-
     prepareSaveRequestParams(recordsToSave: CaTaskPlanTemplateLowerDTO[]) {
         let params: CaTaskPlanCaCodeTemplateSaveRequestDTO = {
             taskPlanTemplateLowerData:      [],
@@ -432,40 +418,33 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             businessUnit:                   this.userData.businessUnit,
             queryLbu:                       this.domain.queryData.usingChildren,
         }
-        let exists = false;
+        let invalid = false;
         let warningMessage = "";
         let nextSeqNum = this.findNextSequenceNumber();
         for (var i = 0; i < recordsToSave.length; i++) {
             if (recordsToSave[i].correctCode) {
                 recordsToSave[i].templateUlsn = this.record.templateUlsn;
-                exists = this.isCorrectCodeAlreadyExists(recordsToSave[i].correctCode);
-                if (!exists) {
-                    let caCodeRelation: CaTaskPlanTemplateLowerDTO = {
-                        "caTaskPlanTemplateLowPk": recordsToSave[i].caTaskPlanTemplateLowPk ? recordsToSave[i].caTaskPlanTemplateLowPk : 0,
-                        "templateLlsn":            recordsToSave[i].templateLlsn ? recordsToSave[i].templateLlsn : 0,
-                        "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
-                        "correctCode":             recordsToSave[i].correctCode,
-                        "correctLongDesc":         recordsToSave[i].correctLongDesc,
-                        "taskSequence":            recordsToSave[i].taskSequence || nextSeqNum++,
-                        "businessUnit":            this.userData.businessUnit,
-                        "assignTo":                recordsToSave[i].assignTo,
-                        "attachGrpTaskPlan":       recordsToSave[i].attachGrpTaskPlan,
-                        "memoText":                recordsToSave[i].memoText,
-                        "textEdited":              recordsToSave[i].textEdited,
-                        "codeEdited":              this.relationDataEdited,
-                    };
-                    params.taskPlanTemplateLowerData.push(caCodeRelation);
-                } else {
-                    warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_RECORD_EXIST);
-                    exists = true;
-                    break;
-                }
+                let caCodeRelation: CaTaskPlanTemplateLowerDTO = {
+                    "caTaskPlanTemplateLowPk": recordsToSave[i].caTaskPlanTemplateLowPk ? recordsToSave[i].caTaskPlanTemplateLowPk : 0,
+                    "templateLlsn":            recordsToSave[i].templateLlsn ? recordsToSave[i].templateLlsn : 0,
+                    "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
+                    "correctCode":             recordsToSave[i].correctCode,
+                    "correctLongDesc":         recordsToSave[i].correctLongDesc,
+                    "taskSequence":            recordsToSave[i].taskSequence || nextSeqNum++,
+                    "businessUnit":            this.userData.businessUnit,
+                    "assignTo":                recordsToSave[i].assignTo,
+                    "attachGrpTaskPlan":       recordsToSave[i].attachGrpTaskPlan,
+                    "memoText":                recordsToSave[i].memoText,
+                    "textEdited":              recordsToSave[i].textEdited,
+                    "codeEdited":              this.relationDataEdited,
+                };
+                params.taskPlanTemplateLowerData.push(caCodeRelation);
             } else {
                 warningMessage = this.getVariMessage(this.vari[0].INVALID_TASK_CODE);
-                exists = true;
+                invalid = true;
                 break;
             }
-            if (exists) {
+            if (invalid) {
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 if (this.relationNewRecord) {
                     this.setParamOnError();
@@ -475,7 +454,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         }
         return {
-            exists: exists,
+            invalid: invalid,
             params: params,
         }
     }
@@ -483,8 +462,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     saveCaTaskPlanTemplateLower(recordsToSave: CaTaskPlanTemplateLowerDTO[]) {
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
         let params: CaTaskPlanCaCodeTemplateSaveRequestDTO = requestParams.params;
-        let exists = requestParams.exists;
-        if (!exists) {
+        let invalid = requestParams.invalid;
+        if (!invalid) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
             TipAttachmentBarComponent.saveAttachmentBars([this.caCodeAttachment])
                 .then(() => {

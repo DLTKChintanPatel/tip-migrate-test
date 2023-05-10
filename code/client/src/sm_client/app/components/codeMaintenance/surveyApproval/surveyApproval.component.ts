@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {SurveyApprovalService} from './surveyApproval.service';
@@ -19,24 +19,24 @@ import {CodeUpdateRequestDTO} from "../../../common/dataservice/dto/codeUpdateRe
   })
 export class SurveyApproval extends BaseComponentController implements OnInit, OnDestroy{
     surveyApprovalService: SurveyApprovalService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: SurveyApprovalDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(surveyApprovalService: SurveyApprovalService, dataService: DataService,
+    constructor(surveyApprovalService: SurveyApprovalService, angularDataService: AngularDataService,
         surveyApprovalDomain: SurveyApprovalDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("surveyApproval", dataService, uiRouter, surveyApprovalDomain, tipSharedService);
+        super("surveyApproval", angularDataService, uiRouter, surveyApprovalDomain, tipSharedService);
 
         this.domain = surveyApprovalDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.surveyApprovalService = surveyApprovalService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 
@@ -51,7 +51,7 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL);
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

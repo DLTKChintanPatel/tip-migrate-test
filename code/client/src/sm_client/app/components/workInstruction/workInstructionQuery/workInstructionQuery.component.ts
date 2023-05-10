@@ -32,6 +32,8 @@ import { InfoDrillDownType } from "../../../common/dataservice/dto/infoDrilldown
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import lodash from 'lodash';
+import { map } from "rxjs/operators";
+import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
 
 
 @Component({
@@ -48,8 +50,8 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     workOrderStatusList: WoStatusType[];
     isFromWo: boolean;
 
-    fracasIdentifierList: FracasIdentifierListResponseDTO;
-    gWarehouseList: FindFormWarehouseResponseDTO;
+    fracasIdentifierList: any;
+    gWarehouseList: any[];
     queryRouteType: any;
     domain: WorkInstructionDomain;
     stateParam: any;
@@ -187,10 +189,10 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.loadDropDownInfo();
 
         this.domain.workInstructions.disallowApprove = true;
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
 
         // this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
         //     $log.info("OperationCodeController tip:logout");
@@ -250,7 +252,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
 
     queryRouting() {
         if (this.domain.queryData.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
         this.domain.workInstructions = {
             header: {},
@@ -260,7 +262,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.domain.queryData.routingTypeList = this.getQueryRoutingTypeList();
 
         this.domain.selectedRouting = null;
-        let params = {
+        let params: any = {
             "businessUnit":         this.userData.businessUnit,
             "routeCode":            this.domain.queryData.routeCode ? this.domain.queryData.routeCode.toUpperCase() : "",
             "description":          this.domain.queryData.description,
@@ -285,15 +287,15 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
             "rStatus":              "A",
             "allowMaxRecordsLimit": true
         };
-        this.dataService.getRoutingList(params)
-            .then(data => {
+        this.angularDataService.getRoutingList(params).pipe(map(response => response.body))
+            .subscribe(data => {
                 $log.info('routingList: ', data);
-                if (data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType)) {
+                if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.domain.workInstructions.disallowApprove = true;
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = data.message;
                     showModal('#generalWorkInstructionQueryWarningModal');
                 } else {
-                    this.domain.workInstructions.routingList = data.data.routeList;
+                    this.domain.workInstructions.routingList = data.routeList;
                     if (!this.domain.workInstructions.routingList || (this.domain.workInstructions.routingList && this.domain.workInstructions.routingList.length == 0)) {
                         this.domain.workInstructions.disallowApprove = true;
                     }
@@ -411,7 +413,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         };
         this.domain.workInstructions.queryType = "workOrder";
         this.domain.selectedRouting = null;
-        let params = this.setBaseParams();
+        let params: any = this.setBaseParams();
 
         //isFromDashBoard
         if (this.stateParam && this.stateParam.data) {
@@ -421,23 +423,23 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         }
 
         if (this.domain.dataObject.mdWorkOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.domain.dataObject.mdWorkOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.dataObject.mdWorkOrder);
         }
         if (this.domain.dataObject.mdPartNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.dataObject.mdPartNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.dataObject.mdPartNumber);
         }
         if (this.domain.dataObject.mdCustomerNumber) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.dataObject.mdCustomerNumber);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.dataObject.mdCustomerNumber);
         }
 
-        this.dataService.getWOQueryResult( params ).then( data => {
+        this.angularDataService.getWOQueryResult( params ).pipe(map(response => response.body)).subscribe( data => {
             $log.info( "getWOQueryResult: ", data );
-            if ( data.data.message && !this.isMessageTypeInfo(data.data.message, data.data.messageType)) {
+            if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.domain.workInstructions.disallowApprove = true;
-                this.warningMessage = this.getVariMessage( data.data.message );
+                this.warningMessage = this.getVariMessage( data.message );
                 showModal( '#generalWorkInstructionQueryWarningModal' );
             } else {
-                this.domain.workInstructions.workOrderList = data.data.workOrderQueryResult;
+                this.domain.workInstructions.workOrderList = data.workOrderQueryResult;
                 if (!this.domain.workInstructions.workOrderList || (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length == 0)) {
                     this.domain.workInstructions.disallowApprove = true;
                 }
@@ -593,7 +595,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
-            let userData = this.dataService.getUser().getUserData();
+            let userData = this.angularDataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
                 "businessUnit":   userData.businessUnit,
@@ -675,12 +677,12 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
             "rStatus":      "A",
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getFracasIdentifierList(params).then(data =>{
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
+        this.angularDataService.getFracasIdentifierList(params).pipe(map(response => response.body)).subscribe(data =>{
+            if (data.message) {
+                this.warningMessage = data.message;
                 showModal("#generalWorkInstructionQueryWarningModal");
             } else {
-                this.fracasIdentifierList = data.data.fracasIdentifierStringList;
+                this.fracasIdentifierList = data.fracasIdentifierStringList;
             }
         });
     }
@@ -689,12 +691,12 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         let params = {
             "businessUnit": this.userData.businessUnit,
         };
-        this.dataService.findWarehouseList(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
+        this.angularDataService.findWarehouseListFindForm(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
                 showModal("#generalWorkInstructionQueryWarningModal");
             } else {
-                this.gWarehouseList = data.data.warehouseNameList;
+                this.gWarehouseList = data.warehouseNameList;
             }
         });
     }

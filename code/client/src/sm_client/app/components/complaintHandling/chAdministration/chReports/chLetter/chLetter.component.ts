@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChReportsDomain } from "../chReports.domain";
@@ -44,8 +44,8 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
         }
     }
 
-    constructor(chLetterService: ChLetterService, dataService: DataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
-        super('chLetter', dataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
+    constructor(chLetterService: ChLetterService, angularDataService: AngularDataService, uiRouter: UIRouter, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
+        super('chLetter', angularDataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
 
         this.chLetterService = chLetterService;
         this.domain = chReportsDomain;

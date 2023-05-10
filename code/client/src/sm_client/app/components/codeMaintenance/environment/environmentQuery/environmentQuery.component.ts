@@ -3,7 +3,7 @@
 
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { EnvironmentQueryService } from './environmentQuery.service';
 import {EnvironmentDomain} from '../environment.domain';
@@ -11,6 +11,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'environment-query',
@@ -18,7 +19,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
   })
 export class EnvironmentQuery extends BaseComponentController implements OnInit, OnDestroy {
     environmentQueryService: EnvironmentQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: EnvironmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,16 +28,16 @@ export class EnvironmentQuery extends BaseComponentController implements OnInit,
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(environmentQueryService: EnvironmentQueryService, dataService: DataService, 
-        environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, @Inject('$rootScope') rootScope: any) {
-        super("environmentQuery", dataService, uiRouter, environmentDomain, rootScope);
+    constructor(environmentQueryService: EnvironmentQueryService, angularDataService: AngularDataService, 
+        environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("environmentQuery", angularDataService, uiRouter, environmentDomain, tipSharedService);
         
         this.environmentQueryService = environmentQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = environmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

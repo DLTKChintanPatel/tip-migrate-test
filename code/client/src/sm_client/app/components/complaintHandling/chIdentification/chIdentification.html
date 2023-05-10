@@ -513,14 +513,14 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #traceByLotGrid
+                        <tip-grid #traceByLotGrid
                             [gridContainer]="traceByLotGridContainer" 
                             [gridConfig]="traceByLotGridConfig"
                             [results]="traceByLotGridData" 
                             [stateGenericName]="traceByLotGridGenericName" 
                             [gridHelper]="traceByLotGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -634,14 +634,14 @@
                         </div>
                     </div>
                     <div class="col-md-5 col-sm-5">
-                        <tip-grid-angular #traceBySerialGrid
+                        <tip-grid #traceBySerialGrid
                             [gridContainer]="traceBySerialGridContainer" 
                             [gridConfig]="traceBySerialGridConfig"
                             [results]="traceBySerialGridData" 
                             [stateGenericName]="traceBySerialGridGenericName" 
                             [gridHelper]="traceBySerialGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -691,14 +691,14 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
-                        <tip-grid-angular #associatedRecieversGrid
+                        <tip-grid #associatedRecieversGrid
                             [gridContainer]="assocaitedReceiversGridContainer" 
                             [gridConfig]="assocaitedReceiversGridConfig"
                             [results]="assocaitedReceiversGridData" 
                             [stateGenericName]="associatedReceiversGridGenericName" 
                             [gridHelper]="assoicatedReceiversGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -784,14 +784,14 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <span>{{vari[0].UNASSIGNED}}</span>
-                                <tip-grid-angular 
+                                <tip-grid 
                                     [gridContainer]="traceGridContainer" 
                                     [gridConfig]="traceGridConfig"
                                     [results]="traceGridData" 
                                     [stateGenericName]="traceGridGenericName" 
                                     [gridHelper]="traceGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -815,14 +815,14 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <span>{{vari[0].ASSIGNED}}</span>
-                                <tip-grid-angular 
+                                <tip-grid 
                                     [gridContainer]="assignGridContainer" 
                                     [gridConfig]="assignGridConfig"
                                     [results]="assignGridData" 
                                     [stateGenericName]="assignGridGenericName" 
                                     [gridHelper]="assignGridHelper"
                                     [lang]="vari[0]">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -910,14 +910,14 @@
                 <label> {{vari[0].SELECT_A_LETTER_TO_APPY_QTY_ANDASSOCIATED_TRACEABILITY}}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular #selectChLetterGrid
+                        <tip-grid #selectChLetterGrid
                             [gridContainer]="selectChLetterContainer" 
                             [gridConfig]="selectChLetterGridConfig"
                             [results]="chLetterListGridData" 
                             [stateGenericName]="selectChLetterGridGenericName" 
                             [gridHelper]="selectChLetterGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -976,14 +976,14 @@
 
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular #associatedWoListGrid
+                        <tip-grid #associatedWoListGrid
                             [gridContainer]="associatedWoListGridContainer" 
                             [gridConfig]="associatedWoListGridConfig"
                             [results]="associatedWoListGridData" 
                             [stateGenericName]="associaltedWoListGridGenericName" 
                             [gridHelper]="associatedWoListGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -1009,7 +1009,7 @@
                         <label>{{vari[0].WO_QTY_TO_ADD}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" validateNumber class="form-control" [(ngModel)]="woQtyToAdd" min="1" max="{{woQtyMax}}"
+                        <input type="text" validate-number class="form-control" [(ngModel)]="woQtyToAdd" min="1" max="{{woQtyMax}}"
                         (focus)="helpModalListener(vari[0].WO_QTY_TO_ADD, 'WO_QTY_TO_ADD', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:37')"/>
                     </div>
                 </div>

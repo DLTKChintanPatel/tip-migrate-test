@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ConsumableInventoryQueryService } from './consumableInventoryQuery.service';
 import {ConsumableInventoryDomain} from '../consumableInventory.domain';
@@ -21,7 +21,7 @@ import { GtInventoryListRequestDTO } from '../../../../../common/dataservice/dto
   })
 export class ConsumableInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     consumableInventoryQueryService: ConsumableInventoryQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ConsumableInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -32,16 +32,16 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
     @ViewChild(ConsumableItemFindFormComponent) consumableFindFormComponent: ConsumableItemFindFormComponent;
     @ViewChild(StockRoomLocFindFormComponent) stockRoomLocationFindFormComponent: StockRoomLocFindFormComponent;
 
-    constructor(consumableInventoryQueryService: ConsumableInventoryQueryService, dataService: DataService, 
+    constructor(consumableInventoryQueryService: ConsumableInventoryQueryService, angularDataService: AngularDataService, 
         consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("consumableInventoryQuery", dataService, uiRouter, consumableInventoryDomain, tipSharedService);
+        super("consumableInventoryQuery", angularDataService, uiRouter, consumableInventoryDomain, tipSharedService);
         
         this.consumableInventoryQueryService = consumableInventoryQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = consumableInventoryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

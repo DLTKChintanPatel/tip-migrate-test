@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { WorkShiftCommonController} from "../workShiftCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { WorkShiftDomain} from "../workShift.domain";
@@ -18,19 +18,19 @@ import { WorkShiftListRequestDTO} from "../../../../common/dataservice/dto/workS
 
 export class WorkShiftQuery extends WorkShiftCommonController implements OnInit, OnDestroy{
 	workShiftQueryService: WorkShiftQueryService;
-	dataService: DataService;
+	angularDataService: AngularDataService;
 	domain: WorkShiftDomain;
 	messageDialogBoxService: MessageDialogBoxService;
 	vari: any[];
 
-	constructor(workShiftQueryService: WorkShiftQueryService, dataService: DataService, uiRouter: UIRouter,
+	constructor(workShiftQueryService: WorkShiftQueryService, angularDataService: AngularDataService, uiRouter: UIRouter,
 		tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
-		super("programCodeQuery", dataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
+		super("programCodeQuery", angularDataService, uiRouter, workShiftDomain, messageDialogBoxService, tipSharedService);
 		this.workShiftQueryService = workShiftQueryService;
 		this.domain = workShiftDomain;
 		this.messageDialogBoxService = messageDialogBoxService;
-		this.dataService = dataService;
-		this.vari = this.dataService.languageObject
+		this.angularDataService = angularDataService;
+		this.vari = this.angularDataService.languageObject
 	}
 
 	ngOnInit(): void {
@@ -47,6 +47,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
 
     clearQuery() {
         $log.info('clearQuery');
+        this.domain.active = true;
         this.domain.queryData = {
             usingChildren: false
         };

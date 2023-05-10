@@ -18,10 +18,9 @@ export class IpMasterRelationCommonController extends BaseComponentController {
     domain: IpMasterRelationDomain;
     partNumberMRUValues: any;
     partNumberDisabled: any;
-    lookupParams: any = {};
 
     constructor(name: string,ipMasterRelationService: any,  ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, ipMasterRelationDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, ipMasterRelationDomain, tipSharedService);
         this.ipMasterRelationService = ipMasterRelationService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = ipMasterRelationDomain;
@@ -36,7 +35,7 @@ export class IpMasterRelationCommonController extends BaseComponentController {
         this.getPwAdmin();
         this.getIpSetup();
         super.activate();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
     }
 
     getPwAdmin() {

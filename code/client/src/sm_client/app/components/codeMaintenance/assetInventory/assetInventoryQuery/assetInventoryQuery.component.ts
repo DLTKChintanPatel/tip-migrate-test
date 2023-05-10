@@ -3,7 +3,7 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { AssetInventoryQueryService } from './assetInventoryQuery.service';
 import { AssetInventoryDomain } from '../assetInventory.domain';
@@ -25,7 +25,7 @@ import {SupplierNameRequestDTO} from "../../../../common/dataservice/dto/supplie
 
 export class AssetInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetinventoryQueryService: AssetInventoryQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: AssetInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -37,9 +37,9 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
     @ViewChild(StockRoomLocFindFormComponent) stockRoomLocFindFormComponent: StockRoomLocFindFormComponent;
     
-    constructor(assetInventoryQueryService: AssetInventoryQueryService, dataService: DataService, assetInventoryDomain: AssetInventoryDomain,
+    constructor(assetInventoryQueryService: AssetInventoryQueryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetInventoryQueryService", dataService, uiRouter, assetInventoryDomain, tipSharedService);
+        super("assetInventoryQueryService", angularDataService, uiRouter, assetInventoryDomain, tipSharedService);
         this.assetinventoryQueryService = assetInventoryQueryService;
         this.domain = assetInventoryDomain;
         this.domain.queryData.supplierList = [];
@@ -55,7 +55,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
             }
         }
 
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
     }
 
     ngOnDestroy(): void {
@@ -87,7 +87,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
     queryData() {
         console.log( 'queryData' );
         if (this.domain.queryData.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
         }
         let dateOfInventory = dateToFrmtDate(this.domain.queryData.dateOfInventory);
         let dateOfInventoryTo = dateToFrmtDate(this.domain.queryData.dateOfInventoryTo);

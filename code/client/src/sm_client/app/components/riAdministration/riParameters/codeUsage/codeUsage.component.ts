@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import {AngularDataService} from '../../../../common/dataservice/angularDataService.service';
 import { CodeusageService } from './codeusage.service';
 import {RiParametersDomain} from '../riParameters.domain';
 
@@ -18,7 +18,7 @@ import { RiParametersService } from '../riParameters.service';
 export class Codeusage extends RiParametersCommonController implements OnInit, OnDestroy {
     codeusageService: CodeusageService;
     domain: RiParametersDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     frcDefectCodeFailCritOptions: { id: string; name: string; }[];
    
     constructor(codeusageService: CodeusageService, 
@@ -29,9 +29,9 @@ export class Codeusage extends RiParametersCommonController implements OnInit, O
         this.codeusageService = codeusageService;
 
         this.domain = riParametersDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {

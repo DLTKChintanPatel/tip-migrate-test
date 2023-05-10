@@ -1,7 +1,7 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import lodash from "lodash";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -1263,9 +1263,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.domain.ncTypeObject = this.ncTypeSetupDomain.ncType;
         this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
-        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView);
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView, true);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
         let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
@@ -1400,7 +1400,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                             return false;
                         }
                     }
-                    this.tipSharedService.dataService.nonconformSavedData.childNcCreating = false;
+                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";

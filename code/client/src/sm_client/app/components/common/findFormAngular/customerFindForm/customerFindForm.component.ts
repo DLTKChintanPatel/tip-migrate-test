@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormCustomerResponseDTO } from '../../../../common/dataservice/dto/FindFormCustomerResponseDTO.model';
 
 @Component({
@@ -22,7 +21,6 @@ export class CustomerFindFormComponent implements OnInit {
     multiSelect: boolean = false;
     findFormData:  CustomerFindFormData;
     customerNumberMRUValues: string[] = [];
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -31,10 +29,10 @@ export class CustomerFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     moduleType: String;
     auxillaryDataLoaded = false;
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 	}
@@ -46,7 +44,7 @@ export class CustomerFindFormComponent implements OnInit {
     loadAuxillaryData() {
         if(!this.auxillaryDataLoaded) {
             this.auxillaryDataLoaded = true;
-            this.customerNumberMRUValues = this.dataService.getMRUList("caCategoryMRU");
+            this.customerNumberMRUValues = this.angularDataService.getMRUList("caCategoryMRU");
         }
     }
 
@@ -110,7 +108,7 @@ export class CustomerFindFormComponent implements OnInit {
 
     findCustomers() {
         if (this.findFormData.customer) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.findFormData.customer);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.findFormData.customer);
         }
         this.gridInfo.gridData = [];
         let params = {

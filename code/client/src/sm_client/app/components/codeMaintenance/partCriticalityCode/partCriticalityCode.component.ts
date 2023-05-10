@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { PartCriticalityCodeDomain } from './partCriticalityCode.domain';
 import { PartCriticalityCodeCommonController } from './partCriticalityCodeCommon.controller';
 import { PartCriticalityCodeService } from './partCriticalityCode.service';
@@ -17,22 +17,22 @@ import { PartCriticalityUpdateRequestDTO } from '../../../common/dataservice/dto
 
 export class PartCriticalityCode extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
     partCriticalityCodeService: PartCriticalityCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PartCriticalityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(partCriticalityCodeService: PartCriticalityCodeService, dataService: DataService,
+    constructor(partCriticalityCodeService: PartCriticalityCodeService, angularDataService: AngularDataService,
         partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('partcriticalitycode', dataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
+        super('partcriticalitycode', angularDataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeService = partCriticalityCodeService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         // if (!this.$state.previousState.includes("app.codemaintenance.partcriticalitycode")) {
         //     this.domain.clear();
         // }

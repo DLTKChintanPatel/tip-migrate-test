@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
@@ -19,7 +19,7 @@ import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 
 export class WarehouseQuery extends WarehouseCommonController implements OnInit, OnDestroy{
     warehouseQueryService: WarehouseQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -27,15 +27,15 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
 
     @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;
 
-    constructor(warehouseQueryService: WarehouseQueryService, dataService: DataService, warehouseDomain: WarehouseDomain,
+    constructor(warehouseQueryService: WarehouseQueryService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("warehouseQuery", dataService, uiRouter, warehouseDomain, tipSharedService);
+        super("warehouseQuery", angularDataService, uiRouter, warehouseDomain, tipSharedService);
         this.warehouseQueryService = warehouseQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
     }
 

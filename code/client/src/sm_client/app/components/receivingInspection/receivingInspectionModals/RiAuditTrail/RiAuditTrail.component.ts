@@ -34,7 +34,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     @ViewChild("riIdentAuditGrid") riIdentAuditGrid: GridComponent;
     @ViewChild('riAuditTrailModal', { static: false }) riAuditTrailModal: ElementRef;
     constructor(public riAuditTrailService: RiAuditTrailService, public receivingInspectionDomain: ReceivingInspectionDomain, public tipSharedService: TipSharedService ) {
-        super("RiAuditTrail", tipSharedService.dataService, tipSharedService.uiRouter, receivingInspectionDomain, tipSharedService);
+        super("RiAuditTrail", tipSharedService.angularDataService, tipSharedService.uiRouter, receivingInspectionDomain, tipSharedService);
        
     }
     ngOnInit(): void {
@@ -53,8 +53,8 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.riIdentAuditGridHelper = new GridHelper(this.dataService, this.riIdentAuditGridContainer, this.riIdentAuditGenericName, this.riIdentAuditGrid.getGridInstance());
-        this.riTransactAuditGridHelper = new GridHelper(this.dataService, this.riTransactAuditGridContainer, this.riTransactAuditGenericName, this.riTransactAuditGrid.getGridInstance());
+        this.riIdentAuditGridHelper = new GridHelper(this.angularDataService, this.riIdentAuditGridContainer, this.riIdentAuditGenericName, this.riIdentAuditGrid.getGridInstance());
+        this.riTransactAuditGridHelper = new GridHelper(this.angularDataService, this.riTransactAuditGridContainer, this.riTransactAuditGenericName, this.riTransactAuditGrid.getGridInstance());
         this.riTransactAuditGridConfig = this.getRiTransactAuditGridConfig(this);
         this.riIdentAuditGridConfig = this.getRiIdentAuditGridConfig(this);
     }
@@ -66,7 +66,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         };
         this.riAuditTrailService.getRiRecordAuditList(params).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.riIdentAuditGridData = data.auditList;
                ($(this.riAuditTrailModal.nativeElement) as any).modal('show');
@@ -84,7 +84,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
                 };
                 this.riAuditTrailService.getRiTransactHistList(params1).subscribe(data1 => {
                     if (data1.message) {
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.riTransactAuditGridData = data1.histList;
                     }

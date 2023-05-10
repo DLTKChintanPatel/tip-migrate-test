@@ -5,13 +5,13 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
 import { WorkInstructionSpecificInstructionsListService } from "./workInstructionSpecificInstructionsList.service"
 import angular from 'angular';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { map } from 'rxjs/operators';
 
 @Component({
 	selector: 'work-instruction-specific-instructions-list',
@@ -28,8 +28,8 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
     @ViewChild('specificListGridComponent') specificListGridComponent: GridComponent;
 
 
-    constructor ( workInstructionSpecificInstructionsListService: WorkInstructionSpecificInstructionsListService, dataService : DataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, ) {
-        super( 'WorkInstructionSpecificInstructionsList', dataService, uiRouter, workInstructionDomain, tipSharedService);
+    constructor ( workInstructionSpecificInstructionsListService: WorkInstructionSpecificInstructionsListService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super( 'WorkInstructionSpecificInstructionsList', angularDataService, uiRouter, workInstructionDomain, tipSharedService);
 
         this.domain = workInstructionDomain;
 
@@ -231,12 +231,12 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             };
 
             if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.dataService.getMemo(memoTextReqDto)
-                    .then(data => {
-                        if (data && !this.isNullOrEmpty(data.data.memoHtml)) {
+                return this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body))
+                    .subscribe(data => {
+                        if (data && !this.isNullOrEmpty(data.memoHtml)) {
                             this.domain.workInstructions.recordEdited = false;
-                            data.data.memoHtml = this.removeDeleteButtonFromSpecInst(data.data.memoHtml);
-                            this.domain.workInstructions.specificInstructionsText = data.data.memoHtml;
+                            data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
+                            this.domain.workInstructions.specificInstructionsText = data.memoHtml;
                             this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
                         }
                     });

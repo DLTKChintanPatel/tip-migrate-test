@@ -17,13 +17,13 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     userAcceptedAllWarnings: boolean;
 
     constructor(public name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService,  public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
     }
 
     isScreenReadOnly(): boolean {
         let isReadOnly: boolean = false;
-        if (this.domain.accessType != 'E' || this.domain.currentSelectedRecord.RStatus != 'A' || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
+        if (this.domain.accessType != 'E' || this.domain.currentSelectedRecord?.RStatus != 'A' || this.domain.currentSelectedRecord?.businessUnit != this.userData.businessUnit) {
             isReadOnly = true;
         }
         //need to check screen specific access type
@@ -35,7 +35,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     }
 
     showMessageBox(msg: string, decision: string): Promise<string> {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), decision);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
     navToListTab(): void {
@@ -103,6 +103,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                 record.classPurpose = this.removeHeadAndBodyTagsFromHTML(record.classPurpose);
                 record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
+                record.businessUnit = this.userData.businessUnit;
                 this.convertDateBackToDbCompatible(record);
                 record.trainingClassDesc = lodash.cloneDeep(record.courseDesc);
                 let params: SaveClassSchedulingRequestDTO = {

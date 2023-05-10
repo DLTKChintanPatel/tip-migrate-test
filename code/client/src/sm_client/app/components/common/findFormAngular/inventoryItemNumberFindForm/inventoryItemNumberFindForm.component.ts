@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PartNumberFindFormComponent } from "../partNumberFindForm/partNumberFindForm.component";
 import { PoNumberFindFormComponent } from "../poNumberFindForm/poNumberFindForm.component";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../workOrderFindForm/workOrderFindForm.component";
@@ -15,6 +14,7 @@ import { ReceiverFindFormComponent } from "../receiverFindForm/receiverFindForm.
 import { TCMInventoryFindFormQueryRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../assetNumberFindForm/assetNumberFindForm.component';
 
 @Component({
   selector: 'tip-inventory-item-number-find-form',
@@ -27,13 +27,13 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<InventoryItemNumberFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<TCMInventoryListFindFormRecordDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
     @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent : PoNumberFindFormComponent;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
@@ -42,10 +42,10 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     inventoryStatusList: string[];
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 	}
@@ -53,8 +53,8 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     ngOnInit(): void {
         this.prepareGridInfo();
         this.getInventoryStatus();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.forcedPartNumber = this.forcedPartNumber ? this.forcedPartNumber : '';
         this.findFormData.partNumber = this.forcedPartNumber;
     }
@@ -147,10 +147,10 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     queryFindFormData() {
         this.gridInfo.gridData = [];
         if ( this.findFormData.workOrder ) {
-            this.dataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
+            this.angularDataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
         }
         if ( this.findFormData.partNumber ) {
-            this.dataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
+            this.angularDataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
         }
         let params : TCMInventoryFindFormQueryRequestDTO = {
             "inventoryItemNumber": this.findFormData.inventoryItemNumber,
@@ -212,7 +212,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     }
 
     openAssetNumberFindForm() {
-        this.partNumberFindFormComponent.showFindForm();
+        this.assetNumberFindFormComponent.showFindForm(false, null);
     }
 
     openPartNumberFindForm() {
@@ -231,8 +231,8 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         this.findFormData.workOrder = selectedRow.workOrder;
     }
 
-    assetNumberFindFormGridClickOK(selectedRows) {
-        this.findFormData.toolNum = selectedRows[0].toolNum;
+    assetNumberFindFormGridClickOK(data: AssetNumberFindFormResponseType) {
+        this.findFormData.toolNum = data.selectedRows[0].toolNum;
     }
 
     partNumberFindFormGridClickOK(selectedRows) {

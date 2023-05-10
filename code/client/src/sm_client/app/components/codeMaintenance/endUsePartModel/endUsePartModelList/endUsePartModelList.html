@@ -4,21 +4,21 @@
         <div class="col-md-2"></div>
         <div class="col-md-2"></div>
         <div class="col-md-3">
-            <button type="button" class="btn btn-primary" (click)="openMassUpdate()" [disabled] ="!domain.currentSelectedRecord || !domain.currentSelectedRecord.modelNumber || domain.screenReadOnly" [attr.title]="vari[0].MASS_UPDATE">{{vari[0].MASS_UPDATE}}</button>
+            <button type="button" class="btn btn-primary" (click)="openMassUpdate()" [disabled] ="!domain.currentSelectedRecord || !domain.currentSelectedRecord.modelNumber || domain.screenReadOnly || !isHideReactiveButton()" [attr.title]="vari[0].MASS_UPDATE">{{vari[0].MASS_UPDATE}}</button>
         </div>
         <div class="col-md-2"></div>
         <div class="col-md-2"></div>
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <tip-grid-angular 
+            <tip-grid 
                 [gridContainer]="endUsePartModelGridContainer"
                 [gridConfig]="endUsePartModelGridConfig"
                 [results]="domain.originalGridData"
                 [stateGenericName]="endUsePartModelListGridGenericName"
                 [gridHelper]="endUsePartModelGridHelper"
                 [lang]="vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -78,3 +78,5 @@
         </div>
     </div>
 </div>
+
+<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

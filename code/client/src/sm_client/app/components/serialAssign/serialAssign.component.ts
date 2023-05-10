@@ -3,7 +3,6 @@
 import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../baseComponent.controller';
-import DataService from '../../common/dataservice/dataService';
 import { SerialAssignDomain } from './serialAssign.domain';
 import { SerialAssignService } from './serialAssign.service';
 import { UIRouter } from '@uirouter/core';
@@ -147,7 +146,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     rangeFrom: any;
     invalidSerialRange: boolean;
     invalidSerialRangeMessage: string;
-    serialNumbersToAdd: any;
+    serialNumbersToAdd: string[];
     createConfigRowsData: any;
     enableDefaultOperationCodeForNewTC: any;
     promptWhenSNAssignTCCreateIsInited: any;
@@ -164,13 +163,13 @@ export class SerialAssignComponent extends BaseComponentController implements On
     zoomElement: any;
     lookupParams: any;
    
-    constructor(serialAssignService : SerialAssignService, dataService: DataService, serialAssignDomain: SerialAssignDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("serialAssign", dataService, uiRouter, serialAssignDomain,  tipSharedService);
+    constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super("serialAssign", angularDataService, uiRouter, serialAssignDomain,  tipSharedService);
    
        // this.fromState = $stateParams.fromState;
         this.domain = serialAssignDomain;
         this.serialAssignService = serialAssignService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.findFormLoaded = {};
@@ -1139,7 +1138,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
            // angular.element( '#WorkOrderFind' ).modal( 'show' );
             showModal('#WorkOrderFind');
             this.woFrom = 'main';
-            this.workOrderFindFormComponent.showFindForm();
+            this.workOrderFindFormComponent.showFindForm(false, false, 'parent');
         }, 0);
     }
 
@@ -1149,7 +1148,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
            // angular.element( '#WorkOrderFind' ).modal( 'show' );
             showModal('#WorkOrderFind');
             this.woFrom = 'tcc';
-            this.workOrderFindFormComponent.showFindForm();
+            this.workOrderFindFormComponent.showFindForm(false, false, 'parent');
         }, 0);
     }
 
@@ -2088,12 +2087,27 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     addSerialRangeToGrid () {
+        let snRangeGridMap = new Map<string, boolean>();
+        this.snRangeGridData.forEach( data => {
+            snRangeGridMap.set(data.serialNumber, true);
+        })
+        
+        let isInserted: boolean = false;
+
         this.serialNumbersToAdd.forEach( serialNum => {
             let serialNumObj = {
                 "serialNumber": serialNum
             };
-            this.snRangeGridData.push( serialNumObj );
+            if(!snRangeGridMap.get(serialNum)) {
+                this.snRangeGridData.push( serialNumObj );
+                isInserted = true;
+            } 
         } );
+
+        if(!isInserted) {
+            this.warningMessage = this.vari[0].SERIAL_ALREADY_EXISTS;
+            showModal('#snAssignWarnModel');
+        }
 
         this.totalSerialAssign = this.snRangeGridData.length;
         this.serialNumbersToAdd = [];

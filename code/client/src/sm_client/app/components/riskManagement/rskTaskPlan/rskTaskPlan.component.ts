@@ -4,7 +4,7 @@ import lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { RskTaskPlanDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -120,8 +120,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     ngAfterViewInit(): void {
-        this.rskTaskPlanGridHelper = new GridHelper(this.dataService, this.rskTaskPlanGridContainer, this.rskTaskPlanGridGenericName, this.rskTaskPlanGrid.getGridInstance());
-        this.rskTaskPlanForCaGridHelper = new GridHelper(this.dataService, this.rskTaskPlanForCaGridContainer, this.rskTaskPlanForCaGridGenericName, this.rskTaskPlanForCaGrid.getGridInstance());
+        this.rskTaskPlanGridHelper = new GridHelper(this.angularDataService, this.rskTaskPlanGridContainer, this.rskTaskPlanGridGenericName, this.rskTaskPlanGrid.getGridInstance());
+        this.rskTaskPlanForCaGridHelper = new GridHelper(this.angularDataService, this.rskTaskPlanForCaGridContainer, this.rskTaskPlanForCaGridGenericName, this.rskTaskPlanForCaGrid.getGridInstance());
         this.activate();
         this.setEditorConfigTaskDescription();
     }

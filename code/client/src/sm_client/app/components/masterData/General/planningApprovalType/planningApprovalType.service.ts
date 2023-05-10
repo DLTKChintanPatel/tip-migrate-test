@@ -9,11 +9,11 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
     providedIn: "root"
 })
 export class PlanningApprovalTypeService {
-    constructor ( private dataService: AngularDataService ) {
+    constructor ( private angularDataService: AngularDataService ) {
     }
 
     deleteOrReactivateApprovalType(params){
-        return this.dataService.deleteOrReactivateGPlanningApprovalType(params).pipe(
+        return this.angularDataService.deleteOrReactivateGPlanningApprovalType(params).pipe(
             map(r => r.body)
         );
     }

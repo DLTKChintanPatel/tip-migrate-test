@@ -3,18 +3,17 @@
 import $log from 'hlog';
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import lodash from 'lodash';
 import { UIRouter } from '@uirouter/core';
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
-import { openCountryCodeFindForm } from "../../../common/countryCodeFindForm/countryCodeFindForm.controller";
 import { RecordLockCommonController } from '../recordLockCommon.controller';
 import { RecordLockQueryService } from './recordLockQuery.service';
 import { RecordLockDomain } from '../recordLock.domain';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { RecordLockQueryRequestDTO } from '../../../../common/dataservice/dto/recordLockQueryRequestDTO.model';
-import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'record-lock-query',
@@ -23,24 +22,24 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 export class RecordLockQuery extends RecordLockCommonController implements OnInit, OnDestroy {
     recordLockQueryService: RecordLockQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
-    constructor(recordLockQueryService: RecordLockQueryService, dataService: DataService,
+    constructor(recordLockQueryService: RecordLockQueryService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('recordLockQuery', dataService, uiRouter, recordLockDomain, tipSharedService);
+        super('recordLockQuery', angularDataService, uiRouter, recordLockDomain, tipSharedService);
         
         this.recordLockQueryService = recordLockQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
-        if(!tipSharedService.rootScope.previousState.includes('app.codemaintenance.recordlock')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.recordlock')) {
             this.domain.clear();
         }
     }
@@ -78,6 +77,10 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
             lockDateTo = lockDateFrom;
         } else if (!lockDateFrom && lockDateTo) {
             lockDateFrom = lockDateTo;
+        } else if (lockDateFrom && lockDateTo && this.validateDateRange(lockDateFrom, lockDateTo) < 0) {
+            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
         }
         
         lockDateFrom = lockDateFrom ? new Date(lockDateFrom) : null;
@@ -87,8 +90,8 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
             lockSn:           this.domain.queryData.lockSn,
             lockValue:        this.domain.queryData.lockValue,
             lockBy:           this.domain.queryData.lockBy,
-            lockDateFrom:     lockDateFrom,
-            lockDateTo:       lockDateTo,
+            lockDateFrom:     lockDateFrom ? dateToFrmtDate(lockDateFrom) : null,
+            lockDateTo:       lockDateTo ? dateToFrmtDate(lockDateTo) : null,
             moduleCode:       this.domain.queryData.moduleCode,
             recordLocked:     this.domain.queryData.recordLocked == undefined ? undefined : (this.domain.queryData.recordLocked ? 'T' : 'F'),
             lockedForOffline: this.domain.queryData.lockedForOffline == undefined ? undefined : (this.domain.queryData.lockedForOffline ? 'T' : 'F'),

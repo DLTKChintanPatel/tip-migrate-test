@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ApqEscalationFormViewService } from './apqEscalationFormView.service';
 import { ApqEscalationDomain } from '../apqEscalation.domain';
@@ -22,7 +22,7 @@ import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord
 })
 export class ApqEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     apqEscalationFormViewService: ApqEscalationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ApqEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -36,14 +36,14 @@ export class ApqEscalationFormView extends BaseComponentController implements On
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrillDown: TipInfoDrilldownComponent;
 
-    constructor(apqEscalationFormViewService: ApqEscalationFormViewService, dataService: DataService,
+    constructor(apqEscalationFormViewService: ApqEscalationFormViewService, angularDataService: AngularDataService,
         apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("apqEscalationFormView", dataService, uiRouter, apqEscalationDomain, tipSharedService);
+        super("apqEscalationFormView", angularDataService, uiRouter, apqEscalationDomain, tipSharedService);
 
         this.apqEscalationFormViewService = apqEscalationFormViewService;
         this.domain = apqEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

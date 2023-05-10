@@ -1,4 +1,4 @@
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ApqVoidDomain} from './apqVoid.domain';
@@ -13,8 +13,8 @@ export class ApqVoidCommonController extends BaseComponentController {
     apqVoidService: any;
     domain: ApqVoidDomain;
  
-    constructor(name: string,apqVoidService: any, dataService: DataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, apqVoidDomain, tipSharedService);
+    constructor(name: string,apqVoidService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, apqVoidDomain, tipSharedService);
         this.domain = apqVoidDomain;
         this.apqVoidService = apqVoidService;
         this.messageDialogBoxService = messageDialogBoxService;

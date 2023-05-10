@@ -12,6 +12,7 @@ import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import { AmType } from './../../../../common/dataservice/domain/amType.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'am-type-list',
@@ -33,10 +34,10 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         super("amTypeList", domain, tipSharedService, amTypeService);
         
         this.domain.amTypeGridData = [];
-        this.amTypeListGridContainer = this.enums.AM_TYPE_LIST_GRID_CONTAINER;
-        this.amTypeListGenericName = this.enums.AM_TYPE_LIST_GRID_GENERIC_NAME;
-        this.amTypeHistoryGridContainer = this.enums.AM_TYPE_HISTORY_GRID_CONTAINER;
-        this.amTypeHistoryGenericName = this.enums.AM_TYPE_HISTORY_GRID_GENERIC_NAME;
+        this.amTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_LIST_GRID_CONTAINER;
+        this.amTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_LIST_GRID_GENERIC_NAME;
+        this.amTypeHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_HISTORY_GRID_CONTAINER;
+        this.amTypeHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_HISTORY_GRID_GENERIC_NAME;
 
         this.domain.mapSource = new DataSource({
             "store":    this.domain.amTypeGridData,
@@ -64,7 +65,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
     }
 
     ngAfterViewInit(): void {
-        this.amTypeListGridHelper = new GridHelper(this.dataService, this.amTypeListGridContainer, this.amTypeListGenericName, this.amTypeListGrid.getGridInstance());
+        this.amTypeListGridHelper = new GridHelper(this.angularDataService, this.amTypeListGridContainer, this.amTypeListGenericName, this.amTypeListGrid.getGridInstance());
         this.gridListConfig = this.getAmTypeListCurrentGridConfig();
 
         this.loadAuditTypeListGridData().then(() => {
@@ -91,7 +92,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
-        gridConfig.keyExpr = [ 'auditTypeCode', 'businessUnit' ];
+        gridConfig.keyExpr = [ 'auditTypeCode', 'typeRev' ];
         gridConfig.focusedRowEnabled = true;
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -162,7 +163,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
     changeSelectedRow() {
         let dataGrid = this.amTypeListGrid.getGridInstance();
 
-        let key = [ this.domain.currentSelectedRecord.auditTypeCode, this.domain.currentSelectedRecord.businessUnit ];
+        let key = [ this.domain.currentSelectedRecord.auditTypeCode, this.domain.currentSelectedRecord.typeRev ];
         dataGrid.selectRows([ key ], false);
         dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
     }

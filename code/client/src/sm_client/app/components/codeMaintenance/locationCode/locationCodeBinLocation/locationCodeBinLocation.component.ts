@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { LocationCodeBinLocationService } from './locationCodeBinLocation.service';
 import { LocationCodeDomain } from '../locationCode.domain';
@@ -27,7 +27,7 @@ import { LocCodeBinRelListRequestDTO } from 'src/sm_client/app/common/dataservic
 })
 export class LocationCodeBinLocation extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeBinLocationService: LocationCodeBinLocationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: LocationCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -48,14 +48,14 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(BinLocationFindFormComponent) binLocationFindFormComponent: BinLocationFindFormComponent;
 
-    constructor(locationCodeBinLocationService: LocationCodeBinLocationService, dataService: DataService,
+    constructor(locationCodeBinLocationService: LocationCodeBinLocationService, angularDataService: AngularDataService,
         locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("locationCodeBinLocation", dataService, uiRouter, locationCodeDomain, tipSharedService);
+        super("locationCodeBinLocation", angularDataService, uiRouter, locationCodeDomain, tipSharedService);
 
         this.locationCodeBinLocationService = locationCodeBinLocationService;
         this.domain = locationCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.selectedRelation = {};
         this.setRelationDataEdit(false);
@@ -88,7 +88,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     }
 
      ngAfterViewInit() {
-        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, 
+        this.gridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, 
             this.gridListGenericName, this.dataGrid.getGridInstance());
         this.loadLocationCodeBinLocationList();
     }
@@ -259,6 +259,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                         this.originalBinRelationData = lodash.cloneDeep(this.locationCodeBinLocationListData);
                         this.selectedRelation = {};
                         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+                        this.setRelationDataEdit(false)
                     }
                 });
             } else {

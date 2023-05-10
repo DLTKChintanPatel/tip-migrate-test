@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
@@ -65,14 +65,14 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
 
 
 
-    constructor(ipCommonCriteriaQueryService: IpCommonCriteriaQueryService, dataService: DataService,
+    constructor(ipCommonCriteriaQueryService: IpCommonCriteriaQueryService, angularDataService: AngularDataService,
         uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaQuery", dataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
+        super("ipCommonCriteriaQuery", angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
 
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
         this.ipCommonCriteriaQueryService = ipCommonCriteriaQueryService;
-        this.skillLevelMRUValues = this.dataService.getMRUList( "skillLevelMRU" );
-        this.defectLocationMRUValues = this.dataService.getMRUList( "defectLocationMRU" );
+        this.skillLevelMRUValues = this.angularDataService.getMRUList( "skillLevelMRU" );
+        this.defectLocationMRUValues = this.angularDataService.getMRUList( "defectLocationMRU" );
         this.updateButtons();
         this.ipCommonCriteriaDomain.saveDataDisable = true;
         this.critStatusArray = [ "", "N", "W", "A" ];
@@ -89,10 +89,10 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
 
     queryOk () {
         if ( this.ipCommonCriteriaDomain.query.skillLevel ) {
-            this.dataService.addMRUEntry( "skillLevelMRU", this.ipCommonCriteriaDomain.query.skillLevel );
+            this.angularDataService.addMRUEntry( "skillLevelMRU", this.ipCommonCriteriaDomain.query.skillLevel );
         }
         if ( this.ipCommonCriteriaDomain.query.defectLocation ) {
-            this.dataService.addMRUEntry( "defectLocationMRU", this.ipCommonCriteriaDomain.query.defectLocation );
+            this.angularDataService.addMRUEntry( "defectLocationMRU", this.ipCommonCriteriaDomain.query.defectLocation );
         }
         let params = {
             "businessUnit":          this.userData.businessUnit,

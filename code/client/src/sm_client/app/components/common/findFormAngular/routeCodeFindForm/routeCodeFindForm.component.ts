@@ -1,14 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import lodash from 'lodash';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormRouteCodeRequestDTO } from '../../../../common/dataservice/dto/findFormRouteCodeRequestDTO.model';
 import { GetRouteOperationStepsForMassUpdateRequestDTO } from '../../../../common/dataservice/dto/getRouteOperationStepsForMassupdateRequestDTO.model';
 import { RouteCodeDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeDTO.model';
@@ -26,7 +25,6 @@ export class RouteCodeFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -42,16 +40,16 @@ export class RouteCodeFindFormComponent implements OnInit {
     routeCodeRowData: FindFormDataType;
     parentPlanNumber: number;
     currentBusinessUnitOnly?: boolean;
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.ncNumberMRUValues = this.angularDataService.getMRUList("ncNumberMRU");
         this.routeCodeRowData = {};
 	}
 
@@ -64,7 +62,7 @@ export class RouteCodeFindFormComponent implements OnInit {
         this.listGridInfo = {
             "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridListColumns(), 
-                                            this.multiSelect, this.routeCodeGridClickOK.bind(this)),
+                                            this.multiSelect, this.routeCodeGridClickOK.bind(this), this.setRouteCodeRowData.bind(this)),
             "gridData":         []
         }
 
@@ -75,6 +73,10 @@ export class RouteCodeFindFormComponent implements OnInit {
                                             this.multiSelect, undefined),
             "gridData":         []
         }
+    }
+
+    setRouteCodeRowData(data) {
+        this.routeCodeRowData = data;
     }
 
     getGridListColumns() {
@@ -239,10 +241,10 @@ export class RouteCodeFindFormComponent implements OnInit {
 
     findRouteCode() {
         if (this.findFormData.partNumber) {
-            this.dataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
+            this.angularDataService.addMRUEntry("partNumberMRU", this.findFormData.partNumber);
         }
         if (this.findFormData.ncNumber) {
-            this.dataService.addMRUEntry("ncNumberMRU", this.findFormData.ncNumber);
+            this.angularDataService.addMRUEntry("ncNumberMRU", this.findFormData.ncNumber);
         }
 
         this.listGridInfo.gridData = [];
@@ -381,7 +383,7 @@ export class RouteCodeFindFormComponent implements OnInit {
     getBUIntegratedInterfaceInfo(mrpType) {
         let self = this;
         if (!self.userData.interfaceProfileListForCurrentBU) {
-            let response = this.getBUIntegratedInterfaceInfoFromDBPromise();
+            let response: any = this.getBUIntegratedInterfaceInfoFromDBPromise();
             return response.then(result => {
                 if (result.data) {
                     this.userData.interfaceProfileListForCurrentBU = lodash.cloneDeep(result.data.interfaceProfileToBuDTO);
@@ -397,7 +399,7 @@ export class RouteCodeFindFormComponent implements OnInit {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        return this.dataService.getInterFaceProfile(params);
+        return this.angularDataService.getInterFaceProfile(params);
     }
 
     showFindForm(currentBusinessUnitOnly?: boolean, multiSelect?: boolean) {

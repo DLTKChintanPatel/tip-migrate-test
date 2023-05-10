@@ -285,7 +285,7 @@
 <div *ngIf="element.elementType == 'mixedcasesearchableinputnouserentry'" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-sm-12 has-feedback tipui-has-feedback">
-			<tipqa-ui-label element="element" [lang]="lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+			<tipqa-ui-label [element]="element" [lang]="lang" parent-selector=".col-sm-12" class="tipui-label"></tipqa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
 			<div style="float: right;" *ngIf="element.typeCodeSetup"></div>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			<input id="{{element.id}}" type="text" readonly maxlength="{{element.maxlength}}" [(ngModel)]="element.dataSource[element.bindValue]" class="form-control {{element.cssClass}}" [ngClass]="[{'required-field': element.drawRedBorder || element.isRequired}, {'tip-red-background': element.isImportant}, {'input-white-bk': !element.isLookupReadOnly}]" (change)="element.ngChangeEvent()" (blur)="element.ngBlurEvent()" autocomplete="off" name="{{element.id}}" ng-focus="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
@@ -425,7 +425,7 @@
 		ngBlurEvent
 		ngEnterEvent
 	Additional Properties:
-		min, max for validateNumber
+		min, max for validate-number
 		integerLen, floatLen
 -->
 <div *ngIf="element.elementType == 'number' && !element.embeddedHtml" [hidden]="!element.isVisible">
@@ -442,7 +442,7 @@
 				(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">{{lang['MIN']}}:{{element.numMinValue}}/{{lang['W_MAX']}}:{{element.numMaxValue}}</label>
             <label class="pull-right" [hidden]="(!element.tempNumMinValue && !element.tempNumMaxValue) || !element.guiElementsPk" 
 				(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">{{lang['MIN']}}:{{element.tempNumMinValue}}/{{lang['W_MAX']}}:{{element.tempNumMaxValue}}</label>
-            <input id="{{element.id}}" type="text" validateNumber maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" max="{{element.numMaxValue}}"
+            <input id="{{element.id}}" type="text" validate-number maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" max="{{element.numMaxValue}}"
 				[(ngModel)]="element.dataSource[element.bindValue]" makeValidFloatingPointData [integerLen]="element.integerLen" [floatLen]="element.floatLen" 
 				(blur)="element.ngBlurEvent && element.ngBlurEvent($event, element)" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 				(keydown)="$event.keyCode == 69 ? false : true" class="form-control" 
@@ -464,7 +464,7 @@
 		ngEnterEvent
 		externalLinkEvent
 	Additional Properties:
-		min, max for validateNumber
+		min, max for validate-number
 		integerLen, floatLen
 -->
 <div *ngIf="(element.elementType == 'searchablenumber' || element.elementType == 'numbersearchable') && element.isVisible">
@@ -473,7 +473,7 @@
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-			<input id="{{element.id}}" type="text" validateNumber maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" max="{{element.numMaxValue}}" 
+			<input id="{{element.id}}" type="text" validate-number maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" max="{{element.numMaxValue}}" 
 				[(ngModel)]="element.dataSource[element.bindValue]" (keydown)="$event.keyCode == 69 ? false : true" class="form-control" 
 				makeValidFloatingPointData [integerLen]="element.integerLen" [floatLen]="element.floatLen" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" (ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
@@ -1463,13 +1463,13 @@
 				</div>
 				<div class="row">
 					<div class="col-sm-12">
-						<tip-grid-angular
+						<tip-grid
 							[gridContainer]="element.gridContainer"
 							[gridConfig]="element.gridConfig"
 							[results]="element.results"
 							[stateGenericName]="element.genericName"
 							[lang]="lang">
-						</tip-grid-angular>
+						</tip-grid>
 					</div>
 				</div>
 			</div>
@@ -1559,13 +1559,13 @@
 		<div class="row" [hidden]="!element.showSpcDataEntryGrid">
 			<div class="col-sm-12">
 				<div class="equal-margin" style="width: 100%;">
-					<tip-grid-angular
+					<tip-grid
 						[gridContainer]="element.spcDataEntryListContainer"
 						[gridConfig]="element.spcDataEntryListConfig"
 						[results]="element.spcDataEntryList"
 						[stateGenericName]="element.spcDataEntryGenericName"
 						[lang]="lang">
-					</tip-grid-angular>
+					</tip-grid>
 				</div>
 			</div>
 		</div>
@@ -1668,12 +1668,12 @@
 				(click)="element.addClickEvent() && element.addClickEvent($event, element)"><i class="glyphicon glyphicon-plus noMargin"></i></button>
 		</div>
 		<div class="col-sm-12">
-			<tip-grid-angular
+			<tip-grid
 				[gridContainer]="element.gridContainer"
 				[gridConfig]="element.gridConfig"
 				[results]="element.dataSource[element.bindValue]"
 				[lang]="lang">
-			</tip-grid-angular>
+			</tip-grid>
 		</div>
 	</div>
 </div>
@@ -1788,7 +1788,7 @@
 	<div class="row">
 		<div class="col-xs-12">
 			<label *ngIf="element.showLabel">{{lang[element.displayLabelID]}}</label>
-			<input type="text" validateNumber [(ngModel)]="element.dataSource[element.bindValue]" 
+			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
@@ -1798,11 +1798,11 @@
 <div *ngIf="element.elementType == 'QBinputDoublenumber'" [hidden]="!element.isVisible">
 	<div class="row">
 		<div class="col-xs-12">
-			<input type="text" validateNumber [(ngModel)]="element.dataSource[element.bindValue]" 
+			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
-			<input type="text" validateNumber [(ngModel)]="element.dataSource[element.bindValue2]" 
+			<input type="text" validate-number [(ngModel)]="element.dataSource[element.bindValue2]" 
 				onkeydown="javascript: return event.keyCode == 69 ? false : true" class="form-control" 
 				[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" [readonly]="element.isReadOnly" 
 				(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"/>
@@ -1828,10 +1828,9 @@
 	</div>
 	<div [hidden]="!element.showCheckbox" class="row">
 		<div class="col-xs-12">
-			<label>
-				<tip-qa-ui-check-box [element]="element" [(value)]="element.bindCheckboxValue" [isDisabled]="element.isReadOnly || element.isDisabled">
-				</tip-qa-ui-check-box>
-			</label>
+			<tip-qa-ui-check-box [element]="element" [(value)]="element.bindCheckboxValue" [isDisabled]="element.isReadOnly || element.isDisabled">
+			</tip-qa-ui-check-box>
+			<label>{{lang[element.displayCheckBoxLabelID]}}</label>
 		</div>
 	</div>
 </div>
@@ -2096,7 +2095,7 @@
 		ngBlurEvent
 		ngEnterEvent
 	Additional Properties:
-		min, max for validateNumber
+		min, max for validate-number
 		integerLen, floatLen
 -->
 <span *ngIf="element.elementType == 'number' && element.embeddedHtml" [hidden]="!element.isVisible">
@@ -2111,7 +2110,7 @@
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-		<input id="{{element.id}}" type="text" validateNumber maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" 
+		<input id="{{element.id}}" type="text" validate-number maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" 
 			max="{{element.numMaxValue}}" [(ngModel)]="element.dataSource[element.bindValue]" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
 			(keydown)="event.keyCode == 69 ? false : true" class="customElementInputBox" 
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired,  'tip-red-background': element.drawRedBackGround}" 
@@ -2606,13 +2605,13 @@
 	<span style="margin-bottom: 10px; display: block;" [hidden]="!element.showSpcDataEntryGrid">
 		<span>
 			<span class="equal-margin" style="width: 100%;">
-				<tip-grid-angular
+				<tip-grid
 					[gridContainer]="element.spcDataEntryListContainer"
 					[gridConfig]="element.spcDataEntryListConfig"
 					[results]="element.spcDataEntryList"
 					[stateGenericName]="element.spcDataEntryGenericName"
 					[lang]="lang">
-				</tip-grid-angular>
+				</tip-grid>
 			</span>
 		</span>
 	</span>

@@ -5,7 +5,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmPersonnelClassDomain } from './tmPersonnelClass.domain';
 import {TmPersonnelClassService} from './tmPersonnelClass.service';
@@ -19,22 +19,21 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
   })
   export class TmPersonnelClass extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassService: TmPersonnelClassService;
-    dataService: DataService;
     vari: any[];
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
-    constructor(tmPersonnelClassService: TmPersonnelClassService, dataService: DataService,
+    constructor(tmPersonnelClassService: TmPersonnelClassService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmPersonnelClass", tmPersonnelClassService,dataService,messageDialogBoxService, uiRouter, tmPersonnelClassDomain, tipSharedService);
+        super("tmPersonnelClass", tmPersonnelClassService,messageDialogBoxService, uiRouter, tmPersonnelClassDomain, tipSharedService);
         this.domain = tmPersonnelClassDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.tmPersonnelClassService = tmPersonnelClassService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnDestroy(): void {
@@ -43,8 +42,8 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 
@@ -118,7 +117,7 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
                 } else {
                     this.domain.currentSelectedRecord = null;
                     this.domain.saveCancel();
-                    this.navToQueryTab();
+                    this.navToListTab();
                 }
             }
         } );

@@ -47,7 +47,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 
         this.gtTypeHistoryList = [];
 		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
 			this.gtTypeHistoryListGridConfig = this.getHistoryGridConfig();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -63,7 +63,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 	}
     
 	ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.dataService, this.gtTypeHistoryListGridContainer, this.gtTypeHistoryListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gtTypeHistoryListGridContainer, this.gtTypeHistoryListGenericName, this.dataGrid.getGridInstance());
         this.gtTypeHistoryListGridConfig = this.getHistoryGridConfig();
 		this.setEditorConfig();
 		this.initAttachmentBars();

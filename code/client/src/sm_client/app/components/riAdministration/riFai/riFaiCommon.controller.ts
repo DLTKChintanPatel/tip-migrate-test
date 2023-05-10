@@ -3,7 +3,7 @@ import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { MessageDialogBoxAngularService } from "../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { RiFaiDomain } from "./riFai.domain";
 import { RiFaiService } from "./riFai.service";
 import $log from 'hlog';
@@ -13,14 +13,14 @@ import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 
 export class RiFaiCommonController extends BaseComponentController {
     domain: RiFaiDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     currentModified: boolean;
     isNewRecord: boolean;
 
     constructor(name: string, public riFaiDomain: RiFaiDomain , tipSharedService: TipSharedService, public riFaiService: RiFaiService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, riFaiDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riFaiDomain, tipSharedService);
         this.domain = riFaiDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
     showOkWarningMessage(message: string): Promise<string> {

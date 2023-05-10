@@ -44,7 +44,7 @@
                 <button class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" [disabled]="!canCreate()" (click)="createNc()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <!-- <button class="btn" title="Delete" [disabled]="!canDelete()" (click)="deleteWarning()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
                 <button class="btn" title="Save" [disabled]="!saveOrCancelData()" (click)="saveData()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="!saveOrCancelData()" (mousedown)="cancelChanges()" *ngIf="domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showNcAuditTrails()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history"></i></button>
@@ -210,7 +210,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular
+                                <tip-grid
                                     #ncTypeGrid
                                     [gridContainer]="ncTypeListGridContainer"
                                     [stateGenericName]="ncTypeListGenericName"
@@ -218,7 +218,7 @@
                                     [gridHelper]="ncTypeListGridHelper"
                                     [lang]="vari[0]"
                                     [results]="ncTypeListGridData"
-                                ></tip-grid-angular>
+                                ></tip-grid>
                             </div>
                         </div>
                     </div>
@@ -274,13 +274,13 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                             #forceReassignGrid
                             [gridContainer]="forceReassignContainer"
                             [gridConfig]="forceReassignGridConfig"
                             [lang]="vari[0]"
                             [results]="forceReassignGridData"
-                        ></tip-grid-angular>
+                        ></tip-grid>
                     </div>
                 </div>
             </div>
@@ -341,13 +341,13 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                             #splitGrid
                             [gridContainer]="splitGridContainer"
                             [gridConfig]="splitGridConfig"
                             [lang]="vari[0]"
                             [results]="splitGridData"
-                        ></tip-grid-angular>
+                        ></tip-grid>
                     </div>
                 </div>
             </div>
@@ -381,13 +381,13 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                             #splitLetterGrid
                             [gridContainer]="splitLetterContainer"
                             [gridConfig]="splitLetterConfig"
                             [lang]="vari[0]"
                             [results]="splitLetterData"
-                        ></tip-grid-angular>
+                        ></tip-grid>
                     </div>
                 </div>
             </div>
@@ -417,13 +417,13 @@
                     </div>
                 </div>
                 <div class="row">
-                    <tip-grid-angular 
+                    <tip-grid 
                         #modifyKeyDataGrid
                         [gridContainer]="keyDataGridContainer"
                         [gridConfig]="keyDataGridConfig"
                         [lang]="vari[0]"
                         [results]="keyDataGridData"
-                    ></tip-grid-angular>
+                    ></tip-grid>
                 </div>
             </div>
             <div class="modal-footer">
@@ -743,7 +743,7 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular
+                        <tip-grid
                             #purchasingDetailGrid
                             [gridContainer]="purchasingDetailGridContainer"
                             [stateGenericName]="purchasingDetailGenericName"
@@ -751,7 +751,7 @@
                             [gridHelper]="purchasingDetailGridHelper"
                             [lang]="vari[0]"
                             [results]="purchasingDetailsData"
-                        ></tip-grid-angular>
+                        ></tip-grid>
                     </div>
                 </div>
             </div>
@@ -888,7 +888,7 @@
             <div class="modal-body">
                 <div role="tabpanel" class="tab-pane active">
                     <div class="white-bk">
-                        <tip-grid-angular
+                        <tip-grid
                             #ncLetterListGrid
                             [gridContainer]="ncLetterListGridContainer"
                             [stateGenericName]="ncLetterListGenericName"
@@ -896,7 +896,7 @@
                             [gridHelper]="ncLetterListGridHelper"
                             [lang]="vari[0]"
                             [results]="ncLetterListGridData"
-                        ></tip-grid-angular>
+                        ></tip-grid>
                     </div>
                 </div>
                 <div class="row">
@@ -970,7 +970,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <!-- the grid does not have any property specified while migrating, that's why kept as it is -->
-                        <tip-grid-angular #incompOpGridContainer></tip-grid-angular>
+                        <tip-grid #incompOpGridContainer></tip-grid>
                     </div>
                 </div>
             </div>

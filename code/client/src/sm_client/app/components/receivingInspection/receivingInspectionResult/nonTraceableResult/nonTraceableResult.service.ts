@@ -10,6 +10,7 @@ import { TcCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcC
 import { UpperLowerPartRevRequestDTO } from "src/sm_client/app/common/dataservice/dto/upperLowerPartRevRequestDTO.model";
 import { TcBOMUpperRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMUpperRequestDTO.model";
 import { TcGetLowerRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcGetLowerRequestDTO.model";
+import { UserSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model";
 @Injectable({
     providedIn: 'root',
   })
@@ -23,6 +24,10 @@ export class NonTraceableResultService {
 
     getConfigurationForNonTraceableRI(params: TcGetLowerRequestDTO) {
         return this.angularDataService.getConfigurationForNonTraceableRI(params).pipe(map(response => response.body));
+    }
+
+    getUserPref(params: UserSettingsRequestDTO) {
+        return this.angularDataService.getUserPref(params).pipe(map(response => response.body));
     }
 
     getListGridColumns(lang: Map<string, string>) {

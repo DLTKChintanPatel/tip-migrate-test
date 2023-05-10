@@ -29,7 +29,7 @@ export interface RiCommCrit extends DomainBase {
     attachmentGrp?: number;
     businessUnit?: string;
     approvedBy?: string;
-    dateApproved?: string;
+    dateApproved?: Date;
     critStatus?: string;
     accountability?: string;
     referenceLocation?: string;

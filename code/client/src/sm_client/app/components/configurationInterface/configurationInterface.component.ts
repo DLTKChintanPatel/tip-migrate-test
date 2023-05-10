@@ -5,6 +5,7 @@ import { ConfigurationInterfaceDomain } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "./configurationInterfaceCommon.controller";
 import $log from 'hlog';
+import lodash from "lodash";
 
 
 
@@ -17,10 +18,18 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
     constructor(configurationInterfaceService: ConfigurationInterfaceService,public domain: ConfigurationInterfaceDomain,
         tipSharedService: TipSharedService) {
         super("configurationInterface",configurationInterfaceService,  domain, tipSharedService);
+        
     }
     ngOnInit(): void {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.configurationinterface") && this.name == 'configurationInterface') {
+            this.domain.clear();
+        } 
+        if (this.tipSharedService.uiRouter.globals.params.listData) {
+            this.domain.originalGridDataFromInterface = lodash.cloneDeep(this.tipSharedService.uiRouter.globals.params.listData);
+        } 
         super.onInit();
         super.activate();
+
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -44,7 +53,7 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

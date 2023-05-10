@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import { UIRouter } from '@uirouter/angular';
 import { ManufacturerDomain } from './manufacturer.domain';
@@ -8,9 +8,9 @@ import BaseComponentController from '../../baseComponent.controller';
 export class ManufacturerCommonController extends BaseComponentController {
     manufacturerDomain: ManufacturerDomain;
     issuingAgencyCodeOptions: string[];
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter,
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter,
         manufacturerDomain: ManufacturerDomain, tipSharedService: TipSharedService) {
-            super(name, dataService, uiRouter, manufacturerDomain, tipSharedService);
+            super(name, angularDataService, uiRouter, manufacturerDomain, tipSharedService);
 
             this.manufacturerDomain = manufacturerDomain;
             this.issuingAgencyCodeOptions = [ '', 'D', 'LB', 'LD', 'LH', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];

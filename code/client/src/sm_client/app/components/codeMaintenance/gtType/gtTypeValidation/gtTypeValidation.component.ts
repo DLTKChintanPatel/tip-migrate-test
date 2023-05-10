@@ -50,7 +50,7 @@ export class GtTypeValidation extends GtTypeCommonController implements OnInit, 
         } ];
         this.manageScreenAccess();
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();

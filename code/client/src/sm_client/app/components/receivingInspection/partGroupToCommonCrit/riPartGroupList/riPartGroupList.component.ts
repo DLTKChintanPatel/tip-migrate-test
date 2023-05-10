@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import BaseComponentController from "../../../baseComponent.controller";
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {RiPartGroupListService} from "./riPartGroupList.service";
 import {GRiPartGroupList} from "../../../../common/dataservice/dto/GRiPartGroup.model";
@@ -21,7 +21,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
 })
 export class RiPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
 
-    dataService: DataService;
+    angularDataService: AngularDataService;
     riPartGroupListService: RiPartGroupListService;
     domain: PartGroupToCommonRelationDomain;
     gridcanedit: boolean;
@@ -32,19 +32,19 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
     riPartGroupGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(riPartGroupListService: RiPartGroupListService, riPartGroupToCommonRelationDomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super('riPartGroupList', tipSharedService.tipHelpModalService.dataService, tipSharedService.uiRouter, riPartGroupToCommonRelationDomain, tipSharedService);
+        super('riPartGroupList', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter, riPartGroupToCommonRelationDomain, tipSharedService);
         super.activate();
-        this.dataService = tipSharedService.tipHelpModalService.dataService;
+        this.angularDataService = tipSharedService.tipHelpModalService.angularDataService;
         this.riPartGroupListService = riPartGroupListService;
         this.domain = riPartGroupToCommonRelationDomain;
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.domain.isPartGroupRelationActive = true;
         this.domain.riPartGroupListGridData = this.domain.getPartGroupListForUI();
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.riPartGroupGridContainer= GRID_CONTAINERS_GENERIC_NAMES.RI_PART_GROUP_GRID_CONTAINER;
         this.riPartGroupGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_PART_GROUP_GENERIC_NAME;
         this.gridcanedit = false;
@@ -59,7 +59,7 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
     }
 
     ngAfterViewInit() {
-        this.riPartGroupGridHelper = new GridHelper(this.dataService,this.riPartGroupGridContainer, this.riPartGroupGridGenericName, this.dataGrid.getGridInstance());
+        this.riPartGroupGridHelper = new GridHelper(this.angularDataService,this.riPartGroupGridContainer, this.riPartGroupGridGenericName, this.dataGrid.getGridInstance());
         this.riPartGroupGridDataSource = new TipGridDataSource(
             this.domain.getOriginalPartGroupData.bind(this.domain),
             this.domain.getPartGroupList.bind(this.domain),

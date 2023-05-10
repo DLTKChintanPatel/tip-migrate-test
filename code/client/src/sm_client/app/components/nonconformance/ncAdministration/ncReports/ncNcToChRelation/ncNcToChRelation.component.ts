@@ -11,10 +11,8 @@ import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import angular from 'angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { downloadFileFromServer } from 'src/sm_client/app/components/common/downloadFile/downloadFile.controller';
-import { openLocationFindForm } from 'src/sm_client/app/components/common/locationFindForm/locationFindForm.controller';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NcReportsDomain } from '../ncReports.domain';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -27,7 +25,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
   })
 export class NcNcToChRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToChRelationService: NcNcToChRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: NcReportsDomain;
     findFormLoaded : {
@@ -45,22 +43,22 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
 
     record: NCToCHRelationRequestDTO;
     ncNumberMRUValues: string[];
-    constructor(ncNcToChRelationService: NcNcToChRelationService, dataService: DataService,
+    constructor(ncNcToChRelationService: NcNcToChRelationService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncNcToChRelation", ncNcToChRelationService, dataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        super("ncNcToChRelation", ncNcToChRelationService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.ncNcToChRelationService = ncNcToChRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
         this.record = {};
         this.activate();
         this.resetFields();
-        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
+        this.ncNumberMRUValues = this.angularDataService.getMRUList("ncNumberMRU");
     }
 
     ngOnInit(): void {
@@ -88,7 +86,7 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
 
     prepParamsForReport () {
         if (this.record.ncNumber) {
-            this.dataService.addMRUEntry('ncNumberMRU', this.record.ncNumber);
+            this.angularDataService.addMRUEntry('ncNumberMRU', this.record.ncNumber);
         }
         let params : NCToCHRelationRequestDTO = {};
         params.businessUnit = this.userData.businessUnit;

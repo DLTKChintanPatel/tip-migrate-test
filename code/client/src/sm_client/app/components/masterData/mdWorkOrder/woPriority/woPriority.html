@@ -24,7 +24,7 @@
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label class="wrap-lablel">{{vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
-            <input type="text" validateNumber readonly class="form-control input-sm"  [(ngModel)]="workOrderData.hostWorkOrderPriority"
+            <input type="text" validate-number readonly class="form-control input-sm"  [(ngModel)]="workOrderData.hostWorkOrderPriority"
             (focus)="helpModalListener(vari[0].HOST_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:1')" >
         </div>
     </div>
@@ -32,7 +32,7 @@
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" attr.title="{{vari[0].PRIORITY_SEQ}}" >{{vari[0].PRIORITY_SEQ}}</label>
-                <input type="text" validateNumber readonly class="form-control" [(ngModel)]="prioritySequence"
+                <input type="text" validate-number readonly class="form-control" [(ngModel)]="prioritySequence"
                 (focus)="helpModalListener(vari[0].PRIORITY_SEQ, 'PRIORITY_SEQUENCE', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:2')">
             </div>
         </div>

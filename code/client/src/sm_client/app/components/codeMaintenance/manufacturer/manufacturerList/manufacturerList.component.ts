@@ -5,13 +5,12 @@ import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '
 import { UIRouter } from '@uirouter/angular';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {ManufacturerDomain} from '../manufacturer.domain';
-import { gridDoubleClick } from './../../../grid/grid.controller';
 import { ManufacturerCommonController } from '../manufacturerCommon.controller';
 import { ManufacturerListService } from './manufacturerList.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -24,7 +23,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 export class ManufacturerList extends ManufacturerCommonController implements OnInit, OnDestroy, AfterViewInit {
     manufacturerListService: ManufacturerListService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -36,17 +35,17 @@ export class ManufacturerList extends ManufacturerCommonController implements On
     manufacturerGridDataSource: TipGridDataSource<any>;
     manufacturerGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(manufacturerListService: ManufacturerListService, dataService: DataService,
+    constructor(manufacturerListService: ManufacturerListService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('manufacturerList', dataService, uiRouter, manufacturerDomain, tipSharedService);
+        super('manufacturerList', angularDataService, uiRouter, manufacturerDomain, tipSharedService);
         
         this.manufacturerListService = manufacturerListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = manufacturerDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.manufacturerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURER_GRID_CONTAINER;
         this.manufacturerGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURER_GRID_GENERIC_NAME;
@@ -68,7 +67,7 @@ export class ManufacturerList extends ManufacturerCommonController implements On
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.manufacturerGridHelper = new GridHelper(this.dataService, this.manufacturerGridContainer, this.manufacturerGridGenericName, this.dataGrid.getGridInstance());
+        this.manufacturerGridHelper = new GridHelper(this.angularDataService, this.manufacturerGridContainer, this.manufacturerGridGenericName, this.dataGrid.getGridInstance());
         this.manufacturerGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

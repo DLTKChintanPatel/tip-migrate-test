@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TitleOccupationDetailsService } from './titleOccupationDetails.service';
 import { TitleOccupationService } from '../titleOccupation.service';
@@ -23,7 +23,7 @@ import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/
 export class TitleOccupationDetails extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationDetailsService: TitleOccupationDetailsService;
     titleOccupationService: TitleOccupationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: TitleOccupationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -35,17 +35,17 @@ export class TitleOccupationDetails extends TitleOccupationCommonController impl
     originalTitleOccupation: any;
     originalrStatus: string;
 
-    constructor(titleOccupationDetailsService: TitleOccupationDetailsService, dataService: DataService,
+    constructor(titleOccupationDetailsService: TitleOccupationDetailsService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, titleOccupationService: TitleOccupationService, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
 
-        super("titleOccupationDetails", dataService, uiRouter, titleOccupationDomain, tipSharedService)
+        super("titleOccupationDetails", angularDataService, uiRouter, titleOccupationDomain, tipSharedService)
         
         this.titleOccupationDetailsService = titleOccupationDetailsService;
         this.titleOccupationService = titleOccupationService;
         this.domain = titleOccupationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

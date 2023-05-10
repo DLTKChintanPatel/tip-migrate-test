@@ -5,8 +5,6 @@ import { UIRouter } from '@uirouter/angular';
 import { TmJobToSkillRelationService } from './tmJobToSkillRelation.service';
 import { TmJobToSkillDomain } from '../tmJobToSkill.domain';
 import $log from 'hlog';
-
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -21,9 +19,7 @@ import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_cli
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TmJobCodeToSkillLevelRelationDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/tmJobCodeToSkillLevelRelationDetailsDTO.model';
 import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveJobCodeToSkillRelRequestDTO.model';
-
-
-
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 
 @Component({
@@ -32,7 +28,7 @@ import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/datase
 })
 export class TmJobToSkillRelation extends BaseComponentController implements OnInit, OnDestroy {
     tmJobToSkillRelationService: TmJobToSkillRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: TmJobToSkillDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -55,14 +51,14 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     moduleType: string;
     multipleRecordsInsert: boolean;
 
-    constructor(tmJobToSkillRelationService: TmJobToSkillRelationService, dataService: DataService,
+    constructor(tmJobToSkillRelationService: TmJobToSkillRelationService,
         tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkillRelation", dataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        super("tmJobToSkillRelation", tipSharedService.angularDataService, uiRouter, tmJobToSkillDomain, tipSharedService);
 
         this.tmJobToSkillRelationService = tmJobToSkillRelationService;
         this.domain = tmJobToSkillDomain;
-        this.dataService = dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.moduleType = "TM";
 
@@ -87,7 +83,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
 
     ngAfterViewInit() {
         this.tmJobToSkillRelationGridConfig = this.getTmJobToSkillRelGridConfig();
-        this.tmJobToSkillRelationGridHelper = new GridHelper(this.dataService, this.tmJobToSkillRelationGridContainer, 
+        this.tmJobToSkillRelationGridHelper = new GridHelper(this.angularDataService, this.tmJobToSkillRelationGridContainer, 
                 this.tmJobToSkillRelationGenericName, this.dataGrid.getGridInstance());
     }
 

@@ -14,7 +14,7 @@
                                         <label [attr.title]="vari[0].ASSIGNED_TO">{{vari[0].ASSIGNED_TO }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="text" validateNumber class="form-control" step="any" max="999" 
+                                        <input type="text" validate-number class="form-control" step="any" max="999" 
                                             [disabled]="domain.isScreenReadOnly" 
                                             [(ngModel)]="domain.currentSelectedRecord.assigneeDelay" 
                                             (ngModelChange)="dataChanged()"
@@ -39,7 +39,7 @@
                                         <label [attr.title]="vari[0].TO_BE_AUDITED">{{vari[0].TO_BE_AUDITED }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                            <input type="text" validateNumber class="form-control" step="any" max="999"
+                                            <input type="text" validate-number class="form-control" step="any" max="999"
                                             [disabled]="domain.isScreenReadOnly" 
                                             [(ngModel)]="domain.currentSelectedRecord.auditedDelay"
                                             (ngModelChange)="dataChanged()"
@@ -75,7 +75,7 @@
                                         <label [attr.title]="vari[0].WARN_USER">{{vari[0].WARN_USER}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="text" validateNumber class="form-control" step="any" min="-99" max="999"
+                                        <input type="text" validate-number class="form-control" step="any" min="-99" max="999"
                                             [disabled]="domain.isScreenReadOnly" 
                                             [(ngModel)]="domain.currentSelectedRecord.escNotify" 
                                             (ngModelChange)="dataChanged()"
@@ -103,7 +103,7 @@
                                         <label [attr.title]="vari[0].ESCALATION" >{{vari[0].ESCALATION }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
-                                        <input type="text" validateNumber class="form-control" step="any" min="-99" max="999"
+                                        <input type="text" validate-number class="form-control" step="any" min="-99" max="999"
                                             [disabled]="domain.isScreenReadOnly" 
                                             [(ngModel)]="domain.currentSelectedRecord.escOverdue"
                                             (ngModelChange)="dataChanged()"

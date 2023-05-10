@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { TmSkillClassificationQueryService } from './tmSkillClassificationQuery.service';
 import {TmSkillClassificationDomain} from '../tmSkillClassification.domain';
@@ -18,7 +18,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
   })
 export class TmSkillClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmSkillClassificationQueryService: TmSkillClassificationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TmSkillClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,16 +27,16 @@ export class TmSkillClassificationQuery extends BaseComponentController implemen
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(tmSkillClassificationQueryService: TmSkillClassificationQueryService, dataService: DataService, 
+    constructor(tmSkillClassificationQueryService: TmSkillClassificationQueryService, angularDataService: AngularDataService, 
         tmSkillClassificationDomain: TmSkillClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
-        super("tmSkillClassificationQuery", dataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
+        super("tmSkillClassificationQuery", angularDataService, uiRouter, tmSkillClassificationDomain, tipSharedService);
         
         this.tmSkillClassificationQueryService = tmSkillClassificationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = tmSkillClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, Input, Output, EventEmitter} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
@@ -28,12 +28,12 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     @Output() onDelete = new EventEmitter();
     @Output() onReactivate = new EventEmitter();
 
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(dataService: DataService, uiRouter : UIRouter, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super("codeMaintenanceHeaderButtonRow", dataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, uiRouter : UIRouter, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+        super("codeMaintenanceHeaderButtonRow", angularDataService, uiRouter, tipSharedService);
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
@@ -114,12 +114,14 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
         this.domain.setOriginalGridData(this.domain.getOriginalGridData().filter((item) => item !== this.domain.getCurrentSelectedRecord()));
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);
-            this.domain.setCurrentSelectedRecord(null);
+            this.domain.setCurrentSelectedRecord({});
             this.navToTab(CODE_MAINTENANCE_TABS.LIST);
         } else if (this.domain.getCurrentRecordIndex() == this.domain.getCurrentGridResults().length) {
             this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
         }
-        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
+        if(this.domain.getCurrentGridResults().length > 0) {
+            this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
+        }
     }
 
     createNewRecord() {
