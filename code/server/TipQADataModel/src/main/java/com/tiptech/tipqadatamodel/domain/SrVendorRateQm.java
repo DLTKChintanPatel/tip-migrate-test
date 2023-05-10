@@ -14,6 +14,8 @@ import java.math.BigDecimal;
  * @author mob
  */
 public class SrVendorRateQm extends DomainBase {
+
+    private long srVendorRateQmPk;
     private String ratingType;
     private String VNumber;
     private String siteCode;
@@ -50,7 +52,9 @@ public class SrVendorRateQm extends DomainBase {
     private BigDecimal poDelivery;
     private BigDecimal caTaskPlanLateAction;
 
-     
+    public long getSrVendorRateQmPk() { return srVendorRateQmPk; }
+
+    public void setSrVendorRateQmPk(long srVendorRateQmPk) { this.srVendorRateQmPk = srVendorRateQmPk; }
     public String getRatingType() {
         return ratingType;
     }
