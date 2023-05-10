@@ -344,7 +344,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         //This is for redirecting to nonconformance identification from other app
         if (this.userData.userParameters && this.userData.userParameters.urlParams) {
             //if logged in using saml, need to get url parameters from relayState
-            originalUrl = originalUrl.replace("index.spa.html#", "index.spa.html" + this.userData.userParameters.urlParams + "#");
+            originalUrl = originalUrl.replace("#/app/transfer", "index.spa.html" + this.userData.userParameters.urlParams + "#");
         }
         let url = new URL(originalUrl);
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {

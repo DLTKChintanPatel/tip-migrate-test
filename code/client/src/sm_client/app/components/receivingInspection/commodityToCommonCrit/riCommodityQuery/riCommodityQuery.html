@@ -6,7 +6,7 @@
     
         <div queryFields class="row">
             <div role="tabpanel" class="tab-pane active" id="tab_commodity_query">
-                <div id="" class="white-bk">
+                <div id="" class="white-bk" (keyup.enter)="queryData()">
                     <div class="row margin-btn-rows">
                         <div class="col-md-2 col-sm-3">
                             <label>{{vari[0].COMMODITY_CODE}}</label>    
