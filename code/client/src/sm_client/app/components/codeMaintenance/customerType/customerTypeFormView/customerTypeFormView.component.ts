@@ -5,7 +5,7 @@ import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import lodash from 'lodash';
 import { CustomerTypeDomain } from "../customerType.domain";
@@ -22,7 +22,7 @@ import { CustomerTypeUpdateRequestDTO } from '../../../../common/dataservice/dto
 
 export class CustomerTypeFormView extends CustomerTypeCommonController implements OnInit, OnDestroy {
     customerTypeFormViewService: CustomerTypeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -30,17 +30,17 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
     record: ChCustomerType;
     focusId: string;
     warningMessOkClickAction = null;
-    constructor(customerTypeFormViewService: CustomerTypeFormViewService, dataService: DataService,
+    constructor(customerTypeFormViewService: CustomerTypeFormViewService, angularDataService: AngularDataService,
         customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("customerTypeFormViewService", dataService, uiRouter, customerTypeDomain, tipSharedService);
+        super("customerTypeFormViewService", angularDataService, uiRouter, customerTypeDomain, tipSharedService);
     
         this.customerTypeFormViewService = customerTypeFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         
         if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewCustomerTypeRecord());
@@ -155,7 +155,7 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.recordEdited) {
+                if (this.domain.recordEdited && !transitionInfo.goingToState.includes("customertypeformview")) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;

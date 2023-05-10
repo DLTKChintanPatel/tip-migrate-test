@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {RiMaintainLocByInspectionService} from './riMaintainLocByInspection.service';
@@ -17,24 +17,24 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMai
   })
 export class RiMaintainLocByInspection extends BaseComponentController implements OnInit, OnDestroy{
     riMaintainLocByInspectionService: RiMaintainLocByInspectionService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiMaintainLocByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(riMaintainLocByInspectionService: RiMaintainLocByInspectionService, dataService: DataService,
+    constructor(riMaintainLocByInspectionService: RiMaintainLocByInspectionService, angularDataService: AngularDataService,
         riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riMaintainLocByInspection", dataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
+        super("riMaintainLocByInspection", angularDataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
 
         this.domain = riMaintainLocByInspectionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.riMaintainLocByInspectionService = riMaintainLocByInspectionService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

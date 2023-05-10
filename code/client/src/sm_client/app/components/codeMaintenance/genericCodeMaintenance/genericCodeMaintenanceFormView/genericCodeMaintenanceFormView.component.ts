@@ -2,7 +2,7 @@
 
 import { Component, Inject, Input, Output, OnInit, EventEmitter } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
@@ -25,16 +25,16 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     @Output() onSave = new EventEmitter();
     @Output() recordChange:EventEmitter<any> = new EventEmitter<any>();
     
-    dataService: DataService;
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     newRecord: any;
     readOnly: boolean;
 
-    constructor(dataService: DataService,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("genericCodeMaintenanceFormView", dataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("genericCodeMaintenanceFormView", angularDataService, uiRouter, tipSharedService);
 
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
         this.uiRouter = uiRouter;
         this.messageDialogBoxService = messageDialogBoxService;

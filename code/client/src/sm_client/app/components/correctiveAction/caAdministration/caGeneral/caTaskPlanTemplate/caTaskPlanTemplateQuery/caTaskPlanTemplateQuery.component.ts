@@ -5,7 +5,7 @@ import {UIRouter} from '@uirouter/angular';
 import { CaTaskPlanTemplateQueryService } from './caTaskPlanTemplateQuery.service';
 import {CaTaskPlanTemplateDomain} from '../caTaskPlanTemplate.domain';
 import lodash from 'lodash';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -19,22 +19,22 @@ import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtil
   })
 export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CaTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService, dataService: DataService, 
+    constructor(caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
         uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("caTaskPlanTemplateQuery", dataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
+        super("caTaskPlanTemplateQuery", angularDataService, uiRouter, caTaskPlanTemplateDomain, tipSharedService);
         this.caTaskPlanTemplateQueryService = caTaskPlanTemplateQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = caTaskPlanTemplateDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

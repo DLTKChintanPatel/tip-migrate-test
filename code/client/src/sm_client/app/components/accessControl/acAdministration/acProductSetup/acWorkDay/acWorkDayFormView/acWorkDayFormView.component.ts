@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AcWorkDayFormViewService } from './acWorkDayFormView.service';
 import { AcWorkDayDomain } from '../acWorkDay.domain';
@@ -21,7 +21,7 @@ import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/work
 })
 export class AcWorkDayFormView extends BaseComponentController implements OnInit, OnDestroy {
     acWorkDayFormViewService: AcWorkDayFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AcWorkDayDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -34,14 +34,14 @@ export class AcWorkDayFormView extends BaseComponentController implements OnInit
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(acWorkDayFormViewService: AcWorkDayFormViewService, dataService: DataService,
+    constructor(acWorkDayFormViewService: AcWorkDayFormViewService, angularDataService: AngularDataService,
         acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("acWorkDayFormView", dataService, uiRouter, acWorkDayDomain, tipSharedService);
+        super("acWorkDayFormView", angularDataService, uiRouter, acWorkDayDomain, tipSharedService);
 
         this.acWorkDayFormViewService = acWorkDayFormViewService;
         this.domain = acWorkDayDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
         this.dateOptions = {

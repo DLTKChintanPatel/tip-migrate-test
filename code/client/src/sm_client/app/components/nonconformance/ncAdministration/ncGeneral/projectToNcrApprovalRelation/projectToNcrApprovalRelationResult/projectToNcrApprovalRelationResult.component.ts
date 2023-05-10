@@ -6,11 +6,11 @@ import { ProjectToNcrApprovalRelationResultService } from './projectToNcrApprova
 import { ProjectToNcrApprovalRelationDomain } from '../projectToNcrApprovalRelation.domain';
 import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -30,9 +30,9 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
 })
 export class ProjectToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToNcrApprovalRelationResultService: ProjectToNcrApprovalRelationResultService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProjectToNcrApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     newProjectToNcrApprovalRelationRecord: ProjectLoginRelDTO;
     record: NcGeneralProjectDataDTO;
@@ -63,12 +63,12 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
 
     constructor(projectToNcrApprovalRelationResultService: ProjectToNcrApprovalRelationResultService,
             projectToNcrApprovalRelationDomain: ProjectToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("projectToNcrApprovalRelationResult", tipSharedService.dataService, tipSharedService.uiRouter, projectToNcrApprovalRelationDomain, tipSharedService);
+        super("projectToNcrApprovalRelationResult", tipSharedService.angularDataService, tipSharedService.uiRouter, projectToNcrApprovalRelationDomain, tipSharedService);
 
         this.projectToNcrApprovalRelationResultService = projectToNcrApprovalRelationResultService;
         this.domain = projectToNcrApprovalRelationDomain;
-        this.dataService = tipSharedService.dataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.record = {};
     }
 
@@ -95,7 +95,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
 
     ngAfterViewInit() : void {
         this.gridConfig = this.getListGridConfigs();
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, 
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, 
                 this.gridGenericName, this.dataGrid.getGridInstance());
     }
 

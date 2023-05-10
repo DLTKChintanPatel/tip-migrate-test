@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RiPriorityByProjectFormViewService } from './riPriorityByProjectFormView.service';
 import { RiPriorityByProjectDomain } from '../riPriorityByProject.domain';
@@ -22,7 +22,7 @@ import { ProjectFindFormComponent } from '../../../common/findFormAngular/projec
 })
 export class RiPriorityByProjectFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByProjectFormViewService: RiPriorityByProjectFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiPriorityByProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -36,17 +36,17 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
     @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent;
 
 
-    constructor(riPriorityByProjectFormViewService: RiPriorityByProjectFormViewService, dataService: DataService,
+    constructor(riPriorityByProjectFormViewService: RiPriorityByProjectFormViewService, angularDataService: AngularDataService,
         riPriorityByProjectDomain: RiPriorityByProjectDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByProjectFormView", dataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
+        super("riPriorityByProjectFormView", angularDataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
 
         this.riPriorityByProjectFormViewService = riPriorityByProjectFormViewService;
         this.domain = riPriorityByProjectDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
-        this.projectMRUValues = this.dataService.getMRUList('projectMRU');
+        this.projectMRUValues = this.angularDataService.getMRUList('projectMRU');
     }
 
     ngOnInit(): void {
@@ -131,7 +131,7 @@ export class RiPriorityByProjectFormView extends BaseComponentController impleme
 
     updateMRUs () {
         if (this.record.project) {
-            this.dataService.addMRUEntry('projectMRU', this.record.project);
+            this.angularDataService.addMRUEntry('projectMRU', this.record.project);
         }
     }
 

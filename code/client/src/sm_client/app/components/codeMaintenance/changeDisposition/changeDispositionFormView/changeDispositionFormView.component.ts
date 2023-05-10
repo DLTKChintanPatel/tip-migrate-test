@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ChangeDispositionFormViewService } from './changeDispositionFormView.service';
 import { ChangeDispositionDomain } from '../changeDisposition.domain';
@@ -16,7 +16,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     templateUrl: './changeDispositionFormView.html'
 })
 export class ChangeDispositionFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ChangeDispositionDomain;
     uiRouter: UIRouter;
     record: CmChangeDisposition;
@@ -24,13 +24,13 @@ export class ChangeDispositionFormView extends BaseComponentController implement
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(private changeDispositionFormViewService: ChangeDispositionFormViewService, dataService: DataService,
+    constructor(private changeDispositionFormViewService: ChangeDispositionFormViewService, angularDataService: AngularDataService,
         changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("changeDispositionFormView", dataService, uiRouter, changeDispositionDomain, tipSharedService)
+        super("changeDispositionFormView", angularDataService, uiRouter, changeDispositionDomain, tipSharedService)
 
         this.domain = changeDispositionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = {};
     }
 

@@ -17,27 +17,17 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService,
         public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService) {
 
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService)
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
-
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.configurationinterface") && this.name == 'configurationInterface') {
-            this.domain.clear();
-        } 
         this.domain.currentScreenName = this.name;
-        if (this.tipSharedService.uiRouter.globals.params.listData) {
-            this.domain.originalGridDataFromInterface = this.tipSharedService.uiRouter.globals.params.listData;
-        } 
-
         this.domain.runOnceEnabled = this.name == 'agentLog';
         this.domain.saveCloseDisabled = this.name == 'agentLog';
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
 
-
-        tipSharedService.rootScope.$on('UPDATE_LANG',  (event, arg) => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         })
-     
-        this.activate();
+
 
     }
 
@@ -92,7 +82,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     }
 
     showWarningMessage(message: string) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     clickAgent(agent: ExtAgentInfoDTO) {

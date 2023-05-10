@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ChVoidComplaintService} from './chVoidComplaint.service';
@@ -18,24 +18,24 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../common/en
   })
 export class ChVoidComplaint extends BaseComponentController implements OnInit, OnDestroy{
     chVoidComplaintService: ChVoidComplaintService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ChVoidComplaintDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(chVoidComplaintService: ChVoidComplaintService, dataService: DataService,
+    constructor(chVoidComplaintService: ChVoidComplaintService, angularDataService: AngularDataService,
         chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chVoidComplaint", dataService, uiRouter, chVoidComplaintDomain, tipSharedService);
+        super("chVoidComplaint", angularDataService, uiRouter, chVoidComplaintDomain, tipSharedService);
 
         this.domain = chVoidComplaintDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.chVoidComplaintService = chVoidComplaintService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

@@ -23,10 +23,10 @@ export class NcWorkFlowHoldStatusPromptComponent extends BaseComponentController
     @ViewChild('ncWorkflowHoldStatusGrid') ncWorkflowHoldStatusGrid: GridComponent;
 
 	constructor(public tipSharedService: TipSharedService) { 
-		super("ncWorkFlowHoldStatusPrompt", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+		super("ncWorkFlowHoldStatusPrompt", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
 
-		this.userData = this.dataService.getUser().getUserData();
-		this.ncWorkflowHoldStatusGridContainer = this.enums.NC_WORKFLOW_HOLD_STATUS_GRID_CONTAINER;
+		this.userData = this.angularDataService.getUser().getUserData();
+		this.ncWorkflowHoldStatusGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_WORKFLOW_HOLD_STATUS_GRID_CONTAINER;
 	}
 
     configure() {

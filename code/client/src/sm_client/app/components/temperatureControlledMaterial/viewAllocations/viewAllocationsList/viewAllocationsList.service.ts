@@ -7,6 +7,7 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { map } from "rxjs/operators";
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
 import { TCMViewAllocationMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMViewAllocationMassUpdateRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',
@@ -391,6 +392,12 @@ getViewAllocationsrMassUpdateListColumns(lang: Map<string, string>) : Array<TipG
       map(response => response.body)
     );
   }
+
+  getMemo(params: MemoRequestDTO) {
+    return this.angularDataService.getMemo(params).pipe(
+        map(res => res.body)
+    );
+}
 
 }
 

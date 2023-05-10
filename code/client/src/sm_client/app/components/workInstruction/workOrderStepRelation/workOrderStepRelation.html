@@ -60,7 +60,7 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-12">
-                        <tip-grid-angular
+                        <tip-grid
                             #workOrderStepGrid
                             [gridContainer]="workOrderStepGridContainer"
                             [gridConfig]="gridListConfig"
@@ -71,7 +71,7 @@
                             {templateName: 'findFormDataEditTemplate', template: findFormDataEditTemplate},
                             {templateName: 'findFormDataViewTemplate', template: findFormDataViewTemplate} ]"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row">
@@ -180,13 +180,13 @@
                 </div>
             </div>
             <div class="modal-body">
-                <tip-grid-angular
+                <tip-grid
                     #selectCopyStepsGrid
                     [gridContainer]="selectCopyStepsGridContainer"
                     [gridConfig]="selectCopyStepsGridConfig"
                     [results]="selectCopyStepsGridData"
                     [lang]="vari[0]">
-                </tip-grid-angular>
+                </tip-grid>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption">{{vari[0].CANCEL}}</button>

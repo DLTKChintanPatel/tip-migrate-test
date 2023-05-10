@@ -1,18 +1,18 @@
 import { Directive, ElementRef, HostListener, Input } from "@angular/core";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
-import DataService from "../../dataservice/dataService";
+import { AngularDataService } from "../../dataservice/angularDataService.service";
 
 @Directive({
-    selector: 'input[validateNumber]',
+    selector: 'input[validate-number]',
 })
 export class ValidateNumber{
   vari: any;
   @Input() min: string;
   @Input() max: string;
 
-  constructor(private element: ElementRef, private messageDialogBoxService: MessageDialogBoxService, public dataService: DataService){
-    this.vari = this.dataService.returnLanguage();
+  constructor(private element: ElementRef, private messageDialogBoxService: MessageDialogBoxService, public angularDataService: AngularDataService){
+    this.vari = this.angularDataService.returnLanguage();
   }
 
   @HostListener('blur', ['$event']) onBlur($event) {
@@ -36,7 +36,7 @@ export class ValidateNumber{
         }
       }
       if (decimalIndex == 0 && valid) {
-        this.element.nativeElement.value('0' + value);
+        this.element.nativeElement.value = '0' + value;
       }
     }
     if (!valid) {

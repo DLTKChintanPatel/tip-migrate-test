@@ -8,7 +8,7 @@ import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import BaseComponentController from '../../baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
@@ -92,9 +92,9 @@ export class GtCalibrationSchedule extends BaseComponentController implements On
 
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
-    constructor(private gtCalibrationScheduleService: GtCalibrationScheduleService, dataService: DataService,
+    constructor(private gtCalibrationScheduleService: GtCalibrationScheduleService, angularDataService: AngularDataService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtCalibrationSchedule", dataService, uiRouter, null, tipSharedService);
+        super("gtCalibrationSchedule", angularDataService, uiRouter, null, tipSharedService);
         this.record = {};
     }
 

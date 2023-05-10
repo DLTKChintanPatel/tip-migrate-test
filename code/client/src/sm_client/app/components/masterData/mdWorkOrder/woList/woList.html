@@ -7,7 +7,7 @@
     </div>
     <div style="margin-top: 5px;">
 
-        <tip-grid-angular
+        <tip-grid
         #woListGrid
         [gridContainer]="woListGridContainer"
         [gridConfig]="woListGridConfig"
@@ -16,7 +16,7 @@
         [gridHelper]="woListGridHelper"
         [lang]="vari[0]"
         >
-        </tip-grid-angular>
+        </tip-grid>
     </div>
 </div>
 
@@ -48,7 +48,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-8">
                         <label>{{vari[0].PRIORITY_SEQUENCE}}</label>
-                        <input type="text" validateNumber [(ngModel)]="prioritySequence" class="form-control" readonly
+                        <input type="text" validate-number [(ngModel)]="prioritySequence" class="form-control" readonly
                         (focus)="helpModalListener(vari[0].PRIORITY_SEQUENCE, 'PRIORITY_SEQUENCE', 'c777cbc85a4a93ca1ca29feab68552cbfcd515976877b153ee56d3b78d27df2f:2')" />
                     </div>
                 </div>

@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { SfeWorkOrderPriorityFormViewService } from './sfeWorkOrderPriorityFormView.service';
 import { SfeWorkOrderPriorityDomain } from '../sfeWorkOrderPriority.domain';
@@ -19,7 +19,7 @@ import { SfeWorkOrderPriority } from 'src/sm_client/app/common/dataservice/domai
 })
 export class SfeWorkOrderPriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
     sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SfeWorkOrderPriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -30,14 +30,14 @@ export class SfeWorkOrderPriorityFormView extends BaseComponentController implem
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService, dataService: DataService,
+    constructor(sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService, angularDataService: AngularDataService,
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("sfeWorkOrderPriorityFormView", dataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
+        super("sfeWorkOrderPriorityFormView", angularDataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
 
         this.sfeWorkOrderPriorityFormViewService = sfeWorkOrderPriorityFormViewService;
         this.domain = sfeWorkOrderPriorityDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

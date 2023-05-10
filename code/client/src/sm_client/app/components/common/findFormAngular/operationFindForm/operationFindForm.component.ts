@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { MfgPlanFindFormComponent } from '../mfgPlanFindForm/mfgPlanFindForm.component';
 import { FindFormSaveQueryComponent } from '../../../tipBasicComponents/findFormSaveQuery/findFormSaveQuery.component';
@@ -27,7 +26,6 @@ export class OperationFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<OperationFindFormEvent>();
     multiSelect: boolean = false;
     findForm: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -45,13 +43,12 @@ export class OperationFindFormComponent implements OnInit {
     fixedAppliesTo?: boolean;
     @ViewChild(MfgPlanFindFormComponent ) mfgPlanFindFormComponent  : MfgPlanFindFormComponent ;
     
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findForm = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
-        this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
-        this.ocMRU = this.dataService.getMRUList( "operationMRU" );
+        this.userData = angularDataService.getUser().getUserData();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.ocMRU = this.angularDataService.getMRUList( "operationMRU" );
         this.setupDone = false;
         this.disableAllAppliesToFields = false;
 	}
@@ -81,21 +78,21 @@ export class OperationFindFormComponent implements OnInit {
 
     setup () {
         // this.saveQueryFindForm.initializeFindFormSaveQuery("findForm");
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser()?.getUserData();
         this.methodTypes = [];
         if (!this.lang) {
-            this.lang = this.dataService.returnLanguage();
+            this.lang = this.angularDataService.returnLanguage();
         }
         this.findForm = {};
 
         if ( !this.setupDone ) {
 
-            this.ocMRU = this.dataService.getMRUList( "operationMRU" );
+            this.ocMRU = this.angularDataService.getMRUList( "operationMRU" );
             this.addOperationMethodOption("","");
             this.addOperationMethodOption("I",  this.lang.IP_INSPECTION)
             this.addOperationMethodOption("S", this.lang.SIMPLE_PF_INSPECT);
 
-            if (!(this.lookupParams.launchExternalTypeList && this.lookupParams.launchExternalTypeList?.length > 0)) {
+            if (!(this.lookupParams?.launchExternalTypeList && this.lookupParams?.launchExternalTypeList?.length > 0)) {
                 this.addOperationMethodOption("N", this.lang.NORMAL_MANUFACTURING);
                 this.addOperationMethodOption("P", this.lang.PARENT_OPERATION);
             }
@@ -105,30 +102,30 @@ export class OperationFindFormComponent implements OnInit {
         this.setAppliesToCheckbox();
         this.findForm.operationCode = "";
         this.findForm.operationDesc = "";
-        this.findForm.planNumber = this.lookupParams.planNumber;
+        this.findForm.planNumber = this.lookupParams?.planNumber;
         this.findForm.launchExternalType = "";
         this.findForm.reworkStep = undefined;
         this.findForm.opControlInspection = undefined;
         this.findForm.opControlManufacturing = undefined;
         this.findForm.opControlOsp = undefined;
-        this.fixedPlanNumber = this.lookupParams.fixedPlanNumber;
+        this.fixedPlanNumber = this.lookupParams?.fixedPlanNumber;
 
-        this.disableAllAppliesToFields = this.lookupParams.disableAllAppliesToFields && this.lookupParams.disableAllAppliesToFields == "T" ? true : false;
-        if (this.lookupParams.allowGrpOpCompletion) {
-            this.findForm.allowGrpOpCompletion = this.lookupParams.allowGrpOpCompletion;
+        this.disableAllAppliesToFields = this.lookupParams?.disableAllAppliesToFields && this.lookupParams?.disableAllAppliesToFields == "T" ? true : false;
+        if (this.lookupParams?.allowGrpOpCompletion) {
+            this.findForm.allowGrpOpCompletion = this.lookupParams?.allowGrpOpCompletion;
         }
     }
 
        setAppliesToCheckbox() {
-        if (this.lookupParams.appliesTo && this.lookupParams.appliesTo?.length > 0) {
+        if (this.lookupParams?.appliesTo && this.lookupParams?.appliesTo?.length > 0) {
             this.fixedAppliesTo = true;
-            this.findForm.appliesToIp = this.lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1 ? true : undefined;
-            this.findForm.appliesToRouting = this.lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1 ? true : undefined;
+            this.findForm.appliesToIp = this.lookupParams?.appliesTo.indexOf("APPLIES_TO_IP") != -1 ? true : undefined;
+            this.findForm.appliesToRouting = this.lookupParams?.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1 ? true : undefined;
             // TWJ-2061 All applies to need to be set to ignore with the exception of the "Traceable Configuration" that needs to be set to 'F' when not launched as described below
-            this.findForm.appliesToTc = this.lookupParams.appliesTo.indexOf("APPLIES_TO_TC") != -1 ? true : false;
-            this.findForm.appliesToNc = this.lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1 ? true : undefined;
-            this.findForm.appliesToMfg = this.lookupParams.appliesTo.indexOf("APPLIES_TO_MFG") != -1 ? true : undefined;
-        } else if (!this.lookupParams.unsetAll && this.lookupParams.disableAllAppliesToFields != 'T') {
+            this.findForm.appliesToTc = this.lookupParams?.appliesTo.indexOf("APPLIES_TO_TC") != -1 ? true : false;
+            this.findForm.appliesToNc = this.lookupParams?.appliesTo.indexOf("APPLIES_TO_NC") != -1 ? true : undefined;
+            this.findForm.appliesToMfg = this.lookupParams?.appliesTo.indexOf("APPLIES_TO_MFG") != -1 ? true : undefined;
+        } else if (!this.lookupParams?.unsetAll && this.lookupParams?.disableAllAppliesToFields != 'T') {
             this.fixedAppliesTo = undefined;
             this.findForm.appliesToIp = false;
             this.findForm.appliesToRouting = false;
@@ -322,11 +319,11 @@ export class OperationFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
        
         if (this.findForm.operationCode) {
-            this.dataService.addMRUEntry("operationMRU", this.findForm.operationCode);
+            this.angularDataService.addMRUEntry("operationMRU", this.findForm.operationCode);
         }
 
             let params = {
-                "businessUnit":           this.dataService.getUser().getUserData().businessUnit,
+                "businessUnit":           this.angularDataService.getUser().getUserData().businessUnit,
                 "operationCode":          this.findForm.operationCode,
                 "operationDesc":          this.findForm.operationDesc,
                 "planNumber":             this.findForm.planNumber,
@@ -384,6 +381,7 @@ export class OperationFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
+        this.setAppliesToCheckbox();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

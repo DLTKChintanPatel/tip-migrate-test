@@ -6,7 +6,7 @@ import { NcProcessReportTypeBodyAndClosingService } from './ncProcessReportTypeB
 import { NcProcessReportTypeDomain } from '../ncProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -21,7 +21,7 @@ import {
 })
 export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeBodyAndClosingService: NcProcessReportTypeBodyAndClosingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) closeZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
-    constructor(ncProcessReportTypeBodyAndClosingService: NcProcessReportTypeBodyAndClosingService, dataService: DataService,
+    constructor(ncProcessReportTypeBodyAndClosingService: NcProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("ncProcessReportTypeBodyAndClosing", dataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("ncProcessReportTypeBodyAndClosing", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.ncProcessReportTypeBodyAndClosingService = ncProcessReportTypeBodyAndClosingService;
         this.domain = ncProcessReportTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
 

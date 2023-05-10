@@ -9,7 +9,7 @@ import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/doma
 import { ChEvaluationDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model";
 import { ChLetterListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model";
 import { StandardDispDTO } from "src/sm_client/app/common/dataservice/dto/standardDispDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
@@ -280,10 +280,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
             this.saveCustomElementsData(this.chEvaluation.chLetter);
-            // this.validateChEvaluationData().then( () => {   //Uncommented in current commit
-            this.saveData();
-            // }, () => {
-            // } );
+            this.validateChEvaluationData().then( () => {   //Uncommented in current commit
+                this.saveData();
+            }, () => { } );
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
@@ -318,8 +317,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             "bindValue":  "standardDispoModalValue"
         };
 
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         })
 
@@ -351,10 +350,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     initGridHelpers(): void {
-        this.serialAssignGridHelper = new GridHelper(this.tipSharedService.dataService, this.serialAssignGridContainer, this.serialAssignGridGenericName, this.serialAssignDataGrid.getGridInstance());
-        this.loginIdGridHelper = new GridHelper(this.tipSharedService.dataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
-        this.standardDispGridHelper = new GridHelper(this.tipSharedService.dataService, this.standardDispoGridContainer, this.standardDispGridGenericName, this.standardDispDataGrid.getGridInstance());
-        this.letterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.letterListGridContainer, this.letterListGridGenericName, this.letterListDataGrid.getGridInstance());
+        this.serialAssignGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.serialAssignGridContainer, this.serialAssignGridGenericName, this.serialAssignDataGrid.getGridInstance());
+        this.loginIdGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdContainer, this.loginIdGridGenericName, this.loginIdDataGrid.getGridInstance());
+        this.standardDispGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.standardDispoGridContainer, this.standardDispGridGenericName, this.standardDispDataGrid.getGridInstance());
+        this.letterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.letterListGridContainer, this.letterListGridGenericName, this.letterListDataGrid.getGridInstance());
     }
 
 
@@ -1099,14 +1098,13 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     validateChEvaluationData (): Promise<any> {
-        // $log.info("validateChEvaluationData");
+        this.origIdx = this.currentNumber;
+        let promise1 = this.preloadAllMemos();
         return new Promise<any>((resolve, reject) => {
-            this.origIdx = this.currentNumber;
-            let promise1 = this.preloadAllMemos();
             promise1.then( () => {
                 this.validateChEvaluationRequired( 0, resolve, reject );
             }, () => {
-                reject( "chEvaluation not valid" );
+                reject("chEvaluation not valid");
             } );
         });
     }
@@ -1168,16 +1166,20 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
             this.validateChEvaluationRequired( index + 1, resolve, reject );
         } else {
-            // let previousLetter = lodash.cloneDeep(this.chEvaluation.chLetter);
-            this.currentNumber = this.origIdx;
-            this.chEvaluation = this.getChEvaluation( this.currentNumber );
-            // if( previousLetter != this.chEvaluation.chLetter ) {
-            this.loadCustomElementsData(this.chEvaluation.chLetter);
-            // }
-            // this.checkModifyChEvaluation();   ////TODO
-            this.updateViews();
-            resolve( [] );
+            this.loadSavedChEvaluation(resolve);
         }
+    }
+
+    loadSavedChEvaluation(resolve: Function): void {
+        // let previousLetter = lodash.cloneDeep(this.chEvaluation.chLetter);
+        this.currentNumber = this.origIdx;
+        this.chEvaluation = this.getChEvaluation( this.currentNumber );
+        // if( previousLetter != this.chEvaluation.chLetter ) {
+        this.loadCustomElementsData(this.chEvaluation.chLetter);
+        // }
+        // this.checkModifyChEvaluation();   ////TODO
+        this.updateViews();
+        resolve( [] );
     }
 
     validateQty (): Promise<any> {
@@ -1879,10 +1881,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.updateRecordsToElementsRelation();
         let chType = this.chTypeObject.chType;
         let typeRev = this.chTypeObject.typeRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView );
-        let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView );
-        let commentView = uiLayoutUtils.getViewWithoutDataSources( this.commentView );
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView );
+        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView, true );
+        let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView, true );
+        let commentView = uiLayoutUtils.getViewWithoutDataSources( this.commentView, true );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
 
         let uiLayout = { "generalView": generalView, "standardView": standardView, "commentView": commentView, "adminDrawerView": CHDrawerView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.

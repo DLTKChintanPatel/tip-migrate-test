@@ -6,11 +6,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import angular from 'angular';
-import { getGridInstance } from './grid/grid.controller';
-import { getTreeListInstance } from './treeList/treeList.controller';
-import Enums from './common/enums';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../common/dataservice/dataService';
 import { Transition, UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
@@ -31,6 +27,9 @@ import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/inter
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../utils/dateUtils';
 import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/check_box';
+import { Enums } from './common/enums-angular';
+import { AppDomain } from '../app.domain';
+import { AngularDataService } from '../common/dataservice/angularDataService.service';
 
 
 export type StateTransitionInfo = {
@@ -67,19 +66,19 @@ class BaseComponentController {
     warningMessage: any;
     lang: any;
     deregisterTransitionOnStart?: Function;
-    deregisterLogOutListener?: Function;
-    deregisterLanguageListener?: Function;
     selectedGridColumnsWithOriginalOrder: any;
-    rootScope: any;
     private eventQueueServiceSubscriptions: Subscription[];
     supplierRestrictionObj: SupplierRestrictionObj;
     lookUpMap: any;
     workOrderStatusList: any;
     workOrderStatusListWithEmptyString: any;
+    appDomain: AppDomain;
+    angularDataService: AngularDataService;
 
-    constructor(public name: string, public dataService: DataService, public uiRouter: UIRouter,
+    constructor(public name: string, angularDataService: AngularDataService, public uiRouter: UIRouter,
         domain: DomainInterface|null, public tipSharedService: TipSharedService) {
-        USER.set(this, dataService.getUser());
+        this.angularDataService = angularDataService;
+        USER.set(this, this.angularDataService.getUser());
         this.initialize();
         this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
         this.stateToList = [ "app.transfer", "app.dashboard", /*"app.auditscheduling",*/ "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
@@ -89,10 +88,10 @@ class BaseComponentController {
         this.configListMap = {};
         this.securityGroups = {};
         this.enums = new Enums();
-        this.rootScope = this.tipSharedService?.rootScope;
+        this.appDomain = tipSharedService?.appDomain;
         this.eventQueueServiceSubscriptions = [];
         //Added to clear domain on business Unit change
-        this.userData = dataService.getUser() ? dataService.getUser().getUserData() : null;
+        this.userData = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData() : null;
         if (domain) {
             if (this.userData) {
                 if(domain.shouldClear(this.userData)) {
@@ -100,7 +99,7 @@ class BaseComponentController {
                 }
             }
         }
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         if (!this.vari) {
            this.initLanguage();
         }
@@ -132,8 +131,8 @@ class BaseComponentController {
 
         this.beforeunloadHandler = () => {
             $log.info("CAPTURED beforeUnload event.");
-            if (this.dataService.deleteOnUnload) {
-                this.dataService.deleteFilesFromDirectory();
+            if (this.angularDataService.deleteOnUnload) {
+                this.angularDataService.deleteFilesFromDirectory();
             }
             this.cleanup("tip:download");
         };
@@ -174,7 +173,7 @@ class BaseComponentController {
     }
 
     deregisterAllEvents() {
-        const deregisterFunctions = [this.deregisterTransitionOnStart, this.deregisterLogOutListener, this.deregisterLanguageListener]
+        const deregisterFunctions = [this.deregisterTransitionOnStart]
         deregisterFunctions
             .filter(func => Boolean(func))
             .forEach(func => func());
@@ -203,50 +202,56 @@ class BaseComponentController {
         makeAllTipUsedModalResizableAndDraggable()
     }
 
-    initLanguage() {
-        if (!this.dataService.returnLanguage()) {
-            let hasLangObj = this.dataService.getUser() ?  this.dataService.getUser().getUserData().hasLangObj : false;
-            if (!hasLangObj || (!this.dataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
-                let loginId = this.dataService.getUser() ? this.dataService.getUser().getUserData().loginId : null;
-                let loginIdObj = { "loginId": loginId, "authenticated": !!this.dataService.getUser() };
-                this.dataService.getLanguagePreferanceFromDB(loginIdObj).then(result => {
-                    let tempLData = null;
-                    let availablelanguages = result.data.langList;
-                    let selectedLanguage = null;
-                    for (var i = 0; i < result.data.langList.length; i++) {
-                        if (result.data.langList[i].isEnabled == true) {
-                            selectedLanguage = result.data.langList[i].langLocale;
+    initLanguage(): Promise<void> {
+        if (!this.angularDataService.returnLanguage()) {
+            let hasLangObj = this.angularDataService.getUser() ?  this.angularDataService.getUser().getUserData().hasLangObj : false;
+            if (!hasLangObj || (!this.angularDataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
+                let loginId = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData().loginId : null;
+                let loginIdObj = { "loginId": loginId, "authenticated": !!this.angularDataService.getUser() };
+                return firstValueFrom(this.angularDataService.getLanguagePreferanceFromDB(loginIdObj)
+                    .pipe(map(response => response.body)))
+                    .then(result => {
+                        let tempLData = null;
+                        let availablelanguages = result.langList;
+                        let selectedLanguage = null;
+                        for (var i = 0; i < result.langList.length; i++) {
+                            if (result.langList[i].isEnabled == true) {
+                                selectedLanguage = result.langList[i].langLocale;
+                            }
                         }
-                    }
-                    if (!selectedLanguage) {
-                        selectedLanguage = 'en_US';
-                    }
-                    let langObj = {
-                        "language": selectedLanguage
-                    };
-                    this.locale = selectedLanguage;
-                    tempLData = { "workorder": [], "language": selectedLanguage };
-                    this.dataService.getLanguage(langObj).then(resultLang => {
-                        this.language = resultLang.data;
-                        this.dataService.setLanguage(this.language); //alert("usersvc",this.language);
-                        if (this.dataService.getUser()) {
-                            this.dataService.getUser().getUserData().hasLangObj = true;
-                        } else {
-                            this.hasLanguageLoadedForUnAuthenticated = true;
+                        if (!selectedLanguage) {
+                            selectedLanguage = 'en_US';
                         }
-                        this.setLanguage();
-                        this.waitForLanguage(1);
-                    });
+                        let langObj = {
+                            "language": selectedLanguage
+                        };
+                        this.locale = selectedLanguage;
+                        tempLData = { "workorder": [], "language": selectedLanguage };
+                        return firstValueFrom(this.angularDataService.getLanguage(langObj)
+                            .pipe(map(response => response.body)))
+                            .then(resultLang => {
+                                this.language = resultLang;
+                                this.angularDataService.setLanguage(this.language); //alert("usersvc",this.language);
+                                if (this.angularDataService.getUser()) {
+                                    this.angularDataService.getUser().getUserData().hasLangObj = true;
+                                } else {
+                                    this.hasLanguageLoadedForUnAuthenticated = true;
+                                }
+                                this.setLanguage();
+                                this.waitForLanguage(1);
+                        });
                 });
             } else {
                 this.setLanguage();
             }
+        } else {
+            return Promise.resolve();
         }
     }
 
     waitForLanguage(loop) {
         $log.info("waitForLanguage", loop);
-        if (!this.dataService.returnLanguage() && loop < 20) {
+        if (!this.angularDataService.returnLanguage() && loop < 20) {
             setTimeout(() => {
                 this.waitForLanguage(++loop);
             }, 100);
@@ -256,11 +261,11 @@ class BaseComponentController {
     }
 
     languageReady() {
-        this.rootScope.$broadcast('LANGUAGE_READY');
+        this.appDomain.dispatchEvent('LANGUAGE_READY');
     }
 
     setLanguage() {
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     objectIsNullOrEmpty(obj) {
@@ -392,7 +397,7 @@ class BaseComponentController {
     }
 
     springlogout() {
-        this.dataService.springLogout().then(() => {
+        this.angularDataService.springLogout().subscribe(() => {
             let link = window.location.href;
             if (link.includes("/sfe/")) {
                 window.location.replace("./../sfe/login.html");
@@ -410,8 +415,8 @@ class BaseComponentController {
         $log.info("Component Logout");
         let user = this.getUser();
         if (dologout) {
-            this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
-            this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
+            this.angularDataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
+            this.angularDataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
             if (this && this.userData && this.userData.samlUser) {
                 this.samlUserLogout();
             }
@@ -467,7 +472,7 @@ class BaseComponentController {
             return;
         }
         if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
-            self.dataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig[gridContainer].configPk).then(result => {
+            self.angularDataService.deleteGridLayoutCofig(self.selectedGridLayoutConfig[gridContainer].configPk).then(result => {
                 if (!result.data.message) {
                     self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function (el) {
                         return el.value !== self.selectedGridLayoutConfig[gridContainer].configPk;
@@ -489,43 +494,12 @@ class BaseComponentController {
         return field == undefined || field == null || field === "";
     }
 
-    restoreOriginalGridConfig(gridContainer) {
-        let dataGrid = getGridInstance(gridContainer);
-        if (!dataGrid) {
-            return;
-        }
-
-        let columns = [];
-        if (this.selectedGridColumnsWithOriginalOrder && this.selectedGridColumnsWithOriginalOrder.length > 0) {
-            columns = this.selectedGridColumnsWithOriginalOrder;
-        } else {
-            columns = dataGrid.option("columns");
-        }
-
-        dataGrid.beginUpdate();
-        dataGrid.clearGrouping();
-        dataGrid.clearSorting();
-        dataGrid.clearFilter();
-
-        let columnSize = columns.length;
-        for (let columnIndex = 0; columnIndex < columnSize; columnIndex++) {
-            dataGrid.columnOption(columns[columnIndex].dataField, "visibleIndex", columnIndex);
-            dataGrid.columnOption(columns[columnIndex].dataField, "visible", true);
-        }
-        let visibleColumns = dataGrid.getVisibleColumns();
-        dataGrid.option().customizeColumns(visibleColumns);
-        dataGrid.option("columns", visibleColumns);
-
-        dataGrid.endUpdate();
-        dataGrid.refresh();
-    }
-
     onInitializedGridConfigList(gridContainer, genericConfigName, configList, instance) {
         this.gridConfigList[gridContainer] = configList;
         this.configListMap[gridContainer] = {};
-        this.dataService.getGridLayoutConfigList(this.getUser(), genericConfigName).then(data => {
+        this.angularDataService.getGridLayoutConfigList(this.getUser(), genericConfigName).then(data => {
             if (data) {
-                this.userData = this.dataService.getUser().getUserData();
+                this.userData = this.angularDataService.getUser().getUserData();
                 //Create a configuration list to display in dropdown list
                 for (var i = 0; i < data.length; i++) {
                     this.gridConfigList[gridContainer].push({ "value": data[i].gUserSettingsPk, "text": data[i].configName });
@@ -597,86 +571,6 @@ class BaseComponentController {
         gridInstance.state(this.configListMap[gridContainer][selectedValue].ldata);
     }
 
-    saveGridConfigOkClick(confirm, gridContainer, genericConfigName, pageScope, pivot) {
-        hideModal('#' + gridContainer + 'Config');
-        hideModal('#' + gridContainer + 'SavePrompt');
-        let self = pageScope;
-        let overWriteConfigPk = null;
-        for (let config in self.configListMap[gridContainer]) {
-            if (self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName) {
-                if (!confirm) {
-                    this.warningMessage = this.lang.CONFIG_OVERWRITE_WARN;
-                    showModal('#' + gridContainer + 'SavePrompt');
-                    return;
-                } else {
-                    if (!self.configListMap[gridContainer][config].canEdit) {
-                        this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
-                        showModal('#' + gridContainer + 'Warn');
-                        return;
-                    } else {
-                        overWriteConfigPk = config;
-                    }
-                }
-            }
-        }
-        let gridSetting = {};
-        if (pivot) {
-            gridSetting = pivot.pivotgridfieldchooser.dataSource.state();
-        } else {
-            gridSetting = getGridInstance(gridContainer).state();
-        }
-        //Create list of security group in which grid config is set as public
-        let securityGroups = [];
-        for (var element in self.securityGroups[gridContainer]) {
-            if (self.securityGroups[gridContainer][element]) {
-                securityGroups.push(element);
-            }
-        }
-        if (self.selectedGridLayoutConfig[gridContainer].isPublic && securityGroups.length == 0) {
-            this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
-            showModal('#' + gridContainer + 'Warn');
-            return;
-        }
-        let configPk = self.selectedGridLayoutConfig[gridContainer].configPk || overWriteConfigPk;
-        //Save the settings in database
-        self.dataService.updateGridLayoutCofig(self.getUser(), genericConfigName, configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
-            if (!result.data.message && result.data.success) {
-                let newConfig = {
-                    "configName":      self.selectedGridLayoutConfig[gridContainer].configName,
-                    "gUserSettingsPk": result.data.gUserSettingsPk,
-                    "isPublic":        self.selectedGridLayoutConfig[gridContainer].isPublic,
-                    "ldata":           gridSetting,
-                    "canEdit":         self.selectedGridLayoutConfig[gridContainer].canEdit,
-                    "securityGroups":  securityGroups
-                };
-                //Update the map with changed configuration
-                delete self.configListMap[gridContainer][result.data.gUserSettingsPk];
-                self.configListMap[gridContainer][result.data.gUserSettingsPk] = newConfig;
-                self.selectedGridLayoutConfig[gridContainer].configPk = result.data.gUserSettingsPk;
-
-                //If created config is new then add it in dropdown selection list
-                let found = false;
-                for (var elem in self.gridConfigList[gridContainer]) {
-                    if (self.gridConfigList[gridContainer][elem].value === self.selectedGridLayoutConfig[gridContainer].configPk) {
-                        found = true;
-                    }
-                }
-                if (!found) {
-                    self.gridConfigList[gridContainer].push({
-                        "value": self.selectedGridLayoutConfig[gridContainer].configPk,
-                        "text":  self.selectedGridLayoutConfig[gridContainer].configName
-                    });
-                }
-                if (!found || confirm) {
-                    //Update the selectbox datasource
-                    self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
-                    //Set current config as active in select box
-                    self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
-                }
-            }
-        });
-    }
-
     flashSelectedGridConfig(gridContainer, pageScope) {
         let self = pageScope;
         let newConfig = {
@@ -701,75 +595,76 @@ class BaseComponentController {
         self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
     }
 
-    saveTreeListConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
-        hideModal('#' + gridContainer + 'Config');
-        hideModal('#' + gridContainer + 'SavePrompt');
-        let self = pageScope;
-        for (let config in self.configListMap[gridContainer]) {
-            if (self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName) {
-                if (!confirm) {
-                    this.warningMessage = this.lang.CONFIG_OVERWRITE_WARN;
-                    showModal('#' + gridContainer + 'SavePrompt');
-                    return;
-                } else {
-                    if (!self.configListMap[gridContainer][config].canEdit) {
-                        this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
-                        showModal('#' + gridContainer + 'Warn');
-                        return;
-                    }
-                }
-            }
-        }
+    // found no usage
+    // saveTreeListConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
+    //     hideModal('#' + gridContainer + 'Config');
+    //     hideModal('#' + gridContainer + 'SavePrompt');
+    //     let self = pageScope;
+    //     for (let config in self.configListMap[gridContainer]) {
+    //         if (self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName) {
+    //             if (!confirm) {
+    //                 this.warningMessage = this.lang.CONFIG_OVERWRITE_WARN;
+    //                 showModal('#' + gridContainer + 'SavePrompt');
+    //                 return;
+    //             } else {
+    //                 if (!self.configListMap[gridContainer][config].canEdit) {
+    //                     this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
+    //                     showModal('#' + gridContainer + 'Warn');
+    //                     return;
+    //                 }
+    //             }
+    //         }
+    //     }
 
-        let gridSetting = getTreeListInstance(gridContainer).state();
-        //Create list of security group in which grid config is set as public
-        let securityGroups = [];
-        for (var element in self.securityGroups[gridContainer]) {
-            if (self.securityGroups[gridContainer][element]) {
-                securityGroups.push(element);
-            }
-        }
-        if (self.selectedGridLayoutConfig[gridContainer].isPublic && securityGroups.length == 0) {
-            this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
-            showModal('#' + gridContainer + 'Warn');
-            return;
-        }
-        //Save the settings in database
-        self.dataService.updateGridLayoutCofig(self.getUser(), genericConfigName, self.selectedGridLayoutConfig[gridContainer].configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
-            if (!result.data.message && result.data.success) {
-                let newConfig = {
-                    "configName":      self.selectedGridLayoutConfig[gridContainer].configName,
-                    "gUserSettingsPk": result.data.gUserSettingsPk,
-                    "isPublic":        self.selectedGridLayoutConfig[gridContainer].isPublic,
-                    "ldata":           gridSetting,
-                    "canEdit":         self.selectedGridLayoutConfig[gridContainer].canEdit,
-                    "securityGroups":  securityGroups
-                };
-                //Update the map with changed configuration
-                delete self.configListMap[gridContainer][result.data.gUserSettingsPk];
-                self.configListMap[gridContainer][result.data.gUserSettingsPk] = newConfig;
-                self.selectedGridLayoutConfig[gridContainer].configPk = result.data.gUserSettingsPk;
+    //     // let gridSetting = getTreeListInstance(gridContainer).state();
+    //     //Create list of security group in which grid config is set as public
+    //     let securityGroups = [];
+    //     for (var element in self.securityGroups[gridContainer]) {
+    //         if (self.securityGroups[gridContainer][element]) {
+    //             securityGroups.push(element);
+    //         }
+    //     }
+    //     if (self.selectedGridLayoutConfig[gridContainer].isPublic && securityGroups.length == 0) {
+    //         this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
+    //         showModal('#' + gridContainer + 'Warn');
+    //         return;
+    //     }
+    //     //Save the settings in database
+    //     self.angularDataService.updateGridLayoutCofig(self.getUser(), genericConfigName, self.selectedGridLayoutConfig[gridContainer].configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
+    //         if (!result.data.message && result.data.success) {
+    //             let newConfig = {
+    //                 "configName":      self.selectedGridLayoutConfig[gridContainer].configName,
+    //                 "gUserSettingsPk": result.data.gUserSettingsPk,
+    //                 "isPublic":        self.selectedGridLayoutConfig[gridContainer].isPublic,
+    //                 "ldata":           gridSetting,
+    //                 "canEdit":         self.selectedGridLayoutConfig[gridContainer].canEdit,
+    //                 "securityGroups":  securityGroups
+    //             };
+    //             //Update the map with changed configuration
+    //             delete self.configListMap[gridContainer][result.data.gUserSettingsPk];
+    //             self.configListMap[gridContainer][result.data.gUserSettingsPk] = newConfig;
+    //             self.selectedGridLayoutConfig[gridContainer].configPk = result.data.gUserSettingsPk;
 
-                //If created config is new then add it in dropdown selection list
-                let found = false;
-                for (var elem in self.gridConfigList[gridContainer]) {
-                    if (self.gridConfigList[gridContainer][elem].value === self.selectedGridLayoutConfig[gridContainer].configPk) {
-                        found = true;
-                    }
-                }
-                if (!found) {
-                    self.gridConfigList[gridContainer].push({
-                        "value": self.selectedGridLayoutConfig[gridContainer].configPk,
-                        "text":  self.selectedGridLayoutConfig[gridContainer].configName
-                    });
-                    //Update the selectbox datasource
-                    self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
-                    //Set current config as active in select box
-                    self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
-                }
-            }
-        });
-    }
+    //             //If created config is new then add it in dropdown selection list
+    //             let found = false;
+    //             for (var elem in self.gridConfigList[gridContainer]) {
+    //                 if (self.gridConfigList[gridContainer][elem].value === self.selectedGridLayoutConfig[gridContainer].configPk) {
+    //                     found = true;
+    //                 }
+    //             }
+    //             if (!found) {
+    //                 self.gridConfigList[gridContainer].push({
+    //                     "value": self.selectedGridLayoutConfig[gridContainer].configPk,
+    //                     "text":  self.selectedGridLayoutConfig[gridContainer].configName
+    //                 });
+    //                 //Update the selectbox datasource
+    //                 self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
+    //                 //Set current config as active in select box
+    //                 self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
+    //             }
+    //         }
+    //     });
+    // } 
 
     /* Grid stuff ends*/
 
@@ -906,11 +801,6 @@ class BaseComponentController {
                 });
             }
         }
-    }
-
-    setVisibility(gridContainer, dataField, shouldDisplay) {
-        let dataGrid = getGridInstance( gridContainer );
-        dataGrid.columnOption(dataField, 'visible', shouldDisplay);
     }
 
     performActionFromBarcode(id, isClickable) {
@@ -1104,9 +994,9 @@ class BaseComponentController {
                 "rStatus":      'A',
                 "mtsn":         mtsn
             };
-            const result = await this.dataService.getMemoText( params );
-            if(result.data) {
-                return result.data
+            const result = await firstValueFrom(this.angularDataService.getMemoText( params ).pipe(map(response => response.body)));
+            if(result) {
+                return result
             }
         }
         return {};
@@ -1133,8 +1023,10 @@ class BaseComponentController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = destBusinessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
 
-            const result = await this.dataService.copyAttachments( copyAttachmentsDTO )
-            return result.data;
+            const result = await firstValueFrom(this.angularDataService.copyAttachments( copyAttachmentsDTO ));
+            if(result) {
+                return result
+            }
         }
         return 0;
     }
@@ -1167,7 +1059,7 @@ class BaseComponentController {
      *
      */
     addLogoutEventListener(listener?) {
-        this.deregisterLogOutListener = this.rootScope.$on('tip:logout', () => {
+        this.subscribeToEventQueueService(this.appDomain, 'tip:logout', () => {
             if (listener) {
                 listener();
             } else {
@@ -1185,9 +1077,21 @@ class BaseComponentController {
     }
 
     updateLanguageListener() {
-        this.deregisterLanguageListener = this.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
+    }
+
+    updateUserData(BU) {
+
+        // let userDatas = this.angularDataService.getUser().getUserData();
+        // userDatas.businessUnit = BU;
+        // this.angularDataService.getDefaultVNumbers().then(data => {
+        //     $log.info("vnumbers: " + data.data.vnumbers);
+        //     userDatas.suppliers = data.data.vnumbers;
+        // });
+        // console.log("Updated User Data", this.angularDataService.getUser().getUserData());
+        // MYSCOPE.get(this).$broadcast('CLEANGRID');
     }
 
     getSupplierRestrictionInformation(): SupplierRestrictionObj {
@@ -1236,7 +1140,7 @@ class BaseComponentController {
             "lockSN":       sn,
             "moduleCode":   moduleCode
         };
-        return this.dataService.recordLockStatus(params);
+        return firstValueFrom(this.angularDataService.recordLockStatus(params).pipe(map(response => response.body)));
     }
 
     handleRecordLockForSameUserOnNotificationArrived(data, moduleCode, {
@@ -1253,7 +1157,6 @@ class BaseComponentController {
         messageDialogBoxService: null,
     }) {
         return this.fetchRecordLockStatus(data.lockSn, moduleCode)
-            .then(result => result.data)
             .then(data => {
                 if (data.message) {
                     if (messageDialogBoxService) {
@@ -1402,9 +1305,8 @@ class BaseComponentController {
                 "loginId":      whoResp,
                 "businessUnit": businessUnit
             };
-            const result = await this.dataService.checkWhoRespInternal(params);
-            let data = result.data;
-            if (data) {
+            const result = await firstValueFrom(this.angularDataService.checkWhoRespInternal(params));
+            if (result) {
                 let isValid = this.userData.suppliers.indexOf(supplier) > -1;
                 if (isValid && siteCodeEnabled == 'T') {
                     isValid = this.userData.supplierSiteCodeMap[supplier].indexOf(siteCode) > -1;
@@ -1880,6 +1782,131 @@ class BaseComponentController {
                 "display": this.vari[0].COMPLETE
             }
         ];
+    }
+
+    getSFEUrlFromSFEMenuItem(menuItem) {
+        let sfeLoadUrl = "";
+        for (let item of menuItem) {
+            if (item.menuName != this.vari[0].SET_UP) {
+                sfeLoadUrl = this.findAndSetSFELoadURL(item.ul, null);
+                if (!isNullOrEmpty(sfeLoadUrl)) {
+                    break;
+                }
+            }
+        }
+        return sfeLoadUrl;
+    }
+
+        // Finding the first accessible shop floor menu item to redirect
+        findAndSetSFELoadURL(list, sfeLoadUrl) {
+            if (list) {
+                list.forEach(item => {
+                    if (isNullOrEmpty(sfeLoadUrl)) {
+                        if (item.li) {
+                            sfeLoadUrl = this.findAndSetSFELoadURL(item.li, sfeLoadUrl);
+                        } else if (item.ul) { // we may not need this
+                            sfeLoadUrl = this.findAndSetSFELoadURL(item.ul, sfeLoadUrl);
+                        } else if (item.url && item.isVisible) {
+                            sfeLoadUrl = item.url;
+                        }
+                    }
+                });
+            }
+            return sfeLoadUrl;
+        }
+
+        navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl) {
+            if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
+                document.title = "TIPQA";
+                this.uiRouter.stateService.go('app.dashboard');
+                return;
+            }
+            if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
+                document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
+                this.uiRouter.stateService.go('app.shopfloorexecution.sfelist',  {}, { "reload": true });
+                return;
+            }
+            if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.AMfrmAMAudit384 ) {
+                this.uiRouter.stateService.go('app.auditprocess.auditlist');
+                return;
+            }
+            if ( this.userData.licenseInfo.ca && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CAfrmCaProcess1 ) {
+                this.uiRouter.stateService.go('app.correctiveaction.calist');
+                return;
+            }
+            if ( this.userData.licenseInfo.ch && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CHfrmChProcess502 ) {
+                this.uiRouter.stateService.go('app.complainthandling.chlist');
+                return;
+            }
+            if ( this.userData.licenseInfo.dm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.DMfrmDmProcess646 ) {
+                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmlist');
+                return;
+            }
+            if ( this.userData.licenseInfo.ip && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.IPfrmIpInspect4 ) {
+                this.uiRouter.stateService.go('app.ipinspect.ipinspectlist');
+                return;
+            }
+            if ( this.userData.licenseInfo.nc && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.NCfrmNcProcess65 ) {
+                this.uiRouter.stateService.go('app.nonconformance.nclist');
+                return;
+            }
+            if ( this.userData.licenseInfo.ri && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
+                this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionlist');
+                return;
+            }
+            if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
+                this.uiRouter.stateService.go('app.suppliermaster.supplierquery');
+                return;
+            }
+            if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
+                this.uiRouter.stateService.go('app.suppliermanagement.letterdistribution');
+                return;
+            }
+            if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmCalcRating3 ) {
+                this.uiRouter.stateService.go('app.processmonthlyresults.receivingdelivery');
+                return;
+            }
+            if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3 ) {
+                this.uiRouter.stateService.go('app.suppliermanagement.purchasingdetail.gridview');
+                return;
+            }
+            if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ) {
+                this.uiRouter.stateService.go('app.suppliermanagement.supplierrecovery');
+                return;
+            }
+            if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3 ) {
+                this.uiRouter.stateService.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
+                return;
+            }
+            if ( this.userData.licenseInfo.tm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
+                this.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+                return;
+            }
+            if ( this.userData.licenseInfo.tcm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
+                this.uiRouter.stateService.go('app.inventorymaster.inventorymasterlist');
+                return;
+            }
+            if ( this.userData.licenseInfo.rsk && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RSKfrmRskProcess1114 ) {
+                this.uiRouter.stateService.go('app.riskmanagement.rsklist');
+                return;
+            }
+            if (workFlowTab == this.enums.MODULE_NAME.SFE) {
+                if (!isNullOrEmpty(sfeLoadUrl)) {
+                    this.uiRouter.stateService.go(sfeLoadUrl);
+                } else {
+                    this.uiRouter.stateService.go('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+                }
+            } else {
+                this.uiRouter.stateService.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+            }
+        }
+
+    canEditCommCritRelationRecordBasedOnBu(recordBu: string): boolean {
+        let canEdit: boolean = true;
+        if(recordBu != this.userData.businessUnit) {
+            canEdit = this.userData.masterBusinessUnit == recordBu;
+        }
+        return canEdit;
     }
 
 }

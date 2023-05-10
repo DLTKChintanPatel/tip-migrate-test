@@ -5,7 +5,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].PRODUCT_SUBGROUP}}</label>
                 <input type="text" maxlength="10" [disabled]="domain.viewOnly || !(domain?.currentSelectedRecord?.rstatus != 'I') || domain.newRecord != true"
-                class="form-control uppercase" [(ngModel)]="record.productSubgroup" (change)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                class="form-control uppercase" [(ngModel)]="record.productSubgroup" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].PRODUCT_SUBGROUP, 'Product_Sub_Group', 'b7a92a23f0624854c207a183b724045cbeb147bafb49f41f827551ea6aed5548:0')" >
             </div>
         </div>
@@ -15,7 +15,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="40" [disabled]="domain.viewOnly || !(domain?.currentSelectedRecord?.rstatus != 'I') || record.businessUnit != domain.businessUnit"
-                class="form-control" [(ngModel)]="record.productSubgroupDesc" (change)="domain.recordIsEdited()" name="none" autocomplete="off"
+                class="form-control" [(ngModel)]="record.productSubgroupDesc" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b7a92a23f0624854c207a183b724045cbeb147bafb49f41f827551ea6aed5548:1')" >
             </div>
         </div>

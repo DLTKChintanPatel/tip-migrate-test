@@ -26,6 +26,7 @@ import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
 import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from '../shopFloorExecution/shopFloorExecution.types';
+import lodash from 'lodash';
 
 export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS";
@@ -252,7 +253,7 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow: NcSQMListDTO): void {
+    setSelectedListRow(selectedListRow: any): void {
         this.selectedListRow = selectedListRow;
     }
 
@@ -265,6 +266,10 @@ export class NonconformanceDomain extends EventQueueService<NcDomainEvents, any>
     }
 
     setNcData (result: ExtendedNonconformanceDTO): void {
+        let notUpdateViews = lodash.get(this,"ncData.ncRecord.notUpdateViews",null);
+        if (notUpdateViews && result && result.ncRecord) {
+            result.ncRecord.notUpdateViews = true;
+        }
         this.ncData = result;
     }
 

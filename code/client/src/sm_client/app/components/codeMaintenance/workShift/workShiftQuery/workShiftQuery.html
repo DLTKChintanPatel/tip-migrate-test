@@ -1,4 +1,5 @@
-<div class=" white-bk" style="padding:20px" ng-keyup="$event.keyCode == 13 && queryData()">
+<!-- --ignore-html-conversion -->
+<div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
@@ -6,7 +7,7 @@
                     <dx-check-box [(value)]="domain.queryData.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{vari[0].INCLUDE_CHILD_BU}}></dx-check-box>
                 </span>
                 <label>
-                    <dx-check-box [(value)]="domain.active" ></dx-check-box>
+                    <dx-check-box [(value)]="domain.active" class="dx-check-box-font-fix" text={{vari[0].ACTIVE}}></dx-check-box>
                 </label>
                 <button class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
@@ -14,23 +15,24 @@
         </div>
     </div>
     
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vari[0].WORK_SHIFT}}</label>
-                <input type="text" class="form-control" [(ngModel)] ="domain.queryData.workShift" maxlength='20' capitalize="true" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].WORK_SHIFT, 'Work_Shift', '9c53270e91505c57ae73ed6502007946f39bbb9e447b5502251fe1ac59e717dc:0')" />
+    <div class="white-bk" (keyup.enter)="queryData()">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].WORK_SHIFT}}</label>
+                    <input type="text" class="form-control" [(ngModel)] ="domain.queryData.workShift" maxlength='20' capitalize="true" name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].WORK_SHIFT, 'Work_Shift', '9c53270e91505c57ae73ed6502007946f39bbb9e447b5502251fe1ac59e717dc:0')" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" [(ngModel)] ="domain.queryData.workShiftDesc" maxlength='60'  name="none" autocomplete="off"
+                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9c53270e91505c57ae73ed6502007946f39bbb9e447b5502251fe1ac59e717dc:1')" />
+                </div>
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" [(ngModel)] ="domain.queryData.workShiftDesc" maxlength='60'  name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9c53270e91505c57ae73ed6502007946f39bbb9e447b5502251fe1ac59e717dc:1')" />
-            </div>
-        </div>
-    </div>
-
 </div>

@@ -7,7 +7,7 @@ import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterIdentificationService } from "./gtMasterIdentification.service";
 import { GtMasterDomain, StroageType } from "../gtMaster.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
@@ -180,8 +180,8 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
         } );
 
-        this.tipSharedService.rootScope.$on( 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
         
         this.subscribeToEventQueueService(this.domain, 'GT_MASTER_PRINT_LABELS', () => {
@@ -781,7 +781,6 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
         } else {
             this.setElementState("toolNum", "T", "O", "T");
         }
-        this.setElementState("stockRoom", "F", gtType.locValidate, "F");
         this.setElementState("location", "F", gtType.locValidate, "F");
         this.setElementState("category", "F", gtType.categoryValidate, "F");
         this.setElementState("fedSupplyCode", "F", gtType.fedSupplyCodeValidate, "F");
@@ -1754,7 +1753,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             {
                 "id":                      "lineNumber",
                 "elementType":             "number",
-                "displayLabelID":          "PO_LINE",
+                "displayLabelID":          "PO_LINE_NUMBER",
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
@@ -2140,6 +2139,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 }
                 this.domain.gtMaster.toolNum = this.domain.gtMaster.toolNum + 'NEW';
             }
+            this.domain.headerToolNum = this.domain.gtMaster?.toolNum;
             this.domain.gtMaster.gtype = this.userData.gtData.gtype;
             this.domain.gtMaster.stockRoom = this.userData.gtData.stockRoom;
             this.domain.gtMaster.toolNumCost = 0;
@@ -2505,7 +2505,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     }
 
     constructDownloadCvsForm (rows) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        this.API_BASE_URL = this.angularDataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'gt/downloadTransactionOutCSV';
         var form = document.createElement( "form" );
         form.target = '_blank';
@@ -2551,7 +2551,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
     }
 
     constructDownloadForm (rows) {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        this.API_BASE_URL = this.angularDataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'gt/downloadTransactionOutPDF';
         var form = document.createElement( "form" );
         form.target = '_blank';

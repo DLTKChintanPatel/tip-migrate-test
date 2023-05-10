@@ -2,7 +2,7 @@
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {WorkOrderTypeDomain} from "../workOrderType.domain";
@@ -19,22 +19,22 @@ import {WorkOrderTypeFormViewService} from "./workOrderTypeFormView.service";
 
 export class WorkOrderTypeFormView extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
     workOrderTypeFormViewService: WorkOrderTypeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     record: any;
-    constructor(workOrderTypeFormViewService: WorkOrderTypeFormViewService, dataService: DataService, uiRouter : UIRouter,
+    constructor(workOrderTypeFormViewService: WorkOrderTypeFormViewService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("workOrderTypeFormView", dataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService)
+        super("workOrderTypeFormView", angularDataService, uiRouter, workOrderTypeDomain,  messageDialogBoxService, tipSharedService)
 
         this.workOrderTypeFormViewService = workOrderTypeFormViewService;
         this.domain = workOrderTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.uiRouter = uiRouter;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.record = {};
     }
 

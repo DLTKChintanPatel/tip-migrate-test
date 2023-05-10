@@ -83,7 +83,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
         this.specificCalibrationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_LIST_GENERIC_NAME;
         this.specificCalibrationHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
         this.specificCalibrationHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
-        this.gridHelper = new GridHelper(this.tipSharedService.dataService, this.specificCalibrationListGridContainer, this.specificCalibrationListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.specificCalibrationListGridContainer, this.specificCalibrationListGenericName, this.dataGrid.getGridInstance());
         this.dataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

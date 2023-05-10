@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
  import {UIRouter} from '@uirouter/angular';
 import { WorkCenterDomain } from './workCenter.domain';
 import BaseComponentController from '../../baseComponent.controller';
@@ -7,8 +7,8 @@ import BaseComponentController from '../../baseComponent.controller';
  
 export class WorkCenterCommonController extends BaseComponentController {
  
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, workCenterDomain: WorkCenterDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, workCenterDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, workCenterDomain: WorkCenterDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, workCenterDomain, tipSharedService);
     }
 
     navToListTab() {

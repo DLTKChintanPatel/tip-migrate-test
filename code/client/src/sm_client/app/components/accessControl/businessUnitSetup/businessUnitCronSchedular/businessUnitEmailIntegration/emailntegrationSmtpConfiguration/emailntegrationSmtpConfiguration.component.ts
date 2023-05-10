@@ -33,6 +33,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     adminLoginId: string;
     agentServer: string;
     screenIsViewOnly: boolean;
+    enableEmailAgent: boolean;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -58,6 +59,11 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
 
         this.subscribeToEventQueueService( this.businessSetupDomain, 'RECORD_CHANGED', () => {
             this.getAgentDetailForEmail();
+            this.enableEmailAgent = this.TFtoBoolean(lodash.get(this.businessSetupDomain, 'currentBuRecord.gBusinessUnitExt.enableEmailAgent'));
+        });
+
+        this.subscribeToEventQueueService(this.businessSetupDomain, 'CANCEL_DATA', () => {
+            this.enableEmailAgent = this.TFtoBoolean(lodash.get(this.businessSetupDomain, 'currentBuRecord.gBusinessUnitExt.enableEmailAgent'));
         });
 
         this.getAgentDetailForEmail();
@@ -67,6 +73,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         } else {
             this.screenIsViewOnly = false;
         }
+        this.enableEmailAgent = this.TFtoBoolean(lodash.get(this.businessSetupDomain, 'currentBuRecord.gBusinessUnitExt.enableEmailAgent'));
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -77,7 +84,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     }
 
     showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     async saveScheduleData() {
@@ -174,7 +181,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             if (data) {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     return true;
@@ -200,6 +207,12 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             });
     }
 
+    toggleSwitchToEnableDisableEmailAgent() {
+        this.enableEmailAgent = !this.enableEmailAgent;
+        this.businessSetupDomain.currentBuRecord.gBusinessUnitExt.enableEmailAgent = this.enableEmailAgent ? "T" : "F";
+        this.businessSetupDomain.saveDataDisable = false;
+    }
+
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
@@ -208,7 +221,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

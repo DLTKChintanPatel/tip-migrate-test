@@ -1,13 +1,13 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import DataService from './../../../common/dataservice/dataService';
+import { AngularDataService } from './../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 
 import BaseComponentController from './../../baseComponent.controller';
 import $log from 'hlog';
 import { objectIsEmpty } from '../../../utils/objectUtils';
 import { GenericCodeMaintenanceFormViewComponent } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './../../common/enums-angular';
 import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.service';
 import { PartGroupToCommonRelationDomain } from '../partGroupToCommonRelation.domain';
 import { PartGroupToCommonCriteriaService } from './partGroupToCommonCriteria.service';
@@ -27,6 +27,7 @@ import  { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import {WarehouseFindFormComponent} from "./../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
 import { OperationFindFormComponent } from './../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { GWarehouse } from '../../../common/dataservice/domain/gWarehouse.model';
+import { PartGroupToCommonCriteriaResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaResponseDTO.model';
 
 @Component({
     selector: 'part-group-to-common-criteria',
@@ -35,7 +36,7 @@ import { GWarehouse } from '../../../common/dataservice/domain/gWarehouse.model'
 
 export class PartGroupToCommonCriteria  extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonCriteriaService : PartGroupToCommonCriteriaService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: PartGroupToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -43,16 +44,16 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     partGroupToCommonCriteriaGridContainer : string;;
     partGroupToCommonCriteriaGenericName : string;
     partGroupToCommonCriteriaGridCanEdit : boolean;
-    partGroupToCommonCriteriaGridData : IpPgrpToCrit[];
-    originalPartGroupToCommonCriteriaGridData : IpPgrpToCrit[];
+    partGroupToCommonCriteriaGridData : PartGroupToCommonCriteriaResponseDTO[];
+    originalPartGroupToCommonCriteriaGridData : PartGroupToCommonCriteriaResponseDTO[];
     warningMessage : string;
     createNewDisable : boolean;
-    currentCriteriaRecord : IpPgrpToCrit;
+    currentCriteriaRecord : PartGroupToCommonCriteriaResponseDTO;
     relationDataEdited : boolean;
     relationNewRecord : boolean;
     gridClean: boolean;
     screenIsViewOnly: boolean;
-    partGuoupToCommCritRelationGridConfig: TipGridConfig<PartGroupToCommonCriteriaRequestDTO>;
+    partGuoupToCommCritRelationGridConfig: TipGridConfig<PartGroupToCommonCriteriaResponseDTO>;
     partGuoupToCommCritRelationGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
@@ -66,14 +67,14 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     isScreenReadOnly: boolean;
     fromGrid: boolean;
 
-    constructor(partGroupToCommonCriteriaService: PartGroupToCommonCriteriaService, dataService: DataService,
+    constructor(partGroupToCommonCriteriaService: PartGroupToCommonCriteriaService, angularDataService: AngularDataService,
         partgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCriteria", dataService, uiRouter, partgrouptocommonrelationdomain, tipSharedService);
+        super("partGroupToCommonCriteria", angularDataService, uiRouter, partgrouptocommonrelationdomain, tipSharedService);
 
         this.partGroupToCommonCriteriaService = partGroupToCommonCriteriaService;
         this.domain = partgrouptocommonrelationdomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.queryButton = false;
         this.partGroupToCommonCriteriaGridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_PART_GROUP_TO_COMMON_CRIT_GRID_CONTAINER;
@@ -94,6 +95,9 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
 
     ngOnInit(): void {
         super.onInit();
+        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
+            this.loadPartGroupCommonCriteriaList();
+        });
     }
 
     ngOnDestroy(): void {
@@ -109,7 +113,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         this.currentCriteriaRecord = {};
         this.gridClean = true;
         this.partGuoupToCommCritRelationGridConfig = this.partGroupToCommonCriteriaSetGridConfig();
-        this.partGuoupToCommCritRelationGridHelper = new GridHelper(this.dataService, this.partGroupToCommonCriteriaGridContainer, 
+        this.partGuoupToCommCritRelationGridHelper = new GridHelper(this.angularDataService, this.partGroupToCommonCriteriaGridContainer, 
                 this.partGroupToCommonCriteriaGenericName, this.dataGrid.getGridInstance());
         this.loadPartGroupCommonCriteriaList();
     }
@@ -123,7 +127,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             let params : PartGroupToCommonCriteriaRequestDTO = {
                 "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup?.toUpperCase(),
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedPartGroupRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.usingChildren
+                "queryLbu":     this.domain.queryData.usingChildren
             };
             this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteriaList( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -266,6 +270,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         this.changeSelectedRow();
         this.relationDataEdited = true;
         this.relationNewRecord = true;
+        this.isNewRow = true;
         this.dataGrid.getGridInstance().selectRows([ newPartGroupToCommonCrit ], false);
         this.dataGrid.getGridInstance().refresh();
     }
@@ -309,18 +314,17 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             $log.info('Received: ', data);
             if (data.message) {
                 if (data.message == "No Operation Exists") {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                    this.warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_OPERATION");
                     //this.warningMessage = data.message; //update for vari[0] message;
                 } else {
                     this.warningMessage = this.getVariMessage(data.message);
                 }
-                // row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
+                // row.critCodeOrder = this.currentCriteriaRecord.criteriaCodeOrder;
                 // row.operationCode = this.currentCriteriaRecord.operationCode;
                 // this.relationDataEdited = false;
                 // this.relationNewRecord = false;
                 // reject([]);
-                // angular.element("#pgrpToCommonRelWarningModal").modal("show");
-                showModal("#pgrpToCommonRelWarningModal");
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // let params2 = {
                 //     "partGroup": this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
@@ -329,6 +333,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
                 // };
                 this.relationDataEdited = false;
                 this.relationNewRecord = false;
+                this.isNewRow = false;
                 this.loadPartGroupCommonCriteriaList();
                 // this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteria(params2).then(data2 => {
                 //     $log.info('getting full row data:', data2);
@@ -353,7 +358,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .subscribe(response => {
+            .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.relationNewRecord) {
                         this.deleteRow(this.currentCriteriaRecord);
@@ -377,7 +382,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 //reject([]);
-                showModal("#pgrpToCommonRelWarningModal");
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.loadPartGroupCommonCriteriaList();
                 //resolve([]);
@@ -411,7 +416,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             "pgToCritList": []
         };
         if (this.isNewRow) {
-            this.currentCriteriaRecord.critCode = data[0].critCode;
+            this.currentCriteriaRecord.criteriaCode = data[0].critCode;
             this.currentCriteriaRecord.description = data[0].critDesc;
             this.relationDataEdited = true;
         } else {
@@ -444,7 +449,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
 
     checkCritCode(critCode: string) {
         let index = lodash.findIndex(this.partGroupToCommonCriteriaGridData, (data => {
-            return data.critCode === critCode;
+            return data.criteriaCode === critCode;
         }));
 
         return index != -1;
@@ -499,7 +504,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             return false;
         }
 
-        let exist = relationList.some(item => this.partGroupToCommonCriteriaGridData.some(item2 => item2.critCode == item.critCode));
+        let exist = relationList.some(item => this.partGroupToCommonCriteriaGridData.some(item2 => item2.criteriaCode == item.criteriaCode));
         if (exist) {
             let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -510,8 +515,8 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     }
 
     onCommCritValueChanged(e: ValueChangedEvent,options) {
-		options.data.critCode = lodash.toUpper(e.value);
-        this.currentCriteriaRecord.critCode = lodash.cloneDeep(options.data.critCode);
+		options.data.criteriaCode = lodash.toUpper(e.value);
+        this.currentCriteriaRecord.criteriaCode = lodash.cloneDeep(options.data.criteriaCode);
         this.relationDataEdited = true;
 	}
     onOperationCodeValueChanged(e: ValueChangedEvent,options){

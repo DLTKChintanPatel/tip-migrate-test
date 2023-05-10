@@ -31,7 +31,7 @@
                     class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" [disabled]="!canCreate() || domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" (click)="createIm()"><i
                     class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" *ngIf="domain.currentSelectedIM.rStatus === 'A'" title="End"
+                <button class="btn" *ngIf="domain.currentSelectedIM.rStatus === 'A'" title="Delete"
                         [disabled]="!canDelete() || domain.pwAdmin.limitChangeInventoryStatusOnly === 'T'" (click)="deleteWarning()"><i
                     class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn" title="Save" [disabled]="disableSaveOrCancel()" (click)="saveChanges()"><i
@@ -414,7 +414,7 @@
                 </div>
                 <div>
                     <div class='col-md-12'>
-                        <tip-grid-angular 
+                        <tip-grid 
                             [gridContainer]="copyRecordGeneratorGridContainer" 
                             [gridConfig]="copyRecordGeneratorGridConfig"
                             [results]="domain.copyRecordGenerateList" 
@@ -423,7 +423,7 @@
                                 {templateName: 'copyRecordGeneratorGridEditTemplate', template: copyRecordGeneratorGridEditTemplate}
                             ]"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div>

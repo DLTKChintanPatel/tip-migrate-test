@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ClauseToCommonCritService} from './clauseToCommonCrit.service';
@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
   })
 export class ClauseToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     clauseToCommonCritService: ClauseToCommonCritService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ClauseToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -27,14 +27,14 @@ export class ClauseToCommonCrit extends BaseComponentController implements OnIni
     constructor(clauseToCommonCritService: ClauseToCommonCritService, 
         clauseToCommonCritDomain: ClauseToCommonCritDomain, 
         tipSharedService: TipSharedService) {
-        super("clauseToCommonCrit", tipSharedService.dataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
+        super("clauseToCommonCrit", tipSharedService.angularDataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
 
         this.domain = clauseToCommonCritDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.clauseToCommonCritService = clauseToCommonCritService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 

@@ -4,7 +4,7 @@ import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { FailureModeEffectsCommonController } from "./failureModeEffectsCommon.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { NotificationService } from "../../common/notification/notification.service";
 import { FailureModeEffectsService } from "./failureModeEffects.service";
 import { FailureModeEffectsDomain } from "./failureModeEffects.domain";
 import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
@@ -106,8 +106,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
 
     ngOnInit(): void {
         super.onInit();
-        this.vari = this.tipSharedService.dataService.returnLanguage();
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.domain.setUserData(this.userData);
         this.fmeTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_CONTAINER;
         this.fmeTypeListConfigGenericName = GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_GENERIC_NAME;
@@ -144,7 +144,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     ngAfterViewInit(): void {
-        this.fmeTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.fmeTypeListGridContainer, 
+        this.fmeTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.fmeTypeListGridContainer, 
             this.fmeTypeListConfigGenericName, this.fmeTypeListGridComponent.getGridInstance());
         this.fmeTypeListGridConfig = this.getFmeTypeListGrid();
         this.getEditorConfigDocRev();

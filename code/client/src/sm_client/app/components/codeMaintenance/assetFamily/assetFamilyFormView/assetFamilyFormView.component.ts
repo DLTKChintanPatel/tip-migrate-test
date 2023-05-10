@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AssetFamilyFormViewService } from './assetFamilyFormView.service';
 import { AssetFamilyDomain } from '../assetFamily.domain';
@@ -20,7 +20,7 @@ import { GtToolFamilyRequestDTO } from '../../../../common/dataservice/dto/gtToo
 })
 export class AssetFamilyFormView extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyFormViewService: AssetFamilyFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AssetFamilyDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -33,14 +33,14 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
     
     nmpOptions: { id: string, name: string }[];
     activateFreqAdj?: boolean;
-    constructor(assetFamilyFormViewService: AssetFamilyFormViewService, dataService: DataService,
+    constructor(assetFamilyFormViewService: AssetFamilyFormViewService, angularDataService: AngularDataService,
         assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetFamilyFormView", dataService, uiRouter, assetFamilyDomain, tipSharedService);
+        super("assetFamilyFormView", angularDataService, uiRouter, assetFamilyDomain, tipSharedService);
 
         this.assetFamilyFormViewService = assetFamilyFormViewService;
         this.domain = assetFamilyDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 

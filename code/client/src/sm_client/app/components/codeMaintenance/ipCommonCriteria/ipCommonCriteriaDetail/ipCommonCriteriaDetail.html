@@ -70,7 +70,7 @@
     <div class="row margin-btn-rows">   
         <!--<div class="col-md-3">
             <label class="fixed-length" style="width:160px;" attr.title="{{vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE}}">{{vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
-            <input type="text" validateNumber [(ngModel)]="critRecord.forceCompReplacementCount" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()" [ngClass]="{'required-field': drawRedBorder}"/>
+            <input type="text" validate-number [(ngModel)]="critRecord.forceCompReplacementCount" [disabled]="isScreenReadOnly" class="form-control" (ngModelChange)="dataChanged()" [ngClass]="{'required-field': drawRedBorder}"/>
         </div>-->
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].ACCOUNTABILITY_TYPE}}">{{vari[0].ACCOUNTABILITY_TYPE }}</label>
@@ -212,7 +212,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].QUANTITY_OR_PERCENTAGE}}">{{vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                        <input max="9999999999" min="0" keypress="if(this.value.length == 10) return false;" type="text" validateNumber [(ngModel)]="critRecord.percentQty"
+                        <input max="9999999999" min="0" keypress="if(this.value.length == 10) return false;" type="text" validate-number [(ngModel)]="critRecord.percentQty"
                         [disabled]="isScreenReadOnly || percentQtyDisable" (ngModelChange)="dataChanged()" class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                         (focus)="helpModalListener(vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:18')"/>                
                     </div>
@@ -371,7 +371,7 @@
                         </label> 
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <input type="text" validateNumber id="numberRowsPerPiece" max="9999999999" min="1" step="1" [disabled]="isScreenReadOnly || critRecord.preloadQtyType != 'S'" [(ngModel)]="critRecord.numberRowsPerPiece" (ngModelChange)="dataChanged()" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"/>
+                        <input type="text" validate-number id="numberRowsPerPiece" max="9999999999" min="1" step="1" [disabled]="isScreenReadOnly || critRecord.preloadQtyType != 'S'" [(ngModel)]="critRecord.numberRowsPerPiece" (ngModelChange)="dataChanged()" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"/>
                     </div>
                 </div>          
             </div>
@@ -391,7 +391,7 @@
                         </div>                
                         <div class="col-sm-12" >
                             <label class="fixed-length" attr.title="{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                            <input max="9999999999" min="0" keypress="if(this.value.length == 10) return false;" type="text" validateNumber [(ngModel)]="critRecord.minimumNumberToolsRequired"
+                            <input max="9999999999" min="0" keypress="if(this.value.length == 10) return false;" type="text" validate-number [(ngModel)]="critRecord.minimumNumberToolsRequired"
                             [disabled]="isScreenReadOnly || isToolNumberDisable" class="form-control" (ngModelChange)="dataChanged()" [ngClass]="{'required-field': drawRedBorder}"
                             (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:38')" />                     
                         </div>
@@ -420,7 +420,7 @@
                             <div class="row">
                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                 
-                                    <tip-grid-angular
+                                    <tip-grid
                                     [gridContainer]="requiredToolsGridContainer"
                                     [gridConfig]="requiredToolsGridConfig"
                                     [results]="ipCommonCriteriaDomain.requiredToolsList"
@@ -431,7 +431,7 @@
                                     ]"
                                     [lang]="vari[0]"
                                     >
-                                    </tip-grid-angular>    
+                                    </tip-grid>    
                                 </div>
                             </div>
                         </fieldset>
@@ -519,7 +519,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                        <input max="6" min="1"  (keypress)="onKeyPress($event)" type="text" validateNumber  id="minimumDecimalPrecision" 
+                        <input max="6" min="1"  (keypress)="onKeyPress($event)" type="text" validate-number  id="minimumDecimalPrecision" 
                         [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="critRecord.minimumDecimalPrecision"  class="form-control"
                         [ngClass]="{'required-field': drawRedBorder}" (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:49')"/>                      
                     </div>
@@ -527,13 +527,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MINIMUM}}">{{vari[0].MINIMUM }}</label>
-                        <input type="text" validateNumber max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||specMinDisable || toleranceControlDisable"
+                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||specMinDisable || toleranceControlDisable"
                         [(ngModel)]="critRecord.specMin" (ngModelChange)="dataChanged()" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:50')"/>                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].NEGATIVE_TOLERANCE}}">{{vari[0].NEGATIVE_TOLERANCE }}</label>
-                        <input type="text" validateNumber max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly || negativeToleranceDisable"
+                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly || negativeToleranceDisable"
                         [(ngModel)]="critRecord.negativeTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"  class="form-control"
                         [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:51')"/>                      
                     </div>
@@ -541,13 +541,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].TARGET}}">{{vari[0].TARGET }}</label>
-                        <input type="text" validateNumber max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||targetDisable || toleranceControlDisable"
+                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||targetDisable || toleranceControlDisable"
                         [(ngModel)]="critRecord.target" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"  class="form-control" [ngClass]="{'required-field': drawRedBorder}"
                         name="none" autocomplete="off" (focus)="helpModalListener(vari[0].TARGET, 'Target', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:52')"/>                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].BILETERAL_TOLERANCE}}">{{vari[0].BILETERAL_TOLERANCE }}</label>
-                        <input type="text" validateNumber max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||bilateralToleranceDisable || toleranceControlDisable"
+                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999" [disabled]="isScreenReadOnly ||bilateralToleranceDisable || toleranceControlDisable"
                         [(ngModel)]="critRecord.bilateralTolerance" (ngModelChange)="dataChanged()" (blur)="calculateToleranceFieldValues()"  class="form-control"
                         [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:53')" />                      
                     </div>
@@ -555,13 +555,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].MAXIMUM}}">{{vari[0].MAXIMUM }}</label>
-                        <input type="text" validateNumber max="9999999.999999" min="-9999999.999999"  [(ngModel)]="critRecord.specMax" (ngModelChange)="dataChanged()"
+                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999"  [(ngModel)]="critRecord.specMax" (ngModelChange)="dataChanged()"
                         [disabled]="isScreenReadOnly ||specMaxDisable || toleranceControlDisable" class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none"
                         autocomplete="off" (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:54')"/>                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].POSITIVE_TOLERANCE}}">{{vari[0].POSITIVE_TOLERANCE }}</label>
-                        <input type="text" validateNumber max="9999999.999999" min="-9999999.999999" [(ngModel)]="critRecord.positiveTolerance" (ngModelChange)="dataChanged()"
+                        <input type="text" validate-number max="9999999.999999" min="-9999999.999999" [(ngModel)]="critRecord.positiveTolerance" (ngModelChange)="dataChanged()"
                         [disabled]="isScreenReadOnly ||positiveToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                         class="form-control" [ngClass]="{'required-field': drawRedBorder}" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:55')"/>                      
@@ -605,7 +605,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" attr.title="{{vari[0].SPC_CRITERIA_SN}}">{{vari[0].SPC_CRITERIA_SN }}</label>
-                        <input type="text" validateNumber [(ngModel)]="critRecord.spcCritSn" class="form-control" [disabled]="true" [ngClass]="{'required-field': drawRedBorder}"
+                        <input type="text" validate-number [(ngModel)]="critRecord.spcCritSn" class="form-control" [disabled]="true" [ngClass]="{'required-field': drawRedBorder}"
                         (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].SPC_CRITERIA_SN, 'SPC_Criteria_SN', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:59')" />            
                         <span 
                                 (click)="showInfoDrilldownFrom(critRecord.spcCritSn, vari[0].SPC_CRITERIA, enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
@@ -696,7 +696,7 @@
             <div class="modal-body" >
                     <div class="row">   
                             <div class="col-md-12 col-sm-12 col-xs-12">
-                                    <tip-grid-angular
+                                    <tip-grid
                                     [gridContainer]="ipCommonCriteriaHistoryListGridContainer"
                                     [gridConfig]="ipCommonCriteriaHistoryListGridConfig"
                                     [results]="ipCommonCriteriaHistoryList"
@@ -706,7 +706,7 @@
                                      ]"
                                     [lang]="vari[0]"
                                     >
-                                    </tip-grid-angular>
+                                    </tip-grid>
                                    </div>
                     </div>
                 <div class="row">
@@ -891,7 +891,7 @@
             <div class="modal-body">
                 <div class="row">
                         <div class='col-xs-12'>
-                            <tip-grid-angular
+                            <tip-grid
                             [gridContainer]="customDataCalcGridContainer"
                             [gridConfig]="customDataCalcGridConfig"
                             [results]="customDataCalcGridData"
@@ -902,7 +902,7 @@
                              {templateName: 'testNameViewTemplate', template: testNameViewTemplate} ]"
                             [lang]="vari[0]"
                             >
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
             </div>
             </div>

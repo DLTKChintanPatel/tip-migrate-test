@@ -28,7 +28,7 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
         private gtTypeCommentsService: GtTypeCommentsService, gtTypeService: GtTypeService) {
 		super("gtTypeComments", domain, tipSharedService, gtTypeService);
-			this.dataService = tipSharedService.dataService;
+			this.angularDataService = tipSharedService.angularDataService;
 			this.hasSavedAttachmentBars = false;
 		}
 		

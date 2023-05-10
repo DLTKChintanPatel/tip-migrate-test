@@ -5,7 +5,7 @@ import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ProductGroupFormViewService } from './productGroupFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
@@ -26,8 +26,8 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
     record: ChProductGroup;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(productGroupFormViewService: ProductGroupFormViewService, dataService: DataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('productGroupFormView', dataService, uiRouter, productGroupDomain, tipSharedService);
+    constructor(productGroupFormViewService: ProductGroupFormViewService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super('productGroupFormView', angularDataService, uiRouter, productGroupDomain, tipSharedService);
 
         this.productGroupFormViewService = productGroupFormViewService;
         this.domain = productGroupDomain;

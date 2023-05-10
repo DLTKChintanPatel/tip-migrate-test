@@ -6,7 +6,7 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent,
     SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
     RowValidatingEvent, DisposingEvent, RowRemovingEvent,InitializedEvent,
-    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent } from "devextreme/ui/data_grid";
+    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 import DevExpress from "devextreme";
 
@@ -86,6 +86,10 @@ export type RowDraggingConfig = {
     onReorder?: DxoRowDraggingComponent["onReorder"],
     showDragIcons?: DxoRowDraggingComponent["showDragIcons"],
 }
+export type MasterDetailConfig = {
+    enabled?: boolean,
+    template?: string
+}
 export type TipGridConfig<TRowData> = {
     // Grid types
     dataSource?: DxDataGridComponent["dataSource"];
@@ -132,6 +136,7 @@ export type TipGridConfig<TRowData> = {
     onRowRemoving?: ($event: RowRemovingEvent) => any;
     onOptionChanged?:($event: OptionChangedEvent) => any;
     onInitialized?: ($event: InitializedEvent) => any;
+    onFocusedCellChanged?: ($event: FocusedCellChangedEvent) => any;
 
     // Other types
     columnChooser?: ColumnChooser,
@@ -148,6 +153,7 @@ export type TipGridConfig<TRowData> = {
     stateStoring?: StateStoringConfig,
     toolbar?: ToolbarConfig,
     rowDragging?: RowDraggingConfig,
+    masterDetail?: MasterDetailConfig
     // preLoadEnabled?: PreLoadEnabled
 }
 

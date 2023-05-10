@@ -265,7 +265,7 @@
                 <div class="col-md-5 col-sm-5">
                     <label>{{vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER }}
                         <span>
-                            <input id="maxAllowedSn" type="text" validateNumber class="form-control"
+                            <input id="maxAllowedSn" type="text" validate-number class="form-control"
                                    makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
                                    [disabled]="isScreenReadOnly || itemMasterRecord.allowDupLlForAQty == 'F'"
                                    [(ngModel)]="itemMasterRecord.allowDupLlForQty" (ngModelChange)="dataChanged()"

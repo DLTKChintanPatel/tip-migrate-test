@@ -1,4 +1,4 @@
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -8,8 +8,8 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 
 export class TempEmptyParentCommonController extends BaseComponentController {
     domain: TempEmptyParentDomain;
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, tempEmptyParentDomain: TempEmptyParentDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, tempEmptyParentDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, tempEmptyParentDomain: TempEmptyParentDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, tempEmptyParentDomain, tipSharedService);
         this.domain = tempEmptyParentDomain;
     }
 

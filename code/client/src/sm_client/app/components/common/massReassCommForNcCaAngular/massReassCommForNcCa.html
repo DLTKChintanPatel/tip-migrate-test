@@ -20,7 +20,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular #documentsListGrid
+                        <tip-grid #documentsListGrid
                             [gridContainer]="documentsListContainer"
                             [gridConfig]="documentsListGridConfig"
                             [results]="documentsListData"
@@ -32,7 +32,7 @@
                                 {templateName: 'caWhoRespEditTemplate', template: caWhoRespEditTemplate},
                             ]"
                             >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -116,13 +116,13 @@
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <tip-grid-angular #approvalLoginIdsListGrid
+                    <tip-grid #approvalLoginIdsListGrid
                         [gridContainer]="approvalLoginIdsListGridContainer"
                         [gridConfig]="approvalLoginIdsListGridConfig"
                         [results]="approvalLoginIdsListGridData"
                         [lang]="lang"
                         >
-                    </tip-grid-angular>
+                    </tip-grid>
                 </div>
             </div>
             <div class="modal-footer">

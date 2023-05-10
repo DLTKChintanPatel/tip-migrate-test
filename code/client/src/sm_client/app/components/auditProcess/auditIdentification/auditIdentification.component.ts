@@ -45,7 +45,7 @@ import { CriteriaDetailsResponseDTO } from 'src/sm_client/app/common/dataservice
 import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model';
 import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';
@@ -61,6 +61,9 @@ import { AmAuditToProcessCodeSaveOrDeleteRequestDTO } from 'src/sm_client/app/co
 import { AuditInitiateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditInitiateRequestDTO.model';
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
 import { AmAuditToPartNumberSaveOrDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amAuditToPartNumberSaveOrDeleteRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { map } from 'rxjs/operators';
 
 type SetParamsType = {
     supplier?: string,
@@ -122,7 +125,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     gridContainerForPartNumberList: string;
     partNumberListGenericName: string;
     gridConfigForPartNumberList: TipGridConfig<AmAuditToPn>;
-    userAcceptedAllWarnings: boolean;
     isNcViewOnly: boolean;
     isSupplierReadOnly: boolean;
     isSiteCodeReadOnly: boolean;
@@ -234,10 +236,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             public auditProcessService: AuditProcessService,
             public domain: AuditProcessDomain,
             public amTypeDomain: AmTypeDomain,
+            public angularDataService: AngularDataService,
             public tipSharedService: TipSharedService,
             public notificationService: NotificationService) {
         super('auditIdentification', auditProcessService, domain, tipSharedService, notificationService);
 
+        this.angularDataService = angularDataService;
         this.name = 'auditIdentification';
     }
 
@@ -302,8 +306,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (this.domain.getAuditIdentificationParams().auditTypeCode) {
             this.loadUILayoutIdentification(this.domain.getAuditIdentificationParams().auditTypeCode, this.domain.getAuditIdentificationParams().auditTypeRev);
         }
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         });
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         this.loadAndPopulateCodesInDomain();
@@ -427,7 +431,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.setCommodityCodeListGridAndData();
         this.setPartGroupListGridAndData();
         this.setPartNumberListGridAndData();
-        this.supplierMRUValues = this.tipSharedService.dataService.getMRUList("supplierMRU");
+        this.supplierMRUValues = this.tipSharedService.angularDataService.getMRUList("supplierMRU");
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
@@ -729,9 +733,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     /** saveUILayout takes the current audit type and saves the 3 ui views to the server. */
     saveUIConfiguration(auditType: string, auditTypeRev: number) {
         //remove dataSource so the object is not saved in the json string in the database.
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
         //Create the layout object for persistence.
         let uiLayout = { "criticalView": criticalView, "standardView": standardView, "adminDrawerView": adminDrawerView };
         //Convert layout object to a string.
@@ -1614,9 +1618,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     setProcessCodeListGridAndData() {
-        this.gridContainerForProcessCodeList = this.enums.AUDIT_PROCESS_CODE_GRID_CONTAINER;
-        this.processCodeListGenericName = this.enums.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
-        this.processCodeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.processCodeListGridComponent.getGridInstance());
+        this.gridContainerForProcessCodeList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PROCESS_CODE_GRID_CONTAINER;
+        this.processCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
+        this.processCodeListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.processCodeListGridComponent.getGridInstance());
         this.gridConfigForProcessCodeList = GridComponent.getGridDefaultConfig(this.gridContainerForProcessCodeList);
         this.gridConfigForProcessCodeList.selection = { "mode": "multiple" };
         this.gridConfigForProcessCodeList.columns = this.auditIdentificationService.getProcessCodeListGridColumns(this.vari[0]);
@@ -1625,9 +1629,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     setCommodityCodeListGridAndData() {
-        this.gridContainerForCommodityCodeList = this.enums.AUDIT_COMMODITY_CODE_GRID_CONTAINER;
-        this.commodityCodeListGenericName = this.enums.AUDIT_COMMODITY_CODE_GRID_GENERIC_NAME;
-        this.commodityCodeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName, this.commodityCodeListGridComponent.getGridInstance());
+        this.gridContainerForCommodityCodeList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_COMMODITY_CODE_GRID_CONTAINER;
+        this.commodityCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_COMMODITY_CODE_GRID_GENERIC_NAME;
+        this.commodityCodeListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName, this.commodityCodeListGridComponent.getGridInstance());
         this.gridConfigForCommodityCodeList = GridComponent.getGridDefaultConfig(this.gridContainerForCommodityCodeList);
         this.gridConfigForCommodityCodeList.selection = { "mode": "multiple" };
         this.gridConfigForCommodityCodeList.columns = this.auditIdentificationService.getCommodityCodeListGridColumns(this.vari[0]);
@@ -1636,9 +1640,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     setPartGroupListGridAndData() {
-        this.gridContainerForPartGroupList = this.enums.AUDIT_PART_GROUP_GRID_CONTAINER;
-        this.partGroupListGenericName = this.enums.AUDIT_PART_GROUP_GRID_GENERIC_NAME;
-        this.partGroupListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainerForPartGroupList, this.partGroupListGenericName, this.partGroupListGridComponent.getGridInstance());
+        this.gridContainerForPartGroupList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_GROUP_GRID_CONTAINER;
+        this.partGroupListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_GROUP_GRID_GENERIC_NAME;
+        this.partGroupListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForPartGroupList, this.partGroupListGenericName, this.partGroupListGridComponent.getGridInstance());
         this.gridConfigForPartGroupList = GridComponent.getGridDefaultConfig(this.gridContainerForPartGroupList);
         this.gridConfigForPartGroupList.selection = { "mode": "multiple" };
         this.gridConfigForPartGroupList.columns = this.auditIdentificationService.getPartGroupListGridColumns(this.vari[0]);
@@ -1647,9 +1651,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     setPartNumberListGridAndData() {
-        this.gridContainerForPartNumberList = this.enums.AUDIT_PART_NUMBER_GRID_CONTAINER;
-        this.partNumberListGenericName = this.enums.AUDIT_PART_NUMBER_GRID_GENERIC_NAME;
-        this.partNumberListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.partNumberListGridComponent.getGridInstance());
+        this.gridContainerForPartNumberList = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_NUMBER_GRID_CONTAINER;
+        this.partNumberListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_PART_NUMBER_GRID_GENERIC_NAME;
+        this.partNumberListGridHelper = new GridHelper(this.angularDataService, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.partNumberListGridComponent.getGridInstance());
         this.gridConfigForPartNumberList = GridComponent.getGridDefaultConfig(this.gridContainerForPartNumberList);
         this.gridConfigForPartNumberList.selection = { "mode": "multiple" };
         this.gridConfigForPartNumberList.columns = this.auditIdentificationService.getPartNumberListGridColumns(this.vari[0]);
@@ -1821,7 +1825,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
     }
 
-    clickSaveIdentification() {
+    clickSaveIdentification(userAcceptedAllWarnings?: boolean) {
         if (!this.checkSummaryLength()) {
             return;
         }
@@ -1873,7 +1877,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "amAuditToPnList":         amAuditToPnList,
                 "amAuditToPartGrp":        amAuditToPartGrp,
                 "amAuditToProcessCode":    amAuditToProcessCode,
-                "userAcceptedAllWarnings": this.userAcceptedAllWarnings
+                "userAcceptedAllWarnings": userAcceptedAllWarnings
             };
             //Only scheduledDate is editable in the screen so we will not worry about other dates
             this.auditIdentificationService.createOrUpdateAudit(params).subscribe(data =>{
@@ -2357,8 +2361,24 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     setValueFromAssigneeFindForm(newValue: any) {
         if (this.fromAssignedTo) {
-            this.auditIdentificationData.amRecord.assignedTo = newValue;
-            this.fromAssignedTo = false;
+            if (this.amRecord.supplier) {
+                let params = {
+                    "loginId":  newValue,
+                    "supplier": this.amRecord.supplier,
+                    "siteCode": this.amRecord.siteCode
+                };
+                this.angularDataService.validateAssignToData(params, true).subscribe(data => {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.auditIdentificationData.amRecord.assignedTo = newValue;
+                        this.fromAssignedTo = false;
+                    }
+                });
+            } else {
+                this.auditIdentificationData.amRecord.assignedTo = newValue;
+                this.fromAssignedTo = false;
+            }
         } else if (this.fromToBeAudited) {
             this.auditIdentificationData.amRecord.toBeAudited = newValue;
             this.fromToBeAudited = false;
@@ -2470,47 +2490,66 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockAudit();
         } else if (!this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0) {
-            let validationParams = {
-                "businessUnit":               this.userData.businessUnit,
-                "loginId":                    toWho,
-                "supplier":                   this.amRecord.supplier,
-                "siteCode":                   this.amRecord.siteCode,
-                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
-            };
-            this.auditIdentificationService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.unlockAudit();
-                } else if (!data.valid) {
-                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.unlockAudit();
-                } else {
-                    let params: ReassignAuditRequestDTO = {
-                        "amsn":     this.amRecord.amsn,
-                        "assignTo": toWho
-                    };
-                    this.auditIdentificationService.reassignAudit(params).subscribe(data =>{
-                        $log.info("reassignAm: " + data);
-                        $log.info("message: " + data.message);
-                        if (data.message) {
-                            this.warningMessage = this.vari[0][data.message];
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            this.updateRecordFieldAfterReassign(data);
-                            this.applyMenuItemAccess();
-                            this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.assignedTo;
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                        this.unlockAudit();
-                    });
-                }
-            })
+            if (!this.isNullOrEmpty(this.amRecord.supplier)) {
+                let params = {
+                    "loginId":  toWho,
+                    "supplier": this.amRecord.supplier,
+                    "siteCode": this.amRecord.siteCode
+                };
+                this.angularDataService.validateAssignToData(params, true).subscribe(data => {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.validateDocumentReassignment(toWho);
+                    }
+                });
+            } else {
+                this.validateDocumentReassignment(toWho);
+            }
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_BEFORE_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockAudit();
         }
+    }
+
+    validateDocumentReassignment(toWho) {
+        let validationParams = {
+            "businessUnit":               this.userData.businessUnit,
+            "loginId":                    toWho,
+            "supplier":                   this.amRecord.supplier,
+            "siteCode":                   this.amRecord.siteCode,
+            "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
+        };
+        this.angularDataService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.unlockAudit();
+            } else if (!data.valid) {
+                this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.unlockAudit();
+            } else {
+                let params = {
+                    "amsn":     this.amRecord.amsn,
+                    "assignTo": toWho
+                };
+                this.angularDataService.reassignAudit(params).pipe(map(response => response.body)).subscribe(data =>{
+                    $log.info("reassignAm: " + data);
+                    $log.info("message: " + data?.message);
+                    if (data?.message) {
+                        this.warningMessage = this.vari[0][data.message];
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.updateRecordFieldAfterReassign(data);
+                        this.applyMenuItemAccess();
+                        this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.assignedTo;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    this.unlockAudit();
+                });
+            }
+        });
     }
 
     updateRecordFieldAfterReassign(rec: ReassignAuditResponseDTO) {
@@ -2627,7 +2666,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
 
         if (this.setParams.supplier) {
-            this.tipSharedService.dataService.addMRUEntry('supplierMRU', this.setParams.supplier);
+            this.tipSharedService.angularDataService.addMRUEntry('supplierMRU', this.setParams.supplier);
         }
         let params: AuditInitiateRequestDTO = {
             "amsn":         this.auditIdentificationData.amRecord.amsn,
@@ -2992,7 +3031,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.focusId = "";
             this.validData = true;
             this.savedDataWarningMsgs = [];
-            this.userAcceptedAllWarnings = false;
 
             let errors = JSON.parse(message);
             let str = "";
@@ -3025,7 +3063,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // If there are Warnings, user must accept them to continue
-                if (isNullOrUndefined(this.savedDataWarningMsgs) && this.savedDataWarningMsgs.length > 0) {
+                if (!isNullOrUndefined(this.savedDataWarningMsgs) && this.savedDataWarningMsgs.length > 0) {
                     this.showNextWarningMessage();
                 }
             }
@@ -3041,8 +3079,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             showModal('#warningMessYesNoAmIdent');
             return false;
         } else {
-            this.userAcceptedAllWarnings = true;
-            this.clickSaveIdentification();
+            this.clickSaveIdentification(true);
             return true;
         }
     }

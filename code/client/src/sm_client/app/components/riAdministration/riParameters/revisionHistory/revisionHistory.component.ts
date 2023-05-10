@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RevisionHistoryService } from './revisionHistory.service';
 import { RiParametersDomain } from '../riParameters.domain';
@@ -22,7 +22,7 @@ import { RiParametersService } from '../riParameters.service';
 })
 export class RevisionHistory extends RiParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     revisionHistoryService: RevisionHistoryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -40,7 +40,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
 
         this.revisionHistoryService = revisionHistoryService;
         this.domain = riParametersDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -59,7 +59,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
     ngAfterViewInit() {
         this.domain.loadRevisionHistoryGrid();
         this.revisionHistoryGridConfig = this.getListGridConfig();
-        this.gridHelper = new GridHelper(this.dataService, this.revisionHistoryGridContainer, 
+        this.gridHelper = new GridHelper(this.angularDataService, this.revisionHistoryGridContainer, 
                 this.revisionHistoryGenericName, this.dataGrid.getGridInstance());
         
     }

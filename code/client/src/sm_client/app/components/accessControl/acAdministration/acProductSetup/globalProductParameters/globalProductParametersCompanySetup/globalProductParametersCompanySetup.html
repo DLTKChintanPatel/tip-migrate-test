@@ -334,14 +334,14 @@
         <div class="col-sm-12 col-md-4" style="padding-left: 0;">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border">{{ vari[0].CLIENT_ENABLED_MODULES}}</legend>
-                <tip-grid-angular #clientModuleGrid
+                <tip-grid #clientModuleGrid
                         [gridContainer]="gridContainer"
                         [gridConfig]="gridConfig"
                         [results]="domain.currentSelectedRecord.clientModuleList"
                         [lang]="vari[0]"
                         [stateGenericName]="gridGenericName"
                         [gridHelper]="gridHelper">
-                </tip-grid-angular>
+                </tip-grid>
             </fieldset>
         </div>
     </div>

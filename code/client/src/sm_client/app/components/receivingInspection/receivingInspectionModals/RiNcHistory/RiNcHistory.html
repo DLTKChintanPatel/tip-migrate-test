@@ -20,23 +20,23 @@
             <div class="modal-body">
                 <div class="row" *ngIf="domain.riSetup.dispRiNcBthHst == 'R' || domain.riSetup.dispRiNcBthHst == 'B'">
                     <div class="col-sm-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                         #riHistoryListGrid
                         [gridContainer]="riHistoryListGridContainer" 
                         [gridConfig]="riHistoryListGridConfig"
                         [results]="riHistoryListGridData"
                         [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row" *ngIf="domain.riSetup.dispRiNcBthHst == 'C' || domain.riSetup.dispRiNcBthHst == 'B'">
                     <div class="col-sm-12">
-                        <tip-grid-angular
+                        <tip-grid
                         #ncHistoryListGrid
                         [gridContainer]="riNcHistoryListGridContainer"
                         [gridConfig]="riNcHistoryListGridConfig"
                         [results]="riNcHistoryListGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

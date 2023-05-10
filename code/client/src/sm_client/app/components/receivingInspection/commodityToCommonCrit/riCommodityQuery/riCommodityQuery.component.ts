@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy,ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { RiCommodityQueryService } from './riCommodityQuery.service';
 import {CommodityToCommonCritDomain} from '../commodityToCommonCrit.domain';
@@ -22,7 +22,7 @@ import { ListCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto
   })
 export class RiCommodityQuery extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityQueryService: RiCommodityQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CommodityToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -37,19 +37,19 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
 
     constructor(riCommodityQueryService: RiCommodityQueryService, 
         commodityToCommonCritDomain: CommodityToCommonCritDomain, tipSharedService: TipSharedService) {
-        super("riCommodityQuery", tipSharedService.dataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
+        super("riCommodityQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, commodityToCommonCritDomain, tipSharedService);
         
         this.riCommodityQueryService = riCommodityQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = commodityToCommonCritDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
     }
 
     ngOnDestroy(): void {
@@ -58,7 +58,7 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
 
     queryData(){
         if (this.domain.queryData.commodityCode) {
-            this.dataService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commodityCode);
+            this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commodityCode);
         }
         let params : ListCommCodeRequestDTO = {
             "commDesc":     this.domain.queryData.description,

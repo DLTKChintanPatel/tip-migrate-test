@@ -5,7 +5,7 @@ import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import lodash from 'lodash';
 import {ProcessCodeDomain} from "../processCode.domain";
@@ -20,24 +20,24 @@ import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 
 export class ProcessCodeFormView extends ProcessCodeCommonController implements OnInit, OnDestroy {
     processCodeFormViewService: ProcessCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     record: any;
     warningMessOkClickAction = null;
-    constructor(processCodeFormViewService: ProcessCodeFormViewService, dataService: DataService,
+    constructor(processCodeFormViewService: ProcessCodeFormViewService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("processCodeFormViewService", dataService, uiRouter, processCodeDomain, tipSharedService);
+        super("processCodeFormViewService", angularDataService, uiRouter, processCodeDomain, tipSharedService);
     
         this.processCodeFormViewService = processCodeFormViewService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = processCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
         this.warningMessOkClickAction = null;
         this.record = {};
@@ -71,9 +71,11 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
             .subscribe( data => {
                 $log.info( 'saveUpdateProcessCode: ', data );
                 if (data?.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    if(warningMessage.includes("%1%")) {
+                        warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
+                    }
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let processRecord = data?.processRecord;

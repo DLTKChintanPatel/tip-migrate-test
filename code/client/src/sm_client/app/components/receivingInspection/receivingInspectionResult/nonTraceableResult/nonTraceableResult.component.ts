@@ -7,7 +7,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, Vie
 import { RIResultController } from '../RIResultController';
 import { NonTraceableResultService } from './nonTraceableResult.service';
 import { ExtendedLinkedNcDTO, ReceivingInspectionDomain } from '../../receivingInspection.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiParametersDomain } from '../../../riAdministration/riParameters/riParameters.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -37,10 +37,12 @@ import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.compone
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
-import { SpcPastResultsDetailsStandaloneComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
+import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import linkedNcCreationPromptComponent from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
+import { map } from 'rxjs/operators';
+import { SpcPastResultsDetailsComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.component';
+
 @Component({
     templateUrl: './nonTraceableResult.html',
     selector: 'non-traceable-result'
@@ -128,9 +130,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set spcResultDetailsComponentInit(element: SpcPastResultsDetailsStandaloneComponent) {
+    
+    spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
+    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
         this.spcResultDetailsComponent.componentSetter(element);
     }
+    
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
@@ -143,7 +148,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, 
         public notificationService: NotificationService, public tipSharedService: TipSharedService) {
         super(receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService);
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
     }
 
@@ -151,10 +156,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         super.ngOnInit();
         this.previousState = this.tipSharedService.stateInfoService.getPreviousState();
         this.canCreateConfig = false;
-        this.RINonTraceableResultGridContainer = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
-        this.RINonTraceableResultGenericName = this.enums.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
+        this.RINonTraceableResultGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_NON_TRACEABLE_RESULT_LIST_GRID_CONTAINER;
+        this.RINonTraceableResultGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_NON_TRACEABLE_RESULT_LIST_GENERIC_NAME;
         let self = this;
-        this.selectBOMPartRevContainer = this.enums.SELECT_BOM_PART_REVISION_CONTAINER;
+        this.selectBOMPartRevContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SELECT_BOM_PART_REVISION_CONTAINER;
         
         if (!this.domain.modifiedRiIdentRec) {
             this.domain.modifiedRiIdentRec = {};
@@ -217,10 +222,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     ngAfterViewInit(): void {
         this.getRIResultAttachmentSettings();
-        this.RINonTraceableResultGridHelper = new GridHelper(this.dataService, this.RINonTraceableResultGridContainer, 
+        this.RINonTraceableResultGridHelper = new GridHelper(this.angularDataService, this.RINonTraceableResultGridContainer, 
             this.RINonTraceableResultGenericName, this.RINonTraceableResultGrid.getGridInstance());
         
-        this.failedCriteriaListGridHelper = new GridHelper(this.dataService, this.failedCriteriaListGridContainer, 
+        this.failedCriteriaListGridHelper = new GridHelper(this.angularDataService, this.failedCriteriaListGridContainer, 
             this.failedCriteriaGenericName, this.failedCriteriaListGrid.getGridInstance());
         
         if (this.uiRouter.globals.params && this.uiRouter.globals.params.ncsn > 0 
@@ -937,12 +942,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "businessUnit": this.userData.businessUnit,
             "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
         };
-        this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
-            .then(data => {
+        this.angularDataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO).pipe(map(response => response.body))
+            .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers ? data.data.subtiers : [];
+                    this.domain.riAssociatedSubTierSuppliersGridData = data.subtiers ? data.subtiers : [];
                     this.domain.associatedSubtiersIndices = [];
                     for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
                         this.domain.associatedSubtiersIndices.push(i);
@@ -1336,9 +1341,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         let params = {
             "loginId": this.userData.loginId,
         };
-        return this.dataService.getUserPref(params).then(result => {
-            if (result.data.ldata) {
-                let userPrefdata = JSON.parse(result.data.ldata);
+        return  firstValueFrom(this.nonTraceableResultService.getUserPref(params)).then(result => {
+            if (result.ldata) {
+                let userPrefdata = JSON.parse(result.ldata);
                 this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
                 this.defaultOperationCode = userPrefdata.defaultOperationCode;
                 this.promptWhenSNAssignTCCreateIsInited = userPrefdata.promptWhenSNAssignTCCreateIsInited;
@@ -1475,5 +1480,30 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if ( selectedRow ) {
             this.tccData.operationCode = selectedRow[0].operationCode;
         }
+    }
+
+    viewSpcPastResults() {
+        if (this.getInspStatus() == 'C') {
+            this.actuallyViewSpcPastResults();
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+                if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.actuallyViewSpcPastResults();
+                }
+            });
+        }
+    }
+
+    actuallyViewSpcPastResults() {
+        let params: StandaloneSpcPastResultDetailParams = {
+            "partNumber":   this.domain.riIdentRec.riRecord.partNumber,
+            "machine":      'FROMRI',
+            "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
+        };
+        this.findFormLoaded.tipspcpastresultsdetails = true;
+
+        this.spcResultDetailsComponent.loadComponent().then(element => {
+            element.openStandaloneSpcPastResultsDetails(params);
+        })
     }
 }

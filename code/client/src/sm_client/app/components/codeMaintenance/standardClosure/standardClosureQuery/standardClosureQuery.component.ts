@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { StandardClosureQueryService } from './standardClosureQuery.service';
 import {StandardClosureDomain} from '../standardClosure.domain';
@@ -16,20 +16,20 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 	templateUrl: './standardClosureQuery.html'
   })
 export class StandardClosureQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: StandardClosureDomain;
     uiRouter: UIRouter;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(private standardClosureQueryService: StandardClosureQueryService, dataService: DataService, 
+    constructor(private standardClosureQueryService: StandardClosureQueryService, angularDataService: AngularDataService, 
         standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardClosureQuery", dataService, uiRouter, standardClosureDomain, tipSharedService);
+        super("standardClosureQuery", angularDataService, uiRouter, standardClosureDomain, tipSharedService);
         
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = standardClosureDomain;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

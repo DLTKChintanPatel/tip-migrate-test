@@ -170,11 +170,11 @@
                                 <button type="button" class="btn btn-default" style="margin-left:15%" (click)="selectAllOpenStatus()">{{toggleBtn
                                     ? lang.SELECT_ALL : lang.CLEAR}}</button>
                             </div>
-                            <tip-grid-angular 
+                            <tip-grid 
                                 [gridContainer]="statusCodeGridContainer"
                                 [gridConfig]="statusCodeGridConfig"
                                 [results]="statusCodeList">
-                            </tip-grid-angular> 
+                            </tip-grid> 
                         </fieldset>
                     </div>
                 </div>

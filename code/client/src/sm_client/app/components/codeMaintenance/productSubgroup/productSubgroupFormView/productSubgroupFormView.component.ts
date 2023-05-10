@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {ProductSubgroupDomain} from "../productSubgroup.domain";
@@ -18,22 +18,22 @@ import lodash from "lodash";
 
 export class ProductSubgroupFormView extends ProductSubgroupCommonController implements OnInit, OnDestroy{
     productSubgroupFormViewService: ProductSubgroupFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ProductSubgroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     record: any;
-    constructor(productSubgroupFormViewService: ProductSubgroupFormViewService, dataService: DataService, uiRouter : UIRouter,
+    constructor(productSubgroupFormViewService: ProductSubgroupFormViewService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('productSubgroupFormView', dataService, uiRouter, productSubgroupDomain, messageDialogBoxService, tipSharedService);
+        super('productSubgroupFormView', angularDataService, uiRouter, productSubgroupDomain, messageDialogBoxService, tipSharedService);
 
         this.productSubgroupFormViewService = productSubgroupFormViewService;
         this.domain = productSubgroupDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.uiRouter = uiRouter;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.record = {};
 
     }

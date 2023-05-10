@@ -83,6 +83,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.saveJobDataDisable = true;
         this.jobRecordEdited = false;
         this.fromModule = "TM";
+        this.newRelation = false;
     }
 
     ngOnInit(): void {
@@ -124,7 +125,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     }
 
     ngAfterViewInit() {
-        this.tmBusinessUnitListGridListHelper = new GridHelper(this.dataService, this.tmBusinessUnitListGridContainer, this.tmBusinessUnitListGenericName, this.dataGrid.getGridInstance());
+        this.tmBusinessUnitListGridListHelper = new GridHelper(this.angularDataService, this.tmBusinessUnitListGridContainer, this.tmBusinessUnitListGenericName, this.dataGrid.getGridInstance());
         this.loadData();
     }
 
@@ -167,7 +168,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.gridcanedit,
+            "allowUpdating": this.gridcanedit
         };
         gridConfig.export = {
             "enabled": true
@@ -194,14 +195,14 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             }
         };
 
-        gridConfig.onCellClick = (e) => {
+        gridConfig.onCellPrepared = (e) => {
             if (this.jobRecordEdited == false) {
                 e.component.selectRowsByIndexes([e.rowIndex]);
                 if (e.data) {
                     e.component.columnOption("jobCode", "allowEditing", false);
                 }
             } else {
-                if (e.data) {
+                if (e.data && this.isJobCodeEmpty(e)) {
                     e.component.columnOption("jobCode", "allowEditing", true);
                 }
             }
@@ -212,12 +213,22 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
                 this.selectedRelationKey = key;
             } else {
-                e.component.selectRowsByIndexes([this.tmBusinessUnitListData.indexOf(this.selectedRelationKey)]);
+                e.component.selectRowsByIndexes([this.tmBusinessUnitListData.indexOf(this.selectedRelationKey)]); 
+                if(this.isJobCodeEmpty(e)) {
+                    let dataGrid = this.dataGrid.getGridInstance();
+                    dataGrid.focus(dataGrid.getCellElement(this.tmBusinessUnitListData.indexOf(this.selectedRelationKey), 'jobCode'));
+                    dataGrid.editCell(this.tmBusinessUnitListData.indexOf(this.selectedRelationKey), 'jobCode');  
+                }
             }
         };
         gridConfig.stateStoring = this.tmBusinessUnitListGridListHelper.initGridStateStoring(this.domain.gridSettings);
         gridConfig.toolbar = this.tmBusinessUnitListGridListHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    isJobCodeEmpty(e) {
+        let currentSelectedRowKeys = lodash.get(e, "currentSelectedRowKeys", []);
+        return lodash.size(currentSelectedRowKeys) > 0 && lodash.isEmpty(currentSelectedRowKeys[0].jobCode);
     }
 
     //Find Form Start
@@ -242,11 +253,11 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             this.saveJobDataDisable = false;
         }
     }
-
+ 
     getTmBusinessUnitGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "allowEditing":    !this.domain.isViewOnly(),
+                "allowEditing":    false,
                 "alignment":       'center',
                 "dataField":       'jobCode',
                 "dataType":        'string',
@@ -337,7 +348,16 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                     }
                 }
                 if (repeatCount <= 1) {
-                    this.savePersonnelToJobCodeRelation(params);
+                    if(lodash.isEmpty(keyData.jobCode)) {
+                        this.warningMessage = this.getVariMessage('ENTER_VALID_VARIABLE').replace("%1%", "Job Code");
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                            let index = dataGrid.getRowIndexByKey(keyData);
+                            dataGrid.focus(dataGrid.getCellElement(index, 'jobCode'));
+                            dataGrid.editCell(index, 'jobCode');
+                        })
+                    } else {
+                        this.savePersonnelToJobCodeRelation(params);
+                    }
                 } else {
                     this.warningMessage = this.getVariMessage('DUPLICATE_JOB_CODE_EXIST');
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -382,6 +402,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             } else {
                 this.tmBusinessUnitListData = data.tmpersonnelJobDTO;
                 this.originalTmBusinessUnitListData = lodash.cloneDeep(this.tmBusinessUnitListData);
+                this.domain.currentSelectedRecord.tmpersonnelJobDTO = lodash.cloneDeep(this.tmBusinessUnitListData);
                 this.newRelation = false;
                 this.saveData(this.domain.currentRecord);
                 this.saveCancelJob();
@@ -462,6 +483,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
             } else {
                 this.tmBusinessUnitListData = data.tmpersonnelJobDTO;
                 this.domain.currentRecord.tmpersonnelJobDTO = lodash.cloneDeep(this.tmBusinessUnitListData);
+                this.domain.currentSelectedRecord.tmpersonnelJobDTO = lodash.cloneDeep(this.tmBusinessUnitListData);
                 this.selectRecordAfterDelete();
                 this.saveData(this.domain.currentRecord);
                 this.newRelation = false;
@@ -554,6 +576,10 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     onjobCodeChanged(e: ValueChangedEvent) {
         this.selectedRelationKey.jobCode = e.value;
         this.jobRecordIsEdited();
+    }
+
+    isJobCodeEditable(index: number) {
+        return this.newRelation && ((this.tmBusinessUnitListData.length - 1) == index);
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

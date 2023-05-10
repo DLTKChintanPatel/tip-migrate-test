@@ -6,7 +6,7 @@ import lodash from "lodash";
 import { CaLineAny, CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
-import { NotificationService } from "../../../common/notification/notification.svc";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaPwadmin } from "../../../common/dataservice/domain/caPwadmin.model";
 import { CaDiscrepancyService } from "./caDiscrepancy.service";
@@ -29,9 +29,8 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
 import { AcIds } from "src/sm_client/app/common/dataservice/domain/AcIds.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent, getGridInstance, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { gridDoubleClick } from "../../grid/grid.controller";
 import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
@@ -42,6 +41,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
 import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
 import { CaSupplierRecoveryPopUpComponent, CaSupRecPopUpInitParamType } from "../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component";
+import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHist.model";
 
 
 @Component({
@@ -128,7 +128,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-		this.userData = this.tipSharedService.dataService.getUser().getUserData();
+		this.angularDataService = tipSharedService.angularDataService;
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';
 	}
@@ -200,7 +201,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	ngAfterViewInit(): void {
-		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.dataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
+		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.setLanguageFromUiConfiguration();
 		}
@@ -223,7 +224,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	activate(): void {
 		super.activate();
-		this.userData = this.dataService.getUser().getUserData();
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.initAttachmentBars();
 		this.initUISortingOptions();
 		this.loadCADiscrepancyData();
@@ -413,7 +414,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	/** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
 	loadUILayoutDiscrepancy() {
-		this.defaultUiFields();
+		let caTypeObj = this.domain.getCaType();
+		this.defaultUiFields(caTypeObj);
 		let loadCustomElementPromise = this.loadCustomElements();
 		Promise.all([loadCustomElementPromise]).then(() => {
 			let caType = this.caRecord ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
@@ -596,7 +598,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		return attachmentSettingsArray.filter(settings => settings);
 	}
 
-	defaultUiFields() {
+	defaultUiFields(caTypeObj?: CaTypeHist) {
 		this.adminDrawerView = [];
 		this.popupView = [];
 		this.generalView = [
@@ -749,7 +751,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			{
 				"id": "descriptionText",
 				"elementType": "attachmentbarWithTextarea",
-				"displayLabelID": "DISCREPANCY_DESCRIPTION",
+				"displayLabelID": !lodash.isEmpty(caTypeObj) && caTypeObj.typeStyle == "T"? "D2_DISCREPANCY_DESCRIPTION" : "DISCREPANCY_DESCRIPTION",
 				"isVisible": true,
 				"isReadOnly": false,
 				"dataSource": this.caLineItem,
@@ -812,7 +814,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "ERA_IMPLEMENTED",
 				"isVisible": true,
 				"isReadOnly": false,
-				"isRequired": true,
+				"isRequired": false,
 				"dataSource": this.caLineItem,
 				"dataSourceName": "caLineItem",
 				"bindValue": "eraImplemented",
@@ -919,7 +921,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"displayLabelID": "CONTAINMENT_IMPLEMENTED",
 				"isVisible": true,
 				"isReadOnly": false,
-				"isRequired": true,
+				"isRequired": false,
 				"dataSource": this.caLineItem,
 				"dataSourceName": "caLineItem",
 				"bindValue": "containImplemented",
@@ -1244,8 +1246,6 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	enableDisableFields(): void {
 		let caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
 		if (caType) {
-			caType.typeStyle === 'T' ? this.lookUpUIElementById.get("descriptionText").displayLabelID = "D2_DISCREPANCY_DESCRIPTION" : this.lookUpUIElementById.get("descriptionText").displayLabelID = "DISCREPANCY_DESCRIPTION";
-
 			this.setElementState("descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F", this.caType.editDiscDescOnDiscrepTab);
 			this.setElementState("d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", this.caType.typeStyle == "T" ? "T" : "F");
 			this.setElementState("dateContainmentDue", this.caPwadmin?.allowDateContainEdit == "F" ? "T" : "F", "O", "F");
@@ -1495,18 +1495,21 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             // if(self.lookUpUIElementById["containmentText"].isRequired && self.isZeroNullOrEmpty(self.caLineItem.containmentText)){
                 this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
+			// TWJ-8387 only warn when containment text is filled out
+			if ( this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' && !(this.isZeroNullOrEmpty( stripTagsAndWhitespaceFromHTML(this.caDiscrepancyData.calineD[i].containmentText) ) && this.isZeroNullOrEmpty(stripTagsAndWhitespaceFromHTML(this.caLineItem.containmentText)))) {
+				this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + this.caDiscrepancyData.calineD[i].caLetter);
+			}
             if ( this.lookUpUIElementById.get("riskAssessmentLevel").isRequired && this.isZeroNullOrEmpty( this.caDiscrepancyData.calineD[i].riskAssessmentLevel ) ) {
                 this.addWarningMessageToList(this.vari[0].WARN_RISK_ASSESSMENT_LEVEL_REQUIRED + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
             if ( this.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T' ) {
                 this.addWarningMessageToList(this.vari[0].WARN_RISK_ASSESSMENT_COMPLETE_LETTER + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
-            if ( this.caDiscrepancyData.calineD[i].containImplemented === 'F' && caType.containment === 'T' ) {
-                this.addWarningMessageToList(this.vari[0].WARN_CONTAINMENT_IMPLEMENTED_LETTER + ": " + this.caDiscrepancyData.calineD[i].caLetter);
-            }
-            if ( this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T' ) {
-                this.addWarningMessageToList(this.vari[0].WARN_ERA_IMPLEMENTED_LETTER  + ": " + this.caDiscrepancyData.calineD[i].caLetter);
-            }
+            
+			// TWJ-8387 Shall no longer warn is ERA CHECKBOX IS CHECKED OR NOT
+            // if ( this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T' ) {
+            //     this.addWarningMessageToList(this.vari[0].WARN_ERA_IMPLEMENTED_LETTER  + ": " + this.caDiscrepancyData.calineD[i].caLetter);
+            // }
             if ( this.caDiscrepancyData.calineD[i].d2ProblemDefined === 'F' && caType.typeStyle === 'T' ) {
                 this.addWarningMessageToList(this.vari[0].WARN_D2_PROBLEM_DEFINED_LETTER  + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
@@ -1646,12 +1649,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.updateRecordsToElementsRelation();
 		let caType = this.caType.type;
 		let typeRev = this.caType.typeRev;
-		let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-		let responseActionView = uiLayoutUtils.getViewWithoutDataSources(this.responseActionView);
-		let containmentActionView = uiLayoutUtils.getViewWithoutDataSources(this.containmentActionView);
-		let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView);
-		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+		let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+		let responseActionView = uiLayoutUtils.getViewWithoutDataSources(this.responseActionView, true);
+		let containmentActionView = uiLayoutUtils.getViewWithoutDataSources(this.containmentActionView, true);
+		let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView, true);
+		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
 		let uiLayout = { "generalView": generalView, "responseActionView": responseActionView, "containmentActionView": containmentActionView, "riskAssessmentView": riskAssessmentView, "adminDrawerView": adminDrawerView, "popupView": popupView };
 		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -2456,10 +2459,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
 			copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
-
-			responsePromise = this.dataService.copyAttachments(copyAttachmentsDTO)
+			responsePromise = firstValueFrom(this.angularDataService.copyAttachments(copyAttachmentsDTO))
 				.then(result => {
-					this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result.data;
+					this.caLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result;
 					this.caLineItem.isAttachmentRevised = 'T';
 				});
 		}
