@@ -55,6 +55,7 @@ public class MainWindowController {
     Label indexTableSpaceLabel;
     Label viewSelectionMethodLabel;
     Label costpointViewsVersionLabel;
+    Label oracleViewsVersionLabel;
     Label costpointCloudLabel;
     ComboBox databaseTypeComboBox;
     ComboBox interfaceTypeComboBox;
@@ -279,6 +280,16 @@ public class MainWindowController {
         costpointViewsVersionLabel.setVisible(false);
         costpointViewsVersionLabel.setText("Costpoint Views Compatibility Version:   1.3");
 
+        oracleViewsVersionLabel = new Label();
+        oracleViewsVersionLabel.setAlignment(Pos.CENTER_LEFT);
+        oracleViewsVersionLabel.setStyle("-fx-font-size: 13px;-fx-font-weight: bold;");
+        oracleViewsVersionLabel.setLayoutX(50 * scaleValue);
+        oracleViewsVersionLabel.setLayoutY(430 * scaleValue);
+        oracleViewsVersionLabel.setMinWidth(290);
+        oracleViewsVersionLabel.setPrefSize(165 * scaleValue, 35 * scaleValue);
+        oracleViewsVersionLabel.setVisible(false);
+        oracleViewsVersionLabel.setText("Oracle Views Compatibility Version:   1.1");
+
         costpointCloudLabel = new Label();
         costpointCloudLabel.setAlignment(Pos.CENTER_RIGHT);
         costpointCloudLabel.setStyle("-fx-font-size: 13px;-fx-font-weight: bold;");
@@ -358,6 +369,7 @@ public class MainWindowController {
                 viewSelectionMethodGroupBox,
                 viewSelectionMethodLabel,
                 costpointViewsVersionLabel,
+                oracleViewsVersionLabel,
                 costpointCloudLabel
         );
     }
@@ -391,8 +403,13 @@ public class MainWindowController {
         validateInputFields();
         if (Enums.INTERFACE_TYPE.DELTEK.equals(interfaceType)) {
             costpointViewsVersionLabel.setVisible(true);
+            oracleViewsVersionLabel.setVisible(false);
+        } else if (Enums.INTERFACE_TYPE.ORACLE.equals(interfaceType)) {
+            costpointViewsVersionLabel.setVisible(false);
+            oracleViewsVersionLabel.setVisible(true);
         } else {
             costpointViewsVersionLabel.setVisible(false);
+            oracleViewsVersionLabel.setVisible(false);
         }
     }
 

@@ -1,6 +1,7 @@
 -- TIPWEB Default Contract view --
 CREATE OR REPLACE FORCE VIEW <TIPQAWEBVIEW>.TIPQA_CONTRACT_V AS
 SELECT
+  [TIPQA_VIEW_ORA_VERSION] AS TIPQA_VIEW_VERSION,
   (PROJ.SEGMENT1 ||
     (SELECT concatenated_segment_delimiter
      FROM APPS.fnd_id_flex_structures

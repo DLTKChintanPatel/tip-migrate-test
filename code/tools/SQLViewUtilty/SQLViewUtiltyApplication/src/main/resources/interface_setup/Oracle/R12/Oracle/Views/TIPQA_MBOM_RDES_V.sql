@@ -6,7 +6,8 @@ ONE LINE PER REFERENCE DESIGNATOR
 */
 AS 
 SELECT 
-      DES.LAST_UPDATE_DATE                LAST_UPDATE_DATE
+      [TIPQA_VIEW_ORA_VERSION] 			  TIPQA_VIEW_VERSION
+    , DES.LAST_UPDATE_DATE                LAST_UPDATE_DATE
     , 'A'                                 TRANS_TYPE
     , 'RDES'                              TYPE_RECORD
     , BOM.BILL_SEQUENCE_ID                BOM_CONFIG_ID

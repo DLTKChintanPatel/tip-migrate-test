@@ -99,7 +99,9 @@
                     <target>
                         <echo message="hello ant, from Maven! SQLViewUtility "/>
                         <property name="CostpointViewCompatibleVersion" value="${CostpointViewCompatibleVersion}"/>
-                        <echo message="Custom Ant Property is: "> ${CostpointViewCompatibleVersion}</echo>
+                        <echo message="Custom Ant Property for CostPoint View Vesrsion is: "> ${CostpointViewCompatibleVersion}</echo>
+                        <property name="OracleViewCompatibleVersion" value="${OracleViewCompatibleVersion}"/>
+                        <echo message="Custom Ant Property for Oracle View Vesrsion is: "> ${OracleViewCompatibleVersion}</echo>
                         <ant antfile="build.xml"/>
                     </target>
                 </configuration>
