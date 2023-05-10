@@ -23,6 +23,7 @@ import { WorkInstChangeEventResponseDTO } from "src/sm_client/app/common/dataser
 import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import lodash from 'lodash';
+import { map } from 'rxjs/operators';
 
 
 @Component({
@@ -34,7 +35,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     workOrderMRUValues: any;
     routeCodeMRUValues: any;
     partNumberMRUValues: any;
-    planApprovalTypes: GPlanningApprovalTypeListRequestDTO | undefined[];
+    planApprovalTypes: GPlanningApprovalTypeListRequestDTO | undefined[] | string[];
     messageDialogBoxService: any;
     travelerReportSelectedSteps: WorkInstChangeEventResponseDTO | undefined[];
     opGridData: any;
@@ -76,8 +77,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     onConstructor(): void {
         // this.domain = workinstructiondomain;
         //this.workInstructionService = workInstructionService;
-        this.vari = this.dataService.returnLanguage();
-        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.workOrderMRUValues = [];
         this.routeCodeMRUValues = [];
@@ -108,7 +109,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             self.activate();
         } );
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
 
         if (!this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction")) {
@@ -136,17 +137,15 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     activate () {
-        this.workOrderMRUValues = this.dataService.getMRUList( 'workOrderMRU' );
-        this.routeCodeMRUValues = this.dataService.getMRUList( 'routeCodeMRU' );
-        this.partNumberMRUValues = this.dataService.getMRUList( 'partNumberMRU' );
-        this.dataService.getPlanningApprovalTypeList({
+        this.workOrderMRUValues = this.angularDataService.getMRUList( 'workOrderMRU' );
+        this.routeCodeMRUValues = this.angularDataService.getMRUList( 'routeCodeMRU' );
+        this.partNumberMRUValues = this.angularDataService.getMRUList( 'partNumberMRU' );
+        this.angularDataService.getPlanningApprovalTypeList({
             "businessUnit": this.userData.businessUnit,
             "active":       true
-        })
-            .then(data => {
-                this.planApprovalTypes = data.data.approvalList
-                    .map(approval => approval.planningApprovalType)
-                    .sort();
+        }).pipe(map(res => res.body))
+            .subscribe(data => {
+                this.planApprovalTypes = data.approvalList.map(approval => approval.planningApprovalType).sort();
             });
     }
 
@@ -250,16 +249,16 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "planRevision":      req.planRevision,
             "mrpRouteRev":       req.mrpRouteRev
         };
-        this.dataService.getRoutingStepRelation( params )
-            .then( data => {
+        this.workInstructionService.getRoutingStepRelation( params )
+            .subscribe( data => {
                 $log.info( 'routingStep: ', data );
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                if ( data.message ) {
+                    this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
                     deferred.reject(false);
                 } else {
-                    this.domain.workInstructions.opListGridData = data.data.operationSteps;
-                    this.domain.workInstructions.header.routingNumber = data.data.gRouteCode ? data.data.gRouteCode.routeNumber : null;
+                    this.domain.workInstructions.opListGridData = data.operationSteps;
+                    this.domain.workInstructions.header.routingNumber = data.gRouteCode ? data.gRouteCode.routeNumber : null;
                     deferred.resolve(true);
                 }
             } );
@@ -274,15 +273,15 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.getWoOpStepRel( params )
-            .then( data => {
+        this.angularDataService.getWoOpStepRel( params ).pipe(map(res => res.body))
+            .subscribe( data => {
                 $log.info( 'operationList: ', data );
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                if ( data.message ) {
+                    this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
                     deferred.reject(false);
                 } else {
-                    this.domain.workInstructions.opListGridData = data.data.woOpStepList;
+                    this.domain.workInstructions.opListGridData = data.woOpStepList;
                     this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
                     deferred.resolve(true);
                 }
@@ -322,8 +321,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             'goperationHistPk': selectedOpStep.goperationHistPk
 
         };
-        this.dataService.getWorkInstructionList( params )
-            .then( data => {
+        this.workInstructionService.getWorkInstructionList( params )
+            .subscribe( data => {
                 $log.info( 'workInstruction: ', data );
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
@@ -335,8 +334,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         if (this.domain.workInstructions.queryType == 'routing') {
                             params.routeCode = null;
                             params.routeNumber = null;
-                            this.dataService.getWorkInstructionList(params).then(result => result.data)
-                                .then(data2 => {
+                            this.workInstructionService.getWorkInstructionList(params)
+                                .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
                                     this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
@@ -351,8 +350,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                             params.workOrder = selectedRecord ? selectedRecord.workOrder : null;
                             params.routeCode = selectedRecord.templateRouteCodeUsed;
                             params.routeNumber = selectedRecord.templateRouteNumberUsed;
-                            this.dataService.getWorkInstructionList(params).then(result => result.data)
-                                .then(data2 => {
+                            this.workInstructionService.getWorkInstructionList(params)
+                                .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
                                     this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
@@ -561,8 +560,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "planRevision": selectedRecord ? selectedRecord.planRevision : null,
             "workOrder":    selectedRecord ? selectedRecord.workOrder : null,
         };
-        this.dataService.getWorkinstructionListForWorkOrder( params )
-            .then( data => {
+        this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(res => res.body))
+            .subscribe( data => {
                 $log.info( 'workInstruction: ', data );
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
@@ -616,7 +615,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     "itemValue":    this.domain.workInstructions.selectedWo.workOrder,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.dataService.cancelChangeEvent(params).then(result => result.data).then(data => {
+                this.angularDataService.cancelChangeEvent(params).pipe(map(res => res.body)).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -648,9 +647,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "businessUnit": this.userData.businessUnit,
             "qryResult":    this.domain.workInstructions.selectedWo
         };
-        this.dataService.workInstChangeEvent( params )
-            .then( data => {
-                data = data.data;
+        this.angularDataService.workInstChangeEvent( params ).pipe(map(res => res.body))
+            .subscribe( data => {
                 $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -694,8 +692,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "businessUnit": this.userData.businessUnit,
             "qryResult":    this.domain.workInstructions.selectedWo
         };
-        this.dataService.workInstCancelEvent( params )
-            .then( data => {
+        this.angularDataService.workInstCancelEvent( params ).pipe(map(res => res.body))
+            .subscribe( data => {
                 data = data.data;
                 $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
@@ -731,9 +729,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         // this.changeEventReportNum = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeEventNum);
 
         this.opGridContainer = 'sfeOperationsGridContainer';
-        this.sfeOperationsGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
+        this.sfeOperationsGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATIONS_LIST_GENERIC_NAME;
         this.opGridData = [];
-        this.travelerReportGridHelper = new GridHelper(this.dataService, this.opGridContainer, this.sfeOperationsGenericName, this.travelerReportGrid.getGridInstance());
+        this.travelerReportGridHelper = new GridHelper(this.angularDataService, this.opGridContainer, this.sfeOperationsGenericName, this.travelerReportGrid.getGridInstance());
         this.travelerReportGridConfig = this.getTravelerReportGridConfig(this);
         this.getChangeInstReportData();
         showModal( '#travelerReportModal' );
@@ -864,7 +862,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "businessUnit": this.userData.businessUnit,
             "workOrder":    this.domain.workInstructions.selectedWo.workOrder
         };
-        this.dataService.getWorkInstructionChangeEvents( params ).then( data => {
+        this.angularDataService.getWorkInstructionChangeEvents( params ).pipe(map(res => res.body)).subscribe( data => {
             data = data.data;
             $log.info( 'workInstruction: ', data );
             if ( data.message ) {
@@ -930,8 +928,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "businessUnit": this.userData.businessUnit,
                 "qryResult":    this.domain.workInstructions.selectedWo
             };
-            this.dataService.workOrderPlanApprovalUpdate( params )
-                .then( data => {
+            this.angularDataService.workOrderPlanApprovalUpdate( params ).pipe(map(res => res.body))
+                .subscribe( data => {
                     data = data.data;
                     $log.info( 'workInstruction: ', data );
                     if ( data.message ) {
@@ -950,13 +948,13 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.getIpSetup( params )
-            .then( data => {
+        this.angularDataService.getIpSetup().pipe(map(res => res.body))
+            .subscribe( data => {
                 $log.info( 'Get Ip Setup: ', data );
                 if ( data.message ) {
                     this.tipSharedService.uiRouter.stateService.go( 'error', { "data": data.message } );
                 } else {
-                    this.domain.ipSetup = data.data.ipSetup;
+                    this.domain.ipSetup = data.ipSetup;
                 }
             } );
     }
@@ -995,9 +993,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "holdStepOrderSub": stepOrderSub
         };
 
-        this.dataService.updateWorkOrderHoldStep(params)
-            .then(result => result.data)
-            .then(data => {
+        this.angularDataService.updateWorkOrderHoldStep(params)
+            .pipe(map(res => res.body))
+            .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

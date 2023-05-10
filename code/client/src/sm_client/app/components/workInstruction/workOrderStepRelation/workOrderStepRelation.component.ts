@@ -11,8 +11,7 @@ import { WorkOrderStepRelationService } from "./workOrderStepRelation.service"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain"
 import lodash from 'lodash';
-import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
+// import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { getUserDecisionOnFromHostValue } from '../../masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -26,6 +25,9 @@ import { showModal } from "../../../utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { isNullOrEmptyString } from "../../../utils/objectUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { map } from 'rxjs/operators';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 
 
@@ -120,8 +122,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService,  workOrderStepRelationService: WorkOrderStepRelationService) {
         super( 'workInstructionStepRelation', domain, tipSharedService );
-        this.userData = tipSharedService.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.userData = tipSharedService.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.deletedStepRelationList = [];
         this.domain.workInstructions.specificInstructionList = [];
         this.allAttachmentBarSettings = [];
@@ -167,13 +169,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.firstPaneVisible = true;
             this.secondPaneVisible = true;
         }
-        this.selectCopyStepsGridContainer = this.enums.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_CONTAINER;
-        this.selectCopyStepsGridGenericName = this.enums.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_GENERIC_NAME;
+        this.selectCopyStepsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_CONTAINER;
+        this.selectCopyStepsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SELECT_COPY_STEPS_FOR_WO_COPY_GRID_GENERIC_NAME;
     }
 
     ngAfterViewInit(): void {
-        this.workOrderStepGridHelper = new GridHelper(this.tipSharedService.dataService, this.workOrderStepGridContainer, this.workOrderStepGridGenericName, this.workOrderStepGridComponent.getGridInstance());
-        this.selectCopyStepsGridHelper = new GridHelper(this.tipSharedService.dataService, this.selectCopyStepsGridContainer, this.selectCopyStepsGridGenericName, this.selectCopyStepsGridComponent.getGridInstance());
+        this.workOrderStepGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.workOrderStepGridContainer, this.workOrderStepGridGenericName, this.workOrderStepGridComponent.getGridInstance());
+        this.selectCopyStepsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.selectCopyStepsGridContainer, this.selectCopyStepsGridGenericName, this.selectCopyStepsGridComponent.getGridInstance());
     }
 
     getListGridColumns(lang) {
@@ -470,8 +472,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.maxRouteRev = null;
         }
         this.woOpStepRelGridCanEdit = this.gridCanEdit;
-        this.workOrderStepGridContainer = this.enums.WO_OPERATION_STEP_GRID_CONTAINER;
-        this.workOrderStepGridGenericName = this.enums.WO_OPERATION_STEP_GRID_GENERIC_NAME;
+        this.workOrderStepGridContainer = GRID_CONTAINERS_GENERIC_NAMES.WO_OPERATION_STEP_GRID_CONTAINER;
+        this.workOrderStepGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.WO_OPERATION_STEP_GRID_GENERIC_NAME;
         this.domain.canEditCurrentOperationStep = true;
         this.operationCodes = [];
         this.setGridConfig();
@@ -613,7 +615,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         let dataGrid = this.workOrderStepGridComponent.getGridInstance();
         dataGrid.saveEditData().then(() => {
             if (this.RowValidation(this.selectedStep, false)) {
-                saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
+                TipAttachmentBarComponent.saveAttachmentBars(this.allAttachmentBarSettings).then(() => {
                     //needed for only sending over edited records moving record edited and new rec checks to this method
                     this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
                     this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
@@ -654,7 +656,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     rowCancelChanges() {
-        cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.allAttachmentBarSettings).then(() => {
             if (this.opNewRecord == true) {
                 this.opStepListGridData.splice(this.selectedStepIndex, 1);
                 if (this.opStepListGridData.length > 0) {
@@ -739,28 +741,28 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "fromSfeWorkInstructionScreen": true
             };
             params.workOrderRecord.workOrderRevision = -1;
-            this.dataService.saveOrUpdateWorkOrderData(params)
-                .then(data => {
+            this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body))
+                .subscribe(data => {
                     $log.info('operationList: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
+                    if (data.message) {
+                        this.warningMessage = data.message;
                         showModal('#generalRoutingOpWarningModal');
                     } else {
                         if (this.domain.newRecord == true) {
-                            this.domain.current.gridResults.push(data.data.workOrder);
+                            this.domain.current.gridResults.push(data.workOrder);
 
                             this.domain.current.recordIndex = (this.domain.current.gridResults.length - 1);
                         } else {
-                            this.domain.current.gridResults[this.domain.current.recordIndex] = data.data.workOrder;
+                            this.domain.current.gridResults[this.domain.current.recordIndex] = data.workOrder;
                         }
                         let manufacturingPlanRequired = lodash.cloneDeep(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
-                        this.domain.workInstructions.selectedWo = data.data.workOrder;
+                        this.domain.workInstructions.selectedWo = data.workOrder;
                         this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
                         this.convertDates(this.domain.workInstructions.selectedWo);
                         this.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
                         this.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                        this.opStepListGridData = data.data.woOperationStepsList;
-                        this.initOpStepListGridData = lodash.cloneDeep(data.data.woOperationStepsList);
+                        this.opStepListGridData = data.woOperationStepsList;
+                        this.initOpStepListGridData = lodash.cloneDeep(data.woOperationStepsList);
                         this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
                         this.setUpdatedWoValuesInWorkOrderList(this.domain.workInstructions.selectedWo);
                         this.domain.newRecord = false;
@@ -778,8 +780,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         this.newRec = this.selectedStepIndex;
                         this.updatedOpSteps = [];
 
-                        if (data.data.workOrder && data.data.workOrder.planApprovalStatus) {
-                            this.setWorkOrderApprovalStatus(data.data.workOrder.planApprovalStatus);
+                        if (data.workOrder && data.workOrder.planApprovalStatus) {
+                            this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
                         }
                     }
                 });
@@ -1282,15 +1284,15 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.dataService.getWoOpStepRel(params)
-                .then(data => {
+            this.angularDataService.getWoOpStepRel(params).pipe(map(response => response.body))
+                .subscribe(data => {
                     $log.info('operationList: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
+                    if (data.message) {
+                        this.warningMessage = data.message;
                         showModal('#generalRoutingOpWarningModal');
                     } else {
-                        this.opStepListGridData = data.data.woOpStepList;
-                        this.initOpStepListGridData = lodash.cloneDeep(data.data.woOpStepList);
+                        this.opStepListGridData = data.woOpStepList;
+                        this.initOpStepListGridData = lodash.cloneDeep(data.woOpStepList);
                         this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
                         if (this.opStepListGridData && this.opStepListGridData.length > 0) {
                             this.selectedStepIndex = 0;
@@ -1462,29 +1464,29 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     hideFirstPane() {
         if (!this.secondPaneVisible) {
-            showSecondPane("workOrderStepSplitter");
+            // showSecondPane("workOrderStepSplitter");
             this.secondPaneVisible = true;
         }
-        hideFirstPane("workOrderStepSplitter");
+        // hideFirstPane("workOrderStepSplitter");
         this.firstPaneVisible = false;
     }
 
     showBothPane() {
         if (!this.firstPaneVisible) {
-            showFirstPane("workOrderStepSplitter");
+            // showFirstPane("workOrderStepSplitter");
             this.firstPaneVisible = true;
         } else if (!this.secondPaneVisible) {
-            showSecondPane("workOrderStepSplitter");
+            // showSecondPane("workOrderStepSplitter");
             this.secondPaneVisible = true;
         }
     }
 
     hideSecondPane() {
         if (!this.firstPaneVisible) {
-            showFirstPane("workOrderStepSplitter");
+            // showFirstPane("workOrderStepSplitter");
             this.firstPaneVisible = true;
         }
-        hideSecondPane("workOrderStepSplitter");
+        // hideSecondPane("workOrderStepSplitter");
         this.secondPaneVisible = false;
     }
 
@@ -1505,14 +1507,14 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (this.domain.alwEditRouteInspStepOnly) {
             params.launchExternalTypeList = this.domain.allowedOpMethods;
         }
-        return this.dataService.getRoutingData(params)
+        return firstValueFrom(this.angularDataService.getRoutingData(params).pipe(map(response => response.body)))
             .then(data => {
                 $log.info('routingList: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
+                if (data.message) {
+                    this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    return data.data;
+                    return data;
                 }
             });
     }
@@ -1527,12 +1529,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             params.launchExternalTypeList = this.domain.allowedOpMethods;
         }
 
-        return this.dataService.getGWorkOrderOperationStepList(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
+        return firstValueFrom(this.angularDataService.getGWorkOrderOperationStepList(params)).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let woOpStepList = data.data.woOpStepList;
+                let woOpStepList = data.woOpStepList;
                 let woOpStepData = {
                     "operationSteps": woOpStepList
                 };
@@ -1721,7 +1723,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
         params.workOrder.workOrderRevision = -1;
 
-        this.dataService.copyStepsToWorkOrder(params).then(result => result.data).then(data => {
+        this.angularDataService.copyStepsToWorkOrder(params).subscribe(data => {
             if (data.message) {
                 self.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

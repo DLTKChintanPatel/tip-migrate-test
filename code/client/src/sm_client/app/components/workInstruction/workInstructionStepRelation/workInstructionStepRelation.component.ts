@@ -5,7 +5,7 @@ import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain"
-import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
+// import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
@@ -340,29 +340,29 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
 
     hideFirstPane() {
         if (!this.secondPaneVisible) {
-            showSecondPane("workInstructionStepSplitter");
+            // showSecondPane("workInstructionStepSplitter");
             this.secondPaneVisible = true;
         }
-        hideFirstPane("workInstructionStepSplitter");
+        // hideFirstPane("workInstructionStepSplitter");
         this.firstPaneVisible = false;
     }
 
     showBothPane() {
         if (!this.firstPaneVisible) {
-            showFirstPane("workInstructionStepSplitter");
+            // showFirstPane("workInstructionStepSplitter");
             this.firstPaneVisible = true;
         } else if (!this.secondPaneVisible) {
-            showSecondPane("workInstructionStepSplitter");
+            // showSecondPane("workInstructionStepSplitter");
             this.secondPaneVisible = true;
         }
     }
 
     hideSecondPane() {
         if (!this.firstPaneVisible) {
-            showFirstPane("workInstructionStepSplitter");
+            // showFirstPane("workInstructionStepSplitter");
             this.firstPaneVisible = true;
         }
-        hideSecondPane("workInstructionStepSplitter");
+        // hideSecondPane("workInstructionStepSplitter");
         this.secondPaneVisible = false;
     }
 }

@@ -1,4 +1,4 @@
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 import { UIRouter } from "@uirouter/core";
 import BaseComponentController from "../../baseComponent.controller";
@@ -7,8 +7,8 @@ import { StandardTextDomain } from "./standardText.domain";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 
 export class StandardTextCommonController extends BaseComponentController {
-    constructor(name: string, dataService: DataService, uiRouter: UIRouter, standardTextDomain: StandardTextDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, standardTextDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, standardTextDomain: StandardTextDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, uiRouter, standardTextDomain, tipSharedService);
     }
 
     convertDataForUI(item) {

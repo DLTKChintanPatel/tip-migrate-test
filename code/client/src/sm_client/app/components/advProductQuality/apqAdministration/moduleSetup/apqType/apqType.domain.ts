@@ -6,7 +6,7 @@ import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.mod
 import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
 import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
-import { LocalizationService } from 'src/sm_client/app/common/localizationServiceAngular/localizationService';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 
 export type ApqTypeDomainEventTypes = 
     'APQ_TYPE_RECORD_CHANGED' |

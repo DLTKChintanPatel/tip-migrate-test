@@ -4,7 +4,7 @@ import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { GtMasterService } from "../gtMaster.service";
 import { ExtendedGtMaster, GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterGridViewService } from "./gtMasterGridview.service";
@@ -135,7 +135,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             "addCol":       this.domain.addCol
         };
 
-        this.partNumberMRUValues = this.tipSharedService.dataService.getMRUList("partNumberMRU");
+        this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
         this.routingListGridData = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
@@ -167,9 +167,9 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     ngAfterViewInit(): void {
-        this.gtMasterListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridListContainer, this.gridListGenericName, this.gtMasterListGridComponent.getGridInstance());
+        this.gtMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.gtMasterListGridComponent.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.dataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         setTimeout(() => {
             this.setPivotGridConfig();
         }, 100);
@@ -253,6 +253,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     e.component.selectRowsByIndexes([0]);
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                    this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
                     this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
                 } else {
                     e.component.selectRows([this.domain.currentSelectedRecord], false);
@@ -278,6 +279,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             this.domain.multipleSelectedRecords = e.selectedRowsData;
             this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
+            this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
             this.selectedGtMasters = e.selectedRowsData;
         };
         gridConfig.onRowClick = (e) => {
@@ -288,6 +290,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     this.navToListTab();
                 } else {
                     this.domain.currentSelectedRecord = e.data;
+                    this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
                     this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
                     this.updateGridRow();
                 }
@@ -352,6 +355,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
+                    this.domain.headerToolNum = "";
                     this.routingListGridData = this.domain.originalGridData;
                     this.domain.mapSource = new DataSource({
                         "store":    this.domain.originalGridData,
@@ -391,7 +395,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     massUpdateClickOk() {
         if (this.massUpdatePartNumber) {
-            this.tipSharedService.dataService.addMRUEntry('partNumberMRU', this.massUpdatePartNumber);
+            this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.massUpdatePartNumber);
         }
         let params: GTMasterMassUpdateRequestDTO = {
             "selectedGtMasters": this.selectedGtMasters ? this.selectedGtMasters.map(gtMasters => {

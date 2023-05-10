@@ -7,7 +7,7 @@ import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
 import {IpInspectDomain} from "../ipInspect.domain";
-import {NotificationService} from "../../../common/notification/notification.svc";
+import {NotificationService} from "../../../common/notification/notification.service";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {ProgramFindFormComponent} from "../../common/findFormAngular/programFindForm/programFindForm.component";
 import {LoginIdFindFormComponent} from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
@@ -467,7 +467,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         }
                     }
                     this.loadCustomElementsData();
-                    this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                     // setTimeout(() => {
                     //     this.scope.$apply();
                     // });
@@ -1445,8 +1444,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.updateRecordsToElementsRelation();
         let ipType = this.ipTypeParamsDomain.selectedListRow.typeCode;
         let typeRev = this.ipTypeParamsDomain.selectedListRow.typeRev;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView,  "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

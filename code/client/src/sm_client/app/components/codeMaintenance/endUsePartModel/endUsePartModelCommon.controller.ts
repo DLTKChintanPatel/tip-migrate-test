@@ -1,5 +1,5 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import { EndUsePartModelDomain } from './endUsePartModel.domain';
@@ -12,9 +12,9 @@ export class EndUsePartModelCommonController extends BaseComponentController {
     recordChanging: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(name: string, dataService: DataService, uiRouter : UIRouter, endUsePartModelDomain: EndUsePartModelDomain, 
+    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, endUsePartModelDomain: EndUsePartModelDomain, 
             tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
-        super(name, dataService, uiRouter, endUsePartModelDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, endUsePartModelDomain, tipSharedService);
 
         this.domain = endUsePartModelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -57,5 +57,9 @@ export class EndUsePartModelCommonController extends BaseComponentController {
         } else {
             this.domain.screenReadOnly = true;
         }
+    }
+
+    isHideReactiveButton(): boolean {
+        return !this.domain.currentSelectedRecord.rstatus || this.domain.currentSelectedRecord.rstatus != 'I'
     }
 }

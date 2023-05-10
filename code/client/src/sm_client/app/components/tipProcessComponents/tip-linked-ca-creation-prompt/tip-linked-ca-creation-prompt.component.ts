@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { map } from 'rxjs/operators';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FmeTypeCaRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeCaRelationRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -148,11 +148,11 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	parentModule: string | undefined;
 
-	constructor(private dataService: DataService, private tipSharedService: TipSharedService, private uiRouter: UIRouter, private stateInfoService: StateInfoService) { 
+	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private uiRouter: UIRouter, private stateInfoService: StateInfoService) { 
   	}
 
 	ngOnInit(): void {
-		this.userData = this.dataService.getUser().getUserData();
+		this.userData = this.angularDataService.getUser().getUserData();
 	}
 
 	ngAfterViewInit(): void {

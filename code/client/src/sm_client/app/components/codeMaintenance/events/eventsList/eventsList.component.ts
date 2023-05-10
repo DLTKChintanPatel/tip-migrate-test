@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EventsListService } from './eventsList.service';
 import {EventsDomain, EventsDomainEventTypes} from '../events.domain';
 
@@ -21,14 +21,14 @@ import {SnEvent} from "../../../../common/dataservice/domain/snEvent.model";
 export class EventsListComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     eventsListService: EventsListService;
     domain: EventsDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SnEvent> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(eventsListService: EventsListService,
                 eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super("eventsList", tipSharedService.dataService, tipSharedService.uiRouter, eventsDomain, tipSharedService);
+        super("eventsList", tipSharedService.angularDataService, tipSharedService.uiRouter, eventsDomain, tipSharedService);
 
         this.eventsListService = eventsListService;
 
@@ -36,9 +36,9 @@ export class EventsListComponent extends BaseComponentController implements OnIn
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.EVENTS_LIST_GENERIC_NAME;
 
         this.domain = eventsDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -46,7 +46,7 @@ export class EventsListComponent extends BaseComponentController implements OnIn
     }
 
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SnEvent, EventsDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SnEvent, EventsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
             this.eventsListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

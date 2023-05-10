@@ -1,4 +1,5 @@
 import { BasicDropdownElement, TipTriStateCheckbox } from "../types/tipBasicTypes";
+import {isNullOrEmpty} from "./objectUtils";
 
 export function getVariMessage(vari, keyFori18nTranslation) {
     /** Trim the key first and then
@@ -119,7 +120,7 @@ export function getStringValueForTriStateCheckbox(value: TipTriStateCheckbox): s
 }
 
 export function getAllowTypeList(lang: Map<string, string>): BasicDropdownElement[] {
-      
+
     return  [ {
         "id":   '',
         "name": ''
@@ -148,7 +149,7 @@ export function sortSerialNum(snOpList) {
 }
 
 export function getToFixedOrIntegerValue(value: number, place: number): number {
-    if (!this.isNullOrEmpty(value) && value.toString().includes('.')) {
+    if (!isNullOrEmpty(value) && value.toString().includes('.')) {
         return parseFloat(value.toFixed(place));
     } else {
         return value;

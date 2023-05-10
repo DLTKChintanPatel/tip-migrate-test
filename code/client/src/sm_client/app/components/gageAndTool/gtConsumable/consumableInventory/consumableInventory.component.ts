@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ConsumableInventoryService} from './consumableInventory.service';
@@ -19,24 +19,24 @@ import { GtInventorySaveUpdateRequestDTO } from '../../../../common/dataservice/
   })
 export class ConsumableInventory extends BaseComponentController implements OnInit, OnDestroy{
     consumableInventoryService: ConsumableInventoryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ConsumableInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(consumableInventoryService: ConsumableInventoryService, dataService: DataService,
+    constructor(consumableInventoryService: ConsumableInventoryService, angularDataService: AngularDataService,
         consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("consumableInventory", dataService, uiRouter, consumableInventoryDomain, tipSharedService);
+        super("consumableInventory", angularDataService, uiRouter, consumableInventoryDomain, tipSharedService);
 
         this.domain = consumableInventoryDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.consumableInventoryService = consumableInventoryService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

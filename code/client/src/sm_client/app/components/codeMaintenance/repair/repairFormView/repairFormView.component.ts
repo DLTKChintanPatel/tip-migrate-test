@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { RepairFormViewService } from './repairFormView.service';
 import { RepairDomain } from '../repair.domain';
@@ -18,7 +18,7 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 })
 export class RepairFormView extends BaseComponentController implements OnInit, OnDestroy {
     repairFormViewService: RepairFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: RepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -29,14 +29,14 @@ export class RepairFormView extends BaseComponentController implements OnInit, O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(repairFormViewService: RepairFormViewService, dataService: DataService,
+    constructor(repairFormViewService: RepairFormViewService, angularDataService: AngularDataService,
         repairDomain: RepairDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("repairFormView", dataService, uiRouter, repairDomain, tipSharedService);
+        super("repairFormView", angularDataService, uiRouter, repairDomain, tipSharedService);
 
         this.repairFormViewService = repairFormViewService;
         this.domain = repairDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

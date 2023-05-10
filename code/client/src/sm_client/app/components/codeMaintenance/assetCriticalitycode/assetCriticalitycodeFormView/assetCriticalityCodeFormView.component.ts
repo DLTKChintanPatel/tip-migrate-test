@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AssetCriticalityCodeFormViewService } from './assetCriticalityCodeFormView.service';
 import { AssetCriticalityCodeDomain } from '../assetCriticalityCode.domain';
@@ -16,7 +16,7 @@ import { GtToolCriticalityResponseDTO } from 'src/sm_client/app/common/dataservi
     templateUrl: './assetCriticalityCodeFormView.html'
 })
 export class AssetCriticalityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AssetCriticalityCodeDomain;
     uiRouter: UIRouter;
     record: GtToolCriticalityResponseDTO;
@@ -25,13 +25,13 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     priorityArray: string[];
 
-    constructor(private assetCriticalityCodeFormViewService: AssetCriticalityCodeFormViewService, dataService: DataService,
+    constructor(private assetCriticalityCodeFormViewService: AssetCriticalityCodeFormViewService, angularDataService: AngularDataService,
         assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetCriticalityCodeFormView", dataService, uiRouter, assetCriticalityCodeDomain, tipSharedService)
+        super("assetCriticalityCodeFormView", angularDataService, uiRouter, assetCriticalityCodeDomain, tipSharedService)
 
         this.domain = assetCriticalityCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = {};
         this.priorityArray = [ '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10' ];
     }

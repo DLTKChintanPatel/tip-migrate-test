@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AmAuditTypeToCommonCritService } from './amAuditTypeToCommonCrit.service';
 import { AmAuditTypeToCommonRelationDomain } from '../amAuditTypeToCommonRelation.domain';
@@ -28,7 +28,7 @@ import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 })
 export class AmAuditTypeToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
     amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AmAuditTypeToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -54,14 +54,14 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent: CommonCriteriaFindFormComponent;
 
-    constructor(amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService, dataService: DataService,
+    constructor(amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService, angularDataService: AngularDataService,
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeToCommonCrit", dataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        super("amAuditTypeToCommonCrit", angularDataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
 
         this.amAuditTypeToCommonCritService = amAuditTypeToCommonCritService;
         this.domain = amAuditTypeToCommonRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
@@ -78,7 +78,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     }
 
     ngAfterViewInit() {
-        this.gridListHelper = new GridHelper(this.dataService, this.amAuditTypeToCommonCritGridContainer, 
+        this.gridListHelper = new GridHelper(this.angularDataService, this.amAuditTypeToCommonCritGridContainer, 
             this.amAuditTypeToCommonCritGridGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }
@@ -424,7 +424,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
-            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit && this.userData.businessUnit == this.userData.masterBusinessUnit);
+            || !this.canEditCommCritRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {

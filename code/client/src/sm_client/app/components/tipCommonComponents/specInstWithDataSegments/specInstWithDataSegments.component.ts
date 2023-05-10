@@ -20,7 +20,7 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController {
 
 
     constructor(public tipSharedService: TipSharedService) {
-        super("specInstWithDataSegments", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super("specInstWithDataSegments", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
     }
 
     ngOnInit() {

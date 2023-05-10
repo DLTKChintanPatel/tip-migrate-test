@@ -6,7 +6,7 @@ import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { FmeTypeDomain } from "../fmeAdministration/moduleSetup/fmeType/fmeType.domain";
 import { FmeProcessingService } from "./fmeProcessing.service";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
@@ -65,7 +65,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
 
     ngOnInit(): void {
         super.onInit();
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxAngularService;;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;;
         this.isFromUIConfig = false;
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypeuiconfig')) {
             this.isFromUIConfig = true;
@@ -296,8 +296,8 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
 
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView };
         let uiLayoutString = JSON.stringify(uiLayout);
 

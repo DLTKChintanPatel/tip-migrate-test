@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmTrainingMethodFormViewService } from './tmTrainingMethodFormView.service';
 import { TmTrainingMethodDomain } from '../tmTrainingMethod.domain';
@@ -20,7 +20,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 })
 export class TmTrainingMethodFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingMethodFormViewService: TmTrainingMethodFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: TmTrainingMethodDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class TmTrainingMethodFormView extends BaseComponentController implements
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(tmTrainingMethodFormViewService: TmTrainingMethodFormViewService, dataService: DataService,
+    constructor(tmTrainingMethodFormViewService: TmTrainingMethodFormViewService, angularDataService: AngularDataService,
         tmTrainingMethodDomain: TmTrainingMethodDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmTrainingMethodFormView", dataService, uiRouter, tmTrainingMethodDomain, tipSharedService)
+        super("tmTrainingMethodFormView", angularDataService, uiRouter, tmTrainingMethodDomain, tipSharedService)
 
         this.tmTrainingMethodFormViewService = tmTrainingMethodFormViewService;
         this.domain = tmTrainingMethodDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

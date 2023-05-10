@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { ChangePriorityFormViewService } from './changePriorityFormView.service';
 import { ChangePriorityDomain } from '../changePriority.domain';
@@ -20,7 +20,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 })
 export class ChangePriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
     changePriorityFormViewService: ChangePriorityFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ChangePriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class ChangePriorityFormView extends BaseComponentController implements O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(changePriorityFormViewService: ChangePriorityFormViewService, dataService: DataService,
+    constructor(changePriorityFormViewService: ChangePriorityFormViewService, angularDataService: AngularDataService,
         changePriorityDomain: ChangePriorityDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("changePriorityFormView", dataService, uiRouter, changePriorityDomain, tipSharedService)
+        super("changePriorityFormView", angularDataService, uiRouter, changePriorityDomain, tipSharedService)
 
         this.changePriorityFormViewService = changePriorityFormViewService;
         this.domain = changePriorityDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

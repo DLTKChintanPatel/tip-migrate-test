@@ -6,7 +6,7 @@ import lodash from 'lodash';
 import $log from 'hlog';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from "../../baseComponent.controller";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { FmeReportsDomain } from "./fmeReports.domain";
 import { FmeReportsService } from "./fmeReports.service";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
@@ -14,9 +14,9 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 export class FmeReportsCommonController extends BaseComponentController {
     domain: FmeReportsDomain;
 
-    constructor(name: string, private fmeReportsService: FmeReportsService, dataService: DataService, uiRouter : UIRouter, 
+    constructor(name: string, private fmeReportsService: FmeReportsService, angularDataService: AngularDataService, uiRouter : UIRouter, 
         fmeReportsDomain: FmeReportsDomain, tipSharedService: TipSharedService) {
-        super(name, dataService, uiRouter, fmeReportsDomain, tipSharedService);
+        super(name, angularDataService, uiRouter, fmeReportsDomain, tipSharedService);
 
         this.domain = fmeReportsDomain;
     }

@@ -107,10 +107,13 @@
         <div class="col-md-4">
             <div class="equal-margin">
                 <label >{{vari[0].LOCATION_CODE}}</label>
-                <input id="locationCode" type="text" class="form-control" [(ngModel)]="currentRecord.locationCode"
+                <select id="locationCode" type="text" class="form-control" [(ngModel)]="currentRecord.locationCode"
                     [disabled]="screenReadOnly"
-                    (ngModelChange)="valueChanged('locationCode')"  name="none" autocomplete="off"
-                    [ngClass]="{'required-field': isValidationRequired()}" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
+                    (ngModelChange)="locationCodeChanged()"
+                    [ngClass]="{'required-field': isValidationRequired()}" 
+                    (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')">
+                    <option *ngFor="let location of locationCodesList" value="{{location.locateCode}}">{{location.locateCode}}</option>
+                </select>
             </div>
         </div>
         <div class="col-md-4">
@@ -584,3 +587,4 @@
 </tip-material-expiration-warning-messages>
 <tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-transaction-in-and-out-warning [lang]="vari[0]" *ngIf="this.transactionInAndOutWarningModal.componentLoaded" (onOkClicked)="transactionInAndOutWarningModalClickOk($event)"></tip-transaction-in-and-out-warning>

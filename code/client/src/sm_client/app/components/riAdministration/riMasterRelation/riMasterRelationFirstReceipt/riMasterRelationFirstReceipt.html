@@ -9,7 +9,7 @@
                         <label class="wrap-lablel" style="float: right">{{vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.record.useAsFirstRcpt" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" 
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.record.useAsFirstRcpt" (ngModelChange)="actuallyDataChanged()" 
                         [disabled]="domain.readOnly" (focus)="helpModalListener(vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING, 'Record_used_in_First_Receipt', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:0')">
                     </div>
                 </div>
@@ -18,7 +18,7 @@
                         <label class="wrap-lablel" style="float: right">{{vari[0].DATE_OF_FIRST_RECEIPT}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="date" class="form-control" [(ngModel)]="domain.record.firstDate" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly"
+                        <input type="date" class="form-control" [(ngModel)]="domain.record.firstDate" (ngModelChange)="actuallyDataChanged()" [disabled]="domain.readOnly"
                         (focus)="helpModalListener(vari[0].DATE_OF_FIRST_RECEIPT, 'Date_First_Receipt', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:1')">
                     </div>
                 </div>
@@ -27,7 +27,7 @@
                         <label class="wrap-lablel" style="float: right">{{vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6">
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.record.forceFOnNextR" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" [disabled]="domain.readOnly"
+                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.record.forceFOnNextR" (ngModelChange)="actuallyDataChanged()" [disabled]="domain.readOnly"
                         (focus)="helpModalListener(vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT, 'Mark_Inspection_Type', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:2')" >
                     </div>
                 </div>
@@ -42,7 +42,7 @@
                             <label class="wrap-lablel" style="width:170px;float: right">{{vari[0].REVISION}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6">
-                            <input type="text" validateNumber class="form-control" [(ngModel)]="domain.record.frstRcptRev" readOnly
+                            <input type="text" validate-number class="form-control" [(ngModel)]="domain.record.frstRcptRev" readOnly
                             (focus)="helpModalListener(vari[0].REVISION, 'Revision', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:3')" >
                         </div>
                         <div class="col-md-2 col-sm-6">
@@ -127,7 +127,7 @@
                         <label class="wrap-lablel" style="float: right">{{ vari[0].REVISION }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validateNumber class="form-control" [ngModel]="domain.record.partRevision" readonly
+                        <input type="text" validate-number class="form-control" [ngModel]="domain.record.partRevision" readonly
                         (focus)="helpModalListener(vari[0].REVISION, 'Revision', '1db94e1947f91297f7cab3c48ab67ea87b6fde961d956222517fff835c701e5a:11')">
                     </div>
                 </div>
@@ -149,7 +149,7 @@
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                             #dataGridHist
                             [gridContainer]="auditRiMasterRelationFirstReceiptGridContainer"
                             [gridConfig]="firstReceiptHistoryListGridConfig"
@@ -157,7 +157,7 @@
                             [stateGenericName]="auditRiMasterRelationFirstReceiptGridGenericeName"
                             [gridHelper]="auditRiMasterRelationListGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

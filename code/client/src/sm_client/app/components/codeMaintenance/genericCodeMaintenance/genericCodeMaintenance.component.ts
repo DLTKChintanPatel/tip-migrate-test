@@ -1,7 +1,7 @@
 import { Component, Inject, Input, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenanceCommon.controller';
 
@@ -16,12 +16,20 @@ export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommo
 	@Input() lang: Map<string, string>;
     @Input() ignoreAccessCheck: boolean = false;
 
-    constructor(dataService: DataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("genericFormView", dataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, public tipSharedService: TipSharedService) {
+        super("genericFormView", angularDataService, uiRouter, tipSharedService);
     }
 
     ngOnInit(): void {
         super.onInit(this.domain);
+        this.setAccessType();
+
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, "GT_ASSET_TYPE_STOCK_ROOM_COMBO_CHANGED", () => {
+            this.setAccessType();
+        });
+    }
+
+    setAccessType() {
         if (!this.ignoreAccessCheck) {
             this.setAccess();
         }

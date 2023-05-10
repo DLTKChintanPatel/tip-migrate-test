@@ -9,7 +9,7 @@ import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogB
 import BaseComponentController from "../../../../baseComponent.controller";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../common/enums-angular";
 import {GenericCodeMaintenanceFormViewComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -28,7 +28,6 @@ import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/d
 })
 export class ProjectToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService;
-    dataService: DataService;
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -53,14 +52,14 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     
 
-    constructor(projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService, dataService: DataService,
+    constructor(projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelationFormView", dataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
+        super("projectToPlanApprovalRelationFormView", angularDataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.projectToPlanApprovalRelationFormViewService = projectToPlanApprovalRelationFormViewService;
         this.domain = projectToPlanApprovalRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
         this.loginIdApprovalRelationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_APPROVAL_GRID_CONTAINER;
@@ -76,7 +75,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     ngAfterViewInit() {
-        this.loginIdApprovalRelationGridHelper = new GridHelper(this.dataService, this.loginIdApprovalRelationGridContainer, 
+        this.loginIdApprovalRelationGridHelper = new GridHelper(this.angularDataService, this.loginIdApprovalRelationGridContainer, 
                 this.loginIdApprovalRelationGridGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }

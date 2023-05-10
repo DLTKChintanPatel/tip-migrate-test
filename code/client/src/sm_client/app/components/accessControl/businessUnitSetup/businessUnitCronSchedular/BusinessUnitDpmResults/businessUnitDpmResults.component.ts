@@ -27,7 +27,7 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
 
     constructor(private businessUnitDpmResultsService: BusinessUnitDpmResultsService, 
         public domain: BusinessUnitDpmResultsDomain,public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super("businessUnitDpmResults", tipSharedService.dataService, tipSharedService.uiRouter, domain, 
+            super("businessUnitDpmResults", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, 
             tipSharedService);
         }
 
@@ -36,7 +36,7 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.businessSetupDomain, 'UPDATE_LANG',  () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
        
         this.subscribeToEventQueueService(this.businessSetupDomain, 'RECORD_CHANGED', () => {
@@ -103,7 +103,7 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
     }
 
     showWarningMessage(message: string): Promise<string> {
-        return this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     changeAgentStatus(): void {
@@ -141,7 +141,7 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

@@ -16,7 +16,7 @@ export class DmTypeCommonController extends BaseComponentController {
 
     constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService,
             dmTypeService: DmTypeService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.domain = domain;
         this.dmTypeService = dmTypeService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

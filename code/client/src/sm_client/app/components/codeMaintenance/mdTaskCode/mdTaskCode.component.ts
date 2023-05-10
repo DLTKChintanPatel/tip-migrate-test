@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {MdTaskCodeService} from './mdTaskCode.service';
@@ -19,24 +19,24 @@ import { SaveOrUpdateDmTaskCodeRequestDTO } from '../../../common/dataservice/dt
   })
 export class MdTaskCode extends BaseComponentController implements OnInit, OnDestroy{
     mdTaskCodeService: MdTaskCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: MdTaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(mdTaskCodeService: MdTaskCodeService, dataService: DataService,
+    constructor(mdTaskCodeService: MdTaskCodeService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdTaskCode", dataService, uiRouter, mdTaskCodeDomain, tipSharedService);
+        super("mdTaskCode", angularDataService, uiRouter, mdTaskCodeDomain, tipSharedService);
 
         this.domain = mdTaskCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.mdTaskCodeService = mdTaskCodeService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 
@@ -51,7 +51,7 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].MD_TASK_CODE);
+        warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_CODE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

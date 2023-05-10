@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { IndustrialSecurityClassificationListService } from './industrialSecurityClassificationList.service';
 import {IndustrialSecurityClassificationDomain, IndustrialSecurityClassificationDomainEventTypes} from '../industrialSecurityClassification.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -19,24 +19,24 @@ import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/datase
 export class IndustrialSecurityClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     industrialSecurityClassificationListService: IndustrialSecurityClassificationListService;
     domain: IndustrialSecurityClassificationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtIndustrialSecClassResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(industrialSecurityClassificationListService: IndustrialSecurityClassificationListService, dataService: DataService,
+    constructor(industrialSecurityClassificationListService: IndustrialSecurityClassificationListService, angularDataService: AngularDataService,
         industrialSecurityClassificationDomain: IndustrialSecurityClassificationDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("industrialSecurityClassificationList", dataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService);
+        super("industrialSecurityClassificationList", angularDataService, uiRouter, industrialSecurityClassificationDomain, tipSharedService);
 
         this.industrialSecurityClassificationListService = industrialSecurityClassificationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.INDUSTRIAL_SECURITY_CLASSIFICATION_LIST_GENERIC_NAME;
 
         this.domain = industrialSecurityClassificationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -45,7 +45,7 @@ export class IndustrialSecurityClassificationList extends BaseComponentControlle
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtIndustrialSecClassResponseDTO, IndustrialSecurityClassificationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtIndustrialSecClassResponseDTO, IndustrialSecurityClassificationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.industrialSecurityClassificationListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

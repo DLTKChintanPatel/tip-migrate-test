@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import $log from 'hlog';
 import { BinLocationCommonController } from './binLocationCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
 import  { BinLocationService} from './binLocation.service'
@@ -19,28 +19,28 @@ import lodash from "lodash"
 export class BinLocation extends BinLocationCommonController implements OnInit, OnDestroy {
     
     domain: BinLocationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     userData: any;
     binLocationService: BinLocationService;
     
-    constructor(binlocationservice: BinLocationService, dataService: DataService, binlocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService,  uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('binLocation', dataService, uiRouter, binlocationDomain, tipSharedService);
+    constructor(binlocationservice: BinLocationService, angularDataService: AngularDataService, binlocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService,  uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super('binLocation', angularDataService, uiRouter, binlocationDomain, tipSharedService);
         this.domain = binlocationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.binLocationService = binlocationservice;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         super.activate();
 
         this.setAccess();
   
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
 
       
@@ -84,8 +84,11 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+            if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSegment();
+            }
+        });
     }
 
     isRecordInactive() {
@@ -167,7 +170,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
                                 } else {
                                     this.domain.currentSelectedRecord = {};
                                     this.domain.saveCancel();
-                                    this.navToQueryTab();
+                                    this.navToListTab();
                                 }
                             }
                         } );

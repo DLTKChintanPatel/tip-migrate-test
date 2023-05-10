@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { SfeWorkOrderPriorityQueryService } from './sfeWorkOrderPriorityQuery.service';
 import {SfeWorkOrderPriorityDomain} from '../sfeWorkOrderPriority.domain';
@@ -20,7 +20,7 @@ import $log from 'hlog';
   })
 export class SfeWorkOrderPriorityQuery extends BaseComponentController implements OnInit, OnDestroy {
     sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: SfeWorkOrderPriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,16 +29,16 @@ export class SfeWorkOrderPriorityQuery extends BaseComponentController implement
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService, dataService: DataService, 
+    constructor(sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService, angularDataService: AngularDataService, 
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sfeWorkOrderPriorityQuery", dataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
+        super("sfeWorkOrderPriorityQuery", angularDataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
         
         this.sfeWorkOrderPriorityQueryService = sfeWorkOrderPriorityQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = sfeWorkOrderPriorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

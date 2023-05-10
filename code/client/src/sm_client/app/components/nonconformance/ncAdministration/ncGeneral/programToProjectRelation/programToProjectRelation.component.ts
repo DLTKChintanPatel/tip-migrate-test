@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {ProgramToProjectRelationService} from './programToProjectRelation.service';
@@ -18,22 +18,22 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../code
   })
 export class ProgramToProjectRelation extends BaseComponentController implements OnInit, OnDestroy{
     programToProjectRelationService: ProgramToProjectRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ProgramToProjectRelationDomain;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(programToProjectRelationService: ProgramToProjectRelationService, dataService: DataService,
+    constructor(programToProjectRelationService: ProgramToProjectRelationService, angularDataService: AngularDataService,
         programToProjectRelationDomain: ProgramToProjectRelationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("programToProjectRelation", dataService, uiRouter, programToProjectRelationDomain, tipSharedService);
+        super("programToProjectRelation", angularDataService, uiRouter, programToProjectRelationDomain, tipSharedService);
 
         this.domain = programToProjectRelationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.programToProjectRelationService = programToProjectRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

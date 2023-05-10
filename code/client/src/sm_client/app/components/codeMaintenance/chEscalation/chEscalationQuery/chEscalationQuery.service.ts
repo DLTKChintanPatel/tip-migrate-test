@@ -2,10 +2,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChEscalationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chEscalationListRequestDTO.model';
 import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
 @Injectable({
   providedIn: 'root',
@@ -30,12 +29,12 @@ getChEscalationList(params: ChEscalationListRequestDTO) {
     );
 }
 
-getMRUList(name: string, dataService: DataService) {
-  return dataService.getMRUList(name);
+getMRUList(name: string, angularDataService: AngularDataService) {
+  return angularDataService.getMRUList(name);
 }
 
-addMRUEntry(name: string, chNumber: string, dataService: DataService) {
-  return dataService.addMRUEntry(name, chNumber);
+addMRUEntry(name: string, chNumber: string, angularDataService: AngularDataService) {
+  return angularDataService.addMRUEntry(name, chNumber);
 
 }
 

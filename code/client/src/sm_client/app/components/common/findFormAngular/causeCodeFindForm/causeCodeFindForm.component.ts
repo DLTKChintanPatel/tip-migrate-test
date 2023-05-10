@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FindFormCauseCodeRequestDTO } from '../../../../common/dataservice/dto/findFormCauseCodeRequestDTO.model';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 
@@ -21,7 +20,6 @@ export class CauseCodeFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<CauseCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: CauseCodeFindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -31,14 +29,13 @@ export class CauseCodeFindFormComponent implements OnInit {
     
     moduleType: string;
     causeCodeMRUValues: string[];
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.angularDataService = angularDataService;
-        this.userData = dataService.getUser().getUserData();
+           this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
-        this.causeCodeMRUValues = this.dataService.getMRUList("causeCodeMRU");
+        this.causeCodeMRUValues = this.angularDataService.getMRUList("causeCodeMRU");
 	}
 
     ngOnInit(): void {
@@ -99,7 +96,7 @@ export class CauseCodeFindFormComponent implements OnInit {
         // angular.element('#causeCodeListTab').trigger('click');
 
         if (this.findFormData.causeCode) {
-            this.dataService.addMRUEntry("causeCodeMRU", this.findFormData.causeCode);
+            this.angularDataService.addMRUEntry("causeCodeMRU", this.findFormData.causeCode);
         }
 
         this.gridInfo.gridData = [];

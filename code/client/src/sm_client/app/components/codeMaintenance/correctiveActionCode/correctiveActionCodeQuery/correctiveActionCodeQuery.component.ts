@@ -3,7 +3,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { UIRouter } from '@uirouter/core';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
 import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
@@ -16,17 +16,17 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 })
 export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeQueryService: CorrectiveActionCodeQueryService;
-    dataSerice: DataService;
+    dataSerice: AngularDataService;
     domain: CorrectiveActionCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     correctiveActionCodeMRUValues: any;
 
-    constructor(correctiveActionCodeQueryService: CorrectiveActionCodeQueryService, dataService: DataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
+    constructor(correctiveActionCodeQueryService: CorrectiveActionCodeQueryService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
         messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('correctiveActionCodeQuery', dataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
+        super('correctiveActionCodeQuery', angularDataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
         this.correctiveActionCodeQueryService = correctiveActionCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = correctiveActionCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;

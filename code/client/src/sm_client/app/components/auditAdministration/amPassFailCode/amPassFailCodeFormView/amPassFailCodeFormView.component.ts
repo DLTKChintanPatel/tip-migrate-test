@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AmPassFailCodeFormViewService } from './amPassFailCodeFormView.service';
 import { AmPassFailCodeDomain } from '../amPassFailCode.domain';
@@ -21,7 +21,7 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 })
 export class AmPassFailCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeFormViewService: AmPassFailCodeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AmPassFailCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -32,14 +32,14 @@ export class AmPassFailCodeFormView extends BaseComponentController implements O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(amPassFailCodeFormViewService: AmPassFailCodeFormViewService, dataService: DataService,
+    constructor(amPassFailCodeFormViewService: AmPassFailCodeFormViewService, angularDataService: AngularDataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amPassFailCodeFormView", dataService, uiRouter, amPassFailCodeDomain, tipSharedService);
+        super("amPassFailCodeFormView", angularDataService, uiRouter, amPassFailCodeDomain, tipSharedService);
 
         this.amPassFailCodeFormViewService = amPassFailCodeFormViewService;
         this.domain = amPassFailCodeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

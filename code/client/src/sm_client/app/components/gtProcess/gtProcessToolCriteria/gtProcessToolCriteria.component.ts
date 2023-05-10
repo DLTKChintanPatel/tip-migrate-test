@@ -7,8 +7,7 @@ import {UIRouter} from '@uirouter/angular';
 import { GtProcessToolCriteriaService } from './gtProcessToolCriteria.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import moment from 'moment';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
-import { saveAttachmentBars} from '../../attachmentBar/attachmentBar';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
@@ -27,14 +26,14 @@ import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '..
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipSkillValidationComponent } from '../../common/tipSkillValidation/tipSkillValidation.component';
 import { TipSkillLevelOverrideComponent } from '../../common/tipSkillLevelOverride/tipSkillLevelOverride.component';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { DeleteGtProcessRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGtProcessRowRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';
 import { GtResultToolUsage } from 'src/sm_client/app/common/dataservice/domain/gtResultToolUsage.model';
@@ -42,6 +41,7 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
+import { first, map } from 'rxjs/operators';
 
 @Component({
 	selector: 'gt-process-query',
@@ -49,10 +49,10 @@ import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critA
   })
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
     gtProcessToolCriteriaService: GtProcessToolCriteriaService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: GtProcessDomain;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     
 
@@ -143,14 +143,14 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     constructor(gtProcessToolCriteriaService: GtProcessToolCriteriaService, 
             gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,
             gtProcessService: GtProcessService, public notificationService: NotificationService) {
-        super("gtProcessToolCriteria", tipSharedService.dataService, tipSharedService.uiRouter, tipSharedService,  gtProcessService, gtProcessDomain,notificationService);
+        super("gtProcessToolCriteria", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService,  gtProcessService, gtProcessDomain,notificationService);
         
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = gtProcessDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -194,7 +194,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     ngAfterViewInit() : void {
-        this.gtToolCriteriaGridDataGridHelper = new GridHelper(this.dataService, this.gtToolCriteriaGridContainer, 
+        this.gtToolCriteriaGridDataGridHelper = new GridHelper(this.angularDataService, this.gtToolCriteriaGridContainer, 
             this.gtToolCriteriaGenericName, this.gtToolCriteriaGrid.getGridInstance());
         this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
         this.activateCal(this);
@@ -678,7 +678,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.resultRemarksAttachSettings );
         this.setupAttachBars( this.instructionEditAttachSettings );
-        this.domain.allAttachmentBarSettings = [ this.resultRemarksAttachSettings ];
+        this.domain.allAttachmentBarSettings = [ this.resultRemarksAttachmentBar ];
         this.domain.allAttachmentBar = [this.instructionAttachmentBar,this.resultRemarksAttachmentBar,this.instructionEditAttachmentBar];
     }
 
@@ -1011,7 +1011,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     saveCritRows ( ) {
-        return saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+        return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
             let saveToolCriteriaRowRequestDTO = {
                 "assetNumber":  this.domain.gtSelectRow.toolNum,
                 "businessUnit": this.domain.gtSelectRow.businessUnit,
@@ -1052,7 +1052,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 let message = this.vari[0].PLEASE_ENTER_ACTION;
                 this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
             } else {
-                return this.gtProcessService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO ).subscribe( data =>{
+                return firstValueFrom(this.gtProcessService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO )).then( data =>{
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1069,8 +1069,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             super.unlockRecord(this.domain.gtSelectRow.gtsn);
                         }
                     }
+                    Promise.resolve("");
+                    
                 } );
             }
+        // });
         });
     }
 
@@ -1209,7 +1212,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     insertCriteriaDone () {
-        saveAttachmentBars([ this.instructionEditAttachSettings ]).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([ this.instructionEditAttachmentBar ]).then(() => {
             if ( this.insertCriteriaObj.commonCriteria) {
                 let params = {
                     "critCode":         this.insertCriteriaObj.commonCriteria,
@@ -1284,8 +1287,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     "toolCriteria": this.gtToolCriteriaGridData,
                     "businessUnit": this.domain.gtSelectRow.businessUnit,
                 };
-                this.dataService.saveUpdateGtProcess( insert ).then( data =>{
-                    data = data.data;
+                this.angularDataService.saveUpdateGtProcess( insert ).pipe(map(response => response.body)).subscribe( data =>{
                     if ( data.message ) {
                         this.domain.ipInspectMessage = data.message;
                         this.messageDialogBoxService.show(this.getVariMessage(this.domain.ipInspectMessage), MESSAGE_DIALOG_BOX.OK);

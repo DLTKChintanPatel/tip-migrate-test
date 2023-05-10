@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { FmeEscalationQueryService } from './fmeEscalationQuery.service';
 import {FmeEscalationDomain} from '../fmeEscalation.domain';
@@ -23,7 +23,7 @@ import lodash from 'lodash';
   })
 export class FmeEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     fmeEscalationQueryService: FmeEscalationQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,16 +33,16 @@ export class FmeEscalationQuery extends BaseComponentController implements OnIni
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(fmeEscalationQueryService: FmeEscalationQueryService, dataService: DataService, 
+    constructor(fmeEscalationQueryService: FmeEscalationQueryService, angularDataService: AngularDataService, 
         fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeEscalationQuery", dataService, uiRouter, fmeEscalationDomain, tipSharedService);
+        super("fmeEscalationQuery", angularDataService, uiRouter, fmeEscalationDomain, tipSharedService);
         
         this.fmeEscalationQueryService = fmeEscalationQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = fmeEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

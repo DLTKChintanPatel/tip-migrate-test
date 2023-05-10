@@ -25,7 +25,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         super('tmSetup', tmSetupDomain, tipSharedService);
 
         this.domain = tmSetupDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.tmSetupService = tmSetupService;
     }
     ngOnInit(): void {
@@ -33,7 +33,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         this.domain.currentSelectedRecord = {};
         this.domain.allAttachmentBarComponent = [];
         this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
     
     }

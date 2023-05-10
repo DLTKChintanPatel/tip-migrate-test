@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -22,7 +22,7 @@ import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { BaseSupplierRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model';
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
 import { GBusinessUnit } from 'src/sm_client/app/common/dataservice/domain/gBusinessUnit.model';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { SupplierPartCertificationDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartCertificationDTO.model';
@@ -179,8 +179,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     ngAfterViewInit(): void {
-        this.smPartCertificationGridHelper = new GridHelper(this.dataService, this.smPartCertificationGridContainer, this.smPartCertificationGenericName, this.smPartCertificationGrid.getGridInstance());
-        this.partListGridHelper = new GridHelper(this.dataService, this.partListGridContainer, this.partListGenericName, this.partListGrid.getGridInstance());
+        this.smPartCertificationGridHelper = new GridHelper(this.angularDataService, this.smPartCertificationGridContainer, this.smPartCertificationGenericName, this.smPartCertificationGrid.getGridInstance());
+        this.partListGridHelper = new GridHelper(this.angularDataService, this.partListGridContainer, this.partListGenericName, this.partListGrid.getGridInstance());
         this.setEditorConfig();
         this.loadData().then(() => {
             this.smPartCertificationGridConfig = this.getPartCertGridConfig();
@@ -752,5 +752,9 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 break;
         }
         return true;
+    }
+
+    openTab(evt, idName) {
+        openTabFunction(evt, idName);
     }
 }

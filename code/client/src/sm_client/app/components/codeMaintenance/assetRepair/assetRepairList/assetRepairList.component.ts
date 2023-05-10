@@ -3,9 +3,7 @@
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { AssetRepairListService } from './assetRepairList.service';
-import GridController from '../../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, getAllSortOptions } from '../../../grid/grid.controller';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {AssetRepairDomain, AssetRepairDomainEventTypes} from '../assetRepair.domain';
 import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -24,19 +22,19 @@ import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../
 export class AssetRepairList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetRepairListService: AssetRepairListService;
     domain: AssetRepairDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     firstLoad: boolean;
     gridInfo: CodeMaintenanceGridInfo<AssetRepairResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;    
     
-    constructor(assetRepairListService: AssetRepairListService, dataService: DataService, assetRepairDomain: AssetRepairDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetRepairList", dataService, uiRouter, assetRepairDomain, tipSharedService);
+    constructor(assetRepairListService: AssetRepairListService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super("assetRepairList", angularDataService, uiRouter, assetRepairDomain, tipSharedService);
         
         this.assetRepairListService = assetRepairListService;
         this.domain = assetRepairDomain;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
 
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_REPAIR_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_REPAIR_LIST_GENERIC_NAME;
@@ -49,7 +47,7 @@ export class AssetRepairList  extends BaseComponentController implements OnInit,
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AssetRepairResponseDTO, AssetRepairDomainEventTypes>(this.gridInfo, 
-            this.dataService, 
+            this.angularDataService, 
             this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.assetRepairListService.getListGridColumns(this.vari[0]), 

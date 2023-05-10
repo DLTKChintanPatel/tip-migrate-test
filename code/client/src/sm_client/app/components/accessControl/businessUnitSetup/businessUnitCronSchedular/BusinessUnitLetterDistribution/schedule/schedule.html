@@ -14,7 +14,7 @@
                     <label class="wrap-lablel" attr.title="{{vari[0].DELIVERY_DATE}}">{{vari[0].DELIVERY_DATE}}</label>
                 </div>
                 <div class="col-md-3">
-                    <input type="text" validateNumber class="form-control" min="1" max="28" [disabled]="screenIsViewOnly || interfaceAgentOptionsData.EnableAutomateEmail == 'F'" (ngModelChange)="valueChanged()" [(ngModel)]="ScheduleDate"  (focus)="helpModalListener(vari[0].DELIVERY_DATE_DETAILS, 'Delivery_Date_Details')" />
+                    <input type="text" validate-number class="form-control" min="1" max="28" [disabled]="screenIsViewOnly || interfaceAgentOptionsData.EnableAutomateEmail == 'F'" (ngModelChange)="valueChanged()" [(ngModel)]="ScheduleDate"  (focus)="helpModalListener(vari[0].DELIVERY_DATE_DETAILS, 'Delivery_Date_Details')" />
                 </div>
                 <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].OF_EVERY_MONTH}}</label>
@@ -92,7 +92,7 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}">{{vari[0].PURGE_LOG_ENTRIES_OLDER_THAN}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" validateNumber class="form-control" min="1" max="90" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeLog" (focus)="helpModalListener(vari[0].PURGE_LOG_ENTRIES_OLDER_THAN, 'Purge_Log_Entries_Older_Than')"/>
+                        <input type="text" validate-number class="form-control" min="1" max="90" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeLog" (focus)="helpModalListener(vari[0].PURGE_LOG_ENTRIES_OLDER_THAN, 'Purge_Log_Entries_Older_Than')"/>
                     </div>
                     <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                         <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>
@@ -103,7 +103,7 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}">{{vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" validateNumber class="form-control" min="0" max="9999999999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec" (focus)="helpModalListener(vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN, 'Purge_Successful_Records_Older_Than')"/>
+                        <input type="text" validate-number class="form-control" min="0" max="9999999999" [disabled]="screenIsViewOnly" (ngModelChange)="valueChanged()" [(ngModel)]="interfaceAgentOptionsData.NoOfDaysToPurgeSuccRec" (focus)="helpModalListener(vari[0].PURGE_SUCCESSFUL_RECORDS_OLDER_THAN, 'Purge_Successful_Records_Older_Than')"/>
                     </div>
                     <div class="col-sm-3 col-md-3" style="padding-left: 0; padding-top:8px">
                         <label class="wrap-lablel" style="width:170px;">{{vari[0].DAYS}}</label>

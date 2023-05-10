@@ -6,7 +6,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ChVoidComplaintQueryService } from './chVoidComplaintQuery.service';
 import {ChVoidComplaintDomain} from '../chVoidComplaint.domain';
@@ -27,7 +27,7 @@ import { ComplaintFindFormComponent } from 'src/sm_client/app/components/common/
   })
 export class ChVoidComplaintQuery extends BaseComponentController implements OnInit, OnDestroy {
     chVoidComplaintQueryService: ChVoidComplaintQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: ChVoidComplaintDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -40,20 +40,20 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
     @ViewChild(CustomerFindFormComponent) customerFindForm: CustomerFindFormComponent;
     @ViewChild(ComplaintFindFormComponent) complaintFindForm: ComplaintFindFormComponent;
 
-    constructor(chVoidComplaintQueryService: ChVoidComplaintQueryService, dataService: DataService, 
+    constructor(chVoidComplaintQueryService: ChVoidComplaintQueryService, angularDataService: AngularDataService, 
         chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chVoidComplaintQuery", dataService, uiRouter, chVoidComplaintDomain, tipSharedService);
+        super("chVoidComplaintQuery", angularDataService, uiRouter, chVoidComplaintDomain, tipSharedService);
         
         this.chVoidComplaintQueryService = chVoidComplaintQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = chVoidComplaintDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
 
-        this.domain.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.domain.customerMRUValues = this.dataService.getMRUList("customerNumberMRU");
-        this.domain.chNumberMRUValues = this.dataService.getMRUList("chNumberMRU");
+        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.domain.customerMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.domain.chNumberMRUValues = this.angularDataService.getMRUList("chNumberMRU");
         this.selectAllOpenStatus();
     }
 
@@ -96,13 +96,13 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
         dateOfIncidentTo = dateOfIncidentTo ? moment(new Date(dateOfIncidentTo)).add(1, 'days').subtract(1, 'second').toDate() : undefined;
 
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry("partNumberMRU", this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry("partNumberMRU", this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.customerNumber) {
-            this.dataService.addMRUEntry("customerNumberMRU", this.domain.queryData.customerNumber);
+            this.angularDataService.addMRUEntry("customerNumberMRU", this.domain.queryData.customerNumber);
         }
         if (this.domain.queryData.chnumber) {
-            this.dataService.addMRUEntry("chNumberMRU", this.domain.queryData.chnumber);
+            this.angularDataService.addMRUEntry("chNumberMRU", this.domain.queryData.chnumber);
         }
 
         let params : GetChVoidComplaintRequestDTO = {

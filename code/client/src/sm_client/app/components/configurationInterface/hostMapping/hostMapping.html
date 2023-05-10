@@ -37,14 +37,14 @@
                 <div class="row">
                     <div class="col-md-12 form-inline">
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].NUMBER_OF_LEFTMOST_CHARACTERS_FOR_ORGANIZATION_ID_FILTER}}">{{vari[0].NUMBER_OF_LEFTMOST_CHARACTERS_FOR_ORGANIZATION_ID_FILTER}}</label>
-                        <input type="text" validateNumber class="form-control" min="1" max="9999999999" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" [(ngModel)]="NLCharsForOrgFilter">
+                        <input type="text" validate-number class="form-control" min="1" max="9999999999" [disabled]="screenIsViewOnly || domain.disableAgent" (ngModelChange)="valueChanged()" [(ngModel)]="NLCharsForOrgFilter">
                     </div>
                     <div class="col-md-12" style="margin-top: 10px">
-                        <tip-grid-angular [gridContainer]="gridAgentOrganizationIdContainer"
+                        <tip-grid [gridContainer]="gridAgentOrganizationIdContainer"
                             [gridConfig]="gridAgentOrganizationConfig"
                             [results]="organizationList"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </fieldset>
@@ -52,10 +52,10 @@
                 <legend class="scheduler-border">{{vari[0].WAREHOUSES}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <tip-grid-angular [gridContainer]="gridAgentWarehouseIdContainer"
+                        <tip-grid [gridContainer]="gridAgentWarehouseIdContainer"
                             [gridConfig]="gridAgentWarehouseConfig" [results]="warehouseList"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </fieldset>

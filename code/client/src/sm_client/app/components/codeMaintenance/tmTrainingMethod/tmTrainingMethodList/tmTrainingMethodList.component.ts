@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmTrainingMethodListService } from './tmTrainingMethodList.service';
 import {TmTrainingMethodDomain, TmTrainingMethodDomainEventTypes} from '../tmTrainingMethod.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -23,15 +23,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 export class TmTrainingMethodList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmTrainingMethodListService: TmTrainingMethodListService;
     domain: TmTrainingMethodDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(tmTrainingMethodListService: TmTrainingMethodListService, dataService: DataService,
+    constructor(tmTrainingMethodListService: TmTrainingMethodListService, angularDataService: AngularDataService,
         tmTrainingMethodDomain: TmTrainingMethodDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmTrainingMethodList", dataService, uiRouter, tmTrainingMethodDomain, tipSharedService);
+        super("tmTrainingMethodList", angularDataService, uiRouter, tmTrainingMethodDomain, tipSharedService);
 
         this.tmTrainingMethodListService = tmTrainingMethodListService;
 
@@ -39,9 +39,9 @@ export class TmTrainingMethodList extends BaseComponentController implements OnI
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_TRAINING_METHOD_GRID_GENERIC_NAME;
 
         this.domain = tmTrainingMethodDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +49,7 @@ export class TmTrainingMethodList extends BaseComponentController implements OnI
     }
     
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TmTrainingMethod, TmTrainingMethodDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TmTrainingMethod, TmTrainingMethodDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.tmTrainingMethodListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

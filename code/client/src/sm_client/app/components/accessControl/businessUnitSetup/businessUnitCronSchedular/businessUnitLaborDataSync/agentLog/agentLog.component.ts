@@ -59,7 +59,7 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
     }
 
     ngAfterViewInit(): void {
-        this.agentLogGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridAgentLogContainer, 
+        this.agentLogGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridAgentLogContainer, 
         this.gridAgentLogGenericName, this.agentLogGridComponent.getGridInstance());
         this.gridAgentLogConfig = this.getGridConfigs();
 
@@ -72,7 +72,7 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
     onConstructor(): void {
 
         this.agentLogList = [];
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.gridAgentLogContainer = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_GENERIC_NAME;
         this.configAgentGrid();

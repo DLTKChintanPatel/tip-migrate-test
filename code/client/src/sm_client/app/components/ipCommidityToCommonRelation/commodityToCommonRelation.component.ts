@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../common/dataservice/dataService';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {CommodityToCommonRelationService} from './commodityToCommonRelation.service';
@@ -17,26 +17,26 @@ import { DOMAIN_EVENT_TYPES } from '../common/enums-angular';
   })
 export class CommodityToCommonRelation extends IpCommodityToCommonRelationController implements OnInit, OnDestroy{
     commodityToCommonRelationService: CommodityToCommonRelationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: IpCommodityToCommonRelationDomain;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(commodityToCommonRelationService: CommodityToCommonRelationService, dataService: DataService,
+    constructor(commodityToCommonRelationService: CommodityToCommonRelationService, angularDataService: AngularDataService,
         commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityToCommonRelation", commodityToCommonRelationService, dataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
+        super("commodityToCommonRelation", commodityToCommonRelationService, angularDataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
 
         this.domain = commodityToCommonRelationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.commodityToCommonRelationService = commodityToCommonRelationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
 
-        tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
     }
 

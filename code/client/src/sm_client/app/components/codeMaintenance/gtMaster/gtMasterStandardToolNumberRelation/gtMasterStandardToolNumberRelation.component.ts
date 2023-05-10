@@ -5,7 +5,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { GtMasterCommonController } from '../gtMasterCommon.controller';
 import { GtMasterStandardToolNumberRelationService } from './gtMasterStandardToolNumberRelation.service';
 import { GtMasterDomain } from '../gtMaster.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtMasterService } from '../gtMaster.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
@@ -113,7 +113,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     }
 
     ngAfterViewInit(): void {
-        this.gridStandardListGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridStandardListContainer, this.gridListGenericName, this.gridStandardListGridComponent.getGridInstance());
+        this.gridStandardListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridStandardListContainer, this.gridListGenericName, this.gridStandardListGridComponent.getGridInstance());
         this.gridStandardListConfig = this.getListGridConfigs();
     }
 

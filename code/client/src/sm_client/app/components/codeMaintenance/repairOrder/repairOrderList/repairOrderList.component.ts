@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RepairOrderListService } from './repairOrderList.service';
 import {RepairOrderDomain, RepairOrderDomainEventTypes} from '../repairOrder.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -19,7 +19,7 @@ import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepa
 export class RepairOrderList extends RepairOrderCommonController implements OnInit, OnDestroy, AfterViewInit {
     repairOrderListService: RepairOrderListService;
     domain: RepairOrderDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GRepairOrders> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -31,8 +31,8 @@ export class RepairOrderList extends RepairOrderCommonController implements OnIn
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_REPAIR_ORDER_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_REPAIR_ORDER_LIST_GRID_GENERIC_NAME;
         this.domain = repairOrderDomain;
-        this.dataService = tipSharedService.dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -41,7 +41,7 @@ export class RepairOrderList extends RepairOrderCommonController implements OnIn
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GRepairOrders, RepairOrderDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GRepairOrders, RepairOrderDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.repairOrderListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

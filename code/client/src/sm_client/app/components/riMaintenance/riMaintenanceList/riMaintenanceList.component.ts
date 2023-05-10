@@ -20,7 +20,7 @@ import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { UIRouter } from '@uirouter/core';
 import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordDTO.model';
-import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
@@ -28,7 +28,7 @@ import { MessageDialogBoxAngularService } from '../../messageDialogBoxAngular/me
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
@@ -47,14 +47,14 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 		super('riMaintenanceList', receivingMaintenanceService, domain, tipSharedService);
 
         this.angularDataService = tipSharedService.angularDataService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
     }
 
     ngOnInit(): void {
-        this.riMaintenanceGridContainer = this.enums.RI_MAINTENANCE_LIST_GRID_CONTAINER;
-        this.riMaintenanceGenericName = this.enums.RI_MAINTENANCE_LIST_GENERIC_NAME;
+        this.riMaintenanceGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_LIST_GRID_CONTAINER;
+        this.riMaintenanceGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_MAINTENANCE_LIST_GENERIC_NAME;
         this.savedQuery = null;
 
         this.addCol = {};
@@ -83,7 +83,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
 
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
-        this.riMaintenanceListGridHelper = new GridHelper(this.dataService, this.riMaintenanceGridContainer, 
+        this.riMaintenanceListGridHelper = new GridHelper(this.angularDataService, this.riMaintenanceGridContainer, 
             this.riMaintenanceGenericName, this.dataGrid.getGridInstance());
         this.domain.riMaintenanceListGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),

@@ -56,7 +56,7 @@
                         <label style="font-size: 13px;">{{lang[queryBuilderConfig.addCol.showDetail.label]}}</label>
                     </div>
                 </div>
-                <div class="col-xs-4" *ngIf="!queryBuilderConfig?.addCol?.activeOnly && (queryBuilderConfig?.addCol?.gtTypeStockroom?.display || queryBuilderConfig?.addCol?.active?.display)">
+                <div class="col-xs-4" *ngIf="!queryBuilderConfig?.addCol?.activeOnly && (queryBuilderConfig?.addCol?.gtTypeStockroom?.display || queryBuilderConfig?.addCol?.active?.display || queryBuilderConfig?.addCol?.activeNullOption?.display)">
                     <div class="row">
                         <div class="col-xs-5" *ngIf="queryBuilderConfig?.addCol?.gtTypeStockroom?.display">
                             <div class="row">
@@ -103,6 +103,10 @@
                         <div class="col-xs-3" *ngIf="queryBuilderConfig?.addCol?.scheduledAssetsOnly?.display">
                             <dx-check-box [(value)]="queryBuilderConfig.addCol.scheduledAssetsOnly.val"></dx-check-box>
                             <label>{{lang[queryBuilderConfig.addCol.scheduledAssetsOnly.label]}}</label>    
+                        </div>
+                        <div class="col-xs-3" *ngIf="queryBuilderConfig?.addCol?.activeNullOption?.display">
+                            <dx-check-box [(value)]="queryBuilderConfig.addCol.activeNullOption.val" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+                            <label>{{lang[queryBuilderConfig.addCol.activeNullOption.label]}}</label>    
                         </div>
                     </div>
                 </div>
@@ -165,6 +169,10 @@
                     <div class="col-sm-3" *ngIf="queryBuilderConfig?.addCol?.showTaskPlanningDetail?.display">
                         <dx-check-box [(value)]="queryBuilderConfig.addCol.showTaskPlanningDetail.val"></dx-check-box>
                         <label>{{lang[queryBuilderConfig.addCol.showTaskPlanningDetail.label]}}</label>    
+                    </div>
+                    <div class="col-xs-3" *ngIf="queryBuilderConfig?.addCol?.activeNullOption?.display">
+                        <dx-check-box [(value)]="queryBuilderConfig.addCol.activeNullOption.val" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
+                        <label>{{lang[queryBuilderConfig.addCol.activeNullOption.label]}}</label>    
                     </div>
                 </div>
             </div>

@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -30,6 +30,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     smAssociatedSubtiersGridHelper: GridHelper;
     smAssociatedSubtiersGridData: SubtierSupplierListItemDTO[];
     stateName: string;
+    performClickOk: any;
     gridCanEdit: boolean;
     userCanEdit: boolean;
     isSmAssocSubViewOnly: boolean;
@@ -135,7 +136,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     }
 
     ngAfterViewInit(): void {
-        this.smAssociatedSubtiersGridHelper = new GridHelper(this.dataService, this.smAssociatedSubtiersGridContainer, this.smAssociatedSubtiersGenericName, this.smAssociatedSubtiersGrid.getGridInstance());
+        this.smAssociatedSubtiersGridHelper = new GridHelper(this.angularDataService, this.smAssociatedSubtiersGridContainer, this.smAssociatedSubtiersGenericName, this.smAssociatedSubtiersGrid.getGridInstance());
         this.smAssociatedSubtiersGridConfig = this.getListGridConfig();
     }
 
@@ -165,12 +166,20 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         let associatedSubtiersRequestDTO: SupplierListRequestDTO = {
             "businessUnit":   this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.currentSiteCode
+            "siteCode":       this.domain.getCurrentSiteCode()
         };
         this.smAssociatedSubtiersService.getSupplierSubtiersList(associatedSubtiersRequestDTO).subscribe(data => {
             $log.info('Received: ', data);
             if (data.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
+                    this.warningMessage =this.vari[0][data.message];
+                    this.performClickOk = this.navToAddressTab;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.clickedOk();
+                    });
+                } else {
+                    this.uiRouter.stateService.go('error', { "data": data.message });
+                }
             } else {
                 this.smAssociatedSubtiersGridData = data.subtiers;
                 if (this.isSmAssocSubViewOnly) {
@@ -178,6 +187,12 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 }
             }
         });
+    }
+
+    clickedOk(): void {
+        if (this.performClickOk) {
+            this.performClickOk();
+        }
     }
 
     getListGridConfig(): TipGridConfig<SubtierSupplierListItemDTO> {

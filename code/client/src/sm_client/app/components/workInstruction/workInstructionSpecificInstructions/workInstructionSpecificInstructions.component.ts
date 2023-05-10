@@ -15,8 +15,9 @@ import angular from 'angular';
 import { showModal } from "../../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
-import { saveAttachmentBars, cancelAttachmentBars } from '../../attachmentBar/attachmentBar';
 import lodash from 'lodash';
+import { map } from 'rxjs/operators';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Component({
 	selector: 'work-instruction-specific-instructions',
@@ -83,8 +84,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         if (this.displaySpecInstDetail == null) {
             this.displaySpecInstDetail = false;
         }
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.initializeStateVariables();
     }
 
@@ -167,7 +168,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     cancelChanges() {
-        cancelAttachmentBars(this.domain.specificInstructionAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.specificInstructionAttachmentBarSettings).then(() => {
             this.domain.workInstructions.specificInstructionsHeaderText = "";
             this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
             this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
@@ -188,12 +189,12 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             };
 
             if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.dataService.getMemo(memoTextReqDto)
-                    .then(data => {
-                        if (data && !this.isNullOrEmpty(data.data.memoHtml)) {
+                return this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body))
+                    .subscribe(data => {
+                        if (data && !this.isNullOrEmpty(data.memoHtml)) {
                             this.domain.workInstructions.recordEdited = false;
-                            data.data.memoHtml = this.removeDeleteButtonFromSpecInst(data.data.memoHtml);
-                            this.domain.workInstructions.specificInstructionsText = data.data.memoHtml;
+                            data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
+                            this.domain.workInstructions.specificInstructionsText = data.memoHtml;
                             this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
                         }
                     });
@@ -270,8 +271,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             };
             if (params.requestDTOs && params.requestDTOs.length > 0) {
                 $log.info("params: ", params);
-                this.dataService.getAllCustomElementsInBatch(params).then(data => {
-                    data = data.data;
+                this.angularDataService.getAllCustomElementsInBatch(params).pipe(map(response => response.body)).subscribe(data => {
                     $log.info("getAllCustomElements: ", data);
                     let message = data.message;
                     if (message) {
@@ -395,17 +395,17 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     saveSpecificInstruction() {
-        saveAttachmentBars(this.domain.specificInstructionAttachmentBarSettings).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.specificInstructionAttachmentBarSettings).then(() => {
             this.domain.workInstructions.specificInstructionsHeader.whoModified = this.userData.loginId;
 
             if (this.domain.workInstructions.specificInstructionsHeader.workOrder) {
-                this.dataService.addMRUEntry('workOrderMRU', this.domain.workInstructions.specificInstructionsHeader.workOrder);
+                this.angularDataService.addMRUEntry('workOrderMRU', this.domain.workInstructions.specificInstructionsHeader.workOrder);
             }
             if (this.domain.workInstructions.specificInstructionsHeader.partNumber) {
-                this.dataService.addMRUEntry('partNumberMRU', this.domain.workInstructions.specificInstructionsHeader.partNumber);
+                this.angularDataService.addMRUEntry('partNumberMRU', this.domain.workInstructions.specificInstructionsHeader.partNumber);
             }
 
-            let params = {
+            let params: any = {
                 "isSpecificInstructionDetailUpdated":  true,
                 "isSpecificInstructionCommentUpdated": this.domain.workInstructions.textEdited == true ? true : false,
                 "specificInstructionCommentText":      this.updateHtml5ToSave(),
@@ -414,18 +414,18 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                 "visibleAttachmentGrpList":            this.domain.visibleAttachmentGrpList,
             };
 
-            this.dataService.saveOrUpdateSpecificInstructionData(params)
-                .then(data => {
+            this.angularDataService.saveOrUpdateSpecificInstructionData(params).pipe(map(response => response.body))
+                .subscribe(data => {
                     $log.info('workInstructionSave: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = this.getVariMessage(data.data.message);
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
                         showModal('#generalWorkSpecInstructionWarningModal');
                     } else {
                         if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0) {
                             this.domain.workInstructions.specificInstructionList = [];
                             this.domain.workInstructions.specificInstructionsIndex = 0;
-                            this.domain.workInstructions.specificInstructionList.push(data.data.snSpecificInstruction);
-                            this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction;
+                            this.domain.workInstructions.specificInstructionList.push(data.snSpecificInstruction);
+                            this.domain.workInstructions.specificInstructions = data.snSpecificInstruction;
                             this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
                             this.domain.dispatchEvent('SAVE_ELEMENT_REL');
                         } else {
@@ -433,13 +433,13 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                                 this.domain.workInstructions.specificInstructionList = [];
                                 this.domain.workInstructions.specificInstructionsIndex = 0;
                             }
-                            this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex] = data.data.snSpecificInstruction;
-                            this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction;
+                            this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex] = data.snSpecificInstruction;
+                            this.domain.workInstructions.specificInstructions = data.snSpecificInstruction;
                             this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
                             this.domain.dispatchEvent('SAVE_ELEMENT_REL');
                         }
-                        if (data.data.planApprovalStatus) {
-                            this.setWorkOrderApprovalStatus(data.data.planApprovalStatus);
+                        if (data.planApprovalStatus) {
+                            this.setWorkOrderApprovalStatus(data.planApprovalStatus);
                         }
                         this.domain.workInstructions.recordEdited = false;
                         this.domain.workInstructions.textEdited = false;
@@ -511,11 +511,11 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         let params = {
             "specInstructions": this.domain.workInstructions.specificInstructions,
         };
-        this.dataService.deletespecificinstructiondata(params)
-            .then(data => {
+        this.angularDataService.deletespecificinstructiondata(params).pipe(map(response => response.body))
+            .subscribe(data => {
                 $log.info('workInstructiondelete: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
+                if (data.message) {
+                    this.warningMessage = data.message;
                     showModal('#generalWorkSpecInstructionWarningModal');
                 } else {
                     this.clearSpecificInstructionDomain();
@@ -597,15 +597,15 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             "skipSpecificRouting":  true,
         };
         params.workOrderRecord.workOrderRevision = -1;
-        this.dataService.saveOrUpdateWorkOrderData(params)
-            .then(data => {
-                if (data.data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body))
+            .subscribe(data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.workInstructions.opListGridData = data.data.woOperationStepsList;
-                    this.postWorkOrderUpdate(data.data.workOrder);
-                    if (data.data.workOrder && data.data.workOrder.planApprovalStatus) {
-                        this.setWorkOrderApprovalStatus(data.data.workOrder.planApprovalStatus);
+                    this.domain.workInstructions.opListGridData = data.woOperationStepsList;
+                    this.postWorkOrderUpdate(data.workOrder);
+                    if (data.workOrder && data.workOrder.planApprovalStatus) {
+                        this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
                     }
                 }
             });
@@ -661,9 +661,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                 "workOrder":    this.domain.workInstructions.selectedWo.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getWorkOrder(params).then(data => {
-                if (data.data.workOrder) {
-                    this.postWorkOrderUpdate(data.data.workOrder);
+            this.angularDataService.getWorkOrder(params).pipe(map(response => response.body)).subscribe(data => {
+                if (data.workOrder) {
+                    this.postWorkOrderUpdate(data.workOrder);
                 }
             });
         }
@@ -736,8 +736,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                         "mtsn":         instruction.specInstMtsn,
                         "businessUnit": instruction.businessUnit
                     };
-                    let newPromise: any = this.dataService.getMemo(memoTextReqDto).then(result => result.data)
-                        .then(data => {
+                    let newPromise: any = this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body))
+                        .subscribe(data => {
                             if (data.memoHtml) {
                                 return this.domain.workInstructions.queryType == 'routing' ?
                                     data.memoHtml : this.suppressElementIfNeeded(data.memoHtml);

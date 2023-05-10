@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
 import { DmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -8,6 +8,8 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { DmTypeFindFormComponent, dmTypeFindFormEvent } from "../../common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component";
 import { DocumentManagementController } from "../documentManagement.controller";
 import { SessionVariablesService } from "./sessionVariables.service";
+import { DmProcessDomain } from "../dmProcess/dmProcess.domain";
+import lodash from "lodash";
 
 @Component({
 	selector: 'session-variables',
@@ -18,14 +20,17 @@ export class SessionVariables extends DocumentManagementController implements On
 
     sessionVar: SessionVarType;
     canEdit: boolean;
+    domain: DmProcessDomain;
 
     dmTypeFindForm = new LazyLoadedChildHelper<DmTypeFindFormComponent>();
     @ViewChild(DmTypeFindFormComponent) set dmTypeFindFormComponentInit (e: DmTypeFindFormComponent) {
             this.dmTypeFindForm.componentSetter(e)
     }
 
-    constructor(dataService: DataService, uiRouter: UIRouter, private sessionVariablesService: SessionVariablesService, tipSharedService: TipSharedService ) {
-        super('sessionVariables', dataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, private sessionVariablesService: SessionVariablesService, 
+            tipSharedService: TipSharedService, domain: DmProcessDomain) {
+        super('sessionVariables', angularDataService, uiRouter, tipSharedService);
+        this.domain = domain;
 
     }
 
@@ -34,11 +39,13 @@ export class SessionVariables extends DocumentManagementController implements On
 
         this.validateUnAuthorizedAccess("DMfrmDMSessionVars646", "NOT_AUTHORIZED");
 
-        if (!this.sessionVar) {
-            this.defaultVars();
-        } 
-
         this.canEdit = this.userData.menuAccessMap.DMfrmDMSessionVars646.accessType == "E" ? true : false;
+
+        if (this.domain.getSessionVariables()) {
+            this.sessionVar = lodash.cloneDeep(this.domain.getSessionVariables());
+        } else {
+            this.defaultVars();
+        }
     }
 
     ngOnDestroy() : void {
@@ -53,6 +60,7 @@ export class SessionVariables extends DocumentManagementController implements On
                     this.validateType();
                 } else {
                     this.sessionVar.time = new Date().toLocaleString();
+                    this.domain.setSessionVariables(this.sessionVar);
                 }
             } else {
                 let warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
@@ -63,6 +71,7 @@ export class SessionVariables extends DocumentManagementController implements On
             this.validateType();
         } else {
             this.sessionVar.time = new Date().toLocaleString();
+            this.domain.setSessionVariables(this.sessionVar);
         }
     }
 
@@ -79,6 +88,7 @@ export class SessionVariables extends DocumentManagementController implements On
                 if (data.dmType) {
                     this.sessionVar.time = new Date().toLocaleString();
                     this.sessionVar.type = data.dmType;
+                    this.domain.setSessionVariables(this.sessionVar);
                 } else {
                     let warningMessage = this.vari[0].ENTER_VALID_DM_TYPE;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

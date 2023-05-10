@@ -6,7 +6,7 @@ import {TabInfo} from "../../../../codeMaintenance/genericCodeMaintenance/generi
 import {
     CustomTabInfoListSettings
 } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import {TipAttachmentSettings} from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {TipAttachmentBarComponent, TipAttachmentSettings} from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import {SpcSetupDTO} from "../../../../../common/dataservice/dto/spcSetupDTO.model";
 
@@ -32,7 +32,7 @@ export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTyp
     viewOnly: boolean;
     customTabSettings: CustomTabInfoListSettings;
 
-    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarSettings: TipAttachmentBarComponent[];
 
     constructor() {
         super();

@@ -1,14 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { ReceiverFindFormComponent } from '../receiverFindForm/receiverFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../workOrderFindForm/workOrderFindForm.component';
@@ -36,7 +34,6 @@ export class NonconformanceFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -70,22 +67,22 @@ export class NonconformanceFindFormComponent implements OnInit {
     workCenterMRUValues: string[];
     customerNumberMRUValues: string[];
     ncNumberMRUValues: string[];
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 
         this.moduleType = 'NC'
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
-        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.ncNumberMRUValues = this.angularDataService.getMRUList("ncNumberMRU");
+        this.receiverNumberMRUValues = this.angularDataService.getMRUList("receiverNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
 	}
 
     ngOnInit(): void {
@@ -236,28 +233,28 @@ export class NonconformanceFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         if ( this.findFormData.workOrder ) {
-            this.dataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
+            this.angularDataService.addMRUEntry( "workOrderMRU", this.findFormData.workOrder );
         }
         if ( this.findFormData.partNumber ) {
-            this.dataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
+            this.angularDataService.addMRUEntry( "partNumberMRU", this.findFormData.partNumber );
         }
         if ( this.findFormData.ncNumber ) {
-            this.dataService.addMRUEntry( "ncNumberMRU", this.findFormData.ncNumber );
+            this.angularDataService.addMRUEntry( "ncNumberMRU", this.findFormData.ncNumber );
         }
         if ( this.findFormData.receiverNumber ) {
-            this.dataService.addMRUEntry( "receiverNumberMRU", this.findFormData.receiverNumber );
+            this.angularDataService.addMRUEntry( "receiverNumberMRU", this.findFormData.receiverNumber );
         }
         if ( this.findFormData.supplierNumber ) {
-            this.dataService.addMRUEntry( "supplierMRU", this.findFormData.supplierNumber );
+            this.angularDataService.addMRUEntry( "supplierMRU", this.findFormData.supplierNumber );
         }
         if ( this.findFormData.commodityCode ) {
-            this.dataService.addMRUEntry( "commodityCodeMRU", this.findFormData.commodityCode );
+            this.angularDataService.addMRUEntry( "commodityCodeMRU", this.findFormData.commodityCode );
         }
         if ( this.findFormData.customer ) {
-            this.dataService.addMRUEntry( "customerNumberMRU", this.findFormData.customer );
+            this.angularDataService.addMRUEntry( "customerNumberMRU", this.findFormData.customer );
         }
         if ( this.findFormData.workCenter ) {
-            this.dataService.addMRUEntry( "workCenterMRU", this.findFormData.workCenter );
+            this.angularDataService.addMRUEntry( "workCenterMRU", this.findFormData.workCenter );
         }
 
         let params : FindFormNCRequestDTO = {
@@ -283,7 +280,7 @@ export class NonconformanceFindFormComponent implements OnInit {
             programCode:         this.findFormData.programCode,
             partCriticalityCode: this.findFormData.partCriticalityCode,
             productGroup:        this.findFormData.productGroup,
-            businessUnit:        this.dataService.getUser().getUserData().businessUnit,
+            businessUnit:        this.angularDataService.getUser().getUserData().businessUnit,
             workCenterDesc:      this.findFormData.workCenterDesc
         };
 

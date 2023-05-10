@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -285,8 +285,8 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
 
-        let generalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let generalView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let adminDrawerView: TipQaUiElement[] = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
         let uiLayout: any = { "generalView": generalView, "adminDrawerView": adminDrawerView };
         let uiLayoutString: string = JSON.stringify(uiLayout);
 

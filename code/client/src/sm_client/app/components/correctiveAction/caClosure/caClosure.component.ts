@@ -5,7 +5,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaClosureService } from "./caClosure.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
@@ -83,7 +83,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
 		this.caTypeDomain = caTypeDomain;
-		this.userData = this.tipSharedService.dataService.getUser().getUserData();
+		this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
 		this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 		this.caLineItem = {};
 		this.currentLetterScope.letterHighest = 'A';
@@ -918,10 +918,10 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 		this.caType = this.domain.getCaType();
 		this.updateRecordsToElementsRelation();
-		let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-		let teamRecognitionView = uiLayoutUtils.getViewWithoutDataSources(this.teamRecognitionView);
-		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-		let d7EffectivenessView = uiLayoutUtils.getViewWithoutDataSources(this.d7EffectivenessView);
+		let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+		let teamRecognitionView = uiLayoutUtils.getViewWithoutDataSources(this.teamRecognitionView, true);
+		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+		let d7EffectivenessView = uiLayoutUtils.getViewWithoutDataSources(this.d7EffectivenessView, true);
 
 		let uiLayout = { "generalView": generalView, "teamRecognitionView": teamRecognitionView, "adminDrawerView": adminDrawerView, "d7EffectivenessView": d7EffectivenessView };
 		let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

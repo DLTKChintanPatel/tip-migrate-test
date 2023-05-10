@@ -26,6 +26,7 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
         super('tmSetupEscalation', tmSetupDomain, tipSharedService);
         this.tmSetupEscalationService = tmSetupEscalationService;
         this.domain = tmSetupDomain;
+        this.angularDataService = tipSharedService.angularDataService;
     }
     ngOnInit(): void {
         super.onInit();
@@ -33,7 +34,7 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
 
         if ( !this.vari ) {
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                this.vari = this.dataService.returnLanguage();
+                this.vari = this.angularDataService.returnLanguage();
             });
         }
     }

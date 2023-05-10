@@ -48,7 +48,7 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
     ngAfterViewInit(): void {
 
 	
-        this.exportLicenseListGridHelper = new GridHelper(this.tipSharedService.dataService, this.exportLicenseListGridContainer, this.exportLicenseListGridGenericName,
+        this.exportLicenseListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.exportLicenseListGridContainer, this.exportLicenseListGridGenericName,
                this.exportLicenseListDataGrid.getGridInstance());
         
         this.exportLicenseListGridConfig = this.listGetGridConfig();

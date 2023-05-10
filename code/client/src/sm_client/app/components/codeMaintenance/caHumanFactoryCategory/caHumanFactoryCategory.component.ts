@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import {UIRouter} from '@uirouter/angular';
 import {CaHumanFactoryCategoryService} from './caHumanFactoryCategory.service';
@@ -20,24 +20,24 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
   })
 export class CaHumanFactoryCategory extends BaseComponentController implements OnInit, OnDestroy{
     caHumanFactoryCategoryService: CaHumanFactoryCategoryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CaHumanFactoryCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(caHumanFactoryCategoryService: CaHumanFactoryCategoryService, dataService: DataService,
+    constructor(caHumanFactoryCategoryService: CaHumanFactoryCategoryService, angularDataService: AngularDataService,
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caHumanFactoryCategory", dataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService);
+        super("caHumanFactoryCategory", angularDataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService);
 
         this.domain = caHumanFactoryCategoryDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.caHumanFactoryCategoryService = caHumanFactoryCategoryService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 
@@ -52,7 +52,7 @@ export class CaHumanFactoryCategory extends BaseComponentController implements O
 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].CA_HUMAN_FACTORY_CATEGORY);
+        warningMessage = warningMessage.replace("%1%", this.vari[0].HUMAN_FACTORY_CATEGORY);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

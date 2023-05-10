@@ -23,7 +23,7 @@ import {
 import { DashboardDomain } from "./dashboard.domain";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { MessageDialogBoxAngularService } from "../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import {
     TipGridColumn,
     TipGridConfig,
@@ -57,6 +57,7 @@ import { DashboardTrendDataDTO } from "../../common/dataservice/dto/dashboardTre
 import { GDashboardConfigListForCreateDTO } from "../../common/dataservice/dto/gDashboardConfigListForCreateDTO.model";
 import { MdPwadmin } from "../../common/dataservice/domain/mdPwadmin.model";
 import { DxChartComponent, DxCircularGaugeComponent } from "devextreme-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
 
 @Component({
     selector: "dashboard",
@@ -66,7 +67,7 @@ export class DashboardComponent
     extends BaseComponentController
     implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     previousStateName: string;
     userSupervisedBy: string;
     actionCountGridContainter: string;
@@ -184,7 +185,7 @@ export class DashboardComponent
     ) {
         super(
             "dashboard",
-            tipSharedService.dataService,
+            tipSharedService.angularDataService,
             tipSharedService.uiRouter,
             domain,
             tipSharedService
@@ -192,7 +193,7 @@ export class DashboardComponent
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService =
-            tipSharedService.messageDialogBoxAngularService;
+            tipSharedService.messageDialogBoxService;
     }
 
     ngOnInit(): void {
@@ -203,7 +204,7 @@ export class DashboardComponent
         super.activate();
         $("#dashboard").addClass("active");
         $("#woStatus,#nonconformance,#tc,#ipInspection").removeClass("active");
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.setLanguage();
         this.domain.allowDashboardConfig =
             this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T";
@@ -227,36 +228,36 @@ export class DashboardComponent
             this.initLanguage();
         }
         this.actionCountGridContainter =
-            this.enums.DASHBOARD_CNT_GRID_CONTAINER;
+            GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_CNT_GRID_CONTAINER;
         this.actionCountGridGenericName =
-            this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
+            GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_CNT_GRID_GENERIC_NAME;
         this.actionCountGridCanEdit = false;
 
         this.approvalGroupAssginedGridContainter =
-            this.enums.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_CONTAINER;
+            GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_CONTAINER;
         this.approvalGroupAssginedGridGenericName =
-            this.enums.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_GENERIC_NAME;
+            GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_APPROVAL_GROUP_ASSIGNED_GRID_GENERIC_NAME;
 
-        this.trendGridContainter = this.enums.DASHBOARD_TREND_GRID_CONTAINER;
+        this.trendGridContainter = GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_TREND_GRID_CONTAINER;
         this.trendGridGenericName =
-            this.enums.DASHBOARD_TREND_GRID_GENERIC_NAME;
+            GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_TREND_GRID_GENERIC_NAME;
 
         this.selectDashboardConfigGridContainer =
-            this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
+            GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
         this.selectDashboardConfigGridGenericName =
-            this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
+            GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
 
         this.trendDrillDownGridContainer =
-            this.enums.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
+            GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_SELECT_CONFIG_GRID_CONTAINER;
         this.trendDrillDownGridGenericName =
-            this.enums.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
+            GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_SELECT_CONFIG_GRID_GENERIC_NAME;
         this.trendDrillDownGridData = [];
         this.showTrendDrillDownGrid = false;
 
         this.workOrderCallBoardGridContainer =
-            this.enums.WORK_ORDER_CALL_BOARD_GRID_CONTAINER;
+            GRID_CONTAINERS_GENERIC_NAMES.WORK_ORDER_CALL_BOARD_GRID_CONTAINER;
         this.workOrderCallBoardGridGenericName =
-            this.enums.WORK_ORDER_CALL_BOARD_GENERIC_NAME;
+            GRID_CONTAINERS_GENERIC_NAMES.WORK_ORDER_CALL_BOARD_GENERIC_NAME;
 
         this.sfeDashboardGridContainer = "sfeDashboardGridContainer";
         this.sfeDashboardGridGenericName = "sfeDashboardGrid";
@@ -274,19 +275,19 @@ export class DashboardComponent
             this.dashboardService.getColumnsForCountAssignedRecords();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
             this.prepareGridConfigs();
         });
 
         this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         this.subscribeToEventQueueService(
             this.domain,
             "USER_DATA_CHANGED_DUE_TO_BU_CHANGE",
             () => {
-                this.userData = this.dataService.getUser().getUserData();
+                this.userData = this.angularDataService.getUser().getUserData();
                 this.refreshQueries();
             }
         );
@@ -316,7 +317,7 @@ export class DashboardComponent
 
     ngAfterViewInit(): void {
         this.actionCountGridHelper = new GridHelper(
-            this.dataService,
+            this.angularDataService,
             this.actionCountGridContainter,
             this.actionCountGridGenericName,
             this.actionCountGrid.getGridInstance()
@@ -324,7 +325,7 @@ export class DashboardComponent
 
         if (this.shouldLoadSfeGrid()) {
             this.sfeDashboardGridHelper = new GridHelper(
-                this.dataService,
+                this.angularDataService,
                 this.sfeDashboardGridContainer,
                 this.sfeDashboardGridGenericName,
                 this.sfeDashboardGrid.getGridInstance()
@@ -332,21 +333,21 @@ export class DashboardComponent
         }
 
         this.approvalGroupAssginedGridHelper = new GridHelper(
-            this.dataService,
+            this.angularDataService,
             this.approvalGroupAssginedGridContainter,
             this.approvalGroupAssginedGridGenericName,
             this.approvalGroupAssginedGrid.getGridInstance()
         );
 
         this.workOrderCallBoardGridHelper = new GridHelper(
-            this.dataService,
+            this.angularDataService,
             this.workOrderCallBoardGridContainer,
             this.workOrderCallBoardGridGenericName,
             this.workOrderCallBoardGrid.getGridInstance()
         );
 
         this.trendGridHelper = new GridHelper(
-            this.dataService,
+            this.angularDataService,
             this.trendGridContainter,
             this.trendGridGenericName,
             this.trendGrid.getGridInstance()
@@ -1700,7 +1701,7 @@ export class DashboardComponent
     } */
 
     setLanguage() {
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     /* getAllChartsForUserType(userType) {
@@ -2329,5 +2330,10 @@ export class DashboardComponent
 
     openTab(evt, idName) {
         openTabFunction(evt, idName);
+    }
+
+    openChartTab(evt, idName) {
+        this.openTab(evt, idName);
+        this.reRenderChart();
     }
 }

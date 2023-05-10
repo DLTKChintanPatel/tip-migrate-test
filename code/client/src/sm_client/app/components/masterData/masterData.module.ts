@@ -6,9 +6,12 @@ import { ProgramToPlanApprovalRelationModule } from './General/programToPlanAppr
 import { MdManufacturingPlanModule } from './mdManufacturingPlan/mdManufacturingPlan.module';
 import { MdWorkOrderModule } from './mdWorkOrder/mdWorkOrder.module';
 import { MdRoutingModule } from './mdRouting/mdRouting.module';
+import { UIRouterModule } from '@uirouter/angular';
+import { masterDataState } from './masterData.state';
+import { MasterDataComponent } from './masterData.component';
 
 @NgModule({
-  declarations: [],
+  declarations: [MasterDataComponent],
   imports: [
     CommonModule,
     PlanningApprovalTypeModule,
@@ -17,6 +20,11 @@ import { MdRoutingModule } from './mdRouting/mdRouting.module';
 MdManufacturingPlanModule,
     MdWorkOrderModule,
     MdRoutingModule,
-  ]
+    UIRouterModule.forChild({
+      states: [
+          masterDataState
+      ]
+  }),
+  ],
 })
 export class MasterDataModule { }

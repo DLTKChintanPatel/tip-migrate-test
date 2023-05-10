@@ -6,7 +6,7 @@ import { UIRouter } from '@uirouter/angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import { DefectLocationService } from './defectLocation.service';
 import { DefectLocationDomain } from './defectLocation.domain';
@@ -19,26 +19,26 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
   })
   export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
     defectLocationService: DefectLocationService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DefectLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     readOnly: boolean;
 
-    constructor(defectLocationService: DefectLocationService, dataService: DataService,
+    constructor(defectLocationService: DefectLocationService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocation", dataService, uiRouter, defectLocationDomain, tipSharedService);
+        super("defectLocation", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
         this.domain = defectLocationDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.defectLocationService = defectLocationService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
 
-        if (!tipSharedService.rootScope.previousState.includes("app.codemaintenance.defectlocation")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.defectlocation")) {
             this.domain.clear();
         }
     }
@@ -195,7 +195,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.saveCancel();
-            this.navToQueryTab();
+            this.navToListTab();
         }
     }
 

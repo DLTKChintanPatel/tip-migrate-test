@@ -6,7 +6,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
@@ -19,7 +19,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
     templateUrl: './cmEscalationFormView.html'
 })
 export class CmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CmEscalationDomain;
     uiRouter: UIRouter;
     record: CmRecord;
@@ -29,13 +29,13 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
-    constructor(private cmEscalationFormViewService: CmEscalationFormViewService, dataService: DataService,
+    constructor(private cmEscalationFormViewService: CmEscalationFormViewService, angularDataService: AngularDataService,
         cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("cmEscalationFormView", dataService, uiRouter, cmEscalationDomain, tipSharedService)
+        super("cmEscalationFormView", angularDataService, uiRouter, cmEscalationDomain, tipSharedService)
 
         this.domain = cmEscalationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.record = {};
     }
 

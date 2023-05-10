@@ -1,7 +1,6 @@
 // LINT_TAG 23E5790D469ABE7CC591ADB27F7C4B769B7AF11A0C0B9E6664FCDECA41B60311
 'use strict';
 import $log from 'hlog';
-import { getGridInstance } from '../../grid/grid.controller';
 import lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Injectable } from '@angular/core';
@@ -1822,7 +1821,7 @@ export class TcDetailService {
             }
         }
         thisScope.domain.tcLowerLevelList.push(...tcLowerLevelListForResultList);
-        thisScope.domain.tcLowerLevelListGridDataSource.refreshMapSource();
+        thisScope.domain.tcLowerLevelListGridDataSource?.refreshMapSource();
     }
 
     convertRow ( row, isDeleted, isModified, isInserted ) {
@@ -2043,7 +2042,7 @@ export class TcDetailService {
                     let warntext = thisScope.vari[0].INVALID_SPECIAL_CHARS_IN_SN;
                     thisScope.warningMessage = warntext.replace( "%1%", businessUnitObj.specialCharacters );
                     
-                    thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+                    thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });
@@ -2450,7 +2449,7 @@ export class TcDetailService {
             thisScope.tcLowerLevelGrid.getGridInstance().selectRows( [ rowData.id ], false );
             thisScope.warningMessage = message;
             //angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-            thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
         } else if ( errorString ) {
             Object.keys( errorString ).some( function ( key, index, _arr ) {
                 switch ( key ) {
@@ -2527,7 +2526,7 @@ export class TcDetailService {
         if ( invalidFields.length > 0 ) {
             thisScope.warningMessage = lang['FOLLOWING_FIELDS_ARE_INVALID + invalidFields'];
            
-            thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
            
             this.showFailedCellRed( invalidFieldsArray, rowData, thisScope );
         } else if ( warningString && !inValidSnPnCombination ) {
@@ -2697,7 +2696,7 @@ export class TcDetailService {
                         if ( cont && ( result.message ) && ( result.messageType == "ERROR" ) ) {
                             cont = false;
                             let warningMessage = "Cannot Complete this Configuration: " + result.message;
-                            thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+                            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
                             thisScope.isApplyClicked = false;
                         }
 
@@ -2727,7 +2726,7 @@ export class TcDetailService {
             //    this.successCheck = "F";
             thisScope.tcLowerLevelGrid.getGridInstance().selectRows( itemFound.id, false );
     
-            thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
             thisScope.isApplyClicked = false;
         }
         return !found;
@@ -2804,7 +2803,7 @@ export class TcDetailService {
                 grid.refresh();
             }
             
-            thisScope.tipSharedService.messageDialogBoxAngularService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
+            thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
             thisScope.isApplyClicked = false;
 
             // thisScope.curEditRow = key;

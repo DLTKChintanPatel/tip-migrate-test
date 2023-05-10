@@ -1,14 +1,14 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import $log from 'hlog';
 import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
 import { InspectionlevellotqtyrelService } from "./inspectionlevellotqtyrel.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import lodash from "lodash";
-import { MessageDialogBoxAngularService } from "../../../messageDialogBoxAngular/messageDialogBoxAngular.service";
+import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { getAllSortOptions, GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import DataSource from "devextreme/data/data_source";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
@@ -23,9 +23,9 @@ import { GetInspToLotQtyListRequestDTO } from "src/sm_client/app/common/dataserv
 
 export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{
     inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: InspectionLevelToLotQtyDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
     originalGridData: GSampleLettersDTO[];
@@ -43,15 +43,15 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
     isFilteredOrSorted: any;
     mapSource: any;
 
-    constructor(inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService, dataService: DataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
-                messageDialogBoxAngularService: MessageDialogBoxAngularService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionlevellotqtyrel", dataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
+    constructor(inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
+                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        super("inspectionlevellotqtyrel", angularDataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
         this.inspectionLevelLotQtyRelService = inspectionLevelLotQtyRelService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = inspectionLevelToLotQtyDomain;
-        this.messageDialogBoxAngularService = messageDialogBoxAngularService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -69,7 +69,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
     ngAfterViewInit(): void {
         let self = this;
-        this.gridHelper = new GridHelper(this.dataService, this.inspectionLevelLotQtyRelListGridContainer, this.inspectionLevelLotQtyRelListGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.inspectionLevelLotQtyRelListGridContainer, this.inspectionLevelLotQtyRelListGenericName, this.dataGrid.getGridInstance());
         this.inspectionLevelLotQtyRelListGridConfig = this.getLotQtyRelCurrentGridConfig();
         this.loadLotQtyRelList();
         this.subscribeToEventQueueService(this.domain, 'INSPECTION_LEVEL_RECORD_CHANGED', ()=> {
@@ -91,7 +91,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
             return this.inspectionLevelLotQtyRelService.getInspToLotQtyList(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] || data.message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.inspectionLevelLotQtyRelGridData = data.sampleLetterList;
                     this.originalGridData = lodash.cloneDeep(data.sampleLetterList);
@@ -297,14 +297,14 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
         };
         if (this.duplicateRecordExist()) {
             this.warningMessage = this.getVariMessage("DUPLICATE_LOT_EXIST");
-            this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         this.inspectionLevelLotQtyRelService.inspToLotQtySaveOrUpdate(params).subscribe(data =>{
             if (data.message) {
                 if (data.message == 'DUPLICATE_LOT_EXISTS_REACTIVATE') {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then ((response) => {
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then ((response) => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.useHistory = true;
                             this.saveInspectionLevelToLotQtyRel();
@@ -314,7 +314,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                     });
                 } else {
                     this.warningMessage = this.vari[0][data.message] || data.message;
-                    this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.domain.relationDataEdited = false;
@@ -332,7 +332,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.newRecord) {
@@ -363,7 +363,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
         this.inspectionLevelLotQtyRelService.inspToLotQtySaveOrUpdate(params).subscribe(data =>{
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] || data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.relationDataEdited = false;
                 this.domain.inspectionLevelLotQtyRelGridData = data.sampleLetterList;
@@ -399,7 +399,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;

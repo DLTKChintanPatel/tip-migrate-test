@@ -9,9 +9,9 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import { dateToFrmtDateDetailed, frmtDateToDate } from '../../../../../utils/dateUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import { saveAttachmentBars } from '../../../../attachmentBar/attachmentBar';
 import { CaTypeService } from './caType.service';
 import { CaTypeDomain } from './caType.domain';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 class CaTypeCommonController extends BaseComponentController {
     caTypeService: CaTypeService;
@@ -24,7 +24,7 @@ class CaTypeCommonController extends BaseComponentController {
 
     constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, uiRouter, caTypeDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, uiRouter, caTypeDomain, tipSharedService);
         this.caTypeService = caTypeService;
         this.domain = caTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -342,7 +342,7 @@ class CaTypeCommonController extends BaseComponentController {
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
-                        saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
+                        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                             this.hasSavedAttachmentBars = true;
                             this.uiRouter.stateService.go(goingToState, goingToStateParams);
                         });

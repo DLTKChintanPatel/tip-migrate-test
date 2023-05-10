@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { StockRoomLocationFormViewService } from './stockRoomLocationFormView.service';
 import { StockRoomLocationDomain } from '../stockRoomLocation.domain';
@@ -25,7 +25,7 @@ import { GtLocationRequestDTO } from '../../../../common/dataservice/dto/gtLocat
 })
 export class StockRoomLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
     stockRoomLocationFormViewService: StockRoomLocationFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: StockRoomLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -43,14 +43,14 @@ export class StockRoomLocationFormView extends BaseComponentController implement
     toolTypeList?: any;
 
     openedFindForm?: string;
-    constructor(stockRoomLocationFormViewService: StockRoomLocationFormViewService, dataService: DataService,
+    constructor(stockRoomLocationFormViewService: StockRoomLocationFormViewService, angularDataService: AngularDataService,
         stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("stockRoomLocationFormView", dataService, uiRouter, stockRoomLocationDomain, tipSharedService);
+        super("stockRoomLocationFormView", angularDataService, uiRouter, stockRoomLocationDomain, tipSharedService);
 
         this.stockRoomLocationFormViewService = stockRoomLocationFormViewService;
         this.domain = stockRoomLocationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 

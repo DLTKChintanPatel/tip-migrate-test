@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { SpecificCriteriaFormViewService } from './specificCriteriaFormView.service';
 import { SpecificCriteriaDomain } from '../specificCriteria.domain';
@@ -48,7 +48,7 @@ import { CharManagementFormView } from '../../../charManagement/charManagementFo
     templateUrl: './specificCriteriaFormView.html'
 })
 export class SpecificCriteriaFormView extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     specificCriteriaFormViewService: SpecificCriteriaFormViewService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: SpecificCriteriaDomain;
@@ -156,7 +156,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         super("specificCriteriaFormView", specificCriteriaDomain, tipSharedService, specificCriteriaFormViewService)
         this.specificCriteriaFormViewService = specificCriteriaFormViewService;
         this.domain = specificCriteriaDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.setAttachmentBarsInCommon(this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar);
         this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
@@ -219,11 +219,11 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     }
 
     ngAfterViewInit(): void {
-        this.specificCriteriaHistoryListGridHelper = new GridHelper(this.dataService, this.specificCriteriaHistoryListGridContainer, 
+        this.specificCriteriaHistoryListGridHelper = new GridHelper(this.angularDataService, this.specificCriteriaHistoryListGridContainer, 
             this.specificCriteriaHistoryListGenericName, this.auditDataGrid.getGridInstance());
-        this.requiredToolsGridHelper = new GridHelper(this.dataService, this.requiredToolsGridContainer, 
+        this.requiredToolsGridHelper = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, 
             this.requiredToolsGenericName, this.requiredToolDataGrid.getGridInstance());
-        this.customDataCalcGridHelper = new GridHelper(this.dataService, this.customDataCalcGridContainer, 
+        this.customDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, 
             this.customDataCalcGridGenericName, this.customDataGrid.getGridInstance());
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
@@ -407,7 +407,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.changeMeasurementReq();
-            this.handleTolearenceTypeSelection();
+            this.handleTolearenceTypeSelection(true);
             this.pepareCharDimProperties();
             this.isToleranceControlCustom = this.domain.record.toleranceType == "C";
             this.methodChanged();
@@ -833,7 +833,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.handleTolearenceTypeSelection();
     }
 
-    handleTolearenceTypeSelection () {
+    handleTolearenceTypeSelection (preventToEmptyCharecteristicFields?: boolean) {
         if (this.domain.record) {
             if ( this.domain.record.toleranceType == "T" ) {
                 this.specMinDisable = true;
@@ -925,7 +925,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 this.positionDimEnabled = false;
                 this.domain.record.gdtPrimary = "#";
             }
-            this.emptyCharecteristicFields();
+            this.emptyCharecteristicFields(preventToEmptyCharecteristicFields);
         }
     }
 
@@ -981,19 +981,21 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
     }
 
-    emptyCharecteristicFields() {
-        this.domain.record.specMin = null;
-        this.domain.record.specMax = null;
-        this.domain.record.negativeTolerance = null;
-        this.domain.record.positiveTolerance = null;
-        this.domain.record.bilateralTolerance = null;
-        this.domain.record.target = null;
-        this.domain.record.validateAlphanumVal = 'F';
-        this.domain.record.alphaNumericTarget = null;
-        this.domain.charDimProperties.dimXMax = null;
-        this.domain.charDimProperties.dimXMin = null;
-        this.domain.charDimProperties.dimYMax = null;
-        this.domain.charDimProperties.dimYMin = null;
+    emptyCharecteristicFields(preventToEmptyCharecteristicFields: boolean) {
+        if (!preventToEmptyCharecteristicFields) {
+            this.domain.record.specMin = null;
+            this.domain.record.specMax = null;
+            this.domain.record.negativeTolerance = null;
+            this.domain.record.positiveTolerance = null;
+            this.domain.record.bilateralTolerance = null;
+            this.domain.record.target = null;
+            this.domain.record.validateAlphanumVal = 'F';
+            this.domain.record.alphaNumericTarget = null;
+            this.domain.charDimProperties.dimXMax = null;
+            this.domain.charDimProperties.dimXMin = null;
+            this.domain.charDimProperties.dimYMax = null;
+            this.domain.charDimProperties.dimYMin = null;
+        }
     }
 
     convertToDecimalPlaces(fieldValue: number) {

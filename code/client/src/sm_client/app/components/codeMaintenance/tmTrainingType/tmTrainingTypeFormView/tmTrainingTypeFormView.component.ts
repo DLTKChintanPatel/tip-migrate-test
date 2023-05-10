@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { TmTrainingTypeFormViewService } from './tmTrainingTypeFormView.service';
 import { TmTrainingTypeDomain } from '../tmTrainingType.domain';
@@ -20,7 +20,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateU
 })
 export class TmTrainingTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingTypeFormViewService: TmTrainingTypeFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: TmTrainingTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -31,14 +31,14 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    constructor(tmTrainingTypeFormViewService: TmTrainingTypeFormViewService, dataService: DataService,
+    constructor(tmTrainingTypeFormViewService: TmTrainingTypeFormViewService, angularDataService: AngularDataService,
         tmTrainingTypeDomain: TmTrainingTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmTrainingTypeFormView", dataService, uiRouter, tmTrainingTypeDomain, tipSharedService);
+        super("tmTrainingTypeFormView", angularDataService, uiRouter, tmTrainingTypeDomain, tipSharedService);
 
         this.tmTrainingTypeFormViewService = tmTrainingTypeFormViewService;
         this.domain = tmTrainingTypeDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

@@ -27,7 +27,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     lookupObj: { partNumber: string; operationCode: string; processCode: string; };
 
     constructor(name: string, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, specificCriteriaService: any) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
         this.domain = specificCriteriaDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.specificCriteriaService = specificCriteriaService;
@@ -260,10 +260,10 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         }
         $log.info( "saveDataToDb" );
         if (this.domain.record.ipCriteriaPk == 0 && this.domain.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
         }
         if (this.domain.record.ipCriteriaPk == 0 && this.domain.record.customerNumber) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.record.customerNumber);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.record.customerNumber);
         }
         let recordCopy: IpCriteria = lodash.cloneDeep(this.domain.record);
         recordCopy.requiredToolsList = this.domain.requiredToolsList;
@@ -375,15 +375,13 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 });
             } else {
                 // If there are Warnings, user must accept them to continue
-                if ( this.domain.savedDataWarningMsgs.length == 0 ) {
-                    this.showNextWarningMessage();
-                }
+                this.showNextWarningMessage();
             }
         }
     }
 
     showNextWarningMessage () {
-        if ( this.domain.savedDataWarningMsgs.length ) {
+        if (this.domain.savedDataWarningMsgs.length ) {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
             let dkey = this.lookupObj[key];
@@ -391,9 +389,12 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             this.domain.focusId = key;
             let warningMessage = this.vari[0][ekey];
             warningMessage = warningMessage.replace("%1%", this.vari[0][dkey]);
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.handleFocus(warningMessage);
-            });
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.handleFocus(warningMessage);
+                    }
+                });
             return false;
         } else {
             this.saveDataToDb();

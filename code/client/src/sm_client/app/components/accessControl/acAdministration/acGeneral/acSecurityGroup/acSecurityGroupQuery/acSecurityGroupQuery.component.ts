@@ -3,12 +3,11 @@
 import $log from 'hlog';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupQueryService } from './acSecurityGroupQuery.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import DataSource from 'devextreme/data/data_source';
 import { triStateCheckBoxToggled } from '../../../../../../utils/dxUtils/dxCheckboxUtils';
 
@@ -22,9 +21,8 @@ export class AcSecurityGroupQueryComponent extends BaseComponentController imple
     angularDataService: AngularDataService;
     mapSource: DataSource<any, any>;
 
-    constructor(acSecurityGroupQueryService : AcSecurityGroupQueryService, dataService: DataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("acSecurityGroupQuery", dataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
-        this.dataService = dataService;
+    constructor(acSecurityGroupQueryService : AcSecurityGroupQueryService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
+        super("acSecurityGroupQuery", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupQueryService = acSecurityGroupQueryService;
         this.angularDataService = angularDataService;

@@ -1,9 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import DataService from '../../../../common/dataservice/dataService';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import Enums from '../../enums';
+import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
@@ -22,7 +21,6 @@ export class CommodityFindFormComponent implements OnInit {
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     findFormData: CommodityFindFormDataType;
-    dataService: DataService;
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
@@ -32,14 +30,14 @@ export class CommodityFindFormComponent implements OnInit {
     
     commodityCodeMRUValues: string[];
     isOKDisabled: boolean;
-	constructor(dataService: DataService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+	constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}
-        this.dataService = dataService;
-        this.userData = dataService.getUser().getUserData();
+        this.angularDataService = angularDataService;
+        this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
 
-        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
         this.isOKDisabled = false;
 	}
 
@@ -84,7 +82,7 @@ export class CommodityFindFormComponent implements OnInit {
     findCommodities() {
         // Add query method here
         if (this.findFormData.commodity) {
-            this.dataService.addMRUEntry('commodityCodeMRU', this.findFormData.commodity);
+            this.angularDataService.addMRUEntry('commodityCodeMRU', this.findFormData.commodity);
         }
         this.gridInfo.gridData = [];
         let params : GetCommodityCodesRequestDTO = {
