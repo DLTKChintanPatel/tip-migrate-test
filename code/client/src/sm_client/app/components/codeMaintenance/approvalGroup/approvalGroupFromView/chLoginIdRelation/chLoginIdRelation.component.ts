@@ -206,6 +206,7 @@ export class ChLoginIdRelationComponent extends ApprovalGroupCommonController im
                         e.component.selectRows([this.selectedRelation], false);
                         this.selectedRelationIndex = e.row.rowIndex; 
                     } else {
+                        args.component.option('value', !args.value);
                         e.cancel = true;
                     }
                 };
