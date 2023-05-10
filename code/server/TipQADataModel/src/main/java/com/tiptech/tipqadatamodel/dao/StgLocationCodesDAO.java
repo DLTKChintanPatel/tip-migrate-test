@@ -22,12 +22,13 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 @Repository(value = "StgLocationCodesDAO")
 @Transactional
-public class StgLocationCodesDAO {
+public class StgLocationCodesDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgLocationCodesDAO.class);
 
     @Autowired
@@ -77,16 +78,12 @@ public class StgLocationCodesDAO {
     }
 
     public List<StgLocationCodes> getLocationCodes(String businessUnit) {
-        Session session = null;
-        List<StgLocationCodes> response;
-        session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgLocationCodes.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        response = (List<StgLocationCodes>) cr.list();
-        return  response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return  queryList(StgLocationCodes.class, conditions);
     }
 
     public StgLocationCodes getLocationById(long locationId, String businessUnit) throws Exception {
@@ -97,12 +94,13 @@ public class StgLocationCodesDAO {
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            Criteria cr = session.createCriteria(StgLocationCodes.class);
-            cr.add(Restrictions.eq("locationId",locationId));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            //cr.add(Restrictions.eq("rStatus","A"));
-            cr.addOrder(Order.desc("hostLastImportDate"));
-            List<StgLocationCodes> locationCodes = cr.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            List<OrderCondition> orders = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "locationId",locationId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus","A"));
+            orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"hostLastImportDate"));
+            List<StgLocationCodes> locationCodes = queryList(StgLocationCodes.class, conditions, orders, session);
             if(!locationCodes.isEmpty()) {
                 stgLocationCode = locationCodes.get(0);
             }
@@ -114,7 +112,7 @@ public class StgLocationCodesDAO {
             throw e;
         }finally{
             if(session!=null){
-               session.close();
+                session.close();
             }
         }
         return stgLocationCode;

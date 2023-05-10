@@ -19,12 +19,13 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 @Repository(value = "StgLotTransactionsDAO")
 @Transactional
-public class StgLotTransactionsDAO {
+public class StgLotTransactionsDAO extends BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -74,13 +75,12 @@ public class StgLotTransactionsDAO {
     }
 
     public List<StgLotTransactions> getLotTransactions(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgLotTransactions.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        return (List<StgLotTransactions>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgLotTransactions.class, conditions);
     }
 
     public StgLotTransactions getLotTransactions(Object[] queryResult, String BusinessUnit) {
@@ -94,18 +94,18 @@ public class StgLotTransactionsDAO {
         Long projectId = queryResult[14] != null ? Long.valueOf(queryResult[14].toString()) : null;
         Long taskId =  queryResult[15] != null ? Long.valueOf(queryResult[15].toString()) : null;
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgLotTransactions.class);
-        cr.add(Restrictions.eq("lotNumber", lotNumber));
-        cr.add(Restrictions.eq("warehouse",warehouse));
-        cr.add(Restrictions.eq("partNumber",partNumber));
-        cr.add(Restrictions.eq("subinventory",subInventory));
-        cr.add(Restrictions.eq("row",row));
-        cr.add(Restrictions.eq("rack",rack));
-        cr.add(Restrictions.eq("bin",bin));
-        cr.add(Restrictions.eq("projectId",projectId));
-        cr.add(Restrictions.eq("taskId",taskId));
-        cr.add(Restrictions.eq("businessUnit",BusinessUnit));
-        return (StgLotTransactions) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "lotNumber", lotNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "warehouse",warehouse));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber",partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "subinventory",subInventory));
+        conditions.add(new QueryCondition(ConditionType.EQ, "row",row));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rack",rack));
+        conditions.add(new QueryCondition(ConditionType.EQ, "bin",bin));
+        conditions.add(new QueryCondition(ConditionType.EQ, "projectId",projectId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "taskId",taskId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit",BusinessUnit));
+        return querySingle(session,StgLotTransactions.class,conditions);
 
     }
 
