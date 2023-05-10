@@ -45,6 +45,7 @@ export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implem
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = {};
+        this.domain.queryData.active = true;
         this.domain.queryData.usingChildren = false;
     }
 

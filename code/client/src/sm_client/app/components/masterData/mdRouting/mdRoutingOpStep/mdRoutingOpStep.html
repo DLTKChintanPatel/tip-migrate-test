@@ -162,6 +162,6 @@
 
 
 <sfe-routing-mass-update-work-order [lang]="vari[0]"></sfe-routing-mass-update-work-order>
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="opFindFormParams"></tip-operation-find-form>
-<tip-work-center-find-form [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-department-find-form [lang]="vari[0]" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+<tip-operation-find-form *ngIf="operationFindFormComponent.componentLoaded" [lang]="vari[0]" [lookupParams]="opFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-work-center-find-form *ngIf="workCenterFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<tip-department-find-form *ngIf="departmentFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>

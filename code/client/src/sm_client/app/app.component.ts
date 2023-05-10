@@ -993,8 +993,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     launchNewTab() {
         window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow? 'true' : 'false');
         window.localStorage.setItem('isSamlUser', this.userData.samlUser);
-        let url = this.uiRouter.stateService.href('app.transfer');
-        window.open(url, '_blank');
+        window.open("index.spa.html#!/app/transfer", '_blank');
     }
 
     updateDocumentTitleDefault() {
@@ -4165,36 +4164,36 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmGInspSkillClass575'),
                                         "name":       lang.SKILL_CLASSIFICATION,
-                                        "url":        "app.trainingmanagement.tmskillclassification.tmskillclassificationquery",
-                                        "parentName": "app.trainingmanagement.tmskillclassification",
+                                        "url":        "app.codemaintenance.tmskillclassification.tmskillclassificationquery",
+                                        "parentName": "app.codemaintenance.tmskillclassification",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmGInspSkillClass575 ? this.userData.menuAccessMap.TMfrmGInspSkillClass575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMSurveyFrequency575'),
                                         "name":       lang.SURVEY_FOLLOWUP_FREQUENCY,
-                                        "url":        "app.trainingmanagement.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery",
-                                        "parentName": "app.trainingmanagement.tmsurveyfollowupfreq",
+                                        "url":        "app.codemaintenance.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery",
+                                        "parentName": "app.codemaintenance.tmsurveyfollowupfreq",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSurveyFrequency575 ? this.userData.menuAccessMap.TMfrmTMSurveyFrequency575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMTrainingMethod575'),
                                         "name":       lang.TRAINING_METHOD,
-                                        "url":        "app.trainingmanagement.tmtrainingmethod.tmtrainingmethodquery",
-                                        "parentName": "app.trainingmanagement.tmtrainingmethod",
+                                        "url":        "app.codemaintenance.tmtrainingmethod.tmtrainingmethodquery",
+                                        "parentName": "app.codemaintenance.tmtrainingmethod",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMTrainingMethod575 ? this.userData.menuAccessMap.TMfrmTMTrainingMethod575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMRoomSetup575'),
                                         "name":       lang.TRAINING_ROOM_SETUP,
-                                        "url":        "app.trainingmanagement.tmroomsetup.tmroomsetupquery",
-                                        "parentName": "app.trainingmanagement.tmroomsetup",
+                                        "url":        "app.codemaintenance.tmroomsetup.tmroomsetupquery",
+                                        "parentName": "app.codemaintenance.tmroomsetup",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMRoomSetup575 ? this.userData.menuAccessMap.TMfrmTMRoomSetup575.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TMfrmTMTrainingType575'),
                                         "name":       lang.TRAINING_TYPE,
-                                        "url":        "app.trainingmanagement.tmtrainingtype.tmtrainingtypequery",
-                                        "parentName": "app.trainingmanagement.tmtrainingtype",
+                                        "url":        "app.codemaintenance.tmtrainingtype.tmtrainingtypequery",
+                                        "parentName": "app.codemaintenance.tmtrainingtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMTrainingType575 ? this.userData.menuAccessMap.TMfrmTMTrainingType575.accessType : "N"
                                     },
                                 ]
@@ -6295,7 +6294,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                     this.gtMenuItemAccess = data?.menuItemAccess;
                     this.userData.gtData.gtAccessMap = data?.menuItemAccess;
                     this.megaMenuItem = this.getGageTool(this.vari[0]);
+                    lodash.merge(this.userData.menuAccessMap, this.userData.gtData.gtAccessMap);
                     this.angularDataService.getUser().setUserData(this.userData);
+                    this.domain.dispatchEvent("GT_ASSET_TYPE_STOCK_ROOM_COMBO_CHANGED");
                     if (updateGtFlag) {
                         this.disableGT = !(this.getActiveMenuObjForMegaMennPerModule(this.megaMenuItem).activeMenus > 0);
                     }

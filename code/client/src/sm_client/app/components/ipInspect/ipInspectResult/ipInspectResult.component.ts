@@ -218,6 +218,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild("selectBOMPartRevGrid") selectBOMPartRevGrid: GridComponent;
     @ViewChild("traceableHistoryListGrid") traceableHistoryListGrid: GridComponent;
     @ViewChild("inspectorRemarksAttach") inspectorRemarksAttach: TipAttachmentBarComponent;
+    @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
     @ViewChild("traceHistoryAttach") traceHistoryAttach: TipAttachmentBarComponent;
     snSetup: any;
     inspByFlag: boolean;
@@ -286,8 +287,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     self: IpInspectResultComponent;
     
     @ViewChild(TipUidFormComponent) tipUidFormComponent: TipUidFormComponent;
+
     spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
-    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set spcResultDetailsComponentInit(element: SpcPastResultsDetailsStandaloneComponent) {
+    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
         this.spcResultDetailsComponent.componentSetter(element);
     }
 
@@ -1041,7 +1043,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         this.setupAttachBars( this.inspectorRemarksAttachSettings );
         this.setupAttachBars( this.traceHistoryAttachSettings );
-        this.domain.allAttachmentBars = [ this.inspectorRemarksAttach, this.traceHistoryAttach ];
+        if(this.traceableRecord) {
+            this.domain.allAttachmentBars = [ this.inspectorRemarksAttach, this.traceHistoryAttach ];
+        } else {
+            this.domain.allAttachmentBars = [ this.inspectorRemarks, this.traceHistoryAttach ];
+        }
     }
 
     doFocus () {

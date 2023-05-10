@@ -2177,7 +2177,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             }
                             let found = false;
                             for (let row of rows) {
-                                if (row.lotCode == null || lotCodeList.indexOf(row.lotCode) != -1) {
+                                if (isNullOrEmpty(row.lotCode)|| lotCodeList.indexOf(row.lotCode) != -1) {
                                     found = true;
                                     break;
                                 }
@@ -2216,7 +2216,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         for (let row of this.tcLowerLevelDataGrid.getGridInstance().getSelectedRowsData()) {
             this.handleLotCodeChange(row, fromTransact ? row.lotCode : inventoryItem.lotCode);
             row.lotCode = fromTransact ? row.lotCode : inventoryItem.lotCode;
-            row.inventoryItemNumber = this.selectedInventoryItemNumber;
+            row.inventoryItemNumber = inventoryItem.inventoryItemNumber;
             row.container = inventoryItem.container;
             row.shelfLifeExpiration = inventoryItem.shelfLifeExpirationDate;
             row.shelfLifeWipExpiration = inventoryItem.shelfLifeWipExpirationDate;
@@ -11367,10 +11367,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     handleLotCodeChange (row, newValue) {
         if (row.traceByLotCode == 'T' && row.lotCode != newValue && (this.userData.businessUnitObj.usePickListCreateConfig == 'T' || this.userData.businessUnitObj.materialTransaction == 'T')) {
-            setTimeout(() => {
-                this.clearTraceability(row);
-            }, 0);
-        }
+           this.clearTraceability(row);
+         }
     }
 
     clearTraceability (row, forReceiverNumber = false) {

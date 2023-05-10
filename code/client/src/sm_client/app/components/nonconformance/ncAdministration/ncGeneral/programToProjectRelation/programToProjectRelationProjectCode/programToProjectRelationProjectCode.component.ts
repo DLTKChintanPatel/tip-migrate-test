@@ -332,12 +332,12 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         this.oldRecord = this.LocationGridkey;
 
         this.multiSelectLocationFindForm = false;
-        this.projectFindFormComponent.showFindForm(this.multiSelectLocationFindForm);
+        this.projectFindFormComponent.showFindForm(null, this.multiSelectLocationFindForm);
     }
 
     openProjectFindForm() {
         this.multiSelectLocationFindForm = true;
-        this.projectFindFormComponent.showFindForm(this.multiSelectLocationFindForm);
+        this.projectFindFormComponent.showFindForm(null, this.multiSelectLocationFindForm);
     }
 
     projectFindFormGridClickOK(data: ProjectFindFormEvent) {

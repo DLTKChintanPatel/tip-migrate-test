@@ -22,7 +22,7 @@
                                 <label>{{vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" validateNumber class="form-control input-sm"
+                                <input type="text" validate-number class="form-control input-sm"
                                        [disabled]="isFieldReadOnly()" maxlength="10"
                                        [(ngModel)]="domain.currentSelectedRecord.maxMinFactor" max="9999999999"
                                        (focus)="helpModalListener(vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR, 'MaxMin_Factor', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:1')">
@@ -33,7 +33,7 @@
                                 <label>{{vari[0].NUMBER_OF_SUBGROUPS_TO_CHART}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <input type="text" validateNumber class="form-control input-sm"
+                                <input type="text" validate-number class="form-control input-sm"
                                        [disabled]="isFieldReadOnly()" maxlength="10"
                                        [(ngModel)]="domain.currentSelectedRecord.defaultSubgroups" max="9999999999"
                                        (focus)="helpModalListener(vari[0].NUMBER_OF_SUBGROUPS_TO_CHART, 'Default_Num_of_Subgroups', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:2')">

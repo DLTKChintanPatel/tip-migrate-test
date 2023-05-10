@@ -14,6 +14,7 @@ import { ReceiverFindFormComponent } from "../receiverFindForm/receiverFindForm.
 import { TCMInventoryFindFormQueryRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dataservice/dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../assetNumberFindForm/assetNumberFindForm.component';
 
 @Component({
   selector: 'tip-inventory-item-number-find-form',
@@ -32,6 +33,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     gridInfo: FindFormGridInfo<TCMInventoryListFindFormRecordDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
+    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
     @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent : PoNumberFindFormComponent;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
@@ -210,7 +212,7 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     }
 
     openAssetNumberFindForm() {
-        this.partNumberFindFormComponent.showFindForm();
+        this.assetNumberFindFormComponent.showFindForm(false, null);
     }
 
     openPartNumberFindForm() {
@@ -229,8 +231,8 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
         this.findFormData.workOrder = selectedRow.workOrder;
     }
 
-    assetNumberFindFormGridClickOK(selectedRows) {
-        this.findFormData.toolNum = selectedRows[0].toolNum;
+    assetNumberFindFormGridClickOK(data: AssetNumberFindFormResponseType) {
+        this.findFormData.toolNum = data.selectedRows[0].toolNum;
     }
 
     partNumberFindFormGridClickOK(selectedRows) {

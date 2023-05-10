@@ -47,6 +47,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
 
     clearQuery() {
         $log.info('clearQuery');
+        this.domain.active = true;
         this.domain.queryData = {
             usingChildren: false
         };

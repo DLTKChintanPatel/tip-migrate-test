@@ -12,7 +12,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].REVISION" >{{vari[0].REVISION}} </label>  
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validateNumber class="form-control" [(ngModel)]="domain.currentSelectedRecord.revision" readonly (focus)="helpModalListener(vari[0].REVISION, 'Revision', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:0')">
+                        <input type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.revision" readonly (focus)="helpModalListener(vari[0].REVISION, 'Revision', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:0')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -122,7 +122,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].DURATION_ONLY" >{{vari[0].DURATION_ONLY}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <input type="text" validateNumber class="form-control" [(ngModel)]="domain.currentSelectedRecord.initTrainingFreq" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].DURATION_ONLY, 'Training_Requirements_GB', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:12')">
+                                <input type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.initTrainingFreq" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].DURATION_ONLY, 'Training_Requirements_GB', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:12')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -159,7 +159,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].GRACE_DAYS" >{{vari[0].GRACE_DAYS}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <input type="text" validateNumber class="form-control" [(ngModel)]="domain.currentSelectedRecord.refreshGrace" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].GRACE_DAYS, 'Training_Requirements_GB', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:15')">
+                                <input type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.refreshGrace" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].GRACE_DAYS, 'Training_Requirements_GB', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:15')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -167,7 +167,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].DURATION_ONLY" >{{vari[0].DURATION_ONLY}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <input type="text" validateNumber class="form-control" [(ngModel)]="domain.currentSelectedRecord.refreshFreq" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].DURATION_ONLY, 'Training_Requirements_GB', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:16')">
+                                <input type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.refreshFreq" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].DURATION_ONLY, 'Training_Requirements_GB', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:16')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -187,7 +187,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="vari[0].FREQUENCY" >{{vari[0].FREQUENCY}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <input type="text" validateNumber class="form-control" [(ngModel)]="domain.currentSelectedRecord.refreshTrainDurFreq" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].FREQUENCY, 'Training_Requirements_GB', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:18')">
+                                <input type="text" validate-number class="form-control" [(ngModel)]="domain.currentSelectedRecord.refreshTrainDurFreq" (ngModelChange)="dataModified()" [disabled]="isTmSkillLevelViewOnly()" (focus)="helpModalListener(vari[0].FREQUENCY, 'Training_Requirements_GB', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:18')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
