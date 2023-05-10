@@ -17,7 +17,6 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
@@ -110,7 +109,7 @@ public class QicRanksDAO extends BaseDAO{
                 +" and SR_CATEGORY = :srCategory \n"
                 +" and QIC_CODE = :qicCode";
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql);
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("srCategory", srCategory);
         query.setParameter("qicCode", qicCode);
@@ -129,7 +128,7 @@ public class QicRanksDAO extends BaseDAO{
             sql.append(" and SITE_CODE = :siteCode \n");
         }
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("supplier", supplier);
         if(manageSupplierBySiteCode){
             query.setParameter("siteCode", siteCode);
@@ -153,7 +152,7 @@ public class QicRanksDAO extends BaseDAO{
                     " QIC_CODE = :qicCode AND \n"+
                     " SR_CATEGORY = :srCategory";
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql);
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("srCategory", srCategory);
         query.setParameter("qicCode", qicCode);
@@ -170,8 +169,8 @@ public class QicRanksDAO extends BaseDAO{
                 + tableName
                 +" where BUSINESS_UNIT = :businessUnit \n"
                 +" and SR_CATEGORY = :srCategory \n"
-                +" and SUPPLIER_NUMBER = :supplierNumber "; 
-        SQLQuery query = session.createSQLQuery(sql);
+                +" and SUPPLIER_NUMBER = :supplierNumber ";
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("srCategory", srCategory);
         query.setParameter("supplierNumber", supplierNumber);
