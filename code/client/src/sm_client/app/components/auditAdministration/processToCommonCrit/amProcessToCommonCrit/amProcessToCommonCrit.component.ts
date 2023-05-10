@@ -374,7 +374,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
-            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
+            || !this.canEditCommCritRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {

@@ -40,6 +40,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
         $log.info('clearQuery');
         this.domain.queryData = {};
         this.domain.queryData.usingChildren = false;
+        this.domain.queryData.active = true;
     }
 
     queryData() {

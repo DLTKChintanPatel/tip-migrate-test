@@ -257,7 +257,7 @@
                         <div class="col-sm-2">
                             <select class="form-control input-sm" id="defCode" [(ngModel)]="dataObject.selectedDefectCode" (ngModelChange)="selectDefectCode()"
                                     [disabled]="recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail) || dataObject.isPass || isMultiple || inspectionViewOnly" [ngClass]="{'required-field': validations.defCode.required}">
-                                <option *ngFor="let option of dataObject.defectCodeList" [ngValue]="option" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
+                                <option *ngFor="let option of dataObject.defectCodeList" [ngValue]="option" title="{{option?.defLongDesc}}">{{option?.defectCode}}</option>
                             </select>
                         </div>
                         <div class="col-sm-3 form-group">

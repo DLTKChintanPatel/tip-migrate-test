@@ -86,7 +86,7 @@
                         <label class="wrap-lablel" style="float: right">{{ vari[0].REVISION }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validateNumber class="form-control" [ngModel]="domain.record.partRevision" readonly
+                        <input type="text" validate-number class="form-control" [ngModel]="domain.record.partRevision" readonly
                         (focus)="helpModalListener(vari[0].REVISION, 'replace', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:5')" >
                     </div>
                 </div>
@@ -102,7 +102,7 @@
                         <label class="wrap-lablel" style="float: right">{{ vari[0].ASSIGNED_TO }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validateNumber class="form-control" [ngModel]="domain.record.frstRcptWhoMod" readonly
+                        <input type="text" validate-number class="form-control" [ngModel]="domain.record.frstRcptWhoMod" readonly
                         (focus)="helpModalListener(vari[0].ASSIGNED_TO, 'Assigned_To', '3b1c3229ef63366668207d73226b86df644593e632a0a6e467a277e842da522f:7')" >
                     </div>
                 </div>

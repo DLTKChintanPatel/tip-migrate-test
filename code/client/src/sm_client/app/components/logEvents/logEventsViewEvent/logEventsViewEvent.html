@@ -99,7 +99,7 @@
                             <div class="row">
                                 <div class="col-md-10">
                                     <label attr.title="{{vari[0].INTERVAL_ITEM_HOURS}}">{{vari[0].INTERVAL_ITEM_HOURS}}</label>
-                                    <input type="text" validateNumber class="form-control" max="999999999" min="-999999999" [disabled]="recordViewOnly || !eventRecord.incrIntervalItems || !eventRecord.incrIntItemHours" [(ngModel)]="record.intervalItemHours" (blur)="dataChanged()" name="none" autocomplete="off"/>
+                                    <input type="text" validate-number class="form-control" max="999999999" min="-999999999" [disabled]="recordViewOnly || !eventRecord.incrIntervalItems || !eventRecord.incrIntItemHours" [(ngModel)]="record.intervalItemHours" (blur)="dataChanged()" name="none" autocomplete="off"/>
                                 </div>
                                 <div class="col-md-2">
                                     <span (click)="showEventInfo()" [hidden]="uiconfigdomain" style="pointer-events: auto;cursor:pointer">
@@ -283,7 +283,7 @@
                                             <div class="row">
                                                 <div class="col-md-10">
                                                     <label attr.title="{{vari[0].INTERVAL_ITEM_HOURS}}">{{vari[0].INTERVAL_ITEM_HOURS}}</label>
-                                                    <input type="text" validateNumber class="form-control" max="999999999" min="0" [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || eventRecord.incrIntItemHours != 'T'" [(ngModel)]="record.intervalItemHours" (blur)="dataChanged()" name="none" autocomplete="off"/>
+                                                    <input type="text" validate-number class="form-control" max="999999999" min="0" [disabled]="recordViewOnly || eventRecord.incrIntervalItems != 'T' || eventRecord.incrIntItemHours != 'T'" [(ngModel)]="record.intervalItemHours" (blur)="dataChanged()" name="none" autocomplete="off"/>
                                                 </div>
                                                 <div class="col-md-2">
                                                     <span (click)="showEventInfo()" [hidden]="uiconfigdomain" style="pointer-events: auto;cursor:pointer">

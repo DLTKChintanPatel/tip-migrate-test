@@ -207,7 +207,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     changeManagementGridClickOK(row) {
-        if (row && row.length() > 0) {
+        if (row && row.length > 0) {
             this.query.cmnumber = row[0].cmnumber;
         }
     }

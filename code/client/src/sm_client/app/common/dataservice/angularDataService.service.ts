@@ -2884,6 +2884,8 @@ import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
 
 import { TCMTransactionUpdateLocationCodeDTO } from './dto/tCMTransactionUpdateLocationCodeDTO.model';
+import { CopyStepsToWorkOrderRequestDTO } from './dto/copyStepsToWorkOrderRequestDTO.model';
+import { GworkOrderOperationStepListResponseDTO } from './dto/gworkOrderOperationStepListResponseDTO.model';
 
 const HTTP = new WeakMap();
 const Q = new WeakMap();
@@ -13281,6 +13283,15 @@ saveOrUpdateAccessControlModule(params) {
     getBUList(loginId: ChangeBURequestDTO) {
         return this.doPut<ChangeBUResponseDTO>('changeBU', loginId).pipe(map(response => response.body));
     }
+
+    copyStepsToWorkOrder(params: CopyStepsToWorkOrderRequestDTO) {
+        return this.doPut<SaveWorkOrderResponseDTO>('gd/copyStepsToWorkOrder', params).pipe(map(response => response.body));
+    }
+
+    getGWorkOrderOperationStepList(params: WoOpStepRelRequestDTO) {
+        return this.doPut<GworkOrderOperationStepListResponseDTO>('wo/getGWorkOrderOperationStepList', params).pipe(map(response => response.body));
+    }
+
 }
 
 

@@ -16,23 +16,25 @@
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vari[0].SUBSCRIPTION_IDENTIFIER}}</label>
-                <input type="text" class="form-control" [(ngModel)]="domain.queryData.subscriptionIdent"  capitalize="true"
-                    maxlength='20'  name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].SUBSCRIPTION_IDENTIFIER, 'Subscription_Identifier', '747b775a494063f282815c072a0f5771869e40c318c8aaf3f2986b26b79bdb3f:0')" />
+    <div class="white-bk" (keyup.enter)="queryData()">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].SUBSCRIPTION_IDENTIFIER}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.subscriptionIdent"  capitalize="true"
+                        maxlength='20'  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].SUBSCRIPTION_IDENTIFIER, 'Subscription_Identifier', '747b775a494063f282815c072a0f5771869e40c318c8aaf3f2986b26b79bdb3f:0')" />
+                </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label>{{vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" [(ngModel)]="domain.queryData.subscriptionDesc"
-                    maxlength='40'  name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '747b775a494063f282815c072a0f5771869e40c318c8aaf3f2986b26b79bdb3f:1')" />
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" [(ngModel)]="domain.queryData.subscriptionDesc"
+                        maxlength='40'  name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '747b775a494063f282815c072a0f5771869e40c318c8aaf3f2986b26b79bdb3f:1')" />
+                </div>
             </div>
         </div>
     </div>

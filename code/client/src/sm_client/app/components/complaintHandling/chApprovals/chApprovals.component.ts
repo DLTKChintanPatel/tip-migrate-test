@@ -41,6 +41,9 @@ import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.co
 import { ChApprovalsService } from "./chApprovals.service";
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
+import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 
 @Component({
     selector: 'ch-approvals',
@@ -90,6 +93,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     @ViewChild("instructionsMemoForModal") instructionsMemoForModalComponent: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsAttachmentFormModal") commentsAttachmentFormModalComponent: TipAttachmentBarComponent;
+    
+    infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDownComponent.componentSetter(element);
+    }
+    
     constructor (public chApprovalsService: ChApprovalsService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService,
         public chTypeDomain: ChTypeDomain, public complaintHandlingService: ComplaintHandlingService ) {
         super( 'chApprovals', domain, tipSharedService, notificationService, complaintHandlingService, chTypeDomain);
@@ -1104,8 +1113,23 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         }
     }
 
+
+    viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
+        this.infoDrillDownComponent
+            .loadComponent()
+            .then(element => {
+                element.showInfoDrilldown(caption, {
+                    drilldownType,
+                    drilldownValue: drilldownValue,
+                    businessUnit: this.userData.businessUnit
+                });
+            });
+    }
+
+
     drilldownApprovedBy(index: number): void {
-        let datagrid: dxDataGrid = getGridInstance(this.chApprovalsGridContainer);
+        let datagrid: dxDataGrid  = getGridInstance(this.chApprovalsGridContainer);
+        
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
@@ -1115,7 +1139,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                     businessUnit: data.businessUnit
                 });
             });
-        }        
+        }
+                
     }
 
     setInstructionsMemoEditorConfig(): void {

@@ -261,7 +261,7 @@
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" validateNumber class="form-control" name="poLine" [(ngModel)]="riFirstArticle.poLine" maxlength="20"
+                                <input type="text" validate-number class="form-control" name="poLine" [(ngModel)]="riFirstArticle.poLine" maxlength="20"
                                 (focus)="helpModalListener(vari[0].SPO_LINE_NUMBERPRss, 'PO_Line_Number', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:8')" >
                             </div>
                         </div>
@@ -402,7 +402,7 @@
                         <label>{{vari[0].CURRENT_QUANTITY}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input readonly type="text" validateNumber class="form-control" [ngModel]="domain.currentRiTraceableResultRecord.qtySn" name="qtysn">
+                        <input readonly type="text" validate-number class="form-control" [ngModel]="domain.currentRiTraceableResultRecord.qtySn" name="qtysn">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -410,7 +410,7 @@
                         <label>{{vari[0].SPLIT_QUANTITY}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" validateNumber class="form-control" [(ngModel)]="splitQty" name="spiltQty" min="0.0000" max="9999999999.9999">
+                        <input type="text" validate-number class="form-control" [(ngModel)]="splitQty" name="spiltQty" min="0.0000" max="9999999999.9999">
                     </div>
                 </div>
             </div>
@@ -504,17 +504,17 @@
                 <div class='col-sm-12'>
                     <div class="equal-margins">
                         <label>{{vari[0].LOT}}</label>
-                        <input type="text" validateNumber class="form-control" readonly [ngModel]="domain.riIdentRec.riRecord.lotQty" name="lotQty"
+                        <input type="text" validate-number class="form-control" readonly [ngModel]="domain.riIdentRec.riRecord.lotQty" name="lotQty"
                         (focus)="helpModalListener(vari[0].LOT, 'Lot_Quantity', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:12')" >
                     </div>
                     <div class="equal-margins">
                         <label>{{vari[0].INSPECTED}}</label>
-                        <input type="text" validateNumber class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyInsp" name="failedCriteriaQtyInsp"
+                        <input type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyInsp" name="failedCriteriaQtyInsp"
                         (focus)="helpModalListener(vari[0].INSPECTED, 'Quantity_Inspected', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:13')" >
                     </div>
                     <div class="equal-margins">
                         <label>{{vari[0].NCR}}</label>
-                        <input type="text" validateNumber class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyMrb" name="failedCriteriaQtyMrb"
+                        <input type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyMrb" name="failedCriteriaQtyMrb"
                         (focus)="helpModalListener(vari[0].NCR, 'Quantity_NCR', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:14')" >
                     </div>
                 </div>

@@ -71,9 +71,11 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
             .subscribe( data => {
                 $log.info( 'saveUpdateProcessCode: ', data );
                 if (data?.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    if(warningMessage.includes("%1%")) {
+                        warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
+                    }
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let processRecord = data?.processRecord;

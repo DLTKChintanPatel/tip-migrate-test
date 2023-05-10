@@ -95,5 +95,11 @@ export class RiMasterRelationFormView extends RiMasterRelationCommonController i
                 this.domain.currentSelectedRecord[field] = 0;
             }
         }
+        this.actuallyDataChanged();
+    }
+
+    actuallyDataChanged () {
+        this.codeMaintenanceFormViewComponent.valueChanged();
+        this.domain.record.isSkipLotModified = true;
     }
 }

@@ -1229,7 +1229,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     updateDateFreqChanged() {
-        if (this.userAcceptedAllWarnings && this.domain.gtMaster.frequency !== this.domain.currentSelectedRecord.frequency) {
+        if (this.domain.gtMaster.frequency !== this.domain.currentSelectedRecord.frequency) {
             this.domain.gtMaster.freqChangeDate = this.getCurrentDate();
         }
     }
