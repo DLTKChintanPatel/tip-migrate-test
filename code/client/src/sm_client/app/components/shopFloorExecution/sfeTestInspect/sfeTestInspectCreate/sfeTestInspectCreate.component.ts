@@ -390,8 +390,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.setRetestReinspect(data.selectedSerials);
         }
         if (!this.dataObject.isTraceBySerialNumber) {
-            this.dataObject.inspQty = data.gWorkOrders.orderQty;
-            this.workOrderQty = data.gWorkOrders.orderQty;
+            this.dataObject.inspQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
+            this.workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
             this.hideSerialBtn = true;
         }
         this.BOMulPartRev = data.snSetup.substPartRev;
