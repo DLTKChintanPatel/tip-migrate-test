@@ -2,7 +2,8 @@
 CREATE OR REPLACE FORCE VIEW <TIPQAWEBVIEW>.TIPQA_WOBOM_V
 AS 
 SELECT
-      GREATEST(WRL.LAST_UPDATE_DATE              
+	  [TIPQA_VIEW_ORA_VERSION]  		TIPQA_VIEW_VERSION
+    ,  GREATEST(WRL.LAST_UPDATE_DATE              
       , D.LAST_UPDATE_DATE)             LAST_UPDATE_DATE
     , 'A'                               TRANS_TYPE
     , 'COMP'                            TYPE_RECORD
