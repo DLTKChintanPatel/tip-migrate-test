@@ -59,6 +59,8 @@ public class NcDispositionReportDTO {
     private BigDecimal scrapRejectTotalCost;
     private BigDecimal otherMaterialCost;
     private boolean includePopUpInformation;
+    private boolean showCauseCode;
+    private boolean showDisp;
 
     public List<SubassyComponentPartInfoDTO> getNcSubAssayList() {
         return ncSubAssayList;
@@ -353,5 +355,21 @@ public class NcDispositionReportDTO {
 
     public void setIncludePopUpInformation(boolean includePopUpInformation) {
         this.includePopUpInformation = includePopUpInformation;
+    }
+
+    public boolean isShowCauseCode() {
+        return showCauseCode;
+    }
+
+    public void setShowCauseCode(boolean showCauseCode) {
+        this.showCauseCode = showCauseCode;
+    }
+
+    public boolean isShowDisp() {
+        return showDisp;
+    }
+
+    public void setShowDisp(boolean showDisp) {
+        this.showDisp = showDisp;
     }
 }

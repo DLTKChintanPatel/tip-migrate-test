@@ -271,11 +271,6 @@ public class NcTypeService {
         for(int i = 0; i < taskPlanTemplateList.size(); i++) {
             TaskPlanTemplateForNcTypeDTO element = taskPlanTemplateList.get(i);
             if(!"T".equals(element.getIsDelete()) && ( "T".equals(element.getIsNew()) || "T".equals(element.getIsEdited()))){
-                if (StringHelper.isNullorEmpty(element.getDisposition()) || element.getDisposition().contains("%") || element.getDisposition().contains("_")) {
-                    response.setMessage("INVALID_DISPOSITION");
-                    response.setErrorIndex((long)i);
-                    return response;
-                }
                 element.setDisposition(element.getDisposition().toUpperCase());
                 GDispCodes gDispCodes = dispositionCodesDAO.getDisposition(element.getDisposition(), businessUnitList);
                 boolean dispCodeExist = !isNull(gDispCodes) && "A".equals(gDispCodes.getRStatus());
@@ -284,19 +279,14 @@ public class NcTypeService {
                     response.setErrorIndex((long)i);
                     return response;
                 }
-                if (StringHelper.isNullorEmpty(element.getTemplateName()) || element.getTemplateName().contains("%") || element.getTemplateName().contains("_")) {
-                    response.setMessage("INVALID_TASK_PLAN_TEMPLATE");
-                    response.setErrorIndex((long)i);
-                    return response;
-                }
-                List<NcTaskPlanTemplateUpper> taskPlanTemplateRecord = nonconformanceGeneralDAO.getTemplateNameList(element.getTemplateName(), null, businessUnitList);
-                boolean apprExist = !taskPlanTemplateRecord.isEmpty();
+                NcTaskPlanTemplateUpper taskPlanTemplateRecord = nonconformanceGeneralDAO.getTaskPlanTemplateRecord(element.getTemplateName(), businessUnitList);
+                boolean apprExist = taskPlanTemplateRecord != null;
                 if (!apprExist) {
                     response.setMessage("INVALID_TASK_PLAN_TEMPLATE");
                     response.setErrorIndex((long)i);
                     return response;
                 }
-                element.setOrigBusinessUnit(taskPlanTemplateRecord.get(0).getBusinessUnit());
+                element.setOrigBusinessUnit(taskPlanTemplateRecord.getBusinessUnit());
                 
                 if("T".equals(element.getIsNew())) {
                     boolean relationExist = isTaskPlanTemplateRelationExist(element.getNcType(),element.getBusinessUnit(), element.getDisposition(), element.getTemplateName(), response);

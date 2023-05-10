@@ -23,6 +23,7 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
     private String container;
     private String receiverDisposition;
 
+
     @JsonDeserialize(using = UnixDateDeserializer.class)
     private Date dateReceiverCompleted; // Date Inscpection Completed
     private String inspectedBy;
@@ -67,6 +68,14 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
 
     private BigDecimal requalificationPerformed;
 
+
+    private String inventoryStatus;
+    private String allocationStatus;
+
+    private String allocDescription;
+
+    private String invStatDescription;
+
     public TcmBondingMaterialLabelDTO() {
     }
 
@@ -104,5 +113,9 @@ public class TcmBondingMaterialLabelDTO extends BaseRequestDTO {
         this.commentMtsn = (BigDecimal) element[i++];
         this.requalificationLimit = (BigDecimal) element[i++];
         this.requalificationPerformed = (BigDecimal) element[i++];
+        this.inventoryStatus = (String) element[i++];
+        this.allocationStatus = (String) element[i++];
+        this.invStatDescription = (String) element[i++];
+        this.allocDescription = (String) element[i++];
     }
 }
