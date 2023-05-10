@@ -180,7 +180,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     "link":  [],
                     "air":   []
                 },
-                'disableDragAndDrop': true
+                'disableDragAndDrop': true,
+                'height': 450
             };
 
         this.getSnSetUp ();
@@ -342,7 +343,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 "link":  [],
                 "air":   []
             },
-            'disableDragAndDrop': true
+            'disableDragAndDrop': true,
+            'height': 450
         };
         return config;
     }
