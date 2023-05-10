@@ -7,15 +7,14 @@ import { ChProcessReportTypeListService } from './chProcessReportTypeList.servic
 import {ChProcessReportTypeDomain} from '../chProcessReportType.domain';
 import {UIRouter} from '@uirouter/angular';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, getGridInstance, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import {ChProcessReportTypeCommonController} from "../chProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import $log from "hlog";
-import {gridDoubleClick} from "../../../../../grid/grid.controller";
 import {BaseRequestDTO} from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
 import lodash from "lodash";
 import {ChProcessReportListRequestDTO} from "../../../../../../common/dataservice/dto/chProcessReportListRequestDTO.model";
@@ -27,7 +26,7 @@ import {ChProcessReportListRequestDTO} from "../../../../../../common/dataservic
 export class ChProcessReportTypeList extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     chProcessReportTypeListService: ChProcessReportTypeListService;
     domain: ChProcessReportTypeDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     uiRouter: UIRouter;
     vari: any[]
 
@@ -38,17 +37,17 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
     chProcessReportTypeGridHelper: GridHelper;
     chProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
-    constructor(chProcessReportTypeListService: ChProcessReportTypeListService, dataService: DataService,
+    constructor(chProcessReportTypeListService: ChProcessReportTypeListService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chProcessReportTypeList", dataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("chProcessReportTypeList", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
 
         this.chProcessReportTypeListService = chProcessReportTypeListService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = chProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -63,7 +62,7 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.chProcessReportTypeGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.chProcessReportTypeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.getChProcessReportTypeList();
     }
 

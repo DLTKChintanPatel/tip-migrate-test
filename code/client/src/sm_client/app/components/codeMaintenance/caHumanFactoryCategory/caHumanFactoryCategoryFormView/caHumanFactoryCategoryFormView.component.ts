@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { CaHumanFactoryCategoryFormViewService } from './caHumanFactoryCategoryFormView.service';
 import { CaHumanFactoryCategoryDomain } from '../caHumanFactoryCategory.domain';
@@ -11,7 +11,7 @@ import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import lodash, { merge } from 'lodash';
-import Enums from '../../../common/enums';
+import { Enums } from '../../../common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
@@ -20,7 +20,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 })
 export class CaHumanFactoryCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: CaHumanFactoryCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -34,14 +34,14 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
     isNew: any;
     dataChanged: boolean;
 
-    constructor(caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService, dataService: DataService,
+    constructor(caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService, angularDataService: AngularDataService,
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caHumanFactoryCategoryFormView", dataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService)
+        super("caHumanFactoryCategoryFormView", angularDataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService)
 
         this.caHumanFactoryCategoryFormViewService = caHumanFactoryCategoryFormViewService;
         this.domain = caHumanFactoryCategoryDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

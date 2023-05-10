@@ -6,7 +6,7 @@ import lodash from 'lodash';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/AcExportLicenseDetailDTO.model';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -21,7 +21,7 @@ import { ValueChangedEvent } from 'devextreme/ui/html_editor';
     templateUrl: './exportLicenseLoginIdRel.html'
 })
 export class ExportLicenseLoginIdRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -49,7 +49,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
         super("exportLicenseLoginIdRel", exportLicenseLoginIdRelDomain, tipSharedService, exportLicenseLoginIdRelService);
 
         this.domain = exportLicenseLoginIdRelDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.multiSelectLoginIdFindForm = false;
         this.loginIdRelationList = [];
@@ -82,7 +82,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     }
 
     ngAfterViewInit() {
-        this.loginIdRelationListGridHelper = new GridHelper(this.dataService, this.loginIdRelationListGridContainer, 
+        this.loginIdRelationListGridHelper = new GridHelper(this.angularDataService, this.loginIdRelationListGridContainer, 
                 this.loginIdRelationListGenericName, this.dataGrid.getGridInstance());
         this.loginIdRelationListGridConfig = this.getListGridConfigs();
         this.loadAllGridData();

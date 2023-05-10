@@ -71,8 +71,8 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.setEditingAccess();
 
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -82,7 +82,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.dataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadGridData();
     }
@@ -93,11 +93,15 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
 
     setEditingAccess(): void {
         if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' && this.domain.dmData &&
-            this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" && this.domain.screenViewOnly == false &&  this.hasTypeEditAccess()) {
+            this.domain.dmData.dmRecord && this.checkStatus() && this.domain.screenViewOnly == false &&  this.hasTypeEditAccess()) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
+    }
+
+    checkStatus(){
+        return !(this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "OBS" || this.domain.dmData.dmRecord.dmStatus === "VD");
     }
 
     loadGridData(): void {

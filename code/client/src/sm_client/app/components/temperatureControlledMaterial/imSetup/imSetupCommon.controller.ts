@@ -14,7 +14,7 @@ export class ImSetupCommonController extends BaseComponentController {
     domain: ImSetupDomain;
 
     constructor(name: string, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, imSetupDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, imSetupDomain, tipSharedService);
         this.domain = imSetupDomain;
         this.setAccess();
     }

@@ -1,7 +1,7 @@
 'use strict';
 import lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { ChangeManagementDomain, CmData, ExtendedCmRecord } from '../changeManagement.domain';
@@ -98,7 +98,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.cmApprovalsGridHelper = new GridHelper(this.dataService, this.cmApprovalsGridContainer, this.cmApprovalsGridGenericName, this.cmApprovalsGrid.getGridInstance());
+        this.cmApprovalsGridHelper = new GridHelper(this.angularDataService, this.cmApprovalsGridContainer, this.cmApprovalsGridGenericName, this.cmApprovalsGrid.getGridInstance());
         this.cmApprovalsGridConfig = this.getApprovalsGridConfig();
         this.setEditorConfigForComments(this.instructionsMemo);
         this.setEditorConfigForComments(this.instructionsMemoForModal);

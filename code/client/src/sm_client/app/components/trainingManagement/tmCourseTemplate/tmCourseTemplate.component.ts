@@ -2,7 +2,7 @@
 import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmCourseTemplateDomain } from "./tmCourseTemplate.domain";
 import { TmCourseTemplateService } from "./tmCourseTemplate.service";
@@ -18,11 +18,11 @@ import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 })
 
 export class TmCourseTemplate extends TmCourseTemplateCommonController implements OnInit, OnDestroy {
-    constructor(public dataService: DataService, 
-        public domain: TmCourseTemplateDomain,
+    constructor( public domain: TmCourseTemplateDomain,
         public uiRouter: UIRouter, public tipSharedService: TipSharedService,
         public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplate", dataService, uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        super("tmCourseTemplate", uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        this.angularDataService = tipSharedService.angularDataService;
     }
 
     ngOnInit(): void {

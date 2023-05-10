@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RskVoidListService } from './rskVoidList.service';
 import {RskVoidDomain, RskVoidDomainEventTypes} from '../rskVoid.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { RskVoidDTO } from 'src/sm_client/app/common/dataservice/dto/rskVoidDTO.
 export class RskVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     rskVoidListService: RskVoidListService;
     domain: RskVoidDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RskVoidDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(rskVoidListService: RskVoidListService, dataService: DataService,
+    constructor(rskVoidListService: RskVoidListService, angularDataService: AngularDataService,
         rskVoidDomain: RskVoidDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskVoidList", dataService, uiRouter, rskVoidDomain, tipSharedService);
+        super("rskVoidList", angularDataService, uiRouter, rskVoidDomain, tipSharedService);
 
         this.rskVoidListService = rskVoidListService;
 
@@ -39,9 +39,9 @@ export class RskVoidList extends BaseComponentController implements OnInit, OnDe
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RSK_VOID_LIST_GENERIC_NAME;
 
         this.domain = rskVoidDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class RskVoidList extends BaseComponentController implements OnInit, OnDe
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RskVoidDTO, RskVoidDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RskVoidDTO, RskVoidDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.rskVoidListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

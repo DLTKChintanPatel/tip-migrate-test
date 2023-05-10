@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import {PartGroupService} from './partGroup.service';
 import {PartGroupDomain} from './partGroup.domain';
@@ -20,7 +20,7 @@ import lodash from 'lodash';
   })
 export class PartGroup extends PartGroupCommonController implements OnInit, OnDestroy{
     partGroupService: PartGroupService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -29,14 +29,14 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
 
     constructor(partGroupService: PartGroupService,
         partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super("partGroup", tipSharedService.dataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
+        super("partGroup", tipSharedService.angularDataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
 
         this.domain = partGroupDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.partGroupService = partGroupService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, (event) => {
@@ -60,7 +60,7 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
 
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.dataService.returnLanguage();
+            self.vari = self.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
             $log.info("OperationCodeController tip:logout");
@@ -109,7 +109,7 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].ANGULAR_PART_GROUP);
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

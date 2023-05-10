@@ -71,8 +71,8 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         }
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
 
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
     }
 
     ngOnDestroy(): void {
@@ -104,10 +104,10 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         lastLoggedInDateTo = lastLoggedInDateTo ? moment(new Date(lastLoggedInDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
         if (this.domain.loginIdQuery.restrictAccessToCustomer) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.domain.loginIdQuery.restrictAccessToCustomer);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.loginIdQuery.restrictAccessToCustomer);
         }
         if (this.domain.loginIdQuery.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.loginIdQuery.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.loginIdQuery.supplier);
         }
 
         let params = {

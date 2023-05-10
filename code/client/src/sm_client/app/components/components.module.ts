@@ -95,7 +95,7 @@ import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/
 import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
 import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
-import { DataSegmentExportModule } from "./dataSegmentExportAngular/dataSegmentExport.module";
+import { DataSegmentExportModule } from "./dataSegmentExport/dataSegmentExport.module";
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
 import { LoginIdModule } from "./accessControl/loginId/loginId.module";
 import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
@@ -113,7 +113,7 @@ import { ChangeManagementModule } from "./changeManagement/changeManagement.modu
 import { DmProcessModule } from "./documentManagement/dmProcess/dmProcess.module";
 import { ChTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chType/chType.module";
 import { AuditProcessModule } from "./auditProcess/auditProcess.module";
-import { CommonCalibrationModule } from "./codeMaintenance/commonCalibrationAngular/commonCalibration.module";
+import { CommonCalibrationModule } from "./codeMaintenance/commonCalibration/commonCalibration.module";
 import { IpInspectModule } from "./ipInspect/ipInspect.module";
 import { CharManagementModule } from "./charManagement/charManagement.module";
 import {ItemMasterModule} from "./codeMaintenance/itemMaster/itemMaster.module";
@@ -147,7 +147,7 @@ import { TraceableElementTransactionsModule } from "./serializedTestInspection/s
 import { RiFaiModule } from "./riAdministration/riFai/riFai.module";
 import { SpecificCalibrationModule } from "./codeMaintenance/specificCalibration/specificCalibration.module";
 //import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
-import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParamsAngular/snParams.module";
+import { SnParamsModule } from "./serializedTestInspection/snModuleSetup/snParams/snParams.module";
 import { SourceInspectionModule } from "./sourceInspection/sourceInspection.module";
 import { GtMasterModule } from "./codeMaintenance/gtMaster/gtMaster.module";
 import { TraceableConfigurationModule } from "./traceableConfiguration/traceableConfiguration.module";
@@ -155,6 +155,7 @@ import { SupplierMasterModule } from "./supplierMaster/supplierMaster.module";
 import { DocumentViewerModule } from "./documentViewer/documentViewer.module";
 import { UnauthorizedDocumentViewerModule } from "./unAuthorized/dmViewer/dmViewer.module";
 import { TmPersonnelToSkillRelationModule } from "./trainingManagement/tmProcess/tmPersonnelToSkillRelation/tmPersonnelToSkillRelation.module";
+import { TransferModule } from "./transfer/transfer.module";
 import { DashboardModule } from "./dashboard/dashboard.module";
 import { GtProcessModule } from "./gtProcess/gtProcess.module";
 import { TestInspectModule } from "./serializedTestInspection/TestInspect/testInspect.module";
@@ -317,6 +318,7 @@ import { TestInspectModule } from "./serializedTestInspection/TestInspect/testIn
     TraceableConfigurationModule,
     SupplierCategoryModule,
     SupplierMasterModule,
+    TransferModule,
     DocumentViewerModule,
     UnauthorizedDocumentViewerModule,
     GtProcessModule,

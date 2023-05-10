@@ -2,9 +2,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import $log from 'hlog';
 import lodash from 'lodash';
-import DataService from '../../../../common/dataservice/dataService';
-import { UIRouter } from '@uirouter/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { UIRouter } from '@uirouter/core';;
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
@@ -18,12 +17,15 @@ import { PartNumberFindFormComponent } from '../../../common/findFormAngular/par
 import { WorkOrderFindFormComponent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { RouteCodeFindFormComponent } from '../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 
 @Component({
 	selector: 'specific-instruction-query',
     templateUrl: './specificInstructionQuery.html'
 })
-export class SpecificInstructionQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class SpecificInstructionQueryComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionQueryService: SpecificInstructionQueryService;
     domain: SpecificInstructionDomain;
     angularDataService: AngularDataService;
@@ -31,8 +33,10 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
     uiRouter: UIRouter;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
-    specificInstructionComponent: SpecificInstructionComponent;
     specificInstructionQuery: any;
+    operationStepsGridContainer: string;
+    operationStepsGridGenericName: string;
+    operationStepsGridConfig: any;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
     @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
@@ -40,11 +44,10 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
     findFormParams: any;
 
-    constructor(specificInstructionQueryService: SpecificInstructionQueryService, dataService: DataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionComponent: SpecificInstructionComponent){
-        super("specificinstructionquery", dataService, uiRouter, specificInstructionDomain,  tipSharedService);
+    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain){
+        super("specificinstructionquery", angularDataService, specificInstructionDomain,uiRouter, tipSharedService, mdManufactruingPlanDomain);
             super.activate();
             this.specificInstructionQueryService = specificInstructionQueryService;
-            this.dataService = dataService;
             this.angularDataService = angularDataService;
             this.uiRouter = uiRouter;
             this.tipSharedService = tipSharedService;
@@ -57,54 +60,11 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
             this.domain.auditTrailDisable = true;
             this.domain.isCreatingNewSpecificInstruction = false;
             this.vari = this.angularDataService.returnLanguage();
-            this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-            this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-            this.specificInstructionComponent = specificInstructionComponent;
+            this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+            this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
             this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
-            let self = this;
 
-        if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
-            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
-                this.domain.clearDomain();
-            }
-        } else if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.specificinstruction")) {
-            this.domain.clearDomain();
-        }
-
-         this.initializeVariables();
-        if (this.uiRouter.globals.params.operationCode) {
-            this.specificInstructionQuery.operationCode = this.uiRouter.globals.params.operationCode;
-            this.domain.operationCodeToUse = this.uiRouter.globals.params.operationCode;
-            this.performQuery(true);
-        } else {
-            this.domain.operationCodeToUse = null;
-        }
-
-        this.specificInstructionComponent.setCurrentOpFilter(false);
-
-        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
-
-        this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-            self.domain.clearDomain();
-            self.specificInstructionComponent.getOperationStepsOfRoutingUnderMFGPlan();
-        });
-
-        this.subscribeToEventQueueService(this.domain, 'OPERATION_STEP_SELECTION_CHANGED', () => {
-            self.specificInstructionComponent.broadCastToRefreshSpecList();
-        });
-
-        this.subscribeToEventQueueService(this.domain, 'CREATE_SPECIFIC_INSTRUCTION', () => {
-            self.domain.createNewRecord = true;
-            this.uiRouter.stateService.go(self.specificInstructionComponent.urlNavigateToDetails);
-        });
-
-        this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
-            if (self.domain.showCurrentOperationSelected == false) {
-                this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
-            }
-        });
-
-     }
+    }
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -112,6 +72,46 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
   
     ngOnInit(): void {
         super.onInit(); 
+        
+        this.initializeVariables();
+        if (this.uiRouter.globals.params.operationCode) {
+            this.specificInstructionQuery.operationCode = this.uiRouter.globals.params.operationCode;
+            this.domain.operationCodeToUse = this.uiRouter.globals.params.operationCode;
+            this.performQuery(true);
+        } else {
+            this.domain.operationCodeToUse = null;
+        }
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+
+        this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
+            if (this.domain.showCurrentOperationSelected == false) {
+                this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+            }
+        });
+
+        if (this.isInMfgPlanSpecificInstruction()) {
+            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+                this.domain.clearDomain();
+            }
+        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.codemaintenance.specificinstruction")) {
+            this.domain.clearDomain();
+        }
+
+        this.setCurrentOpFilter(false);
+
+        this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.domain.clearDomain();
+            this.getOperationStepsOfRoutingUnderMFGPlan();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'OPERATION_STEP_SELECTION_CHANGED', () => {
+            this.broadCastToRefreshSpecList();
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'CREATE_SPECIFIC_INSTRUCTION', () => {
+            this.domain.createNewRecord = true;
+            this.uiRouter.stateService.go(this.urlNavigateToDetails);
+        });
     }  
 
     initializeVariables() {
@@ -133,9 +133,9 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
         return !(
             this.domain.accessType != 'E' ||
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
-            (this.specificInstructionComponent.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
-            (this.specificInstructionComponent.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
-            (this.specificInstructionComponent.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
+            (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
         );
     }
 
@@ -177,16 +177,16 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
                 this.domain.firstLoad = true;
                 if (this.domain.specificInstructionGridData.length == 1) {
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
-                    if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
+                    if (this.isInMfgPlanSpecificInstruction()) {
                         this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
                     } else {
                         this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
                     }
                 } else if (this.domain.specificInstructionGridData.length > 1 || (this.domain.specificInstructionGridData.length == 0 && !fromOperationScreen)) {
                     if (this.domain.specificInstructionGridData.length > 1) {
-                        this.specificInstructionComponent.setRecord(this.domain.specificInstructionGridData[0]);
+                        this.setRecord(this.domain.specificInstructionGridData[0]);
                     }
-                    if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
+                    if (this.isInMfgPlanSpecificInstruction()) {
                         this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
                     } else {
                         this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructionlist');
@@ -198,7 +198,7 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
                             "operationCode": this.specificInstructionQuery.operationCode
                         }
                     };
-                    if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
+                    if (this.isInMfgPlanSpecificInstruction()) {
                         this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
                     } else {
                         this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
@@ -252,4 +252,6 @@ export class SpecificInstructionQueryComponent extends BaseComponentController i
         hideModal("#WorkOrderFind");
         this.specificInstructionQuery.workOrder = selectedRow.workOrder;
     }
+
+
 }

@@ -68,7 +68,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
                 $log.info("getAllBusinessUnitList result: ", data);
                 if (data.message) {
                     let warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.businessUnitList) {
                         this.domain.businessUnitList = data.businessUnitList;

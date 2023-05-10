@@ -15,7 +15,7 @@
         </div>
     </div>
     <div class="row margin-btn-rows" >   
-        <div class="col-md-7 col-sm-12">
+        <div class="col-md-7 col-sm-12" (keyup.enter)="performQuery()">
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
                     <label class="wrap-lablel" style="float: right;" [attr.title]="vari[0].COMMON_CRITERIA_CODE">{{vari[0].COMMON_CRITERIA_CODE}}</label>

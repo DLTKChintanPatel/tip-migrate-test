@@ -56,7 +56,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
     }
 
     ngAfterViewInit(): void {
-        this.agentLogGridHelper = new GridHelper(this.tipSharedService.dataService, this.gridAgentLogContainer, 
+        this.agentLogGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridAgentLogContainer, 
         this.gridAgentLogGenericName, this.agentLogGridComponent.getGridInstance());
         this.gridAgentLogConfig = this.getGridConfigs();
 
@@ -69,9 +69,9 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
     onConstructor(): void {
 
         this.agentLogList = [];
-        this.userData = this.dataService.getUser().getUserData();
-        this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
-        this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.gridAgentLogContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_CONTAINER;
+        this.gridAgentLogGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_GENERIC_NAME;
         this.configAgentGrid();
        
     }

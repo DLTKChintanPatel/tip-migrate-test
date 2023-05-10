@@ -20,6 +20,7 @@ export class SupplierTypeListService {
                 "caption":          lang['SUPPLIER_TYPE']
             },
             {
+                "allowEditing":     false,
                 "alignment":        'center',
                 "dataField":        'vendorTypeDesc',
                 "caption":          lang['DESCRIPTION']

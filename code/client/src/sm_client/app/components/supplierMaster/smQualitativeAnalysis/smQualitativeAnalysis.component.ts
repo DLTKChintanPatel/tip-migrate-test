@@ -2,7 +2,7 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -95,6 +95,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp = 0;
+            this.commentAttachSettings.isViewOnly = true;
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -116,6 +117,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp = 0;
+            this.commentAttachSettings.isViewOnly = true;
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -149,8 +151,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     ngAfterViewInit(): void {
-        this.smQAGridHelper = new GridHelper(this.dataService, this.smQAGridContainer, this.smQAGenericName, this.smQAGrid.getGridInstance());
-        this.smQAAuditGridHelper = new GridHelper(this.dataService, this.smQAAuditGridContainer, this.smQAAuditGenericName, this.smQAAuditGrid.getGridInstance());
+        this.smQAGridHelper = new GridHelper(this.angularDataService, this.smQAGridContainer, this.smQAGenericName, this.smQAGrid.getGridInstance());
+        this.smQAAuditGridHelper = new GridHelper(this.angularDataService, this.smQAAuditGridContainer, this.smQAAuditGenericName, this.smQAAuditGrid.getGridInstance());
         this.smQAGridConfig = this.getListGridConfig();
     }
 
@@ -175,7 +177,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
     initAttachmentBars(): void {
         this.commentAttachSettings = {
-            "isViewOnly":          this.isSmQualitativeViewOnly,
+            "isViewOnly":          this.isSmQualitativeViewOnly || this.selectedQaRowIndex < 0,
             "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -327,6 +329,9 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         if (row != null) {
             this.selectedRow = row;
             this.commentAttachSettings.attachmentGrp = this.selectedRow.attachmentGrp;
+            this.commentAttachSettings.isViewOnly = this.isSmQualitativeViewOnly || this.selectedQaRowIndex < 0;
+        } else {
+            this.selectedRow = {};
         }
     }
 

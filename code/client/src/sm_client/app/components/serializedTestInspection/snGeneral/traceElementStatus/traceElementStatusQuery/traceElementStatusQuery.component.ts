@@ -9,9 +9,9 @@ import {TraceElementStatusDomain} from '../traceElementStatus.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { MessageDialogBoxAngularService } from 'src/sm_client/app/components/messageDialogBoxAngular/messageDialogBoxAngular.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
@@ -31,10 +31,10 @@ import { TraceElementStatusQueryRequestDTO } from 'src/sm_client/app/common/data
   })
 export class TraceElementStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceElementStatusQueryService: TraceElementStatusQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: TraceElementStatusDomain;
-    messageDialogBoxAngularService: MessageDialogBoxAngularService;
+    messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -92,14 +92,14 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     constructor(traceElementStatusQueryService: TraceElementStatusQueryService, 
             traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
-        super("traceElementStatusQuery", tipSharedService.dataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
+        super("traceElementStatusQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
 
         this.traceElementStatusQueryService = traceElementStatusQueryService;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = traceElementStatusDomain;
-        this.messageDialogBoxAngularService = tipSharedService.messageDialogBoxAngularService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -108,16 +108,16 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
-        this.userData = this.dataService.getUser().getUserData();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
-        if (!this.tipSharedService.rootScope.previousState.includes('traceelementstatus')) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes('traceelementstatus')) {
             this.initializeVariables();
         }
         this.initializeWorkOrderStatuseLists();
@@ -131,13 +131,13 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     queryData(){
         if (this.domain.queryData.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
         }
         if (this.domain.queryData.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
         if (this.domain.queryData.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
         let params: TraceElementStatusQueryRequestDTO = {
             "businessUnit":        this.userData.businessUnit,
@@ -183,7 +183,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         this.traceElementStatusQueryService.getTraceElementStatusQueryResult(params).subscribe(data =>{
             if (data.message) {
                 this.warningMessage = data.message;
-                this.messageDialogBoxAngularService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.clear();
                 this.domain.originalGridData = data.traceElementStatusList || [];

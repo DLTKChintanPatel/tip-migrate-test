@@ -77,7 +77,7 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
         this.domain.dispatchEvent( 'UPDATE_DOMAIN_OBJ' );
         if ( this.domain.modifiedCritRecord && Object.keys( this.domain.modifiedCritRecord ).length > 0 ) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.preventWarningMessageClickOk();
             });
             return true;
@@ -163,7 +163,7 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
                     this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
                     if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '' ) {
                         this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-                        this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.preventWarningMessageClickOk();
                         });
                         return;
@@ -198,10 +198,10 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
             if ( data.message ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
                     this.warningMessage = this.vari[0][data.message];
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.message];
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.saveFunc = this.saveDataToDb;
                     this.handleValidationErrors( data.message );
@@ -242,7 +242,7 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
         }
         if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
             this.warningMessage = this.getVariMessage( message );
-            this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.preventWarningMessageClickOk();
             });
         } else {
@@ -279,7 +279,7 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.preventWarningMessageClickOk();
                 });
             }

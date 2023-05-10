@@ -4,7 +4,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { PlanningTypeDomain } from '../planningType.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
@@ -35,22 +35,21 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
     domain: PlanningTypeDomain;
     planningTypeListGridConfig: TipGridConfig<any>;
     planningTypeGridHelper: GridHelper;
-    dataService: DataService;
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(planningTypeListService: PlanningTypeListService, dataService: DataService,
+    constructor(planningTypeListService: PlanningTypeListService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("planningTypeList", planningTypeListService,dataService, messageDialogBoxService,uiRouter, planningTypeDomain, tipSharedService);
+        super("planningTypeList", planningTypeListService, messageDialogBoxService,uiRouter, planningTypeDomain, tipSharedService);
         this.planningTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PLANNING_TYPE_GRID_CONTAINER;
         this.planningTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.PLANNING_TYPE_GRID_GENERIC_NAME;
         this.planningTypeListService = planningTypeListService;
         this.originalGridData = [];
         this.domain = planningTypeDomain;
         this.uiRouter = uiRouter;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
     ngOnDestroy(): void {
@@ -65,7 +64,7 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.planningTypeGridHelper = new GridHelper(this.dataService, this.planningTypeListGridContainer, this.planningTypeListGenericName, this.dataGrid.getGridInstance());
+        this.planningTypeGridHelper = new GridHelper(this.angularDataService, this.planningTypeListGridContainer, this.planningTypeListGenericName, this.dataGrid.getGridInstance());
         this.originalGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

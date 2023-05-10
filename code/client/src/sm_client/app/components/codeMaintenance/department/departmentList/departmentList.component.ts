@@ -1,16 +1,15 @@
 // LINT_TAG E2F1BBFF7BF37D31CD07B2063F0BB36F05A110BF08CD1386C5223AF229691064
 'use strict';
 import $log from 'hlog';
-import { gridDoubleClick} from './../../../grid/grid.controller';
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from "../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {UIRouter} from "@uirouter/angular";
 import {DepartmentDomain} from "../department.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {DepartmentCommonController} from "../departmentCommon.controller";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {DepartmentListService} from "./departmentList.service";
@@ -24,7 +23,7 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 export class DepartmentList extends DepartmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     departmentListService: DepartmentListService;
     domain: DepartmentDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
     vari: any[];
@@ -35,9 +34,9 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     departmentGridHelper: GridHelper;
     departmentGridDataSource: TipGridDataSource<any>;
-    constructor(departmentListService: DepartmentListService, dataService: DataService, uiRouter : UIRouter,
+    constructor(departmentListService: DepartmentListService, angularDataService: AngularDataService, uiRouter : UIRouter,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentlist", dataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
+        super("departmentlist", angularDataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentListService = departmentListService;
         this.domain = departmentDomain;
 
@@ -63,7 +62,7 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.departmentGridHelper = new GridHelper(this.dataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
+        this.departmentGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.dataGrid.getGridInstance());
         this.departmentGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getOriginalGridDataResults.bind(this.domain),

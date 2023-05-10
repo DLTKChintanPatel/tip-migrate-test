@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {CaReportsLateLetterService} from './caReportsLateLetter.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CaReportsService } from '../caReports.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
@@ -40,7 +40,7 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
         reassignee?: boolean;
     } = {};
     caReportsLateLetterService: CaReportsLateLetterService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -113,10 +113,10 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
         }
     }    
 	
-    constructor(caReportsLateLetterService: CaReportsLateLetterService, dataService: DataService,
+    constructor(caReportsLateLetterService: CaReportsLateLetterService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsService: CaReportsService) {
-        super("caReportsLateLetter", caReportsService, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        super("caReportsLateLetter", caReportsService, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
         this.caReportsLateLetterService = caReportsLateLetterService;

@@ -14,7 +14,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" >{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" [disabled]="domain.viewOnly || !domain.queryData.active"
+                <input type="text" maxlength="60" [disabled]="domain.viewOnly || record.RStatus == 'I'"
                 class="form-control"  [(ngModel)]="record.binLocationCodeDesc"  (ngModelChange)="domain.recordIsEdited()"  autocomplete="off" name="none"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'd089d70ee290ef553b3b4a9b3fdcbe3392f5d7bb474a4fd3c9536f7b3e46c440:1')" />
             </div>

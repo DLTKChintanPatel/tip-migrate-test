@@ -17,7 +17,7 @@ export class ProgramToNcrApprovalRelation extends BaseComponentController implem
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     domain: ProgramToNcrApprovalRelationDomain;
     constructor(programToNcrApprovalRelationDomain: ProgramToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("programToNcrApprovalRelation", tipSharedService.dataService, tipSharedService.uiRouter, programToNcrApprovalRelationDomain, tipSharedService);
+        super("programToNcrApprovalRelation", tipSharedService.angularDataService, tipSharedService.uiRouter, programToNcrApprovalRelationDomain, tipSharedService);
         this.domain = programToNcrApprovalRelationDomain;
     }
 

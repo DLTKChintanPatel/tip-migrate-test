@@ -94,7 +94,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
 
 
     constructor(private gaApprovalsService: GenericApprovalService, tipSharedService: TipSharedService) {
-        super("gaApprovals", tipSharedService.dataService, tipSharedService.uiRouter, null, tipSharedService);
+        super("gaApprovals", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
     }
     ngOnInit(): void {
         super.onInit();
@@ -105,16 +105,16 @@ export class GenericApprovalComponent extends BaseComponentController implements
         });
 
         this.subscribeToEventQueueService(this.parentVm.domain, 'LANGUAGE_READY',  () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.parentVm.domain, 'UPDATE_LANG',  () => {
-            this.vari = this.dataService.returnLanguage();
+            this.vari = this.angularDataService.returnLanguage();
         });
 
 
     }
     ngAfterViewInit(): void {
-       this.gaApprovalsGridHelper = new GridHelper(this.tipSharedService.dataService, this.gaApprovalsGridContainer, this.gaApprovalsGridGenericName, this.gaApprovalsGridComponent.getGridInstance());
+       this.gaApprovalsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gaApprovalsGridContainer, this.gaApprovalsGridGenericName, this.gaApprovalsGridComponent.getGridInstance());
        this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
        this.getEditorConfigForIns();
        this.getEditorConfigForComments();
@@ -124,10 +124,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     onConstructor(): void {
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.gaApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GENERIC_APPROVALS_GRID_CONTAINER;
         this.gaApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GENERIC_APPROVALS_GRID_GENERIC_NAME;
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.gaApprovalsgridCanEdit = false;
     
 

@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import {CaReportsActionPendingService} from './caReportsActionPending.service';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import DataService from "../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {CaReportsCommonController} from "../caReportsCommon.controller";
 import {CaReportsService} from "../caReports.service";
 import {CaReportsDomain} from "../caReports.domain";
@@ -51,7 +51,7 @@ export class CaReportsActionPending extends CaReportsCommonController implements
         reassignee?: boolean;
     } = {};
     caReportsActionPendingService: CaReportsActionPendingService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -160,17 +160,17 @@ export class CaReportsActionPending extends CaReportsCommonController implements
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
 
-    constructor(caReportsActionPendingService: CaReportsActionPendingService, dataService: DataService,
+    constructor(caReportsActionPendingService: CaReportsActionPendingService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsSrvice: CaReportsService) {
-        super("caReportsActionPending", caReportsSrvice, dataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        super("caReportsActionPending", caReportsSrvice, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.caReportsActionPendingService = caReportsActionPendingService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
     }
 

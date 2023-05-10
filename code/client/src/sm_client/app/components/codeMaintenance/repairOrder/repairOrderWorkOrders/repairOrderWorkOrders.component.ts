@@ -56,7 +56,7 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
         super.onDestroy();
     }
     ngAfterViewInit() {
-        this.repairOrderWorkOrdersGridHelper = new GridHelper(this.dataService, this.repairOrderWorkOrdersListGridContainer, 
+        this.repairOrderWorkOrdersGridHelper = new GridHelper(this.angularDataService, this.repairOrderWorkOrdersListGridContainer, 
                 this.repairOrderWorkOrdersListGridGenericName, this.dataGrid.getGridInstance());
         this.loadData();
     }

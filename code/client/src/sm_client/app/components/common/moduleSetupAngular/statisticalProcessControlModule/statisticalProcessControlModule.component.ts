@@ -5,10 +5,10 @@ import { StatisticalProcessControlModuleService } from "./statisticalProcessCont
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import Enums from "../../enums";
 import { SaveStatisticalProcessControlModuleDTO } from "src/sm_client/app/common/dataservice/dto/saveStatisticalProcessControlModuleDTO.model";
 import { SpcPwadmin } from "src/sm_client/app/common/dataservice/domain/spcPwadmin.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { Enums, MESSAGE_DIALOG_BOX } from "../../enums-angular";
 
 @Component({
     selector: 'statistical-process-control-module',
@@ -29,8 +29,8 @@ export class StatisticalProcessControlModuleComponent {
 
     constructor(private statisticalProcessControlModuleService: StatisticalProcessControlModuleService, private tipSharedService: TipSharedService) {
         this.name = 'statisticalProcessControlModule';
-        this.userData = this.tipSharedService.dataService.getUser().getUserData();
-        this.vari = this.tipSharedService.dataService.returnLanguage();
+        this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -79,7 +79,7 @@ export class StatisticalProcessControlModuleComponent {
         if (this.vari[0][translatedi18nPropertyValue]) {
             translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
         }
-        this.tipSharedService.messageDialogBoxAngularService.show(translatedi18nPropertyValue, new Enums().MESSAGE_DIALOG_BOX.OK);
+        this.tipSharedService.messageDialogBoxService.show(translatedi18nPropertyValue, MESSAGE_DIALOG_BOX.OK);
     }
 
     checkBoxToggled(dataFieldName: string): void {

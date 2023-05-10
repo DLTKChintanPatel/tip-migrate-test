@@ -53,7 +53,7 @@ export class FailureModeEffectsModuleComponent {
     viewOnlyUser: boolean;
     name: string;
     parentScope: any;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     failureModeEffectsModuleService: FailureModeEffectsModuleService;
     dataToConvert: string[];
     failureModeEffects: fmePwadminExtended;
@@ -61,9 +61,9 @@ export class FailureModeEffectsModuleComponent {
     constructor(angulearDataService: AngularDataService,
         failureModeEffectsModuleService: FailureModeEffectsModuleService) {
         this.name = 'failureModeEffectsModule';
-        this.dataService = angulearDataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angulearDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.failureModeEffectsModuleService = failureModeEffectsModuleService;
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;

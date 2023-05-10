@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AmProcessToCommonCritService } from './amProcessToCommonCrit.service';
 import { AmProcessToCommonRelationDomain } from '../amProcessToCommonRelation.domain';
@@ -26,7 +26,7 @@ import BaseComponentController from "../../../baseComponent.controller";
 })
 export class amProcessToCommonCritComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amProcessToCommonCritService: AmProcessToCommonCritService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AmProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -55,14 +55,14 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(amProcessToCommonCritService: AmProcessToCommonCritService, dataService: DataService,
+    constructor(amProcessToCommonCritService: AmProcessToCommonCritService, angularDataService: AngularDataService,
                 processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
                 uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelationCommonCrit", dataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+        super("processToCommonRelationCommonCrit", angularDataService, uiRouter, processToCommonRelationDomain, tipSharedService);
 
         this.amProcessToCommonCritService = amProcessToCommonCritService;
         this.domain = processToCommonRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
@@ -88,7 +88,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     }
 
     ngAfterViewInit() {
-        this.amProcessToCommonCritGridHelper = new GridHelper(this.dataService, this.amProcessToCommonCritListGridContainer,
+        this.amProcessToCommonCritGridHelper = new GridHelper(this.angularDataService, this.amProcessToCommonCritListGridContainer,
             this.amProcessToCommonCritListGridGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }
@@ -374,7 +374,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
     disabledCreateRelation() {
         return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
-            || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
+            || !this.canEditCommCritRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {

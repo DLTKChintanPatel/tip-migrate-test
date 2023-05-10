@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import lodash from 'lodash';
 import {UIRouter} from '@uirouter/angular';
 import {PartGroupToCommonQueryService} from './partGroupToCommonQuery.service';
@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceQueryComponent } from './../../codeMaintenance/ge
   })
 export class PartGroupToCommonQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonQueryService : PartGroupToCommonQueryService;
-    dataService : DataService;
+    angularDataService : AngularDataService;
     vari : any[];
     domain : PartGroupToCommonRelationDomain;
     messageDialogBoxService : MessageDialogBoxService;
@@ -27,16 +27,16 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor ( partGroupToCommonQueryService : PartGroupToCommonQueryService, dataService : DataService, partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
-        //super("auditObjectiveCommentsQuery", dataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
-        super( 'partGroupToCommonQuery', dataService, uiRouter,  partGroupToCommonRelationDomain, tipSharedService );
+    constructor ( partGroupToCommonQueryService : PartGroupToCommonQueryService, angularDataService : AngularDataService, partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+        //super("auditObjectiveCommentsQuery", angularDataService, uiRouter, auditObjectiveCommentsDomain, tipSharedService);
+        super( 'partGroupToCommonQuery', angularDataService, uiRouter,  partGroupToCommonRelationDomain, tipSharedService );
        
         this.partGroupToCommonQueryService = partGroupToCommonQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = partGroupToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         // this.warningMessage = "";
         //What to do with accessType?
         // if ($stateParams && $stateParams.accessType) {
@@ -49,9 +49,9 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
     performQuery () {
 
         let params : GetPartGroupForAMRequestDTO = {
-            "description":   this.domain.queryObject.partGroupDesc,
-            "partGroup":     this.domain.queryObject.partGroup ? this.domain.queryObject.partGroup.toUpperCase() : this.domain.queryObject.partGroup,
-            "queryLbu":      this.domain.usingChildren
+            "description":   this.domain.queryData.partGroupDesc,
+            "partGroup":     this.domain.queryData.partGroup ? this.domain.queryData.partGroup.toUpperCase() : this.domain.queryData.partGroup,
+            "queryLbu":      this.domain.queryData.usingChildren
         };
       
         this.partGroupToCommonQueryService.findPartGroupList( params ).subscribe( data =>{
@@ -70,8 +70,8 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
         } );
     }
     clear () {
-        //queryObject declaration???
-        //this.domain.queryObject = {};
+        //queryData declaration???
+        //this.domain.queryData = {};
         this.domain.usingChildren = false;
     }
 

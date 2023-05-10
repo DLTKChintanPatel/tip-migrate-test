@@ -56,6 +56,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
     createNewDisable: boolean;
     deleteDisable: boolean;
     recordCreationInProcess: boolean;
+    lookupParams: any = {};
 
     constructor () {
         super();

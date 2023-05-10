@@ -29,7 +29,7 @@
                         <label>{{vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" validateNumber maxlength="10" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()"
+                        <input type="text" validate-number maxlength="10" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()"
                         [(ngModel)]="domain.currentSelectedRecord.typeOrder"
                         (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', 'a07d9b8b7a7cd15ea7c1cdad9675dbea11ec75a1a7e6cabc1959e41708974200:2')">
                     </div>

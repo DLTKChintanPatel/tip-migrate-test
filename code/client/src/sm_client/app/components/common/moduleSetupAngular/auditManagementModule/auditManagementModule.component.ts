@@ -54,16 +54,16 @@ export class AuditManagementModuleComponent {
     viewOnlyUser: boolean;
     name: string;
     parentScope: any;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     auditManagementModuleService: AuditManagementModuleService;
     auditManagement: amPwadminExtended;
 
     constructor(angularDataService: AngularDataService,
         auditManagementModuleService: AuditManagementModuleService) {
         this.name = 'auditManagementModule';
-        this.dataService = angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.auditManagementModuleService = auditManagementModuleService;
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;

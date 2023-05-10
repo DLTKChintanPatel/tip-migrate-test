@@ -1,6 +1,5 @@
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild, ElementRef} from '@angular/core';
 import {UIRouter} from '@uirouter/angular';
-import DataService from '../../../common/dataservice/dataService';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -51,11 +50,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         this.loginIdFindForm.componentSetter(e);
     }
 	@ViewChild('deleteQueryModal', { static: false }) deleteQueryModal: ElementRef;
-	@ViewChild('queryPopupModal', { static: false }) queryPopupModal: ElementRef;
 	@ViewChild('saveQueryModal', { static: false }) saveQueryModal: ElementRef;
-    
+
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    dataService: DataService;
     messageDialogBoxService: MessageDialogBoxService;
     isStatusActive: string;
     setupWO: QuerySetupDTO;
@@ -101,19 +98,20 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     querySaveComplete: boolean;
     defaultQuery: QueryRecord;
     showGroupOp: string;
+    showRouteOperations: string;
     allowedSecurityGroups: SfeQueryBuilderSecurityGroupType[];
     selectedSecurityGroups: SfeQueryBuilderSecurityGroupType[];
     isSingleSecGrp: boolean;
     loginIdOptions: QSavedQueryAcIdRelDTO[];
     selectedLoginIds: string[];
     isQueryViewOnly: boolean = false;
-	
-    constructor(dataService: DataService, uiRouter : UIRouter, tipSharedService: TipSharedService, 
+
+    constructor(uiRouter : UIRouter, tipSharedService: TipSharedService,
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        super("sfeQueryBuilder", dataService, uiRouter, null, tipSharedService);
-        
-		this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
+        super("sfeQueryBuilder", tipSharedService.angularDataService, uiRouter, null, tipSharedService);
+
+		this.angularDataService = tipSharedService.angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.scope = this;
@@ -125,7 +123,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             showUncheckAll:   false,
             checkBoxes:       true
         };
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.currentQuery = {};
     }
 
@@ -133,22 +131,18 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (this.vari) {
             this.initData();
         } else {
-            this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-                this.vari = this.dataService.returnLanguage();
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.initData();
             });
         }
 
-        this.tipSharedService.rootScope.$on('UPDATE_LANG', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
             this.lang = this.vari[0];
             this.initData();
         });
 	}
-
-    openSFEQueryPopup() {
-        showModal(this.queryPopupModal.nativeElement);
-    }
 
     defaultSFEQueryPopup(params: SfeDefaultQueryType) {
         this.setLocalType(params.queryType);
@@ -358,6 +352,15 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 this.queryView.push(criteriaField);
             });
         }
+        if (!this.objectIsEmpty(this.currentQuery)) {
+            if (this.currentQuery.additionalProperties) {
+                this.showRouteOperations = JSON.parse(this.currentQuery.additionalProperties).showRouteOperations;
+                this.showGroupOp = JSON.parse(this.currentQuery.additionalProperties).showGroupOp;
+            } else {
+                this.showRouteOperations = null;
+                this.showGroupOp = null;
+            }
+        }
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView ]);
     }
 
@@ -387,6 +390,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 name:           this.getVariMessage(item.displayKey),
                 group:          this.lang[item.groupingKey],
                 qOpGroupName:   item.qOpGroupName,
+                forceUpper:     item.forceUpper
             }
         });
     }
@@ -494,10 +498,10 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
                 // Work Order
                 let haveDefaultWO: boolean = this.prepareSavedQueryFieldsForWO(data.woList);
-                
+
                 // Traceable Items
                 let {haveDefaultTI, haveMachine} = this.prepareSavedQueryFieldsForTI(data.tiList);
-                
+
                 this.setLocalType(this.queryType);
 
                 if (eid || eid === 0) {
@@ -538,6 +542,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                     loginIds:           item.loginIds ? item.loginIds : [],
                     supervisedLoginId:  item.supervisedLoginId,
                     ownerId:            item.ownerId,
+                    additionalProperties: item.additionalProperties
                 };
                 return newq;
             });
@@ -556,6 +561,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                     this.currentQueryId = defQuery.id;
                     this.selectQueryId = defQuery.id;
                     this.defaultQueryId = this.defaultQueryWOId;
+                    this.showRouteOperations = JSON.parse(this.currentQuery.additionalProperties).showRouteOperations;
+                    this.showGroupOp = JSON.parse(this.currentQuery.additionalProperties).showGroupOp;
                 }
                 haveDefaultWO = true;
                 if (this.defaultQueryWO.supervisedLoginId == "T") {
@@ -685,6 +692,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             conditions: crit
         };
 
+        let additionalProperties = {
+            showRouteOperations: this.showRouteOperations,
+            showGroupOp: this.showGroupOp
+        };
+
         let qId = 0;
         if (equery) {
             qId = equery.id;
@@ -710,7 +722,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 savePublic:        this.currentQuery.savePublic,
                 supervisedLoginId: this.currentQuery.supervisedLoginId,
                 securityGroups:    this.prepareSecGrpsForDbSave(),
-                loginIds:          this.prepareLoginIdsForDbSave()
+                loginIds:          this.prepareLoginIdsForDbSave(),
+                additionalProperties: JSON.stringify(additionalProperties),
             };
             this.angularDataService.saveSFUserQuery(params).subscribe(data => {
                 $log.info('Received: ', data);
@@ -779,7 +792,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     changeQueryType() {
         let queryType = this.queryType;
-        if (this.queryType == 'SFE_WO' && this.showGroupOp == 'T') {
+        if (this.queryType == 'SFE_WO' && (this.showGroupOp == 'T' || this.showRouteOperations === 'T')) {
             queryType = 'SFE_WO_ROUTE';
         }
         let saveParam: SfeSaveSessionEvent = {
@@ -853,9 +866,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 element.elementType = "QBinput";
             } else {
                 element.isReadOnly = false;
+                let columnId = null;
+                let columnField = null;
                 if (column && element) {
-                    let columnId = column.dataSource[column.bindValue];
-                    let columnField = this.getColumnById(columnId);
+                    columnId = column.dataSource[column.bindValue];
+                    columnField = this.getColumnById(columnId);
                     if (columnField && columnField.name === 'Work Order' && op && op.name === 'Contained in List') {
                         this.doFocus(element.id);
                     }
@@ -882,7 +897,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                         element.dropdownselection = "op" + oid;
                         break;
                     default:
-                        element.elementType = "QBinput";
+                        if (columnField && columnField.forceUpper) {
+                            element.elementType = "QBinputUpper";
+                        } else {
+                            element.elementType = "QBinput";
+                        }
                         break;
                 }
             }
@@ -957,10 +976,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         }
     }
 
-    cancelQuery() {
-        hideModal(this.queryPopupModal.nativeElement);
-    }
-
     deleteConditionEvent(element: TipQaUiElement) {
         this.deleteCondition(element.id as number);
     }
@@ -1009,11 +1024,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 showGroupOp:    this.showGroupOp,
                 rStatus:        this.isStatusActive,
                 conditions:     JSON.stringify(q),
+                showRouteOperations: this.showRouteOperations == 'T' ? true : false,
 
             };
             $log.info("applyQuery: " + params);
             this.loadData(params);
-            hideModal(this.queryPopupModal.nativeElement);
         }
     }
 
@@ -1025,7 +1040,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             queryType:  this.queryType,
             conditions: JSON.stringify(q),
         };
-        
+
         this.loadData(params);
     }
 
@@ -1042,7 +1057,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     captureConditions(): QueryConditionType[] {
         $log.info("captureConditions");
         let conditions: QueryConditionType[] = [];
-        let delim = "[" + this.dataService.getListDelimiters() + "]";
+        let delim = "[" + this.angularDataService.getListDelimiters() + "]";
         $log.info("delim: " + delim);
         let sreg = new RegExp(delim);
         $log.info("sreg: " + sreg);

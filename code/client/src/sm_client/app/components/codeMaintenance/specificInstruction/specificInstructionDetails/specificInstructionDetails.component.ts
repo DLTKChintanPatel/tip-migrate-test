@@ -2,16 +2,15 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, ElementRef, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild, Compiler, ComponentRef, Injector, ViewContainerRef, NgModule, NgModuleRef, ComponentFactoryResolver, ComponentFactory } from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { SpecificInstructionDetailsService } from './specificInstructionDetails.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SpecificInstructionDomain } from '../specificInstruction.domain';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SpecificInstructionComponent } from '../specificInstruction.component';
 import { StateOrName, UIRouter } from '@uirouter/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmpty } from '../../../../utils/objectUtils';
@@ -29,17 +28,20 @@ import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/as
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { CustomElementDTO } from '../../../../common/dataservice/dto/customElementDTO.model';
 import DataSource from 'devextreme/data/data_source';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import 'summernote';
+import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'specific-instruction-details',
     templateUrl: './specificInstructionDetails.html'
 })
-export class SpecificInstructionDetailsComponent extends BaseComponentController implements OnInit, OnDestroy {
+export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy, AfterViewChecked {
     specificInstructionDetailsService: SpecificInstructionDetailsService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: SpecificInstructionDomain;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
-    angularDataService: AngularDataService;
     customDataCaptureView: any[];
     customElementData: any;
     buildElementsList: any;
@@ -47,7 +49,6 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     summerNoteConfig: any;
     summerNoteFonts: string[];
     displaySpecInstHeader: boolean;
-    specificInstructionComponent: SpecificInstructionComponent;
     stateParams: any;
     uiRouter: UIRouter;
     recordAssetGroupsGridContainer: string;
@@ -98,83 +99,114 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     selectedRecordAssetRowIndex: any;
     specificInstructionAuditListHelper: GridHelper;
     opCodeCustomDataCalcGridHelper: GridHelper;
-    @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
-    @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
-    @ViewChild(TipOperationUpdateFormComponent) operationUpdateFormComponent: TipOperationUpdateFormComponent;
-    @ViewChild(DataSegmentFindFormComponent) dataSegmentFindFormComponent: DataSegmentFindFormComponent;
-    @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormComponent: AssetFamilyFindFormComponent;
-    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
-    @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
-    @ViewChild('recordAssetGroupsGridComponent') recordAssetGroupsGridComponent: GridComponent;
-    @ViewChild('summernoteElementRef') summernoteElementRef:ElementRef;
     customDataCalcGridInstance: any;
     timeLapseEventListData: any[];
     operationCodes: any[];
     summernoteDisabled: boolean;
     renderer: Renderer2;
-    htmlElementTemp: any;
-    
-    
-
-    constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, dataService: DataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, angularDataService: AngularDataService, specificInstructionComponent: SpecificInstructionComponent, renderer : Renderer2) {
-        super("specificinstructiondetails", dataService, uiRouter, specificInstructionDomain,  tipSharedService);
-    
+    opCodeCustomDataCalcGridLoaded: boolean;
+	summernoteOptions: any;
+    elementRef: ElementRef;
+    @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
+    @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
+    @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
+    @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
+    @ViewChild(TipOperationUpdateFormComponent) operationUpdateFormComponent: TipOperationUpdateFormComponent;
+    dataSegmentFindFormComponent = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
+        this.dataSegmentFindFormComponent.componentSetter(element)
+    }
+    @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormComponent: AssetFamilyFindFormComponent;
+    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
+    @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
+    @ViewChild('recordAssetGroupsGridComponent') recordAssetGroupsGridComponent: GridComponent;
+    @ViewChild('summernoteElementRef') summernoteElementRef:ElementRef;
+    @ViewChild('extraElementArgumentsTemplate') private extraElementArgumentsTemplate: TemplateRef<any>;
+    @ViewChild('container', { static: true }) containerRef!: ElementRef;
+    @ViewChild('visibleAttachment') visibleAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('auditTrailVisibleAttachment') auditTrailVisibleAttachmentComponent: TipAttachmentBarComponent;
+    @ViewChild('specificInstructionAuditTrailAttachment') specificInstructionAuditTrailAttachmentComponent: TipAttachmentBarComponent;
+   
+constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, renderer : Renderer2, elementRef: ElementRef) {
+        super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain);
         super.activate();
+        let self = this;
         this.specificInstructionDetailsService = specificInstructionDetailsService;
         this.domain = specificInstructionDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain.reactivateDisable = false;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.uiRouter = uiRouter;
         this.angularDataService = angularDataService;
-        this.specificInstructionComponent = specificInstructionComponent;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.renderer = renderer;
-        this.initAttachmentBars();
+        this.visibleAttachmentSettings = {};
+        this.specificInstructionAttachmentSettings = {};
+        this.summernoteOptions = 
+            {
+                'fontNames': [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana" ],
+                'toolbar':   [
+                    [ 'headline', [ 'style' ] ],
+                    [ 'style', [ 'bold', 'italic', 'underline', 'superscript', 'subscript', 'strikethrough', 'clear' ] ],
+                    [ 'fontface', [ 'fontname' ] ],
+                    [ 'textsize', [ 'fontsize' ] ],
+                    [ 'color', [ 'color' ] ],
+                    [ 'alignment', [ 'ul', 'ol', 'paragraph', 'lineheight' ] ],
+                    [ 'height', [ 'height' ] ],
+                    //[ 'table', [ 'table' ] ],
+                    [ 'insert', [ 'link', 'picture', 'video', 'hr' ] ],
+                    [ 'view', [ 'fullscreen' ] ]
+                ],
+                'callbacks': {
+                    "onChange": function(contents, $editable) {
+                        if (self.domain.isDataModified == false) {
+                            self.updateSpecificInstructionText();
+                        }
+                        if (contents.includes('font-family')) {
+                            let allSpans = $editable[0].querySelectorAll('span');
+                            allSpans.forEach(span => {
+                                let font = span.style.fontFamily;
+                                font = font ? font.replace("\"", "").replace("'", "") : null;
+                                if (font && !self.summerNoteFonts.includes(font)) {
+                                    span.style.fontFamily = "Open Sans";
+                                }
+                            });
+                        }
+                    },
+                },
+                'popover': {
+                    "image": [],
+                    "link":  [],
+                    "air":   []
+                },
+                'disableDragAndDrop': true
+            };
 
         this.getSnSetUp ();
-        let self = this;
+       
         this.customDataCaptureView = [];
-        this.summerNoteConfig = this.getSummerNoteConfig();
-
+        this.elementRef = elementRef;
         this.customElementData = {};
         this.buildElementsList = {};
         this.originalTimeLapseEvents = [];
         this.specificInstructionAuditTrailSelectedRecord = {};
         this.stateParams = this.uiRouter.globals.params;
-        this.htmlElementTemp = "";
-
         this.summerNoteFonts = [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Open Sans", "Tahoma", "Times New Roman", "Verdana"];
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
-       // this.summernoteDisabled = true;
-        // $('#summernote').summernote('disable');
-
-        // $scope.$on( 'tip:logout', () => {
-        //     $log.info( "specificInstructionDetail tip:logout" );
-        //     self.removeOrAddListeners( false );
-        //     var doLogout = self.cleanup( "tip:logout" );
-        //     if ( angular.isUndefined( doLogout ) ) {
-        //         doLogout = true;
-        //     }
-        //     if ( doLogout ) {
-        //         self.logout( true );
-        //     } else {
-        //         self.springlogout();
-        //     }
-        // } );
 
         if (this.displaySpecInstHeader == null) {
             this.displaySpecInstHeader = true;
         }
 
-        if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
-            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+        if (this.isInMfgPlanSpecificInstruction()) {
+            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
             } else {
                 this.domain.goToFormViewWithSingleInst = false;
             }
-        } else if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.specificinstruction")) {
+        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
             this.displaySpecInstHeader = false;
         }
@@ -227,7 +259,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
         }
 
         this.subscribeToEventQueueService(this.domain, "OPERATION_STEP_SELECTION_CHANGED", () => {
-            self.specificInstructionComponent.broadCastToRefreshSpecList();
+            self.broadCastToRefreshSpecList();
         });
 
         this.subscribeToEventQueueService(this.domain, "CURRENT_OPERATION_SWITCH_TOGGLED", () => {
@@ -238,7 +270,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
        
         this.subscribeToEventQueueService(this.domain, "MANUFACTURING_PLAN_RECORD_CHANGED", () => {
             self.domain.clearDomain();
-            self.specificInstructionComponent.getOperationStepsOfRoutingUnderMFGPlan();
+            self.getOperationStepsOfRoutingUnderMFGPlan();
         });
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
@@ -250,13 +282,22 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     }
   
     ngOnInit(): void {
-          super.onInit();
+        super.onInit();
+        this.opCodeCustomDataCalcGridLoaded = false;
     }
 
     ngAfterViewInit(): void{
-        this.specificInstructionAuditListHelper = new GridHelper(this.dataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
-        this.opCodeCustomDataCalcGridHelper = new GridHelper(this.dataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
-        this.initializeCustomVariable();
+        this.initAttachmentBars();
+        this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
+        $('#summernote').summernote(this.summernoteOptions );
+    }
+
+    ngAfterViewChecked(): void {
+        if(!this.opCodeCustomDataCalcGridLoaded && !lodash.isEmpty(this.customDataCalcGridComponent)) {
+            this.opCodeCustomDataCalcGridLoaded = true;
+            this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
+            this.initializeCustomVariable();
+        }
     }
 
     getSummerNoteConfig() {
@@ -335,7 +376,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     }
 
     createNewSpecificInstruction ( isForCopyHeader?, initialValues? ) {
-        if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
+        if (this.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = true;
         }
         this.domain.isNew = true;
@@ -343,7 +384,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
         this.domain.currentSelectedSpecificInstructionRecord = {};
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.customDataCaptureView = [];
-        if (this.specificInstructionComponent.isFromMfgPlan
+        if (this.isFromMfgPlan
             && !isNullOrEmpty(this.mdManufacturingPlanDomain)
             && !isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null) {
@@ -357,14 +398,14 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
         this.specificInstructionRecord.RStatus = "A";
         this.specificInstructionRecord.businessUnit = this.userData.businessUnit;
         this.specificInstructionRecord.routeCode = null;
-        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : this.specificInstructionComponent.isFromMfgPlan ? this.domain.snSetupObj.substWorkOrder : "");
+        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : this.isFromMfgPlan ? this.domain.snSetupObj.substWorkOrder : "");
         this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision) ? initialValues.partRevision : this.domain.snSetupObj.substPartRevSpecInst);
         this.specificInstructionRecord.specInstRev = 1;
         this.specificInstructionRecord.whoModified = this.userData.loginId;
         this.specificInstructionRecord.routeCode = null;
         this.specificInstructionRecord.routeNumber = null;
         this.domain.isDataModified = false;
-        if (this.specificInstructionComponent.isFromMfgPlan
+        if (this.isFromMfgPlan
             && !isNullOrEmpty(this.mdManufacturingPlanDomain)
             && !isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
             if (!isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
@@ -408,7 +449,6 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
             this.specificInstructionRecord.stepOrderSub = this.specificInstructionRecord.stepOrderSub ?
                 this.specificInstructionRecord.stepOrderSub : null;
         }
-        this.initAttachmentBars();
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
@@ -422,7 +462,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
             this.domain.isDataModified = true;
             this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
             this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
-            if (!this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
+            if (!this.isInMfgPlanSpecificInstruction()) {
                 // if adding to plan save instruction right away
                 this.saveData();
             } else {
@@ -437,7 +477,8 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
             $('.note-editable').on('drop', (event) => {
                 event.preventDefault();
             });
-            this.summernoteDisabled = false;
+            $('#summernote').summernote('enable');
+           // this.summernoteDisabled = false;
             
         }
     }
@@ -449,7 +490,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
         this.domain.isCreatingNewSpecificInstruction = false;
         this.domain.isSpecficInstructionAddToPlan = false;
         this.domain.isNew = false;
-        if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
+        if (this.isInMfgPlanSpecificInstruction()) {
             this.displaySpecInstHeader = false;
         }
     }
@@ -479,19 +520,19 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
 
     initializeVariables () {
         this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = !this.specificInstructionComponent.canCreateSpecificInstruction();
-        this.domain.deleteDisable = !this.specificInstructionComponent.canEditSpecInst();
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+        this.domain.deleteDisable = !this.canEditSpecInst();
         this.domain.isCopyHeaderDisable = false;
-        this.domain.reactivateDisable = !this.specificInstructionComponent.canEditSpecInst() || this.domain.accessType != 'E';
+        this.domain.reactivateDisable = !this.canEditSpecInst() || this.domain.accessType != 'E';
         this.domain.auditTrailDisable = false;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord : {};
         this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
         this.dateModified = this.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
-        this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
-        this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
-        this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp;
-        this.specificInstructionAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit;
+        this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable ? this.specificInstructionRecord.attachmentGrpViewable: 0;
+        this.visibleAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit ? this.specificInstructionRecord.businessUnit : null;
+        this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp ? this.specificInstructionRecord.attachmentGrp : 0;
+        this.specificInstructionAttachmentSettings.businessUnit = this.specificInstructionRecord.businessUnit ? this.specificInstructionRecord.businessUnit : null;
         this.originalRStatus = !this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
         this.checkForEditable();
         this.loadSpecificInstrucion();
@@ -507,18 +548,18 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
                 || this.domain.accessType != 'E'
                 || this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
                 || isNullOrEmpty(this.domain.currentSelectedSpecificInstructionRecord.operationCode)
-                || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.specificInstructionComponent.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber > 0)
-                || (this.specificInstructionComponent.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber)
-                || (this.specificInstructionComponent.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')
-                || (this.specificInstructionComponent.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
-                || !this.specificInstructionComponent.canEditSpecInst();
+                || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber > 0)
+                || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber)
+                || (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')
+                || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
+                || !this.canEditSpecInst();
            // $('#specificInstructionsText').attr('contenteditable', !this.domain.screenIsViewOnly);
             this.domain.deleteDisable = this.domain.screenIsViewOnly;
             this.domain.recreateDisable = this.domain.accessType != 'E' || this.domain.screenIsViewOnly;
-            this.domain.createNewDisable = !this.specificInstructionComponent.canCreateSpecificInstruction();
+            this.domain.createNewDisable = !this.canCreateSpecificInstruction();
             this.domain.isCopyHeaderDisable = this.domain.accessType != 'E' || !this.specificInstructionRecord.operationCode || this.domain.screenIsViewOnly;
         }
-        if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
+        if (this.isInMfgPlanSpecificInstruction()) {
             let planApprovalStatus;
             let specificInstructionsPlanNumber;
             if (!this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)) {
@@ -536,14 +577,16 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
        
             if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
                 $('.note-editable').attr('contenteditable', "false");
-                this.summernoteDisabled = true;
+                //this.summernoteDisabled = true;
+                $('#summernote').summernote('disable');
                 this.enableSummerNoteFullScreenButton();
             } else {
                 $('.note-editable').attr('contenteditable', "true");
                 $('.note-editable').on('drop', (event) => {
                     event.preventDefault();
                 });
-                   this.summernoteDisabled = false;
+                $('#summernote').summernote('enable');
+                //this.summernoteDisabled = false;
             }
             this.domain.isDataModified = false;
        
@@ -775,7 +818,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
         let dataGrid = this.specificInstructionAuditListComponent.getGridInstance();
         dataGrid.selectRows( this.specificInstructionAuditTrailSelectedRecord, false );
     }
-    initAttachmentBars () {
+    initAttachmentBars() {
         this.visibleAttachmentSettings = {
             "isViewOnly":             false,
             "moduleType":             "SN",
@@ -833,6 +876,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
             this.visibleAttachmentSettings,
             this.specificInstructionAttachmentSettings
         ];
+        this.domain.allAttachmentBarComponents = [this.visibleAttachement, this.specificInstructionAttachment];
     }
 
     saveVisibleAttachment ( attachmentGrp ) {
@@ -873,14 +917,16 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
             
             if (this.domain.screenIsViewOnly || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit)) {
                 $('.note-editable').attr('contenteditable', "false");
-                    this.summernoteDisabled = true;
+                   // this.summernoteDisabled = true;
+                    $('#summernote').summernote('disable');
                 this.enableSummerNoteFullScreenButton();
             } else {
                 $('.note-editable').attr('contenteditable', "true");
                 $('.note-editable').on('drop', (event) => {
                     event.preventDefault();
                 });
-                    this.summernoteDisabled = false;
+                $('#summernote').summernote('enable');
+                //this.summernoteDisabled = false;
                
             }
             this.domain.isDataModified = false;
@@ -938,7 +984,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal("#specificInstructionDetailsWarningModal");
                     } else {
-                        if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction() && (this.domain.isCreatingNewSpecificInstruction == true || this.domain.isSpecficInstructionAddToPlan == true)) {
+                        if (this.isInMfgPlanSpecificInstruction() && (this.domain.isCreatingNewSpecificInstruction == true || this.domain.isSpecficInstructionAddToPlan == true)) {
                             this.domain.dispatchEvent("HIDE_HEADER");
                         }
                         this.domain.isCreatingNewSpecificInstruction = false;
@@ -998,14 +1044,14 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     }
 
     getElementIdFromID(id) {
-        return id && isNaN(id) ? id.split('-', 1)[0] : id;
+        return id && isNaN(id) ? id.substring(7) : id;
     }
 
     updateHtml5ToSave() {
         let saveHtml:any = "";
         //saveHtml = angular.copy(this.specificInstructionRecord.specificInstruction);
-        //saveHtml = $('#summernote').summernote('code');
-        saveHtml = document.getElementById("summernote")?.innerHTML;
+        saveHtml = $('#summernote').summernote('code');
+        //saveHtml = document.getElementById("summernote")?.innerHTML;
         var elements = document.getElementsByClassName("customElement");
         for (var i = 0; i < elements.length; i++) {
             if (this.getElementIdFromID(elements[i].id) != 0) {
@@ -1030,7 +1076,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
             // all other html elements need to be cleared before saving, they will be added on runtime while rendering the instructon
             let startIdx = saveHtml.indexOf('<span style="padding-top:12px"');
             //closing tags of tipquai
-            let closingString = "</tipqaui></span></span></span></span>";
+            let closingString = "</tip-qa-ui></span></span></span></span>";
             let endIdx = saveHtml.substring(startIdx).indexOf(closingString);
             saveHtml = saveHtml.replace(saveHtml.substring(startIdx, startIdx + endIdx + closingString.length), "");
         }
@@ -1123,7 +1169,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     }
 
     updateOperationRevisionForTemplates(operationRecord) {
-        if (this.specificInstructionComponent.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == operationRecord.planNumber
+        if (this.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == operationRecord.planNumber
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
                 let params = {
@@ -1138,7 +1184,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
             }
         } else if (!operationRecord.planNumber && !operationRecord.planRevision) { // checking both null and 0
             let formParams = {
-                "isFromMfgPlan":   this.specificInstructionComponent.isFromMfgPlan,
+                "isFromMfgPlan":   this.isFromMfgPlan,
                 "operationRecord": operationRecord
             };
             this.operationUpdateFormComponent.showOperationUpdateFormWarningModal();
@@ -1275,16 +1321,18 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     }
 
     getDataSegmentHtml(isAuditTrail, fillElementId) {
+        //| filter:{elementId:${fillElementId}}
+        //| filter:{id:'${fillElementId}'}:true
         let html = "";
         if (isAuditTrail) {
-             html = `<span style="padding-top:12px"><span *ngFor="let element of auditTrailCustomDataCaptureView | filter:{elementId:${fillElementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`;
+             html = `<span style="padding-top:12px"><span *ngFor="let element of auditTrailCustomDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
              if (isNaN(fillElementId)) {
-                 html = `<span style="padding-top:12px"><span *ngFor="let element of auditTrailCustomDataCaptureView | filter:{id:'${fillElementId}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`;
+                 html = `<span style="padding-top:12px"><span *ngFor="let element of auditTrailCustomDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="true" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
              }
         } else {
-             html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView | filter:{elementId:${fillElementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`;
+             html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
              if (isNaN(fillElementId)) {
-                 html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView | filter:{id:'${fillElementId}'}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tipqaui element="element" lang="vm.vari[0]"></tipqaui>${this.extraElementArguments()}</span></span></span></span><br>`;
+                 html = `<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>`;
              }
         }
         return html;
@@ -1297,9 +1345,11 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
             let elemId = this.getElementIdFromID(fillElements[n].id);
             if (elemId != 0) {
                 let html = this.getDataSegmentHtml(isAuditTrail, fillElements[n].id);
-                let element = document.getElementById(fillElements[n].id);
+               // let element = document.getElementById(fillElements[n].id);
+                let element = this.elementRef.nativeElement.querySelector('#element'+fillElements[n].id);
+                this.renderer.appendChild(element.parentNode, html);
                 // element = angular.element(element);
-                 element?.append(html);
+                // element?.append(html);
                 // html = self.$compile(html)(self.$scope);
             }
             self.domain.cancelDataModified(self);
@@ -1341,7 +1391,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
             if ( this.specificInstructionRecord.RStatus == 'I' && this.originalRStatus == 'A') {
                 this.domain.currentSelectedSpecificInstructionRecord = {};
                 this.specificInstructionRecord = {};
-                if (this.specificInstructionComponent.isInMfgPlanSpecificInstruction()) {
+                if (this.isInMfgPlanSpecificInstruction()) {
                     this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
                 } else {
                     this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructionlist');
@@ -1384,10 +1434,13 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     }
 
     addDataSegment() {
-        let findFormParams = {
-            "appliesTo": "OPERATION"
-        };
-        this.dataSegmentFindFormComponent.showFindForm(findFormParams, false, true, true, false);
+        this.dataSegmentFindFormComponent.loadComponent()
+        .then(element => {
+            let findFormParams = {
+                "appliesTo": "OPERATION"
+            };
+            element.showFindForm(findFormParams, false, true, true, false);
+        });
     }
 
     openAssetFamilyFindForm () {
@@ -1550,13 +1603,15 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
                 if (correspondingElemInCustomArray) {
                     allowAdd = false;
                 } else {
-                    let htmlElem = document.getElementById(elementToView.id);
-                    // htmlElem = angular.element(htmlElem);
-                     htmlElem?.remove();
+                    let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elementToView.id);
+                     //htmlElem = angular.element(htmlElem);
+                     this.renderer.removeChild(htmlElem.parentNode, htmlElem);
                 }
             }
         }
         if (allowAdd) {
+            //| filter:{id:'${elementToView.id}'}:true
+            //| filter:{elementId:${elementToView.elementId}}
             let existsInCapture = false;
             this.customDataCaptureView.forEach(element => {
                 if (element.id == elementToView.id) {
@@ -1567,17 +1622,28 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
                 this.customDataCaptureView.push(elementToView);
             }
         
-            let htmlCode = '<br><span id="' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
+            let htmlCode = '<br><span id="element' + elementToView.id + '" class="customElement" contenteditable="false" [(ngModel)]="input" >';
+            $('#summernote').summernote('pasteHTML', htmlCode);
+            // const parent = this.elementRef.nativeElement.querySelector('.note-editable');
+            // const child = this.renderer.createElement('div');
+            // this.renderer.setProperty(child, 'innerHTML', htmlCode);
+            // const appendedChild = parent.appendChild(child);
+            setTimeout(() =>{
+                let html: string;
+                if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
+                html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
+                } else {
+                html = `<span *ngFor="let element of customDataCaptureView"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span><br>`;
+                }
+                const htmlElement = this.renderer.createElement('span');
+                this.renderer.setProperty(htmlElement, 'innerHTML', html);
 
-           // let html = '<span>element rendering</span>'
-             let html = '<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>';
-            if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id)) {
-                html = '<span style="padding-top:12px"><span *ngFor="let element of customDataCaptureView | filter:{id:${elementToView.id}}:true"><span class="row"><span class="col-md-1"></span><span class="col-md-2"><span class="form-control-feedback glyphicon glyphicon-remove pull-left" [hidden]="screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="deleteElement(element)"></span></span><span class="col-md-9"></span></span><span class ="row"><span class="col-md-12"><tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>${this.extraElementArguments()}</span></span></span></span><br>';
-            }
-            html += "</span></br>";
-            htmlCode += html;
-            this.htmlElementTemp = htmlCode;
-        
+                const element = this.renderer.selectRootElement('#element' + elementToView.id);
+                this.renderer.appendChild(element, htmlElement);
+                // const htmlElement = this.renderer.createElement('div');
+                // this.renderer.setProperty(htmlElement, 'innerHTML', html);
+                
+            }, 0);
         } else {
             this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
             showModal("#specificInstructionDetailsWarningModal");
@@ -1597,14 +1663,14 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
 		                <label>{{vari[0].REQUIRED}}</label>
                     </div>
                     <div class='col-xs-12' >
-                        <tip-grid-angular #customDataCalcGridComponent
+                        <tip-grid #customDataCalcGridComponent
                             [gridContainer]="customDataCalcGridContainer"
                             [gridconfig]="customDataCalcGridConfig"
                             [stateGenericName]="customDataCalcGridGenericName"
                             [results]="customDataCalcGridData[element.elementId]"
                             [lang]= "vari[0]"
                             >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -1617,14 +1683,14 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
                         <div class="col-sm-8 col-xs-8"><input type="text" class="form-control" [(ngModel)]="element.label" readonly/></div>
                     </div>
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tip-grid-angular #timeLapseEventListGridComponent
+                        <tip-grid #timeLapseEventListGridComponent
                             [gridContainer]= "element.timeLapseEventListGridConainer" 
                             [gridConfig]= "element.timeLapseEventListGridConfig" 
                             [results]= "element.attributes" 
                             [stateGenericName]= "element.timeLapseEventListGenericName"
                             [lang]= "vari[0]"
                             >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -2076,7 +2142,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
                         });
                         valueChangedSuper(args);
                         //enable summernote?
-                      //  $('#summernote').summernote('insertText', '');
+                        $('#summernote').summernote('insertText', '');
                     };
                 }
             }
@@ -2106,7 +2172,7 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.specificInstructionComponent.checkGoingToStateToSaveModifiedData(transitionInfo) && (this.domain.isDataModified || this.domain.isCreatingNewSpecificInstruction)) {
+                if (this.checkGoingToStateToSaveModifiedData(transitionInfo) && (this.domain.isDataModified || this.domain.isCreatingNewSpecificInstruction)) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     showModal('#specificInstructionDetailsWarningModal');
                 }
@@ -2318,7 +2384,9 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
                     let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);
                     toBeDeletedElems.forEach(elem => {
                         this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(elem), 1);
-                        let htmlElem = document.getElementById(elem.id);
+                        //let htmlElem = document.getElementById(elem.id);
+                        let htmlElem = this.elementRef.nativeElement.querySelector('#element'+elem.id);
+                        this.renderer.removeChild(htmlElem.parentNode, htmlElem);
                         // htmlElem = angular.element(htmlElem);
                         // htmlElem.remove();
                     });
@@ -2332,15 +2400,16 @@ export class SpecificInstructionDetailsComponent extends BaseComponentController
     }
 
     setFocusAtCursorPosition() {
-        // $('#summernote').summernote('editor.saveRange');
-        // $('#summernote').summernote('editor.restoreRange');
-        // $('#summernote').summernote('editor.focus');
+        $('#summernote').summernote('editor.saveRange');
+        $('#summernote').summernote('editor.restoreRange');
+        $('#summernote').summernote('editor.focus');
     }
 
     enableSummerNoteFullScreenButton() {
         $('.btn-fullscreen').attr('disabled', "false");
         $('.btn-fullscreen').removeClass('disabled');
     }
-}
+
+}   
 
 

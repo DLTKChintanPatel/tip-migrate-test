@@ -12,7 +12,7 @@ export class CustomerMasterCommonController extends BaseComponentController {
     domain: CustomerMasterDomain;
 
     constructor(name: string, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, customerMasterDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, customerMasterDomain, tipSharedService);
         this.domain = customerMasterDomain;
         this.setAccess();
     }

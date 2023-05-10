@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { UIRouter } from "@uirouter/core";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GTaskPlanTemplateUpperResponseDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
@@ -15,19 +15,19 @@ import { DmTaskPlanTemplateService } from "./dmTaskPlanTemplate.service";
     templateUrl: './dmTaskPlanTemplate.html'
   })
 export class DmTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: DmTaskPlanTemplateDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(dataService: DataService, dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, uiRouter : UIRouter,
+    constructor(angularDataService: AngularDataService, dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, uiRouter : UIRouter,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private dmTaskPlanTemplateService: DmTaskPlanTemplateService) {
-        super("dmTaskPlanTemplate", dataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
+        super("dmTaskPlanTemplate", angularDataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
 
         this.domain = dmTaskPlanTemplateDomain;
-        this.dataService = dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.domain.fromModuleChanged = this.domain.fromModule != uiRouter.globals.params.module;
     }
 

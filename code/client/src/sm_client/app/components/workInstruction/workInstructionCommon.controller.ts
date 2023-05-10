@@ -8,6 +8,7 @@ import { showModal } from "../../utils/htmlComponentUtils";
 
 import BaseComponentController from '../baseComponent.controller';
 import { WorkInstructionDomain } from "./workInstruction.domain"
+import { map } from 'rxjs/operators';
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
@@ -17,7 +18,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     //@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
 
     constructor(public name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
         this.activate();
     }
     
@@ -152,21 +153,21 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             'goperationHistPk': selectedOpStep.goperationHistPk
 
         };
-        this.dataService.getWorkInstructionList( params )
-            .then( data => {
+        this.angularDataService.getWorkInstructionList( params ).pipe(map(response => response.body))
+            .subscribe( data => {
                 $log.info( 'workInstruction: ', data );
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                if ( data?.message ) {
+                    this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
-                    this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
+                    this.domain.workInstructions.specificInstructionList = data?.specInstructionList;
                     if (this.objectIsEmpty(this.domain.workInstructions.specificInstructionList)
                         || this.domain.workInstructions.specificInstructionList.length == 0) {
                         if (this.domain.workInstructions.queryType == 'routing') {
                             params.routeCode = null;
                             params.routeNumber = null;
-                            this.dataService.getWorkInstructionList(params).then(result => result.data)
-                                .then(data2 => {
+                            this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
+                                .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
                                     this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
@@ -181,8 +182,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                             params.workOrder = selectedRecord ? selectedRecord.workOrder : null;
                             params.routeCode = selectedRecord.templateRouteCodeUsed;
                             params.routeNumber = selectedRecord.templateRouteNumberUsed;
-                            this.dataService.getWorkInstructionList(params).then(result => result.data)
-                                .then(data2 => {
+                            this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
+                                .subscribe(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
                                     this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
                                     if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
@@ -278,15 +279,15 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.getWoOpStepRel( params )
-            .then( data => {
+        this.angularDataService.getWoOpStepRel( params ).pipe(map(response => response.body))
+            .subscribe( data => {
                 $log.info( 'operationList: ', data );
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                if ( data.message ) {
+                    this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
                     deferred.reject(false);
                 } else {
-                    this.domain.workInstructions.opListGridData = data.data.woOpStepList;
+                    this.domain.workInstructions.opListGridData = data.woOpStepList;
                     this.domain.dispatchEvent("OP_STEP_LIST_CHANGED");
                     deferred.resolve(true);
                 }
@@ -302,14 +303,14 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             "planRevision": selectedRecord ? selectedRecord.planRevision : null,
             "workOrder":    selectedRecord ? selectedRecord.workOrder : null,
         };
-        this.dataService.getWorkinstructionListForWorkOrder( params )
-            .then( data => {
+        this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(response => response.body))
+            .subscribe( data => {
                 $log.info( 'workInstruction: ', data );
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                if ( data.message ) {
+                    this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
-                    this.domain.workInstructions.specificInstructionList = data.data.specInstructionList;
+                    this.domain.workInstructions.specificInstructionList = data.specInstructionList;
                 }
             } );
     }

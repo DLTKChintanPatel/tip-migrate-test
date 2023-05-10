@@ -3,7 +3,6 @@
 
 import { Component, Input, OnInit } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import DataService from "src/sm_client/app/common/dataservice/dataService";
 import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -22,7 +21,7 @@ export class AccessControlModuleComponent {
     name: string;
     parantScope: any;
     accessControlModuleService: AccessControlModuleService;
-    dataService: AngularDataService;
+    angularDataService: AngularDataService;
     securityGroup: string;
     selectedModule: string;
 
@@ -30,9 +29,9 @@ export class AccessControlModuleComponent {
         angularDataService: AngularDataService) {      
         this.name = 'accessControlModule';
         this.accessControlModuleService = accessControlModuleService;
-        this.dataService = angularDataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {

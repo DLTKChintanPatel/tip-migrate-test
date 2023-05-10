@@ -1,14 +1,15 @@
+<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4">
-            {{vm.vari[0].VIEW_TRANSACTIONS}}
+            {{vari[0].VIEW_TRANSACTIONS}}
         </div>
         <div class="col-md-4">
-            <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.screenIsViewOnly" ng-click="vm.printMaterialLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">
-                {{vm.vari[0].PRINT_LABEL}}
+            <button class="btn btn-md bg-primary" type="button" [disabled]="screenIsViewOnly" (click)="printMaterialLabel()" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">
+                {{vari[0].PRINT_LABEL}}
             </button>
-            <button class="btn btn-primary" ng-disabled="!vm.allowViewOverride()" ng-click="vm.showViewOverrideList()">
-                {{vm.vari[0].VIEW_OVERRIDE}}</button>
+            <button class="btn btn-primary" [disabled]="!allowViewOverride()" (click)="showViewOverrideList()">
+                {{vari[0].VIEW_OVERRIDE}}</button>
         </div>
     </div>
 </div>
@@ -16,10 +17,10 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active">
-                <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.viewtransactions.viewtransactionslist" aria-controls="tab_disposition"
+            <li role="presentation" uiSrefActive="active">
+                <a id="tab_1" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.viewtransactions.viewtransactionslist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vm.vari[0].LIST}}
+                    {{vari[0].LIST}}
                 </a>
             </li>
         </ul>

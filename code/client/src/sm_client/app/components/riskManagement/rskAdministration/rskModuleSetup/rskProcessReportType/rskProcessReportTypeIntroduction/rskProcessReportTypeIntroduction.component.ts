@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {UIRouter} from '@uirouter/angular';
 import { RskProcessReportTypeIntroductionService } from './rskProcessReportTypeIntroduction.service';
 import {RskProcessReportTypeDomain} from '../rskProcessReportType.domain';
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {RskProcessReportTypeCommonController} from "../rskProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -23,7 +23,7 @@ import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
   })
 export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RskProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,16 +33,16 @@ export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommon
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
-    constructor(rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService, dataService: DataService,
+    constructor(rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskProcessReportTypeIntroduction", dataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("rskProcessReportTypeIntroduction", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
         
         this.rskProcessReportTypeIntroductionService = rskProcessReportTypeIntroductionService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = rskProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

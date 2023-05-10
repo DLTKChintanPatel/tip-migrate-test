@@ -12,7 +12,7 @@
         </div>
 
         <div>
-            <tip-grid-angular #approvalsGrid
+            <tip-grid #approvalsGrid
                 [gridContainer]= "chApprovalsGridContainer"
                 [gridConfig]= "chApprovalsGridConfig"
                 [results]= "chApprovalsGridData"
@@ -24,7 +24,7 @@
                     templateName: 'approvedbyDrillDown',
                     template: approvedbyDrillDown
                 }]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
         <br/>
         <div>
@@ -234,14 +234,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #loginIdGrid
+                        <tip-grid #loginIdGrid
                             [gridContainer]="loginIdGridContainer"
                             [gridConfig]="loginIdGridConfig"
                             [results]="loginIdGridData"
                             [stateGenericName]="loginIdGridGenericName"
                             [lang]="vari[0]"
                             [gridHelper]="loginIdGridHelper">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -263,14 +263,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #loginIdGrid
+                        <tip-grid #loginIdGrid
                             [gridContainer]="loginIdGridContainer"
                             [gridConfig]="loginIdGridConfig"
                             [results]="loginIdGridData"
                             [stateGenericName]="loginIdGridGenericName"
                             [lang]="vari[0]"
                             [gridHelper]="loginIdGridHelper">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -292,14 +292,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #loginIdGrid
+                        <tip-grid #loginIdGrid
                             [gridContainer]="loginIdGridContainer"
                             [gridConfig]="loginIdGridConfig"
                             [results]="loginIdGridData"
                             [stateGenericName]="loginIdGridGenericName"
                             [lang]="vari[0]"
                             [gridHelper]="loginIdGridHelper">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -321,14 +321,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #loginIdGrid
+                        <tip-grid #loginIdGrid
                             [gridContainer]="loginIdGridContainer"
                             [gridConfig]="loginIdGridConfig"
                             [results]="loginIdGridData"
                             [stateGenericName]="loginIdGridGenericName"
                             [lang]="vari[0]"
                             [gridHelper]="loginIdGridHelper">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -344,9 +344,11 @@
     <div class="cell-findform-editbox">
         {{options.data.approvedby}}
         <i *ngIf="options.data.approvedby" 
-            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownApprovedBy(options.rowIndex)"></i>
+            class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.data.approvedby, vari[0].TRANSACTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
     </div>
 </ng-template>
+
+<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
 
 <!-- <tipreassigneefindform lang='vari[0]' pagescope='vm' ng-if='domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform> -->
 <!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm' ng-if='domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->

@@ -2,7 +2,7 @@
 <div class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-12 col-sm-12 col-xs-12">
-            <tip-grid-angular #segmentRelationGrid
+            <tip-grid #segmentRelationGrid
                               [gridContainer]="eventSegmentRelListGridContainer"
                               [gridConfig]= "eventSegmentRelListGridConfig"
                               [results]= "eventSegmentRelList"
@@ -12,7 +12,7 @@
                               {templateName: 'relatedPNViewTemplate', template: relatedPNViewTemplate},
                               ]"
                 [lang]= "vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -32,14 +32,14 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #partsRelationModalGrid
+                        <tip-grid #partsRelationModalGrid
                             [gridContainer]="eventSegmentRelPartsListGridContainer"
                             [gridConfig]="eventSegmentRelPartsListGridConfig"
                             [results]="eventSegmentRelPartsList"
                             [stateGenericName]="eventSegmentRelPartsListGenericName"
                             [gridHelper]="partRelationGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>

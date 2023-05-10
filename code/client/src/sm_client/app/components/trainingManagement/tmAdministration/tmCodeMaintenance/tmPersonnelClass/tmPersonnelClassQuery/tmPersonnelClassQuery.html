@@ -12,19 +12,21 @@
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" attr.title="{{vari[0].PERSONNEL_CLASS}}" >{{vari[0].PERSONNEL_CLASS}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.personnelClass" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_CLASS, 'Personnel_Class', 'a111f3dd4673eac698bb1447d8feaa7c7fdebaaaad7935f1a17718fd0a8c8808:1')">
+    <div class="white-bk" (keyup.enter)="queryData()">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].PERSONNEL_CLASS}}" >{{vari[0].PERSONNEL_CLASS}}</label>
+                    <input type="text" maxlength="20" class="form-control uppercase" [(ngModel)]="domain.queryData.personnelClass" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_CLASS, 'Personnel_Class', 'a111f3dd4673eac698bb1447d8feaa7c7fdebaaaad7935f1a17718fd0a8c8808:1')">
+                </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-sm-12">
-            <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}" >{{vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.personnelClassDesc" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a111f3dd4673eac698bb1447d8feaa7c7fdebaaaad7935f1a17718fd0a8c8808:2')">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                <div class="equal-margin has-feedback">
+                    <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}" >{{vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.personnelClassDesc" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'a111f3dd4673eac698bb1447d8feaa7c7fdebaaaad7935f1a17718fd0a8c8808:2')">
+                </div>
             </div>
         </div>
     </div>

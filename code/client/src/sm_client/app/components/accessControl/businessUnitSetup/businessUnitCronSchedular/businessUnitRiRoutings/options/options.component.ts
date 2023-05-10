@@ -86,7 +86,7 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
             if (data.message) {
                 let warningMessage = data.message;
                 
-                this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                
                 hideModal("#interfaceProfileModal")
@@ -124,7 +124,7 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     // this.recordEdited = false;
                     this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(data.agentInfo, 'agentOptions.tRiRoutingsOptions', {}));

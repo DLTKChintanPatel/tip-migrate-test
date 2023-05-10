@@ -7,7 +7,7 @@ import lodash from 'lodash';
 import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/AcExportLicenseDetailDTO.model';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -22,7 +22,7 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
     templateUrl: './exportLicenseCountryCodeRel.html'
 })
 export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -51,7 +51,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         super("exportLicenseCountryCodeRel", exportLicenseCountryCodeRelDomain, tipSharedService, exportLicenseCountryCodeRelService);
 
         this.domain = exportLicenseCountryCodeRelDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.multiSelectCountryCodeFindForm = false;
         this.countryCodeRelationList = [];
@@ -83,7 +83,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
     }
 
     ngAfterViewInit() {
-        this.countryCodeRelationListGridHelper = new GridHelper(this.dataService, this.countryCodeRelationListGridContainer, 
+        this.countryCodeRelationListGridHelper = new GridHelper(this.angularDataService, this.countryCodeRelationListGridContainer, 
                 this.countryCodeRelationListGenericName, this.dataGrid.getGridInstance());
         this.countryCodeRelationListGridConfig = this.countryCodeExportRelGetGridConfig();
         this.loadAllGridData();

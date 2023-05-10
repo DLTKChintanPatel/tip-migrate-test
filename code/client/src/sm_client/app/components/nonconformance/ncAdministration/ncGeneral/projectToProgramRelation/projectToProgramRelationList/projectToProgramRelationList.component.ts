@@ -12,7 +12,7 @@ import {GenericCodeMaintenanceUtils} from "../../../../../codeMaintenance/generi
 import {CodeMaintenanceGridInfo} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {TempEmptyModel} from "../../../../../../common/dataservice/domain/tempEmptyModel.model";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import DataService from "../../../../../../common/dataservice/dataService";
+import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { ProjectToProgramRelationCommonController } from '../projectToProgramRelationCommon.controller';
 import { ProjectToProgramRelationService } from '../projectToProgramRelation.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -26,15 +26,15 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
 export class ProjectToProgramRelationList extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     projectToProgramRelationListService: ProjectToProgramRelationListService;
     domain: ProjectToProgramRelationDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralProjectDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(projectToProgramRelationListService: ProjectToProgramRelationListService, dataService: DataService,
+    constructor(projectToProgramRelationListService: ProjectToProgramRelationListService, angularDataService: AngularDataService,
         projectToProgramRelationDomain: ProjectToProgramRelationDomain, projectToProgramRelationService : ProjectToProgramRelationService,
         uiRouter : UIRouter, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
-        super("projectToProgramRelationList", projectToProgramRelationService, dataService, messageDialogBoxService, uiRouter, projectToProgramRelationDomain, tipSharedService);
+        super("projectToProgramRelationList", projectToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, projectToProgramRelationDomain, tipSharedService);
 
         this.projectToProgramRelationListService = projectToProgramRelationListService;
 
@@ -42,9 +42,9 @@ export class ProjectToProgramRelationList extends ProjectToProgramRelationCommon
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROJECT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME;
 
         this.domain = projectToProgramRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -52,7 +52,7 @@ export class ProjectToProgramRelationList extends ProjectToProgramRelationCommon
     }
 
     ngAfterViewInit() {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralProjectDataDTO, ProjectToProgramRelationDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralProjectDataDTO, ProjectToProgramRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
             this.projectToProgramRelationListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

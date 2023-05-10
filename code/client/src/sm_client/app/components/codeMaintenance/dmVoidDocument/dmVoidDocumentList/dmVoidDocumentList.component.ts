@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DmVoidDocumentListService } from './dmVoidDocumentList.service';
 import {DmVoidDocumentDomain, DmVoidDocumentDomainEventTypes} from '../dmVoidDocument.domain';
 import {UIRouter} from '@uirouter/angular';
@@ -22,15 +22,15 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 export class DmVoidDocumentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmVoidDocumentListService: DmVoidDocumentListService;
     domain: DmVoidDocumentDomain;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(dmVoidDocumentListService: DmVoidDocumentListService, dataService: DataService,
+    constructor(dmVoidDocumentListService: DmVoidDocumentListService, angularDataService: AngularDataService,
         dmVoidDocumentDomain: DmVoidDocumentDomain, 
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmVoidDocumentList", dataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
+        super("dmVoidDocumentList", angularDataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
 
         this.dmVoidDocumentListService = dmVoidDocumentListService;
 
@@ -39,9 +39,9 @@ export class DmVoidDocumentList extends BaseComponentController implements OnIni
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_VOID_DOCUMENT_GRID_GENERIC_NAME;
 
         this.domain = dmVoidDocumentDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
 
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +50,7 @@ export class DmVoidDocumentList extends BaseComponentController implements OnIni
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, DmVoidDocumentDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, DmVoidDocumentDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.dmVoidDocumentListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

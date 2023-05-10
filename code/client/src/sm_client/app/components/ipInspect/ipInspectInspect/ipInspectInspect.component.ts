@@ -7,7 +7,7 @@ import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 
-import {NotificationService} from "../../../common/notification/notification.svc";
+import {NotificationService} from "../../../common/notification/notification.service";
 import {IpCritRequiredToolsExtended, IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectService} from "../ipInspect.service";
@@ -45,6 +45,7 @@ import { map } from 'rxjs/operators';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
+import { FocusedCellChangedEvent } from 'devextreme/ui/data_grid';
 var inputElem = null;
 
 @Component({
@@ -201,8 +202,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.ipInspectInspectionGridGenericName = 'ipInspectInspectionGridGenericName';
         this.ipFaiDetailGridContainer = 'ipFaiDetailGridContainer';
         this.ipToolUsageGridContainer = 'ipToolUsageGridContainer';
-        this.RIToolListingGridContainer = this.enums.RI_TOOL_USAGE_GRID_CONTAINER;
-        this.RIToolUsageGridGenericName = this.enums.RI_TOOL_USAGE_GRID_GENERIC_NAME;
+        this.RIToolListingGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TOOL_USAGE_GRID_CONTAINER;
+        this.RIToolUsageGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_TOOL_USAGE_GRID_GENERIC_NAME;
         this.domain.selectedCriteria = {} as InspectionCriteriaDTO;
         this.domain.selectedRowIndex = 0;
         this.reqToolListingData = [];
@@ -315,7 +316,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.attachmentBarSetup();
             this.getEditorConfigForIns();
             this.getEditorConfigForResult()
-            this.ipInspectInspectionGridHelper = new GridHelper(this.dataService,this.ipInspectInspectionGridContainer, this.ipInspectInspectionGridGenericName, this.dataGrid.getGridInstance());
+            this.ipInspectInspectionGridHelper = new GridHelper(this.angularDataService,this.ipInspectInspectionGridContainer, this.ipInspectInspectionGridGenericName, this.dataGrid.getGridInstance());
             this.ipOperationToCommRelGridDataSource = new TipGridDataSource(
             this.domain.getOriginalInspectionGridDataList.bind(this.domain),
             this.domain.getCurrentInspectionGridDataList.bind(this.domain),
@@ -851,6 +852,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }
             e.component.refresh();
             e.component.repaint();
+        };
+        gridConfig.onFocusedCellChanged = (e: FocusedCellChangedEvent<InspectionSaveCritDTO, InspectionSaveCritDTO>) => {
+            $log.info( 'onFocusedCellChanged', e );
+            let alreadySelected = (e.row.data.numResultSn == this.domain.selectedCriteria.numResultSn && e.row.data.businessUnit == this.domain.selectedCriteria.businessUnit);
+            if (!alreadySelected) {
+                e.component.selectRows([e.row.key], false);
+            }
         };
         gridConfig.stateStoring = this.ipInspectInspectionGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.ipInspectInspectionGridHelper.getToolBarConfig(gridConfig.columns);
@@ -1431,11 +1439,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.resultRemarksAttachSettings );
         this.setupAttachBars( this.instructionEditAttachSettings );
-        this.domain.allAttachmentBarSettings = [
-            this.faiAttachSettings,
-            this.instructionAttachSettings,
-            this.resultRemarksAttachSettings,
-            this.instructionEditAttachSettings
+        this.domain.allAttachmentBars = [
+            this.faiCommentsAttachment,
+            this.instructionsCommentsAttachment,
+            this.resultsCommentsAttachment,
+            this.instructionEditAttachment
         ];
     }
 
@@ -1715,11 +1723,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     getMemoText(mtsn) {
 
         if (!mtsn || mtsn == 0) {
-            return new Promise<string>((resolve) => {
+            return new Promise<any>((resolve) => {
                 resolve('');
             });
         }
-        return new Promise<string>((resolve, reject) => {
+        return new Promise<any>((resolve, reject) => {
             let riMemoTextRequestDTO = {
                 "moduleType":   "IP",
                 "rStatus":      "A",

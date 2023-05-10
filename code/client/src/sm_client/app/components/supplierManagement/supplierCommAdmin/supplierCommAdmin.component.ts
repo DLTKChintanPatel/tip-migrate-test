@@ -22,7 +22,7 @@ export class SupplierCommAdmin extends SupplierCommAdminCommonController impleme
         super("supplierCommAdmin", supplierCommAdminDomain, tipSharedService);
 
         this.domain = supplierCommAdminDomain;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.supplierCommAdminService = supplierCommAdminService;
         this.tipSharedService = tipSharedService;
     }

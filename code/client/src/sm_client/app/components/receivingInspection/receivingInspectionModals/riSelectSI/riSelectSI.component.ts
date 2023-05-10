@@ -4,7 +4,7 @@ import { ReceivingInspectionCommonController } from '../../receivingInspectionCo
 import { OnInit, OnDestroy, AfterViewInit, Input, Output, EventEmitter, ViewChild, ElementRef, Component } from '@angular/core';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.svc';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiSelectSIService } from './riSelectSI.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
@@ -35,8 +35,8 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
 
     ngOnInit(): void {
          super.onInit();
-        this.riSelectSIListGridContainer = this.enums.RI_SELECT_SI_LIST_GRID_CONTAINER;
-        this.riSelectSIListGenericName = this.enums.RI_SELECT_SI_LIST_GENERIC_NAME;
+        this.riSelectSIListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_SELECT_SI_LIST_GRID_CONTAINER;
+        this.riSelectSIListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_SELECT_SI_LIST_GENERIC_NAME;
     }
     ngOnDestroy(): void {
        super.onDestroy();
@@ -128,7 +128,7 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
                // this.parentscope[this.okfunction](row);
                 this.okfunction.emit(row);
             } else {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage('RECEIVER_QUANTITY_GREATER_THAN_SI_QUANTITY'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('RECEIVER_QUANTITY_GREATER_THAN_SI_QUANTITY'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                       //this.parentscope[this.okfunction](row);
                       this.okfunction.emit(row);

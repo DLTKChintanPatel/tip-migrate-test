@@ -2,11 +2,11 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum" (click)="openCommonCriteriaFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum || !canEditCommCritRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)" (click)="openCommonCriteriaFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" [disabled]="relationDataEdited == true || domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum "
+                <button class="btn" [disabled]="relationDataEdited == true || domain.viewOnly || !domain.currentSelectedRecord || !domain.currentSelectedRecord.commRefNum || !canEditCommCritRelationRecordBasedOnBu(domain.currentSelectedRecord.businessUnit)"
                     (click)="addCriteriaRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
@@ -27,7 +27,7 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid-angular 
+            <tip-grid 
                 [gridContainer]="procedureToCommonCodeRelGridContainer"
                 [gridConfig]="procedureToCommCodeRelGridConfig"
                 [results]="procedureToCommonRelationGridData"
@@ -38,7 +38,7 @@
                     {templateName: 'critCodeEditTemplate', template: critCodeEditTemplate}
                 ]"
                 [lang]="vari[0]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
     </div>
 </div>

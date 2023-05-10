@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIRouter } from '@uirouter/angular';
 import lodash from 'lodash';
 import moment from 'moment';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { IpFirstPassYieldReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFirstPassYieldReportRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
@@ -50,9 +50,9 @@ export class FirstPassYield extends BaseComponentController implements OnInit, O
   @ViewChild(ProjectFindFormComponent) projectFindFormComponent : ProjectFindFormComponent;
   @ViewChild(ProgramFindFormComponent) programFindFormComponent : ProgramFindFormComponent;
 
-  constructor(private firstPassYieldService: FirstPassYieldService, dataService: DataService, 
+  constructor(private firstPassYieldService: FirstPassYieldService, angularDataService: AngularDataService, 
     uiRouter : UIRouter, tipSharedService: TipSharedService) {
-    super("firstpassyield", dataService, uiRouter, null, tipSharedService);
+    super("firstpassyield", angularDataService, uiRouter, null, tipSharedService);
   }
 
   ngOnInit(): void {

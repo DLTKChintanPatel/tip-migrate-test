@@ -36,7 +36,7 @@
                         <label>{{vari[0].COMPLAINT_QUANTITY}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
+                        <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"
                         [(ngModel)]="domain.currentSelectedRecord.dfltChQtyCh" max="99999999999999" onkeypress="if(this.value.length == 14) return false;"
                         (focus)="helpModalListener(vari[0].COMPLAINT_QUANTITY, 'Quantity', 'dd56572b51103ca79502bea893df2a3fd264c11b20e1726ea8b69bf6fc91cd3d:4')" >
                     </div>

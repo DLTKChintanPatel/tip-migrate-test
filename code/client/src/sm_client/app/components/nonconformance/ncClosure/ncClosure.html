@@ -67,13 +67,13 @@
                 [options]="sortableOptionsStandardView"
                 *ngIf="isFromNcUIConfig || (standardView && standardView.length > 0)">
                 <div class="form-group col-xs-12 col-sm-6 col-md-6" [hidden]="isNcNonTraceable">
-                    <tip-grid-angular 
+                    <tip-grid 
                         #serialAssignGrid
                         [gridContainer]="serialAssignGridContainer"
                         [gridConfig]="serialAssignGridConfig"
                         [lang]="vari[0]"
                         [results]="serialAssignGridData"
-                    ></tip-grid-angular>
+                    ></tip-grid>
                 </div>
                 <div *ngFor="let element of standardView"
                     class="tip-ui-sortable-item"
@@ -109,13 +109,13 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                             #loginIdGrid
                             [gridContainer]="loginIdContainer"
                             [gridConfig]="loginIdGridConfig"
                             [lang]="vari[0]"
                             [results]="loginIdGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -142,13 +142,13 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <span>{{vari[0].UNASSIGNED}}</span>
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #traceGrid
                                     [gridContainer]="traceGridContainer"
                                     [gridConfig]="traceGridConfig"
                                     [lang]="vari[0]"
                                     [results]="traceGridData">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -172,13 +172,13 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <span>{{vari[0].ASSIGNED}}</span>
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #assignGrid
                                     [gridContainer]="assignGridContainer"
                                     [gridConfig]="assignGridConfig"
                                     [lang]="vari[0]"
                                     [results]="assignGridData">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>
@@ -212,13 +212,13 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-grid-angular 
+                                <tip-grid 
                                     #standardClosureGrid
                                     [gridContainer]="standardClosureGridContainer"
                                     [gridConfig]="standardClosureGridConfig"
                                     [lang]="vari[0]"
                                     [results]="standardClosureGridData">
-                                </tip-grid-angular>
+                                </tip-grid>
                             </div>
                         </div>
                     </div>

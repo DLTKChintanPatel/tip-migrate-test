@@ -2,7 +2,7 @@
 'use strict';
 import { Component,  ElementRef,  OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import {UIRouter} from '@uirouter/angular';
 import {RiDefaultCriteriaService} from './riDefaultCriteria.service';
@@ -35,7 +35,7 @@ import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriter
   })
 export class RiDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy{
     riDefaultCriteriaService: RiDefaultCriteriaService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: RiDefaultCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -105,14 +105,14 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     gdtPrimaryList: string[];
     constructor(riDefaultCriteriaService: RiDefaultCriteriaService, 
         riDefaultCriteriaDomain: RiDefaultCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riDefaultCriteria", tipSharedService.dataService, tipSharedService.uiRouter, riDefaultCriteriaDomain, tipSharedService);
+        super("riDefaultCriteria", tipSharedService.angularDataService, tipSharedService.uiRouter, riDefaultCriteriaDomain, tipSharedService);
 
         this.domain = riDefaultCriteriaDomain;
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.riDefaultCriteriaService = riDefaultCriteriaService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.uiRouter;
     }
 
@@ -134,7 +134,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
 
     ngAfterViewInit() {
         this.initAttachmentBars();
-        this.riDefaultCriteriaHistoryGridHelper = new GridHelper(this.dataService, this.riDefaultCriteriaHistoryListGridContainer, 
+        this.riDefaultCriteriaHistoryGridHelper = new GridHelper(this.angularDataService, this.riDefaultCriteriaHistoryListGridContainer, 
             this.riDefaultCriteriaHistoryListGenericName, this.dataGrid.getGridInstance());
         this.riDefaultCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
         this.activate();
@@ -197,8 +197,8 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     calculateToleranceFieldValues() {
         if (!this.dataLoading) {
             if (this.critRecord.toleranceType == "B" && this.critRecord.target != null) {
-                this.critRecord.specMin = parseFloat((this.critRecord.target) as string) - parseFloat((this.critRecord.bilateralTolerance) as string);
-                this.critRecord.specMax = parseFloat((this.critRecord.target) as string) + parseFloat((this.critRecord.bilateralTolerance) as string);
+                this.critRecord.specMin = parseFloat(this.critRecord.target.toString()) - parseFloat(this.critRecord.bilateralTolerance.toString());
+                this.critRecord.specMax = parseFloat(this.critRecord.target.toString()) + parseFloat(this.critRecord.bilateralTolerance.toString());
                 this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
                 this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
                 this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
@@ -206,8 +206,8 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                 this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
             }
             if (this.critRecord.toleranceType == "U" && this.critRecord.target != null) {
-                this.critRecord.specMin = parseFloat((this.critRecord.target) as string) - parseFloat((this.critRecord.negativeTolerance) as string);
-                this.critRecord.specMax = parseFloat((this.critRecord.target) as string) + parseFloat((this.critRecord.positiveTolerance) as string);
+                this.critRecord.specMin = parseFloat(this.critRecord.target.toString()) - parseFloat(this.critRecord.negativeTolerance.toString());
+                this.critRecord.specMax = parseFloat(this.critRecord.target.toString()) + parseFloat(this.critRecord.positiveTolerance.toString());
                 this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
                 this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
                 this.critRecord.negativeTolerance = this.convertToDecimalPlaces(this.critRecord.negativeTolerance);

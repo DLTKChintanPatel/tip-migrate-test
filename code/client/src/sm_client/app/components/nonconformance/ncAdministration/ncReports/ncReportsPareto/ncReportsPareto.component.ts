@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {UIRouter} from '@uirouter/angular';
 import {NcReportsParetoService} from './ncReportsPareto.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
@@ -46,7 +46,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
   })
 export class NcReportsPareto extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsParetoService: NcReportsParetoService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -178,29 +178,29 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
         this.processFindFormComponent.componentSetter(element);
     }
 
-    constructor(ncReportsParetoService: NcReportsParetoService, dataService: DataService,
+    constructor(ncReportsParetoService: NcReportsParetoService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncReportsPareto", ncReportsParetoService, dataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        super("ncReportsPareto", ncReportsParetoService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.angularDataService.getUser().getUserData();
         this.ncReportsParetoService = ncReportsParetoService;
-        this.vari = this.dataService.returnLanguage();
+        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = uiRouter;
         this.record = {};
         this.messageDialogBoxService = messageDialogBoxService;
         this.setupReport();
-        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
-        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
-        this.receiverNumberMRUValues = this.dataService.getMRUList("receiverNumberMRU");
-        this.supplierMRUValues = this.dataService.getMRUList("supplierMRU");
-        this.workCenterMRUValues = this.dataService.getMRUList("workCenterMRU");
-        this.customerNumberMRUValues = this.dataService.getMRUList("customerNumberMRU");
-        this.ncNumberMRUValues = this.dataService.getMRUList("ncNumberMRU");
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
+        this.receiverNumberMRUValues = this.angularDataService.getMRUList("receiverNumberMRU");
+        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
+        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.ncNumberMRUValues = this.angularDataService.getMRUList("ncNumberMRU");
         this.activate();
     }
 
@@ -265,28 +265,28 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
         }
 
         if (this.record.workOrder) {
-            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+            this.angularDataService.addMRUEntry('workOrderMRU', this.record.workOrder);
         }
         if (this.record.ncPn) {
-            this.dataService.addMRUEntry('partNumberMRU', this.record.ncPn);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.record.ncPn);
         }
         if (this.record.ncCommodity) {
-            this.dataService.addMRUEntry('commodityCodeMRU', this.record.ncCommodity);
+            this.angularDataService.addMRUEntry('commodityCodeMRU', this.record.ncCommodity);
         }
         if (this.record.ncRecNum) {
-            this.dataService.addMRUEntry('receiverNumberMRU', this.record.ncRecNum);
+            this.angularDataService.addMRUEntry('receiverNumberMRU', this.record.ncRecNum);
         }
         if (this.record.ncSupplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.record.ncSupplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.record.ncSupplier);
         }
         if (this.record.workCenter) {
-            this.dataService.addMRUEntry('workCenterMRU', this.record.workCenter);
+            this.angularDataService.addMRUEntry('workCenterMRU', this.record.workCenter);
         }
         if (this.record.customerNumber) {
-            this.dataService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.record.customerNumber);
         }
         if (this.record.ncNumber) {
-            this.dataService.addMRUEntry('ncNumberMRU', this.record.ncNumber);
+            this.angularDataService.addMRUEntry('ncNumberMRU', this.record.ncNumber);
         }
 
         let params = {

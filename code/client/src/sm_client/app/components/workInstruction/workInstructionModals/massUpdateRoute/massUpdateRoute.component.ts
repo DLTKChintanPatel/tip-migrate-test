@@ -1,6 +1,5 @@
 // LINT_TAG A39563904C4E0A39FD877E2EEC693ABBACE7E3A33A2A3257C94BE91E2771F0A2
 'use strict';
-import Enums from "../../../common/enums";
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,7 +11,8 @@ import { TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachmen
 import { SFEInstructionDataResponseDTO } from "../../../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-
+import { Enums } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 
 @Component({
     selector: 'mass-update-route',
@@ -20,9 +20,9 @@ import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
   })
 export class MassUpdateRouteController implements AfterViewInit {
 
-    dataService: any;
+    angularDataService: any;
     userData: any;
-    enums: any;
+    enums: Enums;
     messageDialogBoxService: MessageDialogBoxService;
     upperGridContainer: string;
     lowerGridContainer: string;
@@ -53,23 +53,22 @@ export class MassUpdateRouteController implements AfterViewInit {
 
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        this.dataService = angularDataService.dataService;
-        this.userData = this.dataService.getUser().getUserData();
-        this.vari = this.dataService.returnLanguage();
-        this.enums = new Enums();
+        this.angularDataService = angularDataService;
+        this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.upperGridContainer = this.enums.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_CONTAINER;
-        this.upperGridGenericName = this.enums.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_GENERIC_NAME;
-        this.lowerGridContainer = this.enums.MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER;
-        this.lowerGridGenericName = this.enums.MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GENERIC_NAME;
+        this.upperGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_CONTAINER;
+        this.upperGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_GENERIC_NAME;
+        this.lowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER;
+        this.lowerGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GENERIC_NAME;
         this.specificInstruction = {};
     }
 
     ngAfterViewInit(): void {
-        this.lowerGridHelper = new GridHelper(this.dataService, this.lowerGridContainer, this.lowerGridGenericName,
+        this.lowerGridHelper = new GridHelper(this.angularDataService, this.lowerGridContainer, this.lowerGridGenericName,
             this.lowerGridComponent.getGridInstance());
 
-        this.upperGridHelper = new GridHelper(this.dataService, this.upperGridContainer, this.upperGridGenericName,
+        this.upperGridHelper = new GridHelper(this.angularDataService, this.upperGridContainer, this.upperGridGenericName,
                 this.upperGridComponent.getGridInstance());
     };
 
@@ -89,7 +88,7 @@ export class MassUpdateRouteController implements AfterViewInit {
             };
         }
 
-        this.dataService.getSFEInstructionData(request).then(result => result.data)
+        this.angularDataService.getSFEInstructionData(request).then(result => result.data)
             .then(data => {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -216,7 +215,7 @@ export class MassUpdateRouteController implements AfterViewInit {
                 "planRevision":      this.currentRouteCode.planRevision,
                 "businessUnit":      this.currentRouteCode.businessUnit ? this.currentRouteCode.businessUnit : this.userData.businessUnit
             };
-            this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
+            this.angularDataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -461,7 +460,7 @@ export class MassUpdateRouteController implements AfterViewInit {
             "specificInstruction": this.specificInstruction,
             "businessUnit":        this.userData.businessUnit
         };
-        this.dataService.massUpdateWorkInstructionForRouteCode(params).then(result => result.data)
+        this.angularDataService.massUpdateWorkInstructionForRouteCode(params).then(result => result.data)
             .then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

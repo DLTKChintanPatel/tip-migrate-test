@@ -27,13 +27,13 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid-angular #caTypeRelProcessCodeGrid [gridContainer]="gridContainer" [gridConfig]="gridConfig"
+            <tip-grid #caTypeRelProcessCodeGrid [gridContainer]="gridContainer" [gridConfig]="gridConfig"
             [results]="gridData" [stateGenericName]="gridContainerGenericName" [gridHelper]="gridHelper" [lang]="vari[0]"
             [templates]="[
                         {templateName: 'processCodeViewTemplate', template: processCodeViewTemplate},
                         {templateName: 'processCodeEditTemplate', template: processCodeEditTemplate},
                     ]">
-        </tip-grid-angular>
+        </tip-grid>
         </div>
     </div>
 </div>

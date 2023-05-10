@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import BaseComponentController from '../../../baseComponent.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DmHeaderPageListService } from './dmHeaderPageList.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {DmHeaderPageDomain, DmHeaderPageDomainEventTypes} from '../dmHeaderPage.domain';
 import {UIRouter} from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -26,7 +26,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
     dmHeaderPageListService: DmHeaderPageListService;
     domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     firstLoad: boolean;
     dmHeaderPageListGridContainer: string;
@@ -36,13 +36,13 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
     
     @ViewChild(GridComponent) dmHeaderPageListGrid: GridComponent;
 
-    constructor(dmHeaderPageListService: DmHeaderPageListService, dataService: DataService, dmHeaderPageDomain: DmHeaderPageDomain, 
+    constructor(dmHeaderPageListService: DmHeaderPageListService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, 
         messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmHeaderPageList", dataService, uiRouter, dmHeaderPageDomain, tipSharedService);
+        super("dmHeaderPageList", angularDataService, uiRouter, dmHeaderPageDomain, tipSharedService);
         this.dmHeaderPageListService = dmHeaderPageListService;
         this.domain = dmHeaderPageDomain;       
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         this.dmHeaderPageListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_HEADER_PAGE_LIST_GRID_CONTAINER;
         this.dmHeaderPageListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_HEADER_PAGE_LIST_GRID_GENERIC_NAME;
@@ -60,7 +60,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
 
     ngAfterViewInit() {
         this.dmHeaderPageListGridConfig = this.getDmHeaderPageListGridConfig(this);
-        this.dmHeaderPageListGridHelper = new GridHelper(this.dataService, this.dmHeaderPageListGridContainer, 
+        this.dmHeaderPageListGridHelper = new GridHelper(this.angularDataService, this.dmHeaderPageListGridContainer, 
             this.dmHeaderPageListGridGenericName, this.dmHeaderPageListGrid.getGridInstance());
         this.loadData();
     }

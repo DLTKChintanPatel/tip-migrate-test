@@ -34,7 +34,7 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;">{{vari[0].DISPLAY_ORDER }}</label>
-                <input type="text" validateNumber min="-9999999999" max="9999999999" maxlength="10" [(ngModel)]="domain.record.critCodeOrder" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                <input type="text" validate-number min="-9999999999" max="9999999999" maxlength="10" [(ngModel)]="domain.record.critCodeOrder" [disabled]="readOnly" class="form-control" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                 (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Criteria', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:4')"/>
             </div>
         </div>
@@ -98,17 +98,17 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].MINIMUM }}</label>
-                            <input type="text" validateNumber [(ngModel)]="domain.record.minScore" [disabled]="readOnly" class="form-control"
+                            <input type="text" validate-number [(ngModel)]="domain.record.minScore" [disabled]="readOnly" class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:12')" />                
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].MAXIMUM }}</label>
-                            <input type="text" validateNumber [(ngModel)]="domain.record.maxScore" [disabled]="readOnly" class="form-control"
+                            <input type="text" validate-number [(ngModel)]="domain.record.maxScore" [disabled]="readOnly" class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:13')"/>                
                         </div>
                         <div class="col-sm-4">
                             <label class="wrap-lablel" style="width:160px;">{{vari[0].WEIGHT }}</label>
-                            <input type="text" validateNumber [(ngModel)]="domain.record.weight" [disabled]="readOnly"  class="form-control"
+                            <input type="text" validate-number [(ngModel)]="domain.record.weight" [disabled]="readOnly"  class="form-control"
                             (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (focus)="helpModalListener(vari[0].WEIGHT, 'Weight_Score', '88da1953391b0e8d20a1f272c9f0b0cbf799b7bbe5bf10a9750e5b272b4589b6:14')"/>                
                         </div>
                     </div>       
@@ -155,14 +155,14 @@
             <div class="modal-body" >
                 <div class="row">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <tip-grid-angular 
+                        <tip-grid 
                             [gridContainer]="gridHistoryContainer"
                             [gridConfig]="amSpecificCriteriaHistoryListGridConfig"
                             [results]="amSpecificCriteriaHistoryList"
                             [stateGenericName]="gridHistoryGenericName"
                             [gridHelper]="amSpecificCriteriaHistoryListGridHelper"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row">

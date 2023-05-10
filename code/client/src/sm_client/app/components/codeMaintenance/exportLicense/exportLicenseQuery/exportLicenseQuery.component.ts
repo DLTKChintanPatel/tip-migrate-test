@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import { ExportLicenseQueryService } from './exportLicenseQuery.service';
 import {ExportLicenseDomain} from '../exportLicense.domain';
@@ -18,7 +18,7 @@ import lodash from 'lodash';
 	templateUrl: './exportLicenseQuery.html'
   })
 export class ExportLicenseQuery extends ExportLicenseCommonController implements OnInit, OnDestroy {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     domain: ExportLicenseDomain;
@@ -29,11 +29,11 @@ export class ExportLicenseQuery extends ExportLicenseCommonController implements
     constructor(private exportLicenseQueryService: ExportLicenseQueryService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService) {
         super("exportLicenseQuery", exportLicenseDomain, tipSharedService, exportLicenseQueryService);
         
-        this.dataService = tipSharedService.dataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
     }
 

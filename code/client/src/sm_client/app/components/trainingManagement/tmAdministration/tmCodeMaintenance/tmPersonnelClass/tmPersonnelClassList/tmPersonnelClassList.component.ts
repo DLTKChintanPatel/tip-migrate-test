@@ -4,7 +4,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
@@ -35,22 +35,21 @@ import lodash from 'lodash';
     domain: TmPersonnelClassDomain;
     tmPersonnelClassListGridConfig: TipGridConfig<any>;
     tmPersonnelClassGridHelper: GridHelper;
-    dataService: DataService;
     uiRouter: UIRouter;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(tmPersonnelClassListService: TmPersonnelClassListService, dataService: DataService,
+    constructor(tmPersonnelClassListService: TmPersonnelClassListService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmPersonnelClassList", tmPersonnelClassListService,dataService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, tipSharedService);
+        super("tmPersonnelClassList", tmPersonnelClassListService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, tipSharedService);
         this.tmPersonnelClassListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER;
         this.tmPersonnelClassListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME;
         this.tmPersonnelClassListService = tmPersonnelClassListService;
         this.originalGridData = [];
         this.domain = tmPersonnelClassDomain;
         this.uiRouter = uiRouter;
-        this.dataService = dataService;
-        this.vari = this.dataService.languageObject;
+        this.angularDataService = tipSharedService.angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
     ngOnDestroy(): void {
@@ -58,8 +57,8 @@ import lodash from 'lodash';
     }
     ngOnInit(): void {
         super.onInit();
-        this.tipSharedService.rootScope.$on('LANGUAGE_READY', () => {
-            this.vari = this.dataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.angularDataService.returnLanguage();
             this.tmPersonnelClassListGridConfig = this.listGetGridConfig();
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -72,7 +71,7 @@ import lodash from 'lodash';
 
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
-        this.tmPersonnelClassGridHelper = new GridHelper(this.dataService, this.tmPersonnelClassListGridContainer, this.tmPersonnelClassListGenericName, this.dataGrid.getGridInstance());
+        this.tmPersonnelClassGridHelper = new GridHelper(this.angularDataService, this.tmPersonnelClassListGridContainer, this.tmPersonnelClassListGenericName, this.dataGrid.getGridInstance());
         this.originalGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),

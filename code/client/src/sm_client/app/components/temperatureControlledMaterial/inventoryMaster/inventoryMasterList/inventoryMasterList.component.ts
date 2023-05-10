@@ -78,10 +78,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         public domain: InventoryMasterDomain, public tipSharedService: TipSharedService) {
         super('inventoryMasterList', inventoryMasterService, domain, tipSharedService);
 
-        this.inventoryMasterListGridContainer = this.enums.INVENTORY_MASTER_LIST_GRID_CONTAINER;
-        this.inventoryMasterListGenericName = this.enums.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME;
-        this.inventoryMasterMassListGridContainer = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER;
-        this.inventoryMasterMassListGenericName = this.enums.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
+        this.inventoryMasterListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_CONTAINER;
+        this.inventoryMasterListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_GENERIC_NAME;
+        this.inventoryMasterMassListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER;
+        this.inventoryMasterMassListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
         this.massAttachmentGrp = 0;
         this.doDeselection = false;
         this.mapSource = new DataSource({
@@ -113,12 +113,12 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     ngAfterViewInit(): void {
         this.onAfterViewInit();
-        this.inventoryMasterListGridHelper = new GridHelper(this.tipSharedService.dataService, 
+        this.inventoryMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, 
             this.inventoryMasterListGridContainer, 
             this.inventoryMasterListGenericName, 
             this.inventoryMasterListGridComponent.getGridInstance());
 
-        this.inventoryMasterMassListGridHelper = new GridHelper(this.tipSharedService.dataService,
+        this.inventoryMasterMassListGridHelper = new GridHelper(this.tipSharedService.angularDataService,
             this.inventoryMasterMassListGridContainer,
             this.inventoryMasterMassListGenericName,
             this.inventoryMasterMassListGridComponent.getGridInstance());
@@ -565,8 +565,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         return true;
     }
 
-    onKeyPress(e: KeyPressEvent) {
-        return e.event.charCode > 47 && e.event.charCode < 58;
+    onKeyPress(e: KeyboardEvent) {
+        return parseInt(e.key) >= 0 && parseInt(e.key) <= 9;
     }
 
     checkBoxToggled(event: any): void {

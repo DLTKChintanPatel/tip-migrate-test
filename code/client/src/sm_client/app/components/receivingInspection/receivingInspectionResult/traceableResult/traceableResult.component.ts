@@ -7,7 +7,7 @@ import { TraceableResultService } from "./traceableResult.service";
 import { ReceivingInspectionService } from "../../receivingInspection.service";
 import { ReceivingInspectionDomain, ReceivingInspectionDomainEventTypes } from "../../receivingInspection.domain";
 import { RiParametersDomain } from "../../../riAdministration/riParameters/riParameters.domain";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.svc";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { AppEvent } from "src/sm_client/app/appEvent/event.class";
@@ -43,16 +43,17 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import Query from "devextreme/data/query"
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
-import { TipUidFormComponent } from '../../../common/uidFormAngular/tipUidForm.component';
+import { TipUidFormComponent } from '../../../common/uidForm/tipUidForm.component';
 import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
-import { SpcPastResultsDetailsStandaloneComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResultsAngular/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
+import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { SpcPastResultsDetailsComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.component';
 
 @Component({
     selector: 'traceable-result',
@@ -155,10 +156,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(e);
     }
-
-    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set spcResultDetailsComponentInit(element: SpcPastResultsDetailsStandaloneComponent) {
+    
+    spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
+    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
         this.spcResultDetailsComponent.componentSetter(element);
     }
+    
     
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -188,6 +191,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+
     
     constructor ( public traceableResultService: TraceableResultService, public receivingInspectionService: ReceivingInspectionService, 
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
@@ -282,7 +286,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         }
         this.loadRIResultUILayout();
 
-        this.RITraceableResultGridHelper = new GridHelper(this.dataService, this.RITraceableResultGridContainer, this.RITraceableResultGenericName, this.traceableResultDataGrid.getGridInstance());
+        this.RITraceableResultGridHelper = new GridHelper(this.angularDataService, this.RITraceableResultGridContainer, this.RITraceableResultGenericName, this.traceableResultDataGrid.getGridInstance());
         this.riTraceableResultGridDataSource = new TipGridDataSource(
             this.domain.getOriginalRiTraceableResultList.bind(this.domain),
             this.domain.getCurrentRiTraceableResultList.bind(this.domain),
@@ -334,7 +338,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         if (this.splitQty >= this.domain.currentRiTraceableResultRecord.qtySn) {
             let msg = this.vari[0].TRACEABLE_SPLIT_ERR;
             msg = msg.replace("%1%", this.domain.currentRiTraceableResultRecord.qtySn);
-            this.tipSharedService.messageDialogBoxAngularService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
@@ -353,7 +357,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             if (data.message) {
                 let msg = this.getVariMessage(data.message);
                 msg = msg.replace("%1%", this.domain.currentRiTraceableResultRecord.qtySn + "");
-                this.tipSharedService.messageDialogBoxAngularService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.modifiedRiIdentRec.transactList = data.transactList;
                 this.domain.originalRiTraceableResultList = this.domain.modifiedRiIdentRec.transactList;
@@ -1014,7 +1018,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 $log.info('getSnPwAdmin: ', data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.snPwadmin = data.snPwadmin;
                 }
@@ -1185,7 +1189,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
         this.getUserPreference().then(() => {
             if (this.enableDefaultOperationCodeForNewTC && this.promptWhenSNAssignTCCreateIsInited) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.defaultOperationWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                this.tipSharedService.messageDialogBoxService.show(this.defaultOperationWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.useDefaultOpCode(true);
                     } else{
@@ -1214,7 +1218,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             if (data.message) {
                 if (data.message == "NO_TC_BOM_FOUND") {
                     this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.partRevWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                    this.tipSharedService.messageDialogBoxService.show(this.partRevWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                         if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.noTcBomModalResponseYes();
                         }
@@ -1222,7 +1226,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 } else if (data.message == "SINGLE_TC_BOM_FOUND") {
                     this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
                     this.partRevWarningMessage = this.partRevWarningMessage.replace("%1%", this.configurationPartRev);
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.partRevWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                    this.tipSharedService.messageDialogBoxService.show(this.partRevWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                         if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.singleTcBomModalResponseYes();
                         }
@@ -1235,7 +1239,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                     }
                     showModal(this.bomPartRevisionModal.nativeElement);
                 } else {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.createTCConfig();
@@ -1286,7 +1290,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.tccData.operationCode = this.defaultOperationCode;
         }
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
-        // this.tipSharedService.messageDialogBoxAngularService.show(this.defaultOperationWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+        // this.tipSharedService.messageDialogBoxService.show(this.defaultOperationWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
         //     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
         //         this.useDefaultOpCode(true);
         //     } else{
@@ -1304,7 +1308,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         //Ask user to use traceable config BOM
         if (!useTraceableBomConfirmed) {
             if (this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T') {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.useTraceableBOM(true);
                     } else{
@@ -1335,14 +1339,14 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                         let warningMessage = this.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
                         this.tccData.operationCode = "";
                         this.operationCodeField = true;
-                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                             this.warningResponse();
                         });
                     }
                     if (this.snSetup.operationValidate === 'L') {
                         let warningMessage = this.vari[0].SOFT_OPERATION_CODE_YES_NO;
                         this.operationCodeField = true;
-                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.modalResponseYes();
                             } else {
@@ -1353,7 +1357,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 } else if (data.message == "NO_TRACEABLE_BOM_FOR_PN") {
                     let warningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
                     this.NO_TRACEABLE_BOM_FOR_PN = true;
-                    this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.modalResponseYes();
                         } else {
@@ -1371,7 +1375,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                         this.serialNumberValidationFailed = true;
                         warningMessage = warningMessage.replace("%1%", this.tccData.partNumber);
                         warningMessage = warningMessage.replace("%2%", serial);
-                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                             this.warningResponse();
                         });
                     }
@@ -1380,7 +1384,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                         this.serialNumberValidationFailed = true;
                         warningMessage = warningMessage.replace("%1%", this.tccData.partNumber);
                         warningMessage = warningMessage.replace("%2%", serial);
-                        this.tipSharedService.messageDialogBoxAngularService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.modalResponseYes();
                             } else {
@@ -1389,7 +1393,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                         });
                     }
                 } else {
-                    this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 for (let responseRows in data.receiverSerialNumberList) {
@@ -1468,7 +1472,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             $log.info('getSnSetup: ', data);
             let message = data.message;
             if (message) {
-                this.tipSharedService.messageDialogBoxAngularService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.snSetup = data.snSetup;
             }
@@ -1651,6 +1655,31 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         return this.getInspStatus() == 'C' && this.domain.riPwAdmin.editClosedSerial == 'T';
     }
 
+    viewSpcPastResults() {
+        if (this.getInspStatus() == 'C') {
+            this.actuallyViewSpcPastResults();
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+                if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.actuallyViewSpcPastResults();
+                }
+            });
+        }
+    }
+
+    actuallyViewSpcPastResults() {
+        let params: StandaloneSpcPastResultDetailParams = {
+            "partNumber":   this.domain.riIdentRec.riRecord.partNumber,
+            "machine":      'FROMRI',
+            "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
+        };
+        this.findFormLoaded.tipspcpastresultsdetails = true;
+
+        this.spcResultDetailsComponent.loadComponent().then(element => {
+            element.openStandaloneSpcPastResultsDetails(params);
+        })
+    }
+
     initUISortingOptionsLocal() {
         let receiving = false;
         let updating = false;
@@ -1740,6 +1769,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "disabled": true,
             };
         }
+
+        
     }
 }
 

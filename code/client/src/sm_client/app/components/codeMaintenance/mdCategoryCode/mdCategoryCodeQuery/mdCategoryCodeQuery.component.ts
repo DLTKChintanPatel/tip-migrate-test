@@ -4,7 +4,7 @@ import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
@@ -16,27 +16,29 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
   })
   export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeQueryService: MDCategoryCodeQueryService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     vari: any[];
     domain: MDCategoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
 
-    constructor(mdCategoryCodeQueryService: MDCategoryCodeQueryService, dataService: DataService, 
+    constructor(mdCategoryCodeQueryService: MDCategoryCodeQueryService, angularDataService: AngularDataService, 
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdCategoryCodeQuery",mdCategoryCodeQueryService, dataService,messageDialogBoxService, uiRouter, mdCategoryCodeDomain, tipSharedService);
+        super("mdCategoryCodeQuery",mdCategoryCodeQueryService, angularDataService,messageDialogBoxService, uiRouter, mdCategoryCodeDomain, tipSharedService);
         
         this.mdCategoryCodeQueryService = mdCategoryCodeQueryService;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain = mdCategoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.dataService.languageObject;
+        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.module = this.uiRouter.globals.params.module;
+        this.setAppliesToCheckBox();
     }
 
     ngOnDestroy(): void {

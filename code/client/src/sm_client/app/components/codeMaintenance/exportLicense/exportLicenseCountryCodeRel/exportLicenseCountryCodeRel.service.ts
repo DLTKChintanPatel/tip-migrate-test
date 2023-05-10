@@ -65,7 +65,7 @@ export class ExportLicenseCountryCodeRelService {
                 "caption":      lang['DATE_REVISED'],
                 "dataType":     'date',
                 "cssClass":     'readonly',
-                // calculateCellValue: data => this.dataService.dateToFrmtDateDetailed(data.dateModified)
+                // calculateCellValue: data => this.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
                 "alignment":    'center',

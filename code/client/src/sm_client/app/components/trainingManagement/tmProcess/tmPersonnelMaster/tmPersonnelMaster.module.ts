@@ -7,7 +7,7 @@ import { PersonnelMasterModule } from "./personnelMaster/personnelMaster.module"
 import { TmBusinessUnitModule } from "./tmBusinessUnit/tmbusinessunit.module";
 import { TmPersonnelMasterListModule } from "./tmPersonnelMasterList/tmPersonnelMasterList.module";
 import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
-import { PersonnelToSkillRelPromptModule } from "../../../common/personnelToSkillRelPromptAngular/personnelToSkillRelPrompt.module";
+import { PersonnelToSkillRelPromptModule } from "../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 

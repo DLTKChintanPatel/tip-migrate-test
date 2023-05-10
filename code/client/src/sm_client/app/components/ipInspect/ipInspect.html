@@ -169,7 +169,7 @@
                 </div>
             </div>
             <div class="modal-body">
-                <div class="tipitem margin-betn-divs" [(ngModel)]="createView">
+                <div class="tipitem margin-betn-divs">
                     <div class="form-group col-xs-12 col-sm-12 col-md-6 col-lg-4" *ngFor="let element of createView">
                         <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
                     </div>
@@ -243,14 +243,14 @@
                 <div class="container-fluid white-bk" >
                     <div class="row">
                         <div class="col-xs-12">
-                            <tip-grid-angular
+                            <tip-grid #ipTraceGrid
                                 [gridContainer]= "ipTraceGridContainer"
                                 [gridConfig]=    "ipTraceGridConfig"
                                 [results]=       "ipTraceGridData"
                                 [lang]=          "vari[0]"
                                 >
                                 <!-- gridcanedit=   "canEditIP()" -->
-                            </tip-grid-angular>
+                            </tip-grid>
                         </div>
                     </div>
                 </div>
@@ -282,12 +282,12 @@
             <div class="modal-body">
                 <div class="row" *ngIf="displayIPInspectList">
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="ipInspectGridContainer" [gridConfig]="ipInspectGridConfig" [results]="ipInspectGridData" gridcanedit="false"></tip-grid-angular>
+                        <tip-grid [gridContainer]="ipInspectGridContainer" [gridConfig]="ipInspectGridConfig" [results]="ipInspectGridData" gridcanedit="false"></tip-grid>
                     </div>
                 </div>
                 <div class="row" *ngIf="displayNCList">
                     <div class="col-sm-12">
-                        <tip-grid-angular [gridContainer]="ncGridContainer" [gridConfig]="ncGridConfig" [results]="ncGridData" gridcanedit="false"></tip-grid-angular>
+                        <tip-grid [gridContainer]="ncGridContainer" [gridConfig]="ncGridConfig" [results]="ncGridData" gridcanedit="false"></tip-grid>
                     </div>
                 </div>
             </div>
@@ -339,7 +339,7 @@
                 <label (focus)="helpModalListener(vari[0].INCOMPLETE_OPERATIONS, 'Prevent_Processing_if_Prior_Ops', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:9')" ><u>{{vari[0].INCOMPLETE_OPERATIONS}}</u></label>
                 <div class="row">
                     <div class="col-sm-12">
-                        <!-- <tip-grid-angular [lang]="vari[0]" id="incompOpGridContainerIpInspect"></tip-grid-angular> -->
+                        <!-- <tip-grid [lang]="vari[0]" id="incompOpGridContainerIpInspect"></tip-grid> -->
                         <tip-sfe-incomplete-operation
                             [lang]="vari[0]"
                             [gridId]="incompleteOpCodeGridId"
@@ -381,11 +381,11 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid-angular
+                        <tip-grid
                             [gridContainer]="inspectionProcessCodeGridContainer"
                             [gridConfig]="inspectionProcessCodeGridConfig"
                             [results]="inspectionProcessCodeGridData">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -493,8 +493,8 @@
                         </div>
                     </div>
                     <div class="col-md-5 col-sm-5">
-                        <tip-grid-angular [gridContainer]="traceBySerialGridContainer" [gridConfig]="traceBySerialGridConfig"
-                            [results]="traceBySerialGridData"></tip-grid-angular>
+                        <tip-grid [gridContainer]="traceBySerialGridContainer" [gridConfig]="traceBySerialGridConfig"
+                            [results]="traceBySerialGridData"></tip-grid>
                     </div>
                 </div>
             </div>
@@ -728,11 +728,11 @@
                     </div>
                 </div>
                 <div class="row">
-                    <tip-grid-angular #keyDataGrid id="keyDataGrid"
+                    <tip-grid #keyDataGrid id="keyDataGrid"
                         [gridContainer]="keyDataGridContainer"
                         [gridConfig]="keyDataGridConfig"
                         [results]="keyDataList">
-                    </tip-grid-angular>
+                    </tip-grid>
                     <!-- gridcanedit="true"> -->
                 </div>
             </div>

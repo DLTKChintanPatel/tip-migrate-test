@@ -5,7 +5,7 @@ import { UIRouter } from '@uirouter/angular';
 import { DefectLocationToDefectRelationDefectCodeService } from './defectLocationToDefectRelationDefectCode.service';
 import { DefectLocationToDefectRelationDomain } from '../defectLocationToDefectRelation.domain';
 import $log from 'hlog';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { DefectLocationToDefectRelationCommonController } from '../defectLocationToDefectRelationCommon.controller';
@@ -32,7 +32,7 @@ interface DefectCodeToSave extends GDefectCodes {
 })
 export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
     defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService;
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: DefectLocationToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -56,15 +56,15 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent : DefectCodeFindFormComponent;
 
-    constructor(defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService, dataService: DataService,
+    constructor(defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService, angularDataService: AngularDataService,
         defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService, defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
-        super("defectLocationToDefectRelationDefectCode", defectLocationToDefectRelationService, dataService, messageDialogBoxService, 
+        super("defectLocationToDefectRelationDefectCode", defectLocationToDefectRelationService, angularDataService, messageDialogBoxService, 
             uiRouter, defectLocationToDefectRelationDomain, tipSharedService);
 
         this.defectLocationToDefectRelationDefectCodeService = defectLocationToDefectRelationDefectCodeService;
         this.domain = defectLocationToDefectRelationDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.DEFECT_LOC_TO_DEFECT_CODE_REL_GRID_CONTAINER;
@@ -90,7 +90,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     }
 
     ngAfterViewInit() {
-        this.gridListHelper = new GridHelper(this.dataService, this.gridListContainer, 
+        this.gridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, 
             this.gridListGenericName, this.dataGrid.getGridInstance());
         this.loadGridConfigAndData();
     }

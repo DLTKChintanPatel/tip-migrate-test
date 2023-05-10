@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { UIRouter } from '@uirouter/angular';
 import { AmSpecificCriteriaFormViewService } from './amSpecificCriteriaFormView.service';
 import { AmSpecificCriteriaDomain } from '../amSpecificCriteria.domain';
@@ -30,7 +30,7 @@ import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.
     templateUrl: './amSpecificCriteriaFormView.html'
 })
 export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataService: DataService;
+    angularDataService: AngularDataService;
     domain: AmSpecificCriteriaDomain;
     uiRouter: UIRouter;
     vari: any[];
@@ -57,13 +57,13 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     amSpecificCriteriaHistoryListGridHelper: GridHelper;
     dxTextBoxHeight: number;
 
-    constructor(private amSpecificCriteriaFormViewService: AmSpecificCriteriaFormViewService, dataService: DataService,
+    constructor(private amSpecificCriteriaFormViewService: AmSpecificCriteriaFormViewService, angularDataService: AngularDataService,
         amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService,
         uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("amSpecificCriteriaFormView", dataService, uiRouter, amSpecificCriteriaDomain, tipSharedService)
+        super("amSpecificCriteriaFormView", angularDataService, uiRouter, amSpecificCriteriaDomain, tipSharedService)
 
         this.domain = amSpecificCriteriaDomain;
-        this.dataService = dataService;
+        this.angularDataService = angularDataService;
         this.domain.record = this.domain.getNewRecord(this.userData);
         this.gridHistoryContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
         this.gridHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME;
@@ -119,7 +119,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             this.domain.recordEdited = true;
             this.domain.memoTextEdited = false;
         }
-        this.amSpecificCriteriaHistoryListGridHelper = new GridHelper(this.dataService, this.gridHistoryContainer, 
+        this.amSpecificCriteriaHistoryListGridHelper = new GridHelper(this.angularDataService, this.gridHistoryContainer, 
             this.gridHistoryGenericName, this.dataGrid.getGridInstance());
         this.setEditorConfig();
     }
@@ -256,10 +256,10 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     saveData() {
         if (this.domain.record && this.domain.record.partNumber) {
-            this.dataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
         }
         if (this.domain.record && this.domain.record.supplier) {
-            this.dataService.addMRUEntry('supplierMRU', this.domain.record.supplier);
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.record.supplier);
         }
         let recordCopy: AmCriteria = lodash.cloneDeep(this.domain.record);
         recordCopy.critDate = dateToFrmtDateDetailedWithoutAmPm( recordCopy.critDate);

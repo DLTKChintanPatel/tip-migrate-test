@@ -1,8 +1,8 @@
 import { UIRouter } from "@uirouter/core";
 import lodash from "lodash";
 import $log from 'hlog'
-import DataService from "../../common/dataservice/dataService";
-import { NotificationService } from "../../common/notification/notification.svc";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
@@ -28,12 +28,11 @@ import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.
 import { Correct } from "../../common/dataservice/domain/correct.model";
 import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { GridComponent, getGridInstance, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { CaType } from "../../common/dataservice/domain/caType.model";
 import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
-import { gridDoubleClick } from "../grid/grid.controller";
 import { tfToBoolean } from "../../utils/tipUtils";
 import { listNullOrEmpty } from "../../utils/listUtils";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
@@ -139,7 +138,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     constructor(public name: string,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService) {
-        super(name, tipSharedService.dataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAfrmCaType416.accessType') == 'E';
     }
@@ -181,7 +180,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     getCaData(record?: CAListResultDTO) {
-        let userData = this.dataService.getUser().getUserData();
+        let userData = this.angularDataService.getUser().getUserData();
         let request = {
             "supplierNumber": userData.restrictSupplier,
             "siteCode": record?.siteCode,
@@ -629,7 +628,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     //             "caLetter": caLetter,
     //             "businessUnit": this.domain.getCaRecord()?.businessUnit
     //         };
-    //         return this.dataService.getSavedCustomElementDataForCa(params).then(data => {
+    //         return this.angularDataService.getSavedCustomElementDataForCa(params).then(data => {
     //             data = data.data;
     //             let message = data.message;
     //             if (message) {
@@ -1580,7 +1579,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     returnToParent() {
         let destination = this.domain.getCaReturnState();
         if (destination) {
-            this.dataService.setCaReturning(true);
+            this.angularDataService.setCaReturning(true);
             if (destination == "app.correctiveaction.caidentification") {
                 this.tipSharedService.uiRouter.stateService.go(destination, { "casn": this.domain.caReturnStateCasn }, { "reload": destination });
             } else {
@@ -1588,6 +1587,16 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             }
             this.domain.setCaReturnState(null);
         }
+    }
+
+    returnToModule() {
+        if (this.domain.amIdentificationParams && this.domain.amIdentificationParams.amsn) {
+            let params = {
+                "amIdentificationParams": this.domain.amIdentificationParams
+            };
+            this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditresult', params);
+        }
+        this.domain.clearPreviousStateData();
     }
 
     // cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

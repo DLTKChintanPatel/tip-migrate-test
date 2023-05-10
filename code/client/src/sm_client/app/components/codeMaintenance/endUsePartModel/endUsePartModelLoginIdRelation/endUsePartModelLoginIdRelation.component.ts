@@ -4,7 +4,7 @@ import { EndUsePartModelCommonController } from '../endUsePartModelCommon.contro
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelLoginIdRelationService } from './endUsePartModelLoginIdRelation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from '../../../../common/dataservice/dataService';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {UIRouter} from '@uirouter/angular';
@@ -46,9 +46,9 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService, dataService: DataService, 
+    constructor(endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService, angularDataService: AngularDataService, 
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelLoginIdRelation", dataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        super("endUsePartModelLoginIdRelation", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.endUsePartModelLoginIdRelationService = endUsePartModelLoginIdRelationService;
         this.domain = endUsePartModelDomain;
@@ -84,7 +84,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     ngAfterViewInit() {
         this.gridCanEdit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber && !this.domain.screenReadOnly && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.loadEndUsePartModelLoginIdRelationList();
-        this.endUsePartModelLoginIdRelationGridHelper = new GridHelper(this.dataService, this.endUsePartModelLoginRelationListGridContainer, 
+        this.endUsePartModelLoginIdRelationGridHelper = new GridHelper(this.angularDataService, this.endUsePartModelLoginRelationListGridContainer, 
                 this.endUsePartModelLoginIdRelationListGridGenericName, this.dataGrid.getGridInstance());
         this.loadData();
     }

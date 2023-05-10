@@ -3,7 +3,7 @@
     <div id="receivingInspectionCriteria" class="white-bk" style="margin-bottom: 40px">
         <div class="row" [hidden]="instructionsExpanded">
             <div class="col-xs-12">
-                <tip-grid-angular
+                <tip-grid
                     #receivingInspectionCriteriaGrid
                     [gridContainer]= "receivingInspectionCriteriaGridContainer"
                     [gridConfig]= "receivingInspectionCriteriaGridConfig"
@@ -19,7 +19,7 @@
                         {templateName: 'gdtPrimaryTemplate', template: gdtPrimaryTemplate},
                     ]"
                     >
-                </tip-grid-angular>
+                </tip-grid>
             </div>
         </div>
         <div style="display: flex; justify-content: center;" [hidden]="instructionsExpanded">
@@ -219,7 +219,7 @@
                                 <label>{{vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input readonly type="text" validateNumber class="form-control" [(ngModel)]="domain.riFirstArticle.poLine" maxlength="20"
+                                <input readonly type="text" validate-number class="form-control" [(ngModel)]="domain.riFirstArticle.poLine" maxlength="20"
                                 (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:10')" >
                             </div>
                         </div>
@@ -260,14 +260,14 @@
                         </div>
                     </div>
                     <div class="col-md-12" ng-if="domain.currentSelectedRI.isSerialized == 'T' || domain.currentSelectedRI.isLotSerial == 'T'">
-                        <tip-grid-angular
+                        <tip-grid
                             #faiDetailGrid
                             [gridContainer]= "riFaiDetailGridContainer"
                             [gridConfig]= "riFaiDetailGridConfig"
                             [results]= "domain.riFirstArticleTransact"
                             [lang]= "vari[0]"
                             >
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <br />
@@ -472,13 +472,13 @@
                 </div>
             </div>
             <div class="modal-body">
-                <tip-grid-angular
+                <tip-grid
                      #customDataCalcGrid
                      [gridContainer]="customDataCalcGridContainer"
                      [gridConfig]="customDataCalcGridConfig"
                      [results]="customDataCalcGridData"
                      [lang]= "vari[0]"
-                 ></tip-grid-angular>
+                 ></tip-grid>
             </div>
             <div class="modal-footer"></div>
         </div>

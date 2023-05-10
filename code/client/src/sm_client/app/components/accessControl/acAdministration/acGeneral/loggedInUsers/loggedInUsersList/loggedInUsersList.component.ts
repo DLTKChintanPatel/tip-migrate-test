@@ -46,7 +46,7 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
         
         this.loggedInUsersListService = loggedInUsersListService;
         this.domain = loggedInUsersDomain;
-        this.vari = this.tipSharedService.dataService.languageObject;
+        this.vari = this.tipSharedService.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -65,7 +65,7 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     }
 
     ngAfterViewInit(): void {
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<LoggedInUsersList, LoggedInUsersDomainEventTypes>(this.gridInfo, this.dataService, this.domain,
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<LoggedInUsersList, LoggedInUsersDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.loggedInUsersListService.getLoggedInUsersColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));

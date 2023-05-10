@@ -5,7 +5,7 @@ import {  CriteriaClassificationCommonController } from '../criteriaClassificati
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CriteriaClassificationFormViewService } from './criteriaClassificationFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import DataService from 'src/sm_client/app/common/dataservice/dataService';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
@@ -26,8 +26,8 @@ export class CriteriaClassificationFormView extends CriteriaClassificationCommon
     record: GClassCode;
     messageDialogBoxService: MessageDialogBoxService;
     
-    constructor(criteriaClassificationFormViewService: CriteriaClassificationFormViewService, dataService: DataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('criteriaClassificationFormView', dataService, uiRouter, criteriaClassificationDomain, tipSharedService);
+    constructor(criteriaClassificationFormViewService: CriteriaClassificationFormViewService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        super('criteriaClassificationFormView', angularDataService, uiRouter, criteriaClassificationDomain, tipSharedService);
        
         this.criteriaClassificationFormViewService = criteriaClassificationFormViewService;
         this.domain = criteriaClassificationDomain;

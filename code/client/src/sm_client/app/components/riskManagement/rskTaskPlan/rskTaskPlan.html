@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="RSKTaskPlan" class="white-bk">
         <div class="tipitem margin-betn-divs">
-            <tip-grid-angular #rskTaskPlanGrid
+            <tip-grid #rskTaskPlanGrid
                 [gridContainer]="rskTaskPlanGridContainer"
                 [gridConfig]="rskTaskPlanGridConfig"
                 [stateGenericName]="rskTaskPlanGridGenericName"
@@ -15,7 +15,7 @@
                     {templateName: 'assignToViewTemplate', template: assignToViewTemplate},
                     {templateName: 'assignToEditTemplate', template: assignToEditTemplate},
                 ]">
-            </tip-grid-angular>
+            </tip-grid>
         </div>
 
         <div class="tipitem margin-betn-divs">
@@ -130,14 +130,14 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-grid-angular #rskTaskPlanForCaGrid
+                        <tip-grid #rskTaskPlanForCaGrid
                             [gridContainer]="rskTaskPlanForCaGridContainer"
                             [gridConfig]="rskTaskPlanForCaGridConfig"
                             [stateGenericName]="rskTaskPlanForCaGridGenericName"
                             [gridHelper]="rskTaskPlanForCaGridHelper"
                             [results]="rskTaskPlanForCaList"
                             [lang]="vari[0]">
-                        </tip-grid-angular>
+                        </tip-grid>
                     </div>
                 </div>
                 <label attr.title="{{vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}">{{vari[0].NOTE_A_SEPARATE_CA_LETTER_WILL_BE_CREATED_FOR_EACH_TASK_PLAN_RECORD_SELECTED}}</label>
