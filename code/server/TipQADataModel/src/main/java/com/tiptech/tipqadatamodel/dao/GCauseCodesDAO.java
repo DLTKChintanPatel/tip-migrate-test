@@ -94,12 +94,12 @@ public class GCauseCodesDAO extends BaseDAO {
      
     public GCauseCodes getCauseCode(String causeCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCauseCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("causeCode", causeCode));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "causeCode", causeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         
-        GCauseCodes result = (GCauseCodes) cr.uniqueResult();
+        GCauseCodes result = querySingle(session, GCauseCodes.class, conditions);
         return result;
     }
 
@@ -125,119 +125,121 @@ public class GCauseCodesDAO extends BaseDAO {
      
      public List<GCauseCodes> getCauseCodeList(List<String> businessUnitList, String causeCode, String causeLongDesc, String moduleType){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCauseCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!StringHelper.isNullorEmpty(moduleType)){
            switch (moduleType){
                case "NC":
-                   cr.add(Restrictions.eq("ncTrace", "T"));
+                   conditions.add(new QueryCondition(ConditionType.EQ, "ncTrace", "T"));
                    break;
                case "NC_Cause":
-                   cr.add(Restrictions.eq("ncTraceCauseScr", "T"));
+                   conditions.add(new QueryCondition(ConditionType.EQ, "ncTraceCauseScr", "T"));
                    break;
                case "CA":
-                   cr.add(Restrictions.eq("caTrace", "T"));
+                   conditions.add(new QueryCondition(ConditionType.EQ, "caTrace", "T"));
                    break;
                case "CH":
-                   cr.add(Restrictions.eq("chTrace", "T"));
+                   conditions.add(new QueryCondition(ConditionType.EQ, "chTrace", "T"));
                    break;
                case "SPR":
-                   cr.add(Restrictions.eq("appliesToSpr", "T"));
+                   conditions.add(new QueryCondition(ConditionType.EQ, "appliesToSpr", "T"));
                    break;
                default: break;
            }
         }
         if(!StringHelper.isNullorEmpty(causeCode)){
            if(causeCode.contains("%") || causeCode.contains("_")){
-               cr.add(Restrictions.like("causeCode", causeCode));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "causeCode", causeCode));
            }else{
-               cr.add(Restrictions.eq("causeCode", causeCode));
+               conditions.add(new QueryCondition(ConditionType.EQ, "causeCode", causeCode));
            }
         }
         if(!StringHelper.isNullorEmpty(causeLongDesc)){
            if(causeLongDesc.contains("%") || causeLongDesc.contains("_")){
-               cr.add(Restrictions.like("causeLongDesc", causeLongDesc));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "causeLongDesc", causeLongDesc));
            }else{
-               cr.add(Restrictions.eq("causeLongDesc", causeLongDesc));
+               conditions.add(new QueryCondition(ConditionType.EQ, "causeLongDesc", causeLongDesc));
            }
         }
-        cr.addOrder(Order.asc("causeCode"));
-        List<GCauseCodes> causeCodesList = cr.list();  
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "causeCode"));
+        List<GCauseCodes> causeCodesList = queryList(GCauseCodes.class, conditions, orders, session);
         return causeCodesList;
      }
      
     public List<GCauseCodes> getCmCauseCodeList(GCauseCodes causeCode, String RStatus, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCauseCodes.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
  
         if(!StringHelper.isNullorEmpty(causeCode.getCauseCode())){
            if(causeCode.getCauseCode().contains("%") || causeCode.getCauseCode().contains("_")){
-               cr.add(Restrictions.like("causeCode", causeCode.getCauseCode()));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "causeCode", causeCode.getCauseCode()));
            }else{
-               cr.add(Restrictions.eq("causeCode", causeCode.getCauseCode()));
+               conditions.add(new QueryCondition(ConditionType.EQ, "causeCode", causeCode.getCauseCode()));
            }
         }
         if(!StringHelper.isNullorEmpty(causeCode.getCauseLongDesc())){
            if(causeCode.getCauseLongDesc().contains("%") || causeCode.getCauseLongDesc().contains("_")){
-               cr.add(Restrictions.like("causeLongDesc", causeCode.getCauseLongDesc()));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "causeLongDesc", causeCode.getCauseLongDesc()));
            }else{
-               cr.add(Restrictions.eq("causeLongDesc", causeCode.getCauseLongDesc()));
+               conditions.add(new QueryCondition(ConditionType.EQ, "causeLongDesc", causeCode.getCauseLongDesc()));
            }
         }
         if(!StringHelper.isNullorEmpty(causeCode.getChargeV())){
-            cr.add(Restrictions.like("chargeV", causeCode.getChargeV()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "chargeV", causeCode.getChargeV()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getPreventClosureIfUsed())){
-            cr.add(Restrictions.like("preventClosureIfUsed", causeCode.getPreventClosureIfUsed()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "preventClosureIfUsed", causeCode.getPreventClosureIfUsed()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getAllowPortalView())){
-            cr.add(Restrictions.like("allowPortalView", causeCode.getAllowPortalView()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "allowPortalView", causeCode.getAllowPortalView()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getNcTrace())){
-            cr.add(Restrictions.like("ncTrace", causeCode.getNcTrace()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "ncTrace", causeCode.getNcTrace()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getNcTraceCauseScr())){
-            cr.add(Restrictions.like("ncTraceCauseScr", causeCode.getNcTraceCauseScr()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "ncTraceCauseScr", causeCode.getNcTraceCauseScr()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getCaTrace())){
-            cr.add(Restrictions.like("caTrace", causeCode.getCaTrace()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "caTrace", causeCode.getCaTrace()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getChTrace())){
-            cr.add(Restrictions.like("chTrace", causeCode.getChTrace()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "chTrace", causeCode.getChTrace()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getAppliesToFracas())){
-            cr.add(Restrictions.like("appliesToFracas", causeCode.getAppliesToFracas()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "appliesToFracas", causeCode.getAppliesToFracas()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getAppliesToSpr())){
-            cr.add(Restrictions.like("appliesToSpr", causeCode.getAppliesToSpr()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "appliesToSpr", causeCode.getAppliesToSpr()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getResetSkipLot())){
-            cr.add(Restrictions.like("resetSkipLot", causeCode.getResetSkipLot()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "resetSkipLot", causeCode.getResetSkipLot()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getAppliesToSampling())){
-            cr.add(Restrictions.like("appliesToSampling", causeCode.getAppliesToSampling()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "appliesToSampling", causeCode.getAppliesToSampling()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getUpdateSkipLotWca())){
-            cr.add(Restrictions.like("updateSkipLotWca", causeCode.getUpdateSkipLotWca()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "updateSkipLotWca", causeCode.getUpdateSkipLotWca()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getUpdateSkipLotWcl())){
-            cr.add(Restrictions.like("updateSkipLotWcl", causeCode.getUpdateSkipLotWcl()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "updateSkipLotWcl", causeCode.getUpdateSkipLotWcl()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getUpdateSkipLotCls())){
-            cr.add(Restrictions.like("updateSkipLotCls", causeCode.getUpdateSkipLotCls()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "updateSkipLotCls", causeCode.getUpdateSkipLotCls()));
         }
         if(!StringHelper.isNullorEmpty(causeCode.getCostpointDisposition())){
-            cr.add(Restrictions.like("costpointDisposition", causeCode.getCostpointDisposition()));
+            conditions.add(new QueryCondition(ConditionType.LIKE, "costpointDisposition", causeCode.getCostpointDisposition()));
         }
-        cr.addOrder(Order.asc("causeCode"));
-        List<GCauseCodes> causeCodesList = cr.list();  
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "causeCode"));
+        List<GCauseCodes> causeCodesList = queryList(GCauseCodes.class, conditions, orders, session);
         return causeCodesList;
      }
     

@@ -8,10 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GClassCode;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -39,22 +37,22 @@ public class GClassCodeDAO extends BaseDAO {
     
      public List<GClassCode> getClassCodeList (List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GClassCode.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("RStatus","A"));
-        List<GClassCode> response = ca.list(); 
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
+        List<GClassCode> response = queryList(GClassCode.class, conditions, session);
         return response;
      }
 
     public List<GClassCode> getClassCodeList (String classCode, List<String> businessUnitList, String rStatus){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GClassCode.class);
-        ca.add(Restrictions.eq("classification", classCode));
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "classification", classCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(rStatus)){
-            ca.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }
-        List<GClassCode> response = ca.list();
+        List<GClassCode> response = queryList(GClassCode.class, conditions, session);
         return response;
     }
      
