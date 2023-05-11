@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy } from "@angular/core";
+import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SnParamsDomain } from "./snParams.domain";
 import { SnParamsService } from "./snParams.service";
@@ -9,6 +9,7 @@ import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attac
 import { UpdateSnSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateSnSetupRequestDTO.model";
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
+import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 
 @Component({
 	selector: 'sn-params',
@@ -16,6 +17,8 @@ import { LocalizationService } from "src/sm_client/app/common/localizationServic
   })
 export class SnParams extends SnParamsCommonController implements OnInit, OnDestroy {
 
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, snParamsService: SnParamsService) {
         super("snParams", domain, tipSharedService, snParamsService);
 
@@ -213,4 +216,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
         }
     }
     
+    openDownloadModuleTypeSettingsModal(): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("SN");
+    }
 }

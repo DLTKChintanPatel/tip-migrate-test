@@ -13,6 +13,7 @@ import { SnParamsTestInspectionModule } from "./snParamsTestInspection/snParamsT
 import { SnParamsOperationRoutesModule } from "./snParamsOperationRoutes/snParamsOperationRoutes.module";
 import { SnParamsCommentsModule } from "./snParamsComments/snParamsComments.module";
 import { UiConfigurationModule } from "./snParamsUiConfig/uiConfiguration.module";
+import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({
   imports: [
@@ -32,6 +33,7 @@ import { UiConfigurationModule } from "./snParamsUiConfig/uiConfiguration.module
     SnParamsOperationRoutesModule,
     SnParamsCommentsModule,
     UiConfigurationModule,
+    DownloadModuleTypeSettingsModule,
   ],
   declarations: [ SnParams ],
   entryComponents: []
