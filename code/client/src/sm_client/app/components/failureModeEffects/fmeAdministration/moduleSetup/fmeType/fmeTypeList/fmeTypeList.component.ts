@@ -12,6 +12,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { FmeTypeExtendedType } from './../fmeTypeCommon.controller';
 import { FmeTypeListService } from './fmeTypeList.service';
+import { downloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
 	selector: 'fme-type-list',
@@ -25,8 +26,10 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
     fmeTypeRowData: FmeTypeExtendedType;
     isFilteredOrSorted: boolean;
     gridListConfig: TipGridConfig<FmeTypeExtendedType>; 
+    selectedModuleType: string;
 
     @ViewChild(GridComponent) fmeTypeListGrid: GridComponent;
+    @ViewChild(downloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: downloadModuleTypeSettingsComponent;
 
     constructor(private fmeTypeListService: FmeTypeListService, public domain: FmeTypeDomain, 
         public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
@@ -201,5 +204,10 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
                 dataGrid.pageIndex( pageIndex );
             }
         }
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
+        this.selectedModuleType = selectedModuleType;
+        this.downloadModuleTypeSettingsComponent.showdownloadModuleTypeSettingsModal();
     }
 }
