@@ -1,33 +1,7 @@
 // LINT_TAG 49FFADBCCA67410B5777AED9F586A002D451F233F9240CF76908428FBDB7788
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AcExportClassification;
-import com.tiptech.tipqadatamodel.domain.AcGtAccess;
-import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
-import com.tiptech.tipqadatamodel.domain.AcIdAssociationAudit;
-import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
-import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRelAudit;
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
-import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
-import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
-import com.tiptech.tipqadatamodel.domain.AcIdSupplierRelAudit;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
-import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
-import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
-import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
-import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
-import com.tiptech.tipqadatamodel.domain.GCountryCode;
-import com.tiptech.tipqadatamodel.domain.GDepartments;
-import com.tiptech.tipqadatamodel.domain.GMotd;
-import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
-import com.tiptech.tipqadatamodel.domain.GProgramCodeRel;
-import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
-import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
-import com.tiptech.tipqadatamodel.domain.TmWorkShift;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.AcIdCountryCodeRelAuditDTO;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
@@ -60,15 +34,13 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.loader.criteria.CriteriaQueryTranslator;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -1983,115 +1955,119 @@ public class AccessControlDAO extends BaseDAO {
             String appliesToFme,
             String appliesToRsk,
             String appliesToCm
-            ) {
-
-//        cr.createAlias("GMotd.gMotdExt", "gMotdExt");
-
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.businessUnit", businessUnit));
-
-
+    ) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GMotd> criteria = builder.createQuery(GMotd.class);
+        Root<GMotd> root = criteria.from(GMotd.class);
+//        root.alias("GMotd");
+        Join<GMotd, GMotdExt> extJoin = root.join("gMotdExt");
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         if (!isNullorEmpty(motdTitle)) {
-            conditions.add(new QueryCondition(ConditionType.LIKE,"GMotd.motdTitle", motdTitle));
+            predicates.add(builder.like(root.get("motdTitle"), motdTitle));
         }
 
         if (expireDateFrom != null) {
-            conditions.add(new QueryCondition(ConditionType.GE,"GMotd.expireDate", expireDateFrom));
+            Comparable comparable = (Comparable) expireDateFrom;
+            predicates.add(builder.greaterThanOrEqualTo(root.get("expireDate"), comparable));
         }
 
         if (expireDateTo != null) {
-            conditions.add(new QueryCondition(ConditionType.LT,"GMotd.expireDate", expireDateTo));
+            Comparable comparable = (Comparable) expireDateTo;
+            predicates.add(builder.lessThan(root.get("expireDate"), comparable));
         }
 
         if (!isNullorEmpty(appliesToAc)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToAc", appliesToAc));
+            predicates.add(builder.equal(root.get("appliesToAc"), appliesToAc));
         }
 
         if (!isNullorEmpty(readEveryLogin)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.readEveryLogin", readEveryLogin));
+            predicates.add(builder.equal(root.get("readEveryLogin"), readEveryLogin));
         }
 
         if (!isNullorEmpty(appliesToCa)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToCa", appliesToCa));
+            predicates.add(builder.equal(root.get("appliesToCa"), appliesToCa));
         }
 
         if (!isNullorEmpty(appliesToGt)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToGt", appliesToGt));
+            predicates.add(builder.equal(root.get("appliesToGt"), appliesToGt));
         }
 
         if (!isNullorEmpty(appliesToIp)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToIp", appliesToIp));
+            predicates.add(builder.equal(root.get("appliesToIp"), appliesToIp));
         }
 
         if (!isNullorEmpty(appliesToNc)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToNc", appliesToNc));
+            predicates.add(builder.equal(root.get("appliesToNc"), appliesToNc));
         }
 
         if (!isNullorEmpty(appliesToRi)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToRi", appliesToRi));
+            predicates.add(builder.equal(root.get("appliesToRi"), appliesToRi));
         }
 
         if (!isNullorEmpty(appliesToSn)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToSn", appliesToSn));
+            predicates.add(builder.equal(root.get("appliesToGt"), appliesToGt));
         }
 
         if (!isNullorEmpty(appliesToSpc)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToSpc", appliesToSpc));
+            predicates.add(builder.equal(root.get("appliesToSpc"), appliesToSpc));
         }
 
         if (!isNullorEmpty(appliesToSr)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToSr", appliesToSr));
+            predicates.add(builder.equal(root.get("appliesToSr"), appliesToSr));
         }
 
         if (!isNullorEmpty(appliesToAm)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.businessUnit", appliesToAm));
+            predicates.add(builder.equal(root.get("appliesToAm"), appliesToAm));
         }
 
         if (!isNullorEmpty(appliesToCh)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToCh", appliesToCh));
+            predicates.add(builder.equal(root.get("appliesToCh"), appliesToCh));
         }
 
         if (!isNullorEmpty(appliesToTm)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToTm", appliesToTm));
+            predicates.add(builder.equal(root.get("appliesToTm"), appliesToTm));
         }
 
         if (!isNullorEmpty(appliesToDm)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToDm", appliesToDm));
+            predicates.add(builder.equal(root.get("appliesToDm"), appliesToDm));
         }
 
         if (!isNullorEmpty(appliesToDmv)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToDmv", appliesToDmv));
+            predicates.add(builder.equal(root.get("appliesToDmv"), appliesToDmv));
         }
 
         if (!isNullorEmpty(appliesToSpr)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToSpr", appliesToSpr));
+            predicates.add(builder.equal(root.get("appliesToSpr"), appliesToSpr));
         }
 
         if (!isNullorEmpty(appliesToSfe)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.appliesToSfe", appliesToSfe));
+            predicates.add(builder.equal(root.get("appliesToSfe"), appliesToSfe));
         }
 
         if (!isNullorEmpty(dmvUnrestricted)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"GMotd.dmvUnrestricted", dmvUnrestricted));
+            predicates.add(builder.equal(root.get("dmvUnrestricted"), dmvUnrestricted));
         }
 
         if (!isNullorEmpty(appliesToApq)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"gMotdExt.appliesToApq", appliesToApq));
+            predicates.add(builder.equal(extJoin.get("appliesToApq"), appliesToApq));
         }
 
         if (!isNullorEmpty(appliesToFme)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"gMotdExt.appliesToFme", appliesToFme));
+            predicates.add(builder.equal(extJoin.get("appliesToFme"), appliesToFme));
         }
 
         if (!isNullorEmpty(appliesToRsk)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"gMotdExt.appliesToRsk", appliesToRsk));
+            predicates.add(builder.equal(extJoin.get("appliesToRsk"), appliesToRsk));
         }
 
         if (!isNullorEmpty(appliesToCm)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"gMotdExt.appliesToCm", appliesToCm));
+            predicates.add(builder.equal(extJoin.get("appliesToCm"), appliesToCm));
         }
 
-        List<GMotd> response =  queryList(GMotd.class, conditions);;
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GMotd> response = session.createQuery(criteria).getResultList();
         return response;
     }
 
