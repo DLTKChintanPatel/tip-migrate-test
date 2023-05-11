@@ -81,6 +81,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         this.skillOverrideModuleType = null;
 		this.initAttachmentBars();
         super.activate();
+        this.angularDataService.readMRUItems();
 		let hasLangObj = this.angularDataService.getUser() ?  this.angularDataService.getUser().getUserData().hasLangObj : false;
 		if (!hasLangObj || (!this.angularDataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
 			let loginId = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData().loginId : null;
@@ -343,7 +344,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         //This is for redirecting to nonconformance identification from other app
         if (this.userData.userParameters && this.userData.userParameters.urlParams) {
             //if logged in using saml, need to get url parameters from relayState
-            originalUrl = originalUrl.replace("index.spa.html#", "index.spa.html" + this.userData.userParameters.urlParams + "#");
+            originalUrl = originalUrl.replace("#/app/transfer", "index.spa.html" + this.userData.userParameters.urlParams + "#");
         }
         let url = new URL(originalUrl);
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {

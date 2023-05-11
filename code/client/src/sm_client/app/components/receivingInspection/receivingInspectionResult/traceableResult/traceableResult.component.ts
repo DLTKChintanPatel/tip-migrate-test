@@ -49,10 +49,11 @@ import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/da
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
-import { SpcPastResultsDetailsStandaloneComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
+import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { SpcPastResultsDetailsComponent } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.component';
 
 @Component({
     selector: 'traceable-result',
@@ -155,10 +156,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(e);
     }
-
-    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set spcResultDetailsComponentInit(element: SpcPastResultsDetailsStandaloneComponent) {
+    
+    spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
+    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
         this.spcResultDetailsComponent.componentSetter(element);
     }
+    
     
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -188,6 +191,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+
     
     constructor ( public traceableResultService: TraceableResultService, public receivingInspectionService: ReceivingInspectionService, 
         public receivingInspectionDomain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
@@ -1651,6 +1655,31 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         return this.getInspStatus() == 'C' && this.domain.riPwAdmin.editClosedSerial == 'T';
     }
 
+    viewSpcPastResults() {
+        if (this.getInspStatus() == 'C') {
+            this.actuallyViewSpcPastResults();
+        } else {
+            this.messageDialogBoxService.show(this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+                if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.actuallyViewSpcPastResults();
+                }
+            });
+        }
+    }
+
+    actuallyViewSpcPastResults() {
+        let params: StandaloneSpcPastResultDetailParams = {
+            "partNumber":   this.domain.riIdentRec.riRecord.partNumber,
+            "machine":      'FROMRI',
+            "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
+        };
+        this.findFormLoaded.tipspcpastresultsdetails = true;
+
+        this.spcResultDetailsComponent.loadComponent().then(element => {
+            element.openStandaloneSpcPastResultsDetails(params);
+        })
+    }
+
     initUISortingOptionsLocal() {
         let receiving = false;
         let updating = false;
@@ -1740,6 +1769,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
                 "disabled": true,
             };
         }
+
+        
     }
 }
 

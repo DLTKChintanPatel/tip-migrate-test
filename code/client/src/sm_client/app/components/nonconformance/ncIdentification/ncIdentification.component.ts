@@ -67,7 +67,7 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { NcSerialCreateDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialCreateDTO.model";
 import { NcSerialMaster } from "src/sm_client/app/common/dataservice/domain/ncSerialMaster.model";
 import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from "../../common/tipTwoPaneForm/tipTwoPaneForm.component";
-import { isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
@@ -2718,6 +2718,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
         }
+        if(!isNullOrUndefined(this.ncRecord.modLinkFrom)){
+          this.lookUpUIElementById.get('ncLotQty').isReadOnly = true;
+        } else if (this.ncRecord.ncStatus == 'NEW'){
+            this.lookUpUIElementById.get('ncLotQty').isReadOnly = false;
+            this.doLockedLotQty();
+        }
     }
 
     checkEditableAccess(editAccess: string, statusList: string[]): string {
@@ -2877,7 +2883,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     receiverModified(): void {
         this.loadPartNumberDetails(this.ncRecord.ncPn);
+        this.doLockedLotQty();
+       
         this.dataModified();
+    }
+
+    doLockedLotQty(){
+        if((!isNullOrEmpty(this.ncRecord.ncRecNum)  || !isNullOrEmpty(this.ncRecord.workOrder)) && this.ncType.lockNcLotQty == 'T'){
+            this.lookUpUIElementById.get('ncLotQty').isReadOnly = true;
+
+        } else if(isNullOrEmpty(this.ncRecord.ncRecNum)  && isNullOrEmpty(this.ncRecord.workOrder) &&  isNullOrEmpty(this.ncRecord.modLinkFrom)){
+            this.lookUpUIElementById.get('ncLotQty').isReadOnly = false;
+        }
     }
 
     workOrderModified(): void {
@@ -2916,6 +2933,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 });
             }
         }
+        this.doLockedLotQty();
     }
 
     populateWorkOrderFields(woData: GWorkOrders): void {
@@ -3465,7 +3483,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "displayLabelID":          "LOT_QTY",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              false,
+            "isReadOnly":             false,
             "dataSource":              this.ncRecord,
             "bindValue":               "ncLotQty",
             "ngChangeEvent":           this.dataModified.bind(this),
@@ -4612,12 +4630,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
-        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView);
-        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView, true);
+        let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView, true);
+        let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
         let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -5396,6 +5414,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         } else {
             this.addNewAssociatedReceivers(selectedRow);
         }
+        this.doLockedLotQty();
     }
 
     lookUpReceiver(): void {
@@ -5464,6 +5483,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.ncRecord.dueDate = (selectedRow.schCompleteDate ? frmtDateToDate(selectedRow.schCompleteDate) : null);
             this.workOrderModified();
         }
+        this.doLockedLotQty();
     }
 
     openLoginIdFindForm(): void {

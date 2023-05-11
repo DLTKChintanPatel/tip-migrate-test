@@ -197,8 +197,8 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     calculateToleranceFieldValues() {
         if (!this.dataLoading) {
             if (this.critRecord.toleranceType == "B" && this.critRecord.target != null) {
-                this.critRecord.specMin = parseFloat((this.critRecord.target) as string) - parseFloat((this.critRecord.bilateralTolerance) as string);
-                this.critRecord.specMax = parseFloat((this.critRecord.target) as string) + parseFloat((this.critRecord.bilateralTolerance) as string);
+                this.critRecord.specMin = parseFloat(this.critRecord.target.toString()) - parseFloat(this.critRecord.bilateralTolerance.toString());
+                this.critRecord.specMax = parseFloat(this.critRecord.target.toString()) + parseFloat(this.critRecord.bilateralTolerance.toString());
                 this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
                 this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
                 this.critRecord.bilateralTolerance = this.convertToDecimalPlaces(this.critRecord.bilateralTolerance);
@@ -206,8 +206,8 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                 this.critRecord.target = this.convertToDecimalPlaces(this.critRecord.target);
             }
             if (this.critRecord.toleranceType == "U" && this.critRecord.target != null) {
-                this.critRecord.specMin = parseFloat((this.critRecord.target) as string) - parseFloat((this.critRecord.negativeTolerance) as string);
-                this.critRecord.specMax = parseFloat((this.critRecord.target) as string) + parseFloat((this.critRecord.positiveTolerance) as string);
+                this.critRecord.specMin = parseFloat(this.critRecord.target.toString()) - parseFloat(this.critRecord.negativeTolerance.toString());
+                this.critRecord.specMax = parseFloat(this.critRecord.target.toString()) + parseFloat(this.critRecord.positiveTolerance.toString());
                 this.critRecord.specMin = this.convertToDecimalPlaces(this.critRecord.specMin);
                 this.critRecord.specMax = this.convertToDecimalPlaces(this.critRecord.specMax);
                 this.critRecord.negativeTolerance = this.convertToDecimalPlaces(this.critRecord.negativeTolerance);

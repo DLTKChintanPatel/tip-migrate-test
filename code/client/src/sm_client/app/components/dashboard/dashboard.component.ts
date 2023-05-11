@@ -2331,4 +2331,9 @@ export class DashboardComponent
     openTab(evt, idName) {
         openTabFunction(evt, idName);
     }
+
+    openChartTab(evt, idName) {
+        this.openTab(evt, idName);
+        this.reRenderChart();
+    }
 }

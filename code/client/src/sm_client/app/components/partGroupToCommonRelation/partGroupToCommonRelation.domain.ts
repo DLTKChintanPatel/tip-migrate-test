@@ -18,7 +18,7 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
 
     usingChildren: boolean;
     businessUnit: string;
-    queryObject: {partGroup : string, partGroupDesc : string};
+    queryData: {partGroup : string, partGroupDesc : string, usingChildren: boolean};
     partGroupToCommonGridData : (GPartGroup) [];
     firstLoad : boolean;
     currentSelectedPartGroupRecord : GPartGroup;
@@ -26,7 +26,6 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     accessType: string;
     dataGrid: GridComponent;
     originalGridData: (GPartGroup) [];
-    queryData: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
@@ -38,7 +37,7 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
 
     constructor () {
         super();
-        this.queryObject = {partGroup : "", partGroupDesc : ""};
+        this.queryData = {partGroup : "", partGroupDesc : "", usingChildren: false};
         this.usingChildren = false;
         this.menuAccessKey = 'IPfrmIpPgrpToCrit121';
         this.tabInfoList = this.getDefaultTabInfoList("app.partgrouptocommonrelation", "COMMON_CRITERIA_RELATION");
@@ -170,9 +169,10 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     }
 
     clearQueryData(){
-        this.queryObject = {
+        this.queryData = {
             partGroup: "",
-            partGroupDesc: ""
+            partGroupDesc: "",
+            usingChildren: false
         };
     }
 

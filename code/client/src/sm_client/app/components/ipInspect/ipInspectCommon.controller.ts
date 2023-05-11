@@ -22,7 +22,7 @@ import {
     objectIsEmpty
 } from "../../utils/objectUtils";
 import {hideModal, showModal} from "../../utils/htmlComponentUtils";
-import {getGridInstance, GridComponent} from "../tipBasicComponents/grid/grid.component";
+import {GridComponent} from "../tipBasicComponents/grid/grid.component";
 import {TipGridConfig} from "../tipBasicComponents/grid/grid.types";
 import {firstValueFrom} from "../../utils/observableUtils";
 import {IpFirstReceipt} from "../../common/dataservice/domain/ipFirstReceipt.model";
@@ -151,8 +151,8 @@ export class IpInspectCommonController extends BaseComponentController {
             rec.typeRev = this.myType.typeRev;
             //
             // work order
-            if (luobj.workOrder) {
-                item = luobj.workOrder;
+            if (luobj.get("workOrder")) {
+                item = luobj.get("workOrder");
                 item.isVisible = true;
                 item.isRequired = false;
                 if ( this.myType.woValidate === 'V' ) {
@@ -163,14 +163,14 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // part number
-            if (luobj.partNumber) {
-                item = luobj.partNumber;
+            if (luobj.get("partNumber")) {
+                item = luobj.get("partNumber");
                 item.isVisible = true;
-                if (luobj.partDesc) {
-                    luobj.partDesc.isVisible = true;
+                if (luobj.get("partDesc")) {
+                    luobj.get("partDesc").isVisible = true;
                 }
-                if (luobj.partRevision) {
-                    luobj.partRevision.isVisible = true;
+                if (luobj.get("partRevision")) {
+                    luobj.get("partRevision").isVisible = true;
                 }
                 item.isRequired = false;
                 if ( this.myType.pnValidate === 'V' ) {
@@ -178,11 +178,11 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
                 if ( this.myType.pnValidate === 'D' ) {
                     item.isVisible = false;
-                    if (luobj.partDesc) {
-                        luobj.partDesc.isVisible = false;
+                    if (luobj.get("partDesc")) {
+                        luobj.get("partDesc").isVisible = false;
                     }
-                    if (luobj.partRevision) {
-                        luobj.partRevision.isVisible = false;
+                    if (luobj.get("partRevision")) {
+                        luobj.get("partRevision").isVisible = false;
                     }
                 }
                 if ( this.myType.editPn === 'T' ) {
@@ -192,8 +192,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // operation code
-            if (luobj.operationCode) {
-                item = luobj.operationCode;
+            if (luobj.get("operationCode")) {
+                item = luobj.get("operationCode");
                 item.isVisible = true;
                 item.isRequired = false;
                 if ( this.myType.operationValidate === 'V' ) {
@@ -204,8 +204,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // step order
-            if (luobj.stepOrder) {
-                item = luobj.stepOrder;
+            if (luobj.get("stepOrder")) {
+                item = luobj.get("stepOrder");
                 item.isVisible = true;
                 item.isRequired = false;
                 if ( this.myType.operationValidate === 'D' ) {
@@ -217,8 +217,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // sub step order
-            if (luobj.stepOrderSub) {
-                item = luobj.stepOrderSub;
+            if (luobj.get("stepOrderSub")) {
+                item = luobj.get("stepOrderSub");
                 item.isVisible = true;
                 item.isRequired = false;
                 if ( this.myType.operationValidate === 'D' ) {
@@ -230,8 +230,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // factoryCode
-            if (luobj.factoryCode) {
-                item = luobj.factoryCode;
+            if (luobj.get("factoryCode")) {
+                item = luobj.get("factoryCode");
                 item.isVisible = true;
                 item.isRequired = false;
                 if ( this.myType.factoryValidate === 'V' ) {
@@ -242,8 +242,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // warehouse
-            if (luobj.warehouse) {
-                item = luobj.warehouse;
+            if (luobj.get("warehouse")) {
+                item = luobj.get("warehouse");
                 item.isVisible = true;
                 item.isRequired = false;
                 if ( this.myType.warehouseValidate === 'V' ) {
@@ -254,8 +254,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // work center
-            if (luobj.workCenter) {
-                item = luobj.workCenter;
+            if (luobj.get("workCenter")) {
+                item = luobj.get("workCenter");
                 item.isVisible = true;
                 item.isRequired = false;
                 if ( this.myType.wcValidate === 'D' ) {
@@ -266,8 +266,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // program
-            if (luobj.programCode) {
-                item = luobj.programCode;
+            if (luobj.get("programCode")) {
+                item = luobj.get("programCode");
                 item.isVisible = true;
                 item.isRequired = false;
                 if ( this.myType.programValidate === 'D' ) {
@@ -278,8 +278,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // project
-            if (luobj.project) {
-                item = luobj.project;
+            if (luobj.get("project")) {
+                item = luobj.get("project");
                 item.isVisible = true;
                 item.isRequired = false;
                 if ( this.myType.projectValidate === 'D' ) {
@@ -295,8 +295,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // contract
-            if (luobj.contract) {
-                item = luobj.contract;
+            if (luobj.get("contract")) {
+                item = luobj.get("contract");
                 item.isVisible = true;
                 item.isRequired = false;
                 if ( this.myType.contractValidate === 'D' ) {
@@ -312,8 +312,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // location
-            if (luobj.location) {
-                item = luobj.location;
+            if (luobj.get("location")) {
+                item = luobj.get("location");
                 item.isVisible = true;
                 item.isRequired = false;
                 if ( this.myType.locationValidate === 'D' ) {
@@ -324,8 +324,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // part revision
-            if (luobj.partRevision) {
-                item = luobj.partRevision;
+            if (luobj.get("partRevision")) {
+                item = luobj.get("partRevision");
                 if ( this.myType.allowModPartRev === 'T' ) {
                     item.isReadOnly = false;
                     item.isVisible = true;
@@ -334,8 +334,8 @@ export class IpInspectCommonController extends BaseComponentController {
                 }
             }
             // Host order Number
-            if (luobj.hostOrderNumber) {
-                item = luobj.hostOrderNumber;
+            if (luobj.get("hostOrderNumber")) {
+                item = luobj.get("hostOrderNumber");
                 if ( this.myType.hostOrderNumValidate === 'D' ) {
                     item.isReadOnly = true;
                     item.isVisible = false;
@@ -353,80 +353,80 @@ export class IpInspectCommonController extends BaseComponentController {
 
         if ( this.domain.locus === 'SFE' ) {
             // part number
-            if (luobj.partNumber) {
-                item = luobj.partNumber;
+            if (luobj.get("partNumber")) {
+                item = luobj.get("partNumber");
                 item.isReadOnly = true;
                 if ( item.isRequired && !rec.partNumber ) {
                     item.isReadOnly = false;
                 }
             }
             // factory code
-            if (luobj.factoryCode) {
-                item = luobj.factoryCode;
+            if (luobj.get("factoryCode")) {
+                item = luobj.get("factoryCode");
                 item.isReadOnly = true;
                 if ( item.isRequired && !rec.factoryCode ) {
                     item.isReadOnly = false;
                 }
             }
             // warehouse
-            if (luobj.warehouse) {
-                item = luobj.warehouse;
+            if (luobj.get("warehouse")) {
+                item = luobj.get("warehouse");
                 item.isReadOnly = true;
                 if ( item.isRequired && !rec.warehouse ) {
                     item.isReadOnly = false;
                 }
             }
             // project
-            if (luobj.project) {
-                item = luobj.project;
+            if (luobj.get("project")) {
+                item = luobj.get("project");
                 item.isReadOnly = true;
                 if ( item.isRequired && !rec.project ) {
                     item.isReadOnly = false;
                 }
             }
             // work order
-            if (luobj.workOrder) {
-                item = luobj.workOrder;
+            if (luobj.get("workOrder")) {
+                item = luobj.get("workOrder");
                 item.isReadOnly = true;
                 if ( item.isRequired && !rec.workOrder ) {
                     item.isReadOnly = false;
                 }
             }
             // operation code
-            if (luobj.operationCode) {
-                item = luobj.operationCode;
+            if (luobj.get("operationCode")) {
+                item = luobj.get("operationCode");
                 item.isReadOnly = true;
                 if ( item.isRequired && !rec.operationCode ) {
                     item.isReadOnly = false;
                 }
             }
             // step order
-            if (luobj.stepOrder) {
-                item = luobj.stepOrder;
+            if (luobj.get("stepOrder")) {
+                item = luobj.get("stepOrder");
                 item.isReadOnly = true;
                 if ( item.isRequired && !rec.stepOrder ) {
                     item.isReadOnly = false;
                 }
             }
             // sub step order
-            if (luobj.stepOrderSub) {
-                item = luobj.stepOrderSub;
+            if (luobj.get("stepOrderSub")) {
+                item = luobj.get("stepOrderSub");
                 item.isReadOnly = true;
                 if ( item.isRequired && !rec.stepOrderSub ) {
                     item.isReadOnly = false;
                 }
             }
             // work center
-            if (luobj.workCenter) {
-                item = luobj.workCenter;
+            if (luobj.get("workCenter")) {
+                item = luobj.get("workCenter");
                 item.isReadOnly = true;
                 if ( item.isRequired && !rec.workCenter ) {
                     item.isReadOnly = false;
                 }
             }
             // contract
-            if (luobj.contract) {
-                item = luobj.contract;
+            if (luobj.get("contract")) {
+                item = luobj.get("contract");
                 item.isReadOnly = true;
                 if ( item.isRequired && !rec.contract ) {
                     item.isReadOnly = false;
@@ -555,6 +555,9 @@ export class IpInspectCommonController extends BaseComponentController {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key in this.lookUpUIElementById ) {
+                    if (this.lookUpUIElementById.get(key).attachmentBarComponent) {
+                        this.domain.allAttachmentBars.push(this.lookUpUIElementById.get(key).attachmentBarComponent);
+                    }
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId ) {
                         switch ( this.lookUpUIElementById.get(key).elementType ) {
                             case 'input':
@@ -1180,13 +1183,13 @@ export class IpInspectCommonController extends BaseComponentController {
             this.lotCode = null;
             this.heatCode = null;
             $log.info( "defaultTraceable: ", this.ipTraceGridData );
-            let dataGrid = getGridInstance( this.ipTraceGridContainer );
+            let dataGrid = this.domain.ipTraceGrid.getGridInstance();
             dataGrid.refresh();
         }
     }
 
     saveTraceable () {
-        getGridInstance(this.ipTraceGridContainer).saveEditData().then(() => {
+        this.domain.ipTraceGrid.getGridInstance().saveEditData().then(() => {
             let qtySum = 0;
             for (let item of this.ipTraceGridData) {
                 qtySum = parseFloat(qtySum.toString()) + parseFloat(item.quantity);
@@ -1841,13 +1844,13 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     addTraceRow () {
-        let dataGrid = getGridInstance( this.ipTraceGridContainer );
+        let dataGrid = this.domain.ipTraceGrid.getGridInstance();
         this.ipTraceGridData.push( {} );
         dataGrid.refresh();
     }
 
     removeTraceRow () {
-        let dataGrid = getGridInstance( this.ipTraceGridContainer );
+        let dataGrid = this.domain.ipTraceGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         let idx = this.ipTraceGridData.findIndex( function ( tran ) {
             return tran === selectedRows[0];
@@ -2956,8 +2959,8 @@ export class IpInspectCommonController extends BaseComponentController {
 
     selectWorkOrderFind ( rowData ) {
         if (rowData) {
-            this.newRec.workOrder = rowData[0].workOrder;
-            this.setWorkOrderRelatedData(rowData[0]);
+            this.newRec.workOrder = rowData.workOrder;
+            this.setWorkOrderRelatedData(rowData);
             $('#operationCode').focus();
         }
     }

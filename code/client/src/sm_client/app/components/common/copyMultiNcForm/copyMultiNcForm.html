@@ -109,11 +109,11 @@
                         <div class="col-md-3 col-sm-9">
                             <div class="col-sm-6" style="padding: 0;">
                                 <label >{{lang.LINE_QUANTITY}}</label>
-                                <input id="lineQty" type="text" validateNumber class="form-control input-sm" [(ngModel)]="newNcLines[0].lineQty" [ngClass]="{'required-field': redBorder['lineQty']}" (ngModelChange)="setChanged()" min="0"/>
+                                <input id="lineQty" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNcLines[0].lineQty" [ngClass]="{'required-field': redBorder['lineQty']}" (ngModelChange)="setChanged()" min="0"/>
                             </div>
                             <div class="col-sm-6" style="padding: 0;">
                                 <label >{{lang.DEFECT_QTY}}</label><span *ngIf="typeCode?.forceDefectQty == 'T'" class="required">*</span>
-                                <input id="defectQty" type="text" validateNumber class="form-control input-sm" [(ngModel)]="newNcLines[0].defectQty" [ngClass]="{'required-field': redBorder['defectQty']}" (ngModelChange)="setChanged()" min="0"/>
+                                <input id="defectQty" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNcLines[0].defectQty" [ngClass]="{'required-field': redBorder['defectQty']}" (ngModelChange)="setChanged()" min="0"/>
                             </div>
                         </div>
                     </div>
@@ -324,15 +324,15 @@
                         </div>
                         <div class="col-md-2 col-sm-6" >
                             <label >{{lang.LOT_QTY}}</label>
-                            <input id="ncLotQty" type="text" validateNumber class="form-control input-sm" [(ngModel)]="newNc.ncLotQty" [ngClass]="{'required-field': redBorder['ncLotQty']}" (ngModelChange)="setChanged()" min="0" />
+                            <input id="ncLotQty" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNc.ncLotQty" [ngClass]="{'required-field': redBorder['ncLotQty']}" (ngModelChange)="setChanged()" min="0" />
                         </div>
                         <div class="col-md-2 col-sm-6" >
                             <label >{{lang.QUANTITY_INSPECTED}}</label><span *ngIf="typeCode?.forceInspectQty == 'T'" class="required">*</span>
-                            <input id="ncQtyInsp" type="text" validateNumber class="form-control input-sm" [(ngModel)]="newNc.ncQtyInsp" [ngClass]="{'required-field': redBorder['ncQtyInsp']}" (ngModelChange)="setChanged()" min="0"/>
+                            <input id="ncQtyInsp" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNc.ncQtyInsp" [ngClass]="{'required-field': redBorder['ncQtyInsp']}" (ngModelChange)="setChanged()" min="0"/>
                         </div>
                         <div class="col-md-2 col-sm-6" >
                             <label >{{lang.QTY_NC}}</label>
-                            <input id="ncQtyNc" type="text" validateNumber class="form-control input-sm" [(ngModel)]="newNc.ncQtyNc" [ngClass]="{'required-field': redBorder['ncQtyNc']}" (ngModelChange)="setChanged()" min="0" />
+                            <input id="ncQtyNc" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNc.ncQtyNc" [ngClass]="{'required-field': redBorder['ncQtyNc']}" (ngModelChange)="setChanged()" min="0" />
                         </div>
                     </div>
                     <div class="row">
@@ -420,7 +420,7 @@
                         </div>
                         <div class="col-md-2 col-sm-6" *ngIf="!(typeCode?.refDocValidate == 'D')">
                             <label >{{lang.REFERENCE_DOCUMENT}}</label><span *ngIf="typeCode?.forceReferenceDoc == 'T'" class="required">*</span>
-                            <input id="ncReferenceDoc" type="text" validateNumber class="form-control input-sm" [(ngModel)]="newNc.ncReferenceDoc" [ngClass]="{'required-field': redBorder['ncReferenceDoc']}" (ngModelChange)="setChanged()"/>
+                            <input id="ncReferenceDoc" type="text" validate-number class="form-control input-sm" [(ngModel)]="newNc.ncReferenceDoc" [ngClass]="{'required-field': redBorder['ncReferenceDoc']}" (ngModelChange)="setChanged()"/>
                         </div>
                     </div>
                     <div class="row">

@@ -17,7 +17,7 @@
                         <label>{{vari[0].REPORT_SETUP_ORDER}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" validateNumber class="form-control" [(ngModel)]="domain.record.fmeRptTypeOrder"
+                        <input type="text" validate-number class="form-control" [(ngModel)]="domain.record.fmeRptTypeOrder"
                                (ngModelChange)="domain.recordIsEdited()" max="9999999999"
                                (focus)="helpModalListener(vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:1')" >
                     </div>
@@ -42,7 +42,7 @@
                             <label>{{vari[0].IN_HEADER}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="text" validateNumber class="form-control"  [(ngModel)]="domain.record.dfltLinesHeader"
+                            <input type="text" validate-number class="form-control"  [(ngModel)]="domain.record.dfltLinesHeader"
                                    (ngModelChange)="domain.recordIsEdited()" max="9999999999"
                                    (focus)="helpModalListener(vari[0].IN_HEADER, 'In_Header', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:5')" >
                         </div>
@@ -50,7 +50,7 @@
                             <label>{{vari[0].IN_BODY}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="text" validateNumber class="form-control" [(ngModel)]="domain.record.dfltLinesBody"
+                            <input type="text" validate-number class="form-control" [(ngModel)]="domain.record.dfltLinesBody"
                                    (ngModelChange)="domain.recordIsEdited()" max="9999999999"
                                    (focus)="helpModalListener(vari[0].IN_BODY, 'In_Body', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:6')" >
                         </div>
@@ -58,7 +58,7 @@
                             <label>{{vari[0].IN_FOOTER}}</label>
                         </div>
                         <div class="col-sm-2">
-                            <input type="text" validateNumber class="form-control" [(ngModel)]="domain.record.dfltLinesFooter"
+                            <input type="text" validate-number class="form-control" [(ngModel)]="domain.record.dfltLinesFooter"
                                    (ngModelChange)="domain.recordIsEdited()" max="9999999999"
                                    (focus)="helpModalListener(vari[0].IN_FOOTER, 'In_Footer', '09d42bd1951bf301d36a050bf3b099971abe59b2d71bbcc930e8ac77486cb318:7')" >
                         </div>

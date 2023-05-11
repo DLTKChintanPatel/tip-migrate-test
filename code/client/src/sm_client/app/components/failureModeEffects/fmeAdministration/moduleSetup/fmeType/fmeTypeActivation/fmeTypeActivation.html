@@ -26,7 +26,7 @@
                         <label [attr.title]="vari[0].DISPLAY_ORDER">{{vari[0].DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" validateNumber maxlength="10" min="0" max="9999999999" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeOrder"
+                        <input type="text" validate-number maxlength="10" min="0" max="9999999999" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeOrder"
                         (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Global')" />
                     </div>
                 </div>
@@ -113,7 +113,7 @@
                         <label [attr.title]="vari[0].MEDIUM">{{vari[0].MEDIUM}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityMedThres">
+                        <input type="text" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityMedThres">
                     </div>
                     <div class="col-sm-3">
                         <input type="color" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityMedColor">
@@ -128,7 +128,7 @@
                         <label [attr.title]="vari[0].HIGH">{{vari[0].HIGH}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityHighThres">
+                        <input type="text" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityHighThres">
                     </div>
                     <div class="col-sm-3">
                         <input type="color" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityHighColor">
@@ -143,7 +143,7 @@
                         <label [attr.title]="vari[0].EXTREME">{{vari[0].EXTREME}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityExtrThres">
+                        <input type="text" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityExtrThres">
                     </div>
                     <div class="col-sm-3">
                         <input type="color" class="form-control" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityExtrColor">
@@ -168,7 +168,7 @@
                         <label [attr.title]="vari[0].SPECIFIED_RPN">{{vari[0].SPECIFIED_RPN}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" class="form-control" validateNumber min="0" max="9999999999" (ngModelChange)="dataModified()" (blur)="validateSpecifiedRpn" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.specifiedRpn">
+                        <input type="text" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()" (blur)="validateSpecifiedRpn" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.specifiedRpn">
                     </div>
                 </div>
             </fieldset>

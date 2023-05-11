@@ -55,6 +55,12 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
         this.copySource = null;
         this.copyTarget = null;
 
+        if ((this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") && (this.userData.consolidatedSecurityGroup.viewOnlySecurityGroup == "F")) {
+            this.domain.viewOnlyUser = false;
+        } else {
+            this.domain.viewOnlyUser = true;
+        }
+
         this.subscribeToEventQueueService(this.domain, "SECURITY_GROUP_RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });

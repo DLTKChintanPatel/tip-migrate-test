@@ -5,7 +5,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].PROGRAM_CODE}}</label>
                 <input type="text" maxlength="20" [disabled]="domain.viewOnly || !(domain?.currentSelectedRecord?.RStatus != 'I') || domain.newRecord != true"
-                class="form-control uppercase" [(ngModel)]="record.programCode" (change)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                class="form-control uppercase" [(ngModel)]="record.programCode" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program', '4aaa06e4fbf3ee370bc00f58b75946666abce1dcb624fcb5e848569f8ef707dd:0')">
             </div>
         </div>
@@ -15,7 +15,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="50" [disabled]="domain.viewOnly || !(domain?.currentSelectedRecord?.RStatus != 'I') || record.businessUnit != userData.businessUnit"
-                class="form-control" [(ngModel)]="record.programDesc" (change)="domain.recordIsEdited()" name="none" autocomplete="off"
+                class="form-control" [(ngModel)]="record.programDesc" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '4aaa06e4fbf3ee370bc00f58b75946666abce1dcb624fcb5e848569f8ef707dd:1')" >
             </div>
         </div>

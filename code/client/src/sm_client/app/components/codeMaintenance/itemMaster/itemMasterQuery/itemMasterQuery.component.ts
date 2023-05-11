@@ -242,19 +242,19 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         this.domain.uiConfigObject = this.itemmasteruiconfigdomain.uiConfig;
         this.uiConfig = this.domain.uiConfigObject;
         let uiConfigRev = this.uiConfig.uiConfigRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView);
-        let durationView = uiLayoutUtils.getViewWithoutDataSources(this.durationView);
-        let traceView = uiLayoutUtils.getViewWithoutDataSources(this.traceView);
-        let extraView = uiLayoutUtils.getViewWithoutDataSources(this.extraView);
-        let temperatureControlView = uiLayoutUtils.getViewWithoutDataSources(this.temperatureControlView);
-        let riPlanningView = uiLayoutUtils.getViewWithoutDataSources(this.riPlanningView);
-        let softwareTypeView = uiLayoutUtils.getViewWithoutDataSources(this.softwareTypeView);
-        let itemTypeView = uiLayoutUtils.getViewWithoutDataSources(this.itemTypeView);
-        let prvntWoCloseView = uiLayoutUtils.getViewWithoutDataSources(this.prvntWoCloseView);
-        let exportView = uiLayoutUtils.getViewWithoutDataSources(this.exportView);
-        let snControlView = uiLayoutUtils.getViewWithoutDataSources(this.snControlView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView, true);
+        let durationView = uiLayoutUtils.getViewWithoutDataSources(this.durationView, true);
+        let traceView = uiLayoutUtils.getViewWithoutDataSources(this.traceView, true);
+        let extraView = uiLayoutUtils.getViewWithoutDataSources(this.extraView, true);
+        let temperatureControlView = uiLayoutUtils.getViewWithoutDataSources(this.temperatureControlView, true);
+        let riPlanningView = uiLayoutUtils.getViewWithoutDataSources(this.riPlanningView, true);
+        let softwareTypeView = uiLayoutUtils.getViewWithoutDataSources(this.softwareTypeView, true);
+        let itemTypeView = uiLayoutUtils.getViewWithoutDataSources(this.itemTypeView, true);
+        let prvntWoCloseView = uiLayoutUtils.getViewWithoutDataSources(this.prvntWoCloseView, true);
+        let exportView = uiLayoutUtils.getViewWithoutDataSources(this.exportView, true);
+        let snControlView = uiLayoutUtils.getViewWithoutDataSources(this.snControlView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = {
             "generalView": generalView,

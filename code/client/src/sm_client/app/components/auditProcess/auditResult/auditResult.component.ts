@@ -1167,9 +1167,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     saveUILayoutConfiguration(auditType: string, auditTypeRev: number) {
         //remove dataSource so the object is not saved in the json string in the database.
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criteriaSectionElements);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.resultSectionElements);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criteriaSectionElements, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.resultSectionElements, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView, "standardView": standardView, "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -2117,6 +2117,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     checkForCaRequired() {
         let isCaRequired = false;
         let displayGenerateCa = false;
+        this.convertToTorFValues();
         if (this.auditCriteriaGridData) {
             for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
                 if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
@@ -2138,7 +2139,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
         }
         this.setCaRequired(displayGenerateCa);
-        this.convertToTorFValues();
         return displayGenerateCa;
     }
 
@@ -2146,7 +2146,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         // Somehow it will setting caRequired to "true" or "false". Have to convert back to T and F
         if (this.auditCriteriaGridData) {
             for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
-                if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
+                let value: any = this.auditCriteriaGridData[i].amResult.caRequired;
+                if (value === "T" || value === true) {
                     this.auditCriteriaGridData[i].amResult.caRequired = "T";
                 } else {
                     this.auditCriteriaGridData[i].amResult.caRequired = "F";
@@ -2412,7 +2413,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     let dataGridCaType = this.caTypeListGridComponent.getGridInstance();
                     let selectedRowCaType = dataGridCaType.getSelectedRowsData();
                     if (selectedRowCaType && selectedRowCaType.length > 0) {
-                        showModal('#CaTypeSelect');
+                        hideModal("#CaTypeSelect");
                         let caObj = {
                             "typeRev":          selectedRowCaType[0].typeRev,
                             "modLinkFrom":      "AM",

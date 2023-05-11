@@ -32,7 +32,7 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdCategoryCodeService = mdCategoryCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
     }

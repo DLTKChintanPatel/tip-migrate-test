@@ -306,6 +306,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType) {
         this.domain.queryData.toolNum = rows.selectedRows[0].toolNum;
+        this.checkAssetNumberValidity();
     }
 
     openWorkOrderFindForm() {

@@ -285,8 +285,8 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     saveConfiguration () {
         this.updateRecordsToElementsRelation();
 
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
         let uiLayout = { "generalView": generalView, "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout);
 

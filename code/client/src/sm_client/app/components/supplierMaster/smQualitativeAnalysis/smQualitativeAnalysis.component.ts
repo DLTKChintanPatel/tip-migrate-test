@@ -95,6 +95,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp = 0;
+            this.commentAttachSettings.isViewOnly = true;
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -116,6 +117,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp = 0;
+            this.commentAttachSettings.isViewOnly = true;
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -175,7 +177,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
     initAttachmentBars(): void {
         this.commentAttachSettings = {
-            "isViewOnly":          this.isSmQualitativeViewOnly,
+            "isViewOnly":          this.isSmQualitativeViewOnly || this.selectedQaRowIndex < 0,
             "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -327,6 +329,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         if (row != null) {
             this.selectedRow = row;
             this.commentAttachSettings.attachmentGrp = this.selectedRow.attachmentGrp;
+            this.commentAttachSettings.isViewOnly = this.isSmQualitativeViewOnly || this.selectedQaRowIndex < 0;
         } else {
             this.selectedRow = {};
         }

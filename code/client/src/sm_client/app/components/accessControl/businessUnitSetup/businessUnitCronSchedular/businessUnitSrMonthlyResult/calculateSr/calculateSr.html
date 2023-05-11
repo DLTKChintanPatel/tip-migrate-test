@@ -181,7 +181,7 @@
                         <div class="row margin-btn-rows" *ngIf="TSrMonthlyResultOptions.MonthBtns=='trbSpecific' || TSrMonthlyResultOptions.MonthBtns=='trbPrevious'">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" style="vertical-align: middle" attr.title="{{vari[0].NUMBER_OF_PERIODS_TO_CALCULATE_FOR_EACH_RUN }}">{{vari[0].NUMBER_OF_PERIODS_TO_CALCULATE_FOR_EACH_RUN }}</label>
-                                <input type="text" validateNumber min="1" style="width: 60px !important; display: inline !important;" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="periodPerRun">
+                                <input type="text" validate-number min="1" style="width: 60px !important; display: inline !important;" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="periodPerRun">
                             </div>
                         </div>
                         <div class="row margin-btn-rows" *ngIf="TSrMonthlyResultOptions.MonthBtns=='trbRange' || TSrMonthlyResultOptions.MonthBtns=='trbSpecific'">
@@ -192,14 +192,14 @@
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" attr.title="{{vari[0].MONTH }}">{{vari[0].MONTH }}</label>
                             </div>
                             <div class="col-sm-2 col-md-2">
-                                <input type="text" validateNumber min="1" max="12" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="startMM"
+                                <input type="text" validate-number min="1" max="12" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="startMM"
                                 (focus)="helpModalListener(vari[0].MONTH, 'MONTH', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:15')" >
                             </div>
                             <div class="col-sm-2 col-md-2" style="text-align: right;">
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" attr.title="{{vari[0].YEAR }}">{{vari[0].YEAR }}</label>
                             </div>
                             <div class="col-sm-3 col-md-3">
-                                <input type="text" validateNumber min="1900" max="3000" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="startYYYY"
+                                <input type="text" validate-number min="1900" max="3000" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="startYYYY"
                                 (focus)="helpModalListener(vari[0].YEAR, 'YEAR', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:16')" >
                             </div>
                         </div>
@@ -211,14 +211,14 @@
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" attr.title="{{vari[0].MONTH }}">{{vari[0].MONTH }}</label>
                             </div>
                             <div class="col-sm-2 col-md-2">
-                                <input type="text" validateNumber min="1" max="12" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="endMM"
+                                <input type="text" validate-number min="1" max="12" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="endMM"
                                 (focus)="helpModalListener(vari[0].MONTH, 'MONTH', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:17')" >
                             </div>
                             <div class="col-sm-2 col-md-2" style="text-align: right;">
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" attr.title="{{vari[0].YEAR }}">{{vari[0].YEAR }}</label>
                             </div>
                             <div class="col-sm-3 col-md-3">
-                                <input type="text" validateNumber min="1900" max="3000" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="endYYYY"
+                                <input type="text" validate-number min="1900" max="3000" class="form-control" [disabled]="screenIsViewOnly"  (ngModelChange)="valueChanged()" [(ngModel)]="endYYYY"
                                 (focus)="helpModalListener(vari[0].YEAR, 'YEAR', '7b1e66833e99eb20fdb273d2dfdb0b916aebfc7d39f21e9294e371bdc261329a:18')" >
                             </div>
                         </div>
