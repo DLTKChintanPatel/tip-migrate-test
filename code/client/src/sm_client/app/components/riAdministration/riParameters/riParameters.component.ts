@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import {UIRouter} from '@uirouter/angular';
@@ -13,6 +13,7 @@ import lodash from 'lodash';
 import { RISetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupRequestDTO.model';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { DownloadModuleTypeSettingsComponent } from '../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
 	selector: 'ri-parameters',
@@ -24,7 +25,8 @@ export class RiParameters extends RiParametersCommonController implements OnInit
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-	
+
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;	
 
     constructor(riParametersService: RiParametersService,
         riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
@@ -227,5 +229,9 @@ export class RiParameters extends RiParametersCommonController implements OnInit
 
     isUiLabelEditEnabled() {
         return this.userData.isWebAdmin;
+    }
+
+    openDownloadModuleTypeSettingsModal(): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("RI");
     }
 }
