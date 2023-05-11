@@ -16,7 +16,7 @@
                                 <label [attr.title]="vari[0].NEW_ONLY">{{vari[0].NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyNew" max="999"
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyNew" max="999"
                                 (focus)="helpModalListener(vari[0].NEW_ONLY, 'Warn_User')" />
                             </div>
                         </div>
@@ -27,7 +27,7 @@
                                 <label [attr.title]="vari[0].WP_STAR">{{vari[0].WP_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWp" max="999"
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWp" max="999"
                                 (focus)="helpModalListener(vari[0].WP_STAR, 'Warn_User')" />
                             </div>
                         </div>
@@ -40,7 +40,7 @@
                                 <label [attr.title]="vari[0].WA_ONLY">{{vari[0].WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWa" max="999"
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWa" max="999"
                                 (focus)="helpModalListener(vari[0].WA_ONLY, 'Warn_User')" />
                             </div>
                         </div>
@@ -53,7 +53,7 @@
                                 <label [attr.title]="vari[0].WCL_ONLY">{{vari[0].WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWcl" max="999"
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escNotifyWcl" max="999"
                                 (focus)="helpModalListener(vari[0].WCL_ONLY, 'Warn_User')" />
                             </div>
                         </div>
@@ -86,7 +86,7 @@
                                 <label [attr.title]="vari[0].NEW_ONLY">{{vari[0].NEW_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueNew" max="999"
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueNew" max="999"
                                 (focus)="helpModalListener(vari[0].NEW_ONLY, 'Escalation')" />
                             </div>
                         </div>
@@ -97,7 +97,7 @@
                                 <label [attr.title]="vari[0].WP_STAR">{{vari[0].WP_STAR}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWp" max="999"
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWp" max="999"
                                 (focus)="helpModalListener(vari[0].WP_STAR, 'Escalation')" />
                             </div>
                         </div>
@@ -110,7 +110,7 @@
                                 <label [attr.title]="vari[0].WA_ONLY">{{vari[0].WA_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWa" max="999"
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWa" max="999"
                                 (focus)="helpModalListener(vari[0].WA_ONLY,'Escalation')" />
                             </div>
                         </div>
@@ -123,7 +123,7 @@
                                 <label [attr.title]="vari[0].WCL_ONLY">{{vari[0].WCL_ONLY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="text" validateNumber class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWcl" max="999"
+                                <input type="text" validate-number class="form-control" (ngModelChange)="dataModified()" min="-999" max="999" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentSelectedRecord.escOverdueWcl" max="999"
                                 (focus)="helpModalListener(vari[0].WCL_ONLY, 'Escalation')" />
                             </div>
                         </div>

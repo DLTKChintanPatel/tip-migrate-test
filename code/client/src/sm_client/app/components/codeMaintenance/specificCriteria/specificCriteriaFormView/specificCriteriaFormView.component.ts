@@ -407,7 +407,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.changeMeasurementReq();
-            this.handleTolearenceTypeSelection();
+            this.handleTolearenceTypeSelection(true);
             this.pepareCharDimProperties();
             this.isToleranceControlCustom = this.domain.record.toleranceType == "C";
             this.methodChanged();
@@ -833,7 +833,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.handleTolearenceTypeSelection();
     }
 
-    handleTolearenceTypeSelection () {
+    handleTolearenceTypeSelection (preventToEmptyCharecteristicFields?: boolean) {
         if (this.domain.record) {
             if ( this.domain.record.toleranceType == "T" ) {
                 this.specMinDisable = true;
@@ -925,7 +925,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 this.positionDimEnabled = false;
                 this.domain.record.gdtPrimary = "#";
             }
-            this.emptyCharecteristicFields();
+            this.emptyCharecteristicFields(preventToEmptyCharecteristicFields);
         }
     }
 
@@ -981,19 +981,21 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
     }
 
-    emptyCharecteristicFields() {
-        this.domain.record.specMin = null;
-        this.domain.record.specMax = null;
-        this.domain.record.negativeTolerance = null;
-        this.domain.record.positiveTolerance = null;
-        this.domain.record.bilateralTolerance = null;
-        this.domain.record.target = null;
-        this.domain.record.validateAlphanumVal = 'F';
-        this.domain.record.alphaNumericTarget = null;
-        this.domain.charDimProperties.dimXMax = null;
-        this.domain.charDimProperties.dimXMin = null;
-        this.domain.charDimProperties.dimYMax = null;
-        this.domain.charDimProperties.dimYMin = null;
+    emptyCharecteristicFields(preventToEmptyCharecteristicFields: boolean) {
+        if (!preventToEmptyCharecteristicFields) {
+            this.domain.record.specMin = null;
+            this.domain.record.specMax = null;
+            this.domain.record.negativeTolerance = null;
+            this.domain.record.positiveTolerance = null;
+            this.domain.record.bilateralTolerance = null;
+            this.domain.record.target = null;
+            this.domain.record.validateAlphanumVal = 'F';
+            this.domain.record.alphaNumericTarget = null;
+            this.domain.charDimProperties.dimXMax = null;
+            this.domain.charDimProperties.dimXMin = null;
+            this.domain.charDimProperties.dimYMax = null;
+            this.domain.charDimProperties.dimYMin = null;
+        }
     }
 
     convertToDecimalPlaces(fieldValue: number) {

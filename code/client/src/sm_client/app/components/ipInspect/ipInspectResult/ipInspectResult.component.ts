@@ -218,6 +218,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild("selectBOMPartRevGrid") selectBOMPartRevGrid: GridComponent;
     @ViewChild("traceableHistoryListGrid") traceableHistoryListGrid: GridComponent;
     @ViewChild("inspectorRemarksAttach") inspectorRemarksAttach: TipAttachmentBarComponent;
+    @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
     @ViewChild("traceHistoryAttach") traceHistoryAttach: TipAttachmentBarComponent;
     snSetup: any;
     inspByFlag: boolean;
@@ -1042,7 +1043,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         this.setupAttachBars( this.inspectorRemarksAttachSettings );
         this.setupAttachBars( this.traceHistoryAttachSettings );
-        this.domain.allAttachmentBars = [ this.inspectorRemarksAttach, this.traceHistoryAttach ];
+        if(this.traceableRecord) {
+            this.domain.allAttachmentBars = [ this.inspectorRemarksAttach, this.traceHistoryAttach ];
+        } else {
+            this.domain.allAttachmentBars = [ this.inspectorRemarks, this.traceHistoryAttach ];
+        }
     }
 
     doFocus () {
@@ -3313,10 +3318,15 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         } );
     }
 
+    setTccData() {
+        
+    }
+
     createTcForNonTraceableIp () {
+        this.tccData = {};
         this.tccTopView = this.ipInspectResultService.getTccTop(this);
-        this.tccMiddleView = this.tcDetailService.getTccMiddle(this, true);
-        this.tccBottomView = this.tcDetailService.getTccBottom(this);
+        this.tccMiddleView = this.ipInspectResultService.getTccMiddle(this);
+        this.tccBottomView = this.ipInspectResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
         this.startCreateConfigForNonTraceableIp();
@@ -3325,7 +3335,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     startCreateConfigForNonTraceableIp () {
-        this.tccData = {};
         this.tccData.workOrder = this.domain.inspectDetails.ipRec.workOrder;
         this.tccData.partNumber = this.domain.inspectDetails.ipRec.partNumber;
         this.tccData.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';

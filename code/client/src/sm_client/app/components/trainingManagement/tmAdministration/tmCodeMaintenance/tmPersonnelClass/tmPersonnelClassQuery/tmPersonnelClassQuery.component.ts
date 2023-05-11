@@ -51,6 +51,7 @@ import $log from 'hlog';
             "personnelClass": '',
             "personnelClassDesc":''
         }
+        this.domain.active = true;
         this.domain.usingChildren = false;
     }
 

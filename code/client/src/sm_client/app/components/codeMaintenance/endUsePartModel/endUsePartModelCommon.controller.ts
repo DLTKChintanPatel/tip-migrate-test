@@ -58,4 +58,8 @@ export class EndUsePartModelCommonController extends BaseComponentController {
             this.domain.screenReadOnly = true;
         }
     }
+
+    isHideReactiveButton(): boolean {
+        return !this.domain.currentSelectedRecord.rstatus || this.domain.currentSelectedRecord.rstatus != 'I'
+    }
 }
