@@ -17,7 +17,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ChTypeDomain } from '../chType.domain';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { ChTypeListService } from './chTypeList.service';
-import { downloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'ch-type-list',
@@ -31,9 +31,8 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
     listGridConfig: TipGridConfig<ChType>;
     chTypeListGridHelper: TipPivotGridHelper;
     chTypeListGridDataSource: TipGridDataSource<ChType>;
-    selectedModuleType: string;
     @ViewChild(GridComponent) chTypeListDataGrid: GridComponent;
-    @ViewChild(downloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: downloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     constructor(public chTypeListService: ChTypeListService, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
         super("chTypeList", domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -167,7 +166,6 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.selectedModuleType = selectedModuleType;
-        this.downloadModuleTypeSettingsComponent.showdownloadModuleTypeSettingsModal();
+        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CH', selectedModuleType);
     }
 }

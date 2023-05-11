@@ -9,7 +9,7 @@ import {
 } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import lodash from "lodash";
 import {GSetupDTO} from "../../../../../common/dataservice/dto/gSetupDTO.model";
-import { downloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'global-product-parameters',
@@ -20,7 +20,7 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     domain: GlobalProductParametersDomain;
     tipSharedService: TipSharedService;
     
-    @ViewChild(downloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: downloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(globalProductParametersService: GlobalProductParametersService,
                 globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
@@ -135,6 +135,6 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent.showdownloadModuleTypeSettingsModal();
+        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("AC_Global");
     }
 }

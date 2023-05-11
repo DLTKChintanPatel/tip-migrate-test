@@ -12,11 +12,11 @@ type KeyValueType = {
 	selector: 'download-module-type-settings', 
 	templateUrl: './downloadModuleTypeSettings.html'
   })
-export class downloadModuleTypeSettingsComponent implements OnInit {
+export class DownloadModuleTypeSettingsComponent implements OnInit {
     @Input() lang: any;
-    @Input() type: string;
-    @Input() module: string;
 
+    type?: string;
+    module: string;
     exportOptions: KeyValueType[];
     selectedExportOption: string;
 
@@ -33,6 +33,7 @@ export class downloadModuleTypeSettingsComponent implements OnInit {
 
     resetModal() {
         this.selectedExportOption = 'C';
+        this.type = null;
     }
 
     ModalOkClicked() {
@@ -41,7 +42,9 @@ export class downloadModuleTypeSettingsComponent implements OnInit {
         this.hidedownloadModuleTypeSettingsModal(); 
     }
 
-    showdownloadModuleTypeSettingsModal() {
+    showDownloadModuleTypeSettingsModal(module: string, type?: string) {
+        this.module = module;
+        this.type = type;
         showModal("#downloadModuleTypeSettingsModal");
     }
 

@@ -16,7 +16,7 @@ import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tip
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { downloadModuleTypeSettingsComponent } from '../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'cm-type-list',
@@ -28,9 +28,8 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
     cmTypeListGridHelper: GridHelper;
     cmTypeListGridDataSource: TipGridDataSource<CmType>;
     cmTypeListGridConfig: TipGridConfig<CmType>;
-    selectedModuleType: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild(downloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: downloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(public cmTypeListService: CmTypeListService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeList", cmTypeDomain, cmTypeService, tipSharedService);
@@ -177,7 +176,6 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.selectedModuleType = selectedModuleType;
-        this.downloadModuleTypeSettingsComponent.showdownloadModuleTypeSettingsModal();
+        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CM', selectedModuleType);
     }
 }

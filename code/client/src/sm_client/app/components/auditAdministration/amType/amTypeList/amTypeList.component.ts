@@ -13,7 +13,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import DataSource from 'devextreme/data/data_source';
 import { AmType } from './../../../../common/dataservice/domain/amType.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { downloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
 	selector: 'am-type-list',
@@ -28,9 +28,8 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
     amTypeHistoryGridContainer: string;
     amTypeHistoryGenericName: string;
     amTypeRowData: AmType;
-    selectedModuleType: string;
     @ViewChild(GridComponent) amTypeListGrid: GridComponent;
-    @ViewChild(downloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: downloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(private amTypeListService: AmTypeListService, public domain: AmTypeDomain, 
         public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
@@ -172,7 +171,6 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.selectedModuleType = selectedModuleType;
-        this.downloadModuleTypeSettingsComponent.showdownloadModuleTypeSettingsModal();
+        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('AM', selectedModuleType);
     }
 }

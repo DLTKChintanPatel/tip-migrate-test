@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { downloadModuleTypeSettingsComponent } from "./downloadModuleTypeSettings.component";
+import { DownloadModuleTypeSettingsComponent } from "./downloadModuleTypeSettings.component";
 import { FormsModule } from "@angular/forms";
 
 @NgModule({
@@ -9,10 +9,10 @@ import { FormsModule } from "@angular/forms";
         FormsModule
     ],
     declarations: [
-        downloadModuleTypeSettingsComponent
+        DownloadModuleTypeSettingsComponent
     ],
     exports: [
-        downloadModuleTypeSettingsComponent
+        DownloadModuleTypeSettingsComponent
     ]
 })
 
