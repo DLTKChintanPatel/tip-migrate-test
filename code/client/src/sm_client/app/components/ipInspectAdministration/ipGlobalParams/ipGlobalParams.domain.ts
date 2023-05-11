@@ -40,6 +40,7 @@ export class IpGlobalParamsDomain extends EventQueueService<ipGlobalParamsEventT
     accessType: string;
     businessUnit: string;
     isBuIndependent: boolean;
+    latestIpSetupSn?: number;
 
 
     constructor() {
