@@ -381,7 +381,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 this.selectedSkillRowData = e.data ? e.data : {};
                 e.component.selectRows(e.data, false);
             } else {
-                e.component.columnOption("skillLevel", "allowEditing", true);
+                if (e.data && e.data.gskillsToEmpPk > 0) {
+                    e.component.columnOption("skillLevel", "allowEditing", false);
+                } else if (e.data && e.data.GSkillsToEmpPk == 0) {
+                    e.component.columnOption("skillLevel", "allowEditing", true);
+                }
                 if (e.data && this.tmSkillRelationListGridData.length > 0) {
                     this.selectedRelationIndex = this.domain.tmSkillRelationListData ? this.domain.tmSkillRelationListData.indexOf(e.data) : this.tmSkillRelationListGridData.indexOf(e.data);
                     this.newRecIndex = this.selectedRelationIndex;
@@ -551,13 +555,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 } else {
                     let warningMessage = this.vari[0].DUPLICATE_SKILL_LEVEL_EXIST;
                     warningMessage = warningMessage.replace("%1%", selectedRowData[0].skillLevel);
-                    // this.showWarningMessage(warningMessage);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                         let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
-                        // let index = dataGrid.getRowIndexByKey(keyData);
-                            dataGrid.focus(dataGrid.getCellElement(this.newRecIndex, 'skillLevel'));
-                            dataGrid.cellValue(this.newRecIndex, 'skillLevel', '');
-                            dataGrid.editCell(this.newRecIndex, 'skillLevel');
+                        dataGrid.focus(dataGrid.getCellElement(this.newRecIndex, 'skillLevel'));
+                        dataGrid.cellValue(this.newRecIndex, 'skillLevel', '');
+                        dataGrid.editCell(this.newRecIndex, 'skillLevel');
                     })
                 }
             }
