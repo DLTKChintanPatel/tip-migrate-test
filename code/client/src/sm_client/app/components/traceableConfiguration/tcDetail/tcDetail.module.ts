@@ -19,6 +19,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { DeviceApprovalModule } from "../deviceApproval/deviceApproval.module";
@@ -42,6 +43,7 @@ import { TcDetailState } from "./tcDetail.state";
     OperationFindFormModule,
     SerialAssignFindFormModule,
     ReceiverFindFormModule,
+    TipAttributeDirectivesModule,
     InventoryItemNumberFindFormModule,
     AssetNumberFindFormModule,
     DataSegmentFindFormModule,
