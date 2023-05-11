@@ -29,7 +29,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
     amTypeHistoryGenericName: string;
     amTypeRowData: AmType;
     @ViewChild(GridComponent) amTypeListGrid: GridComponent;
-    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(private amTypeListService: AmTypeListService, public domain: AmTypeDomain, 
         public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
@@ -171,6 +171,6 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('AM', selectedModuleType);
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('AM', selectedModuleType);
     }
 }

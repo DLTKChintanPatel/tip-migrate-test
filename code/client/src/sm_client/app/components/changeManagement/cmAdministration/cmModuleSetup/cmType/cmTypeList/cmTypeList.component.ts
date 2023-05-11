@@ -29,7 +29,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
     cmTypeListGridDataSource: TipGridDataSource<CmType>;
     cmTypeListGridConfig: TipGridConfig<CmType>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(public cmTypeListService: CmTypeListService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
         super("cmTypeList", cmTypeDomain, cmTypeService, tipSharedService);
@@ -176,6 +176,6 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CM', selectedModuleType);
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CM', selectedModuleType);
     }
 }

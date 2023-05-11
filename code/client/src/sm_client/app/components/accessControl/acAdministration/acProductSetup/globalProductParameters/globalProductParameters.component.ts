@@ -20,7 +20,7 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     domain: GlobalProductParametersDomain;
     tipSharedService: TipSharedService;
     
-    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(globalProductParametersService: GlobalProductParametersService,
                 globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
@@ -135,6 +135,6 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("AC_Global");
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("AC_Global");
     }
 }

@@ -32,7 +32,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
     chTypeListGridHelper: TipPivotGridHelper;
     chTypeListGridDataSource: TipGridDataSource<ChType>;
     @ViewChild(GridComponent) chTypeListDataGrid: GridComponent;
-    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     constructor(public chTypeListService: ChTypeListService, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
         super("chTypeList", domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -166,6 +166,6 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CH', selectedModuleType);
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CH', selectedModuleType);
     }
 }

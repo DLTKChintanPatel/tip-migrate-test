@@ -27,7 +27,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 	gtTypeListGridConfig: TipGridConfig<ExtendedGtType>;
 	gtTypeListGridData: ExtendedGtType[];
 	@ViewChild("gtTypeListGrid") dataGrid: GridComponent;
-    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     gridHelper: GridHelper;
     gridDataSource: TipGridDataSource<ExtendedGtType>;
 	screenIsViewOnly: boolean;
@@ -157,6 +157,6 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('GT', selectedModuleType);
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('GT', selectedModuleType);
     }
 }

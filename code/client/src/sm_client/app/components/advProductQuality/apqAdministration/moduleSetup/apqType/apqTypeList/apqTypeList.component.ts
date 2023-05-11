@@ -41,7 +41,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(apqTypeListService: ApqTypeListService, 
         apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
@@ -173,6 +173,6 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('APQP', selectedModuleType);
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('APQP', selectedModuleType);
     }
 }

@@ -28,7 +28,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
     gridListConfig: TipGridConfig<FmeTypeExtendedType>; 
 
     @ViewChild(GridComponent) fmeTypeListGrid: GridComponent;
-    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(private fmeTypeListService: FmeTypeListService, public domain: FmeTypeDomain, 
         public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
@@ -206,6 +206,6 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('FME', selectedModuleType);
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('FME', selectedModuleType);
     }
 }
