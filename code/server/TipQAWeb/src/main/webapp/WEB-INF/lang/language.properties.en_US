@@ -11675,3 +11675,4 @@ ENABLE_DISABLE_EMAIL_AGENT = Enable Disable Email Agent
 SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE = The %1% is a system generated code. Unable to remove
 CALIBRATION_SUPPLIER_NAME = Calibration Supplier Name
 KEY_WORD = code
+NC_QTY_CANNOT_BE_GREATER_THAN_ASSOCIATED_STEP_QTY = Quantity Nonconforming cannot be greater than the associated Step Quantity %1%
