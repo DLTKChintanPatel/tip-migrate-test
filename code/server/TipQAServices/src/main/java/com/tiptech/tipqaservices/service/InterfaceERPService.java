@@ -12,16 +12,7 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
-import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.DeltekRestConnectionRequestDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceAgentNotificationDTO;
-import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
-import com.tiptech.tipqadatamodel.dto.ProcessedStgRecordCountDTO;
-import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -84,6 +75,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     @Autowired
     private InterfaceAgentNotificationService interfaceAgentNotificationService;
+
+    @Autowired
+    private VersionInfoService versionInfoService;
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
@@ -494,8 +488,21 @@ public class InterfaceERPService extends BaseBackgroundService {
             String startingLog = AgentUtil.getStartingLog(agentInfo);
 
             logId = agentLog.pushFirstAgentLog(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, startingLog,true);
+            // Get view version from Manifest
+            VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
+            String warPath = context.getRealPath("");
+            String manifestOracleViewVersion = null;
+            String manifestCostpointViewVersion = null;
+            versionInfoResponse = versionInfoService.getVersionInfo(warPath);
+            if (versionInfoResponse.getOracleViewVersion() != null) {
+                manifestOracleViewVersion = versionInfoResponse.getOracleViewVersion();
+            }
+            if (versionInfoResponse.getCostpointViewVersion() != null) {
+                manifestCostpointViewVersion = versionInfoResponse.getCostpointViewVersion();
+            }
             InterfaceAgentLogDTO interfaceAgentLogDTO = new InterfaceAgentLogDTO(agentInfo, logId, agentNotifications);
-
+            interfaceAgentLogDTO.setManifestOracleViewVersion(manifestOracleViewVersion);
+            interfaceAgentLogDTO.setManifestCostpointViewVersion(manifestCostpointViewVersion);
             switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
                 case ASL:
                 case ASL_OUT:

@@ -30,6 +30,8 @@ public class NcCreatePreDispPrintDTO {
     private String parentDocumentModule;
     private String parentDocumentSN;
     private List<DataSegmentForReportDTO> dataSegmentList;
+    private boolean showCauseCode;
+    private boolean showPreDisp;
 
     public String getLetter() {
         return letter;
@@ -237,5 +239,21 @@ public class NcCreatePreDispPrintDTO {
 
     public void setDataSegmentList(List<DataSegmentForReportDTO> dataSegmentList) {
         this.dataSegmentList = dataSegmentList;
+    }
+
+    public boolean isShowCauseCode() {
+        return showCauseCode;
+    }
+
+    public void setShowCauseCode(boolean showCauseCode) {
+        this.showCauseCode = showCauseCode;
+    }
+
+    public boolean isShowPreDisp() {
+        return showPreDisp;
+    }
+
+    public void setShowPreDisp(boolean showPreDisp) {
+        this.showPreDisp = showPreDisp;
     }
 }

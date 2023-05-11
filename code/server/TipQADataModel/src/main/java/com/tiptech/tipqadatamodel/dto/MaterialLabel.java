@@ -30,6 +30,8 @@ public class MaterialLabel {
 
     private String requalificationPerformed;
 
+    private String inventoryStatus;
+    private String allocationStatus;
     public MaterialLabel() {
     }
 
@@ -247,4 +249,21 @@ public class MaterialLabel {
     public void setRequalificationPerformed(String requalificationPerformed) {
         this.requalificationPerformed = requalificationPerformed;
     }
+
+    public String getInventoryStatus() {
+        return inventoryStatus;
+    }
+
+    public void setInventoryStatus(String inventoryStatus) {
+        this.inventoryStatus = inventoryStatus;
+    }
+
+    public String getAllocationStatus() {
+        return allocationStatus;
+    }
+
+    public void setAllocationStatus(String allocationStatus) {
+        this.allocationStatus = allocationStatus;
+    }
+
 }

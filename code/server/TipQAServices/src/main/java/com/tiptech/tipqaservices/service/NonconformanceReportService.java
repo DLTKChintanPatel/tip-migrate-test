@@ -1112,12 +1112,18 @@ public class NonconformanceReportService {
             letter.setDefectCode(formatObjectToString(ncLine.getDefectCode()));
             letter.setDefectCodeDesc(getDefectCodeDesc(ncLine.getDefectCode(), buList));
             letter.setDefectQty(formatObjectToString(ncLine.getDefectQty()));
-            if(!map.get("disposition")) {
-                letter.setDisposition(formatObjectToString(ncLine.getDisposition()));
+            letter.setDisposition(formatObjectToString(ncLine.getDisposition()));
+            letter.setCauseCode(formatObjectToString(ncLine.getCauseCode()));
+            if(map != null && map.containsKey("disposition") && !map.get("disposition")) {
+                letter.setShowPreDisp(true);
+            } else {
+                letter.setShowPreDisp(false);
             }
             letter.setDispositionDesc(getDispositionCodeDesc(ncLine.getDisposition(), buList));
-            if(!map.get("causeCode")) {
-                letter.setCauseCode(formatObjectToString(ncLine.getCauseCode()));
+            if(map != null && map.containsKey("causeCode") && !map.get("causeCode")) {
+                letter.setShowCauseCode(true);
+            } else {
+                letter.setShowCauseCode(false);
             }
             letter.setCauseCodeDesc(getCauseCodeDesc(ncLine.getCauseCode(), buList));
             letter.setProcessCode(formatObjectToString(ncLine.getProcessCode()));
@@ -1320,11 +1326,17 @@ public class NonconformanceReportService {
             letter.setLetter(dispLetter);
             letter.setQuantity(ncLineD.getLineQty());
             letter.setDateRev(dateUtils.convertToBuTimeZone(ncLineD.getNdate(), buTimeZoneId));
+            letter.setCauseCode(ncLineD.getCauseCode());
+            letter.setDispositionCode(ncLineD.getDisposition());
             if(!map.get("causeCode")) {
-                letter.setCauseCode(ncLineD.getCauseCode());
+                letter.setShowCauseCode(true);
+            } else {
+                letter.setShowCauseCode(false);
             }
             if(!map.get("disposition")) {
-                letter.setDispositionCode(ncLineD.getDisposition());
+                letter.setShowDisp(true);
+            } else {
+                letter.setShowDisp(false);
             }
             letter.setDispositionDesc(getDispositionCodeDesc(ncLineD.getDisposition(), buList));
             letter.setCauseCodeDesc(getCauseCodeDesc(ncLineD.getCauseCode(), buList));
@@ -1483,11 +1495,13 @@ public class NonconformanceReportService {
         HashMap<String, Boolean> map = new HashMap<>();
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(screenName, ncType.getTypeCode(),
                 ncType.getTypeRev(), businessUnit);
-        LayoutViewDTO view = layoutObject.getLayoutViewByName("NCDrawerView");
-        fields.forEach(field -> {
-            boolean item = view.getLayoutItemByKeyVal("id",field) == null ? false : true;
-            map.put(field, item);
-        });
+        if (layoutObject != null) {
+            LayoutViewDTO view = layoutObject.getLayoutViewByName("NCDrawerView");
+            fields.forEach(field -> {
+                boolean item = view.getLayoutItemByKeyVal("id",field) == null ? false : true;
+                map.put(field, item);
+            });
+        }
         return map;
     }
     

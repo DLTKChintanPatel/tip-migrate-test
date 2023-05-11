@@ -90,11 +90,11 @@ public class DashboardController {
     public @ResponseBody List<DashboardResponseDTO> getDatasets() {
         List<DashboardResponseDTO> queries = Lists.newArrayList();
         try {
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 queries = dashboardService.getQueries(userInfo.getLoginId(), userInfo.getBusinessUnit());
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception ex) {
             LOGGER.error(ex.getMessage(), ex);
             //TODO need response text and format
@@ -107,12 +107,12 @@ public class DashboardController {
     DashboardResponseDTO getDataset(@RequestBody DashboardQueryDTO query) {
         DashboardResponseDTO response = new DashboardResponseDTO();
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 response = dashboardService.getQuery(query.getgDashboardConfigWebPk());
                 return response;
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -122,11 +122,11 @@ public class DashboardController {
 
     @RequestMapping(value = "/dashboard/deleteQuery", method = RequestMethod.PUT)
     public @ResponseBody boolean deleteDataset(@RequestBody DashboardQueryDTO query) {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             return dashboardService.deleteQuery(query.getQueryId());
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
     }
 
     @RequestMapping(value = "/dashboard/saveQuery", method = {RequestMethod.PUT, RequestMethod.POST})
@@ -147,68 +147,68 @@ public class DashboardController {
 
     @RequestMapping(value = "/dashboard/getChart", method = RequestMethod.PUT)
     public @ResponseBody DashboardResponseDTO getChart(@RequestBody DashboardQueryDTO request) {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             return dashboardService.getChart(request.getChartId());
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
     }
 
     @RequestMapping(value = "/dashboard/saveChart", method = RequestMethod.PUT)
     public @ResponseBody boolean saveChart(@RequestBody DashboardQueryDTO request) {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             return dashboardService.saveChart(request);
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
     }
 
     @RequestMapping(value = "/dashboard/updateChart", method = RequestMethod.PUT)
     public boolean updateChart(@RequestBody DashboardQueryDTO request) {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             return dashboardService.saveChart(request);
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
     }
 
     @RequestMapping(value = "/dashboard/getCharts", method = RequestMethod.PUT)
     public List<DashboardResponseDTO> getCharts(@RequestBody DashboardQueryDTO request) {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             return dashboardService.getCharts(
                     userInfo.getLoginId(),
                     "SUPPLIER".equals(request.getUserType()),
                     "INTERNAL".equals(request.getUserType()));
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
     }
 
     @RequestMapping(value = "/dashboard/listAllCharts", method = RequestMethod.PUT)
     public List<DashboardResponseDTO> listAllCharts() {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             return dashboardService.listAllcharts();
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
     }
 
     @RequestMapping(value = "/dashboard/getDashboardPreferences", method = RequestMethod.PUT)
     public @ResponseBody List<ChartDTO> getDashboardPreferences(@RequestBody DashboardQueryDTO request) {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             return dashboardService.getDashboardPreferences(request.getUserType());
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
     }
 
     @RequestMapping(value = "/dashboard/disableChart", method = RequestMethod.PUT)
     public @ResponseBody boolean disableChart(@RequestBody DashboardQueryDTO request) {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             return dashboardService.disableChart(request.getChartId());
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
     }
 
     @RequestMapping(value = "/dashboard/addChartToDashboard", method = RequestMethod.PUT)
@@ -222,22 +222,22 @@ public class DashboardController {
 
     @RequestMapping(value = "/dashboard/removeChartFromDashboard", method = RequestMethod.PUT)
 	public @ResponseBody boolean removeChartFromDashboard(@RequestBody DashboardQueryDTO request) {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             return dashboardService.removeChartFromDashboard(userInfo.getLoginId(), request);
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
 	}
 
     @RequestMapping(value = "/dashboard/assignChartToDashboard", method = RequestMethod.PUT)
     public @ResponseBody String assignChartToChart(@RequestBody DashboardQueryDTO request) {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             dashboardService.assignChartToDashboard(userInfo.getLoginId(), request);
             //TODO need to figure out response format
             return null;
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
     }
 
     /*
@@ -246,24 +246,24 @@ public class DashboardController {
 
     @RequestMapping(value = "/dashboard/loadChartData", method = RequestMethod.PUT)
     public @ResponseBody List<Map<String, Object>> loadChartData(@RequestBody DashboardQueryDTO request) {
-        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//        if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
             return dashboardService.loadChartData(request.getChartId());
-        }else{
-            throw new IllegalStateException("Unauthorized Access");
-        }
+//        }else{
+//            throw new IllegalStateException("Unauthorized Access");
+//        }
     }
 
     @RequestMapping(value = "/dashboard/drillDown", method = RequestMethod.PUT)
     public @ResponseBody DashboardDrillDownDTO drillDownChart(@RequestBody DashboardQueryDTO request) {
         DashboardDrillDownDTO response = null;
         try {
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (request != null) {
                     return dashboardService.getDrillDownData(request.getgDashboardConfigWebPk());
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             LOGGER.error(e.getMessage(), e);
             response = new DashboardDrillDownDTO();
@@ -281,14 +281,14 @@ public class DashboardController {
     public @ResponseBody DashboardResponseDTO getQueryTypes(@RequestBody DashboardQueryDTO request) {
         DashboardResponseDTO response = null;
         try {
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (request != null) {
                     response = new DashboardResponseDTO();
                     response.setQueryTypes(QueryProcess.getQueryTypes());
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             LOGGER.error(e.getMessage(), e);
             response = new DashboardResponseDTO();
@@ -309,11 +309,11 @@ public class DashboardController {
 //        DashboardResponseDTO response = new DashboardResponseDTO();
 //        response.setFields(fieldsForQueryType);
         try {
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 return queryDAO.getQueryFields(request.getQueryType());
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         }catch (Exception e) {
             LOGGER.error("Error reading query fields for queryType " + request.getQueryType());
         }
@@ -325,12 +325,12 @@ public class DashboardController {
         DashboardResponseDTO response = null;
         try {
             response = new DashboardResponseDTO();
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 Map<String, List<FieldOperatorDTO>> fields = dashboardService.getFieldOperators();
                 response.setFieldOperators(fields);
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             LOGGER.error(e.getMessage(), e);
             response = new DashboardResponseDTO();
@@ -349,14 +349,14 @@ public class DashboardController {
     public @ResponseBody SupplierDashboardReponseDTO getSupplierRatingSummary(@RequestBody SupplierDashboardRequestDTO request) throws Exception {
         SupplierDashboardReponseDTO response = null;
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (request != null && request.validate()) {
                     response = dashboardService.getDashboardSummary(request);
                     return response;
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             LOGGER.error(e.getMessage(), e);
             response = new SupplierDashboardReponseDTO();
@@ -369,7 +369,7 @@ public class DashboardController {
     public @ResponseBody DashboardCountResponseDTO getActionCounts(@RequestBody DashboardCountRequestDTO req) {
         DashboardCountResponseDTO response = null;
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (req != null && req.validate()) {
                     response = dashboardService.getActionCounts(req);
                     return response;
@@ -377,9 +377,9 @@ public class DashboardController {
                     response = new DashboardCountResponseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new DashboardCountResponseDTO();
@@ -392,7 +392,7 @@ public class DashboardController {
     public @ResponseBody DashboardCountResponseDTO getActionCountsForApprovalGroup(@RequestBody DashboardCountRequestDTO req) {
         DashboardCountResponseDTO response = null;
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (req != null && req.validate()) {
                     response = dashboardService.getActionCountsForApprovalGroup(req);
                     return response;
@@ -400,9 +400,9 @@ public class DashboardController {
                     response = new DashboardCountResponseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new DashboardCountResponseDTO();
@@ -416,7 +416,7 @@ public class DashboardController {
     DashboardTrendDataListResponseDTO getDashboardTrendData(@RequestBody DashboardCountRequestDTO request) {
         DashboardTrendDataListResponseDTO response = null;
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (request != null && request.validate()) {
                     response = dashboardService.getDashboardTrendData(request);
                     return response;
@@ -424,9 +424,9 @@ public class DashboardController {
                     response = new DashboardTrendDataListResponseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new DashboardTrendDataListResponseDTO();
@@ -440,7 +440,7 @@ public class DashboardController {
     DashboardTrendDataListResponseDTO deleteDashboardTrendRow(@RequestBody DashboardUserTrendDeleteRequestDTO request) {
         DashboardTrendDataListResponseDTO response = null;
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (request != null && request.validate()) {
                     response = dashboardService.deleteDashboardUserTrendData(request);
                     return response;
@@ -448,9 +448,9 @@ public class DashboardController {
                     response = new DashboardTrendDataListResponseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new DashboardTrendDataListResponseDTO();
@@ -463,14 +463,14 @@ public class DashboardController {
     public @ResponseBody TestQueryResponseDTO testQuery(@RequestBody TestQueryRequestDTO request) {
         TestQueryResponseDTO response = new TestQueryResponseDTO();;
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (request != null && request.validate()) {
                     response = dashboardService.testFreeFormQuery(request);
                     return response;
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
@@ -483,12 +483,12 @@ public class DashboardController {
     GDashboardConfigListForCreateResponseDTO getDashboardConfigListForCreate() {
         GDashboardConfigListForCreateResponseDTO response = null;
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 response = dashboardService.getGDashboardConfigListForCreate();
                 return response;
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new GDashboardConfigListForCreateResponseDTO();
@@ -502,7 +502,7 @@ public class DashboardController {
     DashboardTrendDataListResponseDTO insertDashboardTrendRow(@RequestBody DashboardUserTrendInsertRequestDTO request) {
         DashboardTrendDataListResponseDTO response = null;
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (request != null && request.validate()) {
                     response = dashboardService.insertDashboardUserTrendData(request);
                     return response;
@@ -510,9 +510,9 @@ public class DashboardController {
                     response = new DashboardTrendDataListResponseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new DashboardTrendDataListResponseDTO();
@@ -526,7 +526,7 @@ public class DashboardController {
     DashboardTrendDataListResponseDTO reorderDashboardTrendRows(@RequestBody ReorderDashboardTrendRequestDTO request) {
         DashboardTrendDataListResponseDTO response = null;
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (request != null && request.validate()) {
                     response = dashboardService.reorderDashboardTrendDataForUser(request);
                     return response;
@@ -534,9 +534,9 @@ public class DashboardController {
                     response = new DashboardTrendDataListResponseDTO();
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response = new DashboardTrendDataListResponseDTO();
@@ -549,15 +549,15 @@ public class DashboardController {
     public @ResponseBody ColumnListResponseDTO getColumnList(@RequestBody DashboardQueryDTO request) {
         ColumnListResponseDTO response =  new ColumnListResponseDTO();
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (request != null && request.validate()) {
                     response.setTrendDataList(dashboardService.getQueryFields(request.getDrillDownTable()));
                 } else if (request == null) {
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -569,15 +569,15 @@ public class DashboardController {
     public @ResponseBody DashboardTrendDataListResponseDTO refreshTrendDataforDataset(@RequestBody RefreshDataRequestDTO request) {
         DashboardTrendDataListResponseDTO response =  new DashboardTrendDataListResponseDTO();
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (request != null && request.validate()) {
                     response.setTrendDataList(dashboardService.refreshDashboardUserTrendDataForDataset(request));
                 } else if (request == null) {
                     response.setMessage("No request information received.");
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
@@ -589,12 +589,12 @@ public class DashboardController {
     public @ResponseBody TestQueryResponseDTO testDefinedQuery(@RequestBody GDashboardConfigWebQuery request) {
         TestQueryResponseDTO response = new TestQueryResponseDTO();;
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 response = dashboardService.testDefinedQuery(request);
                 return response;
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
@@ -607,12 +607,12 @@ public class DashboardController {
     DefaultDashboardNotificationTemplateDTO getDefaultDashboardEmailTemplate(@RequestBody BaseRequestDTO request) {
         DefaultDashboardNotificationTemplateDTO response = new DefaultDashboardNotificationTemplateDTO();
         try{
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 response = dashboardService.getDefaultDashboardEmailTemplate(request);
                 return response;
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
             response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
@@ -624,13 +624,13 @@ public class DashboardController {
     public @ResponseBody BaseDTO saveChartOrdersInGDashboardUserWeb(@RequestBody SaveChartOrdersInGDashboardUserWebRequestDTO request) {
         BaseDTO response = new BaseDTO();
         try {
-            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
+//            if(((JsonNode)httpSession.getAttribute("showDashboard")).asBoolean()) {
                 if (request != null && request.validate()) {
                     dashboardService.saveChartOrdersInGDashboardUserWeb(request);
                 }
-            }else{
-                throw new IllegalStateException("Unauthorized Access");
-            }
+//            }else{
+//                throw new IllegalStateException("Unauthorized Access");
+//            }
         } catch (Exception e) {
             response.setMessage(e.getMessage());
         }

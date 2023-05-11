@@ -3173,6 +3173,20 @@ public class ComplaintHandlingService {
     }
     
     private ChIdentification processChToWA(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, List<ChApprovals> approvalGroups, ChProcessToNextStatusRequestDTO req) throws Exception {
+        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
+        if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
+            response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            return chRecord;
+        }
+        else{
+            String resp = validateChProductComplaintData(chProductComplaintList, chTypeObj, req.isUserAcceptedAllWarnings());
+            if (!("".equals(resp))) {
+                response.setMessage(resp);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return null;
+            }
+        }
         if(hasRequiredNc(chRecord, chTypeObj)){
             chRecord.setChStatus("WA");
             if (!isNull(approvalGroups) && !approvalGroups.isEmpty()) {
