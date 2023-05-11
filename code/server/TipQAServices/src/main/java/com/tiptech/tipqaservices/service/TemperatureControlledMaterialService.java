@@ -1206,6 +1206,10 @@ public class TemperatureControlledMaterialService {
             }
         }
         label.setPartNumber(isNullorEmpty(bondingMaterialInfo.getPartNumber()) ? "-" : bondingMaterialInfo.getPartNumber());
+        label.setInventoryStatus(isNullorEmpty(bondingMaterialInfo.getInventoryStatus()) ? "-"
+                : bondingMaterialInfo.getInventoryStatus() +"/"+bondingMaterialInfo.getInvStatDescription());
+        label.setAllocationStatus((isNullorEmpty(bondingMaterialInfo.getAllocationStatus()) ? "-"
+                : bondingMaterialInfo.getAllocationStatus() +"/"+bondingMaterialInfo.getAllocDescription()));
         label.setInventoryItemNumber(isNullorEmpty(bondingMaterialInfo.getInventoryItemNumber()) ? "-" : bondingMaterialInfo.getInventoryItemNumber());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
         String dateOfInventory = "-";
