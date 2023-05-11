@@ -3453,7 +3453,7 @@ public class AuditDAO extends BaseDAO{
         return critList;
     }
     
-    public List<AmCriteria> getAmSpecificCriteriaList(String critCode, String partNumber, String supplier, String siteCode, String location, String auditType, String orderBy, String rStatus, List<String> businessUnitList) {   
+    public List<AmCriteria> getAmSpecificCriteriaList(String critCode, String partNumber, String supplier, String siteCode, String location, String auditType, String orderBy, String rStatus, List<String> businessUnitList, String processCode) {
         
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT ct.AUDIT_TYPE, ");
@@ -3562,6 +3562,16 @@ public class AuditDAO extends BaseDAO{
         if("M".equals(orderBy)){
             sql.append("ORDER BY ct.SITE_CODE \n");
         }
+
+        if(!StringHelper.isNullorEmpty(processCode)){
+            if(processCode.contains("_") || processCode.contains("%"))
+            {
+                sql.append("and ct.PROCESS_CODE LIKE :processCode \n");
+            }
+            else{
+                sql.append("and ct.PROCESS_CODE = :processCode \n");
+            }
+        }
         
  
          Session session = sessionFactory.getCurrentSession();
@@ -3595,7 +3605,11 @@ public class AuditDAO extends BaseDAO{
            query.setParameter("rStatus", rStatus);
         }
 
-        query.setParameterList("businessUnitList", businessUnitList);        
+        query.setParameterList("businessUnitList", businessUnitList);
+
+        if(!StringHelper.isNullorEmpty(processCode)){
+            query.setParameter("processCode", processCode);
+        }
         
         List<Object[]> queryResponse = query.list();
         List<AmCriteria> response = new ArrayList<>();
@@ -3634,7 +3648,7 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public AmCriteria getAmSpecificCriteria(String critCode, String partNumber, String supplier, String siteCode, String location, String auditType, List<String> businessUnitList) {   
+    public AmCriteria getAmSpecificCriteria(String critCode, String partNumber, String supplier, String siteCode, String location, String auditType, List<String> businessUnitList, String processCode) {
         
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT ct.AUDIT_TYPE, ");
@@ -3728,9 +3742,19 @@ public class AuditDAO extends BaseDAO{
            else{
                sql.append("and ct.AUDIT_TYPE = :auditType \n");
            }
-        }         
- 
-         Session session = sessionFactory.getCurrentSession();
+        }
+
+        if(!StringHelper.isNullorEmpty(processCode)){
+            if(processCode.contains("_") || processCode.contains("%"))
+            {
+                sql.append("and ct.PROCESS_CODE LIKE :processCode \n");
+            }
+            else{
+                sql.append("and ct.PROCESS_CODE = :processCode \n");
+            }
+        }
+
+        Session session = sessionFactory.getCurrentSession();
          NativeQuery query = session.createNativeQuery(sql.toString());
         
         if(!StringHelper.isNullorEmpty(critCode)){
@@ -3755,6 +3779,10 @@ public class AuditDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(auditType)){
            query.setParameter("auditType", auditType);
+        }
+
+        if(!StringHelper.isNullorEmpty(processCode)){
+            query.setParameter("processCode", processCode);
         }
         
         query.setParameterList("businessUnitList", businessUnitList);        
