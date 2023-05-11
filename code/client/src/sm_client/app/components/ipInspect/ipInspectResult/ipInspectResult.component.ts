@@ -1058,13 +1058,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     canSplitRecord () {
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
-        //        if(dataGrid) {
-        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : null;
-        if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
-            return true;
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
+        if(dataGrid) {
+            let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : null;
+            if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
+                return true;
+            }
         }
-        //        }
         return false;
     }
 
