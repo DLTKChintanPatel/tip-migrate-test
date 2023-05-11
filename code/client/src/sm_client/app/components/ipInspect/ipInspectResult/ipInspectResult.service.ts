@@ -28,6 +28,7 @@ import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAd
 import { UserSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model';
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 import { LoginIdQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model';
+import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 @Injectable({
     providedIn: 'root',
 })
@@ -634,6 +635,117 @@ export class ipInspectResultService {
             },
         ];
         return tccTopView;
+    }
+
+    getTccMiddle(self?): TipQaUiElement[] {
+        let tccMiddleView: TipQaUiElement[] = [
+            {
+                "id":             "tccQuantity",
+                "elementType":    "number",
+                "displayLabelID": "QUANTITY",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     self.tccData,
+                "bindValue":      "quantity"
+            },
+            {
+                "id":             "tccLotCode",
+                "elementType":    "input",
+                "displayLabelID": "LOT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     self.tccData,
+                "bindValue":      "lotCode"
+            },
+            {
+                "id":             "tccDateCode",
+                "elementType":    "input",
+                "displayLabelID": "DATE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     self.tccData,
+                "bindValue":      "dateCode"
+            },
+            {
+                "id":             "tccHeatCode",
+                "elementType":    "input",
+                "displayLabelID": "HEAT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     self.tccData,
+                "bindValue":      "heatCode"
+            },
+            {
+                "id":             "tccTraceCode",
+                "elementType":    "input",
+                "displayLabelID": "TRACE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     self.tccData,
+                "bindValue":      "traceCode"
+            },
+            {
+                "id":             "tccReceiverNum",
+                "elementType":    "input",
+                "displayLabelID": "TRACE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     self.tccData,
+                "bindValue":      "receiverNum"
+            }
+        ];
+        return tccMiddleView;
+    }
+
+    getTccBottom(self?): TipQaUiElement[] {
+        let tccBottomView: TipQaUiElement[] = [
+            {
+                "id":             "useTraceBom",
+                "elementType":    "uicheckbox",
+                "displayLabelID": "USE_TRACE_BOM",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     self.tccData,
+                "bindValue":      "useTraceBom"
+            },
+            {
+                "id":             "usePickList",
+                "elementType":    "uicheckbox",
+                "displayLabelID": "USE_WO_PICK_LIST",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     self.tccData,
+                "bindValue":      "usePickList"
+            },
+            {
+                "id":             "ulComments",
+                "elementType":    "textarea",
+                "displayLabelID": "UPPER_LEVEL_COMMENTS",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     self.tccData,
+                "bindValue":      "ulComments"
+            }
+        ];
+        return tccBottomView;
     }
 
     getTraceHistoryList(params: IPInspectionTraceHistRequestDTO) {
