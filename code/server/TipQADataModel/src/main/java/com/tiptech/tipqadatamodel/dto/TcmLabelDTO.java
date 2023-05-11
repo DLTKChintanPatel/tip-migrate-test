@@ -1,7 +1,7 @@
 // LINT_TAG 9B9D5FAC05717F43215EFF0D761277D2167B8772C08C72706F5A2B94C20ED922
 package com.tiptech.tipqadatamodel.dto;
 
-public class TcmLabelDTO extends BaseRequestDTO{
+public class TcmLabelDTO extends BaseRequestDTO {
     private String inventoryItemNumber;
     private String description;
     private String supplier;
@@ -102,6 +102,7 @@ public class TcmLabelDTO extends BaseRequestDTO{
     public void setRemainingRoomMinutes(String remainingRoomMinutes) {
         this.remainingRoomMinutes = remainingRoomMinutes;
     }
+
     public String getWorkOrder() {
         return workOrder;
     }

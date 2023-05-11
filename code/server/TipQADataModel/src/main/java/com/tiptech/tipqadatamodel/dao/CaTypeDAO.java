@@ -122,7 +122,7 @@ public class CaTypeDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", typeRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
-        CaTypeHist caTypes = querySingle(CaTypeHist.class, conditions);
+        CaTypeHist caTypes = querySingle(session, CaTypeHist.class, conditions);
         CaTypeHist caTypeHistToReturn = setDfltCaTypeExtHistIfExtIsNull(caTypes);
         return caTypeHistToReturn;
     }
@@ -131,16 +131,16 @@ public class CaTypeDAO extends BaseDAO {
         if (caTypesToCreate.isEmpty()) {
             return new ArrayList<>();
         }
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaType.class);
-        ca.add(Restrictions.in("type", caTypesToCreate));
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"type", caTypesToCreate));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnitList));
         if ("PS".equals(module)) {
-            ca.add(Restrictions.eq("appliesToPs", "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ,"appliesToPs", "T"));
         }
-        
-        ca.addOrder(Order.asc("typeOrder"));
-        List<CaType> CaTypesForCa = ca.list();
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "typeOrder"));
+
+        List<CaType> CaTypesForCa = queryList(CaType.class, conditions, orders );
         List<CaType> caTypeList = null;
         if (CaTypesForCa != null) {
             caTypeList = new ArrayList<>();
@@ -153,12 +153,12 @@ public class CaTypeDAO extends BaseDAO {
     }
     
     public CaType getCaType(List<String> businessUnitList, String type ){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(CaType.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("type", type));
-        ca.addOrder(Order.desc("typeRev"));
-        List<CaType> caTypes = (List<CaType>)ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList ));
+        conditions.add(new QueryCondition(ConditionType.EQ, "type", type));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "typeRev"));
+        List<CaType> caTypes = queryList(CaType.class, conditions, orders);
         if(caTypes != null && !caTypes.isEmpty()) {
             CaType caType = setDfltCaTypeExtIfExtIsNull(caTypes.get(0));
             return  caType;

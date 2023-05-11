@@ -303,7 +303,7 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - ACfrmLoginIdSetup318 -> loginId.controller.js - more than likely the Access Control String check userCanEditPage(...)
+            // TWJ-9437 - ACfrmLoginIdSetup318 -> loginId.controller.js - more than likely the Access Control String check userCanEditPage(...)
             String[] menuAccessMapValues = { "ACfrmLoginIdSetup318", "ACtsSecurityGroups319" };
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 response = accessControlService.getLoginIdSecurityGroupListData(request);
@@ -366,11 +366,14 @@ public class AccountController {
     @RequestMapping(value = "/getloginiddata", method = RequestMethod.PUT)
     public LoginIdResponseDTO getLoginIdData(@RequestBody LoginIdRequestDTO request) {
         LoginIdResponseDTO response = null;
-
+        String[] menuAccessMapValues = {"ACtsAccessControlPrivileges319", "ACtsFormView319", "ACfrmLoginIdSetup318"};
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
-            response = accessControlService.getLoginIdData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = accessControlService.getLoginIdData(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdResponseDTO();
@@ -383,11 +386,14 @@ public class AccountController {
     @RequestMapping(value = "/saveorupdateloginid", method = RequestMethod.PUT)
     public SaveLoginIdResponseDTO saveOrUpdateLoginId(@RequestBody SaveLoginIdRequestDTO request) {
         SaveLoginIdResponseDTO response = null;
-
+        String[] menuAccessMapValues = {"ACtsAccessControlPrivileges319", "ACfrmLoginIdSetup318"};
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
-            response = accessControlService.saveOrUpdateLoginId(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = accessControlService.saveOrUpdateLoginId(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveLoginIdResponseDTO();
@@ -400,11 +406,14 @@ public class AccountController {
     @RequestMapping(value = "/activateOrDeleteLoginId", method = RequestMethod.PUT)
     public LoginIdResponseDTO activateOrDeleteLoginId(@RequestBody DeleteLoginIdRequestDTO request) {
         LoginIdResponseDTO response = null;
-
+        String[] menuAccessMapValues = {"ACfrmLoginIdSetup318"};
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
-            response = accessControlService.activateOrDeleteLoginId(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = accessControlService.activateOrDeleteLoginId(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new LoginIdResponseDTO();
@@ -417,11 +426,14 @@ public class AccountController {
     @RequestMapping(value = "/clearfailedlogincount", method = RequestMethod.PUT)
     public SuccessDTO clearFailedLoginCount(@RequestBody LoginIdRequestDTO request) {
         SuccessDTO response = null;
-
+        String[] menuAccessMapValues = {"ACtsFormView319","ACtsAccessControlPrivileges319"};
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
-            response = accessControlService.clearFailedLoginCount(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = accessControlService.clearFailedLoginCount(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new SuccessDTO();
@@ -435,11 +447,14 @@ public class AccountController {
     @RequestMapping(value = "/getloginidcountrycodeaudittrail", method = RequestMethod.PUT)
     public AcIdCountryCodeRelAuditResponseDTO getLoginIdCountryCodeAuditTrail(@RequestBody LoginIdRequestDTO request) {
         AcIdCountryCodeRelAuditResponseDTO response = null;
-
+        String[] menuAccessMapValues = {"ACtsFormView319","ACtsAccessControlPrivileges319"};
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
-            response = accessControlService.getLoginIdCountryCodeAuditTrail(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = accessControlService.getLoginIdCountryCodeAuditTrail(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new AcIdCountryCodeRelAuditResponseDTO();
@@ -452,11 +467,14 @@ public class AccountController {
     @RequestMapping(value = "/getloginidaudittrail", method = RequestMethod.PUT)
     public AcIdsAuditResponseDTO getLoginIdAuditTrail(@RequestBody LoginIdRequestDTO request) {
         AcIdsAuditResponseDTO response = null;
-
+        String[] menuAccessMapValues = {"ACtsFormView319","ACtsAccessControlPrivileges319"};
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
-            response = accessControlService.getLoginIdAuditTrail(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = accessControlService.getLoginIdAuditTrail(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new AcIdsAuditResponseDTO();
@@ -603,7 +621,6 @@ public class AccountController {
     @RequestMapping(value = "/getAllBusinessUnits", method = RequestMethod.PUT)
     public AllBusinessUnitResponseDTO getAllBusinessUnits(@RequestBody LoginIdRequestDTO request) {
         AllBusinessUnitResponseDTO response = null;
-
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
             if (StringHelper.doesUserHaveAccess(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS,
@@ -625,11 +642,14 @@ public class AccountController {
     @RequestMapping(value = "/getloginidassociationaudittrail", method = RequestMethod.PUT)
     public AcIdAssociationAuditResponseDTO getLoginIdAssociationAuditTrail(@RequestBody LoginIdRequestDTO request) {
         AcIdAssociationAuditResponseDTO response = null;
-
+        String[] menuAccessMapValues = {"ACtsFormView319", "ACtsAccessControlPrivileges319"};
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - Many Access Control Strings that appear to affect this endpoint. Unsure of which to choose.
-            response = accessControlService.getLoginIdAssociationAuditTrail(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = accessControlService.getLoginIdAssociationAuditTrail(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new AcIdAssociationAuditResponseDTO();
@@ -740,7 +760,7 @@ public class AccountController {
 
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         try {
-            // TODO TWJ-9437 - No Access Control String.
+            //TWJ-9437 - No Access Control String.
             if (request != null && request.validate()) {
                 response = accessControlService.getSupervisedLoginIdList(request);
             }

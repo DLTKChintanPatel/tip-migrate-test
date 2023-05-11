@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -38,12 +39,10 @@ public class GApprRejectDAO extends BaseDAO {
     }
 
     public GApprReject getApprReject(Session session, String apprRejectReason, String businessUnit) {
-        Criteria cr = session.createCriteria(GApprReject.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("apprRejectReason", apprRejectReason));
-        cr.addOrder(Order.asc("gApprRejectPk"));
-        cr.setMaxResults(1);
-        GApprReject apprReject = (GApprReject) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "apprRejectReason", apprRejectReason));
+        GApprReject apprReject = querySingle(session, GApprReject.class, conditions);
         return apprReject;
     }
 
@@ -53,42 +52,43 @@ public class GApprRejectDAO extends BaseDAO {
     }
 
     public List<GApprReject> getApprRejectList(Session session, List<String> businessUnitList, String apprRejectReason, String apprRejectDesc, String moduleType){
-        Criteria cr = session.createCriteria(GApprReject.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         if(!StringHelper.isNullorEmpty(moduleType)){
            switch (moduleType){
                case "CA":
-                   cr.add(Restrictions.eq("appliesToCa", "T"));
+                   conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
                    break;
                case "CH":
-                   cr.add(Restrictions.eq("appliesToCh", "T"));
+                   conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCh", "T"));
                    break;
                case "DM":
-                   cr.add(Restrictions.eq("appliesToDm", "T"));
+                   conditions.add(new QueryCondition(ConditionType.EQ, "appliesToDm", "T"));
                    break;
                case "NC":
-                   cr.add(Restrictions.eq("appliesToNc", "T"));
+                   conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNc", "T"));
                    break;
                default: break;
            }
         }
         if(!StringHelper.isNullorEmpty(apprRejectReason)){
            if(apprRejectReason.contains("%") || apprRejectReason.contains("_")){
-               cr.add(Restrictions.like("apprRejectReason", apprRejectReason));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "apprRejectReason", apprRejectReason));
            }else{
-               cr.add(Restrictions.eq("apprRejectReason", apprRejectReason));
+               conditions.add(new QueryCondition(ConditionType.EQ, "apprRejectReason", apprRejectReason));
            }
         }
         if(!StringHelper.isNullorEmpty(apprRejectDesc)){
            if(apprRejectDesc.contains("%") || apprRejectDesc.contains("_")){
-               cr.add(Restrictions.like("apprRejectDesc", apprRejectDesc));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "apprRejectDesc", apprRejectDesc));
            }else{
-               cr.add(Restrictions.eq("apprRejectDesc", apprRejectDesc));
+               conditions.add(new QueryCondition(ConditionType.EQ, "apprRejectDesc", apprRejectDesc));
            }
         }
-        cr.addOrder(Order.asc("apprRejectReason"));
-        List<GApprReject> apprRejectList = cr.list();
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "apprRejectReason"));
+        List<GApprReject> apprRejectList  = queryList(GApprReject.class, conditions, orders, session);
         return apprRejectList;
     }
 
@@ -98,42 +98,43 @@ public class GApprRejectDAO extends BaseDAO {
     }
 
     public List<GApprReject> getApprRejectList(Session session, GApprReject apprReject, String rStatus, List<String> businessUnitList) {
-        Criteria cr = session.createCriteria(GApprReject.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(rStatus)){
-            cr.add(Restrictions.eq("RStatus", rStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
  
         if(!StringHelper.isNullorEmpty(apprReject.getApprRejectReason())){
            if(apprReject.getApprRejectReason().contains("%") || apprReject.getApprRejectReason().contains("_")){
-               cr.add(Restrictions.like("apprRejectReason", apprReject.getApprRejectReason()));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "apprRejectReason", apprReject.getApprRejectReason()));
            }else{
-               cr.add(Restrictions.eq("apprRejectReason", apprReject.getApprRejectReason()));
+               conditions.add(new QueryCondition(ConditionType.EQ, "apprRejectReason", apprReject.getApprRejectReason()));
            }
         }
         if(!StringHelper.isNullorEmpty(apprReject.getApprRejectDesc())){
            if(apprReject.getApprRejectDesc().contains("%") || apprReject.getApprRejectDesc().contains("_")){
-               cr.add(Restrictions.like("apprRejectDesc", apprReject.getApprRejectDesc()));
+               conditions.add(new QueryCondition(ConditionType.LIKE, "apprRejectDesc", apprReject.getApprRejectDesc()));
            }else{
-               cr.add(Restrictions.eq("apprRejectDesc", apprReject.getApprRejectDesc()));
+               conditions.add(new QueryCondition(ConditionType.EQ, "apprRejectDesc", apprReject.getApprRejectDesc()));
            }
         }
         if(!StringHelper.isNullorEmpty(apprReject.getAppliesToCa())){
-            cr.add(Restrictions.eq("appliesToCa", apprReject.getAppliesToCa()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", apprReject.getAppliesToCa()));
         }
         if(!StringHelper.isNullorEmpty(apprReject.getAppliesToCh())){
-            cr.add(Restrictions.eq("appliesToCh", apprReject.getAppliesToCh()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCh", apprReject.getAppliesToCh()));
         }
         if(!StringHelper.isNullorEmpty(apprReject.getAppliesToDm())){
-            cr.add(Restrictions.eq("appliesToDm", apprReject.getAppliesToDm()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToDm", apprReject.getAppliesToDm()));
         }
         if(!StringHelper.isNullorEmpty(apprReject.getAppliesToNc())){
-            cr.add(Restrictions.eq("appliesToNc", apprReject.getAppliesToNc()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToNc", apprReject.getAppliesToNc()));
         }
-        cr.addOrder(Order.asc("apprRejectReason"));
-        List<GApprReject> apprRejectsList = cr.list();
+        List<OrderCondition> orders = new ArrayList<>();
+		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "apprRejectReason"));
+        List<GApprReject> apprRejectsList  = queryList(GApprReject.class, conditions, orders, session);
         return apprRejectsList;
      }
     

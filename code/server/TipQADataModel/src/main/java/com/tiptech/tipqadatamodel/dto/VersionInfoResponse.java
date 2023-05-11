@@ -17,6 +17,8 @@ public class VersionInfoResponse extends BaseDTO{
     private String canonicalHostName;
     private String costpointViewVersion;
 
+    private String oracleViewVersion;
+
     public String getManifestVersion() {
         return manifestVersion;
     }
@@ -111,5 +113,13 @@ public class VersionInfoResponse extends BaseDTO{
 
     public void setCostpointViewVersion(String costpointViewVersion) {
         this.costpointViewVersion = costpointViewVersion;
+    }
+
+    public String getOracleViewVersion() {
+        return oracleViewVersion;
+    }
+
+    public void setOracleViewVersion(String oracleViewVersion) {
+        this.oracleViewVersion = oracleViewVersion;
     }
 }
