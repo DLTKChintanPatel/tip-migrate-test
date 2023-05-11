@@ -247,7 +247,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             });
             return true;
         }
-        if (!this.domain.record.auditType && !this.domain.record.partNumber && !this.domain.record.supplier && !this.domain.record.location) {
+        if (!this.domain.record.auditType && !this.domain.record.partNumber && !this.domain.record.supplier && !this.domain.record.location && !this.domain.record.processCode) {
             this.messageDialogBoxService.show(this.vari[0].INVALID_CRITERIA_HEADER, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -260,6 +260,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         }
         if (this.domain.record && this.domain.record.supplier) {
             this.angularDataService.addMRUEntry('supplierMRU', this.domain.record.supplier);
+        }
+        if (this.domain.record && this.domain.record.processCode){
+            this.angularDataService.addMRUEntry('processCodeMRU', this.domain.record.processCode);
         }
         let recordCopy: AmCriteria = lodash.cloneDeep(this.domain.record);
         recordCopy.critDate = dateToFrmtDateDetailedWithoutAmPm( recordCopy.critDate);

@@ -200,7 +200,7 @@ export class ProcessFindFormComponent implements OnInit {
     showFindForm(params?: any, multiSelect?: boolean) {
 	    if (params) {
 	        this.screen = "";
-            if (params.name == "auditIdentification") {
+            if (params.name == "auditIdentification" || params.name == "amspecificcriteriaquery") {
                 this.screen = "AM";
             } else if (params.name == "ipInspect") {
                 this.screen = "IP";
