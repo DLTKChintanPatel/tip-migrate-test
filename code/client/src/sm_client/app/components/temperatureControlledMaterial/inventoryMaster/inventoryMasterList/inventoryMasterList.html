@@ -94,8 +94,8 @@
                         <label class="formText">{{vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
                         <tip-date-field
                             [(value)]="newShelfLifeWipExpirationDate"
-                            min="2022-06-25"
-                            max="2022-06-30"
+                            min="1900-01-01"
+                            max="9999-12-31"
                             type="datetime"
                             showMessageInModal="true"
                             [cssClassMap]="{'form-control': true}">
