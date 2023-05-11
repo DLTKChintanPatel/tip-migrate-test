@@ -16,11 +16,11 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,7 +34,7 @@ import java.util.Objects;
 
 @Repository(value = "StgPoLineDAO")
 @Transactional
-public class StgPoLineDAO {
+public class StgPoLineDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgPoLineItem.class);
     @Autowired
     private SessionFactory sessionFactory;
@@ -50,12 +50,12 @@ public class StgPoLineDAO {
         Session session = null;
         try {
             session = sessionFactory.openSession();
-            Criteria cr = session.createCriteria(StgPoLineItem.class);
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("rStatus", "A"));
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
             String transType[] = {"A", "U", "D"};
-            cr.add(Restrictions.in("transType", transType));
-            response = (List<StgPoLineItem>) cr.list();
+            conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+            response = queryList(StgPoLineItem.class, conditions, session);
         } catch (Exception e) {
             logger.error("StgPoLineDAO.getPoLines Exception : ", e);
             throw e;
@@ -110,13 +110,13 @@ public class StgPoLineDAO {
 
     public RiPoLineItem getPoLine(String businessUnit, String poNumber, long releaseNum, long poLine) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr  = session.createCriteria(RiPoLineItem.class);
-        cr.add(Restrictions.eq("businessUnit",businessUnit));
-        cr.add(Restrictions.eq("releaseNum",releaseNum));
-        cr.add(Restrictions.eq("poNumber",poNumber));
-        cr.add(Restrictions.eq("poLine",poLine));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit",businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum",releaseNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber",poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine",poLine));
 
-        RiPoLineItem poLineItem = (RiPoLineItem) cr.uniqueResult();
+        RiPoLineItem poLineItem = querySingle(session, RiPoLineItem.class, conditions);
         if(Objects.isNull(poLineItem)) {
             poLineItem = new RiPoLineItem();
             poLineItem.setBusinessUnit(businessUnit);
@@ -132,14 +132,13 @@ public class StgPoLineDAO {
 
     public RiPoLineShipment getPoLineShipment(String businessUnit,String poNumber,long poLine,long releaseNum, long shipmentNum ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiPoLineShipment.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("poNumber", poNumber));
-        cr.add(Restrictions.eq("poLine", poLine));
-        cr.add(Restrictions.eq("releaseNum", releaseNum));
-        cr.add(Restrictions.eq("shipmentNum", shipmentNum));
-        RiPoLineShipment poLineShipment = (RiPoLineShipment) cr.uniqueResult();
-        return poLineShipment;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
+        conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum));
+        return querySingle(session, RiPoLineShipment.class, conditions);
     }
 
 
@@ -225,12 +224,12 @@ public class StgPoLineDAO {
         List<StgClauseCode> response = new ArrayList<>();
         try {
             session = sessionFactory.openSession();
-            Criteria cr = session.createCriteria(StgClauseCode.class);
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("rStatus", "A"));
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
             String transType[] = {"A", "U", "D"};
-            cr.add(Restrictions.in("transType", transType));
-            response = (List<StgClauseCode>) cr.list();
+            conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+            response = queryList(StgClauseCode.class, conditions, session);
         } catch (Exception e) {
             logger.error("StgPoLineDAO.getClauseCodes Exception", e);
             throw e;
@@ -244,11 +243,11 @@ public class StgPoLineDAO {
 
     public GClauseCode getClauseCode(String businessUnit, String clauseCode) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr  = session.createCriteria(GClauseCode.class);
-        cr.add(Restrictions.eq("businessUnit",businessUnit));
-        cr.add(Restrictions.eq("clauseCode",clauseCode));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit",businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "clauseCode",clauseCode));
 
-        GClauseCode gClauseCode = (GClauseCode) cr.uniqueResult();
+        GClauseCode gClauseCode = querySingle(session, GClauseCode.class, conditions);
         if(Objects.isNull(gClauseCode)) {
             gClauseCode = new GClauseCode();
             gClauseCode.setRStatus("A");
@@ -261,13 +260,12 @@ public class StgPoLineDAO {
 
     public List<StgPoLineItemClause> getPolineItemClauses(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgPoLineItemClause.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgPoLineItemClause> response = (List<StgPoLineItemClause>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        return queryList(StgPoLineItemClause.class, conditions, session);
     }
     public void deletePoLineItemClause(long pk){
         if(pk == 0) {
@@ -281,7 +279,7 @@ public class StgPoLineDAO {
             tx.setTimeout(1000);
             StringBuilder sb = new StringBuilder(200);
             sb.append("DELETE FROM RI_PO_LINE_ITEM_CLAUSE WHERE RI_PO_LINE_ITEM_CLAUSE_PK = :PK");
-            SQLQuery query = session.createSQLQuery(sb.toString());
+            NativeQuery query = session.createSQLQuery(sb.toString());
             query.setParameter("PK", pk);
             query.executeUpdate();
             tx.commit();
@@ -302,15 +300,15 @@ public class StgPoLineDAO {
         Session session = null;
         try {
             session = sessionFactory.getCurrentSession();
-            Criteria cr  = session.createCriteria(RiPoLineItemClause.class);
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("clauseCode", clauseCode));
-            cr.add(Restrictions.eq("poNumber", poNumber));
-            cr.add(Restrictions.eq("poLine", poLine));
-            cr.add(Restrictions.eq("releaseNum", releaseNum));
-            cr.add(Restrictions.eq("shipmentNum", shipmentNum));
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "clauseCode", clauseCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
+            conditions.add(new QueryCondition(ConditionType.EQ, "releaseNum", releaseNum));
+            conditions.add(new QueryCondition(ConditionType.EQ, "shipmentNum", shipmentNum));
 
-            List<RiPoLineItemClause> riPoLineItemClauseList = (List<RiPoLineItemClause>) cr.list();
+            List<RiPoLineItemClause> riPoLineItemClauseList = queryList(RiPoLineItemClause.class, conditions, session);
             RiPoLineItemClause riPoLineItemClause = null;
             if (riPoLineItemClauseList.size() > 0) {
                 riPoLineItemClause = riPoLineItemClauseList.get(0);

@@ -105,40 +105,40 @@ public class StgReceiverDAO extends BaseDAO {
 
     public List<StgReceiver> getReceiverList(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgReceiver.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        cr.addOrder(Order.asc("hostOrderNumber"));
-        List<StgReceiver> response = (List<StgReceiver>) cr.list();
-        return response;
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", transType));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"hostOrderNumber"));
+        return queryList(StgReceiver.class, conditions, session);
     }
 
     public List<GHostTrans> getGHostTransList(String hostOrderNumber, String businessUnit, String hostOrganization, String moduleType) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostTrans.class);
-        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
-        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("moduleCode",moduleType));
-        return (List<GHostTrans>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", hostOrderNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", hostOrganization));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleCode",moduleType));
+        return queryList(GHostTrans.class, conditions, session);
     }
 
     public List<GHostTransDisp> getGHostTransDispList(String hostOrderNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostTransDisp.class);
-        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        return (List<GHostTransDisp>) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", hostOrderNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return (List<GHostTransDisp>) querySingle(session, GHostTransDisp.class, conditions);
     }
 
     public List<GHostTransDeliver> getHostTransDeliverList(String hostOrderNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostTransDeliver.class);
-        cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        return (List<GHostTransDeliver>) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrderNumber", hostOrderNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(GHostTransDeliver.class, conditions, session);
     }
 
     private void validateReceiver(StgReceiver receiver, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO>logs) throws IOException, SQLException {
@@ -153,46 +153,47 @@ public class StgReceiverDAO extends BaseDAO {
             receiptNumQueryParam = stgReceiver.getHostOrganization()+"-"+receiptNumQueryParam;
         }
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(RiRecord.class);
-        cr.add(Restrictions.like("receiverNum", receiptNumQueryParam));
+//RiRecord.class
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.LIKE, "receiverNum", receiptNumQueryParam));
         if(StringHelper.isNullorEmpty(stgReceiver.getPoNumber())) {
-            cr.add(Restrictions.isNull("poNumber"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "poNumber", stgReceiver.getPoNumber()));
         } else{
-            cr.add(Restrictions.eq("poNumber", stgReceiver.getPoNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", stgReceiver.getPoNumber()));
         }
         if(stgReceiver.getLineNumber() == null) {
-            cr.add(Restrictions.isNull("lineNumber"));
+            conditions.add(new QueryCondition(ConditionType.ISNULL, "lineNumber"));
         } else{
-            cr.add(Restrictions.eq("lineNumber", stgReceiver.getLineNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "lineNumber", stgReceiver.getLineNumber()));
         }
-        cr.add(Restrictions.eq("inspOrigin","R"));
-        cr.add(Restrictions.eq("businessUnit", stgReceiver.getBusinessUnit()));
-        cr.add(Restrictions.eq("inspStatus","W"));
-        cr.add(Restrictions.eq("RStatus","A"));
-        cr.add(Restrictions.eq("hostOrganization", stgReceiver.getHostOrganization()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inspOrigin","R"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", stgReceiver.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inspStatus","W"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", stgReceiver.getHostOrganization()));
         if(StringHelper.isNullorEmpty(stgReceiver.getPartNumber()) && defaultReceiverData.get("dfltKeyValue") == null) {
-            cr.add(Restrictions.isNull("partNumber"));
+            conditions.add(new QueryCondition(ConditionType.ISNULL, "partNumber"));
         } else{
             String partNumber = StringHelper.isNullorEmpty(stgReceiver.getPartNumber()) ?
                     defaultReceiverData.get("dfltKeyValue") : stgReceiver.getPartNumber();
-            cr.add(Restrictions.eq("partNumber", partNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         }
         if(StringHelper.isNullorEmpty(stgReceiver.getPartRevision()) && defaultReceiverData.get("partRev") == null) {
-            cr.add(Restrictions.isNull("partRevision"));
+            conditions.add(new QueryCondition(ConditionType.ISNULL, "partRevision"));
         } else{
             String partRevision = StringHelper.isNullorEmpty(stgReceiver.getPartRevision()) ?
                     defaultReceiverData.get("partRev") : stgReceiver.getPartRevision();
-            cr.add(Restrictions.eq("partRevision", partRevision));
+            conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
         }
         if(StringHelper.isNullorEmpty(stgReceiver.getLocation())) {
-            cr.add(Restrictions.isNull("location"));
+            conditions.add(new QueryCondition(ConditionType.ISNULL, "location"));
         } else{
-            cr.add(Restrictions.eq("location", stgReceiver.getLocation()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "location", stgReceiver.getLocation()));
         }
         if(StringHelper.isNullorEmpty(stgReceiver.getLotNumber())) {
-            cr.add(Restrictions.isNull("lotNumber"));
+            conditions.add(new QueryCondition(ConditionType.ISNULL, "lotNumber"));
         } else {
-            cr.add(Restrictions.eq("lotNumber", stgReceiver.getLotNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "lotNumber", stgReceiver.getLotNumber()));
         }
         List<RiRecord> queryResult = cr.list();
         if(queryResult == null || queryResult.isEmpty()) {
