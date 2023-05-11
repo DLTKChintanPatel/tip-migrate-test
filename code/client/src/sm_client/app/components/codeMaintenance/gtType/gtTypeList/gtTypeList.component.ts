@@ -14,6 +14,7 @@ import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid
 import { GtTypeService } from '../gtType.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GtTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model';
+import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
 	selector: 'gt-type-list',
@@ -26,6 +27,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 	gtTypeListGridConfig: TipGridConfig<ExtendedGtType>;
 	gtTypeListGridData: ExtendedGtType[];
 	@ViewChild("gtTypeListGrid") dataGrid: GridComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) DownloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     gridHelper: GridHelper;
     gridDataSource: TipGridDataSource<ExtendedGtType>;
 	screenIsViewOnly: boolean;
@@ -152,5 +154,9 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
     manageScreenAccess(): boolean {
         this.screenIsViewOnly = super.manageScreenAccess();
         return this.screenIsViewOnly;
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
+        this.DownloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('GT', selectedModuleType);
     }
 }
