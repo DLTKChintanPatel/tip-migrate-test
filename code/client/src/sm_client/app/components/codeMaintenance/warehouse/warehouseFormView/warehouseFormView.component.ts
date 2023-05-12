@@ -198,6 +198,7 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
     locationFindFormGridClickedOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.record[this.currentLocationCodeModel] = selectedRows[0].locateCode;
+            this.valueChanged();
         }
     }
 
