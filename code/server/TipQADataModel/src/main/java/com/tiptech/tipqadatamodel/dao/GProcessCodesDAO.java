@@ -135,6 +135,9 @@ public class GProcessCodesDAO extends BaseDAO {
                 case CA:
                     conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCa", "T"));
                     break;
+                case AM:
+                    conditions.add(new QueryCondition(ConditionType.EQ, "appliesToAm", "T"));
+                    break;
                 default:
                     break;
             }
