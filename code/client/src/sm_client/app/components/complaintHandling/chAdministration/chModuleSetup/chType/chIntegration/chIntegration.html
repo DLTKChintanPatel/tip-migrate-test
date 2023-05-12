@@ -51,11 +51,12 @@
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
                         <label>{{vari[0].NCTYPE_ALLOW_CA_ASSOCIATION}}</label>
-                        <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                        <dx-check-box 
                             (ngModelChange)="dataModified()"
-                            [(ngModel)]="domain.currentSelectedRecord.chTypeExt.allowAssociationExistingCa"
+                            [(ngModel)]="domain.currentSelectedRecord.chTypeExt.allowAssociationExistingCaValue"
                             [disabled]="domain.isScreenReadOnly"
-                            (focus)="helpModalListener(vari[0].NCTYPE_ALLOW_CA_ASSOCIATION, 'Allow_Association_Of_An_Existing_CA')" />
+                            (focus)="helpModalListener(vari[0].NCTYPE_ALLOW_CA_ASSOCIATION, 'Allow_Association_Of_An_Existing_CA')">
+                        </dx-check-box>
                     </div>
                 </div>
             </fieldset>
