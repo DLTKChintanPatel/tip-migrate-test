@@ -1282,6 +1282,7 @@ public class InterfaceToTipQaDataService {
                     businessUnit, businessUnitList, snBomUpper.getAlternate(), snBomUpper.getHostOrganization());
         }
         List<StgBomLower> stgBomLowers = stgBomDAO.getBomLowers(businessUnit, stgBomUpper.getBomUpperId());
+        stgBomLowers.sort((a, b) -> Integer.valueOf(a.getLlComponentBomConfigId()) > Integer.valueOf(b.getLlComponentBomConfigId()) ? -1 : 1);
         for (StgBomLower stgBomlower : stgBomLowers) {
             uniqueIdentifier = "BOM Lower record - Lower Id: " + stgBomlower.getBomLowerId();
 
@@ -1327,7 +1328,7 @@ public class InterfaceToTipQaDataService {
             boolean refDegNA = shouldExplodeBom && isNullorEmpty(stgBomlower.getLlRefDesignator());
             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId);
+                    refDegNA ? "N/A" : stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlComponentBomConfigId());
 
             snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
 
@@ -1360,7 +1361,7 @@ public class InterfaceToTipQaDataService {
             if (shouldExplodeBom && stgBomlower.getLlRefDesignator() != null && newLowerRecord) {
                 snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                         stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                        "N/A", hostItemId);
+                        "N/A", hostItemId, stgBomlower.getLlComponentBomConfigId());
                 snBomLowerExt = !isNull(snBomLower.getSnBomLowerExt()) ? snBomLower.getSnBomLowerExt() : new SnBomLowerExt();
                 snBomLower.setLlRefDesignator(stgBomlower.getLlRefDesignator());
                 String nullRefDegKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null, true);
@@ -1385,6 +1386,9 @@ public class InterfaceToTipQaDataService {
 
             Boolean shouldProcessSnLower = !"D".equals(stgBomlower.getTransType()) || (!isNullorEmpty(stgBomlower.getLlRefDesignator()) && !isWOSubAgent);
 
+            if (!newLowerRecord && !isNull(snBomLower.getLastModifiedDate()) && !isNull(stgBomlower.getLlHostLastModifiedDate())) {
+                shouldProcessSnLower = shouldProcessSnLower && stgBomlower.getLlHostLastModifiedDate().compareTo(snBomLower.getLastModifiedDate()) > 0;
+            }
             if (shouldProcessSnLower) {
                 snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
                 snBomLowerExt = stgBomDAO.setBomLowerExtFromItemMasterExt(snBomLowerExt, stgBomlower.getBusinessUnit(), stgBomlower.getLlPartNumber());
@@ -1445,6 +1449,7 @@ public class InterfaceToTipQaDataService {
                 try {
                     snBomLower.setSnBomLowerExt(snBomLowerExt);
                     snBomLowerExt.setSnBomLower(snBomLower);
+                    snBomLower.setLastModifiedDate(stgBomlower.getLlHostLastModifiedDate());
                     lowerBomResponse = stgBomDAO.saveOrUpdate(snBomLower);
                     if(isWOSubAgent && shouldProcessLowerExt) {
                         if (templateBomUpper.getSnBomUpperPk() > 0) {
@@ -10566,7 +10571,7 @@ stgSpecificCriteria.getSiteCode() : null,
         Boolean success;
         SnBomLower templateLower = itemDAO.getSnBomLower(templateBomUpper.getUlsn(), templateBomUpper.getUlRev(),
                 snBomLower.getLlPartNumber(), snBomLower.getLlOrder(), templateBomUpper.getBusinessUnit(),
-                snBomLower.getLlRefDesignator(), snBomLower.getHostItemid(), null, templateBomUpper.getWorkOrder());
+                snBomLower.getLlRefDesignator(), snBomLower.getHostItemid(), null, templateBomUpper.getWorkOrder(), snBomLower.getLlComponentBomConfigId());
 
         SnBomLowerExt templateLowerExt = !isNull(templateLower.getSnBomLowerExt()) ?
                 templateLower.getSnBomLowerExt() : itemDAO.getSnBomLowerExt(templateLower.getSnBomLowerPk());
