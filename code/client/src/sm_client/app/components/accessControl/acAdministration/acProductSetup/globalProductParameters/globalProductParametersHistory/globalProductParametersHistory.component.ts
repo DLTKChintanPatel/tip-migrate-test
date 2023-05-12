@@ -145,11 +145,29 @@ export class GlobalProductParametersHistoryComponent extends GlobalProductParame
             } else {
                 if (data.gSetupHist) {
                     this.domain.originalGridData = data.gSetupHist;
+                    this.getLatestRevisionSn();
                 } else {
                     this.domain.originalGridData = [];
                 }
                 this.domain.currentSelectedRecordOriginal = lodash.cloneDeep(this.domain.currentSelectedRecord);
             }
         });
+    }
+
+    getLatestRevisionSn() {
+        let latestGsetup = this.domain.originalGridData.reduce(this.getMax, null);
+        this.domain.latestGsetupSn = latestGsetup && latestGsetup.gsetupSn ? latestGsetup.gsetupSn : -1;
+    }
+
+    getMax(prev: GSetupDTO, cur: GSetupDTO): GSetupDTO {
+        if(!prev && !cur && !prev.gsetupSn && !cur.gsetupSn) {
+            return null;
+        } else if(!prev || !prev.gsetupSn) {
+            return cur;
+        } else if(!cur || !cur.gsetupSn) {
+            return prev;
+        } else {
+            return prev.gsetupSn > cur.gsetupSn ? prev : cur;
+        }
     }
 }
