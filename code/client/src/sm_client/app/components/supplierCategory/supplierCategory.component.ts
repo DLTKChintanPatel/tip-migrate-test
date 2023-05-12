@@ -42,6 +42,7 @@ import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { EventInfo } from 'devextreme/events';
+import { DownloadModuleTypeSettingsComponent } from '../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'supplier-category',
@@ -255,6 +256,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     @ViewChild("commentsEditor") commentsEditor: DxHtmlEditorComponent;
     @ViewChild("historyCommentsEditor") historyCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('commentAttachment') commentAttachment: TipAttachmentBarComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     
     constructor(supplierCategoryService: SupplierCategoryService, domain: SupplierCategoryDomain, tipSharedService: TipSharedService) {
         super('supplierCategory', domain, supplierCategoryService, tipSharedService);
@@ -1959,5 +1961,9 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 break;
         }
         return true;
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('SR', selectedModuleType);
     }
 }

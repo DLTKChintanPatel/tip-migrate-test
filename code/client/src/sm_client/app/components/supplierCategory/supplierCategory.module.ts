@@ -11,6 +11,7 @@ import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar
 import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { SupplierCategoryUiConfigModule } from "./supplierCategoryUiConfig/supplierCategoryUiConfig.module";
+import { DownloadModuleTypeSettingsModule } from "../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 
 @NgModule({
     imports: [
@@ -23,6 +24,7 @@ import { SupplierCategoryUiConfigModule } from "./supplierCategoryUiConfig/suppl
         LoginIdFindFormModule,
         TipInfoDrilldownModule,
         SupplierCategoryUiConfigModule,
+        DownloadModuleTypeSettingsModule,
         UIRouterModule.forChild({
           states: [supplierCategoryState]
         }),

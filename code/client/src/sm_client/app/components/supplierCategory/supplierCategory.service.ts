@@ -64,7 +64,8 @@ export class SupplierCategoryService {
             {
                 "alignment": 'center',
                 "dataField": 'srCategoryRev',
-                "caption":   lang['REVISION']
+                "caption":   lang['REVISION'],
+                "cellTemplate": 'downloadModuleTypeSettingsTemplate'
             },
             {
                 "alignment": 'center',
