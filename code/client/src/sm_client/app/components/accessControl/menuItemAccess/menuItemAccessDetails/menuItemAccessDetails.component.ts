@@ -555,6 +555,10 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                         "valueExpr":   'dbValue',
                         "displayExpr": 'dispValue'
                     };
+                    column.setCellValue = (rowData, value, currentRowData) => {
+                        this.domain.accessTypeChanged = true;
+                        column.defaultSetCellValue(rowData, value, currentRowData);
+                    }
                 }
             });
         };
