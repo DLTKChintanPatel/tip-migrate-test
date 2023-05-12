@@ -18,12 +18,12 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -153,7 +153,6 @@ public class StgReceiverDAO extends BaseDAO {
             receiptNumQueryParam = stgReceiver.getHostOrganization()+"-"+receiptNumQueryParam;
         }
         Session session = sessionFactory.getCurrentSession();
-//RiRecord.class
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.LIKE, "receiverNum", receiptNumQueryParam));
         if(StringHelper.isNullorEmpty(stgReceiver.getPoNumber())) {
@@ -162,7 +161,7 @@ public class StgReceiverDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", stgReceiver.getPoNumber()));
         }
         if(stgReceiver.getLineNumber() == null) {
-            conditions.add(new QueryCondition(ConditionType.ISNULL, "lineNumber"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "lineNumber", stgReceiver.getPoNumber()));
         } else{
             conditions.add(new QueryCondition(ConditionType.EQ, "lineNumber", stgReceiver.getLineNumber()));
         }
@@ -172,30 +171,30 @@ public class StgReceiverDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus","A"));
         conditions.add(new QueryCondition(ConditionType.EQ, "hostOrganization", stgReceiver.getHostOrganization()));
         if(StringHelper.isNullorEmpty(stgReceiver.getPartNumber()) && defaultReceiverData.get("dfltKeyValue") == null) {
-            conditions.add(new QueryCondition(ConditionType.ISNULL, "partNumber"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "partNumber", null));
         } else{
             String partNumber = StringHelper.isNullorEmpty(stgReceiver.getPartNumber()) ?
                     defaultReceiverData.get("dfltKeyValue") : stgReceiver.getPartNumber();
             conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         }
         if(StringHelper.isNullorEmpty(stgReceiver.getPartRevision()) && defaultReceiverData.get("partRev") == null) {
-            conditions.add(new QueryCondition(ConditionType.ISNULL, "partRevision"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "partRevision", null));
         } else{
             String partRevision = StringHelper.isNullorEmpty(stgReceiver.getPartRevision()) ?
                     defaultReceiverData.get("partRev") : stgReceiver.getPartRevision();
             conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
         }
         if(StringHelper.isNullorEmpty(stgReceiver.getLocation())) {
-            conditions.add(new QueryCondition(ConditionType.ISNULL, "location"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "location", null));
         } else{
             conditions.add(new QueryCondition(ConditionType.EQ, "location", stgReceiver.getLocation()));
         }
         if(StringHelper.isNullorEmpty(stgReceiver.getLotNumber())) {
-            conditions.add(new QueryCondition(ConditionType.ISNULL, "lotNumber"));
+            conditions.add(new QueryCondition(ConditionType.NULL, "lotNumber", null));
         } else {
             conditions.add(new QueryCondition(ConditionType.EQ, "lotNumber", stgReceiver.getLotNumber()));
         }
-        List<RiRecord> queryResult = cr.list();
+        List<RiRecord> queryResult = queryList(RiRecord.class, conditions, session);
         if(queryResult == null || queryResult.isEmpty()) {
             return null;
         }
@@ -237,13 +236,13 @@ public class StgReceiverDAO extends BaseDAO {
 
     public List<StgReceiverDates> getStgReceiverDates(String receiverNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgReceiverDates.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
-        cr.addOrder(Order.asc("stgReceiverDatesId"));
-        List<StgReceiverDates> response = (List<StgReceiverDates>) cr.list();
-        return response;
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"stgReceiverDatesId"));
+        return queryList(StgReceiverDates.class, conditions, session);
     }
 
     public void deleteExistingReceiverDatesRecord(String receiverNum, String businessUnit) {
@@ -252,7 +251,7 @@ public class StgReceiverDAO extends BaseDAO {
         sql.append("DELETE FROM SR_RECEIVER ");
         sql.append(" WHERE RECEIVER_NUM = :receiverNum ");
         sql.append(" AND BUSINESS_UNIT = :businessUnit");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("receiverNum", receiverNum);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
@@ -329,11 +328,11 @@ public class StgReceiverDAO extends BaseDAO {
 
     public StgReceiver getStgReceiverRecordforDeltek(String receiverNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgReceiver.class);
-        cr.add(Restrictions.eq("receiverNum", receiverNum));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        List<StgReceiver> response = (List<StgReceiver>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        List<StgReceiver> response = queryList(StgReceiver.class, conditions, session);
         if (response.size() > 0) {
             return response.get(0);
         } else {
