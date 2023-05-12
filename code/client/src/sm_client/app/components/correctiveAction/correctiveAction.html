@@ -45,7 +45,7 @@
             <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button class="btn" title="New" ng-disabled="!vm.canCreateCorrectiveAction()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.createCorrectiveAction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <!-- <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button> -->
             <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-mousedown="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"  ng-hide="vm.domain.getQuery().rStatus == 'I' || vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.showAuditTrail('CA', vm.casn)"><i class="fa fa-history"></i></button>
