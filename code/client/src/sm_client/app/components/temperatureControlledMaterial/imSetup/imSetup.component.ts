@@ -1,5 +1,5 @@
 'use strict';
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ImSetupService} from './imSetup.service';
 import {ImSetupDomain} from './imSetup.domain';
@@ -7,6 +7,7 @@ import {ImSetupCommonController} from "./imSetupCommon.controller";
 import lodash from "lodash";
 import {SaveImSetupRequestDTO} from "../../../common/dataservice/dto/saveImSetupRequestDTO.model";
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DownloadModuleTypeSettingsComponent } from '../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'imsetup',
@@ -17,6 +18,8 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     domain: ImSetupDomain;
     tipSharedService: TipSharedService;
     validStockRoomTypeCombination: boolean;
+    
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(imSetupService: ImSetupService, imSetupDomain: ImSetupDomain,
                 tipSharedService: TipSharedService) {
@@ -231,6 +234,10 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                 });
             }
         });
+    }
+
+    openDownloadModuleTypeSettingsModal(): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("TCM");
     }
 
 }
