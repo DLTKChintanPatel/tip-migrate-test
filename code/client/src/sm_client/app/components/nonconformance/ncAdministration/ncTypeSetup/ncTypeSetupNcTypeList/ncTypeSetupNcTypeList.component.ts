@@ -21,6 +21,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { NcTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeListResponseDTO.model';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 @Component({
 	selector: 'nc-type-setup-nc-type-list',
 	templateUrl: './ncTypeSetupNcTypeList.html'
@@ -38,6 +39,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     angularDataService: AngularDataService;
     uiRouter: UIRouter;
     messageDialogBoxService: MessageDialogBoxService;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     ncTypeListGridData: NcTypeListResponseDTO[];
     ncTypeListGridConfig: TipGridConfig<any>;
@@ -197,5 +199,9 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         } else {
             return Promise.resolve([]);
         }
+    }
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('NC', selectedModuleType);
     }
 }
