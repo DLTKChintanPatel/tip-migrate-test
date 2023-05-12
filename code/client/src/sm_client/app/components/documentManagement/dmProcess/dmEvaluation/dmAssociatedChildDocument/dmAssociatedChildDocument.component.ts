@@ -311,6 +311,8 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
 
     deleteRelation(): void {
         let params: DmChildDocs = lodash.cloneDeep(this.selectedRelation);
+        params.whoModified = this.userData.loginId;
+        params.reasonModified = "D";
         this.tipSharedService.angularDataService.deleteDmChildDocument(params).subscribe(data => {
             if (!data.success) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

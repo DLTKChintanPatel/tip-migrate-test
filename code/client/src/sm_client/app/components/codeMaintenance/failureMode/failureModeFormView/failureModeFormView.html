@@ -5,7 +5,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" attr.title="{{vari[0].FAILURE_MODE}}">{{vari[0].FAILURE_MODE}}</label>
-                    <input id="failureMode" type="text" maxlength="255"
+                    <input id="failureMode" type="text" maxlength="255" capitalize="true"
                     [disabled]="readOnly || record.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                     class="form-control" [(ngModel)]="record.failureMode" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off" >
                 </div>

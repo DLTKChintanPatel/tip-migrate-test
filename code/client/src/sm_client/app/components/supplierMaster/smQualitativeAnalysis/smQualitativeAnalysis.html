@@ -43,7 +43,7 @@
             </div>
             <div class=" col-sm-6 col-md-6 col-xs-6">
                 <label>{{ vari[0].COMMENTS }}</label>
-            <textarea id="commentArea" class="form-control" rows="4" [(ngModel)]="selectedRow.commentText" [disabled]="isSmQualitativeViewOnly || selectedQaRowIndex < 0" (change)="memoChanged()" (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:4')" ></textarea>
+            <textarea id="commentArea" class="form-control" rows="4" [(ngModel)]="selectedRow.commentText" [disabled]="isSmQualitativeViewOnly || selectedQaRowIndex < 0" (ngModelChange)="memoChanged()" (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:4')" ></textarea>
             <tip-attachment-bar #commentAttachment
                 [vari]="vari"
                 [(settings)]="commentAttachSettings"

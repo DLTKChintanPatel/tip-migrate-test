@@ -45,6 +45,7 @@ import { map } from 'rxjs/operators';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
+import { FocusedCellChangedEvent } from 'devextreme/ui/data_grid';
 var inputElem = null;
 
 @Component({
@@ -852,6 +853,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             e.component.refresh();
             e.component.repaint();
         };
+        gridConfig.onFocusedCellChanged = (e: FocusedCellChangedEvent<InspectionSaveCritDTO, InspectionSaveCritDTO>) => {
+            $log.info( 'onFocusedCellChanged', e );
+            let alreadySelected = (e.row.data.numResultSn == this.domain.selectedCriteria.numResultSn && e.row.data.businessUnit == this.domain.selectedCriteria.businessUnit);
+            if (!alreadySelected) {
+                e.component.selectRows([e.row.key], false);
+            }
+        };
         gridConfig.stateStoring = this.ipInspectInspectionGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.ipInspectInspectionGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -1431,11 +1439,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.setupAttachBars( this.instructionAttachSettings );
         this.setupAttachBars( this.resultRemarksAttachSettings );
         this.setupAttachBars( this.instructionEditAttachSettings );
-        this.domain.allAttachmentBarSettings = [
-            this.faiAttachSettings,
-            this.instructionAttachSettings,
-            this.resultRemarksAttachSettings,
-            this.instructionEditAttachSettings
+        this.domain.allAttachmentBars = [
+            this.faiCommentsAttachment,
+            this.instructionsCommentsAttachment,
+            this.resultsCommentsAttachment,
+            this.instructionEditAttachment
         ];
     }
 

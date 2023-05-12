@@ -43,6 +43,9 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
 
     ngOnInit(): void {
         super.onInit();
+        if(!this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord = {};
+        }
     }
 
     ngOnDestroy(): void {

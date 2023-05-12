@@ -44,6 +44,20 @@
             </tip-grid>
         </div>
     </div>
+    <div class="row">
+        <div class="col-xs-12">   
+            <label>{{ vari[0].CHANGE_COMMENTS }}</label>
+            <dx-html-editor #changeCommentsEditor
+                [readOnly]="true"
+                [disabled]="false"
+                [(value)]="changeCommentsText">
+            </dx-html-editor>
+            <tip-attachment-bar #viewAllocChangeAttachement
+                [(settings)]="viewAllocChangeAttachmentSettings"
+                [vari]="vari">
+            </tip-attachment-bar>
+        </div>
+    </div>
 </div>
 
 <!-- Material Expiration View Override Modal -->
@@ -159,7 +173,18 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class = "col-md-12">
+                    <div class="col-md-4"> 
+                        <label>{{ vari[0].COMMENTS }}</label>
+                        <dx-html-editor #massCommentsEditor
+                            [(value)]="massCommentsText">
+                        </dx-html-editor>
+                        <tip-attachment-bar #viewAllocMassUpdateAttachement
+                            [(settings)]="viewAllocMassUpdateAttachmentSettings"
+                            (saveAttachmentGrp)="viewAllocMassUpdateAttachSaveEvent($event)"
+                            [vari]="vari">
+                        </tip-attachment-bar>
+                    </div>
+                    <div class="col-md-8">
                         <div>
                             <tip-grid
                                 #viewAllocMassUpdateGrid

@@ -81,9 +81,7 @@ export class DmProcessCommonController extends BaseComponentController {
     focusId: string;
     assignToTemp: string;
     loginIdContainer: string;
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     screenIsViewOnly: boolean;
-    loginIdResolveFunc: Function;
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
             public dmProcessService: DmProcessService) {
@@ -920,12 +918,12 @@ export class DmProcessCommonController extends BaseComponentController {
 
     forceLoginIdOpen(loginList: GApprGroupsToLoginRel[]): Promise<string> {
         this.loginIdContainer = 'dmProcessLoginIdContainer';
-        if (!this.loginIdGridConfig) {
-            this.loginIdGridConfig = this.getLoginIdGridConfig();
+        if (!this.domain.loginIdGridConfig) {
+            this.domain.loginIdGridConfig = this.getLoginIdGridConfig();
         }
         this.domain.loginIdGridData = loginList;
         showModal('#forceLoginIdModal');
-        return new Promise<string>(resolve => this.loginIdResolveFunc = resolve);
+        return new Promise<string>(resolve => this.domain.loginIdResolveFunc = resolve);
     }
 
     getLoginIdGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {

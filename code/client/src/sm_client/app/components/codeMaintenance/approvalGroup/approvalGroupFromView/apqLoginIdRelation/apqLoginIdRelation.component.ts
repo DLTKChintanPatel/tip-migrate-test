@@ -206,6 +206,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
                         e.component.selectRows([this.selectedRelation], false);
                         this.selectedRelationIndex = e.row.rowIndex; 
                     } else {
+                        args.component.option('value', !args.value);
                         e.cancel = true;
                     }
                 };
@@ -213,12 +214,6 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         };
 
         return gridConfig;
-    }
-
-
-    checkFieldOnEditorPreparation(key: string) {
-        let arr = ["useAsPrimary", "useAsEscalation", "appliesToApprovals"];
-        return arr.findIndex(val => val === key) >= 0;
     }
 
     showFindFormEllipsis(data) {
@@ -243,7 +238,8 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
             "appliesToModule":    this.appliesToModule,
             "useAsPrimary":       "F",
             "useAsEscalation":    "F",
-            "appliesToApprovals": "F"
+            "appliesToApprovals": "F",
+            "appliesToDashboard": "F",
         };
         return params;
     }
@@ -466,6 +462,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadgridData();
+                            this.multiSelectFindForm = false;
                         }
                     } else if (data.message == "LOGIN_ID_NOT_CONFIGURED") {
                         let warningMessage = this.vari[0].LOGIN_ID_NOT_CONFIGURED;
@@ -476,6 +473,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gapprGroupsToLoginRelPk != 0) {
                             this.loadgridData();
+                            this.multiSelectFindForm = false;
                         }
                     } else {
                         let warningMessage = data.message;

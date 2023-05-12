@@ -15,7 +15,6 @@
         </div>
         <div class="col-md-3">
             <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
-            <span class="required">*</span>
             <div class="row no-gutters">
                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                     <select id="classification" [(ngModel)]="domain.selectedListRow.classification" [disabled]="isScreenReadOnly" (ngModelChange)="classCodeChanged()"
@@ -28,7 +27,6 @@
         </div>
         <div class="col-md-3">
             <label>{{ vari[0].SKILL_LEVEL }}</label>
-            <span class="required">*</span>
             <div class="row no-gutters">
                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                     <select [(ngModel)]="domain.selectedListRow.skillLevel" (ngModelChange)="skillLevelChanged()" class="form-control"
@@ -137,7 +135,6 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-6" style="height:58px;">
                     <label>{{ vari[0].DM_TEMPLATE_TOOLBAR }}</label>
-                    <span class="required">*</span>
                     <tip-attachment-bar #dmTemplateAttachment
                         [vari]="vari"
                         [(settings)]="dmTemplateAttachmentSettings"
@@ -147,7 +144,6 @@
                 </div>
                 <div class="col-sm-6" style="height:58px;">
                     <label>{{ vari[0].VISIBLE_ATTACHMENT }}</label>
-                    <span class="required">*</span>
                     <tip-attachment-bar #visibleAttachment
                         [vari]="vari"
                         [(settings)]="visibleAttachmentSettings"
@@ -165,7 +161,6 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label>{{ vari[0].METHOD }}</label>
-                        <span class="required">*</span>
                         <div class="row no-gutters">
                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                                 <select   [(ngModel)]="domain.selectedListRow.planCode" (ngModelChange)="methodChanged()" class="form-control"
@@ -178,7 +173,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].QUANTITY_OR_PERCENTAGE">{{vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                        <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validateNumber [(ngModel)]="domain.selectedListRow.percentQty"
+                        <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number [(ngModel)]="domain.selectedListRow.percentQty"
                         [disabled]="isScreenReadOnly || percentQtyDisable" (ngModelChange)="dataChanged()" class="form-control"
                          (focus)="helpModalListener(vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:18')"/>    
                     </div>
@@ -193,7 +188,6 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label>{{ vari[0].INSPECTION_LEVEL }}</label>
-                        <span class="required">*</span>
                         <div class="row no-gutters">
                             <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                                 <select id="inspectionLevel" [(ngModel)]="domain.selectedListRow.inspectionLevel" (ngModelChange)="inspectLevelChanged()" class="form-control"
@@ -221,7 +215,7 @@
                                 <label class="fixed-length" [attr.title]="vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
                                 <input max="9999999999" min="0" maxlength="10"
                                 onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57 && this.value.length < 10"
-                                type="text" validateNumber [(ngModel)]="domain.selectedListRow.minimumNumberToolsRequired" [disabled]="isScreenReadOnly"
+                                type="text" validate-number [(ngModel)]="domain.selectedListRow.minimumNumberToolsRequired" [disabled]="isScreenReadOnly"
                                 class="form-control" (ngModelChange)="dataChanged()"
                                 (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:23')" />                     
                             </div>
@@ -392,7 +386,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].DESCRIPTION">{{vari[0].SPC_CRITERIA_SN }}</label>
-                            <input type="text" validateNumber [(ngModel)]="domain.selectedListRow.spcCritSn" class="form-control" [disabled]="true"  (ngModelChange)="dataChanged()"
+                            <input type="text" validate-number [(ngModel)]="domain.selectedListRow.spcCritSn" class="form-control" [disabled]="true"  (ngModelChange)="dataChanged()"
                             (focus)="helpModalListener(vari[0].SPC_CRITERIA_SN, 'SPC_Criteria_SN', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:37')" />            
                             <span 
                                 (click)="showInfoDrilldownFrom(domain.selectedListRow.spcCritSn, vari[0].SPC_CRITERIA, enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
@@ -438,7 +432,7 @@
                         </label> 
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <input type="text" validateNumber id="numberRowsPerPiece" max="9999999999" min="1" step="1" [(ngModel)]="domain.selectedListRow.numberRowsPerPiece" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || domain.selectedListRow.preloadQtyType != 'S'" class="form-control"  name="none" autocomplete="off" maxlength="10"/>
+                        <input type="text" validate-number id="numberRowsPerPiece" max="9999999999" min="1" step="1" [(ngModel)]="domain.selectedListRow.numberRowsPerPiece" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || domain.selectedListRow.preloadQtyType != 'S'" class="form-control"  name="none" autocomplete="off" maxlength="10"/>
                     </div>
                 </div>          
             </div>
@@ -533,7 +527,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED">{{vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                        <input type="text" validateNumber (keyup)="precisionDataChanged()" id="minDecimalPrecision"
+                        <input type="text" validate-number (keyup)="precisionDataChanged()" id="minDecimalPrecision"
                         [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.minimumDecimalPrecision"
                         class="form-control" (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:52')" />                      
                     </div>
@@ -541,46 +535,46 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].MINIMUM">{{vari[0].MINIMUM }}</label>
-                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6" (ngModelChange)="validateNumberValue('specMin')"
-                        [disabled]="isScreenReadOnly ||specMinDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMin"
+                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
+                        [disabled]="isScreenReadOnly ||specMinDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMin" (ngModelChange)="validateNumberValue('specMin')"
                         class="form-control"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:53')"/>                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].NEGATIVE_TOLERANCE">{{vari[0].NEGATIVE_TOLERANCE }}</label>
-                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6" (ngModelChange)="validateNumberValue('negativeTolerance')"
+                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
                         (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly || negativeToleranceDisable || toleranceControlDisable"
-                        [(ngModel)]="domain.selectedListRow.negativeTolerance" class="form-control"  name="none" autocomplete="off"
+                        [(ngModel)]="domain.selectedListRow.negativeTolerance" class="form-control"  name="none" autocomplete="off" (ngModelChange)="validateNumberValue('negativeTolerance')"
                         (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:54')" />                      
                     </div>
                 </div>    
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].TARGET">{{vari[0].TARGET }}</label>
-                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6" (ngModelChange)="validateNumberValue('target')"
+                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
                         (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly ||targetDisable || toleranceControlDisable"
-                        [(ngModel)]="domain.selectedListRow.target" class="form-control"  name="none" autocomplete="off"
+                        [(ngModel)]="domain.selectedListRow.target" (ngModelChange)="validateNumberValue('target')" class="form-control"  name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].TARGET, 'Target', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:55')" />                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].BILETERAL_TOLERANCE">{{vari[0].BILETERAL_TOLERANCE }}</label>
-                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6" (ngModelChange)="validateNumberValue('bilateralTolerance')"
+                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
                         (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly ||bilateralToleranceDisable || toleranceControlDisable"
-                        [(ngModel)]="domain.selectedListRow.bilateralTolerance" class="form-control"  name="none" autocomplete="off"
+                        [(ngModel)]="domain.selectedListRow.bilateralTolerance" class="form-control"  name="none" autocomplete="off" (ngModelChange)="validateNumberValue('bilateralTolerance')"
                         (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:56')" />                      
                     </div>
                 </div>      
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].MAXIMUM">{{vari[0].MAXIMUM }}</label>
-                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6" (ngModelChange)="validateNumberValue('specMax')"
-                        [disabled]="isScreenReadOnly ||specMaxDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMax"
+                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
+                        [disabled]="isScreenReadOnly ||specMaxDisable || toleranceControlDisable" [(ngModel)]="domain.selectedListRow.specMax" (ngModelChange)="validateNumberValue('specMax')"
                         class="form-control"  name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:57')" />                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="vari[0].POSITIVE_TOLERANCE">{{vari[0].POSITIVE_TOLERANCE }}</label>
-                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6" (ngModelChange)="validateNumberValue('positiveTolerance')"
+                        <input type="text" makeValidFloatingPointData [integerLen]="7" [floatLen]="6"
                         (blur)="calculateToleranceFieldValues()" [disabled]="isScreenReadOnly ||positiveToleranceDisable || toleranceControlDisable"
-                        [(ngModel)]="domain.selectedListRow.positiveTolerance" class="form-control"  name="none" autocomplete="off"
+                        [(ngModel)]="domain.selectedListRow.positiveTolerance" class="form-control"  name="none" autocomplete="off" (ngModelChange)="validateNumberValue('positiveTolerance')"
                         (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:58')" />                      
                     </div>
                 </div>  
@@ -591,7 +585,6 @@
         <div class="row">
             <div class="col-sm-12">
                 <label>{{ vari[0].INSTRUCTIONS }}</label>
-                <span  class="required">*</span>
                 <span class="pull-right">
                     <button class="btn btn-md btn-sm btn-default" (click)="changeExpand()">
                         <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>

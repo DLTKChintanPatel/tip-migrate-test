@@ -127,7 +127,7 @@ import { ShopFloorExecutionModule } from "./shopFloorExecution/shopFloorExecutio
 import { TraceElementStatusModule } from "./serializedTestInspection/snGeneral/traceElementStatus/traceElementStatus.module";
 import { SupplierCategoryModule } from "./supplierCategory/supplierCategory.module";
 
-// import { WorkInstructionModule } from "./workInstruction/workInstruction.module";
+import { WorkInstructionModule } from "./workInstruction/workInstruction.module";
 
 import { CheckOutTransactionModule } from "./gageAndTool/process/transactions/checkOutTransaction/checkOutTransaction.module";
 import { RskTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskType/rskType.module";
@@ -292,7 +292,7 @@ import { TestInspectModule } from "./serializedTestInspection/TestInspect/testIn
     AssetTransactionModule,
     RskTypeModule,
     GtTypeModule,
-    // WorkInstructionModule,
+    WorkInstructionModule,
     RiMaintenanceModule,
     CheckOutTransactionModule,
     SerialAssignModule,

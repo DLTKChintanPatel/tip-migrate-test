@@ -71,6 +71,31 @@ export class AmSpecificCriteriaListService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang['PROCESS_CODE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang['PART_NUMBER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang['SUPPLIER']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption":   lang['SITE_CODE']
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption":   lang['LOCATION_CODE']
             }
         ]
         return columns;

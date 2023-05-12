@@ -15,7 +15,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vari[0].PRIORITY_SEQ}}</label>
-                <input type="text" validateNumber maxlength="10" [disabled]="readOnly" class="form-control"
+                <input type="text" validate-number maxlength="10" [disabled]="readOnly" class="form-control"
                     [(ngModel)]="record.prioritySequence" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none"
                     autocomplete="off" (focus)="helpModalListener(vari[0].PRIORITY_SEQ, 'PRIORITY_SEQUENCE', '6d4e502eb73645b53922f916c06d4fe83d925272a4d05ac82d08d966f8034518:1')" />
             </div>

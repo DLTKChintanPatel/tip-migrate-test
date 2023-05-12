@@ -374,10 +374,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
-        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView };
         let uiLayoutString = JSON.stringify(uiLayout);
 
@@ -612,7 +612,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                     this.rskRecord.siteCode = "";
                 }
-                this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r ? r : " ", id: r ? r : " "}));
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
@@ -632,7 +632,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                         this.rskRecord.siteCode = "";
                     }
-                    this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                    this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r ? r : " ", id: r ? r : " "}));
                 });
         }
     }

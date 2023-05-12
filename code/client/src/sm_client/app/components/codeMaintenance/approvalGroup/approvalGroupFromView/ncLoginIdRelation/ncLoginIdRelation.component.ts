@@ -146,6 +146,7 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
                 } else {
                     if (data.relations) {
                         this.gridData = this.getLoginIdRelationByModule(data.relations, this.appliesToModule);
+                        this.multiSelectFindForm = false;
                     } else {
                         this.gridData = [];
                     }
@@ -205,6 +206,7 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
                         e.component.selectRows([this.selectedRelation], false);
                         this.selectedRelationIndex = e.row.rowIndex; 
                     } else {
+                        args.component.option('value', !args.value);
                         e.cancel = true;
                     }
                 };
@@ -212,12 +214,6 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
         };
 
         return gridConfig;
-    }
-
-
-    checkFieldOnEditorPreparation(key: string) {
-        let arr = ["useAsPrimary", "useAsEscalation", "appliesToApprovals"];
-        return arr.findIndex(val => val === key) >= 0;
     }
 
     showFindFormEllipsis(data) {
@@ -242,7 +238,8 @@ export class NcLoginIdRelationComponent extends ApprovalGroupCommonController im
             "appliesToModule":    this.appliesToModule,
             "useAsPrimary":       "F",
             "useAsEscalation":    "F",
-            "appliesToApprovals": "F"
+            "appliesToApprovals": "F",
+            "appliesToDashboard": "F",
         };
         return params;
     }

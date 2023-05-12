@@ -145,6 +145,7 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.relations) {
+                        this.multiSelectFindForm = false;
                         this.gridData = this.getLoginIdRelationByModule(data.relations, this.appliesToModule);
                     } else {
                         this.gridData = [];
@@ -205,6 +206,7 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
                         e.component.selectRows([this.selectedRelation], false);
                         this.selectedRelationIndex = e.row.rowIndex; 
                     } else {
+                        args.component.option('value', !args.value);
                         e.cancel = true;
                     }
                 };
@@ -212,12 +214,6 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
         };
 
         return gridConfig;
-    }
-
-
-    checkFieldOnEditorPreparation(key: string) {
-        let arr = ["useAsPrimary", "useAsEscalation", "appliesToApprovals"];
-        return arr.findIndex(val => val === key) >= 0;
     }
 
     showFindFormEllipsis(data) {
@@ -232,8 +228,8 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
     }
 
     
-    initDefaultRow() {
-        let params = {
+    initDefaultRow(): GApprGroupsToLoginRel {
+        let params: GApprGroupsToLoginRel = {
             "approvalGroup":      this.domain.currentSelectedRecord.approvalGroup,
             "businessUnit":       this.userData.businessUnit,
             "loginid":            "",
@@ -242,7 +238,8 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
             "appliesToModule":    this.appliesToModule,
             "useAsPrimary":       "F",
             "useAsEscalation":    "F",
-            "appliesToApprovals": "F"
+            "appliesToApprovals": "F",
+            "appliesToDashboard": "F",
         };
         return params;
     }
@@ -250,7 +247,7 @@ export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController i
     addRelation() {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
-        let newRelation = this.initDefaultRow();
+        let newRelation: GApprGroupsToLoginRel = this.initDefaultRow();
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;

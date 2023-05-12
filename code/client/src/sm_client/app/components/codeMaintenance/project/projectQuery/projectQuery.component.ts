@@ -64,7 +64,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
             "priorityRating":  this.domain.queryData.priorityRating,
             "contractType":    this.domain.queryData.contractType,
             "appliesToFracas": this.domain.queryData.appliesToFracas == true ? 'T' : (this.domain.queryData.appliesToFracas == false ? 'F' : null),
-            "rStatus":         this.domain.active == true ? "A" : "I",
+            "RStatus":         this.domain.active == true ? "A" : "I",
             "businessUnit":    this.userData.businessUnit,
             "loginId":         this.userData.loginId,
             "queryLbu":        this.domain.queryData.usingChildren

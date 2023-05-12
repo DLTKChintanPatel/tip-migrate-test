@@ -332,10 +332,6 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         //     });
         // };
 
-        gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
-        };
-
         gridConfig.onRowUpdated = (e) =>{
             $log.info('onRowUpdated', e);
             e.data.isNewOrModified = true;
@@ -708,8 +704,8 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         return isValid;
     }
 
-    dateSkilledObtainedValidate(record) {
-        if (record.dateSkillObtained) {
+    dateSkilledObtainedValidate(record: SkillRelationRecord) {
+        if (record.dateSkillObtained || record.dateSkillExpires || record.dateExtended) {
             if (record.testingReq == 'T' && (record.testResult == 'F' || !record.dateTested)) {
                 let warningMessage = this.getVariMessage('SKILL_LEVEL_REQS_THAT_A_TEST_RESULT_OTHER_THAN_FAIL');
                 warningMessage = warningMessage.replace("%1%", record.skillLevel);
@@ -753,6 +749,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                                 "gSkillsToEmpPk":      0,
                                 "skillLevel":          selectedRowData[j].skillLevel,
                                 "skillDesc":           selectedRowData[j].skillDesc,
+                                "loginid":             this.domain.selectedListRow.loginId,
                                 "businessUnit":        this.domain.selectedListRow.businessUnit,
                                 "origBusinessUnit":    selectedRowData[j].businessUnit,
                                 "dateSkillObtained":   null,

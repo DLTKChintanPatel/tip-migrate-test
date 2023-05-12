@@ -21,8 +21,8 @@ export class FindFormGridUtils {
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes([0]);
+            if (keys.length == 0 && !multiSelect) {
+                 e.component.selectRowsByIndexes([0]);
                 if (onRowSelected) {
                     let rowdata = e.component.getSelectedRowsData()[0];
                     if (rowdata) {

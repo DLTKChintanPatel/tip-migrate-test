@@ -168,7 +168,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].QUANTITY_OR_PERCENTAGE}}>{{vari[0].QUANTITY_OR_PERCENTAGE}}</label>
-                            <input type="text" validateNumber [(ngModel)]="critRecord.percentQty" [disabled]="isScreenReadOnly || percentageQtyDisable"
+                            <input type="text" validate-number [(ngModel)]="critRecord.percentQty" [disabled]="isScreenReadOnly || percentageQtyDisable"
                                 (ngModelChange)="dataChanged()" class="form-control" 
                                 (focus)="helpModalListener(vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:13')" />
                         </div>
@@ -275,7 +275,7 @@
                             </label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <input type="text" validateNumber id="numberRowsPerPiece" max="9999999999" min="1" step="1" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || critRecord.preloadQtyType != 'S'"
+                            <input type="text" validate-number id="numberRowsPerPiece" max="9999999999" min="1" step="1" (ngModelChange)="dataChanged()" [disabled]="isScreenReadOnly || critRecord.preloadQtyType != 'S'"
                                 [(ngModel)]="critRecord.numberRowsPerPiece" class="form-control"   name="none" autocomplete="off"/>
                         </div>
                     </div>
@@ -297,7 +297,7 @@
                         </div>
                         <div class="col-sm-6">
                             <label class="fixed-length" style="width:160px;" attr.title={{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}>{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}</label>
-                            <input type="text" validateNumber [(ngModel)]="critRecord.minimumNumberToolsRequired" [disabled]="isScreenReadOnly || critRecord.toolNumbersRequired == 'F' "
+                            <input type="text" validate-number [(ngModel)]="critRecord.minimumNumberToolsRequired" [disabled]="isScreenReadOnly || critRecord.toolNumbersRequired == 'F' "
                                 class="form-control" (ngModelChange)="dataChanged()" 
                                 (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:27')"/>
                         </div>
@@ -383,7 +383,7 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;" attr.title={{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}>{{vari[0].MINIMUM_DECIMAL_PRECISION}}</label>
-                            <input max="6" min="0" step="1" (keypress)="minimalDecimalKeyPress($event)" type="text" validateNumber (ngModelChange)="dataChanged()" id="minDecimalPrecision"
+                            <input max="6" min="0" step="1" (keypress)="minimalDecimalKeyPress($event)" type="text" validate-number (ngModelChange)="dataChanged()" id="minDecimalPrecision"
                             [disabled]="isScreenReadOnly || toleranceControlDisable" [(ngModel)]="critRecord.minimumDecimalPrecision" class="form-control"
                             
                             (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '780fd1c713f1c749abe37454b7ae8389c3c14600577756386064f87e06e89d3d:37')" />

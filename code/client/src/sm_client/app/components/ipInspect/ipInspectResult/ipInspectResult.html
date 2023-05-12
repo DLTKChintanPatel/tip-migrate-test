@@ -28,7 +28,8 @@
                             [(value)]="currentInspectorRemarks"
                         ></dx-html-editor>
                     </div>
-                    <tip-attachment-bar 
+                    <tip-attachment-bar
+                        #inspectorRemarksAttach
                         [vari]="vari"
                         [(settings)]="inspectorRemarksAttachSettings"
                         (saveAttachmentGrp)="saveinspectorRemarksAttachments($event)">
@@ -189,6 +190,9 @@
                 </div>
                 <div class="col-md-12" style="padding-top:10px;">
                     <button type="button" class="btn btn-primary" attr.title="{{vari[0].CREATE_NC}}" (click)="createNCFromIP()" [disabled]="isCreateNcDisable" ><div class="fixed-length" style="width:200px;">{{vari[0].CREATE_NC}}</div></button>
+                </div>
+                <div class="col-md-6" style="padding-top:10px">
+                    <button type="button" class="btn btn-primary" attr.title="{{vari[0].VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()">{{vari[0].VIEW_SPC_PAST_RESULTS}}</button>
                 </div>
                 <!-- <div class="col-md-12" style="padding-top:10px;">
                     <button type="button" class="btn btn-primary" [disabled]="true" attr.title="{{vari[0].REVERSE}}"><div class="fixed-length" style="width:200px;">{{vari[0].REVERSE}}</div></button>
@@ -834,4 +838,4 @@
 
 <tip-uid-form [lang]="vari[0]"></tip-uid-form>
 
-<tip-spc-results-details *ngIf="spcResultDetailsComponent.componentLoaded"></tip-spc-results-details>
+<spc-past-results-details-standalone *ngIf="spcResultDetailsComponent.componentLoaded"></spc-past-results-details-standalone>

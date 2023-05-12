@@ -146,6 +146,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
 
     @ViewChild('ipCreateModal') ipCreateModal: ElementRef;
+    @ViewChild('ipTraceGrid') ipTraceGrid: GridComponent;
 
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
         this.domain.processFindForm.componentSetter(element);
@@ -252,7 +253,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.disableMeasurements = false;
         this.workOrderLotInteg = false;
         this.showLimitedRecord = true;
-        this.domain.allAttachmentBarSettings = [];
+        this.domain.allAttachmentBars = [];
         this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
 
 
@@ -343,6 +344,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
         this.domain.ipSkipLotModal = this.ipSkipLotModal;
         this.domain.createElementComponentList = this.localCreateElementComponentList;
+        this.domain.ipTraceGrid = this.ipTraceGrid;
         this.setEditorConfigDocRev();
     }
 

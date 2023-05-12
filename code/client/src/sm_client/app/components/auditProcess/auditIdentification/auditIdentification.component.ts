@@ -63,6 +63,7 @@ import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.m
 import { AmAuditToPartNumberSaveOrDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amAuditToPartNumberSaveOrDeleteRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { map } from 'rxjs/operators';
 
 type SetParamsType = {
     supplier?: string,
@@ -124,7 +125,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     gridContainerForPartNumberList: string;
     partNumberListGenericName: string;
     gridConfigForPartNumberList: TipGridConfig<AmAuditToPn>;
-    userAcceptedAllWarnings: boolean;
     isNcViewOnly: boolean;
     isSupplierReadOnly: boolean;
     isSiteCodeReadOnly: boolean;
@@ -733,9 +733,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     /** saveUILayout takes the current audit type and saves the 3 ui views to the server. */
     saveUIConfiguration(auditType: string, auditTypeRev: number) {
         //remove dataSource so the object is not saved in the json string in the database.
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
         //Create the layout object for persistence.
         let uiLayout = { "criticalView": criticalView, "standardView": standardView, "adminDrawerView": adminDrawerView };
         //Convert layout object to a string.
@@ -1825,7 +1825,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         }
     }
 
-    clickSaveIdentification() {
+    clickSaveIdentification(userAcceptedAllWarnings?: boolean) {
         if (!this.checkSummaryLength()) {
             return;
         }
@@ -1877,7 +1877,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "amAuditToPnList":         amAuditToPnList,
                 "amAuditToPartGrp":        amAuditToPartGrp,
                 "amAuditToProcessCode":    amAuditToProcessCode,
-                "userAcceptedAllWarnings": this.userAcceptedAllWarnings
+                "userAcceptedAllWarnings": userAcceptedAllWarnings
             };
             //Only scheduledDate is editable in the screen so we will not worry about other dates
             this.auditIdentificationService.createOrUpdateAudit(params).subscribe(data =>{
@@ -2361,8 +2361,24 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     setValueFromAssigneeFindForm(newValue: any) {
         if (this.fromAssignedTo) {
-            this.auditIdentificationData.amRecord.assignedTo = newValue;
-            this.fromAssignedTo = false;
+            if (this.amRecord.supplier) {
+                let params = {
+                    "loginId":  newValue,
+                    "supplier": this.amRecord.supplier,
+                    "siteCode": this.amRecord.siteCode
+                };
+                this.angularDataService.validateAssignToData(params, true).subscribe(data => {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.auditIdentificationData.amRecord.assignedTo = newValue;
+                        this.fromAssignedTo = false;
+                    }
+                });
+            } else {
+                this.auditIdentificationData.amRecord.assignedTo = newValue;
+                this.fromAssignedTo = false;
+            }
         } else if (this.fromToBeAudited) {
             this.auditIdentificationData.amRecord.toBeAudited = newValue;
             this.fromToBeAudited = false;
@@ -2474,47 +2490,66 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAME_WHO_RESP_REASSIGN_WARN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockAudit();
         } else if (!this.isNullOrEmpty(this.amRecord.amsn) && this.amRecord.amsn != 0) {
-            let validationParams = {
-                "businessUnit":               this.userData.businessUnit,
-                "loginId":                    toWho,
-                "supplier":                   this.amRecord.supplier,
-                "siteCode":                   this.amRecord.siteCode,
-                "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
-            };
-            this.auditIdentificationService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
-                if ( data.message ) {
-                    this.warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.unlockAudit();
-                } else if (!data.valid) {
-                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    this.unlockAudit();
-                } else {
-                    let params: ReassignAuditRequestDTO = {
-                        "amsn":     this.amRecord.amsn,
-                        "assignTo": toWho
-                    };
-                    this.auditIdentificationService.reassignAudit(params).subscribe(data =>{
-                        $log.info("reassignAm: " + data);
-                        $log.info("message: " + data.message);
-                        if (data.message) {
-                            this.warningMessage = this.vari[0][data.message];
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            this.updateRecordFieldAfterReassign(data);
-                            this.applyMenuItemAccess();
-                            this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.assignedTo;
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        }
-                        this.unlockAudit();
-                    });
-                }
-            })
+            if (!this.isNullOrEmpty(this.amRecord.supplier)) {
+                let params = {
+                    "loginId":  toWho,
+                    "supplier": this.amRecord.supplier,
+                    "siteCode": this.amRecord.siteCode
+                };
+                this.angularDataService.validateAssignToData(params, true).subscribe(data => {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.validateDocumentReassignment(toWho);
+                    }
+                });
+            } else {
+                this.validateDocumentReassignment(toWho);
+            }
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_BEFORE_REASSIGN"), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockAudit();
         }
+    }
+
+    validateDocumentReassignment(toWho) {
+        let validationParams = {
+            "businessUnit":               this.userData.businessUnit,
+            "loginId":                    toWho,
+            "supplier":                   this.amRecord.supplier,
+            "siteCode":                   this.amRecord.siteCode,
+            "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
+        };
+        this.angularDataService.validateDocumentReassignmentUser(validationParams).subscribe( data => {
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.unlockAudit();
+            } else if (!data.valid) {
+                this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.unlockAudit();
+            } else {
+                let params = {
+                    "amsn":     this.amRecord.amsn,
+                    "assignTo": toWho
+                };
+                this.angularDataService.reassignAudit(params).pipe(map(response => response.body)).subscribe(data =>{
+                    $log.info("reassignAm: " + data);
+                    $log.info("message: " + data?.message);
+                    if (data?.message) {
+                        this.warningMessage = this.vari[0][data.message];
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.updateRecordFieldAfterReassign(data);
+                        this.applyMenuItemAccess();
+                        this.warningMessage = this.vari[0].RECORD_REASSIGNED + " " + data.assignedTo;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                    this.unlockAudit();
+                });
+            }
+        });
     }
 
     updateRecordFieldAfterReassign(rec: ReassignAuditResponseDTO) {
@@ -2996,7 +3031,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.focusId = "";
             this.validData = true;
             this.savedDataWarningMsgs = [];
-            this.userAcceptedAllWarnings = false;
 
             let errors = JSON.parse(message);
             let str = "";
@@ -3029,7 +3063,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // If there are Warnings, user must accept them to continue
-                if (isNullOrUndefined(this.savedDataWarningMsgs) && this.savedDataWarningMsgs.length > 0) {
+                if (!isNullOrUndefined(this.savedDataWarningMsgs) && this.savedDataWarningMsgs.length > 0) {
                     this.showNextWarningMessage();
                 }
             }
@@ -3045,8 +3079,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             showModal('#warningMessYesNoAmIdent');
             return false;
         } else {
-            this.userAcceptedAllWarnings = true;
-            this.clickSaveIdentification();
+            this.clickSaveIdentification(true);
             return true;
         }
     }

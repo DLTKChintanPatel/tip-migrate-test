@@ -6,7 +6,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].CHANGE_CLASSIFICATION}}</label>
                     <input id="Change_Classification" type="text" maxlength="20" [disabled]='readOnly || !domain.newRecord'
-                           class="form-control uppercase" [(ngModel)]="record.changeClassification" (change)="codeMaintenanceFormViewComponent.recordIsEdited()" capitalize="true" name="none" autocomplete="off" />
+                           class="form-control uppercase" [(ngModel)]="record.changeClassification" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" capitalize="true" name="none" autocomplete="off" />
                 </div>
             </div>
         </div>
@@ -15,7 +15,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="255" [disabled]="readOnly || !domain.queryData.active || (!domain.isNewRecord() && !domain.isBuIndependent() && record?.businessUnit && record.businessUnit != userData.businessUnit)"
-                           class="form-control" [(ngModel)]="record.changeClassificationDesc" (change)="codeMaintenanceFormViewComponent.recordIsEdited()" autocomplete="off"  name="none" />
+                           class="form-control" [(ngModel)]="record.changeClassificationDesc" (ngModelChange)="codeMaintenanceFormViewComponent.recordIsEdited()" autocomplete="off"  name="none" />
                 </div>
             </div>
         </div>

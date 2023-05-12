@@ -69,6 +69,8 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
         this.subscribeToEventQueueService(this.domain, 'CREATE_MANUFACTURER_RECORD', () => {
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
+            this.record = {};
+            this.record.businessUnit = this.userData.businessUnit;
             this.changeRecordTo(this.record);
         });
         this.subscribeToEventQueueService(this.domain, 'DELETE_MANUFACTURER_RECORD', () => {

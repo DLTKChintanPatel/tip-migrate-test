@@ -36,11 +36,11 @@
                     <div class="col-md-4 col-sm-12">
                         <div class="col-md-6 col-sm-6">
                             <label class="wrap-lablel" attr.title="{{vari[0].SEQUENCE_NUMBER}}" >{{vari[0].SEQUENCE_NUMBER}}</label>
-                            <input type="text" validateNumber  class="form-control" [disabled] ="true" [(ngModel)]="record.snsn" (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:4')">
+                            <input type="text" validate-number  class="form-control" [disabled] ="true" [(ngModel)]="record.snsn" (focus)="helpModalListener(vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:4')">
                         </div>
                         <div class="col-md-6 col-sm-6">
                             <label class="wrap-lablel" attr.title="{{vari[0].QUANTITY}}" >{{vari[0].QUANTITY}}</label>
-                            <input type="text" validateNumber  class="form-control" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" [(ngModel)]="record.dateCodeQuantity"
+                            <input type="text" validate-number  class="form-control" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" [(ngModel)]="record.dateCodeQuantity"
                                 (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:5')">
                         </div>
                     </div>
@@ -60,7 +60,7 @@
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].QUEUE_HOURS }}" >{{vari[0].QUEUE_HOURS }}</label>
-                        <input type="text" validateNumber  class="form-control" [(ngModel)]="record.queTimeHrs" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].QUEUE_HOURS, 'Queue_Hours', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:9')">
+                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.queTimeHrs" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].QUEUE_HOURS, 'Queue_Hours', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:9')">
                     </div>
                 </div>
                 <div class="row">
@@ -113,7 +113,7 @@
                     <div class="col-md-2 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].OPERATION_CODE_REVISION }}" >{{vari[0].OPERATION_CODE_REVISION
                             }}</label>
-                        <input type="text" validateNumber  class="form-control" [(ngModel)]="record.opcodeRevision" [disabled] ="true" (focus)="helpModalListener(vari[0].OPERATION_CODE_REVISION, 'Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:17')">
+                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.opcodeRevision" [disabled] ="true" (focus)="helpModalListener(vari[0].OPERATION_CODE_REVISION, 'Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:17')">
                     </div>
                 </div>
                 <div class="row">
@@ -159,12 +159,12 @@
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].STEP_ORDER}}" >{{vari[0].STEP_ORDER}}</label>
-                        <input type="text" validateNumber  class="form-control" [(ngModel)]="record.stepOrder" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:23')">
+                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.stepOrder" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:23')">
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].SUB_STEP_ORDER }}" >{{vari[0].SUB_STEP_ORDER
                             }}</label>
-                        <input type="text" validateNumber  class="form-control" [(ngModel)]="record.stepOrderSub" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:24')">
+                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.stepOrderSub" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()" (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:24')">
                     </div>
                     <div class="col-md-4 col-sm-12 has-feedback">
                         <label class="wrap-lablel" attr.title="{{vari[0].WORK_SHIFT }}" >{{vari[0].WORK_SHIFT}}</label>
@@ -233,11 +233,11 @@
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].NEXT_OPERATION_STEP_ORDER}}" >{{vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
-                        <input type="text" validateNumber  class="form-control" [(ngModel)]="record.nextOperationStepOrder" [disabled] ="true" (focus)="helpModalListener(vari[0].NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:33')">
+                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.nextOperationStepOrder" [disabled] ="true" (focus)="helpModalListener(vari[0].NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:33')">
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <label class="wrap-lablel" attr.title="{{vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}" >{{vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
-                        <input type="text" validateNumber  class="form-control" [(ngModel)]="record.nextOperationStepOrderSub" [disabled] ="true" (focus)="helpModalListener(vari[0].NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:34')">
+                        <input type="text" validate-number  class="form-control" [(ngModel)]="record.nextOperationStepOrderSub" [disabled] ="true" (focus)="helpModalListener(vari[0].NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:34')">
                     </div>
                 </div>
                 <div class="row">
@@ -263,7 +263,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].BUYOFF_NC_QTY}}" >{{vari[0].BUYOFF_NC_QTY}}</label>
-                                <input type="text" validateNumber  class="form-control" [(ngModel)]="record.lineQty" [disabled] ="true" (focus)="helpModalListener(vari[0].BUYOFF_NC_QTY, 'Quantity', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:35')">
+                                <input type="text" validate-number  class="form-control" [(ngModel)]="record.lineQty" [disabled] ="true" (focus)="helpModalListener(vari[0].BUYOFF_NC_QTY, 'Quantity', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:35')">
                             </div>
                         </div>
                         <div class="row">
@@ -342,7 +342,7 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <label class="wrap-lablel" attr.title="{{vari[0].DEFECT_QTY}}" >{{vari[0].DEFECT_QTY}}</label>
-                                <input type="text" validateNumber  class="form-control" [(ngModel)]="record.defectQty" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
+                                <input type="text" validate-number  class="form-control" [(ngModel)]="record.defectQty" [disabled] ="isSfeReadOnly || isTraceElemTransactionsViewOnly()"
                                     (ngModelChange)="domain.recordIsEdited()" (focus)="helpModalListener(vari[0].DEFECT_QTY, 'Defect_Qty', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:41')">
                             </div>
                         </div>

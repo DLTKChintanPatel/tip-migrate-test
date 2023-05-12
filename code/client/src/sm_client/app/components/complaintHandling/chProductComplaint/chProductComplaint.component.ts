@@ -1952,7 +1952,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         if (index > -1) {
             this.savedDataWarningMsgs.splice(index, 1);
         }
-        hideModal("warningMessYesNoValidation");
+        hideModal("#warningMessYesNoValidation");
         this.showNextWarningMessage();
         // }
     }
@@ -3135,12 +3135,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.updateRecordsToElementsRelation();
         let chType = this.chTypeObject.chType;
         let typeRev = this.chTypeObject.typeRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView );
-        let complaintView = uiLayoutUtils.getViewWithoutDataSources( this.complaintView );
-        let productInfoView = uiLayoutUtils.getViewWithoutDataSources( this.productInfoView );
-        let productCommentView = uiLayoutUtils.getViewWithoutDataSources( this.productCommentView );
-        let problemDescriptionView = uiLayoutUtils.getViewWithoutDataSources( this.problemDescriptionView );
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView );
+        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView, true );
+        let complaintView = uiLayoutUtils.getViewWithoutDataSources( this.complaintView, true );
+        let productInfoView = uiLayoutUtils.getViewWithoutDataSources( this.productInfoView, true );
+        let productCommentView = uiLayoutUtils.getViewWithoutDataSources( this.productCommentView, true );
+        let problemDescriptionView = uiLayoutUtils.getViewWithoutDataSources( this.problemDescriptionView, true );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
 
         let uiLayout = { "generalView": generalView, "complaintView": complaintView, "productInfoView": productInfoView, "productCommentView": productCommentView, "problemDescriptionView": problemDescriptionView, "CHDrawerView": CHDrawerView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.
