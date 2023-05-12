@@ -35,7 +35,7 @@ import org.hibernate.criterion.Restrictions;
 
 @Repository(value = "PopupMigrationDAO")
 @Transactional
-public class PopupMigrationDAO {
+public class PopupMigrationDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(PopupMigrationDAO.class);
 
@@ -110,14 +110,17 @@ public class PopupMigrationDAO {
     }
 
     public GUiCustomRecords getGUiCustomRecord(long revision, long modulePk, long moduleRev,  Session session, String moduleName) {
-        Criteria cr = session.createCriteria(GUiCustomRecords.class);
-//        cr.add(Restrictions.eq("revision", revision));
-        cr.add(Restrictions.eq("moduleFk", modulePk));
-        cr.add(Restrictions.eq("moduleRev", moduleRev));
-        cr.add(Restrictions.eq("moduleName", moduleName));
-        cr.addOrder(Order.desc("revision"));
-//        GUiCustomRecords popupsByBusinessUnit = (GUiCustomRecords) cr.uniqueResult();
-        List<GUiCustomRecords> records = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        // cr.add(Restrictions.eq("revision", revision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleFk", modulePk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleRev", moduleRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleName", moduleName));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+
+        // GUiCustomRecords popupsByBusinessUnit = (GUiCustomRecords) cr.uniqueResult();
+        List<GUiCustomRecords> records = queryList(GUiCustomRecords.class, conditions, orders, session);
         if(!records.isEmpty()) {
             return records.get(0);
         } else {
