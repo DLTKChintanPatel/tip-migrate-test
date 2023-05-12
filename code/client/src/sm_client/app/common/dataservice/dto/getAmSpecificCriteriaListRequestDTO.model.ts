@@ -7,4 +7,5 @@ export interface GetAmSpecificCriteriaListRequestDTO extends BaseRequestDTO {
     location?: string;
     auditType?: string;
     orderBy?: string;
+    processCode?: string;
 }
