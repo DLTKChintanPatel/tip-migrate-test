@@ -16,6 +16,8 @@ import { PartNumberFindFormComponent } from '../../../common/findFormAngular/par
 import { SupplierFindFormComponent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.controller';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../../common/findFormAngular/processFindForm/processFindForm.component';
+import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
 	selector: 'am-specific-criteria-query',
@@ -31,6 +33,10 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
 	@ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
 	@ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
+    processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
+    @ViewChild(ProcessFindFormComponent) set processFindFormInit(e: ProcessFindFormComponent) {
+        this.processFindForm.componentSetter(e);
+    }
     siteCodeList: string[];
 
     constructor(private amSpecificCriteriaQueryService: AmSpecificCriteriaQueryService, angularDataService: AngularDataService, 
@@ -45,6 +51,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.domain.siteCodeMRUValues = this.angularDataService.getMRUList('siteCodeMRU');
+        this.domain.processCodeMRUValues = this.angularDataService.getMRUList('processCodeMRU');
     }
 
     ngOnInit(): void {
@@ -66,6 +73,10 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
         if ( this.domain.queryData.siteCode ) {
             this.angularDataService.addMRUEntry( "siteCodeMRU", this.domain.queryData.siteCode );
         }
+        if ( this.domain.queryData.processCode ) {
+            this.angularDataService.addMRUEntry( "processCodeMRU", this.domain.queryData.processCode );
+        }
+
         let params = {
             "businessUnit": this.userData.businessUnit,
             "critCode":     this.domain.queryData.critCode,
@@ -76,7 +87,8 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
             "auditType":    this.domain.queryData.auditType,
             "orderBy":      this.domain.queryData.orderBy,
             "rStatus":      this.domain.queryData.active ? 'A' : 'I',
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.queryData.usingChildren,
+            "processCode":  this.domain.queryData.processCode,
         };
         this.amSpecificCriteriaQueryService.queryAmSpecificCriteria(params)
             .subscribe( data => {
@@ -147,5 +159,15 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
      
     partNumberFindFormGridClickOK(rows: LoginIdFindFormEvent) {
         this.domain.queryData.partNumber = rows[0].partNumber;
+    }
+
+    openProcessFindForm() {
+        this.processFindForm.loadComponent().then(component => {
+            component.showFindForm({name: 'amspecificcriteriaquery'});
+        });  
+    }
+     
+    processFindFormGridClickOK(rows: ProcessFindFormEvent) {
+        this.domain.queryData.processCode = rows[0].processCode;
     }
 }

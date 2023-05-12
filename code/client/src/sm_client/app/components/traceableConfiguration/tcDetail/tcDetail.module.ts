@@ -25,6 +25,7 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { DeviceApprovalModule } from "../deviceApproval/deviceApproval.module";
 import { TcDetail } from "./tcDetail.component";
 import { TcDetailState } from "./tcDetail.state";
+import { DxTextBoxModule } from 'devextreme-angular';
 
 
 
@@ -54,8 +55,8 @@ import { TcDetailState } from "./tcDetail.state";
     DeviceApprovalModule,
     TipDownloadFileModule,
     TipRiTraceSelectModule,
-    
-    
+    DxTextBoxModule,
+
     UIRouterModule.forChild({
         states: [
             TcDetailState
