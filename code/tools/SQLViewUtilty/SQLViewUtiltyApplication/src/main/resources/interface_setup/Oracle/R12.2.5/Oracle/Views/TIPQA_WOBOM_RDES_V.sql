@@ -2,7 +2,8 @@
 CREATE OR REPLACE FORCE VIEW <TIPQAWEBVIEW>.TIPQA_WOBOM_RDES_V
 AS
 SELECT
-      GREATEST(DES.LAST_UPDATE_DATE                
+      [TIPQA_VIEW_ORA_VERSION]  		  TIPQA_VIEW_VERSION
+    , GREATEST(DES.LAST_UPDATE_DATE                
       , D.LAST_UPDATE_DATE)               LAST_UPDATE_DATE  
     , 'A'                                 TRANS_TYPE
     , 'RDES'                              TYPE_RECORD

@@ -4948,12 +4948,12 @@ public class InspectionService {
                             break;
                     }
                 }
-                if ( cntP == 0 && cntO > 0 ) {
-                    resultPair = new ResultAndMessage();
-                    resultPair.setIsSuccessful( false );
-                    resultPair.setMessage( "WARNING_ENTER_VALID_OPERATION_CODE" );
-                    addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
-                }
+            }
+            if ( cntP == 0 && cntO > 0 ) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful( false );
+                resultPair.setMessage( "WARNING_ENTER_VALID_OPERATION_CODE" );
+                addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
             }
         }
         if(StringUtils.isEmpty(rec.getPartRevision()) && !"T".equals(ipSetup.getIgnorePartRev())) {
@@ -5184,7 +5184,8 @@ public class InspectionService {
     @Transactional
     public FaiDTO saveFirstReceipt( FaiDTO req ) throws Exception {
         FaiDTO response = null;
-        if(req.getOperationCode() != null && (isNull(req.getIpsn()) || req.getIpsn()==0) ) {
+        IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
+        if(req.getOperationCode() != null && ipSetup.getDfltKeyValue() != req.getOperationCode() && (isNull(req.getIpsn()) || req.getIpsn()==0) ) {
             OperationCodeQueryRequestDTO opReq = new OperationCodeQueryRequestDTO();
             opReq.setOperationCode(req.getOperationCode());
             List<String> businessUnits = new ArrayList() {{
@@ -5198,7 +5199,6 @@ public class InspectionService {
             }
         }
         logger.debug( "saveFirstReceipt getIpFirstReceiptPk: " + req.getIpFirstReceiptPk() );
-        IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
 
         if (req.getIpsn() != null && (req.getIpsn().compareTo(0L) != 0)
                 && (req.getTypeCode() == null || req.getTypeRev() == null || (req.getTypeRev().compareTo(0L) <= 0))) {
@@ -5571,6 +5571,11 @@ public class InspectionService {
 
                 Long instMtsnForHist = this.getMtsnForMemoHist("IP", ipCritRecord.getBusinessUnit(), ipCritRecord.getInstMtsn());
                 Long reviewMtsnForHist = this.getMtsnForMemoHist("IP", ipCritRecord.getBusinessUnit(), ipCritRecord.getReviewCommentsMtsn());
+
+                //add SPC criteria
+                if (ipCritRecord.getSpcCritSn() != null) {
+                    createSpcCriteriaViaCopyWiz(ipCritRecord);
+                }
 
                 inspectionDAO.saveIpCriteriaAndHist(ipCritRecord, true, instMtsnForHist, reviewMtsnForHist);
                 ipCritList.add(ipCritRecord);
@@ -8429,6 +8434,16 @@ public class InspectionService {
             criteriaForReport.setMinMeasure(minMeasure);
             criteriaForReport.setMaxMeasure(maxMeasure);
             criteriaForReport.setAvgMeasure(avgMeasure);
+        }
+    }
+
+    private void createSpcCriteriaViaCopyWiz(IpCriteria ipCritRecord) {
+        SpcCriteria spcCriteria = spcDAO.getCriteria(ipCritRecord.getBusinessUnit(), ipCritRecord.getSpcCritSn());
+        if (spcCriteria != null) {
+            spcCriteria.setSpcCriteriaPk(0);
+            spcCriteria.setCritSn(0);
+            spcCriteria.setCritRev(1);
+            ipCritRecord.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria, true, null));
         }
     }
 }

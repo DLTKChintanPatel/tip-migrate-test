@@ -25,6 +25,7 @@ public class EmailReportController {
     public @ResponseBody
     BaseDTO emailReport(@RequestBody BaseReportDTO req) throws Throwable {
         BaseDTO response = null;
+        //this end-point is being called from tip-email-report generic component
         try {
             if (req != null) {
                 response = emailReportService.generateAuditProcessReport(req);

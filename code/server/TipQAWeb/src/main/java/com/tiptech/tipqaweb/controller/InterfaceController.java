@@ -132,6 +132,7 @@ public class InterfaceController {
     public @ResponseBody
     InterfaceProfileListResponseDTO getInterfaceProfile(@RequestBody InterfaceProfileRequestDTO request) {
         InterfaceProfileListResponseDTO response = new InterfaceProfileListResponseDTO();
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 List<InterfaceProfileToBuDTO> list = new ArrayList<>();
@@ -424,9 +425,9 @@ public class InterfaceController {
     BaseDTO changeAgentStatus(@RequestBody ChangeAgentStatusRequestDTO request) {
         BaseDTO response = null;
         try {
-            if (request != null && request.validate()) {
+            //if (request != null && request.validate()) {
                 response = interfaceService.changeAgentStatus(request);
-            }
+            //}
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

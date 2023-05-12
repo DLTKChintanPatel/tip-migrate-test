@@ -80,6 +80,12 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 
 @RestController(value = "ManufacturingPlanController")
 public class ManufacturingPlanController {
@@ -97,10 +103,14 @@ public class ManufacturingPlanController {
     
     @Autowired
     private WorkOrderService workOrderService;
+
+    @Autowired
+    private HttpSession httpSession;
     
     @RequestMapping(value = "gd/getManufacturingPlanList", method = RequestMethod.PUT)
     public ManufacturingPlanListResponseDTO getManufacturingPlanList(@RequestBody ManufacturingPlanListRequestDTO request) {
         ManufacturingPlanListResponseDTO response = null;
+        //this end-point is being called from find-form tip-mfg-plan-find-form
         try {
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.getManufacturingPlanList(request);
@@ -117,9 +127,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/getGdProgramToLoginList", method = RequestMethod.PUT)
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(@RequestBody GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProgramToPlanAprovalRelation953"};
         try {
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.getGdProgramToLoginList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getGdProgramToLoginList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GdProgramToLoginListResponseDTO();
@@ -133,9 +149,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/saveUpdateGdProgramToLogin", method = RequestMethod.PUT)
     public BaseDTO saveUpdateGdProgramToLogin(@RequestBody SaveUpdateGdProgramToLoginRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProgramToPlanAprovalRelation953"};
         try {
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.saveUpdateGdProgramToLogin(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.saveUpdateGdProgramToLogin(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -149,9 +171,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/deleteGdProgramToLogin", method = RequestMethod.PUT)
     public BaseDTO deleteGdProgramToLogin(@RequestBody DeleteGdProgramToLoginRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProgramToPlanAprovalRelation953"};
         try {
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.deleteGdProgramToLogin(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.deleteGdProgramToLogin(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -165,9 +193,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/getGPlanningTypeList", method = RequestMethod.PUT)
     public GPlanningTypeResponseListDTO getGPlanningTypeList(@RequestBody GPlanningTypeRequestDTO request){
         GPlanningTypeResponseListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmPlanningType953", "SFEfrmManufacturingPlan822"};
         try {
-            if(request != null && request.validate()){
-                response = manufacturingPlanService.getGPlanningTypeList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getGPlanningTypeList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GPlanningTypeResponseListDTO();
@@ -180,9 +214,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/saveOrUpdateGPlanningType", method = RequestMethod.PUT)
     public GPlanningTypeResponseDTO saveOrUpdateGPlanningType(@RequestBody GPlanningTypeUpdateRequestDTO request) {
         GPlanningTypeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmPlanningType953"};
         try {
-            if (request != null && request.validate()) {
-                response = manufacturingPlanService.saveOrUpdateGPlanningType(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.saveOrUpdateGPlanningType(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -196,9 +236,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/getContractProjectList", method = RequestMethod.PUT)
     public GetContractListRequestDTO getContractProjectList(@RequestBody GetContractRequestDTO request){
         GetContractListRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProjectToPlanApprovalRelation953"};
         try {
-            if(request != null && request.validate()){
-                response = manufacturingPlanService.getContractList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getContractList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -211,9 +257,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/getGdProjectToLoginList", method = RequestMethod.PUT)
     public GdProjectToLoginListResponseDTO getGdProjectToLoginList(@RequestBody GdProjectToLoginListRequestDTO request){
         GdProjectToLoginListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProjectToPlanApprovalRelation953"};
         try {
-            if(request != null && request.validate()){
-                response = manufacturingPlanService.getGdProjectToLoginList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getGdProjectToLoginList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new GdProjectToLoginListResponseDTO();
@@ -226,9 +278,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/saveUpdateGdProjectToLogin", method = RequestMethod.PUT)
     public BaseDTO saveUpdateGdProjectToLogin(@RequestBody SaveUpdateGdProjectToLoginRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProjectToPlanApprovalRelation953"};
         try {
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.saveUpdateGdProjectToLogin(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.saveUpdateGdProjectToLogin(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -242,9 +300,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/deleteGdProjectToLogin", method = RequestMethod.PUT)
     public BaseDTO deleteGdProjectToLogin(@RequestBody DeleteGdProjectToLoginRequestDTO request) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmProjectToPlanApprovalRelation953"};
         try {
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.deleteGdProjectToLogin(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.deleteGdProjectToLogin(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -258,9 +322,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/getRouteCodeByManufacturingPlan", method = RequestMethod.PUT)
     public RoutingStepRelationResponseDTO getRouteCodeByManufacturingPlan(@RequestBody GetRouteCodeByPlanRequestDTO request){
         RoutingStepRelationResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218", "SFEfrmManufacturingPlan822", "MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try {
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.getRouteCodeByManufacturingPlan(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getRouteCodeByManufacturingPlan(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RoutingStepRelationResponseDTO();
@@ -274,6 +344,7 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/getOperationCodeDetailsList", method = RequestMethod.PUT)
     public OperationCodeQueryResponseDTO getOperationCodeDetailsList(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
         OperationCodeQueryResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.getOperationCodeDetailsList(request);
@@ -290,9 +361,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/applyRoutingOperationSteps", method = RequestMethod.PUT)
     public RoutingUpdateResponseDTO applyRoutingOperationSteps(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
         RoutingUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmManufacturingPlan822", "MDfrmRouting953"};
         try {
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.applyRoutingOperationSteps(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.applyRoutingOperationSteps(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new RoutingUpdateResponseDTO();
@@ -306,9 +383,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/addRouteToPlan", method = RequestMethod.PUT)
     public RoutingUpdateResponseDTO addRouteToPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) throws Throwable {
         RoutingUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try {
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.addRouteToPlan(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.addRouteToPlan(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RoutingUpdateResponseDTO();
@@ -322,9 +405,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/copyPlanRouteSteps", method = RequestMethod.PUT)
     public RoutingUpdateResponseDTO copyPlanRouteSteps(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
         RoutingUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try {
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.copyPlanRouteSteps(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.copyPlanRouteSteps(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             response = new RoutingUpdateResponseDTO();
@@ -338,9 +427,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/removeRoutingFromPlan", method = RequestMethod.PUT)
     public RoutingUpdateResponseDTO removeRoutingFromPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) {
         RoutingUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try {
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.removeRoutingFromPlan(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.removeRoutingFromPlan(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RoutingUpdateResponseDTO();
@@ -354,9 +449,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/updateManufacturingPlan", method = RequestMethod.PUT)
     public SaveUpdateManufacturingPlanResponseDTO updateManufacturingPlan(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request) throws Throwable{
         SaveUpdateManufacturingPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try {
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.updateManufacturingPlan(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.updateManufacturingPlan(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new SaveUpdateManufacturingPlanResponseDTO();
@@ -370,9 +471,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/saveUpdateManufacturingPlan", method = RequestMethod.PUT)
     public SaveUpdateManufacturingPlanResponseDTO saveUpdateManufacturingPlan(@RequestBody SaveUpdateManufacturingPlanRequestDTO request) {
         SaveUpdateManufacturingPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try{
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.saveUpdateManufacturingPlan(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.saveUpdateManufacturingPlan(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new SaveUpdateManufacturingPlanResponseDTO();
@@ -385,9 +492,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/getManufacturingPlanQueryList", method = RequestMethod.PUT)
     public ManufacturingPlanQueryListResponseDTO getManufacturingPlanQueryList(@RequestBody QueryRequestDTO request) throws Throwable {
         ManufacturingPlanQueryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try{
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.getManufacturingPlanQueryList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getManufacturingPlanQueryList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -402,9 +515,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/cancelManufacturingPlanRevision", method = RequestMethod.PUT)
     public CancelManufacturingaPlanResponseDTO cancelManufacturingPlanRevision(@RequestBody CancelManufacturingaPlanRequestDTO request) throws Throwable {
         CancelManufacturingaPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try{
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.cancelManufacturingPlanRevision(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.cancelManufacturingPlanRevision(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new CancelManufacturingaPlanResponseDTO();
@@ -417,6 +536,7 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/cancelChangeEvent", method = RequestMethod.PUT)
     public WorkInstChangeEventResponseDTO cancelChangeEvent(@RequestBody CancelChangeEventRequestDTO request) throws Throwable {
         WorkInstChangeEventResponseDTO response = null;
+        //this end-point is not being called from front-end
         try{
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.cancelChangeEvent(request);
@@ -437,9 +557,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/applyPriorReleasedManufacturingPlan", method = RequestMethod.PUT)
     public ApplyPriorManufacturingPlanResponseDTO applyPriorReleasedManufacturingPlan(@RequestBody ApplyPriorManufacturingPlanRequestDTO request) throws Throwable {
         ApplyPriorManufacturingPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try{
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.applyPriorReleasedManufacturingPlan(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.applyPriorReleasedManufacturingPlan(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new ApplyPriorManufacturingPlanResponseDTO();
@@ -452,9 +578,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/getSpecificInstructiosForPlan", method = RequestMethod.PUT)
     public GetSpecificInstructiosForPlanResponseDTO getSpecificInstructiosForPlan(@RequestBody GetSpecificInstructiosForPlanRequestDTO request) {
         GetSpecificInstructiosForPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218"};
         try{
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.getSpecificInstructiosForPlan(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getSpecificInstructiosForPlan(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new GetSpecificInstructiosForPlanResponseDTO();
@@ -467,9 +599,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/addOperationCodeToPlan", method = RequestMethod.PUT)
     public AddOperationCodeToPlanResponseDTO addOperationCodeToPlan(@RequestBody AddOperationCodeToPlanRequestDTO request) {
         AddOperationCodeToPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGOperation828", "MDfrmOperation953"};
         try{
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.addOperationCodeToPlan(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.addOperationCodeToPlan(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new AddOperationCodeToPlanResponseDTO();
@@ -482,9 +620,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/getGPlanApprovalList", method = RequestMethod.PUT)
     public GPlanApprListResponseDTO getGPlanAprrovalList (@RequestBody GPlanApprListRequestDTO request){
         GPlanApprListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try{
-            if(request != null && request.validate()){
-                response = manufacturingPlanService.getGPlanApprovalList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getGPlanApprovalList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e){
             response = new GPlanApprListResponseDTO();
@@ -497,9 +641,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/getSummaryChangesForPlan", method = RequestMethod.PUT)
     public GetSummeryChagesForPlanResponseDTO getSummaryChangesForPlan(@RequestBody GetSummeryChagesForPlanRequestDTO request) {
         GetSummeryChagesForPlanResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try{
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.getSummaryChangesForPlan(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getSummaryChangesForPlan(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             response = new GetSummeryChagesForPlanResponseDTO();
@@ -512,22 +662,28 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/createUpdatePlanApprovals", method = RequestMethod.PUT)
     public CreateUpdatePlanApprovalRequestDTO createUpdatePlanApprovals(@RequestBody CreateUpdatePlanApprovalRequestDTO request) throws Throwable{
         CreateUpdatePlanApprovalRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822", "SFEfrmSnSpecInstruct828", "MDfrmWorkOrder953", "SFEfrmGOperation828", "SFEfrmGWorkOrders822"};
         try{
-            if(request != null && request.validate()){
-                response = manufacturingPlanService.createUpdatePlanApprovals(request);
-                if ((request.getApprovalList().size() > 0 && request.getApprovalList().get(0).getPlanItem().equals("WORK ORDER")) && 
-                        "APPROVED".equals(response.getPlanApprovalStatus())) {
-                    WorkOrderRequestDTO workOrderRequest = new WorkOrderRequestDTO();
-                    workOrderRequest.setWorkOrder(request.getWorkOrder());
-                    workOrderRequest.setBusinessUnit(request.getBusinessUnit());
-                    GWorkOrders wo = workOrderService.getWorkOrder(workOrderRequest).getWorkOrder();
-                    publishWorkOrderApprovedNotification(wo, response.getStepsChangedUnderLatestChangeEvent(), false);
-                    if(response.getUpdatedChildWorkOrders() != null) {
-                        for(GWorkOrders childWo: response.getUpdatedChildWorkOrders()) {
-                            publishWorkOrderApprovedNotification(childWo, response.getStepsChangedUnderLatestChangeEvent(), true);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.createUpdatePlanApprovals(request);
+                    if ((request.getApprovalList().size() > 0 && request.getApprovalList().get(0).getPlanItem().equals("WORK ORDER")) &&
+                            "APPROVED".equals(response.getPlanApprovalStatus())) {
+                        WorkOrderRequestDTO workOrderRequest = new WorkOrderRequestDTO();
+                        workOrderRequest.setWorkOrder(request.getWorkOrder());
+                        workOrderRequest.setBusinessUnit(request.getBusinessUnit());
+                        GWorkOrders wo = workOrderService.getWorkOrder(workOrderRequest).getWorkOrder();
+                        publishWorkOrderApprovedNotification(wo, response.getStepsChangedUnderLatestChangeEvent(), false);
+                        if (response.getUpdatedChildWorkOrders() != null) {
+                            for (GWorkOrders childWo : response.getUpdatedChildWorkOrders()) {
+                                publishWorkOrderApprovedNotification(childWo, response.getStepsChangedUnderLatestChangeEvent(), true);
+                            }
                         }
                     }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Throwable e){
             response = new CreateUpdatePlanApprovalRequestDTO();
@@ -540,9 +696,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/sortPlanApprovals", method = RequestMethod.PUT)
     public CreateUpdatePlanApprovalRequestDTO sortPlanApprovals(@RequestBody CreateUpdatePlanApprovalRequestDTO request){
         CreateUpdatePlanApprovalRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822", "SFEfrmSnSpecInstruct828", "MDfrmWorkOrder953", "SFEfrmGOperation828", "SFEfrmGWorkOrders822"};
         try{
-            if(request != null && request.validate()){
-                response = manufacturingPlanService.sortPlanApprovals(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.sortPlanApprovals(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e){
             response = new CreateUpdatePlanApprovalRequestDTO();
@@ -555,9 +717,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/saveUpdateApprovalComments", method = RequestMethod.PUT)
     public SavePlanApprovalCommentsRequestDTO saveUpdateApprovalComments(@RequestBody SavePlanApprovalCommentsRequestDTO request){
         SavePlanApprovalCommentsRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822", "SFEfrmSnSpecInstruct828", "MDfrmWorkOrder953", "SFEfrmGOperation828", "SFEfrmGWorkOrders822"};
         try{
-            if(request != null && request.validate()){
-                response = manufacturingPlanService.saveUpdateApprovalComments(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.saveUpdateApprovalComments(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e){
             response = new SavePlanApprovalCommentsRequestDTO();
@@ -570,22 +738,28 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/readyForApproval", method = RequestMethod.PUT)
     public UpdateReadyForApprovalStatusResponseDTO UpdateReadyForApprovalStatus(@RequestBody UpdateReadyForApprovalStatusRequestDTO request) throws Throwable {
         UpdateReadyForApprovalStatusResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822", "SFEfrmSnSpecInstruct828", "MDfrmWorkOrder953", "SFEfrmGOperation828", "SFEfrmGWorkOrders822"};
         try {
-            if (request != null && request.validate()) {
-                if("PLAN HEADER".equals(request.getPlanItem())) {
-                    response = manufacturingPlanService.updateReadyForApprovalStatusForPlanHeader(request);
-                } else {
-                    response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
-                }
-                if (request.getPlanItem().equals("WORK ORDER") && "APPROVED".equals(response.getgWorkOrderResponse().getPlanApprovalStatus())) {
-                    publishWorkOrderApprovedNotification(response.getgWorkOrderResponse(), response.getStepsChangedUnderLatestChangeEvent(), false);
-                    if(response.getUpdatedChildWorkOrders() != null) {
-                        for(GWorkOrders wo: response.getUpdatedChildWorkOrders()) {
-                            publishWorkOrderApprovedNotification(wo, response.getStepsChangedUnderLatestChangeEvent(), true);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    if ("PLAN HEADER".equals(request.getPlanItem())) {
+                        response = manufacturingPlanService.updateReadyForApprovalStatusForPlanHeader(request);
+                    } else {
+                        response = manufacturingPlanService.UpdateReadyForApprovalStatus(request);
+                    }
+                    if (request.getPlanItem().equals("WORK ORDER") && "APPROVED".equals(response.getgWorkOrderResponse().getPlanApprovalStatus())) {
+                        publishWorkOrderApprovedNotification(response.getgWorkOrderResponse(), response.getStepsChangedUnderLatestChangeEvent(), false);
+                        if (response.getUpdatedChildWorkOrders() != null) {
+                            for (GWorkOrders wo : response.getUpdatedChildWorkOrders()) {
+                                publishWorkOrderApprovedNotification(wo, response.getStepsChangedUnderLatestChangeEvent(), true);
+                            }
                         }
                     }
+                    manufacturingPlanService.applyApprovalToWOs(request, response);
                 }
-                manufacturingPlanService.applyApprovalToWOs(request, response);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         }catch(Exception e) {
             response = new UpdateReadyForApprovalStatusResponseDTO();
@@ -598,9 +772,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/cancelPlanApproval", method = RequestMethod.PUT)
     public BaseDTO cancelPlanApproval(@RequestBody CancelPlanApprovalRequestDTO request) throws Throwable {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822", "SFEfrmSnSpecInstruct828", "MDfrmWorkOrder953", "SFEfrmGOperation828", "SFEfrmGWorkOrders822"};
         try {
-            if (request != null && request.validate()) {
-                response = manufacturingPlanService.cancelPlanApproval(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.cancelPlanApproval(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         }catch(Exception e) {
             response = new BaseDTO();
@@ -613,9 +793,16 @@ public class ManufacturingPlanController {
     @RequestMapping(value ="gd/getMfgPlanByNumberAndRevision", method = RequestMethod.PUT)
     public SavePlanApprovalCommentsRequestDTO getMfgPlanByNumberAndRevision(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request){
         SavePlanApprovalCommentsRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822", "MDfrmOperation953", "SFEfrmGOperation828", "SFEfrmSnSpecInstruct828",
+                "SFEfrmGWorkOrders822"};
         try{
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.getMfgPlanByNumberAndRevision(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getMfgPlanByNumberAndRevision(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         }catch(Exception e) {
             response = new SavePlanApprovalCommentsRequestDTO();
@@ -628,6 +815,7 @@ public class ManufacturingPlanController {
     @RequestMapping(value ="gd/getSpecificInstructionBySn", method = RequestMethod.PUT)
     public SavePlanApprovalCommentsRequestDTO getSpecificInstructionBySn(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request){
         SavePlanApprovalCommentsRequestDTO response = null;
+        //this end-point is not being called from front-end
         try{
             if(request != null && request.validate()) {
                 response = manufacturingPlanService.getSpecificInstructionBySn(request);
@@ -643,9 +831,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value ="gd/getOperationCodeByPlanAndOperation", method = RequestMethod.PUT)
     public SavePlanApprovalCommentsRequestDTO getOperationCodeByPlanAndOperation(@RequestBody MfgPlanApplyRoutingStepsRequestDTO request){
         SavePlanApprovalCommentsRequestDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmGOperation828", "MDfrmOperation953", "SNfrmSnSpecInstruct218","SFEfrmSnSpecInstruct828"};
         try{
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.getOperationCodeByPlanAndOperation(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getOperationCodeByPlanAndOperation(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         }catch(Exception e) {
             response = new SavePlanApprovalCommentsRequestDTO();
@@ -658,9 +852,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value ="gd/getManufacturingPlanForDashBoard", method = RequestMethod.PUT)
     public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(@RequestBody BaseRequestDTO request) {
         ManufacturingPlanQueryListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try{
-            if(request != null && request.validate()) {
-                response = manufacturingPlanService.getManufacturingPlanForDashBoard(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getManufacturingPlanForDashBoard(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         }catch(Exception e) {
             response = new ManufacturingPlanQueryListResponseDTO();
@@ -673,9 +873,15 @@ public class ManufacturingPlanController {
     @RequestMapping(value ="gd/getManufacturingPlanAuditList", method = RequestMethod.PUT)
     public ManufacturingPlanAuditTrailResponseDTO getManufacturingPlanAuditList(@RequestBody ManufacturingPlanAuditTrailRequestDTO request) {
         ManufacturingPlanAuditTrailResponseDTO response = new ManufacturingPlanAuditTrailResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try {
-            if (request != null && request.validate()) {
-                response = manufacturingPlanService.getManufacturingPlanAuditList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = manufacturingPlanService.getManufacturingPlanAuditList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response.setMessage(e.getMessage());
@@ -687,20 +893,26 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/getManufacturingPlanReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getManufacturingPlanReport(@RequestBody GetManufacturingPlanReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmRouting953", "SFEfrmManufacturingPlan822"};
         try {
-            if (req != null) {
-                ReportResponseDTO attachment = manufacturingPlanService.generateManufacturingPlanReport(req);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    ReportResponseDTO attachment = manufacturingPlanService.generateManufacturingPlanReport(req);
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -715,6 +927,7 @@ public class ManufacturingPlanController {
     @RequestMapping(value = "gd/copyStepsToWorkOrder", method = RequestMethod.PUT)
     public SaveWorkOrderResponseDTO copyStepsToWorkOrder(@RequestBody CopyStepsToWorkOrderRequestDTO request) {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = manufacturingPlanService.copyStepsToWorkOrder(request);

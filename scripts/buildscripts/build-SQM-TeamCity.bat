@@ -15,7 +15,8 @@ set serverHash=%~1
 set clientHash=%~2
 set teamcityBuildNum=%~3
 set CostpointViewCompatibleVersion=1.3
-call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DexcludedFolders="asset/**, handheldasset/**"
+set OracleViewCompatibleVersion=1.1
+call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion% -DexcludedFolders="asset/**, handheldasset/**"
 
 cd TipQAWeb
 
@@ -53,8 +54,8 @@ copy /B CleanDBToolApplication\target\CleanDB-Tool.jar ..\sqm_installer\sm_insta
 cd ..
 cd SQLViewUtilty\SQLViewUtiltyApplication
 call mvn clean && call mvn compile 
-call mvn antrun:run -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion%
-call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion%
+call mvn antrun:run -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion%
+call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion%
 cd ..
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\product\SQLViewUtility.jar
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\sqm_installer\sm_installation_root\SQLViewUtility.jar
@@ -67,7 +68,7 @@ copy /B tipqa-help.zip .\product\tipqa-help.zip
 del .\tipqa-help.zip
 
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.16.02.02C"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.17Dev"
 cd ..
 REM md .\product\DBscripts
 REM xcopy /s .\database_scripts\Done .\product\DBscripts

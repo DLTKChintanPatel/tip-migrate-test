@@ -74,6 +74,17 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import com.tiptech.tipqaweb.security.EncryptionPassPhraseGenerator;
 
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.service.UserSettingsService;
+import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
+import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.tiptech.tipqadatamodel.util.JsonHelper;
+import com.fasterxml.jackson.databind.JsonNode;
 
 @RestController(value = "LoginController")
 public class LoginController {
@@ -100,6 +111,13 @@ public class LoginController {
 
     @Autowired
     private LanguageService langService;
+
+    @Autowired
+    private HttpSession httpSession;
+
+    @Autowired
+    private UserSettingsService userSettingsService;
+
 
     public LoginController() {
     }
@@ -273,8 +291,8 @@ public class LoginController {
                 HttpSession currentSession = request.getSession();
                 if(currentSession != null){
                     currentSession.setAttribute("passphrase", passphrase);
-                    currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
-                    currentSession.setAttribute("userLogin", response.getLoginId());
+//                    currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
+//                    currentSession.setAttribute("userLogin", response.getLoginId());
                     response.setPassPhrase(passphrase);
                 }
 
@@ -392,6 +410,19 @@ public class LoginController {
             System.out.println("userParams: " + userParams);
             if(!userParamsResp.isEmpty()) {
                 response.setUserParameters(userParamsResp);
+            }
+            // TWJ-9437 - Set menuAccessMap in getUser call such that SAML user will have menuAccessMap in currentSession.
+            HttpSession currentSession = request.getSession();
+            if(currentSession != null){
+                UserSettingsRequestDTO userSettingsRequest = new UserSettingsRequestDTO();
+                userSettingsRequest.setLoginId(response.getLoginId());
+                UserSettingsResponseDTO userSettingsResponseDTO = userSettingsService.getUserPreferences(userSettingsRequest);
+                if (userSettingsResponseDTO != null && !StringHelper.isNullorEmpty(userSettingsResponseDTO.getLData())) {
+                    JsonNode jsonNode = JsonHelper.stringToJSON(userSettingsResponseDTO.getLData());
+                    currentSession.setAttribute("showDashboard", jsonNode.get("ShowDashboard"));
+                }
+                currentSession.setAttribute("menuAccessMap", response.getMenuAccessMap());
+                currentSession.setAttribute("userLogin", response.getLoginId());
             }
 
             if (addTipInfoToAuth) {
@@ -538,6 +569,7 @@ public class LoginController {
     @RequestMapping(value = "/changeOtherUserPassword", method = RequestMethod.PUT)
     public UserChangePasswordResponseDTO changeOtherUserPassword(@RequestBody OtherUserChangePasswordRequestDTO request) {
         UserChangePasswordResponseDTO response = null;
+        //ACfrmLoginIdSetup318 , also being called from transfer
         try {
             if (request != null && request.validate()) {
                 response = userService.changeOtherUserPassword(request);
@@ -569,6 +601,7 @@ public class LoginController {
     @RequestMapping(value = "/setDefaultBU", method = RequestMethod.PUT)
     public setDefaultBUResponseDTO setDefaultBU(@RequestBody setDefaultBURequestDTO defaultBURequestDTO) {
         setDefaultBUResponseDTO response = null;
+        //this end-point is being called from app.component
         try {
             if (defaultBURequestDTO != null && defaultBURequestDTO.validate()) {
                 response = userService.setDefaultBU(defaultBURequestDTO);
@@ -584,6 +617,7 @@ public class LoginController {
     @RequestMapping(value = "/getSkillsForModule", method = RequestMethod.PUT)
     public UserModuleSkillsResponseDTO getSkillsForModule(@RequestBody UserModuleSkillsRequestDTO req) {
         UserModuleSkillsResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (req != null && req.validate()) {
                 response = userService.getSkillsForModule(req);
@@ -599,9 +633,14 @@ public class LoginController {
     @RequestMapping(value = "/getBUObj", method = RequestMethod.PUT)
     public BusinessUnitDTO getBUObj(@RequestBody getBUObjectRequestDTO getBUObjectRequest) {
         BusinessUnitDTO resp = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDfrmItemMaster953"};
         try {
-            resp = userService.getBUObj(getBUObjectRequest);
-            
+            if(com.tiptech.tipqadatamodel.util.StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                resp = userService.getBUObj(getBUObjectRequest);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             //System.out.println(getBUObjectRequest.toString());
             logger.error(e.getMessage(), e);
@@ -612,6 +651,7 @@ public class LoginController {
     
     @RequestMapping(value = "/sqm/getSQMDashboardPreferences", method = RequestMethod.PUT)
     public List<SQMDashboardPrefsDTO> getSQMDashboardPreferences(@RequestBody SQMDashboardPrefsRequestDTO reqDTO){
+        //this end-point is not being called from front-end
         String userType = reqDTO.getUserType();
         
         return userService.getSQMDashboardPrefs(userType);
@@ -619,6 +659,7 @@ public class LoginController {
     
     @RequestMapping(value = "/sqm/updateSQMDashboardPreferences", method = RequestMethod.PUT)
     public UserSavedQueryResponseDTO updateSQMDashboardPreferences(@RequestBody SQMDashboardPrefsDTO reqDTO){
+        //this end-point is being called from dashboard
         String userType = reqDTO.getUserType();
         String prefDetails = reqDTO.getPrefDetails();
         
@@ -633,6 +674,8 @@ public class LoginController {
     @RequestMapping(value = "/validateUserSkillLevelForOperation", method = RequestMethod.PUT)
     public ValidateUserSkillsResponseDTO ifUserHasValidSkillLevelForOperation(@RequestBody TestInspectListRequestDTO request) {
         ValidateUserSkillsResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"SFEfrmSfeProcess822", "SNfrmSnTestInsp5"};
         try {
             if (request != null && request.validate()){
                 response = userService.ifUserHasSkills(request);
@@ -650,6 +693,7 @@ public class LoginController {
     //for debugging only!
     @RequestMapping(value = "/getTransactionLog", method = RequestMethod.PUT)
     public Boolean getTransactionLog(@RequestBody TransactionLogDTO transactionLogDTO, HttpServletRequest request) throws SQLException, InterruptedException, ExecutionException {        
+        //this end-point is not being called from front-end
         GTransactLog transactLog = new GTransactLog();
         
         transactLog.setBusinessUnit(userInfo.getBusinessUnit());
@@ -671,6 +715,7 @@ public class LoginController {
     public @ResponseBody VersionInfoResponse getVersionInfo(){
         VersionInfoResponse response = new VersionInfoResponse();
         String warPath = context.getRealPath("");
+        //this end-point is being called from app.component
         try {
             response = versionInfoService.getVersionInfo(warPath);
         } catch (Exception e) {
@@ -684,8 +729,15 @@ public class LoginController {
     @RequestMapping(value = "/validatePassword", method = RequestMethod.PUT)
     public ValidatePasswordResponseDTO validatePassword(@RequestBody ValidatePasswordRequestDTO request) {
         ValidatePasswordResponseDTO response;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmCheckInCustomer233", "GTfrmCheckInEmp233", "GTfrmCheckInSupplier233", "GTfrmTransferInEmp233", "GTfrmCheckOutCustomer233",
+        "GTfrmCheckOutEmp233","GTfrmCheckOutSupplier233", "GTfrmTransferOutEmp233", "GTfrmConsumableTransaction231", "GTfrmGtIssuedToUpdate233"};
         try{
-            response = userService.validatePassword(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = userService.validatePassword(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
             response = new ValidatePasswordResponseDTO();
@@ -697,6 +749,7 @@ public class LoginController {
     @RequestMapping(value = "/loginSuccess", method = RequestMethod.PUT)
     public UserLoginResponseDTO loginSuccess(@RequestBody UserLoginRequestDTO request) {
         UserLoginResponseDTO response;
+        //this end-point is being called from app.component
         try{
             response = userService.loginSuccess(request);
         } catch(Exception e) {

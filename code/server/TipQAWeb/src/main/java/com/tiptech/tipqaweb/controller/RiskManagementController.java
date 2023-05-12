@@ -70,6 +70,11 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.ServletContext;
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 @RestController(value = "RiskManagementController")
 public class RiskManagementController {
@@ -88,13 +93,22 @@ public class RiskManagementController {
     @Autowired
     ReportService reportService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @LoggableList
     @RequestMapping(value = "/rsk/queryRskList", method = RequestMethod.PUT)
     public RskListResponseDTO queryRSKList(@RequestBody QueryRequestDTO req) {
         RskListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.queryRskList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.queryRskList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -109,9 +123,15 @@ public class RiskManagementController {
     @RequestMapping(value = "/rsk/createOrUpdate", method = RequestMethod.PUT)
     public RskCreateOrUpdateResponseDTO createOrUpdate(@RequestBody RskCreateOrUpdateRequestDTO req) {
         RskCreateOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.createOrUpdate(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.createOrUpdate(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RskCreateOrUpdateResponseDTO();
@@ -125,9 +145,15 @@ public class RiskManagementController {
     @RequestMapping(value = "/rsk/delete", method = RequestMethod.PUT)
     public BaseDTO deleteRsk(@RequestBody RskDeleteRequestDTO req) {
         BaseDTO response = new BaseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (req != null && req.validate()) {
-                riskManagementService.deleteRsk(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    riskManagementService.deleteRsk(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -141,9 +167,15 @@ public class RiskManagementController {
     @RequestMapping(value = "/rsk/getRiskManagementData", method = RequestMethod.PUT)
     public RiskManagementResponseDTO getRskData(@RequestBody RiskManagementRequestDTO request) {
         RiskManagementResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (request != null && request.validate()) {
-                response = riskManagementService.getRiskManagementData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riskManagementService.getRiskManagementData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RiskManagementResponseDTO();
@@ -156,9 +188,15 @@ public class RiskManagementController {
     @RequestMapping(value = "/rsk/getRskAuxiliaryData", method = RequestMethod.PUT)
     public RskAuxiliaryDataResponseDTO getRskAuxiliaryData(@RequestBody BaseRequestDTO request) {
         RskAuxiliaryDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (request != null && request.validate()) {
-                response = riskManagementService.getRskAuxiliaryData(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riskManagementService.getRskAuxiliaryData(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RskAuxiliaryDataResponseDTO();
@@ -171,9 +209,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/getRskVoidData", method = RequestMethod.PUT)
     public RskVoidDataResponseDTO getRskVoidData(@RequestBody RskVoidDataRequestDTO req) {
         RskVoidDataResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskVoid1121"};
         try {
-            if (req != null) {
-                response = riskManagementService.getRskVoidData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = riskManagementService.getRskVoidData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -187,9 +231,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/voidRskDocument", method = RequestMethod.PUT)
     public ResultDTO voidRskDocument(@RequestBody RskVoidRequestDTO req) {
         ResultDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskVoid1121"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.voidRskDocument(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.voidRskDocument(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new ResultDTO();
@@ -204,18 +254,24 @@ public class RiskManagementController {
     @RequestMapping(value = "/rsk/getRskTrackingReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getRskTrackingReport(@RequestBody RskTrackingReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRiskTracking1116"};
         try {
-            ReportResponseDTO attachment = riskManagementService.getRskTrackingReport(req);
-            byte[] contents = attachment.getAttachment();
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                ReportResponseDTO attachment = riskManagementService.getRskTrackingReport(req);
+                byte[] contents = attachment.getAttachment();
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            String filename = attachment.getFilename();
-            ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
-            headers.setContentDisposition(contentDisposition);
-            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(filename).build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
@@ -229,9 +285,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/getRskListForEscRsk", method = RequestMethod.PUT)
     public RskListForEscResponseDTO getRskListForEscRsk(@RequestBody RskListEscalationRequestDTO req) {
         RskListForEscResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskEscalation1121"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.getRskListForEscRsk(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.getRskListForEscRsk(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RskListForEscResponseDTO();
@@ -245,9 +307,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/getRskTypeListForEscRsk", method = RequestMethod.PUT)
     public RskTypeListResponseDTO getRskTypeListForEscRsk(@RequestBody BaseRequestDTO req) {
         RskTypeListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskEscalation1121"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.getRskTypeListForEscRsk(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.getRskTypeListForEscRsk(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RskTypeListResponseDTO();
@@ -261,9 +329,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/saveRskEscalationData", method = RequestMethod.PUT)
     public RskListForEscResponseDTO saveRskEscalationData(@RequestBody SaveRskEscalationDataRequestDTO req) {
         RskListForEscResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskEscalation1121"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.saveRskEscalationData(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.saveRskEscalationData(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RskListForEscResponseDTO();
@@ -277,9 +351,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/getRskProcessReportList", method = RequestMethod.PUT)
     public RskProcessReportListResponseDTO getRskProcessReportList(@RequestBody BaseRequestDTO req) {
         RskProcessReportListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114", "RSKfrmRskProcessReportType1124", "RSKfrmRskType1124"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementReportService.getRskProcessReportList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementReportService.getRskProcessReportList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -293,9 +373,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/updateSaveRskProcessReportRecord", method = RequestMethod.PUT)
     public RskProcessReportUpdateSaveResponseDTO updateSaveRskProcessReportRecord(@RequestBody RskProcessReportUpdateSaveRequestDTO req) {
         RskProcessReportUpdateSaveResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcessReportType1124"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementReportService.updateSaveRskProcessReportRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementReportService.updateSaveRskProcessReportRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -309,9 +395,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/deleteRskProcessReportRecord", method = RequestMethod.PUT)
     public BaseDTO deleteRskProcessReportRecord(@RequestBody RskProcessReportDeleteRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcessReportType1124"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementReportService.deleteRskProcessReportRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementReportService.deleteRskProcessReportRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -324,9 +416,15 @@ public class RiskManagementController {
     @RequestMapping(value = "/rsk/processToNextStatus", method = RequestMethod.PUT)
     public RskCreateOrUpdateResponseDTO processToNextStatus(@RequestBody RskProcessStatusRequestDTO req) {
         RskCreateOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.processToNextStatus(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.processToNextStatus(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RskCreateOrUpdateResponseDTO();
@@ -339,9 +437,15 @@ public class RiskManagementController {
     @RequestMapping(value = "/rsk/reassignRskRecord", method = RequestMethod.PUT)
     public RskCreateOrUpdateResponseDTO reassignRskRecord(@RequestBody ReassignRskRequestDTO req) {
         RskCreateOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.reassignRskRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.reassignRskRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RskCreateOrUpdateResponseDTO();
@@ -354,9 +458,15 @@ public class RiskManagementController {
     @RequestMapping(value = "/rsk/reverseRskRecord", method = RequestMethod.PUT)
     public RskCreateOrUpdateResponseDTO reverseRskRecord(@RequestBody RskReverseRequestDTO req) {
         RskCreateOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.reverseRskRecord(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.reverseRskRecord(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RskCreateOrUpdateResponseDTO();
@@ -370,9 +480,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/getRskApprovalsList", method = RequestMethod.PUT)
     public RskApprovalsListResponseDTO getRskApprovalsList(@RequestBody RskApprovalsListRequestDTO request) {
         RskApprovalsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (request != null && request.validate()) {
-                response = riskManagementService.getRskApprovalsList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riskManagementService.getRskApprovalsList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -386,6 +502,7 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/saveApprovalList", method = RequestMethod.PUT)
     public RskApprovalsListResponseDTO saveApprovalList(@RequestBody RskApprovalsListSaveRequestDTO request) {
         RskApprovalsListResponseDTO response = null;
+        //this end-point is not being called from front-end
         try {
             if (request != null && request.validate()) {
                 response = riskManagementService.saveApprovalList(request);
@@ -403,9 +520,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/createOrUpdateRskApproval", method = RequestMethod.PUT)
     public RskApprovalsCreateOrUpdateResponseDTO createOrUpdateRskApproval(@RequestBody RskApprovalsCreateOrUpdateRequestDTO request) {
         RskApprovalsCreateOrUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (request != null && request.validate()) {
-                response = riskManagementService.createOrUpdateRskApproval(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riskManagementService.createOrUpdateRskApproval(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -419,9 +542,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/updateRskApprovalCommentsAndAttach", method = RequestMethod.PUT)
     public RskApprovalCommentsAttachResponseDTO updateRskApprovalCommentsAndAttach(@RequestBody RskApprovalCommentsAttachRequestDTO request) {
         RskApprovalCommentsAttachResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (request != null && request.validate()) {
-                response = riskManagementService.updateRskApprovalCommentsAndAttach(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riskManagementService.updateRskApprovalCommentsAndAttach(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);
@@ -434,10 +563,16 @@ public class RiskManagementController {
 
     @RequestMapping(value = "rsk/getRskTaskPlanList", method = RequestMethod.PUT)
     public RskTaskPlanListResponseDTO getRskTaskPlanList(@RequestBody RskTaskPlanListRequestDTO req) {
-        RskTaskPlanListResponseDTO response = new RskTaskPlanListResponseDTO();;
+        RskTaskPlanListResponseDTO response = new RskTaskPlanListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114", "RSKfrmRskType1124"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.getRskTaskPlanList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.getRskTaskPlanList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -450,9 +585,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/saveRskTaskPlans", method = RequestMethod.PUT)
     public RskTaskPlanListResponseDTO saveRskTaskPlans(@RequestBody RskTaskPlanSaveRequestDTO req) {
         RskTaskPlanListResponseDTO response = new RskTaskPlanListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CAfrmCaProcess1", "RSKfrmRskProcess1114"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.saveRskTaskPlans(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.saveRskTaskPlans(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -465,9 +606,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/getRskActionHistoryList", method = RequestMethod.PUT)
     public RskActionHistoryListResponseDTO getRskActionHistoryList(@RequestBody RskActionHistoryListRequestDTO request) {
         RskActionHistoryListResponseDTO response = new RskActionHistoryListResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (request != null && request.validate()) {
-                response = riskManagementService.getRskActionHistoryList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riskManagementService.getRskActionHistoryList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -480,9 +627,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/getRskTypeToRptTypeRelList", method = RequestMethod.PUT)
     public RskTypeToRptTypeRelListResponseDTO getRskTypeToRptTypeRelList(@RequestBody BaseRequestDTO req) {
         RskTypeToRptTypeRelListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.getRskTypeToRptTypeRelList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.getRskTypeToRptTypeRelList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RskTypeToRptTypeRelListResponseDTO();
@@ -496,20 +649,26 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/rskProcessReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadRskProcessReport(@RequestBody RskReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (req != null) {
-                ReportResponseDTO attachment = riskManagementReportService.generateRskReportFromUI(req);
-                byte[] contents = attachment.getAttachment();
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
-                String filename = attachment.getFilename();
-                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-                        .filename(filename)
-                        .build();
-                headers.setContentDisposition(contentDisposition);
-                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    ReportResponseDTO attachment = riskManagementReportService.generateRskReportFromUI(req);
+                    byte[] contents = attachment.getAttachment();
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                    String filename = attachment.getFilename();
+                    ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                            .filename(filename)
+                            .build();
+                    headers.setContentDisposition(contentDisposition);
+                    headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                    headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                    response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -524,9 +683,15 @@ public class RiskManagementController {
     public @ResponseBody
     RskPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         RskPwAdminResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114", "ACfrmGMotd326"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.getPwAdmin(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.getPwAdmin(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             response = new RskPwAdminResponseDTO();
@@ -539,9 +704,15 @@ public class RiskManagementController {
     @RequestMapping(value = "/rsk/getPotentialAreasOfImpactList", method = RequestMethod.PUT)
     public PotentialAreasOfImpactResponseDTO getPotentialAreasOfImpactList(@RequestBody PotentialAreasOfImpactRequestDTO req) {
         PotentialAreasOfImpactResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskPotentialAreasOfImpact1119", "RSKfrmRskProcess1114", "RSKfrmRskType1124"};
         try {
-            if (req != null && req.validate()) {
-                response = riskManagementService.getPotentialAreasOfImpactList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = riskManagementService.getPotentialAreasOfImpactList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -555,9 +726,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/saveUpdateRskPotentialAreasOfImpactRecord", method = RequestMethod.PUT)
     public PotentialAreasOfImpactSaveUpdateResponseDTO saveUpdateRskTypePotentialAreasOfImpactRecord(@RequestBody PotentialAreasOfImpactSaveUpdateRequestDTO request) {
         PotentialAreasOfImpactSaveUpdateResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskPotentialAreasOfImpact1119"};
         try {
-            if (request != null && request.validate()) {
-                response = riskManagementService.saveUpdateRskPotentialAreasOfImpactRecord(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riskManagementService.saveUpdateRskPotentialAreasOfImpactRecord(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -571,9 +748,15 @@ public class RiskManagementController {
     @RequestMapping(value = "rsk/saveRskApprovalList", method = RequestMethod.PUT)
     public RskApprovalsListResponseDTO saveRskApprovalList(@RequestBody RskApprovalListSaveRequestDTO request) {
         RskApprovalsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"RSKfrmRskProcess1114"};
         try {
-            if (request != null && request.validate()) {
-                response = riskManagementService.saveApprovalList(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (request != null && request.validate()) {
+                    response = riskManagementService.saveApprovalList(request);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch(Exception e) {
             logger.error(e.getMessage(), e);

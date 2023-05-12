@@ -74,6 +74,7 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InvStateAllocStatInfoDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoResponseDTO;
@@ -461,6 +462,7 @@ public class TCMInventoryMasterService {
         TCMInventorySaveOrUpdateResponseDTO response = new TCMInventorySaveOrUpdateResponseDTO();
 
         TcmInventory reqInventory = req.getInventory();
+        String newLocationCode = reqInventory.getLocationCode();
 
         List<String> buList;
         try {
@@ -470,6 +472,18 @@ public class TCMInventoryMasterService {
         }
 
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(session, buList, reqInventory.getPartNumber(), reqInventory.getInventoryItemNumber(), null);
+        String previousLocationCode = null;
+        if(inventory != null) {
+            previousLocationCode = inventory.getLocationCode();
+        }
+
+        if(inventory != null && newLocationCode != null && !newLocationCode.equals(previousLocationCode)) {
+            TcmTransaction latestTransaction = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventory.getTransactionSn(), buList);
+            latestTransaction.setLocationCode(newLocationCode);
+            List<Object> updatedObjects = new ArrayList<>();
+            updatedObjects.add(latestTransaction);
+            temperatureControlledMaterialDAO.saveOrUpdateObjects(updatedObjects);
+        }
 
         if(inventory != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_INVENTORY");
@@ -2070,8 +2084,12 @@ public class TCMInventoryMasterService {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
         MaterialLabel label = new MaterialLabel();
-
-        label.setLotCode(isNullorEmpty(request.getSupplierLotCode()) ? "-" : request.getSupplierLotCode());
+        InvStateAllocStatInfoDTO invStateAllocStatInfoDTO = temperatureControlledMaterialDAO.getStatusDescOfInvStatAndAllocStat(request.getInventoryItemNumber(),
+                                                           request.getPartNumber(), request.getBusinessUnit());
+       label.setLotCode(isNullorEmpty(request.getSupplierLotCode()) ? "-" : request.getSupplierLotCode());
+        label.setInventoryStatus((invStateAllocStatInfoDTO.getInventoryStatus() == null ? "-": invStateAllocStatInfoDTO.getInventoryStatus()) + "/"
+                + (invStateAllocStatInfoDTO.getInvStatDescription() == null ? "-" :  invStateAllocStatInfoDTO.getInvStatDescription()));
+        label.setAllocationStatus((invStateAllocStatInfoDTO.getAllocationStatus() == null ? "-": invStateAllocStatInfoDTO.getAllocationStatus()) + "/" + (invStateAllocStatInfoDTO.getAllocStatDescription() == null ? "-" : invStateAllocStatInfoDTO.getAllocStatDescription()));
         if(isNullorEmpty(request.getSupplier())) {
             label.setManufacturer(request.getBusinessUnit());
         }
@@ -2339,6 +2357,42 @@ public class TCMInventoryMasterService {
 
             if(!isNull(imMaterialAllocation)) {
                 boolean isUpdated = populateImMateAllocOfMassUpdateByNewValue(imMaterialAllocation, req);
+                if(!isNullorEmpty(req.getMassComments())){
+                    String existingMemoText = "";
+                    if(!isNull(imMaterialAllocation.getCommentMtsn()) && imMaterialAllocation.getCommentMtsn() > 0){
+                        MemoRequestDTO memoReq = new MemoRequestDTO();
+                        memoReq.setBusinessUnit(req.getBusinessUnit());
+                        memoReq.setModuleType("TCM");
+                        memoReq.setMtsn(imMaterialAllocation.getCommentMtsn());
+                        memoReq.setrStatus("A");
+                        MemoResponseDTO memoRes = memoService.getMemoText(memoReq, req.getBusinessUnit());
+                        existingMemoText = (!isNull(memoRes)  && !isNull(memoRes.getMemoHtml())) ?  memoRes.getMemoHtml() : "";
+                        existingMemoText = existingMemoText.concat(" <br> <br>");
+                    }
+                    existingMemoText = existingMemoText.concat(req.getMassComments());
+                    imMaterialAllocation.setCommentMtsn(memoService.saveMemo("TCM", req.getBusinessUnit(), existingMemoText, imMaterialAllocation.getCommentMtsn()));
+                }
+
+                if(!isNull(req.getAttachmentGroup()) && req.getAttachmentGroup() > 0 ){
+                    AttachmentRequestDTO copyFromAttachmentDTO = new AttachmentRequestDTO();
+                    AttachmentRequestDTO copyToAttachmentDTO = new AttachmentRequestDTO();
+
+                    copyFromAttachmentDTO.setModuleType("TCM");
+                    copyFromAttachmentDTO.setrStatus("A");
+                    copyFromAttachmentDTO.setBusinessUnit(req.getBusinessUnit());
+                    copyFromAttachmentDTO.setAttachmentGrp(req.getAttachmentGroup());
+
+                    copyToAttachmentDTO.setModuleType("TCM");
+                    copyToAttachmentDTO.setrStatus("A");
+                    copyToAttachmentDTO.setBusinessUnit(imMaterialAllocation.getBusinessUnit());
+                    copyToAttachmentDTO.setAttachmentGrp(imMaterialAllocation.getAttachmentGrp() == null ? 0 : imMaterialAllocation.getAttachmentGrp() );
+
+                    AttachmentCopyRequestDTO copyAttachmentReq = new AttachmentCopyRequestDTO();
+                    copyAttachmentReq.setCopyFromAttachmentDTO(copyFromAttachmentDTO);
+                    copyAttachmentReq.setCopyToAttachmentDTO(copyToAttachmentDTO);
+                    Long  newAttachment = attachmentService.copyAttachments(copyAttachmentReq);
+                    imMaterialAllocation.setAttachmentGrp(newAttachment);
+                }
                 populateResponseObjectOfMassUpdateByImMat(respObj, imMaterialAllocation);
                 if(isUpdated) {
                     tcmInventoryDAO.saveOrUpdateMaterialAllocation(imMaterialAllocation, false);
@@ -2421,6 +2475,8 @@ public class TCMInventoryMasterService {
         respObj.setMatHandlingExpLifeDate(imMaterialAllocation.getMatHandlingExpLifeDate());
         respObj.setShelfLifeExpirationDate(imMaterialAllocation.getShelfLifeExpirationDate());
         respObj.setShelfLifeWipExpirationDate(imMaterialAllocation.getShelfLifeWipExpirationDate());
+        respObj.setAttachmentGrp(imMaterialAllocation.getAttachmentGrp());
+        respObj.setCommentMtsn(imMaterialAllocation.getCommentMtsn());
     }
 
     public boolean populateImMateAllocOfMassUpdateByNewValue(ImMaterialAllocation imMaterialAllocation, TCMViewAllocationMassUpdateRequestDTO req){

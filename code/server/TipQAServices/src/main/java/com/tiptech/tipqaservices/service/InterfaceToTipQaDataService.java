@@ -3538,7 +3538,7 @@ public class InterfaceToTipQaDataService {
                                 stgWoPickList.getHostOrganization(), businessUnit);
                         for (GWorkOrdersPickList woPickList : gWoPickLists) {
                             woPickList.setRStatus("I");
-                            stgWoPickListDAO.saveGWoPickList(gWoPickList, false, logId, agentInfo, logs);
+                            stgWoPickListDAO.saveGWoPickList(gWoPickList, logId, agentInfo, logs);
                         }
                     } else {
                         GWorkOrdersPickList woPickList = stgWoPickListDAO.getGWoPickList(stgWoPickList.getWorkOrder(),
@@ -3546,7 +3546,7 @@ public class InterfaceToTipQaDataService {
                         if (!isNull(woPickList)) {
                             woPickList.setRStatus("I");
 
-                            stgWoPickListDAO.saveGWoPickList(gWoPickList, false, logId, agentInfo, logs);
+                            stgWoPickListDAO.saveGWoPickList(gWoPickList, logId, agentInfo, logs);
                         }
                     }
                 }
@@ -3614,7 +3614,7 @@ public class InterfaceToTipQaDataService {
                     if (countReceiverRecord == 1 && !heatCodes.isEmpty()) {
                         gWoPickList.setHeatCode(heatCodes.get(0));
                     }
-                    saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo, logs);
+                    saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, logId, agentInfo, logs);
                     BigDecimal pickLostSequenceNo = gWoPickList.getPicklistSeqNo();
                     BigDecimal increment = new BigDecimal("0.001");
                     if (countReceiverRecord > 1) {
@@ -3625,7 +3625,7 @@ public class InterfaceToTipQaDataService {
                             pickLostSequenceNo = pickLostSequenceNo.add(increment);
                             newPickList.setPicklistSeqNo(pickLostSequenceNo);
                             newPickList.setGWorkOrdersPickListPk(0L);
-                            stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo, logs);
+                            stgWoPickListDAO.saveGWoPickList(newPickList, logId, agentInfo, logs);
                         }
                     }
                 } catch (Exception ex) {
@@ -7212,7 +7212,7 @@ public class InterfaceToTipQaDataService {
                         ", Receiver Num: " + stgReceiver.getReceiverNum() +
                         ". Unable to process since the receiving inspection has already been started.";
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, infoMsg, logs);
-                interfaceAgentNotificationService.handleAgentNotifications(infoMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                interfaceAgentNotificationService.handleAgentNotifications(infoMsg, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications(), true);
             }
             response = false;
         }

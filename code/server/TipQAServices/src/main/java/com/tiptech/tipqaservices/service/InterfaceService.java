@@ -518,12 +518,12 @@ public class InterfaceService {
     
     public BaseDTO changeAgentStatus(ChangeAgentStatusRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
-        GAgentStatus status = agentStatusDAO.getStatusByPK(request.getAgentStatusPk());
+        GAgentStatus status = request.getAgentStatusPk() > 0 ? agentStatusDAO.getStatusByPK(request.getAgentStatusPk()) : null;
         boolean isChangeStatus = true;
         
         boolean missingScheduleInformation = (Strings.isBlank(request.getScheduleType()) || Strings.isBlank(request.getScheduleInterval()));
-        boolean agentIsRunning = EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus());
-        boolean userTriesToActivate = EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus());
+        boolean agentIsRunning = ((status != null) && EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus()));
+        boolean userTriesToActivate = ((request.getStatus() != null) && EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus()));
 
         if (userTriesToActivate && missingScheduleInformation) {
             response.setMessage("MISSING_SCHEDULE_INFORMATION");
@@ -582,7 +582,6 @@ public class InterfaceService {
             bu.setOraPurchaseSupplierOnly(request.getOraPurchaseSupplierOnly());
             bu.setOraDeleteSupplier(request.getOraDeleteSupplier());
             bu.setOraVendorSupplierOnly(request.getOraVendorSupplierOnly());
-            
             SaveOrUpdateBusinessUnitRequestDTO saveBuRequestDto = new SaveOrUpdateBusinessUnitRequestDTO();
             bu.setIsCommentRevised("F");
             saveBuRequestDto.setBusinessUnitObj(bu);

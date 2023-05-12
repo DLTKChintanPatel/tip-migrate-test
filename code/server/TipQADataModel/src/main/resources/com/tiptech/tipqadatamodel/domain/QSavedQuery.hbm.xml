@@ -83,6 +83,12 @@ Contributor(s):
         <comment>Supervised Login Id: Denotes whether the query has associated login ids.</comment>
       </column>
     </property>
+
+    <property name="additionalProperties" type="string">
+      <column length="999999" name="ADDITIONAL_PROPERTIES">
+        <comment>Additional Properties of the Query that is saved </comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

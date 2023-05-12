@@ -27,6 +27,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+
 /**
  *
  * @author Ryali
@@ -39,10 +45,14 @@ public class DMCategoryController {
     @Autowired
     private DMCategoryService dmCategoryService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     //#DM CATEGORY CRUDE
     @RequestMapping(value = "dm/getDMCategoryList", method = RequestMethod.PUT)
     public DMCategoryListResponseDTO getDmCategory(@RequestBody DMCategoryRequestDTO req) {
         DMCategoryListResponseDTO response = null;
+        //this end-point is being called from tip-dm-document-find-form
         try {
             if (req != null && req.validate()) {
                 response = dmCategoryService.getDmCategory(req);
@@ -59,9 +69,15 @@ public class DMCategoryController {
     @RequestMapping(value = "/dm/deleteOrReactivateDmCategory", method = RequestMethod.PUT)
     public BaseDTO deleteOrReactivateDmCategory(@RequestBody DmCategoryDeleteOrReactivateRequestDTO req) {
         BaseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmCategoryCode649"};
         try {
-            if (req != null && req.validate()) {
-                response = dmCategoryService.deleteOrReactivateDmCategory(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmCategoryService.deleteOrReactivateDmCategory(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
@@ -75,9 +91,15 @@ public class DMCategoryController {
     @RequestMapping(value = "dm/updateDMCategory", method = RequestMethod.PUT)
     public DmCategoryUpdateResponseDTO updateDMCategory(@RequestBody DMCategoryUpdateRequestDTO req) {
         DmCategoryUpdateResponseDTO response = new DmCategoryUpdateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmCategoryCode649"};
         try {
-            if (req != null && req.validate()) {
-                response = dmCategoryService.updateDMCategory(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmCategoryService.updateDMCategory(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -92,9 +114,15 @@ public class DMCategoryController {
     @RequestMapping(value = "dm/getDMCatToApprovalList", method = RequestMethod.PUT)
     public DMCatToApprovalsListResponseDTO getDMCatToApprovalList(@RequestBody DMCategoryRequestDTO req) {
         DMCatToApprovalsListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmCategoryCode649"};
         try {
-            if (req != null && req.validate()) {
-                response = dmCategoryService.getDMCatToApprovalList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmCategoryService.getDMCatToApprovalList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -109,9 +137,15 @@ public class DMCategoryController {
     public DMCatToApprovalsUpdateResponseDTO updateDMCatToApproval(
             @RequestBody DMCatToApprovalsUpdateRequestDTO req) {
         DMCatToApprovalsUpdateResponseDTO response = new DMCatToApprovalsUpdateResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmCategoryCode649"};
         try {
-            if (req != null && req.validate()) {
-                response = dmCategoryService.updateDMCatToApprovals(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmCategoryService.updateDMCatToApprovals(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -125,8 +159,14 @@ public class DMCategoryController {
     public ResultDTO deleteDMCatToApprovalRecord(@RequestBody DmCatToApprovalsRequestDTO request) {
         ResultDTO response = new ResultDTO();
         boolean deleteResponse = false;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmCategoryCode649"};
         try {
-            deleteResponse = dmCategoryService.deleteDmCatToApproval(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                deleteResponse = dmCategoryService.deleteDmCatToApproval(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());

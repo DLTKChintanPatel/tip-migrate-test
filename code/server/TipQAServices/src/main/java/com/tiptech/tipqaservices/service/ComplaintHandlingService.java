@@ -611,6 +611,12 @@ public class ComplaintHandlingService {
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("customerType", validation.getText());
         }
+
+        validation = ValidationType.fromString(chType.getInstitutionValidate());
+        resultPair = validationService.validateInstitution(chRecord.getInstitution(), chRecord.getCustomerNumber(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("institution", validation.getText());
+        }
         
         validation = ValidationType.fromString(chType.getValidateFracasIdentifier());
         resultPair = validationService.validateFracasIdentifier(chRecord.getFracasIdentifier(), businessUnitList, validation);
@@ -3167,6 +3173,20 @@ public class ComplaintHandlingService {
     }
     
     private ChIdentification processChToWA(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, List<ChApprovals> approvalGroups, ChProcessToNextStatusRequestDTO req) throws Exception {
+        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
+        if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
+            response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            return chRecord;
+        }
+        else{
+            String resp = validateChProductComplaintData(chProductComplaintList, chTypeObj, req.isUserAcceptedAllWarnings());
+            if (!("".equals(resp))) {
+                response.setMessage(resp);
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return null;
+            }
+        }
         if(hasRequiredNc(chRecord, chTypeObj)){
             chRecord.setChStatus("WA");
             if (!isNull(approvalGroups) && !approvalGroups.isEmpty()) {
@@ -3819,7 +3839,8 @@ public class ComplaintHandlingService {
         if(chTypeExtObj.getUseEmailForCh() == null || chTypeExtObj.getUseEmailForCh().isEmpty()) {           
             chTypeExtObj.setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
         }
-        if("T".equals(chTypeExtObj.getUseEmailForCh())) {
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+        if("T".equals(chTypeExtObj.getUseEmailForCh()) && "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent())) {
             notificationTemplateService.writeEmailRecordForCh(chRecord, chTypeExtObj.getNotiTempltReassigned(),
                     req.getReassignComntText(),false, false, req.getCcLoginId(), false);
         }

@@ -233,20 +233,21 @@ public class GtReportService {
         } else{
             compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"assetHistory" + File.separator + "assetHistory.jasper";
         }
-        
+
         response = this.fillAssetHistory(compiledReportFilePath, req);
         return response;
     }
-    
-    public ReportResponseDTO fillCalibrationSchedule(String compiledReportFilePath, GtCalibrationScheduleDTO req) throws JRException { 
-        
+
+    public ReportResponseDTO fillCalibrationSchedule(String compiledReportFilePath, GtCalibrationScheduleDTO req) throws JRException {
+
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(req.getDateCreatedTo());
         String dateFrom = df.format(req.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
-        
+
         //List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> businessUnitList = Arrays.asList(req.getBusinessUnit());
+        List<String> childrenParentBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<CalibrationScheduleListDTO> reportList = new ArrayList<>();
         List<CalibrationScheduleDTO> scheduleGroups = gtReportsDAO.calibrationScheduleGroup(req, businessUnitList);
         Long totalCount = 0L;
@@ -261,7 +262,7 @@ public class GtReportService {
             } else {
                 tmp.setGroupType("");
             }
-            List<CalibrationScheduleObjDTO> objList = gtReportsDAO.calibrationScheduleObj(req, businessUnitList, grp.getGroupBy(), grp.getgType(), grp.getStockRoom());
+            List<CalibrationScheduleObjDTO> objList = gtReportsDAO.calibrationScheduleObj(req, businessUnitList, grp.getGroupBy(), grp.getgType(), grp.getStockRoom(), childrenParentBuList);
             for(CalibrationScheduleObjDTO obj : objList) {
                 totalCount = totalCount + obj.getCount();
             }
@@ -428,6 +429,7 @@ public class GtReportService {
         parameters.put("calibrationResult", gtsnRecord.getCalPassFail());
         parameters.put("serialNumber", gtsnRecord.getManufacturerSn());
         parameters.put("calibratedWithAdjustments", gtsnRecord.getCalAdjReq());
+        parameters.put("standardAssetHeader", "Equipment Used to Calibrate Asset");
 
         if(gtsnRecord.getCertReportMtsn() != null) {
             MemoRequestDTO certReportMemoReq = new MemoRequestDTO();
@@ -538,22 +540,23 @@ public class GtReportService {
         response = this.fillPmSchedule(compiledReportFilePath, req);
         return response;
     }
-    
-    public ReportResponseDTO fillPmSchedule(String compiledReportFilePath, GtPmScheduleDTO req) throws JRException { 
-        
+
+    public ReportResponseDTO fillPmSchedule(String compiledReportFilePath, GtPmScheduleDTO req) throws JRException {
+
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(req.getDateCreatedTo());
         String dateFrom = df.format(req.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
-        
+
         //List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<String> businessUnitList = Arrays.asList(req.getBusinessUnit());
+        List<String> childParentBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<PmScheduleListDTO> reportList = new ArrayList<>();
         List<PmScheduleDTO> scheduleGroups = gtReportsDAO.pmScheduleGroup(req, businessUnitList);
         Long totalCount = 0L;
         for(PmScheduleDTO grp : scheduleGroups){
             PmScheduleListDTO tmp = new PmScheduleListDTO(grp.getLocation(), grp.getLocationDesc(), grp.getgType(), grp.getStockRoom());
-            List<PmScheduleObjDTO> objList = gtReportsDAO.pmScheduleObj(req, businessUnitList, grp.getLocation(), grp.getgType(), grp.getStockRoom());
+            List<PmScheduleObjDTO> objList = gtReportsDAO.pmScheduleObj(req, businessUnitList, grp.getLocation(), grp.getgType(), grp.getStockRoom(), childParentBuList);
             for(PmScheduleObjDTO obj : objList) {
                 totalCount = totalCount + obj.getCount();
             }

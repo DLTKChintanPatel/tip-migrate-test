@@ -91,7 +91,6 @@ public class PartGroupService {
         } else {
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         PartGroupToCommonCriteriaListResponseDTO response = criteriaDAO.getPartGroupToCommonCriteriaList(request.getPartGroup(), businessUnits, null, userInfo.getMasterBusinessUnit());
 
         return response;

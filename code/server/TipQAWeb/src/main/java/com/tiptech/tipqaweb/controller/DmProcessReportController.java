@@ -19,6 +19,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 /**
  *
@@ -32,11 +37,20 @@ public class DmProcessReportController {
     @Autowired
     private DmProcessReportService dmProcessReportService;
 
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/dm/saveOrUpdateDmProcessReport", method = RequestMethod.PUT)
     public DmProcessReportResponseDTO saveOrUpdateDmProcessReport(@RequestBody DmProcessReportRequestDTO request) throws Throwable {
         DmProcessReportResponseDTO  response = new DmProcessReportResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDMRptSetup651"};
         try {
-            response = dmProcessReportService.saveOrUpdateDmProcessReport(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = dmProcessReportService.saveOrUpdateDmProcessReport(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DmProcessReportResponseDTO();
@@ -49,11 +63,15 @@ public class DmProcessReportController {
     @RequestMapping(value = "dm/deleteDmProcessReport", method = RequestMethod.PUT)
     public ResultDTO deleteDmProcessReport(@RequestBody DmProcessReport req) {
         ResultDTO response = new ResultDTO();
-
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDMRptSetup651"};
         try {
-
-            if (req != null) {
-                response = dmProcessReportService.deleteDmProcessReport(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    response = dmProcessReportService.deleteDmProcessReport(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
@@ -68,16 +86,20 @@ public class DmProcessReportController {
     public DmProcessReportResponseDTO getDmProcessReportList(@RequestBody DmProcessReportRequestDTO req) throws Exception {
        DmProcessReportResponseDTO dmProcessReportResponse = new DmProcessReportResponseDTO();
          List<DmProcessReport> dmProcessReportList = new ArrayList<>();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDMRptSetup651"};
         try {
-            if (req != null) {
-                dmProcessReportList = dmProcessReportService.getDmProcessReportList(req);
-                if(dmProcessReportList==null)
-                {
-                    dmProcessReportResponse.setMessage("NO RECORDS AVAILABL");
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null) {
+                    dmProcessReportList = dmProcessReportService.getDmProcessReportList(req);
+                    if (dmProcessReportList == null) {
+                        dmProcessReportResponse.setMessage("NO RECORDS AVAILABL");
+                    }
+                    dmProcessReportResponse.setDmProcessReportList(dmProcessReportList);
                 }
-                dmProcessReportResponse.setDmProcessReportList(dmProcessReportList);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             dmProcessReportResponse.setMessage(e.getMessage());
@@ -89,9 +111,15 @@ public class DmProcessReportController {
     @RequestMapping(value = "dm/getDmProcessHeaderList", method = RequestMethod.PUT)
     public StringListResponseDTO getDmProcessHeaderList(@RequestBody BusinessUnitOnlyRequestDTO req) {
         StringListResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"DMfrmDmType651"};
         try {
-            if(req != null && req.validate()) {
-                response = dmProcessReportService.getDmProcessHeaderList(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = dmProcessReportService.getDmProcessHeaderList(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
