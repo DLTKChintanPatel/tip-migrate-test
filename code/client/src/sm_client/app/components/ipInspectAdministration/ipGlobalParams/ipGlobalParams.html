@@ -21,7 +21,7 @@
                     <div class="col-md-2 col-sm-6" style="display: flex;">
                         <input type="text" [(ngModel)]="domain.selectedListRow.ipsetupSn" class="form-control" [disabled]="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'f461663a9006abce11bf1d30c323f4bddcd9bd3d7d06d10d88d031607cad9028:0')">
-                        <span *ngIf="domain.selectedListRow.ipsetupSn == domain.latestIpSetupSn" class="form-control-feedback" title="Download" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 8%; top: 10%;">
+                        <span *ngIf="domain.selectedListRow.ipsetupSn == domain.latestIpSetupSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 8%; top: 10%;">
                             <i class="glyphicon glyphicon-download-alt noMargin"></i>
                         </span>
                     </div>

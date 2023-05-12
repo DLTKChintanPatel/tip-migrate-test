@@ -9,7 +9,7 @@
                 <div class="col-md-2 col-sm-6" style="display: flex;">
                     <input type="text" [ngModel]="domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off" 
                     (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'ebfe349944a7816d26d542b7efb610dd16db89917b71c0958e5fed0d91e3806b:0')">
-                    <span *ngIf="domain.selectedListRow.snsetupSn == domain.latestSnSetupSn" class="form-control-feedback" title="Download" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 8%; top: 10%;">
+                    <span *ngIf="domain.selectedListRow.snsetupSn == domain.latestSnSetupSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 8%; top: 10%;">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
                     </span>
                 </div>

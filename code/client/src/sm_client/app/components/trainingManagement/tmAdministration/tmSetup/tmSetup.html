@@ -24,7 +24,7 @@
                 </div>
                 <div class="col-md-3 col-sm-3" style="display: flex;">
                     <input type="text" [(ngModel)]="domain.currentSelectedRecord.tmsetupSn" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:0')">
-                    <span *ngIf="domain.currentSelectedRecord.tmsetupSn == domain.latestTmSetupSn" class="form-control-feedback" title="Download" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 4%; top: 10%;">
+                    <span *ngIf="domain.currentSelectedRecord.tmsetupSn == domain.latestTmSetupSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 4%; top: 10%;">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
                     </span>
                 </div>
