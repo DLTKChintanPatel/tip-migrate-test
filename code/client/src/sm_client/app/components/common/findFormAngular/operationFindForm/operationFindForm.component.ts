@@ -381,6 +381,7 @@ export class OperationFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
+        this.setAppliesToCheckbox();
         this.findFormComponent.showFindForm();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

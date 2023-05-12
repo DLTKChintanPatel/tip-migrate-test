@@ -5051,7 +5051,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             return false;
                         }
                     }
-                    this.tipSharedService.angularDataService.nonconformSavedData.childNcCreating = false;
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     if (this.useDispositionManager) {
@@ -5141,6 +5140,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.displayErrorMessage(message);
                 } else {
                     this.ncLineItem.childNc = data.ncRecord;
+                    this.ncLineItemchildNc = data.ncRecord;
+                    this.updateUiElementDataSource();
                 }
             });
         }

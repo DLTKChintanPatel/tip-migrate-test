@@ -1058,13 +1058,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     canSplitRecord () {
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
-        //        if(dataGrid) {
-        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : null;
-        if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
-            return true;
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
+        if(dataGrid) {
+            let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : null;
+            if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
+                return true;
+            }
         }
-        //        }
         return false;
     }
 
@@ -3318,10 +3318,15 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         } );
     }
 
+    setTccData() {
+        
+    }
+
     createTcForNonTraceableIp () {
+        this.tccData = {};
         this.tccTopView = this.ipInspectResultService.getTccTop(this);
-        this.tccMiddleView = this.tcDetailService.getTccMiddle(this, true);
-        this.tccBottomView = this.tcDetailService.getTccBottom(this);
+        this.tccMiddleView = this.ipInspectResultService.getTccMiddle(this);
+        this.tccBottomView = this.ipInspectResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
         this.startCreateConfigForNonTraceableIp();
@@ -3330,7 +3335,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     startCreateConfigForNonTraceableIp () {
-        this.tccData = {};
         this.tccData.workOrder = this.domain.inspectDetails.ipRec.workOrder;
         this.tccData.partNumber = this.domain.inspectDetails.ipRec.partNumber;
         this.tccData.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';
