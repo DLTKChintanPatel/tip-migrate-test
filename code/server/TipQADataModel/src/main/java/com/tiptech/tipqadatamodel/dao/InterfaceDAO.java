@@ -124,7 +124,7 @@ public class InterfaceDAO extends BaseDAO {
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
 		
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("profileName", profileName);
         query.setParameter("businessUnit", businessUnit);
         Object queryResult = query.uniqueResult();
@@ -156,7 +156,7 @@ public class InterfaceDAO extends BaseDAO {
                 }
 		
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("mrpType", mrpType.getValue());
         if(mrpVersion != null) {
@@ -198,7 +198,7 @@ public class InterfaceDAO extends BaseDAO {
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("mrpType", mrpType.getValue());
         if(mrpVersion != null) {
@@ -242,7 +242,7 @@ public class InterfaceDAO extends BaseDAO {
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
 		
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
 
         List<Object[]> profiles = query.list();
@@ -315,7 +315,7 @@ public class InterfaceDAO extends BaseDAO {
         if (session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("mrpType", mrpType.getValue());
         if(businessUnits != null && !businessUnits.isEmpty()) {
             query.setParameter("businessUnits", businessUnits);
@@ -352,7 +352,7 @@ public class InterfaceDAO extends BaseDAO {
 		sql.append("  and P.MRP_TYPE IN (:mrpTypes)");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("mrpTypes", mrpTypes);
 
         List<Object[]> profiles = query.list();
@@ -483,7 +483,7 @@ public class InterfaceDAO extends BaseDAO {
                 sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 		
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
 
@@ -535,7 +535,7 @@ public class InterfaceDAO extends BaseDAO {
                 sql.append("order by INTERFACE_TYPE, AGENT_TYPE ");
 		
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("agentType", agentType);
         
@@ -576,7 +576,7 @@ public class InterfaceDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         logger.log(Level.DEBUG, "The query to update the agent status is : "+sql.toString());
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("Active", EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
         query.setParameter("currentDate", currentDate);
@@ -598,7 +598,7 @@ public class InterfaceDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         logger.log(Level.DEBUG, "The query to update the agent status is : "+sql.toString());
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("RunOnce", EnumTypes.BACKGROUND_AGENT_STATUS.RUNONCE.getValue());
         query.setParameter("Running", EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue());
@@ -708,7 +708,7 @@ public class InterfaceDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         logger.log(Level.DEBUG, "The getAgentsInfoByServer query is : "+sql.toString());
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
 
         if (mrpType != null) {
@@ -765,7 +765,7 @@ public class InterfaceDAO extends BaseDAO {
 		sql.append("where AGENT_STATUS_PK IN (:agentStatusPk) ");
 		
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("agentStatusPk", pkList);
 
         List<Object[]> agentsInfo = query.list();
@@ -858,15 +858,14 @@ public class InterfaceDAO extends BaseDAO {
     }
 
     public GHostTableDates getAgentHostTableDate(String businessUnit, String tableName, String interfaceTimeZoneId) {
-        
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GHostTableDates.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
         String[] tableNameList = tableName.split(",");
-        cr.add(Restrictions.in("tableName", tableNameList));
-        cr.addOrder(org.hibernate.criterion.Order.asc("dateModified"));
-        cr.setMaxResults(1);
-        GHostTableDates response = (GHostTableDates) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "tableName", tableNameList));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "dateModified"));
+        List<GHostTableDates> queryList = queryList(GHostTableDates.class, conditions, orders, 1);
+        GHostTableDates response = queryList.get(0);
         if (Objects.isNull(response)) {
             response = new GHostTableDates();
             response.setBusinessUnit(businessUnit);
@@ -980,7 +979,7 @@ public class InterfaceDAO extends BaseDAO {
         sql.append(" SELECT AGENT_SERVERS_PK FROM G_AGENT_SERVERS WHERE AGENT_SERVER = ");
         sql.append(" '" + agentServer + "'");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+        NativeQuery sqlQuery = session.createNativeQuery(sql.toString());
         List<Object[]> queryResult = sqlQuery.list();
         if (queryResult.size() > 0) {
             Object agentServerPkObj = queryResult.get(0);
@@ -1586,7 +1585,7 @@ public class InterfaceDAO extends BaseDAO {
         sql.append("  and SERVICE_TYPE = :serviceType \n");
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
 
