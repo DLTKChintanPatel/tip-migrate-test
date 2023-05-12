@@ -59,6 +59,7 @@ export class ItemMasterDomain extends EventQueueService<CustomerMasterDomainEven
     deleteDisable: boolean;
     recordCreationInProcess: boolean;
     accessType: string;
+    activeRecordsGrid?: boolean;
 
 
     buObject: BusinessUnitDTO;
