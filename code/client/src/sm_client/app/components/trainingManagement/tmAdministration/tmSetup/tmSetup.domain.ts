@@ -33,6 +33,7 @@ export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, an
     gridSettings: any;
     module: string;
     dataGrid: GridComponent;
+    latestTmSetupSn?: number;
 
     constructor () {
         super();

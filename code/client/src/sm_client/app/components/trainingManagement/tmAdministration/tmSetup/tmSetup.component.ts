@@ -3,10 +3,11 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { TmSetupDomain } from "./tmSetup.domain";
 import { TmSetupService } from "./tmSetup.service";
 import { TmSetupCommonController } from "./tmSetupCommon.controller";
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import $log from 'hlog';
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 
 @Component({
     selector: 'tm-setup',
@@ -19,6 +20,8 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     warningYesNoMessage: any;
     softWarningMessageClickYes: Function;
     softWarningMessageClickNo: Function;
+    
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(tmSetupService: TmSetupService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
 
@@ -250,5 +253,9 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 });
             }
         });
+    }
+
+    openDownloadModuleTypeSettingsModal(): void {
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("TM");
     }
 }

@@ -106,8 +106,27 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
                     this.gridDataSource.refreshMapSource();
                     this.domain.firstLoad = true;
                     this.gridListConfig = this.getListGridConfigs();
+                    this.getLatestRevisionSn();
                 }
             } );
+    }
+
+    
+    getLatestRevisionSn() {
+        let latestTmsetup = this.domain.originalGridData.reduce(this.getMax, null);
+        this.domain.latestTmSetupSn = latestTmsetup && latestTmsetup.tmsetupSn ? latestTmsetup.tmsetupSn : -1;
+    }
+
+    getMax(prev: ExtendedTmSetup, cur: ExtendedTmSetup): ExtendedTmSetup {
+        if(!prev && !cur && !prev.tmsetupSn && !cur.tmsetupSn) {
+            return null;
+        } else if(!prev || !prev.tmsetupSn) {
+            return cur;
+        } else if(!cur || !cur.tmsetupSn) {
+            return prev;
+        } else {
+            return prev.tmsetupSn > cur.tmsetupSn ? prev : cur;
+        }
     }
 
     updateGridRow() {
