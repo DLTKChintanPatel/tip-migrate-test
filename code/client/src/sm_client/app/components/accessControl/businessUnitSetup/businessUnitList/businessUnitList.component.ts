@@ -9,6 +9,7 @@ import { TipTreeListComponent } from "../../../tipBasicComponents/tip-tree-list/
 import { TipTreeListConfig } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 
 
 
@@ -22,8 +23,10 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
     businessUnitListTreeView: BusinessUnitDTO[];
     lastRowCLickedId: number;
     buListTreeOptions: TipTreeListConfig<BusinessUnitDTO>;
+    rerouteOnDoubleClick: boolean;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
 
     constructor(private businessUnitListService: BusinessUnitListService,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessunitSetupService: BusinessUnitSetupService) {
@@ -58,7 +61,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         } 
         this.businessUnitListTreeView = [];
         this.lastRowCLickedId = null;
-        
+        this.rerouteOnDoubleClick = true;        
     }
 
     loadData(): void {
@@ -155,10 +158,11 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         gridConfig.onRowClick = (e) => {
             $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                if (this.lastRowCLickedId == e.rowIndex) {
+                if (this.lastRowCLickedId == e.rowIndex && this.rerouteOnDoubleClick) {
                     this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.businessunitsetup.businessunitactivation");
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
+                    this.rerouteOnDoubleClick = true;
                 }
             }
         };
@@ -188,9 +192,10 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         } else {
             dataGrid.selectRows([ this.domain.currentBuRecord.businessUnit ], false);
         }
+    } 
+
+    openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
+        this.rerouteOnDoubleClick = false;
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('AC_BU', selectedModuleType);
     }
-
-    
-
-
 }
