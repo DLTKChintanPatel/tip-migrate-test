@@ -54,21 +54,21 @@ public class GCaCodeDAO extends BaseDAO {
     
     public List<GCaCode> getCaCodeForNc (List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCaCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("ncTrace","T"));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GCaCode> CaCode = cr.list();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncTrace","T"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<GCaCode> CaCode = queryList(GCaCode.class, conditions, session);
         return CaCode;
     }
     
     public List<GCaCode> getCaCodeForCh(List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCaCode.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("chTrace","T"));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GCaCode> CaCode = cr.list();   
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "chTrace","T"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<GCaCode> CaCode = queryList(GCaCode.class, conditions, session);
         return CaCode;
     }
 

@@ -1,10 +1,12 @@
 // LINT_TAG 311A1B5D8DEF90D43098A420039B49903722368A9C1AEDF0469566211A2431A3
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
+import java.text.SimpleDateFormat;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.query.NativeQuery;
@@ -166,5 +168,44 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
     public String getInterfaceTimeZoneId(AgentInfoDTO agentInfo) {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         return interfaceProfile.getTimeZoneId();
+    }
+
+    public Boolean isViewVersionMatch(SessionFactory sessionFactory,
+                                      String viewName, Date lastRan, AgentInfoDTO agentInfo, String mainfestViewVersion) {
+        Boolean isViewVersionMatched = true;
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT TIPQA_VIEW_VERSION FROM ");
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        sql = appendLastRun(sql, lastRan);
+        Session session = null;
+        List<String> hostRecords;
+        try {
+            session = sessionFactory.openSession();
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+            String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
+            if("MSSQL".equals(databaseType)) {
+                SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
+                String lastRanString = dateFormatter.format(lastRan);
+                query.setParameter("lastRan", lastRanString);
+            } else {
+                query.setParameter("lastRan", lastRan);
+            }
+            hostRecords = query.list();
+            if (hostRecords.size()> 0 && hostRecords.get(0) != null ) {
+                String viewVersion =  hostRecords.get(0);
+                if (viewVersion.equals(mainfestViewVersion)) {
+                    isViewVersionMatched =true;
+                } else {
+                    isViewVersionMatched = false;
+                }
+            }
+            return isViewVersionMatched;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
     }
 }

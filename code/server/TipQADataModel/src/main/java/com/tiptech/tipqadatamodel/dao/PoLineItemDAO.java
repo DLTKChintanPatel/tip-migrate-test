@@ -39,7 +39,7 @@ public class PoLineItemDAO extends BaseDAO{
       
         List<RiPoLineItemDTO> response = new ArrayList<>();
          StringBuilder sql = new StringBuilder(512);
-         sql.append("SELECT RI_PO_LINE_ITEM.PO_NUMBER, \n");
+         sql.append("SELECT DISTINCT RI_PO_LINE_ITEM.PO_NUMBER, \n");
          sql.append("RI_PO_LINE_ITEM.RELEASE_NUM, \n");
          sql.append("RI_PO_LINE_ITEM.PO_LINE, \n");
          sql.append("RI_PO_LINE_ITEM.PART_NUMBER, \n");

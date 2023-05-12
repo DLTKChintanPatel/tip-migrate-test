@@ -75,6 +75,8 @@ import org.springframework.stereotype.Repository;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
+import javax.servlet.ServletContext;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Blob;
@@ -263,6 +265,31 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View: " + viewName + " is missing", logs);
                         return false;
                     }
+                    String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatchMainView = isViewVersionMatch(sessionFactoryORA, "TIPQA_MBOM_V", lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchMainView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View Error: " + "TIPQA_MBOM_V" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
+                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, "TIPQA_MBOM_DV", lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchDeletionView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM Deletion View Error: " + "TIPQA_MBOM_DV" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        }
+                    }
+
+                    if (agentOptions.explodeBOM && !StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatchRedesView = isViewVersionMatch(sessionFactoryORA, "TIPQA_MBOM_RDES_V", lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchRedesView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM View Error: " + "TIPQA_MBOM_RDES_V" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
+                        Boolean viewVersionMatchRedesDeletionView = isViewVersionMatch(sessionFactoryORA, "TIPQA_MBOM_RDES_DV", lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchRedesDeletionView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM Deletion View Error: " + "TIPQA_MBOM_RDES_DV" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        }
+                    }
+
 
                     if (!isDeletionViewPresent || (agentOptions.explodeBOM && !isRedesDeletionViewPresent)) {
                         String viewName = isDeletionViewPresent ? "TIPQA_MBOM_DV" : "TIPQA_MBOM_RDES_DV";
@@ -480,6 +507,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Commodity agent Error: " + mainViewName + " not found");
                         return false;
                     }
+                    String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatch) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Commodity agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
+                    }
                     List<Object[]> hostCommodities = getHostCommodities(session, mainViewName, lastRan, agentOptions.commCode);
                     currentDate = lastRan;
 
@@ -573,10 +608,25 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Item Master agent Error: " + mainViewName + " not found");
                         return false;
                     }
+                    String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatchItemMasterView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchItemMasterView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
+                    }
+
                     boolean itemCostViewPresent = isViewPresent(sessionFactoryORA, itemCostViewName, agentInfo);
                     if(!itemCostViewPresent) {
                         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                                 "Item Master agent Warning: " + itemCostViewName + " not found");
+                    }
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatchItemMasterCategoryView = isViewVersionMatch(sessionFactoryORA, "TIPQA_ITEM_CATEGORY_V", lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchItemMasterCategoryView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Item Master agent Warning: " + itemCostViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        }
                     }
                     getItamMasterSql(sql, agentOptions, mainViewName, itemCostViewPresent);
                     NativeQuery  query = session.createNativeQuery(sql.toString());
@@ -780,6 +830,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         List<String> processedWorkOrder = new ArrayList<>();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
         long logId = interfaceAgentLogDTO.getLogId();
         int totalProcessedSn = 0;
 
@@ -864,11 +915,25 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Work Order agent Error: " + mainViewName + " not found");
                         return false;
                     }
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatchMainView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchMainView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
+                    }
                     boolean contractViewPresent = isViewPresent(sessionFactoryORA, contractViewName, agentInfo);
                     if (!contractViewPresent) {
                         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Work Order agent Error: " + contractViewName + " not found");
                         return false;
+                    }
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatchContractView = isViewVersionMatch(sessionFactoryORA, contractViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchContractView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order agent Error: " + contractViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
                     }
 
                     NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1005,7 +1070,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 // WO Operations
                 if (agentOptions.activateWORouting != null && agentOptions.activateWORouting == true && isNull(subAgentWorkOrder)) {
-                    processSubAgentOperations(interfaceAgentLogDTO);
+                    processSubAgentOperations(interfaceAgentLogDTO, manifestViewVersion);
                 }
 
                 if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData() != null && agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 1 && isNull(subAgentWorkOrder)) {
@@ -1086,6 +1151,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
         Date lastRan = null;
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
 
@@ -1112,8 +1178,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     return false;
                 }
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, routeViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionMatch) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order Customer agent Error: " + routeViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
+                }
                 String deletionViewName = "TIPQA_WO_ROUTING_DV";
                 Boolean routingDeletionViewPresent = isViewPresent(sessionFactoryORA, deletionViewName, agentInfo);
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionMatchRoutingDeletionView = isViewVersionMatch(sessionFactoryORA, deletionViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionMatchRoutingDeletionView) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order Customer agent Error: " + deletionViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                    }
+                }
                 woRoutingSql.append("   ) ");
 
                 List<Object[]> hostWoRouting = getHostWorkOrderRoutings(session, routeViewName, lastRan, deletionViewName,
@@ -1255,7 +1334,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         long logId = interfaceAgentLogDTO.getLogId();
         OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
-
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
         try {
 
             StgBomUpper lastStgUpperProcessed = new StgBomUpper();
@@ -1286,6 +1365,30 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String viewName = !isMainViewPresent ? "TIPQA_WOBOM_V" : "TIPQA_WOBOM_RDES_V";
                         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM View: " + viewName + " is missing");
                         return false;
+                    }
+
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        // chcek version of TIPQA_WOBOM_V view
+                        Boolean viewVersionMatchWOBom = isViewVersionMatch(sessionFactoryORA, "TIPQA_WOBOM_V", lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchWOBom) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM View Error: " + "TIPQA_WOBOM_V" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
+                        // chcek version of TIPQA_WOBOM_DV view
+                        Boolean viewVersionMatchWOBomDel = isViewVersionMatch(sessionFactoryORA, "TIPQA_WOBOM_DV", lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchWOBomDel) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM View Error: " + "TIPQA_WOBOM_V" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
+
+                        if (agentOptions.explodeBOM) {
+                            // chcek version of TIPQA_WOBOM_RDES_V view
+                            Boolean viewVersionMatchWOBomRdes = isViewVersionMatch(sessionFactoryORA, "TIPQA_WOBOM_RDES_V", lastRan, agentInfo, manifestViewVersion);
+                            if (!viewVersionMatchWOBomRdes) {
+                                agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order BOM View Error: " + "TIPQA_WOBOM_V" + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                                return false;
+                            }
+                        }
                     }
 
                     if (!isDeletionViewPresent) {
@@ -1480,6 +1583,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         long logId = interfaceAgentLogDTO.getLogId();
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
         List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(agentInfo.getBusinessUnit());
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit(), businessUnitList);
         if (itemMaster == null) {
@@ -1520,7 +1624,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     + " ORGANIZATION_ID,\n"
                     + " WIP_ENTITY_ID,\n"
                     + " WORK_ORDER,\n"
-                    + " OP_DATETIME\n"
+                    + " OP_DATETIME,\n"
+                    + " TIPQA_VIEW_VERSION\n"
                     + " FROM TIPQA_SN_ASSIGN_DJ_V \n"
                     + " WHERE WORK_ORDER = :workOrder \n"
                     + " AND ORGANIZATION_ID IN (:orgIds)");
@@ -1543,7 +1648,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 List<StgSerialAssign> oracleSnList = new ArrayList<>();
                 List<StgSerialAssign> finalSnList = new ArrayList<>();
-
+                if (!StringHelper.isNullorEmpty(manifestViewVersion) && viewSnList.size() > 0 && viewSnList.get(0) != null) {
+                    Object[] hostRecord = viewSnList.get(0);
+                    String viewVersion = (String) hostRecord[9];
+                    if (!manifestViewVersion.equals(viewVersion)) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "WOSnAssign subagent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
+                }
                 if ("3".equals(workOrder.getWorkOrderType())) {
                     if (viewSnList != null && !viewSnList.isEmpty()) {
                         oracleSnViewToIntDomainList(viewSnList, oracleSnList, workOrder, workOrderType, buObject, snSetup, itemMaster, agentInfo);
@@ -1599,7 +1711,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
-
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign", logs);
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
@@ -1650,6 +1762,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "SerialNumberForWorkOrderWipOperation Error: " + mainViewName + " not found");
                 return false;
+            }
+            if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                if (!viewVersionMatch) {
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "SerialNumberForWorkOrderWipOperation Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                    return false;
+                }
             }
             NativeQuery query = session.createNativeQuery(sql.toString());
 
@@ -1813,6 +1932,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_PICK_LIST", interfaceTimeZoneId);
         lastRan = hostDateObj.getDateModified();
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
 
         OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
@@ -1869,6 +1989,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "WoPickList Subagent Error: " + mainViewName + " not found");
                     return false;
+                }
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionMatch) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "WoPickList Subagent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
                 }
 
                 NativeQuery query = session.createNativeQuery(woPicklistSql.toString());
@@ -2081,12 +2208,27 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + mainViewName + " not found", logs);
                     return false;
                 }
+                String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionMatch) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL Agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
+                }
                 String categoryViewName = "TIPQA_CATEGORIES_V";
                 boolean categoryViewPresent = isViewPresent(sessionFactoryORA, categoryViewName, agentInfo);
                 if(!categoryViewPresent) {
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "ASL agent Error: View " + categoryViewName + " not found", logs);
 
+                }
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, categoryViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionMatch) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL Agent Error: " + categoryViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
                 }
 
                 NativeQuery aslQuery = session.createNativeQuery(aslSql.toString());
@@ -2247,6 +2389,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL agent Error: " + mainViewName + " not found", logs);
                         return false;
                     }
+                    String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatch) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ASL Agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
+                    }
+
                     NativeQuery query = session.createNativeQuery(sql.toString());
                     query.setParameter("lastRan", lastRan);
                     currentDate = lastRan;
@@ -2350,7 +2501,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         GBusinessUnit gBusinessUnit =  businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
-
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
         try {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor");
             Date lastRan = null;
@@ -2381,6 +2532,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                          agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: " + mainViewName + " not found");
                         return false;
+                    }
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatch) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
                     }
 
                     List<String> operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
@@ -2440,8 +2598,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             logs.clear();
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor");
 
-            response = processSubAgentVendorSite(sessionFactoryORA, agentInfo, agentOptions, logId, logs, gBusinessUnit) && response;
-            response = processSubAgentVendorSiteContact(sessionFactoryORA, agentInfo, agentOptions, logId, logs);
+            response = processSubAgentVendorSite(sessionFactoryORA, agentInfo, agentOptions, logId, logs, gBusinessUnit, manifestViewVersion) && response;
+            response = processSubAgentVendorSiteContact(sessionFactoryORA, agentInfo, agentOptions, logId, logs, manifestViewVersion);
 
         } catch (Exception ex) {
             logExceptionForAgent(ex, "InterfaceOracleToTipQaDAO.processAgentVendor", interfaceAgentLogDTO);
@@ -2494,7 +2652,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
     private Boolean processSubAgentVendorSite(SessionFactory sessionFactoryORA, AgentInfoDTO agentInfo, OracleToQAOptions agentOptions,
-                                           long logId, List<AgentLogDTO> logs, GBusinessUnit gBusinessUnit) throws IOException, SQLException {
+                                           long logId, List<AgentLogDTO> logs, GBusinessUnit gBusinessUnit, String manifestViewVersion) throws IOException, SQLException {
         Boolean response = false;
         Date lastRan = null;
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -2514,6 +2672,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: " + mainViewName + " not found");
                     return false;
+                }
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionMatch) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
                 }
                 List<String> operatingUnits = getOperatingUnits(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                 if(operatingUnits.isEmpty()) {
@@ -2606,7 +2771,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private Boolean processSubAgentVendorSiteContact(SessionFactory sessionFactoryORA, AgentInfoDTO agentInfo, OracleToQAOptions agentOptions,
-                                                     long logId, List<AgentLogDTO> logs) throws Exception {
+                                                     long logId, List<AgentLogDTO> logs, String manifestViewVersion) throws Exception {
         Boolean response = false;
         Date lastRan = null;
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -2628,6 +2793,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Vendor agent Error: " + mainViewName + " not found");
                     return false;
+                }
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionMatch) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Vendor agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
                 }
                 if(isNull(agentOptions.organizationID)){
                     agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -2751,6 +2923,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Project agent Error: " + mainViewName + " not found");
                         return false;
+                    }
+                    String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatch) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Project agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
                     }
                     List<String> orgIds = getOrganizationIds(sessionFactoryORA ,agentOptions.organizationID.split(";"));
                     List<Object[]> hostProjects = getHostProjects(session, mainViewName, lastRan, orgIds);
@@ -2882,6 +3062,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                            "Customer agent Error: " + mainViewName + " not found");
                         return false;
                     }
+                    String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatch) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
+                    }
+
                     List<String> operatingUnits = new ArrayList<>();
                     if (!agentOptions.organizationID.isEmpty()) {
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
@@ -2930,10 +3119,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
             // CUSTOMER SITES
-            response = processSubAgentCustomerSites(sessionFactoryORA, agentInfo, logId, logs) && response;
+            response = processSubAgentCustomerSites(sessionFactoryORA, agentInfo, logId, logs, interfaceAgentLogDTO.getManifestOracleViewVersion()) && response;
 
             // CUSTOMER SITE CONTACTS
-            response = processSubAgentCustomerSiteContact(sessionFactoryORA, agentInfo, logId, logs) && response;
+            response = processSubAgentCustomerSiteContact(sessionFactoryORA, agentInfo, logId, logs, interfaceAgentLogDTO.getManifestOracleViewVersion()) && response;
 
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentCustomer", interfaceAgentLogDTO);
@@ -2976,7 +3165,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private Boolean processSubAgentCustomerSites(SessionFactory sessionFactoryORA, AgentInfoDTO agentInfo, long logId,
-                                                 List<AgentLogDTO> logs) throws SQLException {
+                                                 List<AgentLogDTO> logs, String manifestViewVersion) throws SQLException {
         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Sites", logs);
         Date lastRan = null;
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
@@ -2996,6 +3185,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Customer agent Error: " + mainViewName + " not found");
                     return false;
+                }
+
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionMatch) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
                 }
                 List<Object[]> hostCustomerSites = getHostCustomerSites(session, mainViewName, lastRan);
                 currentDate = lastRan;
@@ -3069,7 +3266,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         sql.append(" EMAIL_ADDRESS, ");
         sql.append(" PHONE_NUMBER, ");
         sql.append(" PHONE_TYPE, ");
-        sql.append(" PRIMARY_FLAG FROM ");
+        sql.append(" PRIMARY_FLAG FROM, ");
+        sql.append(" TIPQA_VIEW_VERSION ");
         sql.append(viewName);
         sql.append(" where 1=1 ");
         if (StringUtils.isNotEmpty(agentOptions.custSiteContactPhoneType) || StringUtils.isNotEmpty(agentOptions.custSiteContactFaxType)) {
@@ -3087,7 +3285,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
 
-    private Boolean processSubAgentCustomerSiteContact(SessionFactory sessionFactoryORA, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws SQLException {
+    private Boolean processSubAgentCustomerSiteContact(SessionFactory sessionFactoryORA, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String manifestViewVersion) throws SQLException {
         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site Contract", logs);
         Date lastRan = null;
         Boolean response = false;
@@ -3112,6 +3310,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
 
                 List<Object[]> hostCustomerSiteContacts = getHostCustomerSiteContact(session, mainViewName, lastRan, agentOptions);
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Object[] hostRecord = hostCustomerSiteContacts.get(0);
+                    String viewVersion = (String) hostRecord[30];
+                    if (!manifestViewVersion.equals(viewVersion)) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Customer agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
+                }
                 currentDate = lastRan;
 
                 for (Object[] queryResult : hostCustomerSiteContacts) {
@@ -3298,7 +3504,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
 
-    private Boolean processSubAgentPoQualityClause(SessionFactory sessionFactoryORA, OracleToQAOptions agentOptions, AgentInfoDTO agentInfo, long logId) throws Exception {
+    private Boolean processSubAgentPoQualityClause(SessionFactory sessionFactoryORA, OracleToQAOptions agentOptions, AgentInfoDTO agentInfo, long logId, String manifestViewVersion) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
         List<String> attachmentCategory = getAttachmentCategory(agentOptions.attachmentCategories.split(";"));
         if (agentOptions.organizationID.isEmpty()) {
@@ -3326,6 +3532,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     return false;
                 }
 
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionMatchMainView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionMatchMainView) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Clause agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
+                }
                 List<String> organizationIds = new ArrayList<String>();
                 List<String> operatingUnits = new ArrayList<String>();
                 if (!isNull(agentOptions.attachmentOrganization)) {
@@ -3431,6 +3644,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
 
         try{
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
@@ -3458,13 +3672,26 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 "Po Line agent Error: " + mainViewName + " not found");
                         return false;
                     }
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatchPOLineView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchPOLineView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
+                    }
+
                     String poAttachmentViewName = "TIPQA_PO_ATTACHMENTS_V";
                     boolean poAttachmentViewPresent = isViewPresent(sessionFactoryORA, poAttachmentViewName, agentInfo);
                     if(!poAttachmentViewPresent) {
                         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "PoLine agent Error: PO attachment view " + poAttachmentViewName + " not found");
                     }
-
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatchPOAttachmentView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchPOAttachmentView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "PoLine agent Error: PO attachment view " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        }
+                    }
                     List<String> organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if (organizationIds.isEmpty()) {
                         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -3610,7 +3837,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Line Item");
 
             //po line item clause
-            processSubAgentPoLineItemClause(sessionFactoryORA, agentOptions, agentInfo, logId);
+            processSubAgentPoLineItemClause(sessionFactoryORA, agentOptions, agentInfo, logId, manifestViewVersion);
 
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentPoLine", interfaceAgentLogDTO);
@@ -3620,7 +3847,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    private void processSubAgentPoLineItemClause(SessionFactory sessionFactoryORA, OracleToQAOptions agentOptions, AgentInfoDTO agentInfo, long logId)throws Exception {
+    private void processSubAgentPoLineItemClause(SessionFactory sessionFactoryORA, OracleToQAOptions agentOptions, AgentInfoDTO agentInfo, long logId, String manifestViewVersion)throws Exception {
         Date lastRan = null;
         String interfaceTimeZoneId = getInterfaceTimeZoneId(agentInfo);
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "PO_LINE_CLAUSE", interfaceTimeZoneId);
@@ -3640,6 +3867,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 String deleteViewName = "TIPQA_PO_ATTACHMENTS_DV";
                 boolean deleteViewPresent = isViewPresent(sessionFactoryORA, deleteViewName, agentInfo);
                 if (deleteViewPresent) {
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatchPOAttachDeleteView = isViewVersionMatch(sessionFactoryORA, deleteViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchPOAttachDeleteView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line agent Error: " + deleteViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return;
+                        }
+                    }
+
                     deletionCheckSql.append("SELECT count(*) FROM user_views WHERE view_name = 'TIPQA_PO_ATTACHMENTS_DV'");
                     NativeQuery deletionCheckQuery = session.createNativeQuery(deletionCheckSql.toString());
                     BigDecimal totalViews = (BigDecimal) deletionCheckQuery.uniqueResult();
@@ -3792,6 +4027,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
         try {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Routing");
 
@@ -3825,10 +4061,24 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                            "Routing agent Error: " + mainViewName + " not found");
                         return false;
                     }
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatch) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
+                    }
                     Boolean deletionViewExists = isViewPresent(sessionFactoryORA, deletionViewName, agentInfo);
                     if(!deletionViewExists) {
                         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Routing agent Error: " + "TIPQA_ROUTING_DV" + " not found");
+                    }
+
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatchDeletionView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, deletionViewName);
+                        if (!viewVersionMatchDeletionView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Routing agent Error: " + deletionViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        }
                     }
 
                     Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
@@ -3896,7 +4146,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
             // process Operations SubAgent
-            processSubAgentOperations(interfaceAgentLogDTO);
+            processSubAgentOperations(interfaceAgentLogDTO, manifestViewVersion);
 
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceOracleToTipQaDAO.processAgentRouting", interfaceAgentLogDTO);
@@ -3929,7 +4179,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         return query.list();
     }
 
-    public Boolean processSubAgentOperations(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+    public Boolean processSubAgentOperations(InterfaceAgentLogDTO interfaceAgentLogDTO, String manifestViewVersion) throws Exception {
         // OPERATION
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
@@ -3964,6 +4214,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                            "Operations Subagent Error: " + mainViewName + " not found");
                         return false;
+                    }
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatch) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Operations Subagent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
                     }
                     orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     List<Object[]> hostOperations = getHostOperations(session, mainViewName, lastRan, agentOptions, orgIds);
@@ -4029,7 +4286,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         long logId = interfaceAgentLogDTO.getLogId();
         OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
-
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
         try {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Customer", logs);
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -4063,6 +4320,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Work Order Customer agent Error: " + mainViewName + " not found");
                         return false;
+                    }
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatch) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order Customer agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
                     }
                     NativeQuery query = session.createNativeQuery(sql.toString());
 
@@ -4161,6 +4425,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
 
         try {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder", logs);
@@ -4188,6 +4453,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!mainViewPresent) {
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Repair Order agent Error: " + mainViewName + " not found", logs);
                         return false;
+                    }
+
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatch) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Repair Order agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
                     }
 
                     List<Object[]> hostRepairOrders = getHostRepiarOrders(session, mainViewName, lastRan, agentOptions);
@@ -4260,6 +4533,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
 
         try {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Receiver");
@@ -4271,10 +4545,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            response = processSubAgentShipmentLocation(agentInfo,sessionFactoryORA,agentOptions,logId); /// dev + testing complete
-            response = processSubAgentReceiver(agentInfo,sessionFactoryORA,agentOptions,logId, false);
+            response = processSubAgentShipmentLocation(agentInfo,sessionFactoryORA,agentOptions,logId, manifestViewVersion); /// dev + testing complete
+            response = processSubAgentReceiver(agentInfo,sessionFactoryORA,agentOptions,logId, false, manifestViewVersion);
             if (agentOptions.activateReceiverInternal != null && agentOptions.activateReceiverInternal == true) {
-                response = processSubAgentReceiver(agentInfo,sessionFactoryORA,agentOptions,logId, true);
+                response = processSubAgentReceiver(agentInfo,sessionFactoryORA,agentOptions,logId, true, manifestViewVersion);
             }
 
 
@@ -4334,7 +4608,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private Boolean processSubAgentShipmentLocation(AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
-                                                    OracleToQAOptions agentOptions, long logId) throws Exception {
+                                                    OracleToQAOptions agentOptions, long logId, String manifestViewVersion) throws Exception {
         Boolean response = false;
         Date lastRan = null;
         SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
@@ -4376,6 +4650,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     return false;
                 }
 
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionMatch = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionMatch) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Shipment Location Subagent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
+                }
 
                 currentDate = lastRan;
                 List<Object[]> hostLocationCodes = getHostLocationCodes(session, mainViewName, lastRan);
@@ -4424,7 +4705,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private Boolean processSubAgentReceiver(AgentInfoDTO agentInfo, SessionFactory sessionFactoryORA,
-                                            OracleToQAOptions agentOptions, long logId, Boolean isSalesOrder) throws Exception {
+                                            OracleToQAOptions agentOptions, long logId, Boolean isSalesOrder, String manifestViewVersion) throws Exception {
         Boolean response = false;
         Date lastRan = null;
         SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
@@ -4472,12 +4753,29 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                        "Receiver Subagent Error: " + mainViewName + " not found");
                     return false;
                 }
+
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionMatchMainView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionMatchMainView) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Subagent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
+                }
+
                 String categoryViewName = "TIPQA_CATEGORIES_V";
                 boolean categoryViewPresent = isViewPresent(sessionFactoryORA, categoryViewName, agentInfo);
                 if (!categoryViewPresent) {
                     agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Receiver Subagent Error: Category view " + categoryViewName + " not found");
                     return false;
+                }
+
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionCategoryView = isViewVersionMatch(sessionFactoryORA, categoryViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionCategoryView) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Subagent Error: Category view " + categoryViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
                 }
 
                 String projectViewName = "TIPQA_RI_PROJECT_V";
@@ -4502,6 +4800,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "Receiver Subagent Error: Receiver Distribution  view " + rcvDistributionViewName + " not found");
                     return false;
+                }
+
+                if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                    Boolean viewVersionRcvDistributionView = isViewVersionMatch(sessionFactoryORA, rcvDistributionViewName, lastRan, agentInfo, manifestViewVersion);
+                    if (!viewVersionRcvDistributionView) {
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Receiver Subagent Error: Receiver Distribution  view " + rcvDistributionViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                        return false;
+                    }
                 }
 
                 List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
@@ -4910,6 +5216,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     private String getSerialNumberViewColums(String viewName) {
         StringBuilder viewColumns = new StringBuilder(1024);
         if("TIPQA_INTERNAL_RCVR_TRANSACT_V".equals(viewName)) {
+            viewColumns.append(" TIPQA_VIEW_VERSION, ");
             viewColumns.append(" RECEIPT_NUM, ");
             viewColumns.append(" TRANSACTION_TYPE, ");
             viewColumns.append(" ORGANIZATION_CODE, ");
@@ -4920,6 +5227,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             viewColumns.append(" SERIAL_NUM, ");
             viewColumns.append(" VENDOR_LOT_NUM ");
         } else if("TIPQA_RECEIVER_TRANSACT_V".equals(viewName)) {
+            viewColumns.append(" TIPQA_VIEW_VERSION, ");
             viewColumns.append(" LAST_UPDATE_DATE, ");
             viewColumns.append(" RECEIPT_NUM, ");
             viewColumns.append(" ORGANIZATION_ID, ");
@@ -5295,6 +5603,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
         Boolean response = false;
         try {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Inventory Transactions");
@@ -5356,6 +5665,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                                 "Inventory agent Error: " + mainViewName + " not found");
                         return false;
+                    }
+                    if (!StringHelper.isNullorEmpty(manifestViewVersion)) {
+                        Boolean viewVersionMatchMainView = isViewVersionMatch(sessionFactoryORA, mainViewName, lastRan, agentInfo, manifestViewVersion);
+                        if (!viewVersionMatchMainView) {
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Inventory agent Error: " + mainViewName + ": TIPQA Oracle view version mismatch. Please contact your administrator.", logs);
+                            return false;
+                        }
                     }
                     List<String> organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     if (organizationIds.isEmpty()) {
@@ -5640,6 +5956,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         Boolean response = false;
         AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
         long logId = interfaceAgentLogDTO.getLogId();
+        String manifestViewVersion = interfaceAgentLogDTO.getManifestOracleViewVersion();
         try{
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
@@ -5647,7 +5964,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Clause");
 
             //quality Clause
-            response = processSubAgentPoQualityClause(sessionFactoryORA, agentOptions, agentInfo, logId);
+            response = processSubAgentPoQualityClause(sessionFactoryORA, agentOptions, agentInfo, logId, manifestViewVersion);
 
             agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Po Clause");
 

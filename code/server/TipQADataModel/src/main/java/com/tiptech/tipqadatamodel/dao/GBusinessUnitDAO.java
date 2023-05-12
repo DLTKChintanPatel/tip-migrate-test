@@ -6,7 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AmCommCrit;
+import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -19,6 +23,12 @@ import org.hibernate.criterion.Subqueries;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 
 
 /**
@@ -34,25 +44,27 @@ public class GBusinessUnitDAO {
     
     public GBusinessUnit getBusinessUnitObjectFromBUString(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
-        Projection proj = Projections.max("businessUnitRev");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));    
-        maxRevisionQuery.setProjection(proj);      
-        
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
-       
-        List<GBusinessUnit> gBusinessUnitList = cr.list();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GBusinessUnit> criteria = builder.createQuery(GBusinessUnit.class);
+        Root<GBusinessUnit> root = criteria.from(GBusinessUnit.class);
+
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<GBusinessUnit> subRoot = subquery.from(GBusinessUnit.class);
+        subquery.select(builder.max(subRoot.get("businessUnitRev"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("businessUnitRev"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GBusinessUnit> gBusinessUnitList = session.createQuery(criteria).getResultList();
 
         if ( gBusinessUnitList.isEmpty()){
             GBusinessUnit gBusinessUnit = new GBusinessUnit();
             gBusinessUnit.setBusinessUnit(businessUnit);
             return gBusinessUnit;
         } else {
-            return (GBusinessUnit)gBusinessUnitList.get(0);
+            return gBusinessUnitList.get(0);
         }
-            
     }    
 }

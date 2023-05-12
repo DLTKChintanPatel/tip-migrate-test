@@ -62,13 +62,13 @@ public class GApprovalGroupsDAO extends BaseDAO{
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
-        Criteria cr = session.createCriteria(GApprGroups.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (StringUtils.isNotEmpty(rstatus)) {
-            cr.add(Restrictions.eq("RStatus", rstatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rstatus));
         }
-        cr.add(Restrictions.eq("approvalGroup", approvalGroup));
-        List<GApprGroups> glist = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "approvalGroup", approvalGroup));
+        List<GApprGroups> glist = queryList(GApprGroups.class, conditions, session);
         if(glist == null || glist.isEmpty()) {
             return null;
         }

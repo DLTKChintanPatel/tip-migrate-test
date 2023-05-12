@@ -29,6 +29,7 @@ public class PersonnelIdResponseDTO {
     private String email;
     private long tmPersonnelPk;
     private long tmPersonnelBumPk;
+    private String loginIdAlias;
 
     public PersonnelIdResponseDTO(Object[] element) {
         this.personnelId = (String)element[0];
@@ -50,6 +51,7 @@ public class PersonnelIdResponseDTO {
         this.email = (String)element[16];
         this.tmPersonnelPk = ((Number)element[17]).longValue();
         this.tmPersonnelBumPk = ((Number)element[18]).longValue();
+        this.loginIdAlias = (String) element[19];
     }
     
     
@@ -205,6 +207,13 @@ public class PersonnelIdResponseDTO {
     public void setTmPersonnelBumPk(long tmPersonnelBumPk) {
         this.tmPersonnelBumPk = tmPersonnelBumPk;
     }
-    
-    
+
+
+    public String getLoginIdAlias() {
+        return loginIdAlias;
+    }
+
+    public void setLoginIdAlias(String loginIdAlias) {
+        this.loginIdAlias = loginIdAlias;
+    }
 }

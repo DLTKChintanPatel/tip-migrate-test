@@ -1462,9 +1462,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             String viewStr = "TIPQA_WORK_ORDER_V";
             String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
 
-            Date lastRan = null;
+            Date lastRan = dateUtils.atStartOfDay();
             Date hostRecordDate = null;
-            lastRan = dateUtils.atStartOfDay();
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(agentInfo.getBusinessUnit());
 

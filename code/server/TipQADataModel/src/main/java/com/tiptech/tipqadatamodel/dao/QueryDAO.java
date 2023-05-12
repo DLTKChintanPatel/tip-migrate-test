@@ -48,6 +48,7 @@ import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -238,14 +239,39 @@ public class QueryDAO extends BaseDAO {
                 dto.setModalName( (String) item[5] );
                 dto.setForceUpper( "T".equals((String) item[6]) );
                 dto.setDbField((String)item[7]);
-                response.add( dto );
+                if(isValidDataSegmentRelation(dto, queryType)) {
+                    response.add(dto);
+                }
             }
             
             QueryDAO.fieldMap.put( queryType, response );
         }
         return response;
     }
-    
+
+    boolean isValidDataSegmentRelation(QFieldDTO singleField, String queryType) {
+        if(!"CUSTOM_GROUP".equals(singleField.getGroupingKey()) || !isDashBoardQueryModule(queryType)) {
+            return true;
+        }
+
+        if(singleField.getDbField().contains(getCustomTableName(queryType))) {
+            return true;
+        }
+        return false;
+    }
+
+    String getCustomTableName(String module) {
+        return module + "_CUSTOM_DATA";
+    }
+
+    boolean isDashBoardQueryModule(String module) {
+        List<String> modules = Arrays.asList("APQ", "NC", "IP", "RI", "CM", "RSK", "AM", "CA", "FME");
+        if(modules.contains(module)) {
+            return true;
+        }
+        return false;
+    }
+
     public List<QOperation> getQueryOps(Set<String> needed) throws Exception {
         List<QOperation> response = new ArrayList<>();
 

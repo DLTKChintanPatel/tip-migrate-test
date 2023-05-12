@@ -11,6 +11,8 @@ package com.tiptech.tipqadatamodel.domain;
  * @author mob
  */
 public class SrVendorRateActivity extends DomainBase {
+
+    private long srVendorRateActivityPk;
     private String ratingType;
     private String VNumber;
     private String siteCode;
@@ -23,6 +25,10 @@ public class SrVendorRateActivity extends DomainBase {
     private String poActivity;
     private String ncActivity;
     private long rateFk;
+
+    public long getSrVendorRateActivityPk() { return srVendorRateActivityPk; }
+
+    public void setSrVendorRateActivityPk(long srVendorRateActivityPk) { this.srVendorRateActivityPk = srVendorRateActivityPk; }
 
     public String getRatingType() {
         return ratingType;
