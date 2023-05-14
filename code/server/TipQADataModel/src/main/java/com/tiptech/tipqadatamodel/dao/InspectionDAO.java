@@ -75,10 +75,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.text.SimpleDateFormat;
@@ -241,11 +238,10 @@ public class InspectionDAO extends BaseDAO {
     }
     
     public IpFirstReceipt getIpFirstReceipt(Session session, long ipFirstReceiptPk ) {
-//        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpFirstReceipt.class );
-        cr.add( Restrictions.eq( "ipFirstReceiptPk", ipFirstReceiptPk ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipFirstReceiptPk", ipFirstReceiptPk));
         
-        IpFirstReceipt ipFirstReceipt = (IpFirstReceipt) cr.uniqueResult();
+        IpFirstReceipt ipFirstReceipt = querySingle(session, IpFirstReceipt.class, conditions);
         return ipFirstReceipt;
     }
 
@@ -255,14 +251,13 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public IpFirstReceipt getIpFirstReceipt( Session session, long ipFirstRecptId, Long revision, String businessUnit ) {
-        Criteria cr = session.createCriteria( IpFirstReceipt.class );
-        cr.add( Restrictions.eq( "ipFirstRecptId", ipFirstRecptId ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipFirstRecptId", ipFirstRecptId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if ( revision != null ) {
-            cr.add( Restrictions.eq( "revision", revision ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
         }
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-
-        IpFirstReceipt ipFirstReceipt = (IpFirstReceipt) cr.uniqueResult();
+        IpFirstReceipt ipFirstReceipt = querySingle(session, IpFirstReceipt.class, conditions);
         return ipFirstReceipt;
     }
 
@@ -365,15 +360,14 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public IpResult getIpResult ( String businessUnit, long ipsn, String critCode, long critSn, String critType ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpResult.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "ipsn", ipsn ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        cr.add( Restrictions.eq( "critType", critType ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critType", critType));
 
-        IpResult ipResult = (IpResult) cr.uniqueResult();
+        IpResult ipResult = querySingle(IpResult.class, conditions);
         return ipResult;
     }
 
@@ -390,16 +384,15 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpResultAudit> getIpResultAudit ( String businessUnit, long ipsn, String critCode, long critRev, long critSn, String critType ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpResultAudit.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "ipsn", ipsn ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critRev", critRev ) );
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        cr.add( Restrictions.eq( "critType", critType ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critType", critType));
 
-        List<IpResultAudit> ipResultAuditList = cr.list();
+        List<IpResultAudit> ipResultAuditList = queryList(IpResultAudit.class, conditions);
         return ipResultAuditList;
     }
     
@@ -539,13 +532,10 @@ public class InspectionDAO extends BaseDAO {
     }
     
     public long getGHostTransPk(Session session, GHostTrans gHostTrans) {
-        if(session == null) {
-            session = sessionFactory.getCurrentSession();
-        }
-        Criteria cr = session.createCriteria( GHostTrans.class );
-        cr.add( Restrictions.eq( "transId", gHostTrans.getTransId() ) );
-        cr.add( Restrictions.eq( "businessUnit", gHostTrans.getBusinessUnit() ) );
-        gHostTrans = (GHostTrans) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", gHostTrans.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transId", gHostTrans.getTransId()));
+        gHostTrans = querySingle(GHostTrans.class, conditions);
         return gHostTrans.getGHostTransPk();
     }
 
@@ -604,21 +594,19 @@ public class InspectionDAO extends BaseDAO {
     }
     
     public GHostReceiverStatus getGHostReceiverStatus ( String businessUnit, long risn ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GHostReceiverStatus.class );
-        cr.add( Restrictions.eq( "risn", risn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        GHostReceiverStatus gHostTrans = (GHostReceiverStatus) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "risn", risn));
+        GHostReceiverStatus gHostTrans = querySingle(GHostReceiverStatus.class, conditions);
         return gHostTrans;
     }
 
     public GHostTransactStatus getGHostTransactStatus ( String businessUnit, long risn, long hostSerialLotSubKey) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GHostTransactStatus.class );
-        cr.add( Restrictions.eq( "risn", risn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "hostSerialLotSubKey", hostSerialLotSubKey ) );
-        List<GHostTransactStatus> gHostTransactStatus = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "risn", risn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "hostSerialLotSubKey", hostSerialLotSubKey));
+        List<GHostTransactStatus> gHostTransactStatus = queryList(GHostTransactStatus.class, conditions);
         if(gHostTransactStatus == null || gHostTransactStatus.size() == 0) {
             return null;
         }
@@ -648,22 +636,11 @@ public class InspectionDAO extends BaseDAO {
 
     }
 
-    public GHostTrans getGHostTrans ( String businessUnit, long ipsn ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GHostTrans.class );
-        cr.add( Restrictions.eq( "inspId", ipsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        GHostTrans gHostTrans = (GHostTrans) cr.uniqueResult();
-        return gHostTrans;
-    }
-
     public GHostTransDisp getGHostTransDisp ( String businessUnit, long transId, String serialNum ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GHostTransDisp.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "transId", transId ) );
-        //cr.add(Restrictions.eq("serialNum", serialNum));  //Not needed. 
-        GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "transId", transId));
+        GHostTransDisp gHostTransDisp = querySingle(GHostTransDisp.class, conditions);
         return gHostTransDisp;
     }
     
@@ -673,50 +650,54 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public IpRecord getIpRecord ( Session session, String businessUnit, long ipsn ) {
-        Criteria cr = session.createCriteria( IpRecord.class );
-        cr.add( Restrictions.eq( "ipsn", ipsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        IpRecord ipRecord = (IpRecord) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        IpRecord ipRecord = querySingle(IpRecord.class, conditions);
         return ipRecord;
     }
 
     public List<IpFirstReceipt> getFaiIpRecords ( String partNumber, String partRevision, String operationCode, List<String> buList ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpFirstReceipt.class );
-        cr.add( Restrictions.eq( "partNumber", partNumber ) );
-        cr.add( Restrictions.in( "businessUnit", buList ) );
-        //can create reinspects so we only care about the most max fai
-        DetachedCriteria maxId = DetachedCriteria.forClass(IpFirstReceipt.class);
-        Projection proj = Projections.max("ipFirstReceiptPk");
-        maxId.add( Restrictions.eq( "partNumber", partNumber ) );
-        maxId.add( Restrictions.in( "businessUnit", buList ) );
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<IpFirstReceipt> criteria = builder.createQuery(IpFirstReceipt.class);
+        Root<IpFirstReceipt> ipFirstReceiptRoot = criteria.from(IpFirstReceipt.class);
+
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<IpFirstReceipt> subIpFirstReCritRoot = subquery.from(IpFirstReceipt.class);
+
+        List<Predicate> subPredicates = new ArrayList<>();
+        subPredicates.add(builder.equal(subIpFirstReCritRoot.get("partNumber"), partNumber));
+        subPredicates.add(builder.in(subIpFirstReCritRoot.get("businessUnit")).value(buList));
         if ( StringUtils.isNotEmpty( partRevision ) ) {
-            maxId.add( Restrictions.eq( "partRevision", partRevision ) );
+            subPredicates.add(builder.equal(subIpFirstReCritRoot.get("partRevision"), partRevision));
         }
         if ( StringUtils.isNotEmpty( operationCode ) ) {
-            maxId.add( Restrictions.eq( "operationCode", operationCode ) );
+            subPredicates.add(builder.equal(subIpFirstReCritRoot.get("operationCode"), operationCode));
         }
-        maxId.setProjection(proj);
+        subquery.select(builder.max(subIpFirstReCritRoot.get("ipFirstReceiptPk"))).where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])));
 
-        cr.add( Property.forName("ipFirstReceiptPk").eq(maxId) ).list();
-
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(ipFirstReceiptRoot.get("partNumber"), partNumber));
+        predicates.add(builder.in(ipFirstReceiptRoot.get("businessUnit")).value(buList));
         if ( StringUtils.isNotEmpty( partRevision ) ) {
-            cr.add( Restrictions.eq( "partRevision", partRevision ) );
+            predicates.add(builder.equal(ipFirstReceiptRoot.get("partRevision"), partRevision));
         }
         if ( StringUtils.isNotEmpty( operationCode ) ) {
-            cr.add( Restrictions.eq( "operationCode", operationCode ) );
+            predicates.add(builder.equal(ipFirstReceiptRoot.get("operationCode"), operationCode));
         }
-        List<IpFirstReceipt> list = cr.list();
+        predicates.add(builder.equal(ipFirstReceiptRoot.get("ipFirstReceiptPk"), subquery));
+        criteria.select(ipFirstReceiptRoot).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<IpFirstReceipt> list = session.createQuery(criteria).getResultList();
         return list;
     }
 
     public IpRecordAudit getIpRecordAudit ( String businessUnit, long ipsn, long revision ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpRecordAudit.class );
-        cr.add( Restrictions.eq( "ipsn", ipsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "revision", revision ) );
-        IpRecordAudit ipRecordAudit = (IpRecordAudit) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
+        IpRecordAudit ipRecordAudit = querySingle(IpRecordAudit.class, conditions);
         return ipRecordAudit;
     }
     
@@ -746,11 +727,10 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpResult> getIpResultList ( String businessUnit, long ipsn ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpResult.class );
-        cr.add( Restrictions.eq( "ipsn", ipsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        List<IpResult> ipResultList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<IpResult> ipResultList = queryList(IpResult.class, conditions);
         return ipResultList;
     }
     
@@ -795,19 +775,18 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpResult> getIpResultList ( String businessUnit, long ipsn, Map<String, Object> criteria ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpResult.class );
-        cr.add( Restrictions.eq( "ipsn", ipsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
         Iterator it = criteria.entrySet().iterator();
         while ( it.hasNext() ) {
             Map.Entry pair = (Map.Entry) it.next();
             System.out.println( pair.getKey() + " = " + pair.getValue() );
-            cr.add( Restrictions.eq( (String) pair.getKey(), pair.getValue() ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, (String) pair.getKey(), pair.getValue()));
         }
 
-        List<IpResult> ipResultList = cr.list();
+        List<IpResult> ipResultList = queryList(IpResult.class, conditions);
         if ( ipResultList == null ) {
             ipResultList = new ArrayList<>();
         }
@@ -1341,27 +1320,43 @@ public class InspectionDAO extends BaseDAO {
 
     public List<Long> getWorkOrderIpsnList ( String businessUnit, String workOrder, String operationCode, Long stepOrder, Long stepOrderSub ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpRecord.class );
+        StringBuilder sql = new StringBuilder();
 
-        cr.setProjection( Projections.property( "ipsn" ) );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        sql.append(" SELECT IPSN ");
+        sql.append(" FROM IP_RECORD ");
+        sql.append(" WHERE WORK_ORDER = :workOrder ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND R_STATUS = 'A' ");
+
         if(!isNull(operationCode)) { // should not be null as the column is not nullable
-            cr.add( Restrictions.eq( "operationCode", operationCode ) );
+            sql.append(" AND OPERATION_CODE = :operationCode ");
         }
         if (isNull(stepOrder)) {
-            cr.add( Restrictions.isNull( "stepOrder" ) );
+            sql.append(" AND STEP_ORDER IS NULL ");
         } else {
-            cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
+            sql.append(" AND STEP_ORDER = :stepOrder ");
         }
         if (isNull(stepOrderSub)) {
-            cr.add( Restrictions.isNull( "stepOrderSub" ) );
+            sql.append(" AND STEP_ORDER_SUB IS NULL ");
         } else {
-            cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
+            sql.append(" AND STEP_ORDER_SUB = :stepOrderSub ");
         }
 
-        List<Long> inspections = cr.list();
+        NativeQuery query = session.createNativeQuery (sql.toString());
+
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        if(!isNull(operationCode)) {
+            query.setParameter("operationCode", operationCode);
+        }
+        if(!isNull(stepOrder)) {
+            query.setParameter("stepOrder", stepOrder);
+        }
+        if(!isNull(stepOrderSub)) {
+            query.setParameter("stepOrderSub", stepOrderSub);
+        }
+
+        List<Long> inspections = (List<Long>)query.list();
         if ( inspections == null ) {
             inspections = new ArrayList<>();
         }
@@ -1370,31 +1365,36 @@ public class InspectionDAO extends BaseDAO {
 
     public List<Long> getIpSnList ( String businessUnit, String workOrder, String operation, Long stepOrder, Long subStepOrder ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpRecord.class );
+        StringBuilder sql = new StringBuilder();
 
-        cr.setProjection( Projections.property( "ipsn" ) );
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "operationCode", operation ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", subStepOrder ) );
-        cr.add( Restrictions.ne( "inspStatus", "C" ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        sql.append(" SELECT IPSN ");
+        sql.append(" FROM IP_RECORD ");
+        sql.append(" WHERE WORK_ORDER = :workOrder ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND OPERATION_CODE = :operationCode ");
+        sql.append(" AND STEP_ORDER = :stepOrder ");
+        sql.append(" AND STEP_ORDER_SUB = :stepOrderSub ");
+        sql.append(" AND R_STATUS = 'A' ");
+        sql.append(" AND INSP_STATUS = 'C' ");
 
-        List<Long> inspections = cr.list();
+        NativeQuery query = session.createNativeQuery (sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("operationCode", operation);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", subStepOrder);
+
+        List<Long> inspections = (List<Long>)query.list();
 
         return inspections;
     }
 
     public List<IpResult> getIpTransactCriteria ( String businessUnit, Long ipsn ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpResult.class );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
 
-        //cr.setProjection(Projections.property("critCode"));
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "ipsn", ipsn ) );
-
-        List<IpResult> criteria = cr.list();
+        List<IpResult> criteria = queryList(IpResult.class, conditions);
 
         return criteria;
     }
@@ -1404,12 +1404,11 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpTransact> getIpTransactionData ( List<String> businessUnit, List<Long> ipsn , Session session) {
-        Criteria cr = session.createCriteria( IpTransact.class );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
-        cr.add( Restrictions.in( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.in( "ipsn", ipsn ) );
-
-        List<IpTransact> transact = cr.list();
+        List<IpTransact> transact = queryList(IpTransact.class, conditions);
         return transact;
     }
     
@@ -1462,52 +1461,40 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public int getOpenInspectionCount ( String workOrder, String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpRecord.class
-        );
-
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
         String inspStatuses[] = { "W", "S" };
 
-        cr.add( Restrictions.in( "inspStatus", inspStatuses ) );
+        conditions.add(new QueryCondition(ConditionType.IN, "inspStatus", inspStatuses));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-
-        int openInspectionCount = cr.list().size();
+        int openInspectionCount = queryList(IpRecord.class, conditions).size();
 
         return openInspectionCount;
     }
 
     public List<IpRecord> getIpRecord ( String workOrder, String businessUnit, String operationCode, Long stepOrder ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpRecord.class
-        );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
 
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-
-        List<IpRecord> ipRecordList = cr.list();
+        List<IpRecord> ipRecordList = queryList(IpRecord.class, conditions);
 
         return ipRecordList;
     }
 
     public IpRecord getOneIpRecord ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpRecord.class
-        );
-
-        cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
-        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
-
-        IpRecord ipRecord = (IpRecord) cr.uniqueResult();
-
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", stepOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", stepOrderSub));
+        IpRecord ipRecord = querySingle(IpRecord.class, conditions);
         return ipRecord;
     }
 
@@ -1563,19 +1550,18 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<GOperationStatus> getGOperationStatusForRI ( List<String> businessUnits, String allowRiUseCriteriaStatus ) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria( GOperationStatus.class );
-        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
-        cr.add( Restrictions.eq( "appliesToRi", "T" ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "appliesToRi", "T" ));
 
         if ( "T".equals( allowRiUseCriteriaStatus ) ) {
-            cr.add( Restrictions.eq( "excludeCriteriaReportsRi", "F" ) );
-            cr.add( Restrictions.eq( "suppressCriteriaMeasureRi", "F" ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "excludeCriteriaReportsRi", "F" ));
+            conditions.add(new QueryCondition(ConditionType.EQ, "suppressCriteriaMeasureRi", "F" ));
         }
-        cr.addOrder( Property.forName( "statusCode" ).asc() );
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "statusCode"));
 
-        List<GOperationStatus> gOperationStatusList = (List) cr.list();
+        List<GOperationStatus> gOperationStatusList = queryList(GOperationStatus.class, conditions, orders);
         return gOperationStatusList;
     }
     
@@ -1602,12 +1588,12 @@ public class InspectionDAO extends BaseDAO {
 
     public IpType getIpType ( String typeCode, long typeRev, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpType.class );
-        cr.add( Restrictions.eq( "typeCode", typeCode ) );
-        cr.add( Restrictions.eq( "typeRev", typeRev ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeCode", typeCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "typeRev", typeRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
-        IpType ipType = (IpType) cr.uniqueResult();
+        IpType ipType = querySingle(IpType.class, conditions);
         return ipType;
     }
 
@@ -2066,54 +2052,48 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpCriteriaIntfc> getDefaultCriteria ( String businessUnit, String inspectionType ) {
-        List<IpCriteriaIntfc> criteriaList = new ArrayList();
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpCriteria.class );
-
-        cr.add( Restrictions.eq( "critCode", "DFLT" ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<IpCriteriaIntfc> criteriaIntfcList = new ArrayList<>();
+        List<IpCriteria> criteriaList;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", "DFLT"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
 
         switch ( inspectionType ) {  //JPC 6/16/16  ID#32853
             case "L":
-                cr.add( Restrictions.eq( "lotByLot", "T" ) );
+                conditions.add(new QueryCondition(ConditionType.EQ, "lotByLot", "T"));
                 break;
             case "E":
-                cr.add( Restrictions.eq( "engineering", "T" ) );
+                conditions.add(new QueryCondition(ConditionType.EQ, "engineering", "T"));
                 break;
             case "R":
-                cr.add( Restrictions.eq( "rework", "T" ) );
+                conditions.add(new QueryCondition(ConditionType.EQ, "rework", "T"));
                 break;
             default:
-                cr.add( Restrictions.eq( "lotByLot", "T" ) );
+                conditions.add(new QueryCondition(ConditionType.EQ, "lotByLot", "T"));
                 logger.error( "InspectionType is not L, E, or R in get Default Criteria." );
                 break;
         }
 
-        criteriaList = cr.list();
-        return criteriaList;
+        criteriaList = queryList(IpCriteria.class, conditions);
+        criteriaIntfcList.addAll(criteriaList);
+        return criteriaIntfcList;
     }
+
 
     public IpCommCritIntfc getCriteria ( String critCode, Long critRev, String businessUnit ) {
         return getCriteria( critCode, critRev, businessUnit, false );
     }
 
     public IpCommCritIntfc getCriteria ( String critCode, Long critRev, String businessUnit, boolean useHistory ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = null;
-
-        if ( useHistory ) {
-            cr = session.createCriteria( IpCommCritHist.class );
-        } else {
-            cr = session.createCriteria( IpCommCrit.class );
-        }
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critRev", critRev ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         IpCommCritIntfc ipCommCrit = null;
         if ( useHistory ) {
-            ipCommCrit = (IpCommCritHist) cr.uniqueResult();
+            ipCommCrit = querySingle(IpCommCritHist.class, conditions);
         } else {
-            ipCommCrit = (IpCommCrit) cr.uniqueResult();
+            ipCommCrit = querySingle(IpCommCrit.class, conditions);
         }
         return ipCommCrit;
     }
@@ -2123,22 +2103,15 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public RiCommCritIntfc getSiCommCriteria ( String critCode, Long critRev, String businessUnit, boolean useHistory ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = null;
-
-        if ( useHistory ) {
-            cr = session.createCriteria( RiCommCritHist.class );
-        } else {
-            cr = session.createCriteria( RiCommCrit.class );
-        }
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critRev", critRev ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         RiCommCritIntfc riCommCrit = null;
         if ( useHistory ) {
-            riCommCrit = (RiCommCritIntfc) (RiCommCritHist) cr.uniqueResult();
+            riCommCrit = querySingle(RiCommCritHist.class, conditions);
         } else {
-            riCommCrit = (RiCommCrit) cr.uniqueResult();
+            riCommCrit = querySingle(RiCommCrit.class, conditions);
         }
         return riCommCrit;
     }
@@ -2148,111 +2121,93 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public IpCriteriaIntfc getCriteria ( long critSn, Long critRev, String businessUnit, boolean useHistory ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = null;
-
-        if ( useHistory ) {
-            cr = session.createCriteria( IpCriteriaHist.class );
-        } else {
-            cr = session.createCriteria( IpCriteria.class );
-        }
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        cr.add( Restrictions.eq( "critRev", critRev ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         IpCriteriaIntfc ipCriteria = null;
         if ( useHistory ) {
-            ipCriteria = (IpCriteriaHist) cr.uniqueResult();
+            ipCriteria = querySingle(IpCriteriaHist.class, conditions);
         } else {
-            ipCriteria = (IpCriteria) cr.uniqueResult();
+            ipCriteria = querySingle(IpCriteria.class, conditions);
         }
+
         return ipCriteria;
     }
 
     public RiCriteria getSiCriteria ( long critSn, Long critRev, String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = null;
-
-        cr = session.createCriteria( RiCriteria.class );
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        cr.add( Restrictions.eq( "critRev", critRev ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         RiCriteria riCriteria = null;
 
-        riCriteria = (RiCriteria) cr.uniqueResult();
+        riCriteria = querySingle(RiCriteria.class, conditions);
         return riCriteria;
     }
 
     public List<IpNumResult> getIpNumResultByIPSN ( long ipsn, String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpNumResult.class );
-        cr.add( Restrictions.eq( "ipsn", ipsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        return cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return queryList(IpNumResult.class, conditions);
     }
 
     public List<RiNumResult> getRiNumResultByRISN ( long risn, String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( RiNumResult.class );
-        cr.add( Restrictions.eq( "risn", risn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        return cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "risn", risn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return queryList(RiNumResult.class, conditions);
     }
 
     public List<IpNumResult> getIpNumResultByCrit ( long ipsn, String businessUnit, String critCode, long critSn, String critType ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpNumResult.class );
-        cr.add( Restrictions.eq( "ipsn", ipsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        cr.add( Restrictions.eq( "critType", critType ) );
-        return cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critType", critType));
+        return queryList(IpNumResult.class, conditions);
     }
 
     public List<RiNumResult> getRiNumResultByCrit ( long risn, String businessUnit, String critCode, long critSn, String critType ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( RiNumResult.class );
-        cr.add( Restrictions.eq( "risn", risn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        cr.add( Restrictions.eq( "critType", critType ) );
-        return cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "risn", risn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critType", critType));
+        return queryList(RiNumResult.class, conditions);
     }
 
     public IpNumResult getIpNumResult ( long numResultSn, String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpNumResult.class );
-        cr.add( Restrictions.eq( "numResultSn", numResultSn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        IpNumResult ipNumResult = (IpNumResult) cr.uniqueResult();
-        return ipNumResult;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "numResultSn", numResultSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return querySingle(IpNumResult.class, conditions);
     }
 
     public RiNumResult getRiNumResult ( long numResultSn, String businessUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( RiNumResult.class );
-        cr.add( Restrictions.eq( "numResultSn", numResultSn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        RiNumResult riNumResult = (RiNumResult) cr.uniqueResult();
-        return riNumResult;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "numResultSn", numResultSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return querySingle(RiNumResult.class, conditions);
     }
 
     public List<IpTransact> getIpTransactsByMRP ( long ipsn, String businessUnit, String mrpStatus ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpTransact.class );
-        cr.add( Restrictions.eq( "ipsn", ipsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipsn", ipsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         if ( !isNullorEmpty( mrpStatus ) ) {
-            cr.add( Restrictions.eq( "mrpStatus", mrpStatus ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "mrpStatus", mrpStatus));
         }
-        List<IpTransact> ipTransacts = cr.list();
+        List<IpTransact> ipTransacts = queryList(IpTransact.class, conditions);
         return ipTransacts;
     }
 
@@ -2274,12 +2229,12 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpType> getIpTypes ( String busUnit ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpType.class );
-        cr.add( Restrictions.eq( "businessUnit", busUnit ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        cr.addOrder( Order.asc( "typeOrder" ) );
-        List<IpType> ipTypes = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "typeOrder"));
+        List<IpType> ipTypes = queryList(IpType.class, conditions, orders);
         if ( ipTypes == null ) {
             ipTypes = new ArrayList<>();
         }
@@ -2287,45 +2242,30 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpFirstReceipt> getIpFaiDetailList ( List<String> businessUnits,String firstArticleKeyRel, String partNumber, String operationCode ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpFirstReceipt.class );
-        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
-        cr.add( Restrictions.eq( "partNumber", partNumber ) );
         //O is operation and part number, Else P is just part number
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         if("O".equals(firstArticleKeyRel)) {
-            cr.add(Restrictions.eq("operationCode", operationCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
         }
-        List<IpFirstReceipt> response = cr.list();
+        List<IpFirstReceipt> response = queryList(IpFirstReceipt.class, conditions);
         return response;
     }
 
     public boolean isIPHasDestroyedSerialNumber ( String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpTransact.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "serialNum", serialNumber ) );
-        cr.add( Restrictions.eq( "mrpStatus", "D" ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", serialNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "mrpStatus", "D"));
         if ( "P".equals( snUniqueOrSnPn ) ) {
-            cr.add( Restrictions.eq( "partNumber", partNumber ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
         }
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        List<IpTransact> ipTransactList = (List<IpTransact>) cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<IpTransact> ipTransactList = queryList(IpTransact.class, conditions);
         return ( ipTransactList.size() > 0 );
     }
 
-    public boolean isIPHasScrappedSerialNumber ( String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpTransact.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "serialNum", serialNumber ) );
-        cr.add( Restrictions.eq( "mrpStatus", "S" ) );
-        if ( "P".equals( snUniqueOrSnPn ) ) {
-            cr.add( Restrictions.eq( "partNumber", partNumber ) );
-        }
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        List<IpTransact> ipTransactList = (List<IpTransact>) cr.list();
-        return ( ipTransactList.size() > 0 );
-    }
 
     public IpTransact getLastIpTransact ( Session session, List<String> buList, String partNumber, String serialNum , boolean allPartFilter) {
         StringBuilder sb = new StringBuilder( 256 );
@@ -2370,13 +2310,11 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpRecord> getIpResultPerPartNum ( List<String> businessUnit, String partNumber ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpRecord.class );
-        cr.add( Restrictions.in( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "partNumber", partNumber ) );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-
-        List<IpRecord> ipRecord = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<IpRecord> ipRecord = queryList(IpRecord.class, conditions);
         return ipRecord;
     }
 
@@ -2966,12 +2904,12 @@ public class InspectionDAO extends BaseDAO {
     }
     
     public List<IpCriteriaHist> getIpCriteriaHistory (long critSn, String businessUnit) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpCriteriaHist.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        cr.addOrder(Order.desc("critRev"));
-        List<IpCriteriaHist> critAuditTrailList = (List<IpCriteriaHist>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "critRev"));
+        List<IpCriteriaHist> critAuditTrailList = queryList(IpCriteriaHist.class, conditions, orders);
         return critAuditTrailList;
     }
     
@@ -3014,31 +2952,21 @@ public class InspectionDAO extends BaseDAO {
     }
     
     public List<IpCommCritHist> getIpCommonCriteriaHistory (String critCode, String businessUnit) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpCommCritHist.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.addOrder(Order.desc("critRev"));
-        List<IpCommCritHist> critAuditTrailList = (List<IpCommCritHist>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "critRev"));
+
+        List<IpCommCritHist> critAuditTrailList = queryList(IpCommCritHist.class, conditions, orders);
         return critAuditTrailList;
-    }
-    
-    public IpCommCritHist getIpCommonCriteriaHistoryRev (String critCode, Long Rev, String businessUnit) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpCommCritHist.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critRev", Rev ) );
-        IpCommCritHist critAuditTrail =  (IpCommCritHist)cr.uniqueResult();
-        return critAuditTrail;
     }
         
     public IpCriteria getIpCriteriaByCritSn(long critSn, String businessUnit) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpCriteria.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        IpCriteria critRecord = (IpCriteria)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critSn", critSn));
+        IpCriteria critRecord = querySingle(IpCriteria.class, conditions);
         return critRecord;
     }
     
@@ -3097,11 +3025,10 @@ public class InspectionDAO extends BaseDAO {
     }
     
     public IpCommCrit getIpCommonCriteriaByCritCode(String critCode, String businessUnit) throws Exception {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpCommCrit.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        IpCommCrit critRecord = (IpCommCrit)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        IpCommCrit critRecord = querySingle(IpCommCrit.class, conditions);
         return critRecord;
     }
     
@@ -3261,12 +3188,11 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public IpSampLevel getIpSampLevel(Session session, Long masterPk, String planCode, String busUnit) {
-
-        Criteria cr = session.createCriteria(IpSampLevel.class);
-        cr.add(Restrictions.eq("businessUnit", busUnit));
-        cr.add(Restrictions.eq("planCode", planCode));
-        cr.add(Restrictions.eq("ipMasterPk", masterPk));
-        IpSampLevel response = (IpSampLevel)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planCode", planCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipMasterPk", masterPk));
+        IpSampLevel response = querySingle(IpSampLevel.class, conditions);
 
         return response;
     }
@@ -3278,22 +3204,21 @@ public class InspectionDAO extends BaseDAO {
     }
     
     public IpMaster getIpMasterRecord(Session session, String partNumber, String operationCode, String busUnit) {
-        Criteria cr = session.createCriteria(IpMaster.class);
-        cr.add(Restrictions.eq("businessUnit", busUnit));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.add(Restrictions.eq("operationCode", operationCode));
-        IpMaster response = (IpMaster)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        IpMaster response = querySingle(IpMaster.class, conditions);
 
         return response;
     }
     
     @Transactional
     public List<IpRecord> getInspectionRecordsByDpmSn(long dpmSn, String busUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpRecord.class);
-        cr.add(Restrictions.eq("businessUnit", busUnit));
-        cr.add(Restrictions.eq("dpmSn", dpmSn));
-        List<IpRecord> responseList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", busUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "dpmSn", dpmSn));
+        List<IpRecord> responseList = queryList(IpRecord.class, conditions);
 
         return responseList;
     }
@@ -3668,12 +3593,11 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpRecord> getIpRecords(List<Long> ipsnList, List<String> businessUnitList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpRecord.class);
-        cr.add(Restrictions.in("ipsn", ipsnList));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.addOrder( Order.asc("workOrder"));
-        return (List<IpRecord>) cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "ipsn", ipsnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(IpRecord.class, conditions, orders);
     }
 
     public List<IpResultToolUsageDTO> getIpResultToolUsageList(long ipsn, String businessUnit) {
@@ -3985,15 +3909,15 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public IpFirstReceipt getIpFirstReceiptForAs9102(String partNumber, String partRevision, String serialNum, boolean useSerialNumber) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpFirstReceipt.class );
-        cr.add( Restrictions.eq( "partNumber", partNumber ) );
-        cr.add( Restrictions.eq( "partRevision", partRevision ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partNumber", partNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
         if ( useSerialNumber) {
-            cr.add( Restrictions.eq( "serialNum", serialNum ) );
+            conditions.add(new QueryCondition(ConditionType.EQ, "serialNum", serialNum));
         }
-        cr.addOrder(Order.desc("ipFirstReceiptPk"));
-        List<IpFirstReceipt> results= cr.list();
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "ipFirstReceiptPk"));
+        List<IpFirstReceipt> results= queryList(IpFirstReceipt.class, conditions, orders);
         if(results.isEmpty()) {
             return null;
         } else {
@@ -4003,23 +3927,20 @@ public class InspectionDAO extends BaseDAO {
 
     @Transactional
     public List<IpSampLevelHist> getIpSampLevelHistList(long ipMasterPk, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(IpSampLevelHist.class);
-        cr.add(Restrictions.in("ipMasterPk", ipMasterPk));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        List<IpSampLevelHist> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipMasterPk", ipMasterPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<IpSampLevelHist> response = queryList(IpSampLevelHist.class, conditions);
         return response;
     }
 
     @Transactional
     public List<IpSampLevel> getIpSampLevel(IpSampLevelQueryRequestDTO request) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpSampLevel.class);
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-        cr.add(Restrictions.eq("ipMasterPk", request.getIpMasterPk()));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        List<IpSampLevel> ipSampLevels = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ipMasterPk", request.getIpMasterPk()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        List<IpSampLevel> ipSampLevels = queryList(IpSampLevel.class, conditions);
         return ipSampLevels;
     }
 
@@ -4198,11 +4119,11 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public List<IpResult> getIpResultPerNcsn(Session session, long ncsn, String businessUnit) {
-        Criteria cr = session.createCriteria(IpResult.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("childNcsn", ncsn));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "childNcsn", ncsn));
 
-        List<IpResult> ipResults = cr.list();
+        List<IpResult> ipResults = queryList(IpResult.class, conditions);
         return ipResults;
     }
 
@@ -4295,13 +4216,11 @@ public class InspectionDAO extends BaseDAO {
     }
 
     public GStandardDeviation getStandardDeviation(String letter, String inspectLevel, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-
-        Criteria cr = session.createCriteria(GStandardDeviation.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("sampleCode", letter));
-        cr.add(Restrictions.eq("inspectionLevel", inspectLevel));
-        GStandardDeviation response = (GStandardDeviation)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "sampleCode", letter));
+        conditions.add(new QueryCondition(ConditionType.EQ, "inspectionLevel", inspectLevel));
+        GStandardDeviation response = querySingle(GStandardDeviation.class, conditions);
 
         return response;
     }

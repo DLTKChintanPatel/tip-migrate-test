@@ -70,13 +70,10 @@ public class WorkCenterDAO extends BaseDAO {
     }
     
     public GWorkCenter getWorkCenterRecord(String workCenter, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GWorkCenter.class);
-        cr.add(Restrictions.eq("workCenter", workCenter));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        
-        return (GWorkCenter) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workCenter", workCenter));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GWorkCenter.class, conditions);
     }
     
     public void updateSaveWorkCenter(GWorkCenter workCenter, Boolean isNewRecord) throws Exception{
