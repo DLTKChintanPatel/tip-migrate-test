@@ -50,6 +50,8 @@ public class ImMaterialAllocation {
     private Date shelfLifeExpirationDate;
     private Long commentMtsn;
     private Long attachmentGrp;
+    private String reasonCode;
+
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
     }
@@ -57,8 +59,6 @@ public class ImMaterialAllocation {
     public void setSuppressMatAllocToHost(String suppressMatAllocToHost) {
         this.suppressMatAllocToHost = suppressMatAllocToHost;
     }
-
-  
     
     public ImMaterialAllocation() {
         
@@ -262,6 +262,14 @@ public class ImMaterialAllocation {
 
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getReasonCode() {
+        return reasonCode;
+    }
+
+    public void setReasonCode(String reasonCode) {
+        this.reasonCode = reasonCode;
     }
 
     @Override
