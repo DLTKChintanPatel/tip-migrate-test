@@ -475,9 +475,6 @@ export class SerialAssignComponent extends BaseComponentController implements On
         gridConfig.filterRow = {
             "visible": false
         };
-        gridConfig.editing = {
-            "mode": 'row'
-        };
         gridConfig.export = {
             "enabled": true
         };
@@ -487,7 +484,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         };
         gridConfig.paging.enabled = false;
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'standard'
         };
         //gridConfig.height = 200;
         return gridConfig;
