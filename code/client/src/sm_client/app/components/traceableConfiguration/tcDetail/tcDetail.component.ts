@@ -430,7 +430,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.enableConfirmRow = this.savedEnableConfirmRow;
        this.showConfirmRow = this.allowShowConfirmRow;
        this.showUnconfirmRow = false;
-       this.skipLowerLevelValidation = false;
+       this.skipLowerLevelValidation = true;
        this.skipDupRowValidation = false;
        this.newData = {} ;
        this.warningMessageOk = null;

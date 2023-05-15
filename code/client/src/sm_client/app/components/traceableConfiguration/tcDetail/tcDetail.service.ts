@@ -2165,6 +2165,28 @@ export class TcDetailService {
             e.newData.validateReceiverNumber = false;
         }
 
+        if ( e.newData.shelfLifeExpiration || e.newData.shelfLifeExpiration === "" && e.oldData.shelfLifeExpiration !== "" ) {
+            if ( !e.oldData.isInserted ) {
+                e.newData.isModified = true;
+            }
+            thisScope.skipLowerLevelValidation = false;
+        } 
+
+        if ( e.newData.shelfLifeExpirationDate || e.newData.shelfLifeExpirationDate === "" && e.oldData.shelfLifeExpirationDate !== "" ) {
+            if ( !e.oldData.isInserted ) {
+                e.newData.isModified = true;
+            }
+            thisScope.skipLowerLevelValidation = false;
+        } 
+
+        if ( e.newData.inventoryItemNumber || e.newData.inventoryItemNumber === "" && e.oldData.inventoryItemNumber !== "" ) {
+            if ( !e.oldData.isInserted ) {
+                e.newData.isModified = true;
+            }
+
+            thisScope.skipLowerLevelValidation = false;
+        } 
+
        
         if ( ( e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "" ) ||
             ( e.newData.inventoryItemNumber || e.newData.inventoryItemNumber === "" && e.oldData.inventoryItemNumber !== "" ) ||
@@ -2324,6 +2346,7 @@ export class TcDetailService {
             }
             if ( !thisScope.skipLowerLevelValidation ) {
                 thisScope.currentLowerRecord = e.oldData;
+                thisScope.skipLowerLevelValidation = true;
                 let d = $.Deferred();
                 e.cancel = d.promise();
                 this.validateLowerLevelRowInputs( e )

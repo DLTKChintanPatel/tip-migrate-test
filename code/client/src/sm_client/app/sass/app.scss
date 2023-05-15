@@ -1935,10 +1935,6 @@ $screen-md-min: 992px !default;
   .page-sidebar-reversed.page-sidebar-fixed .page-sidebar-wrapper {
     position: relative;
     float: right; }
-  .page-sidebar-fixed .page-sidebar {
-    position: fixed !important;
-    margin-left: 0;
-    top: 50px; }
   .page-sidebar-fixed .page-sidebar-menu > li.last {
     margin-bottom: 15px !important; }
   .page-sidebar-fixed .page-sidebar-menu .sub-menu {
@@ -2212,6 +2208,7 @@ $screen-md-min: 992px !default;
       display: none !important; }
     .page-sidebar.navbar-collapse {
       max-height: none;
+      height: 100px!important;
       /* set some max height to have a scrollable menu on mobile devices */ }
       .page-sidebar.navbar-collapse.collapse {
         display: none !important; }

@@ -2925,7 +2925,7 @@ export class AngularDataService {
     editedFiles: any[] = [];
     lastUserActivityUpdated: number;
     vari: any;
-    listDelimiters: any;
+    listDelimiters: any = ',';
     caReturning: boolean;
     nonconformSavedData: any;
 
@@ -6854,11 +6854,11 @@ export class AngularDataService {
     }
 
     unlockNc(params: NonconformanceGetRequestDTO, cleanup: boolean) {
-        if (cleanup) {
+        // if (cleanup) {
             return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        } else {
-            return this.doPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
-        }
+        // } else {
+        //     return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
+        // }
     }
 
     splitNcTraceable(params: NonconformSplitTraceRequestDTO) {

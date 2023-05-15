@@ -62,7 +62,7 @@ export class RouteCodeFindFormComponent implements OnInit {
         this.listGridInfo = {
             "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridListColumns(), 
-                                            this.multiSelect, this.routeCodeGridClickOK.bind(this)),
+                                            this.multiSelect, this.routeCodeGridClickOK.bind(this), this.setRouteCodeRowData.bind(this)),
             "gridData":         []
         }
 
@@ -73,6 +73,10 @@ export class RouteCodeFindFormComponent implements OnInit {
                                             this.multiSelect, undefined),
             "gridData":         []
         }
+    }
+
+    setRouteCodeRowData(data) {
+        this.routeCodeRowData = data;
     }
 
     getGridListColumns() {
