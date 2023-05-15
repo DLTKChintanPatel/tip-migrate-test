@@ -1438,37 +1438,21 @@ canReverse() {
 
 clickReverseButton() {
     if (this.getInspStatus() == 'C') {
-        if(this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'F') {
-            this.tipShardService.messageDialogBoxService.show(this.getVariMessage('REVERSE_STARTED_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.reverseInspection()
-                }
-            });
-        } else {
-            this.documentReversalWarning = this.getVariMessage('REVERSE_STARTED_WARN');
-            this.showCommentAndReverseInspection();
-        }
+        this.documentReversalWarning = this.getVariMessage('REVERSE_STARTED_WARN');
+        this.showReversalCommentModalAndReverseInspection();
     } else if (this.getInspStatus() == 'S') {
         let hasModifiedRiRecord = this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord ? true : false;
         let record = hasModifiedRiRecord ? this.domain.modifiedRiIdentRec.riRecord : this.domain.currentSelectedRI;
         if (record.qtyOpen != record.lotQty) {
             this.tipShardService.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_ERR'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            if(this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'F') {
-                this.tipShardService.messageDialogBoxService.show(this.getVariMessage('REVERSE_WAITING_WARN'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.reverseInspection();
-                    }
-                });
-            } else {
-                this.documentReversalWarning = this.getVariMessage('REVERSE_WAITING_WARN');
-                this.showCommentAndReverseInspection();
-            }
+            this.documentReversalWarning = this.getVariMessage('REVERSE_WAITING_WARN');
+            this.showReversalCommentModalAndReverseInspection();
         }
     }
 }
 
-showCommentAndReverseInspection() {
+showReversalCommentModalAndReverseInspection() {
     this.documentReversalCommentModel = "";
     this.documentReversalAskComments = this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'T';
     showModal('#riDocumentReversalMess');
