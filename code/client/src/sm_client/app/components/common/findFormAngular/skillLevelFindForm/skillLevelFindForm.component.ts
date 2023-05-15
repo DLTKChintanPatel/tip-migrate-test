@@ -46,16 +46,7 @@ export class SkillLevelFindFormComponent implements OnInit {
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
             "gridData":         []
-        }
-        if ( this.gridInfo &&  this.gridInfo.gridConfig) {
-            this.gridInfo.gridConfig.onContentReady = (e) => {
-                let keys = e.component.getSelectedRowKeys();
-                if (this.multiSelect && keys && keys.length > 0) {
-                    e.component.deselectRows(keys);
-                }
-            }
-        }
-        
+        } 
     }
 
     getGridColumns() {
