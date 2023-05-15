@@ -112,7 +112,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
     }
 
     public List<String> getOperatingUnits(SessionFactory sessionFactoryORA, String[] orgCodes) {
- 
+
         Session session = null;
         NativeQuery query;
         List<String> operatingUnits = new ArrayList<String>();
@@ -137,11 +137,11 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
 
         return operatingUnits;
     }
-    
+
     public Map<String, String> getOrganizationIdsWithOrgCodes(SessionFactory sessionFactoryORA, String[] orgCodes) {
         Session session = null;
         Map<String, String> organizionIdCodeMap = new HashMap<>();
-        
+
         try{
             session = sessionFactoryORA.openSession();
             StringJoiner sql = new StringJoiner(" ");
@@ -182,7 +182,7 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
         List<String> hostRecords;
         try {
             session = sessionFactory.openSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
             String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
             if("MSSQL".equals(databaseType)) {
