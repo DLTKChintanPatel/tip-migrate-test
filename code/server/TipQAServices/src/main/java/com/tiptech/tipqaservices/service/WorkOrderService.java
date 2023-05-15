@@ -1566,6 +1566,11 @@ public class WorkOrderService {
         } else {
             reportName = "Traveler Report.pdf";
         }
+
+        if (reportList.size() == 0) {
+            throw new IllegalStateException("NO_ROUTING_EXISTS_FOR_WORK_ORDER");
+        }
+
         reportName = reportService.removeSpecialCharacters(reportName);
         reportService.exportToPdf(reportList, response, reportName);
         return response;
