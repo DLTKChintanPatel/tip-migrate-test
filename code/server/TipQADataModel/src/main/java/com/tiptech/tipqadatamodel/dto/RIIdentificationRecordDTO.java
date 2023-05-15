@@ -33,7 +33,15 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date calculatedShelfLifeExpirationDate;
     private boolean validationNotRequired = false;
+    private String editClosedComment;
 
+    public String getEditClosedComment() {
+        return editClosedComment;
+    }
+
+    public void setEditClosedComment(String editClosedComment) {
+        this.editClosedComment = editClosedComment;
+    }
 
     private List<String> userAcceptedWarnings;
 
@@ -143,7 +151,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     public void setLinkedNcRecords(List<LinkedNcDTO> linkedNcRecords) {
         this.linkedNcRecords = linkedNcRecords;
     }
-    
+
     public String getTraceBySerialNumber() {
         return traceBySerialNumber;
     }

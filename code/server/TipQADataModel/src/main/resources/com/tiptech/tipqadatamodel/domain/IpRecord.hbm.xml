@@ -397,14 +397,14 @@
     <property name="usedIn1916Samp" type="string">
       <column length="1" name="USED_IN_1916_SAMP" not-null="true" default="'F'"/>
     </property>
-    <property name="reversalCommentMtsn" type="java.lang.Long">
+    <property name="editReversalCommentMtsn" type="java.lang.Long">
       <column name="REVERSAL_COMMENT_MTSN" precision="10" scale="0"/>
     </property>
   </class>
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "IP_RECORD_PK" ON "IP_RECORD" ("IP_RECORD_PK") 
+      CREATE UNIQUE INDEX "IP_RECORD_PK" ON "IP_RECORD" ("IP_RECORD_PK")
     </create>
     <drop></drop>
   </database-object>
@@ -412,7 +412,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "IP_RECORD001" ON "IP_RECORD" ("IPSN", "BUSINESS_UNIT") 
+      CREATE UNIQUE INDEX "IP_RECORD001" ON "IP_RECORD" ("IPSN", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
@@ -420,7 +420,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "IP_RECORD002" ON "IP_RECORD" ("COMM_REF_NUM") 
+      CREATE INDEX "IP_RECORD002" ON "IP_RECORD" ("COMM_REF_NUM")
     </create>
     <drop></drop>
   </database-object>
@@ -428,7 +428,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "IP_RECORD003" ON "IP_RECORD" ("PART_NUMBER") 
+      CREATE INDEX "IP_RECORD003" ON "IP_RECORD" ("PART_NUMBER")
     </create>
     <drop></drop>
   </database-object>
@@ -436,7 +436,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "IP_RECORD004" ON "IP_RECORD" ("HOST_ORDER_NUMBER") 
+      CREATE INDEX "IP_RECORD004" ON "IP_RECORD" ("HOST_ORDER_NUMBER")
     </create>
     <drop></drop>
   </database-object>
@@ -444,7 +444,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "IP_RECORD005" ON "IP_RECORD" ("CHECKED_OUT", "CHECKED_OUT_BY") 
+      CREATE INDEX "IP_RECORD005" ON "IP_RECORD" ("CHECKED_OUT", "CHECKED_OUT_BY")
     </create>
     <drop></drop>
   </database-object>
@@ -467,7 +467,7 @@
 
   <database-object>
     <create>
-      CREATE SEQUENCE  "IP_RECORD_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+      CREATE SEQUENCE  "IP_RECORD_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
@@ -476,12 +476,12 @@
 
   <database-object>
     <create>
-      
-        CREATE OR REPLACE TRIGGER "IP_RECORD_TRG" 
+
+        CREATE OR REPLACE TRIGGER "IP_RECORD_TRG"
       BEFORE INSERT ON IP_RECORD
-      FOR EACH ROW 
+      FOR EACH ROW
        WHEN ((NEW.IP_RECORD_PK IS NULL) OR (NEW.IP_RECORD_PK &lt; 1)) BEGIN
-        :NEW.IP_RECORD_PK := IP_RECORD_SEQ.NEXTVAL; 
+        :NEW.IP_RECORD_PK := IP_RECORD_SEQ.NEXTVAL;
       END;
     </create>
     <drop></drop>
