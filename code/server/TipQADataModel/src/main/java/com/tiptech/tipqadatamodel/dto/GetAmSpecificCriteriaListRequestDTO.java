@@ -19,6 +19,8 @@ public class GetAmSpecificCriteriaListRequestDTO extends BaseRequestDTO{
     private String auditType;
     private String orderBy;
 
+    private String processCode;
+
     public String getCritCode() {
         return critCode;
     }
@@ -73,5 +75,13 @@ public class GetAmSpecificCriteriaListRequestDTO extends BaseRequestDTO{
 
     public void setOrderBy(String orderBy) {
         this.orderBy = orderBy;
+    }
+
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
     }
 }
