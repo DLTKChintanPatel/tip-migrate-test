@@ -372,7 +372,7 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     }
 
-    public List<AmCriteria> getSpecificCritForAudit(List<String> businessUnits, String supplier, String siteCode, String location, String auditType, List<String> partNumbers){
+    public List<AmCriteria> getSpecificCritForAudit(List<String> businessUnits, String supplier, String siteCode, String location, String auditType, List<String> partNumbers, List<String> processCodes){
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT AM_CRITERIA.AUDIT_TYPE, \n");
         sql.append("       AM_CRITERIA.SUPPLIER, \n");
@@ -399,50 +399,58 @@ public class CriteriaDAO extends BaseDAO{
         sql.append("       AM_CRITERIA.SITE_CODE, \n");
         sql.append("       AM_CRITERIA.AM_CRITERIA_PK \n");
         sql.append(" FROM AM_CRITERIA \n");
-        sql.append(" WHERE ( \n");
+        sql.append(" WHERE  \n");
         if(!isNullorEmpty(auditType)){
-            sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) or ");
+            sql.append(" (AM_CRITERIA.AUDIT_TYPE = :auditType) ");//or
         }
-        sql.append(" (AM_CRITERIA.AUDIT_TYPE is null)  or  (AM_CRITERIA.AUDIT_TYPE = '')) ");
-        sql.append(" AND BUSINESS_UNIT in (:businessUnits) AND \n");
+      //  sql.append(" (AM_CRITERIA.AUDIT_TYPE is null)  or  (AM_CRITERIA.AUDIT_TYPE = '')) ");
+        sql.append(" AND (BUSINESS_UNIT IN (:businessUnits)) AND \n");
 
         if(!isNullorEmpty(supplier)){
-            sql.append(" ((AM_CRITERIA.SUPPLIER = :supplier ");
+            sql.append(" (AM_CRITERIA.SUPPLIER = :supplier) ");
             if(!isNullorEmpty(siteCode)){
-                sql.append(" and (AM_CRITERIA.SITE_CODE = :siteCode) ");
+                sql.append(" AND (AM_CRITERIA.SITE_CODE = :siteCode) ");
             }
-             sql.append(") or ");
+            sql.append(" AND ");
+            // sql.append(") or ");
         }
         else{
-            sql.append("( ");
+           // sql.append("( ");
         }
-        sql.append(" (AM_CRITERIA.SUPPLIER is null) or (AM_CRITERIA.SUPPLIER = '')) AND");
+       // sql.append(" (AM_CRITERIA.SUPPLIER is null) or (AM_CRITERIA.SUPPLIER = '')) AND");
 
-        if(!isNullorEmpty(siteCode)){
-            sql.append(" ((AM_CRITERIA.SITE_CODE = :siteCode) or ");
-        }
-        else{
-            sql.append("( ");
-        }
-        sql.append(" (AM_CRITERIA.SITE_CODE is null)  or  (AM_CRITERIA.SITE_CODE = '')) AND");
+//        if(!isNullorEmpty(siteCode)){
+//            sql.append(" ((AM_CRITERIA.SITE_CODE = :siteCode) or ");
+//        }
+//        else{
+//            sql.append("( ");
+//        }
+//        sql.append(" (AM_CRITERIA.SITE_CODE is null)  or  (AM_CRITERIA.SITE_CODE = '')) AND");
 
         if(!isNull(partNumbers) && !partNumbers.isEmpty()){
-            sql.append(" ((AM_CRITERIA.PART_NUMBER IN  (:partNumbers)) or ");
+            sql.append(" (AM_CRITERIA.PART_NUMBER IN  (:partNumbers)) AND ");//or
         }
         else{
-            sql.append("( ");
+           // sql.append("( ");
         }
-        sql.append(" (AM_CRITERIA.PART_NUMBER is null)  or  (AM_CRITERIA.PART_NUMBER = '')) AND");
+      //  sql.append(" (AM_CRITERIA.PART_NUMBER is null)  or  (AM_CRITERIA.PART_NUMBER = '')) AND");
+
+        if(!isNull(processCodes) && !processCodes.isEmpty()){
+            sql.append(" (AM_CRITERIA.PROCESS_CODE IN  (:processCodes)) AND "); //or
+        }
+        else{
+           // sql.append("( ");
+        }
+      //  sql.append(" (AM_CRITERIA.PROCESS_CODE is null)  or  (AM_CRITERIA.PROCESS_CODE = '')) AND");
 
         if(!isNullorEmpty(location)){
-            sql.append(" ((AM_CRITERIA.LOCATION = :location) or ");
+            sql.append(" (AM_CRITERIA.LOCATION = :location) AND ");//or
         }
         else{
-            sql.append("( ");
+           // sql.append("( ");
         }
-        sql.append(" (AM_CRITERIA.LOCATION is null)  or  (AM_CRITERIA.LOCATION = '')) ");
-        sql.append(" AND AM_CRITERIA.R_STATUS = 'A' \n");
-
+       // sql.append(" (AM_CRITERIA.LOCATION is null)  or  (AM_CRITERIA.LOCATION = '')) ");
+        sql.append(" AM_CRITERIA.R_STATUS = 'A' \n");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -461,6 +469,9 @@ public class CriteriaDAO extends BaseDAO{
         }
         if(!isNull(partNumbers) && !partNumbers.isEmpty()){
             query.setParameterList("partNumbers", partNumbers);
+        }
+        if(!isNull(processCodes) && !processCodes.isEmpty()){
+            query.setParameterList("processCodes", processCodes);
         }
         //Execute query and get response:
         List<Object[]> queryResponse = query.list();

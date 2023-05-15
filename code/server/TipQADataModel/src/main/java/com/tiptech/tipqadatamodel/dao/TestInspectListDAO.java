@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.tiptech.tipqadatamodel.util.Query;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -21,33 +23,35 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class TestInspectListDAO extends BaseDAO {
 
-final static Logger logger = LogManager.getLogger(TestInspectListDAO.class); 
+final static Logger logger = LogManager.getLogger(TestInspectListDAO.class);
 
-public List<TestInspectDTO> getTestInspectList(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit, List<String> serials) {             
+public List<TestInspectDTO> getTestInspectList(String workOrder, String operationCode, String stepOrder, String stepOrderSub, String businessUnit, String masterBusinessUnit, List<String> serials) {
         List<TestInspectDTO> response = new ArrayList();
-        
+
         Session session = sessionFactory.getCurrentSession();
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(businessUnit);
         businessUnitList.add(masterBusinessUnit);
-        
-        Criteria cr = session.createCriteria(SnTransHist.class);
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("operation", operationCode));
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operation", operationCode));
+
         if(!isNullorEmpty(stepOrder)){
-            cr.add(Restrictions.eq("stepOrder", Long.parseLong(stepOrder)));
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrder", Long.parseLong(stepOrder)));
         }
         if(!isNullorEmpty(stepOrderSub)){
-            cr.add(Restrictions.eq("stepOrderSub", Long.parseLong(stepOrderSub)));
+            conditions.add(new QueryCondition(ConditionType.EQ, "stepOrderSub", Long.parseLong(stepOrderSub)));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if (serials != null && !serials.isEmpty()) {
-            cr.add(Restrictions.in("serialnum", serials));
+            conditions.add(new QueryCondition(ConditionType.IN, "serialnum", serials));
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.desc("snsn"));
-        List<Object> queryResponse = cr.list();
-        
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "snsn"));
+        List<SnTransHist> queryResponse = queryList(SnTransHist.class, conditions, orderConditions, session);
+
         queryResponse.stream().forEach((record) -> {
             response.add(new TestInspectDTO((SnTransHist)record));
         });
@@ -55,16 +59,16 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
         return response;
     }
 
-    public List<TestInspectDTO> getTestInspectList( List<Long> snsn ,List<String> businessUnits) {
+    public List<TestInspectDTO> getTestInspectList( List<Long> snsnList ,List<String> businessUnits) {
         List<TestInspectDTO> response = new ArrayList();
 
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(SnTransHist.class);
-        cr.add(Restrictions.in("snsn", snsn));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<Object> queryResponse = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "snsn", snsnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        List<SnTransHist> queryResponse = queryList(SnTransHist.class, conditions, session);
 
         queryResponse.stream().forEach((record) -> {
             response.add(new TestInspectDTO((SnTransHist)record));
@@ -78,54 +82,56 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
 
         Session session = sessionFactory.getCurrentSession();
 
-        Criteria cr = session.createCriteria(SnTransHist.class);
-        cr.add(Restrictions.eq("ncsn", ncsn));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ncsn", ncsn));
+
         if(!isNullorEmpty(serialnum)) {
-            cr.add(Restrictions.eq("serialnum", serialnum));
+            conditions.add(new QueryCondition(ConditionType.EQ, "serialnum", serialnum));
         }
         if(!isNullorEmpty(dateCode)) {
-            cr.add(Restrictions.eq("dateCode", dateCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "dateCode", dateCode));
         }
         if(!isNullorEmpty(heatCode)) {
-            cr.add(Restrictions.eq("heatCode", heatCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "heatCode", heatCode));
         }
         if(!isNullorEmpty(lotCode)) {
-            cr.add(Restrictions.eq("lotCode", lotCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "lotCode", lotCode));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
-        response = (SnTransHist) cr.uniqueResult();
+        response = (SnTransHist) querySingle(session, SnTransHist.class, conditions);
 
         return response;
     }
-  
+
     public List<GOperationToSkill> getGOperationToSkillList(String operation, String businessUnit, String masterBusinessUnit){
         return getGOperationToSkillList(operation, null, null, businessUnit, masterBusinessUnit);
     }
     public List<GOperationToSkill> getGOperationToSkillList(String operation, Long planNumber, Long planRevision, String businessUnit, String masterBusinessUnit){
         Session session = sessionFactory.getCurrentSession();
-        
+
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(businessUnit);
         businessUnitList.add(masterBusinessUnit);
-        
-        Criteria cr = session.createCriteria(GOperationToSkill.class);
-        cr.add(Restrictions.eq("operationCode", operation));
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operation));
+
         if (planNumber == null) {
-            cr.add(Restrictions.eq("planNumber", 0L));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", 0L));
 
         } else {
-            cr.add(Restrictions.eq("planNumber", planNumber));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
         }
         if (planNumber == null) {
-            cr.add(Restrictions.eq("planRevision", 0L));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", 0L));
         } else {
-            cr.add(Restrictions.eq("planRevision", planRevision));
+            conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<GOperationToSkill> queryResponse = cr.list();
-    
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<GOperationToSkill> queryResponse = queryList(GOperationToSkill.class, conditions, session);
+
         return queryResponse;
     }
 
