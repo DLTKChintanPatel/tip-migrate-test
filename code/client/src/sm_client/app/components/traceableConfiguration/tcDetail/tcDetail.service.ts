@@ -2658,7 +2658,7 @@ export class TcDetailService {
 
     commitRowChangesForValidate ( thisScope, skipDupRowValidation ) {
         skipDupRowValidation = true; //Skip duplicate sn/pn check on row change.
-        return thisScope.tcLowerLevelGrid.getGridInstance().saveEditData().then( ()=>{
+        return thisScope.getGridInstance().saveEditData().then( ()=>{
             skipDupRowValidation = false;
         } );
     }

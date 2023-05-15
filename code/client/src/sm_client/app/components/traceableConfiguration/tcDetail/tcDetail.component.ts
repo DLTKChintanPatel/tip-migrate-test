@@ -3517,7 +3517,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.skipDupRowValidation = true;
                 // 40219 - remove sub step order validation and allow null.
                 // if (this.validateStepOrderSub()) {
-                return this.tcDetailService.commitRowChangesForValidate(this, this.skipDupRowValidation).then(() => {
+                return this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGrid, this.skipDupRowValidation).then(() => {
                     this.currentLowerRecordOrig = lodash.cloneDeep(this.domain.currentLowerRecord);
                     this.lowerEditingStart = false;
                     this.lowerLevelPartNumberEditingStart = false;
