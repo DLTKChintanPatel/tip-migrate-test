@@ -1179,12 +1179,12 @@
           </column>
       </property>
       <property name="promptUserForCommentInputWhenReversing" type="string">
-          <column length="1" name="PROMPT_USER_FOR_COMMENT_INPUT_WHEN_REVERSING" default="'F'">
+          <column length="1" name="PROMPT_USER_FOR_COMMENT_INPUT_WHEN_REVERSING" not-null="true" default="'F'">
               <comment>Applies to Source Inspection: When checked (true), it will prompt user for comment input while reversing.</comment>
           </column>
       </property>
       <property name="forceReversalComment" type="string">
-          <column length="1" name="FORCE_REVERSAL_COMMENT" default="'F'">
+          <column length="1" name="FORCE_REVERSAL_COMMENT" not-null="true" default="'F'">
               <comment>Applies to Source Inspection: When checked (true), it will force revarsal comment.</comment>
           </column>
       </property>

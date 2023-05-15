@@ -18,14 +18,14 @@ DECLARE
         --			Put all SQL statements here
         -- ---------------------------------------------------------------------- 
         BEGIN
-        Execute Immediate 'ALTER TABLE RI_SETUP ADD PROMPT_USER_FOR_COMMENT_INPUT_WHEN_REVERSING VARCHAR2(1 CHAR)';
+        Execute Immediate 'ALTER TABLE RI_SETUP ADD PROMPT_USER_FOR_COMMENT_INPUT_WHEN_REVERSING VARCHAR2(1 CHAR) DEFAULT ''F'' ';
         EXCEPTION
         WHEN column_exists THEN
             NULL;
         END;
         
         BEGIN
-        Execute Immediate 'ALTER TABLE RI_SETUP ADD FORCE_REVERSAL_COMMENT VARCHAR2(1 CHAR)';
+        Execute Immediate 'ALTER TABLE RI_SETUP ADD FORCE_REVERSAL_COMMENT VARCHAR2(1 CHAR) DEFAULT ''F'' ';
         EXCEPTION
         WHEN column_exists THEN
             NULL;
