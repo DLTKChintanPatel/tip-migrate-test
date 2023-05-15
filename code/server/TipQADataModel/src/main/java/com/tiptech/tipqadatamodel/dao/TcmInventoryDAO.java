@@ -375,9 +375,9 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public TcmInventory getTCMInventory(long tcmInventoryPk) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TcmInventory.class);
-        cr.add(Restrictions.eq("tcmInventoryPk", tcmInventoryPk));
-        TcmInventory inventory = (TcmInventory) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "tcmInventoryPk", tcmInventoryPk));
+        TcmInventory inventory = querySingle(session, TcmInventory.class, conditions);
         if(isNull(inventory)){
             return null;
         }
@@ -1973,13 +1973,13 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public TCMAllocationStatus getTcmAllocationStatus (String businessUnit, String defaultForNewAllocation) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( TCMAllocationStatus.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        cr.add( Restrictions.eq( "active", "A" ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,  "businessUnit", businessUnit ) );
+        conditions.add(new QueryCondition(ConditionType.EQ,  "active", "A" ) );
         if (defaultForNewAllocation != null) {
-            cr.add( Restrictions.eq( "defaultForNewAllocation", defaultForNewAllocation));
+            conditions.add(new QueryCondition(ConditionType.EQ,  "defaultForNewAllocation", defaultForNewAllocation));
         }
-        List<TCMAllocationStatus> results = cr.list();
+        List<TCMAllocationStatus> results = queryList(TCMAllocationStatus.class, conditions, session);
         TCMAllocationStatus response = null;
         if(results != null && !results.isEmpty()) {
             response = results.get(0);
