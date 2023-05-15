@@ -23,4 +23,5 @@ export interface RIIdentificationRecordDTO extends BaseDTO {
     calculatedShelfLifeExpirationDate?: string;
     validationNotRequired?: boolean;
     userAcceptedWarnings?: string[];
+    editClosedComment?: string;
 }

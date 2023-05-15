@@ -190,7 +190,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         let params = {
             "moduleType":   "RI",
             "rStatus":      "A",
-            "mtsn":        this.receivingInspectionDomain.riIdentRec.riRecord.reversalCommentMtsn,
+            "mtsn":        this.receivingInspectionDomain.riIdentRec.riRecord.editReversalCommentMtsn,
             "businessUnit": this.receivingInspectionDomain.riIdentRec.riRecord.businessUnit
         };
 

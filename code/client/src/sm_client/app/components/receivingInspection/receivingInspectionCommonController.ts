@@ -1486,7 +1486,14 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (transactList.length) ? 'T' : 'F';
         }
     }
-
+    
+    showEditClosedCommentModalAndSaveChanges() {
+        if(this.getInspStatus() == 'C') {
+            this.domain.dispatchEvent('SHOW_EDIT_CLOSED_COMMENT_MODAL');
+        } else {
+            this.saveChanges();
+        }
+    }
     
     saveChanges() {
         let promise = new Promise<any>((resolve)=>{

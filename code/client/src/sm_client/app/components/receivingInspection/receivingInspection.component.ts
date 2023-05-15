@@ -76,8 +76,10 @@ thisContext: any;
 receivingInspectionModifyKeyResultRowData: any[];
 documentReversalAskComments: boolean;
 documentReversalCommentModel: string;
+documentEditClosedCommentModel: string;
 documentReversalWarning: string;
 @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
+@ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
 @ViewChild('previewCriteria', { static: false }) previewCriteriaModal: ElementRef;
 @ViewChild('modifyKeyDataModal', { static: false }) modifyKeyDataModal: ElementRef;
 @ViewChild('purchasingDetails', { static: false }) purchasingDetails: ElementRef;
@@ -191,7 +193,9 @@ super.onInit();
     this.validMatchingSiWithReceiver = true;
     this.state = this.tipShardService.stateInfoService.getCurrentState();
     this.activate();
-
+    this.subscribeToEventQueueService(this.domain, "SHOW_EDIT_CLOSED_COMMENT_MODAL", () => {
+        this.showEditClosedCommentModal();
+    })
 }
 
 ngAfterViewInit(): void {
@@ -217,6 +221,7 @@ ngAfterViewInit(): void {
     // );
 
     this.setEditorConfigDocRev();
+    this.setEditorConfigDocEdit();
 }
 ngOnDestroy(): void {
 super.onDestroy();
@@ -1458,6 +1463,11 @@ showReversalCommentModalAndReverseInspection() {
     showModal('#riDocumentReversalMess');
 }
 
+showEditClosedCommentModal() {
+    this.documentEditClosedCommentModel = "";
+    showModal('#riDocumentEditClosedMess');
+}
+
 reverseInspection(reversalComment?: string) {
     let params: RIIdentificationRequestDTO = {
         "risn":         this.domain.currentSelectedRI.risn,
@@ -1565,8 +1575,24 @@ documentReversalClickOk() {
     this.reverseInspection(reversalComment);
 }
 
+isEditClosedCommentValid() {
+  return this.documentEditClosedCommentModel && this.documentEditClosedCommentModel.trim();
+}
+
+documentEditClosedClickOk() {
+    if(this.isEditClosedCommentValid()) {
+        this.domain.modifiedRiIdentRec.editClosedComment = this.documentEditClosedCommentModel;
+        hideModal('#riDocumentEditClosedMess');
+        this.saveChanges();
+    }
+}
+
 documentReversalClickRestore() {
     this.documentReversalCommentModel = "";
+}
+
+documentEditClosedClickRestore() {
+    this.documentEditClosedCommentModel = "";
 }
 
 setEditorConfigDocRev(): void {
@@ -1583,6 +1609,22 @@ setEditorConfigDocRev(): void {
         });
     };
     setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
+}
+
+setEditorConfigDocEdit(): void {
+    let editorConfig = getDefaultHtmlEditorConfig();
+    editorConfig.height = 450;
+    editorConfig.readOnly = false;
+    editorConfig.onContentReady = (e) => {
+        let instance = e.component;
+        let quillInstane = instance.getQuillInstance();
+        quillInstane.on('text-change', (delta, oldDelta, source) => {
+            if (source == 'user') {
+                //this.domain.isNcUpdating = true; //TODO
+            }
+        });
+    };
+    setHtmlConfigToComponent(this.documentEditClosedCommentsContainer, editorConfig);
 }
 
 }
