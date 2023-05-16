@@ -486,13 +486,17 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 };
 
                 return firstValueFrom(this.cmTaskPlanService.saveCmTaskPlans(request)).then(data => {
-                    if (data.message) {
+                    if (data.message && data.message != "CM_TASK_PLAN_COMPLETION_FAILED_MSG") {
                         this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                         return false;
                     } else {
                         this.isModified = false;
                         this.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
                         this.prepareCmTaskPlanGridData();
+                        if(data.message){
+                            let infoMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            this.showMessageBox(infoMessage, MESSAGE_DIALOG_BOX.OK);
+                        }
                         return true;
                     }
                 });
