@@ -235,7 +235,7 @@ export class TcDetailService {
                 "allowEditing": userCanEdit && domain.snPwadmin && domain.snPwadmin.allowLowerConfigInsert == 'T',
                 "caption":      lang['LOWER_LEVEL_PART_NUMBER'],
                 "calculateCellValue": function ( data ) {
-                    return data?.llPartNumber.toUpperCase();
+                    return data?.llPartNumber?.toUpperCase();
                 },
                 "setCellValue": function ( rowData, value, currentRowData ) {
                     this.defaultSetCellValue( rowData, value.toUpperCase(), currentRowData );
@@ -2017,13 +2017,14 @@ export class TcDetailService {
                 "partNumber":   row.llPartNumber,
                 "businessUnit": row.businessUnit ? row.businessUnit : this.angularDataService.getUser().getUserData().businessUnit
             };
-            promise = this.getItemMaster(params, true).subscribe(data => {
+            promise = firstValueFrom(this.getItemMaster(params, true)).then(data => {
                 if (!data.message && data.itemMaster) {
                     activateSnSpecialChars = businessUnitObj.activateSnSpecialChars == 'T' && data.itemMaster.allowSnSpecialChars != 'T';
+                    return activateSnSpecialChars;
                 }
             });
         } else {
-            promise = thisScope.$q.resolve([]);
+            promise = Promise.resolve([]);
         }
         return promise.then(() => {
             if (activateSnSpecialChars) {
@@ -2463,10 +2464,10 @@ export class TcDetailService {
             Object.keys( inValidSnPnCombination ).some( function ( key, index, _arr ) {
                 let keyNum = dataGrid.getRowIndexByKey( Number( key ) );
                 if ( dataGrid.getCellElement( keyNum, "llSerialNumber" ) ) {
-                    dataGrid.getCellElement( keyNum, "llSerialNumber" ).addClass( "tip-red-background" );
+                    dataGrid.getCellElement( keyNum, "llSerialNumber" ).classList.add( "tip-red-background" );
                 }
                 if ( dataGrid.getCellElement( keyNum, "llPartNumber" ) ) {
-                    dataGrid.getCellElement( keyNum, "llPartNumber" ).addClass( "tip-red-background" );
+                    dataGrid.getCellElement( keyNum, "llPartNumber" ).classList.add( "tip-red-background" );
                 }
             }, this );
             thisScope.tcLowerLevelGrid.getGridInstance().selectRows( [ rowData.id ], false );
@@ -2547,7 +2548,7 @@ export class TcDetailService {
             showModal('#warningMessageYesNoModal');
         }
         if ( invalidFields.length > 0 ) {
-            thisScope.warningMessage = lang['FOLLOWING_FIELDS_ARE_INVALID + invalidFields'];
+            thisScope.warningMessage = lang['FOLLOWING_FIELDS_ARE_INVALID'] + invalidFields;
            
             thisScope.tipSharedService.messageDialogBoxService.show(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
            
@@ -2625,7 +2626,7 @@ export class TcDetailService {
         let fieldMap = this.getFieldMap();
         for ( let i = 0 ; i < invalidFieldArrayList.length;i++ ) {
             if ( dataGrid.getCellElement( rowIndex, fieldMap.get( invalidFieldArrayList[i] ) ) ) {
-                dataGrid.getCellElement( rowIndex, fieldMap.get( invalidFieldArrayList[i] ) ).addClass( "tip-red-background" );
+                dataGrid.getCellElement( rowIndex, fieldMap.get( invalidFieldArrayList[i] ) ).classList.add( "tip-red-background" );
             }
         }
     }
@@ -2637,7 +2638,7 @@ export class TcDetailService {
         let fieldMap = this.getFieldMap();
         for ( let i = 0 ; i < notFoundFieldArrayList.length;i++ ) {
             if ( dataGrid.getCellElement( rowIndex, fieldMap.get( notFoundFieldArrayList[i] ) ) ) {
-                dataGrid.getCellElement( rowIndex, fieldMap.get( notFoundFieldArrayList[i] ) ).addClass( "tip-yellow-background" );
+                dataGrid.getCellElement( rowIndex, fieldMap.get( notFoundFieldArrayList[i] ) ).classList.add( "tip-yellow-background" );
             }
         }
     }
@@ -2778,7 +2779,8 @@ export class TcDetailService {
     //Given the server side database query for duplicates results (dupCheckCount) and the current row data, complete the validation of sn/pn duplicates.
     checkDupCount ( dupCheckCount, rowdata, thisScope ) {
         let cont = true;
-        let dups = thisScope.mapSource._store._array.filter( ( el ) =>{
+       
+        let dups = thisScope.domain.tcLowerLevelList.filter( ( el ) =>{
             return el.llSerialNumber == rowdata.llSerialNumber &&
                     el.llPartNumber == rowdata.llPartNumber;
         } );
