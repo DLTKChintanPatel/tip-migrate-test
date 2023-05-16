@@ -11620,3 +11620,4 @@ INVALID_REASSIGNMENT=The Login ID selected is not associated to the record's Sup
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 APPROVAL_GRP_RELATED_RELATED_TO_DIFF_SUPPLIER_AND_SITECODE=The Approval Group Selected is related to a different Supplier and does contain a Supplier relation for the currently selected Record's Supplier value
 SEND_ESCALATION_TO_LOCATION_CODE_CONTACTS=Send Escalation To Location Code Contacts
+CM_TASK_PLAN_COMPLETION_FAILED_MSG = You do not have proper security to complete one of the tasks.
