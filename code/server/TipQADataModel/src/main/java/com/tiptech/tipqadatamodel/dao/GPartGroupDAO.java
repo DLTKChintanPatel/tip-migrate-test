@@ -13,15 +13,9 @@ import com.tiptech.tipqadatamodel.dto.PartGroupDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupListRequestDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -31,6 +25,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,41 +46,37 @@ public class GPartGroupDAO extends BaseDAO{
     
     @Transactional
     public List<GPartGroup> getPartGroupForPartGroupQuery(List<String> businessUnitList, String partGroup, String partGroupDesc){
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(GPartGroup.class);
-       cr.add(Restrictions.in("businessUnit", businessUnitList));
-       cr.add(Restrictions.eq("RStatus", "A"));
-       cr.addOrder(Order.asc("partGroup"));
-       if(!isNullorEmpty(partGroup)){
-           cr.add(Restrictions.like("partGroup", partGroup));
-       }
-       if(!isNullorEmpty(partGroupDesc)){
-           cr.add(Restrictions.like("partGroupDesc", partGroupDesc));
-       }
-       List<GPartGroup> gPartGroupList = cr.list();
-       return gPartGroupList;
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        if(!isNullorEmpty(partGroup)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partGroup", partGroup));
+        }
+        if(!isNullorEmpty(partGroupDesc)){
+            conditions.add(new QueryCondition(ConditionType.LIKE, "partGroupDesc", partGroupDesc));
+        }
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "partGroup"));
+        return queryList(GPartGroup.class, conditions, orders);
     }
 
     @Transactional
     public List<GPartGroup> getPartGroupForSaveOrUpdate(List<String> businessUnitList, String partGroup){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GPartGroup.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        if(!isNullorEmpty(partGroup)){
-            cr.add(Restrictions.like("partGroup", partGroup));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        if(!isNullorEmpty(partGroup)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partGroup", partGroup));
         }
-        cr.addOrder(Order.asc("partGroup"));
-        List<GPartGroup> gPartGroupList = cr.list();
-        return gPartGroupList;
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "partGroup"));
+        return queryList(GPartGroup.class, conditions, orders);
     }
       
     @Transactional
     public List<GPartGroup> getPartGroupList(List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GPartGroup.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<GPartGroup> partGroup = cr.list();   
-        return partGroup;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(GPartGroup.class, conditions);
     }
     
     @Transactional
@@ -95,12 +86,11 @@ public class GPartGroupDAO extends BaseDAO{
     }
     
     public GPartGroup getPartGroup(Session session, String partGroup, List<String> businessUnitList){
-        Criteria cr = session.createCriteria(GPartGroup.class);
-        cr.add(Restrictions.eq("partGroup", partGroup));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GPartGroup partGroups = (GPartGroup) cr.uniqueResult();   
-        return partGroups;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partGroup", partGroup));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        return querySingle(session, GPartGroup.class, conditions);
     }
     
     @Transactional
@@ -203,13 +193,11 @@ public class GPartGroupDAO extends BaseDAO{
     
     @Transactional
     public GPartGroupToClauseRel getGPartGroupToClauseRel(String partGroup, String clauseCode, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GPartGroupToClauseRel.class);
-        cr.add(Restrictions.eq("partGroup", partGroup));
-        cr.add(Restrictions.eq("clauseCode", clauseCode));
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        GPartGroupToClauseRel gPartGroupToClauseRel = (GPartGroupToClauseRel) cr.uniqueResult();   
-        return gPartGroupToClauseRel;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "partGroup", partGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ, "clauseCode", clauseCode));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(GPartGroupToClauseRel.class, conditions);
     }
     
     public void updateSaveGPartGroupToClauseRel(GPartGroupToClauseRel gPartGroupToClauseRel, Boolean isNewRecord) throws Exception{
@@ -259,13 +247,13 @@ public class GPartGroupDAO extends BaseDAO{
     
     @Transactional
     public PartGroupDTO getPartGroupAsDTO(String partGroup, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GPartGroup.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        if(!isNullorEmpty(partGroup)){
-            cr.add(Restrictions.eq("partGroup", partGroup));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        if(!isNullorEmpty(partGroup)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "partGroup", partGroup));
         }
-        GPartGroup partGroupData = (GPartGroup)cr.uniqueResult();
+        GPartGroup partGroupData = querySingle(GPartGroup.class, conditions);
+
         PartGroupDTO partGroupDTO = null;
         if(partGroupData != null) {
             partGroupDTO = new PartGroupDTO();
@@ -283,43 +271,51 @@ public class GPartGroupDAO extends BaseDAO{
     @Transactional
     public List<PartGroupDTO> listPartGroups(PartGroupListRequestDTO req, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GPartGroup.class);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GPartGroup> criteria = builder.createQuery(GPartGroup.class);
+        Root<GPartGroup> root = criteria.from(GPartGroup.class);
+        List<Predicate> predicates = new ArrayList<>();
+
         if(!isNullorEmpty(req.getClauseCode())){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(GPartGroupToClauseRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            if(req.getClauseCode().contains("_") || req.getClauseCode().contains("%"))
-            {
-                detachedCr.add(Restrictions.like("clauseCode", req.getClauseCode()));
+            Subquery<String> subquery = criteria.subquery(String.class);
+            Root<GPartGroupToClauseRel> subRoot = subquery.from(GPartGroupToClauseRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
+            if(req.getClauseCode().contains("_") || req.getClauseCode().contains("%")) {
+                subPredicates.add(builder.like(subRoot.get("clauseCode"), req.getClauseCode()));
+            } else {
+                subPredicates.add(builder.equal(subRoot.get("clauseCode"), req.getClauseCode()));
             }
-            else{
-                detachedCr.add(Restrictions.eq("clauseCode", req.getClauseCode()));
-            }
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("partGroup")));
-            cr.add(Subqueries.propertyIn("partGroup", detachedCr));
+            subquery.select(subRoot.get("partGroup"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("partGroup"));
+            predicates.add(builder.in(root.get("partGroup")).value(subquery));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         if(!isNullorEmpty(req.getPartGroup())){
             if(req.getPartGroup().contains("_") || req.getPartGroup().contains("%"))
             {
-                cr.add(Restrictions.like("partGroup", req.getPartGroup()));
+                predicates.add(builder.like(root.get("partGroup"), req.getPartGroup()));
             }
             else{
-                cr.add(Restrictions.eq("partGroup", req.getPartGroup()));
+                predicates.add(builder.equal(root.get("partGroup"), req.getPartGroup()));
             }
         }
         if(!isNullorEmpty(req.getPartGroupDesc())){
             if(req.getPartGroupDesc().contains("_") || req.getPartGroupDesc().contains("%"))
             {
-                cr.add(Restrictions.like("partGroupDesc", req.getPartGroupDesc()));
+                predicates.add(builder.like(root.get("partGroupDesc"), req.getPartGroupDesc()));
             }
             else{
-                cr.add(Restrictions.eq("partGroupDesc", req.getPartGroupDesc()));
+                predicates.add(builder.equal(root.get("partGroupDesc"), req.getPartGroupDesc()));
             }
         }
         if(!isNullorEmpty(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+            predicates.add(builder.equal(root.get("RStatus"), req.getRStatus()));
         }
-        List<GPartGroup> partGroups = cr.list();
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GPartGroup> partGroups = session.createQuery(criteria).getResultList();
         List<PartGroupDTO> partGroupDTOs = new ArrayList<>();
         if(partGroups != null && !partGroups.isEmpty()) {
             for(GPartGroup partGroup : partGroups) {
