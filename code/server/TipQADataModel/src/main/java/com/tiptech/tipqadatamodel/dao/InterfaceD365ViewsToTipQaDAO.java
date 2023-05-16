@@ -11,9 +11,11 @@ import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
+import com.tiptech.tipqadatamodel.domain.StgSerialNum;
 import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
@@ -416,7 +418,7 @@ public class InterfaceD365ViewsToTipQaDAO {
         //stgReceiver.setLotQty(getJsonNodeAsBigDecimal(receiverObject.get("QTY"))); TODO
         //stgReceiver.setDateRec(parseDateFromJSON(receiverObject.get("DELIVERYDATE").asText()));
         //stgReceiver.setPurchPrice(getJsonNodeAsBigDecimal(receiverObject.get("PURCHASEPRICE")));
-        stgReceiver.setLocation(receiverObject.get("INVENTSITEID").asText());
+        stgReceiver.setLocation(receiverObject.get("INVENTSITEID").asText()); // TODO : Same As Location code. Need to popualte in Subagent.
         stgReceiver.setWarehouse("INVENTLOCATIONID");
         //stgReceiver.setDateCompleted("CREATEDDATETIME_VENDPACKINGSLIPJOUR");
         stgReceiver.setUnitOfMeasure(receiverObject.get("PURCHUNIT").asText());
@@ -429,6 +431,35 @@ public class InterfaceD365ViewsToTipQaDAO {
         stgReceiver.setAttachmentOnlyUpdate("F");
         stgReceiver.setHostLastModifiedDate(new Date(receiverObject.get("MODIFIED_DATETIME").asLong()));
         return stgReceiver;
+    }
+
+    public StgSerialNum populateReceiverSerialNumberFromJSON(JsonNode serialNumberObject, StgReceiver stgReceiver, AgentInfoDTO agentInfo) {
+        StgSerialNum stgSerialNum = new StgSerialNum();
+        stgSerialNum.generateDefaultValues(agentInfo);
+        stgSerialNum.setReceiverNum(serialNumberObject.get("PACKINGSLIPID").asText());
+        stgSerialNum.setSerialNumber(serialNumberObject.get("INVENTSERIALID").asText());
+        //stgSerialNum.setQuantity(getJsonNodeAsBigDecimal(serialNumberObject.get("Anzsn"))); //TODO
+        if(stgSerialNum.getQuantity() == null || BigDecimal.ZERO.compareTo(stgSerialNum.getQuantity()) == 0) {
+            stgSerialNum.setQuantity(BigDecimal.ONE);
+        }
+        stgSerialNum.setDateCode(serialNumberObject.get("DATEPHYSICAL").asText());
+        stgSerialNum.setLotCode(serialNumberObject.get("INVENTBATCHID").asText());
+        stgSerialNum.setHostLastImportDate(stgReceiver.getHostLastImportDate());
+        stgSerialNum.setHostOrganization(stgReceiver.getHostOrganization());
+        return stgSerialNum;
+
+    }
+
+    public StgReceiverDates populateReceiverDatesFromJSON(JsonNode receiverDateObject, StgReceiver stgReceiver, AgentInfoDTO agentInfo) {
+        StgReceiverDates stgReceiverDates = new StgReceiverDates();
+        stgReceiverDates.generateDefaultValues(agentInfo);
+        stgReceiverDates.setReceiverNum(stgReceiver.getReceiverNum());//PACKINGSLIPID
+//        stgReceiverDates.setDateOrgPromised(parseDateFromJSON(receiverDateObject.get("CONFIRMEDDELIVERYDATE").asText()));
+//        stgReceiverDates.setScheduleDate(parseDateFromJSON(receiverDateObject.get("DELIVERYDATE").asText()));
+//        stgReceiverDates.setLotQty(getJsonNodeAsBigDecimal(receiverDateObject.get("QTY")));
+        stgReceiverDates.setShipmentNum(1L);
+        stgReceiverDates.setHostLastImportDate(stgReceiver.getHostLastImportDate());
+        return stgReceiverDates;
     }
 
 }

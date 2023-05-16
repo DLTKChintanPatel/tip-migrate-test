@@ -4,6 +4,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.dao.InterfaceD365ViewsToTipQaDAO;
+import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
+import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
+import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.D365ToQAOptions;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
@@ -11,24 +14,22 @@ import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
+import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
+import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
+import com.tiptech.tipqadatamodel.domain.StgSerialNum;
+import com.tiptech.tipqadatamodel.domain.StgVendor;
+import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.domain.StgWorkCenter;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
-import com.tiptech.tipqadatamodel.domain.GHostTableDates;
-import com.tiptech.tipqadatamodel.domain.StgSerialAssign;
-import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
-import com.tiptech.tipqadatamodel.domain.StgBomLower;
-import com.tiptech.tipqadatamodel.domain.StgRouting;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
-import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
-import com.tiptech.tipqadatamodel.domain.StgVendor;
-import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
@@ -41,6 +42,7 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Repository;
@@ -52,6 +54,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 
 @Repository(value = "InterfaceD365ToTipQaService")
@@ -67,6 +70,14 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
     @Autowired
     UtilDAO utilDAO;
 
+    @Autowired
+    StgLocationCodesDAO stgLocationCodesDAO;
+
+    @Autowired
+    StgSerialNumDAO stgSerialNumDAO;
+
+    @Autowired
+    StgReceiverDAO receiverDAO;
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         return super.processAgentOnce(request);
     }
@@ -1605,6 +1616,86 @@ public class InterfaceD365ToTipQaService extends InterfaceERPService {
             completeAgentLogForAgent("Receiver", logDTO);
         }
         return response;
+    }
+
+    private Boolean processReceiverSubAgents(JsonNode hostReceiver, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
+        if(!isNullorEmpty(stgReceiver.getLocation())) {
+            processSubAgentShipmentLocation(stgReceiver, logDTO);
+        }
+
+        ArrayNode serialNumbers = (ArrayNode) hostReceiver.get("NavReceiverTrace").get("results");
+        processSubAgentSerialNumbers(serialNumbers, stgReceiver, logDTO);
+
+        processSubAgentReceiverDates(hostReceiver, stgReceiver, logDTO);
+//
+//        processSubAgentPoDistribution(hostReceiver, stgReceiver, logDTO);
+        return  true;
+    }
+
+    private Boolean processSubAgentSerialNumbers(ArrayNode serialNumberList, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
+        Boolean response = true;
+        try {
+            for(JsonNode serialNumbers : serialNumberList) {
+                StgSerialNum stgSerialNum = interfaceD365ViewsToTipQaDAO.populateReceiverSerialNumberFromJSON(serialNumbers, stgReceiver, logDTO.getAgentInfo());
+                agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        "Serial Number record,  Receiver Number: " + stgSerialNum.getReceiverNum() + " Serial Number: " + stgSerialNum.getSerialNumber());
+                response = stgSerialNumDAO.saveSerialNum(stgSerialNum, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+            }
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentSerialNumbers", logDTO);
+            throw ex;
+        }
+        return response;
+    }
+
+    private Boolean processSubAgentPoDistribution(JsonNode hostPoDistribution, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception{
+        Boolean response = true;
+        try {
+            StgPoDistributions stgPoDistributions = null;//populatePoDistributionFromJSON(hostPoDistribution, stgReceiver, logDTO.getAgentInfo());
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Receiver Po Distribution record,  Receiver Number: " + stgPoDistributions.getReceiverNum() +
+                            " Po  Number: " + stgPoDistributions.getPoNumber());
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Project fields coming from SAP:  " +
+                            " Prctr : " + hostPoDistribution.get("Prctr").asText() +
+                            " PsPspPnr : "+ hostPoDistribution.get("PsPspPnr").asText() +
+                            " Nplnr : "+ hostPoDistribution.get("Nplnr").asText() +
+                            " Project Used for TIPQA :" + stgPoDistributions.getProject());
+
+            response = null;//stgPoDistributionsDAO.savePoDistributions(stgPoDistributions, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentPoDistribution", logDTO);
+            throw ex;
+        }
+        return response;
+
+    }
+
+    private Boolean processSubAgentReceiverDates(JsonNode receiverDate, StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception {
+        Boolean response = true;
+        try {
+            StgReceiverDates stgReceiverDates = interfaceD365ViewsToTipQaDAO.populateReceiverDatesFromJSON(receiverDate, stgReceiver, logDTO.getAgentInfo());
+            agentLog.addNextAgentLog(logDTO, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "receiver Dates record,  Receiver Number: " + stgReceiverDates.getReceiverNum() + " Shipmnet  Number: " + stgReceiverDates.getShipmentNum());
+            response = receiverDAO.saveReceiverDates(stgReceiverDates, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentReceiverDates", logDTO);
+            throw ex;
+        }
+        return response;
+    }
+
+    private void  processSubAgentShipmentLocation(StgReceiver stgReceiver, InterfaceAgentLogDTO logDTO) throws Exception{
+        try {
+            StgLocationCodes stgLocationCodes = new StgLocationCodes();
+            BeanUtils.copyProperties(stgReceiver, stgLocationCodes);
+            stgLocationCodes.setLocationCode(stgReceiver.getLocation());
+            stgLocationCodes.setAppliesToRi("T"); // ASK Q
+            stgLocationCodesDAO.saveLocationCodes(stgLocationCodes, true, logDTO.getLogId(), logDTO.getAgentInfo(), logDTO.getLogs());
+        } catch (Exception ex) {
+            logExceptionForAgent(ex, "InterfaceSAPToTipQaService.processSubAgentShipmentLocation", logDTO);
+            throw ex;
+        }
     }
 
     private Date getMinimumHostDate(Date currentDate, Date hostRecordDate) {
