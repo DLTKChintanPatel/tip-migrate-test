@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgAltItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -25,9 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -115,11 +114,19 @@ public class StgAltItemDAO extends BaseDAO{
 
     public Long geMaxAltPartSeqNo(String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgAltItem.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("partNumber", partNumber));
-        cr.setProjection(Projections.max("altPartSeqNo"));
-        Long altPartSeqNo = (Long) cr.uniqueResult();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<Long> criteriaQuery = builder.createQuery(Long.class);
+        Root<StgAltItem> root = criteriaQuery.from(StgAltItem.class);
+        CompoundSelection<Long> aggregate = builder.construct(Long.class, builder.max(root.get("altPartSeqNo")));
+        List<Predicate> predicates = new ArrayList<>();
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
+        criteriaQuery.select(root.get("altPartSeqNo"))
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .select(aggregate);
+        Long altPartSeqNo = session.createQuery(criteriaQuery).uniqueResult();
+
         return altPartSeqNo == null ? 0 : altPartSeqNo;
     }
 
