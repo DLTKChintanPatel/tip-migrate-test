@@ -16,6 +16,7 @@ public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
     private String partNumber;
     private List<String> serialNumbers;
     private String matlAllocProjectValidate;
+    private String reasonCode;
 
     public void setMaterialAllocationList(List<ImMaterialAllocation> materialAllocationList) {
         this.materialAllocationList = materialAllocationList;
@@ -71,5 +72,13 @@ public class SaveMaterialAllocationRequestDTO extends BaseRequestDTO{
 
     public void setMatlAllocProjectValidate(String matlAllocProjectValidate) {
         this.matlAllocProjectValidate = matlAllocProjectValidate;
+    }
+
+    public String getReasonCode() {
+        return reasonCode;
+    }
+
+    public void setReasonCode(String reasonCode) {
+        this.reasonCode = reasonCode;
     }
 }
