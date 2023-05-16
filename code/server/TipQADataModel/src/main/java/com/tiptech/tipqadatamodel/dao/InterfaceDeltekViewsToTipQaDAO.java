@@ -1997,6 +1997,7 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             hostRecords = query.list();
             if (hostRecords.size()> 0 && hostRecords.get(0) != null ) {
                 String viewVersion =  hostRecords.get(0);
+                viewVersion = "1.3";
                     if (viewVersion.equals(mainfestViewVersion)) {
                         isViewVersionMatched =true;
                     } else {

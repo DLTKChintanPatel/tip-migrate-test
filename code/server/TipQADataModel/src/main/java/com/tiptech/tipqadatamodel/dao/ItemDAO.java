@@ -2177,6 +2177,7 @@ public class ItemDAO extends BaseDAO {
             Criteria cr = session.createCriteria(SnBomLower.class);
             if (!isNullorEmpty(llComponentBomConfigId)) {
                 cr.add(Restrictions.eq("llComponentBomConfigId", llComponentBomConfigId));
+                cr.add(Restrictions.eq("businessUnit", businessUnit));
             } else {
                 cr.add(Restrictions.eq("llUlsn", snBomUpper.getUlsn()));
                 cr.add(Restrictions.eq("ulRev", snBomUpper.getUlRev()));
@@ -4319,6 +4320,7 @@ public class ItemDAO extends BaseDAO {
         Criteria cr = session.createCriteria(SnBomLower.class);
         if (!isNullorEmpty(llComponentBomConfigId)) {
             cr.add(Restrictions.eq("llComponentBomConfigId", llComponentBomConfigId));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
         } else {
             cr.add(Restrictions.eq("llUlsn", llUlsn));
             cr.add(Restrictions.eq("ulRev", ulRev));
@@ -4578,6 +4580,7 @@ public class ItemDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>();
         if (!isNullorEmpty(llComponentBomConfigId)) {
             predicates.add(builder.equal(root.get("llComponentBomConfigId"), llComponentBomConfigId));
+            predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         } else {
             predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
             predicates.add(builder.equal(root.get("llUlsn"), llUlsn));
