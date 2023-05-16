@@ -856,7 +856,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         gridConfig.onFocusedCellChanging = (e: FocusedCellChangingEvent<InspectionSaveCritDTO, InspectionSaveCritDTO>) => {
             $log.info('onFocusedCellChanging', e);
             if (e.event?.type == 'keydown' && e.newRowIndex != e.prevRowIndex) {
-                e.component.selectRowsByIndexes([e.newRowIndex]);
+                e.component.selectRows([this.domain.ipInspectInspectionGridData[e.newRowIndex]], false);
             }
         };
         gridConfig.stateStoring = this.ipInspectInspectionGridHelper.initGridStateStoring();
