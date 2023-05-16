@@ -36,12 +36,9 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -134,7 +131,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters in:
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
@@ -175,11 +172,10 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     }
     
     public SnLowerLevel getSnLowerLevel(String businessUnit, long llsn){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnLowerLevel.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("llsn", llsn));
-        SnLowerLevel snLowerLevel = (SnLowerLevel)cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"llsn", llsn));
+        SnLowerLevel snLowerLevel = querySingle(SnLowerLevel.class, conditions);;
         return snLowerLevel;
     }
     
@@ -208,7 +204,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         logger.log(Level.DEBUG, "The query information is : "+ sql.toString());
         
@@ -429,7 +425,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(workOrder)){
@@ -454,7 +450,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append(" ORDER BY SN_UPPER_LEVEL.UL_REV DESC ");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(ulSerialNumber)){
@@ -480,7 +476,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             sql.append(" AND SN_UPPER_LEVEL.R_STATUS = :rStatus ");
         }
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ulsn", ulsn);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
@@ -506,7 +502,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             sql.append(" AND SN_UPPER_LEVEL.R_STATUS = :rStatus ");
         }
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("ulPartNumber", ulPartNumber);
         query.setParameter("businessUnit", businessUnit);
@@ -532,7 +528,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             sql.append(" AND SN_UPPER_LEVEL.R_STATUS = :rStatus ");
         }
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ulReceiverNumber", ulReceiverNumber);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
@@ -577,7 +573,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("businessUnitList", businessUnitList);
         if(!isNullorEmpty(ulReceiverNumber)) {
@@ -625,7 +621,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("ulSerialNumber", ulSerialNumber);
         query.setParameter("ulPartNumber", ulPartNumber);
         query.setParameter("businessUnit", businessUnit);
@@ -683,7 +679,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         if(businessUnit != null) {
             query.setParameter("businessUnit", businessUnit);
@@ -1096,7 +1092,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             sql.append(" AND SN_UPPER_LEVEL.R_STATUS = :rStatus ");
         }
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("inventoryItemNumber", inventoryItemNumber);
         query.setParameter("lotCode", lotCode);
@@ -1156,7 +1152,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
         sql.append(" ORDER BY SN_UPPER_LEVEL.ULSN, SN_UPPER_LEVEL.UL_REV DESC \n");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
 
 

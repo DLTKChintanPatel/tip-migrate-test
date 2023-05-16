@@ -828,24 +828,29 @@ public class AccessControlDAO extends BaseDAO {
     public AcIds getLoginId(String loginid, String loginidAlias) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
-        Criterion rest1= null;
-        Criterion rest2= null;
+        QueryCondition rest1= null;
+        QueryCondition rest2= null;
 
         if (loginid != null && loginid.trim().length() > 0) {
-            rest1 = (Criterion) new QueryCondition(ConditionType.EQ,"loginid", loginid);
+            rest1 =  new QueryCondition(ConditionType.EQ,"loginid", loginid);
         }
         if (loginidAlias != null && loginidAlias.trim().length() > 0) {
-            rest2 =  (Criterion) new QueryCondition(ConditionType.EQ,"loginidAlias", loginidAlias);
+            rest2 =   new QueryCondition(ConditionType.EQ,"loginidAlias", loginidAlias);
         }
         if (rest1 != null && rest2 != null) {
-//            cr.add(Restrictions.or(rest1, rest2));
-            //conditions.add(new QueryCondition(ConditionType.,"securityGroup", securityGroup));
+            //cr.add(Restrictions.or(rest1, rest2));
+            List<QueryCondition> conditionList = new ArrayList<>();
+            List<GroupQueryCondition> groupQueryConditionsList = new ArrayList<>();
+            conditionList.add(rest1);
+            conditionList.add(rest2);
+            GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR,conditionList);
+            groupQueryConditionsList.add(groupQueryCondition);
         } else if (rest1 != null) {
 
-            conditions.add((QueryCondition) rest1);
+            conditions.add( rest1);
         } else if (rest2 != null) {
 
-            conditions.add((QueryCondition) rest2);
+            conditions.add( rest2);
         }
 
         AcIds acIds = querySingle(AcIds.class, conditions);
@@ -1048,8 +1053,8 @@ public class AccessControlDAO extends BaseDAO {
 
     public void saveOrUpdateAcIdsBumExtTable(Session session, AcIdsBum login) throws Exception {
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", login.getLoginid()));
-        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", login.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ,"loginid", login.getLoginid(), "acIdsBumExtId"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", login.getBusinessUnit(), "acIdsBumExtId"));
         AcIdsBumExt acIdsBumExt = querySingle(AcIdsBumExt.class, conditions);
         if (acIdsBumExt != null) {
             acIdsBumExt.setMdAccess(login.getMdAccess());
@@ -2288,8 +2293,8 @@ public class AccessControlDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.GE,"expireDate", dateUtils.getCurrentUTCDate()));
 
         // and ((readEveryLogin = T) OR (motdSN > topSN))
-//        cr.add(Restrictions.and(Restrictions.or(Restrictions.eq("readEveryLogin", "T"), Restrictions.gt("motdSn", topSN))));
-
+       //cr.add(Restrictions.and(Restrictions.or(Restrictions.eq("readEveryLogin", "T"), Restrictions.gt("motdSn", topSN))));
+       // conditions.add(new GroupQueryCondition(GroupCondtionOperationType.AND));
         if (!isNullorEmpty(moduleParam)) {
             conditions.add(new QueryCondition(ConditionType.EQ,moduleParam, "T"));
             orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "motdSn"));
