@@ -220,6 +220,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild("inspectorRemarksAttach") inspectorRemarksAttach: TipAttachmentBarComponent;
     @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
     @ViewChild("traceHistoryAttach") traceHistoryAttach: TipAttachmentBarComponent;
+    @ViewChild("ncTypeGrid") ncTypeGrid: GridComponent;
     snSetup: any;
     inspByFlag: boolean;
     critListMessage: string;
@@ -2571,8 +2572,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.ncNumber = ncNumber;
         this.processMode = processMode;
         this.ncsn = ncsn;
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
-        let selectedRows = dataGrid.getSelectedRowsData();
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
+        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
         let selectedSerialNumber = selectedRows.map(row => row.serialNum);
         //If we are looping back from NC Create, exculde NCs already used.
         let unUsed = this.failedCriteria.filter( row =>{
@@ -2830,7 +2831,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     onclickCreateNC () {
         if ( this.ncTypeListGridData.length > 0) {
-            let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
+            let ncTypes = this.ncTypeGrid.getGridInstance().getSelectedRowKeys();
             if (ncTypes && ncTypes.length) {
                 this.selectedNcType = ncTypes[0];
             }
@@ -2881,7 +2882,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     generateNC () {
         if ( this.ncTypeListGridData.length > 0) {
-            let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
+            let ncTypes = this.ncTypeGrid.getGridInstance().getSelectedRowKeys();
             if (ncTypes && ncTypes.length) {
                 this.selectedNcType = ncTypes[0];
             }
@@ -2918,12 +2919,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
         $log.info( 'GenerateNC, unique Criteria selected: ', uniqueCriteriaList );
         if ( this.inspectionData.ipTypeObj.critInstToNc === 'T' ) {
-            //Get instructions for each unique criteria.
-            let insturctionsListRequest: {
-                "instructions": InspectionMemoRequestDTO[]
-            };
-
+            let insturctionsListRequest: any = {};
             insturctionsListRequest.instructions = [];
+
             //Build the request for each row.  Only one call to the server for all the Instruction memo text.
             uniqueCriteriaList.forEach( row =>{
                 if ( row.instructionsMTSN != null && row.instructionsMTSN > 0 ) {
