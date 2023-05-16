@@ -13,4 +13,5 @@ export interface TCMInventorySaveOrUpdateRequestDTO extends BaseRequestDTO {
     fromAPI?: boolean;
     copyInventoryRecordList?: CopyInventoryRecordDTO[];
     updateQtySn?: boolean;
+    reasonCode?: string;
 }

@@ -6897,6 +6897,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             case "GT_PROCESS":
             case "GT_REPAIR":
             case "DM":
+            case "IP":
                 this.initializeDataToCreateNcFromRI();
                 break;
             default:
@@ -6948,6 +6949,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             case "GT_REPAIR":
             case "SN":
             case "DM":
+            case "IP":
                 this.setRiDataToNc();
                 break;
             default:
