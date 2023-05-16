@@ -6,10 +6,7 @@ import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
 import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.TipUtils;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -43,12 +40,14 @@ public class LoggedInUsersDAO extends BaseDAO {
         long t = date.getTimeInMillis();
         Date cutoff = new Date(t - (minute * ONE_MINUTE_IN_MILLIS));
 
-        Criteria cr = session.createCriteria(GLoggedInUsers.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
         if(!showAllBu) {
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         }
-        cr.addOrder(Order.asc("connectTime"));
-        List<GLoggedInUsers> gLoggedInUsers = cr.list();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "connectTime"));
+
+        List<GLoggedInUsers> gLoggedInUsers = queryList(GLoggedInUsers.class, conditions, orders, session);
 
         for (GLoggedInUsers items: gLoggedInUsers) {
             LoggedInUsersList cur = new LoggedInUsersList();
@@ -76,26 +75,26 @@ public class LoggedInUsersDAO extends BaseDAO {
     public void saveOrUpdateLoggedInUsers(GLoggedInUsers request, boolean isLoginApi, String client) {
         Session session = sessionFactory.openSession();
         try {
-            Criteria cr = session.createCriteria(GLoggedInUsers.class);
+            List<QueryCondition> conditions = new ArrayList<>();
             Date date = dateUtils.getCurrentUTCDate();
-            cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-            cr.add(Restrictions.eq("loginid", request.getLoginid()));
-            cr.add(Restrictions.eq("sessionId", request.getSessionId()));
-            GLoggedInUsers response =  (GLoggedInUsers) cr.uniqueResult();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "sessionId", request.getSessionId()));
+            GLoggedInUsers response = querySingle(session, GLoggedInUsers.class, conditions);
 
             if (response == null) {
-                cr = session.createCriteria(GLoggedInUsers.class);
-                cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-                cr.add(Restrictions.eq("loginid", request.getLoginid()));
-                cr.add(Restrictions.eq("machine", client));
-                response =  (GLoggedInUsers) cr.uniqueResult();
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "machine", client));
+                response = querySingle(session, GLoggedInUsers.class, conditions);
             }
 
             if (response == null) {
-                cr = session.createCriteria(GLoggedInUsers.class);
-                cr.add(Restrictions.eq("loginid", request.getLoginid()));
-                cr.add(Restrictions.eq("machine", client));
-                List<GLoggedInUsers> loggedInUsers = cr.list();
+                conditions = new ArrayList<>();
+                conditions.add(new QueryCondition(ConditionType.EQ, "loginid", request.getLoginid()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "machine", client));
+                List<GLoggedInUsers> loggedInUsers = queryList(GLoggedInUsers.class, conditions, session);
                 if (!loggedInUsers.isEmpty()) {
                     response = loggedInUsers.get(0);
                 }
@@ -141,12 +140,12 @@ public class LoggedInUsersDAO extends BaseDAO {
     public boolean deleteLoggedInUsers(String loginId, String businessUnit, String sessionId) {
         Session session = sessionFactory.getCurrentSession();
         boolean success = false;
-        
-        Criteria cr = session.createCriteria(GLoggedInUsers.class);
-        cr.add(Restrictions.eq("loginid", loginId));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("sessionId", sessionId));
-        List<GLoggedInUsers> response = (List<GLoggedInUsers>) cr.list();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "sessionId", sessionId));
+        List<GLoggedInUsers> response = queryList(GLoggedInUsers.class, conditions, session);
 
         if (response != null && !response.isEmpty()) {
             GLoggedInUsers userDetails = response.get(0);
