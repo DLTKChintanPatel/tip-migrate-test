@@ -11649,4 +11649,14 @@ ENABLE_DISABLE_EMAIL_AGENT = Enable Disable Email Agent
 SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE = The %1% is a system generated code. Unable to remove
 CALIBRATION_SUPPLIER_NAME = Calibration Supplier Name
 KEY_WORD = code
-CM_TASK_PLAN_COMPLETION_FAILED_MSG = You do not have proper security to complete one of the tasks.
+ORACLE_VIEWS_VERSION= Oracle Views Version
+
+SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE = The %1% is a system generated code. Unable to removeALLOW_USER_TO_EDIT_MANUFACTURING_PLAN_HEADER = Allow user to edit Manufacturing Plan Header
+SEND_ESCALATION_TO_LOCATION_CODE_CONTACTS=Send Escalation To Location Code Contacts
+SUPPRESS_HOST_DEALLOCATION_RECORD=Suppress Host De-Allocation Record
+AT_LEAST_ONE_REASON_CODE_REQUIRED=At least one Reason Code needs to be entered when the Suppress Host De-Allocation Record is checked
+DUPLICATE_REASON_CODE_EXISTS=A duplicate Reason Code record exists for this Allocation Status
+ENTER_REASON_CODE=Please enter a Reason Code before continuing.
+REASON_CODE_MODAL_TITLE=Please enter a Reason Code for this De-Allocation
+SELECT_REASON_CODE=Please select a Reason Code before continuing.
+BU_TAB_CLOSE_GENERAL_HINT=Please review and close all other open TIPQA/SFE browser tabs before continuing as there is the potential to present incorrect records or corrupt edit data.CM_TASK_PLAN_COMPLETION_FAILED_MSG = You do not have proper security to complete one of the tasks.
