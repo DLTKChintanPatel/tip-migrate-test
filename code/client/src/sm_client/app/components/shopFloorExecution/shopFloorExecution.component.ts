@@ -4748,7 +4748,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
             "mode":          'cell',
-            'allowUpdating': this.gridcanedit
+            'allowUpdating': this.gridCanEdit
         };
         gridConfig.selection = {
             "mode": 'multiple'
@@ -8101,8 +8101,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
             let columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
+            this.tcLowerLevelGridConfig.columns = columns;
 
         }
+
         this.lowerLevelCustomElementIds = [];
         if (objectIsEmpty(this.lowerLevelIdToElementMap)) {
             this.getUILayoutForLowerLevel().then(() => {
