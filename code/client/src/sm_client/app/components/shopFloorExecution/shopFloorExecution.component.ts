@@ -4748,7 +4748,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
             "mode":          'cell',
-            'allowUpdating': this.gridcanedit
+            'allowUpdating': this.gridCanEdit
         };
         gridConfig.selection = {
             "mode": 'multiple'
@@ -5038,19 +5038,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 let promise1:Promise<any> = Promise.resolve([]);
                 let promise2: Promise<any> = Promise.resolve([]);
                 let promise3: Promise<any> = Promise.resolve([]);
-                if (!this.skipDupRowValidation) {
-                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
-                        promise1 = this.tcDetailService.checkDoubles(rowdata).then(rtn => {
-                            this.tcDetailService.checkDupCount(rtn, rowdata, this);
-                        });
-                    }
-                }
+                let checkDouble = false;
                 if (this.llSerialNumberChanged) {
                     promise2 = this.tcDetailService.checkSnChars(rowdata, this.oldLlSerialNumber, this).then(() => {
                         e.component.refresh();
                         e.component.repaint();
                     });
                     this.llSerialNumberChanged = false;
+                    checkDouble= true;
                 }
                 if (this.llPartNumberChanged) {
                     promise3 = this.tcDetailService.updateTraceByFields(rowdata).then(() => {
@@ -5058,6 +5053,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.component.repaint();
                     });
                     this.llPartNumberChanged = false;
+                    checkDouble = true;
+                }
+                if (checkDouble && !this.skipDupRowValidation) {
+                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
+                        promise1 = this.tcDetailService.checkDoubles(rowdata).then(rtn => {
+                            this.tcDetailService.checkDupCount(rtn, rowdata, this);
+                        });
+                    }
                 }
                 Promise.all([ promise1, promise2, promise3 ]).then(() => {
                     rowdata.isModified = true;
@@ -8098,8 +8101,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
             let columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
+            this.tcLowerLevelGridConfig.columns = columns;
 
         }
+
         this.lowerLevelCustomElementIds = [];
         if (objectIsEmpty(this.lowerLevelIdToElementMap)) {
             this.getUILayoutForLowerLevel().then(() => {
