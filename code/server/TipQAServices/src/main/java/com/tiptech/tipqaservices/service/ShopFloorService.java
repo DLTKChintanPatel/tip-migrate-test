@@ -550,6 +550,9 @@ public class ShopFloorService {
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
         List<SFEWorkOrderDTO> workOrders = req.getWorkOrders();
         List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
+        if (!isNull(workOrders) && workOrders.size() > 0) {
+            logger.debug("getBatchInformationForWorkOrders: Login = " + userInfo.getLoginId() + " Record Count = " + workOrders.size());
+        }
         for(SFEWorkOrderDTO workOrderData : workOrders) {
             List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(
                     workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), buList, workOrderData.getRouteRev(), false, 0, req.getShowGroupOp());
@@ -595,6 +598,9 @@ public class ShopFloorService {
         List<Long> timeLapseElements = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         List<WorkOrderOperationStepBatchDTO> woBatchRecords = new ArrayList<>();
+        if (!isNull(pass) && pass.size() > 0) {
+            logger.debug("updateRouteOperation: Login = " + userInfo.getLoginId() + " Record Count = " + pass.size());
+        }
         for(SFEWorkOrderDTO workOrderData : pass) {
             List<WorkOrderOperationsResponseDTO> operationListByWoTemp = workOrderDAO.getWorkOrderOperationsItems(
                     workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false, 0, showBatchOp, null, qOptions);
@@ -7313,6 +7319,7 @@ public class ShopFloorService {
             List<GWorkOrderOperationSteps> stepsWithSpecificOpCode = workOrderDAO.getOpenWoOpStepsListForASpecificOperationCode(req.getOperationCode(), businessUnitList, req.getWorkOrder());
             if(stepsWithSpecificOpCode != null && stepsWithSpecificOpCode.size() > 0) {
                 List<OpCodeSpecificSerializedGroupCreateInfoDTO> opStepInfoList = new ArrayList<>();
+                logger.debug("verifyOpAndGetStepsListForGroupCreation: Login = " + userInfo.getLoginId() + " Record Count = " + stepsWithSpecificOpCode.size());
                 for(GWorkOrderOperationSteps opStep : stepsWithSpecificOpCode) {
                     OpCodeSpecificSerializedGroupCreateInfoDTO opStepInfo = populateSerializedGroupCreateInfoForOpStep(opStep);
                     opStepInfoList.add(opStepInfo);
