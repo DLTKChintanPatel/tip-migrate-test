@@ -854,7 +854,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             e.component.repaint();
         };
         gridConfig.onFocusedCellChanging = (e: FocusedCellChangingEvent<InspectionSaveCritDTO, InspectionSaveCritDTO>) => {
-            $log.info('onFocusedCellChanged', e);
+            $log.info('onFocusedCellChanging', e);
             if (e.event?.type == 'keydown' && e.newRowIndex != e.prevRowIndex) {
                 e.component.selectRowsByIndexes([e.newRowIndex]);
             }
