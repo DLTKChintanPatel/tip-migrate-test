@@ -2082,7 +2082,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                 this.tipSharedService.messageDialogBoxService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                         }
-                        if (rowData.length > 0 && this.tmpSelectedCriteria && this.tmpSelectedCriteria.ipNumResultPk == rowData[0].ipNumResultPk) {
+                        if (rowData.length == 1 || (rowData.length > 0 && this.tmpSelectedCriteria && this.tmpSelectedCriteria.ipNumResultPk == rowData[0].ipNumResultPk)) {
                             this.domain.setFlagChange(false);
                             this.unlockIP( false );
                             this.resetSaveChecks();
