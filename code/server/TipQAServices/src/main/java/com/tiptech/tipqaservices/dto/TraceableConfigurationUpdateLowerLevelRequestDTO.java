@@ -15,6 +15,7 @@ public class TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseReques
     private List<LowerConfigurationDTO> lowerConfigurationList;
     private String allocationStatus;
     private boolean fromTransactMaterial;
+    private String reasonCode;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -70,5 +71,13 @@ public class TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseReques
 
     public void setFromTransactMaterial(boolean fromTransactMaterial) {
         this.fromTransactMaterial = fromTransactMaterial;
+    }
+
+    public String getReasonCode() {
+        return reasonCode;
+    }
+
+    public void setReasonCode(String reasonCode) {
+        this.reasonCode = reasonCode;
     }
 }

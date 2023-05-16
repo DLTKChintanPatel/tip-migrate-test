@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstReviewHistDAO;
 import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
+import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
@@ -631,6 +632,9 @@ public class ShopFloorService {
 
     @Autowired
     private DashboardService dashboardService;
+
+    @Autowired
+    private TCMAllocationStatusDAO TCMAllocationStatusDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -6413,7 +6417,14 @@ public class ShopFloorService {
 
     public TCMAllocationStatusListResponseDTO getTransactionTypeList(BaseRequestDTO request) {
         TCMAllocationStatusListResponseDTO response = new TCMAllocationStatusListResponseDTO();
+        List<TCMAllocationStatusDTO> tcmAllocationStatusDTOList = shopFloorDAO.getAllocRecordsByPreventMaterial(request.getBusinessUnit(), "F");
         response.setAllocationStatusRecords(shopFloorDAO.getAllocRecordsByPreventMaterial(request.getBusinessUnit(), "F"));
+        for(TCMAllocationStatusDTO allocationDTORecord: tcmAllocationStatusDTOList) {
+            List<TCMAllocationStatusReasonCode> allocationStatusReasonCodeList = TCMAllocationStatusDAO.getReasonCodeList(
+                    allocationDTORecord.getTitle(), allocationDTORecord.getBusinessUnit());
+            allocationDTORecord.setReasonCodeList(allocationStatusReasonCodeList);
+        }
+        response.setAllocationStatusRecords(tcmAllocationStatusDTOList);
         return response;
     }
 
