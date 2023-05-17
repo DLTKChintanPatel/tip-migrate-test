@@ -16,6 +16,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.servlet.http.HttpSession;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 /**
  *
  * @author rjw
@@ -26,13 +31,23 @@ public class SerialNumberRangeController {
 
     @Autowired
     SerialNumberRangeService serialNumberRangeService;
-    
+
+    @Autowired
+    private HttpSession httpSession;
+
     @RequestMapping(value = "/validateSerialNumbers", method = RequestMethod.PUT)
     public @ResponseBody ValidateSerialNumbersResponseDTO validateSerialNumbers(@RequestBody ValidateSerialNumbersRequestDTO req){
         ValidateSerialNumbersResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502", "IPfrmIpInspect4", "IPfrmIpRecord121", "NCfrmNcProcess65", "SFEfrmGSerialAssignments822",
+                "SNfrmGSerialAssignments5","RIfrmRIInspect2", "RIfrmRiRecord70"};
         try {
-            if (req != null && req.validate()) {
-                response = serialNumberRangeService.validateSerialNumbers(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = serialNumberRangeService.validateSerialNumbers(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -46,9 +61,16 @@ public class SerialNumberRangeController {
     @RequestMapping(value = "/getSerialNumberRange", method = RequestMethod.PUT)
     public @ResponseBody SerialNumberRangeResponseDTO getSerialNumberRange(@RequestBody SerialNumberRangeRequestDTO req){
         SerialNumberRangeResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"CHfrmChProcess502","IPfrmIpInspect4","IPfrmIpRecord121", "NCfrmNcProcess65", "SFEfrmGSerialAssignments822",
+        "SNfrmGSerialAssignments5", "SFEfrmGSerialAssignments822"};
         try {
-            if (req != null && req.validate()) {
-                response = serialNumberRangeService.getSerialNumberRange(req);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = serialNumberRangeService.getSerialNumberRange(req);
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -63,16 +85,22 @@ public class SerialNumberRangeController {
     public @ResponseBody SerialNumberRangeResponseDTO validateSerialPattern(@RequestBody SerialNumberRangeRequestDTO req){
         SerialNumberRangeResponseDTO response = new SerialNumberRangeResponseDTO();
         response.setMessageCode(0);
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"MDtsGCustPartRel964"};
         boolean result = true;
         try {
-            if (req != null && req.validate()) {
-                if (!StringHelper.isNullorEmpty(req.getSerialPattern())) {
-                    result = serialNumberRangeService.serialPatternMatch(req.getSerialPattern(), req.getStartingSerial());
-                }                
-                if (!result) {
-                    response.setMessageCode(1);
-                    response.setMessageText("SN_MATCH_PATTERN");
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    if (!StringHelper.isNullorEmpty(req.getSerialPattern())) {
+                        result = serialNumberRangeService.serialPatternMatch(req.getSerialPattern(), req.getStartingSerial());
+                    }
+                    if (!result) {
+                        response.setMessageCode(1);
+                        response.setMessageText("SN_MATCH_PATTERN");
+                    }
                 }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

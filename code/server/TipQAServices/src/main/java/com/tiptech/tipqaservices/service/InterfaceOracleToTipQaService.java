@@ -11,11 +11,14 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceOracleToTipQaDAO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceAgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.VersionInfoResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import javax.servlet.ServletContext;
 
 /**
  * @author mob
@@ -35,7 +38,12 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
     @Autowired
     AgentStatusDAO agentStatusDAO;
     @Autowired
+    private VersionInfoService versionInfoService;
+    @Autowired
     private InterfaceOracleToTipQaDAO interfaceOracleToTipQaDAO;
+    @Autowired
+    private ServletContext context;
+
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceOracleToTipQaDAO.getEBSConnection();
@@ -44,6 +52,14 @@ public class InterfaceOracleToTipQaService extends InterfaceOracleService {
 
     @Override
     Boolean processAgentASL(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
+        // To check view version
+//        VersionInfoResponse versionInfoResponse = new VersionInfoResponse();
+//        String warPath = context.getRealPath("");
+//        String manifestViewVersion = null;
+//        versionInfoResponse = versionInfoService.getVersionInfo(warPath);
+//        if (versionInfoResponse.getOracleViewVersion() != null) {
+//            manifestViewVersion = versionInfoResponse.getOracleViewVersion();
+//        }
         return interfaceOracleToTipQaDAO.processAgentASL(interfaceAgentLogDTO);
     }
 

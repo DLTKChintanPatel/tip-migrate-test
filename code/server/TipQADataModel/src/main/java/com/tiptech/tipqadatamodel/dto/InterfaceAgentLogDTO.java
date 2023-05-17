@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class InterfaceAgentLogDTO {
     private AgentInfoDTO agentInfo;
@@ -11,6 +12,9 @@ public class InterfaceAgentLogDTO {
     List<InterfaceAgentNotificationDTO> agentNotifications;
 
     List<ProcessedStgRecordCountDTO> processedStgRecordCountList;
+
+    private String manifestOracleViewVersion;
+    private String manifestCostpointViewVersion;
 
     public InterfaceAgentLogDTO() {
         logs = new ArrayList<>();
@@ -28,9 +32,9 @@ public class InterfaceAgentLogDTO {
     public InterfaceAgentLogDTO(AgentInfoDTO agentInfo, long logId, List<InterfaceAgentNotificationDTO> notifications) {
         this.agentInfo = agentInfo;
         this.logId = logId;
-        logs = new ArrayList<>();
         agentNotifications = notifications;
         processedStgRecordCountList = new ArrayList<>();
+        logs = new ArrayList<>();
     }
 
     public AgentInfoDTO getAgentInfo() {
@@ -71,5 +75,21 @@ public class InterfaceAgentLogDTO {
 
     public void setAgentNotifications(List<InterfaceAgentNotificationDTO> agentNotifications) {
         this.agentNotifications = agentNotifications;
+    }
+
+    public String getManifestOracleViewVersion() {
+        return manifestOracleViewVersion;
+    }
+
+    public void setManifestOracleViewVersion(String manifestOracleViewVersion) {
+        this.manifestOracleViewVersion = manifestOracleViewVersion;
+    }
+
+    public String getManifestCostpointViewVersion() {
+        return manifestCostpointViewVersion;
+    }
+
+    public void setManifestCostpointViewVersion(String manifestCostpointViewVersion) {
+        this.manifestCostpointViewVersion = manifestCostpointViewVersion;
     }
 }

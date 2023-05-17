@@ -67,7 +67,7 @@ public class AttachmentController {
     public @ResponseBody
     List<AttachmentResponseDTO> getAttachmentList(@RequestBody AttachmentRequestDTO req) {
         List<AttachmentResponseDTO> response = null;
-        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+       //this end-point is being called from tip-attachment-bar-core
         try {
             if (req != null && req.validate()) {
                 return attachmentsService.getAttachmentList(req);
@@ -89,6 +89,7 @@ public class AttachmentController {
     public @ResponseBody
     AttachmentResponseDTO getAttachment(@RequestBody AttachmentRequestDTO req) {
         AttachmentResponseDTO response = null;
+        //this end-point is being called from loginId component among the other ones
         try {
             if (req != null && req.validate()) {
                 return attachmentsService.getAttachment(req);
@@ -111,7 +112,7 @@ public class AttachmentController {
     @RequestMapping(value = "/downloadAttachment", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadAttachment(@ModelAttribute AttachmentRequestDTO req) {
         ResponseEntity<byte[]> response = null;
-        
+        //this end-point is being called from tip-attachment-bar-core
         try {
 //            AttachmentRequestDTO req = new AttachmentRequestDTO();
 //            req.setModuleType(moduleType);
@@ -162,6 +163,7 @@ public class AttachmentController {
     public ResponseEntity<byte[]> downloadDMDocument(@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit, @RequestParam(name = "useDmDocument", required = false) boolean useDmDocument,
                                                      @RequestParam(name = "supplier", required = false) String supplier, @RequestParam(name = "siteCode", required = false) String siteCode, @RequestParam(name = "loginId", required = false) String loginId, @RequestParam(name = "customer", required = false) String customer, @RequestParam(name = "checkForCustomerRelation", required = false) boolean checkForCustomerRelation) throws Throwable{
         ResponseEntity<byte[]> response = null;
+        //this end-point is being called from document viewer
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
                 AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, useDmDocument);
@@ -225,6 +227,7 @@ public class AttachmentController {
     @RequestMapping(value = "sm/DMDocumentGET", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.GET)
     public ResponseEntity<byte[]> DMDocument (@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit) {
         ResponseEntity<byte[]> response = null;
+        //this end-point is not being called from front-end
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
                 AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false);
@@ -263,6 +266,7 @@ public class AttachmentController {
     public @ResponseBody
     AttachmentResponseDTO updateAttachment(@RequestBody AttachmentUpdateRequestDTO req) {
         AttachmentResponseDTO response = null;
+        //this end-point is being called from tip-attachment-bar-maintenance
         try {
             if (req != null && req.validate()) {
                 return attachmentsService.updateAttachment(req);
@@ -281,6 +285,8 @@ public class AttachmentController {
     @RequestMapping(value = "/copyAttachments", method = RequestMethod.PUT)
     public @ResponseBody
     long copyAttachments(@RequestBody AttachmentCopyRequestDTO req) {
+        //this end-point is being called from base component, standard text find form, tip-linked-ca-creation-prompt
+        //and several other places
         try {
             if (req != null) {
                 return attachmentsService.copyAttachments(req);
@@ -299,6 +305,7 @@ public class AttachmentController {
             @RequestParam(name = "attachmentFile", required = false) MultipartFile attachmentFile,
             @ModelAttribute AttachmentUpdateRequestDTO req) {
         AttachmentResponseDTO response = null;
+        //this end-point is being called from tip-attachment-bar
         try {
             if (req != null && req.validate()) {
                 if(attachmentFile != null) {
@@ -320,6 +327,7 @@ public class AttachmentController {
     @RequestMapping(value = "/downloadDMDocumentGET", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadDMDocumentGET(@RequestParam(name = "dmsn", required = false) long dmsn, @RequestParam(name = "docRev", required = false) String docRev, @RequestParam(name = "fileName", required = false) String fileName, @RequestParam(name = "businessUnit", required = false) String businessUnit) {
         ResponseEntity<byte[]> response = null;
+        //this end-point is not being called from front-end
         try {
             if (fileName != null && businessUnit != null && docRev != null && Long.valueOf(dmsn) != null) {
                 AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(dmsn, docRev, fileName, businessUnit, false);

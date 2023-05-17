@@ -823,7 +823,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     logger.trace("Deltek Work order agent SNSETUP details retrieved are : "+ (snSetup != null ? snSetup: "NULL"));
 
                     List<Object[]> hostWorkOrders = interfaceDeltekToTipQaDAO.getHostWorkOrder(sessionFactoryDeltek, agentOptions, mainViewName,
-                            lastRan, subAgentWorkOrder, agentInfo);
+                            lastRan, subAgentWorkOrder, agentInfo, false);
 
                     logger.trace("No. of Deltek Work orders  retrieved from ERP is : "+ hostWorkOrders.size());
                     currentDate = lastRan;
@@ -883,6 +883,11 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 /*Work Order BOM*/
                 if (agentOptions.activateWOBOM != null && agentOptions.activateWOBOM && isNull(subAgentWorkOrder)) {
                     processAgentWorkOrderBom(interfaceAgentLogDTO);
+                }
+
+                /*WO CLS/CMP Updates*/
+                if (agentOptions.activateWOClsCmpUpdate != null && agentOptions.activateWOClsCmpUpdate && isNull(subAgentWorkOrder)) {
+                    processSubAgentWOClsCmpUpdate(interfaceAgentLogDTO, agentOptions);
                 }
             }
         } catch (Exception ex) {
@@ -1153,16 +1158,13 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         }
 
         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order SN Assign", logs);
-        SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-        Session session = sessionFactoryDeltek.openSession();
         try {
             autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, logs, workOrderType, interfaceAgentLogDTO);
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
             logExceptionForAgent(e, "InterfaceDeltekToTipQAService.processSubAgentWoSNAssign", interfaceAgentLogDTO);
-        } finally {
-            session.close();
         }
+
         return true;
     }
 
@@ -1440,6 +1442,74 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processSubagentWoPickList", interfaceAgentLogDTO);
         } finally {
             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
+        }
+        return response;
+    }
+
+    public Boolean processSubAgentWOClsCmpUpdate(InterfaceAgentLogDTO interfaceAgentLogDTO, DeltekToQAOptions agentOptions) throws Exception {
+        Boolean response = false;
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        long logId = interfaceAgentLogDTO.getLogId();
+        List<AgentLogDTO> logs = interfaceAgentLogDTO.getLogs();
+
+        try {
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started WO CLS/CMP Updates", logs);
+
+            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            String viewStr = "TIPQA_WORK_ORDER_V";
+            String mainViewName = getFullyQualifiedViewName(viewStr, getSchemaName(sessionFactoryDeltek));
+
+            Date lastRan = dateUtils.atStartOfDay();
+            Date hostRecordDate = null;
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(agentInfo.getBusinessUnit());
+
+            int totalProcessedWO = 0;
+
+            if (!isNull(sessionFactoryDeltek)) {
+                try {
+                    SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
+                    logger.trace("Deltek Work order agent SNSETUP details retrieved are : "+ (snSetup != null ? snSetup: "NULL"));
+
+                    List<Object[]> hostWorkOrders = interfaceDeltekToTipQaDAO.getHostWorkOrder(sessionFactoryDeltek, agentOptions, mainViewName,
+                            lastRan, null, agentInfo, true);
+
+                    logger.trace("No. of Deltek Work orders  retrieved from ERP is : "+ hostWorkOrders.size());
+                    for (Object[] queryResult : hostWorkOrders) {
+                        if(AgentUtil.shouldForceStopAgent(agentInfo)) {
+                            break;
+                        }
+                        hostRecordDate = (Date) queryResult[9];
+                        StgWorkOrder stgWorkOrder = new StgWorkOrder();
+                        populateWorkOrderFromView(stgWorkOrder, queryResult, agentInfo.getBusinessUnit());
+                        agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "WorkOrder record: " + stgWorkOrder.getWorkOrder(), logs);
+                        stgWorkOrder.generateDefaultValues(agentInfo);
+                        stgWorkOrder.setHostLastImportDate(dateUtils.getDateTime());
+                        stgWorkOrder.setHostLastModifiedDate(hostRecordDate);
+                        logger.trace("Deltek WO Agent : About to check the Project details for the WorkOrder");
+                        GProject gContract = stgProjectDAO.getProject(agentInfo.getBusinessUnit() ,stgWorkOrder.getProject());
+                        stgWorkOrder.setContract(gContract.getContract());
+                        logger.trace("Saving Work Order: " + stgWorkOrder + " as Status: " + stgWorkOrder.getWorkOrderStatus());
+                        response = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, true, logId, agentInfo, logs);
+                        if (response) {
+                            totalProcessedWO++;
+                        }
+                        // Based on conversation with alex this does not need to be
+//                        logger.trace("About to process WO Subagent as lot code. And the STG WO Save response is : "+ response);
+//                        if (processSubAgentWoAsLotCode(snSetup, stgWorkOrder, interfaceAgentLogDTO, agentOptions)) {
+//                            totalProcessedSn++;
+//                        }
+
+                    }
+                } finally {
+                    utilDAO.addCountInStgProcessedRecord(interfaceAgentLogDTO.getProcessedStgRecordCountList(), EnumTypes.BACKGROUND_AGENT_SUBAGENT_NAME.WO_CLS_CPM_UPDATE.getValue(), totalProcessedWO);
+                }
+            }
+        } catch (Exception e) {
+            logExceptionForAgent(e, "InterfaceDeltekToTipQaService.processSubAgentWOClsCmpUpdate", interfaceAgentLogDTO);
+        } finally {
+            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed WO CLS/CMP Updates", logs);
         }
         return response;
     }

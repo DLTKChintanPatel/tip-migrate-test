@@ -212,6 +212,7 @@
                             <ClientGitHash>${clientHash}</ClientGitHash>
                             <CIBuildNumber>${teamcityBuildNum}</CIBuildNumber>
                             <Costpoint-View-Version>${costpointViewVersion}</Costpoint-View-Version>
+                            <Oracle-View-Version>${oracleViewVersion}</Oracle-View-Version>
                         </manifestEntries>
                     </archive>
                     <warSourceExcludes>

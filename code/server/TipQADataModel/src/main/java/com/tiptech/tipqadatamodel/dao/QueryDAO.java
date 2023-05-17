@@ -48,6 +48,7 @@ import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -238,14 +239,39 @@ public class QueryDAO extends BaseDAO {
                 dto.setModalName( (String) item[5] );
                 dto.setForceUpper( "T".equals((String) item[6]) );
                 dto.setDbField((String)item[7]);
-                response.add( dto );
+                if(isValidDataSegmentRelation(dto, queryType)) {
+                    response.add(dto);
+                }
             }
             
             QueryDAO.fieldMap.put( queryType, response );
         }
         return response;
     }
-    
+
+    boolean isValidDataSegmentRelation(QFieldDTO singleField, String queryType) {
+        if(!"CUSTOM_GROUP".equals(singleField.getGroupingKey()) || !isDashBoardQueryModule(queryType)) {
+            return true;
+        }
+
+        if(singleField.getDbField().contains(getCustomTableName(queryType))) {
+            return true;
+        }
+        return false;
+    }
+
+    String getCustomTableName(String module) {
+        return module + "_CUSTOM_DATA";
+    }
+
+    boolean isDashBoardQueryModule(String module) {
+        List<String> modules = Arrays.asList("APQ", "NC", "IP", "RI", "CM", "RSK", "AM", "CA", "FME");
+        if(modules.contains(module)) {
+            return true;
+        }
+        return false;
+    }
+
     public List<QOperation> getQueryOps(Set<String> needed) throws Exception {
         List<QOperation> response = new ArrayList<>();
 
@@ -527,13 +553,13 @@ public class QueryDAO extends BaseDAO {
     }
 
     public QSavedQuery saveQuery ( String login, Long id, String name, String qType, String qDefault, String conditions,
-                                   String savePublic, String businessUnit ) {
+                                   String savePublic, String businessUnit, String additionalProperties ) {
         Session session = sessionFactory.getCurrentSession();
-        return saveQuery(session, login, id, name, qType, qDefault, conditions, savePublic, businessUnit, "F");
+        return saveQuery(session, login, id, name, qType, qDefault, conditions, savePublic, businessUnit, "F", additionalProperties);
     }
 
     public QSavedQuery saveQuery (Session session, String login, Long id, String name, String qType, String qDefault,
-                                       String conditions, String savePublic, String businessUnit, String supervisedLoginId) {
+                                       String conditions, String savePublic, String businessUnit, String supervisedLoginId, String additionalProperties) {
         if ( "T".equals( qDefault ) ) {
             int changeCnt = clearDefaultQuery( login, qType );
             logger.debug( "QueryDAO.saveQuery.changeCnt: " + changeCnt );
@@ -550,6 +576,7 @@ public class QueryDAO extends BaseDAO {
             newq.setSavePublic(savePublic != null ? savePublic : "F");
             newq.setBusinessUnit(businessUnit);
             newq.setSupervisedLoginId(supervisedLoginId);
+            newq.setAdditionalProperties(additionalProperties);
             session.save( newq );
             return newq;
         } else {
@@ -580,6 +607,7 @@ public class QueryDAO extends BaseDAO {
                 myq = session.createQuery(criteria).getSingleResult();
                 if(myq != null) {
                     myq.setConditions(conditions);
+                    myq.setAdditionalProperties(additionalProperties);
                     myq.setName(name);
                     myq.setqDefault(qDefault);
                     if (savePublic != null) {
@@ -1029,7 +1057,7 @@ public class QueryDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 1024 );
         sb.append(" SELECT a.ID, a.OWNER_ID, a.NAME, a.Q_TYPE, a.Q_DEFAULT, a.CONDITIONS, a.SAVE_PUBLIC, a.BUSINESS_UNIT, \n");
-        sb.append("  a.SUPERVISED_LOGIN_ID \n");
+        sb.append("  a.SUPERVISED_LOGIN_ID, a.ADDITIONAL_PROPERTIES \n");
         sb.append(" FROM Q_SAVED_QUERY a \n");
         sb.append(" LEFT JOIN Q_SAVED_QUERY_SEC_GRP_REL b ON \n");
         sb.append(" ( a.ID = b.Q_SAVED_QUERY_ID ) \n");
@@ -1059,26 +1087,11 @@ public class QueryDAO extends BaseDAO {
             dto.setName((String) item[2]);
             dto.setqType((String) item[3]);
             dto.setqDefault((String) item[4]);
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                if (item[5] != null) {
-                    StringWriter w;
-                    try {
-                        InputStream in = ((Clob)item[5]).getAsciiStream();
-                        w = new StringWriter();
-                        IOUtils.copy(in, w);
-                        dto.setConditions(w.toString());
-                    } catch(Exception e) {
-                        return null;
-                    }
-                } else {
-                    dto.setConditions(null);
-                }
-            } else {
-                dto.setConditions((String) item[5]);
-            }
+            dto.setConditions(getClobbedItemBasedOnDb(item[5]));
             dto.setSavePublic((String) item[6]);
             dto.setBusinessUnit((String) item[7]);
             dto.setSupervisedLoginId(StringHelper.getStringValueFromQueryResult(item[8]));
+            dto.setAdditionalProperties(getClobbedItemBasedOnDb(item[9]));
             response.add(dto);
         }
         return response;
@@ -1451,5 +1464,25 @@ public class QueryDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("module", module);
         return query.list();
+    }
+
+    private String getClobbedItemBasedOnDb(Object item) {
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            if (item != null) {
+                StringWriter w;
+                try {
+                    InputStream in = ((Clob)item).getAsciiStream();
+                    w = new StringWriter();
+                    IOUtils.copy(in, w);
+                    return w.toString();
+                } catch(Exception e) {
+                    return null;
+                }
+            } else {
+                return null;
+            }
+        } else {
+            return (String) item;
+        }
     }
 }

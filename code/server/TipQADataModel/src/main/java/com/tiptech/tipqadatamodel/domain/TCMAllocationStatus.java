@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
+import java.util.List;
 
 public class TCMAllocationStatus extends DomainBase {
     
@@ -23,6 +24,8 @@ public class TCMAllocationStatus extends DomainBase {
     private String active;
     private String hostTransactionTypeId;
     private String transactionType;
+    private String suppressHostDeAllocation;
+    private List<TCMAllocationStatusReasonCode> reasonCodeList;
 
     public long getTcmAllocStatPk() {
         return tcmAllocStatPk;
@@ -110,5 +113,21 @@ public class TCMAllocationStatus extends DomainBase {
 
     public void setTransactionType(String transactionType) {
         this.transactionType = transactionType;
+    }
+
+    public String getSuppressHostDeAllocation() {
+        return suppressHostDeAllocation;
+    }
+
+    public void setSuppressHostDeAllocation(String suppressHostDeAllocation) {
+        this.suppressHostDeAllocation = suppressHostDeAllocation;
+    }
+
+    public List<TCMAllocationStatusReasonCode> getReasonCodeList() {
+        return reasonCodeList;
+    }
+
+    public void setReasonCodeList(List<TCMAllocationStatusReasonCode> reasonCodeList) {
+        this.reasonCodeList = reasonCodeList;
     }
 }

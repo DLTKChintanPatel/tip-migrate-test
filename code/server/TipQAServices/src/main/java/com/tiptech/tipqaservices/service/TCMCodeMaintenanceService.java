@@ -6,15 +6,18 @@ import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
+import com.tiptech.tipqadatamodel.domain.TCMAllocationStatusReasonCode;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmTransaction;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
+import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.*;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -23,6 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 @Service(value = "TCMCodeMaintenanceService")
 @Scope("singleton")
@@ -252,6 +256,11 @@ public class TCMCodeMaintenanceService {
         TCMAllocationStatusListResponseDTO response = new TCMAllocationStatusListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<TCMAllocationStatus> tcmAllocationStatusList = TCMAllocationStatusDAO.getAllocRecords(businessUnitList, request.getrStatus());
+        for(TCMAllocationStatus allocationRecord: tcmAllocationStatusList) {
+            List<TCMAllocationStatusReasonCode> allocationStatusReasonCodeList = TCMAllocationStatusDAO.getReasonCodeList(
+                    allocationRecord.getAllocStatus(), allocationRecord.getBusinessUnit());
+            allocationRecord.setReasonCodeList(allocationStatusReasonCodeList);
+        }
         response.setAllocationStatusList(tcmAllocationStatusList);
         response.setIsDefaultNewAllocInParent("F");
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(userInfo.getBusinessUnit());
@@ -327,6 +336,11 @@ public class TCMCodeMaintenanceService {
         tcmAllocationStatus.setAuthoredAt(dateUtils.getDateTime());
         TCMAllocationStatusDAO.create(tcmAllocationStatus);
         changedRecords.add(tcmAllocationStatus);
+        for(TCMAllocationStatus allocationRecord: changedRecords) {
+            List<TCMAllocationStatusReasonCode> allocationStatusReasonCodeList = TCMAllocationStatusDAO.getReasonCodeList(
+                    allocationRecord.getAllocStatus(), allocationRecord.getBusinessUnit());
+            allocationRecord.setReasonCodeList(allocationStatusReasonCodeList);
+        }
         response.setTcmAllocationStatusList(changedRecords);
         return response;
     }
@@ -374,10 +388,19 @@ public class TCMCodeMaintenanceService {
             tcmAllocationStatus.setPreventMaterialUsage(request.getPreventMaterialUsage());
         }
 
+        if (!request.getSuppressHostDeAllocation().isEmpty()) {
+            tcmAllocationStatus.setSuppressHostDeAllocation(request.getSuppressHostDeAllocation());
+        }
+
         tcmAllocationStatus.setAuthor(userInfo.getLoginId());
         tcmAllocationStatus.setAuthoredAt(dateUtils.getDateTime());
         changedRecords.add(tcmAllocationStatus);
         TCMAllocationStatusDAO.saveOrUpdateObjects(changedRecords);
+        for(TCMAllocationStatus allocationRecord: changedRecords) {
+            List<TCMAllocationStatusReasonCode> allocationStatusReasonCodeList = TCMAllocationStatusDAO.getReasonCodeList(
+                    allocationRecord.getAllocStatus(), allocationRecord.getBusinessUnit());
+            allocationRecord.setReasonCodeList(allocationStatusReasonCodeList);
+        }
         response.setTcmAllocationStatusList(changedRecords);
         return response;
     }
@@ -399,6 +422,31 @@ public class TCMCodeMaintenanceService {
         tcmAllocationStatus.setAuthoredAt(dateUtils.getDateTime());
         TCMAllocationStatusDAO.update(tcmAllocationStatus);
         response.setTcmAllocationStatus(tcmAllocationStatus);
+        return response;
+    }
+
+    public AllocationStatusReasonCodeListDTO saveOrUpdateReasonCode(AllocationStatusReasonCodeListDTO req) throws Exception {
+        AllocationStatusReasonCodeListDTO response = new AllocationStatusReasonCodeListDTO();
+
+        if (req.isIsDeleting()) {
+            for (int i = 0; i < req.getAllocationStatusReasonCodeList().size(); i++) {
+                TCMAllocationStatusReasonCode reasonCodeRecord = req.getAllocationStatusReasonCodeList().get(i);
+                TCMAllocationStatusDAO.deleteReasonCodeByPk(reasonCodeRecord.getTcmAllocStatReasonCodePk());
+            }
+        }
+
+        if (!req.isIsDeleting()) {
+            for (int i = 0; i < req.getAllocationStatusReasonCodeList().size(); i++) {
+                TCMAllocationStatusReasonCode reasonCodeRecord = new TCMAllocationStatusReasonCode();
+                BeanUtils.copyProperties(req.getAllocationStatusReasonCodeList().get(i), reasonCodeRecord);
+                TCMAllocationStatusDAO.saveUpdateObject(reasonCodeRecord);
+            }
+        }
+
+        List<TCMAllocationStatusReasonCode> allocationStatusReasonCodeList = TCMAllocationStatusDAO.getReasonCodeList(
+                req.getAllocationStatusReasonCodeList().get(0).getAllocationStatus(), req.getAllocationStatusReasonCodeList().get(0).getBusinessUnit());
+        response.setAllocationStatusReasonCodeList(allocationStatusReasonCodeList);
+
         return response;
     }
 }

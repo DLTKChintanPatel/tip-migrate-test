@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.FmeEscalationDAO;
@@ -26,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.FmeType;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCategory;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProject;
@@ -218,6 +220,9 @@ public class FailureModeEffectsService extends BaseDAO {
     
     @Autowired
     private ProjectDAO projectDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     public FmeListResponseDTO queryFmeList(QueryRequestDTO request) throws Throwable {
         FmeListResponseDTO response = new FmeListResponseDTO();
@@ -1216,8 +1221,10 @@ public class FailureModeEffectsService extends BaseDAO {
                 fmeRecord.setRevision(fmeRecord.getRevision() + 1);
 
                 List<FmeAppr> fmeApprList = failureModeEffectsDAO.getApprovalsForFmeRecord(session, fmeRecord.getFmesn(), fmeRecord.getBusinessUnit(), false);
+                GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(userInfo.getBusinessUnit());
+                boolean sendEmail = "T".equals(businessUnitRecord.getgBusinessUnitExt().getEnableEmailAgent());
                 populateReassignFieldsAndSendEmail(fmeRecord, typeHist, req.getNewFmeWhoResp(), req.getCcLoginId(),
-                        req.getReassignCommentText(), true, false, fmeApprList);
+                        req.getReassignCommentText(), sendEmail, false, fmeApprList);
                 failureModeEffectsDAO.updateFmeRecord(session, fmeRecord);
                 updateActionHistory(session, fmeRecord, fmeRecord.getBusinessUnit(), userInfo.getLoginId(), fmeRecord.getFmeStatus(),
                         fmeRecord.getFmeStatus(), req.getReassignCommentText(), 0L);

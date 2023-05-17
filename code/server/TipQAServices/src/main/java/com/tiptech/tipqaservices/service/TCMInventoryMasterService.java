@@ -74,6 +74,7 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
 import com.tiptech.tipqadatamodel.dto.GtAssetToStockRoomDTO;
 import com.tiptech.tipqadatamodel.dto.IMInventoryTransactionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
+import com.tiptech.tipqadatamodel.dto.InvStateAllocStatInfoDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialAllocationDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoResponseDTO;
@@ -471,9 +472,12 @@ public class TCMInventoryMasterService {
         }
 
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(session, buList, reqInventory.getPartNumber(), reqInventory.getInventoryItemNumber(), null);
-        String previousLocationCode = inventory.getLocationCode();
+        String previousLocationCode = null;
+        if(inventory != null) {
+            previousLocationCode = inventory.getLocationCode();
+        }
 
-        if(!newLocationCode.equals(previousLocationCode)) {
+        if(inventory != null && newLocationCode != null && !newLocationCode.equals(previousLocationCode)) {
             TcmTransaction latestTransaction = temperatureControlledMaterialDAO.getTcmTransactionRecordByTransactionSn(inventory.getTransactionSn(), buList);
             latestTransaction.setLocationCode(newLocationCode);
             List<Object> updatedObjects = new ArrayList<>();
@@ -534,20 +538,20 @@ public class TCMInventoryMasterService {
         if(req.isNew() && !response.hasMessage()) {
             if (!isNull(response.getInventoryList()) && response.getInventoryList().size() > 1) {
                 for (TcmInventory inventoryItem : response.getInventoryList()) {
-                    tcmCreateTransactionRecord(inventoryItem, session, req.getTransactionDate());
+                    tcmCreateTransactionRecord(inventoryItem, session, req.getTransactionDate(), req.getReasonCode());
                 }
             } else {
-                tcmCreateTransactionRecord(response.getInventory(), session, req.getTransactionDate());
+                tcmCreateTransactionRecord(response.getInventory(), session, req.getTransactionDate(), req.getReasonCode());
             }
         }
         return response;
     }
 
     private void tcmCreateTransactionRecord(TcmInventory inventoryRecord, Session session) throws Exception {
-        tcmCreateTransactionRecord(inventoryRecord, session, null);
+        tcmCreateTransactionRecord(inventoryRecord, session, null, null);
     }
 
-    private void tcmCreateTransactionRecord(TcmInventory inventoryRecord, Session session, Date transactionDate) throws Exception {
+    private void tcmCreateTransactionRecord(TcmInventory inventoryRecord, Session session, Date transactionDate, String reasonCode) throws Exception {
         SaveTcmTransactionInRecordRequestDTO inventoryTransactionRequestDTO = new SaveTcmTransactionInRecordRequestDTO();
         List<IMInventoryTransactionRecordDTO> inventoryTransactionRecords = new ArrayList<>();
         IMInventoryTransactionRecordDTO imInventoryTransactionRecord = new IMInventoryTransactionRecordDTO();
@@ -568,7 +572,7 @@ public class TCMInventoryMasterService {
         inventoryTransactionRequestDTO.setToolNum(inventoryRecord.getToolNum());
         inventoryTransactionRequestDTO.setStockRoomLocation(inventoryRecord.getStockRoomLocation());
 
-        temperatureControlledMaterialService.saveTcmTransactionInRecord(inventoryTransactionRequestDTO,false,session);
+        temperatureControlledMaterialService.saveTcmTransactionInRecord(inventoryTransactionRequestDTO,false,session, reasonCode);
     }
 
     private TCMInventorySaveOrUpdateResponseDTO processSaveOrUpdateInventory(Session session, TCMInventorySaveOrUpdateRequestDTO req,
@@ -1328,6 +1332,9 @@ public class TCMInventoryMasterService {
                 if (!isNull(inventory.getCoolerLifeMinutes())) {
                     materialAllocation.setRemainingCoolerMinutes(inventory.getCoolerLifeMinutes());
                 }
+                if(!isNullorEmpty(request.getReasonCode())) {
+                    materialAllocation.setReasonCode(request.getReasonCode());
+                }
                 logger.warn(userInfo.getLoginId() + " from business unit " + userInfo.getBusinessUnit()
                         + " is trying to allocate inventory " + inventory.getInventoryItemNumber()
                         + " which status is " + tCMInventoryStatus.getStatus());
@@ -1420,8 +1427,9 @@ public class TCMInventoryMasterService {
                     }
                 }
                 if(gLotTransResponse != null &&
-                        (gLotTransResponse.getgLotTransactions() != null) && (
-                        "F".equals(materialAllocation.getSuppressMatAllocToHost()) || materialAllocation.getSuppressMatAllocToHost()==null)) {
+                        (gLotTransResponse.getgLotTransactions() != null) &&
+                        ("F".equals(materialAllocation.getSuppressMatAllocToHost()) || materialAllocation.getSuppressMatAllocToHost()==null) &&
+                        isNullorEmpty(materialAllocation.getReasonCode())) {
                     GHostTrans gHostTrans = new GHostTrans();
                     gHostTrans.setModuleCode("TCM");
                     gHostTrans.setQaOrderNumber(materialAllocation.getWorkOrder());
@@ -2080,8 +2088,12 @@ public class TCMInventoryMasterService {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
         MaterialLabel label = new MaterialLabel();
-
-        label.setLotCode(isNullorEmpty(request.getSupplierLotCode()) ? "-" : request.getSupplierLotCode());
+        InvStateAllocStatInfoDTO invStateAllocStatInfoDTO = temperatureControlledMaterialDAO.getStatusDescOfInvStatAndAllocStat(request.getInventoryItemNumber(),
+                                                           request.getPartNumber(), request.getBusinessUnit());
+       label.setLotCode(isNullorEmpty(request.getSupplierLotCode()) ? "-" : request.getSupplierLotCode());
+        label.setInventoryStatus((invStateAllocStatInfoDTO.getInventoryStatus() == null ? "-": invStateAllocStatInfoDTO.getInventoryStatus()) + "/"
+                + (invStateAllocStatInfoDTO.getInvStatDescription() == null ? "-" :  invStateAllocStatInfoDTO.getInvStatDescription()));
+        label.setAllocationStatus((invStateAllocStatInfoDTO.getAllocationStatus() == null ? "-": invStateAllocStatInfoDTO.getAllocationStatus()) + "/" + (invStateAllocStatInfoDTO.getAllocStatDescription() == null ? "-" : invStateAllocStatInfoDTO.getAllocStatDescription()));
         if(isNullorEmpty(request.getSupplier())) {
             label.setManufacturer(request.getBusinessUnit());
         }

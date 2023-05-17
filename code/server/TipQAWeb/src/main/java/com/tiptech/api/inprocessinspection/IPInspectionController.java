@@ -22,6 +22,11 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.Map;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import  com.tiptech.tipqaservices.service.UserService;
+
 @RestController(value = "IPInspectionControllerAPI")
 public class IPInspectionController {
 
@@ -33,6 +38,8 @@ public class IPInspectionController {
     @Autowired
     private ProcessCodeService processCodeService;
 
+    @Autowired
+    private UserService userservice;
 
     //API Method to save & update the InProcess Inspection Common Criteria
     @RequestMapping(value = "/api/ipMaintenance/saveIpCommonCriteria", method = RequestMethod.PUT)
@@ -122,8 +129,14 @@ public class IPInspectionController {
     @RequestMapping(value = "/api/createOrUpdateIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO createOrUpdateIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
+        Map menuAccessMap = userservice.getMenuAccessMapForApi(request.getLoginId(), request.getBusinessUnit());
+        String[] menuAccessMapValues = {"IPfrmIpProcessToCrit121"};
         try {
-            response = processCodeService.createOrUpdateIpProcessToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = processCodeService.createOrUpdateIpProcessToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new BaseDTO();
@@ -137,8 +150,14 @@ public class IPInspectionController {
     @RequestMapping(value = "/api/deleteIpProcessToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
+        Map menuAccessMap = userservice.getMenuAccessMapForApi(request.getLoginId(), request.getBusinessUnit());
+        String[] menuAccessMapValues = {"IPfrmIpProcessToCrit121"};
         try {
-            response = processCodeService.deleteIpProcessToCommonCriteria(request);
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                response = processCodeService.deleteIpProcessToCommonCriteria(request);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new BaseDTO();

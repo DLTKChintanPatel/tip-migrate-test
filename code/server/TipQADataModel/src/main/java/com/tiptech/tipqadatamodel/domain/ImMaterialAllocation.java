@@ -53,7 +53,7 @@ public class ImMaterialAllocation {
     private Long attachmentGrp;
     private BigDecimal issuedQuantity;
     private String location;
-
+    private String reasonCode;
 
     public String getSuppressMatAllocToHost() {
         return suppressMatAllocToHost;
@@ -63,11 +63,7 @@ public class ImMaterialAllocation {
         this.suppressMatAllocToHost = suppressMatAllocToHost;
     }
 
-
-
-    public ImMaterialAllocation() {
-
-    }
+    public ImMaterialAllocation() {}
 
     public void setImMaterialAllocationPk(long imMaterialAllocationPk) {
         this.imMaterialAllocationPk = imMaterialAllocationPk;
@@ -276,6 +272,14 @@ public class ImMaterialAllocation {
     public String getLocation() {return location;}
 
     public void setLocation(String location) {this.location = location;}
+
+    public String getReasonCode() {
+        return reasonCode;
+    }
+
+    public void setReasonCode(String reasonCode) {
+        this.reasonCode = reasonCode;
+    }
 
     @Override
     public String toString() {
