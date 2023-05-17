@@ -4752,7 +4752,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
             "mode":          'cell',
-            'allowUpdating': this.gridcanedit
+            'allowUpdating': this.gridCanEdit
         };
         gridConfig.selection = {
             "mode": 'multiple'
@@ -5042,19 +5042,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 let promise1:Promise<any> = Promise.resolve([]);
                 let promise2: Promise<any> = Promise.resolve([]);
                 let promise3: Promise<any> = Promise.resolve([]);
-                if (!this.skipDupRowValidation) {
-                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
-                        promise1 = this.tcDetailService.checkDoubles(rowdata).then(rtn => {
-                            this.tcDetailService.checkDupCount(rtn, rowdata, this);
-                        });
-                    }
-                }
+                let checkDouble = false;
                 if (this.llSerialNumberChanged) {
                     promise2 = this.tcDetailService.checkSnChars(rowdata, this.oldLlSerialNumber, this).then(() => {
                         e.component.refresh();
                         e.component.repaint();
                     });
                     this.llSerialNumberChanged = false;
+                    checkDouble= true;
                 }
                 if (this.llPartNumberChanged) {
                     promise3 = this.tcDetailService.updateTraceByFields(rowdata).then(() => {
@@ -5062,6 +5057,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         e.component.repaint();
                     });
                     this.llPartNumberChanged = false;
+                    checkDouble = true;
+                }
+                if (checkDouble && !this.skipDupRowValidation) {
+                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
+                        promise1 = this.tcDetailService.checkDoubles(rowdata).then(rtn => {
+                            this.tcDetailService.checkDupCount(rtn, rowdata, this);
+                        });
+                    }
                 }
                 Promise.all([ promise1, promise2, promise3 ]).then(() => {
                     rowdata.isModified = true;
@@ -5276,6 +5279,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     actuallyUpdateRows(upperLevels: any[]): void {
         if (upperLevels.length > 0) {
             this.serializeDateBeforeUpdatingLowerLevel(upperLevels[0].lowerConfigurationList);
+            if (this.selectedReasonCode) {
+                upperLevels[0].reasonCode = this.selectedReasonCode;
+            }
             this.tcDetailService.updateTcLowerLevel(upperLevels[0]).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -6766,7 +6772,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "inventory":                        { ...this.tempInventoryItemData },
                 "businessUnit":                     this.userData.businessUnit,
                 "manufactureDateValidationIgnored": true,
-                "isNew":                            false
+                "isNew":                            false,
+                "reasonCode":                       this.selectedReasonCode
             };
 
             this.formateBeforeSaving(params);
@@ -6898,7 +6905,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.unconfirmLowerLevel(lowerRecord);
             this.traceabilityEdited = true;
             this.skipDupRowValidation = true;
-            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
+            this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelDataGrid, this.skipDupRowValidation);
             if (this.currentSelectedTransactionModalRecord) {
                 this.currentSelectedTransactionModalRecord.transactionQuantity = this.currentSelectedTransactionModalRecord.transactionQuantity + this.transactMaterialPartQuantity;
             }
@@ -6907,7 +6914,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 if (applyRowChanges) {
                     this.clickApplyChanges(true);
                 }
-                if (!this.suppressingMatAllocForInventory) {
+                if (!this.suppressingMatAllocForInventory && !(this.suppressHostDeAllocation == "T" && (this.selectedReasonCode && this.selectedReasonCode.trim().length > 0))) {
                     this.createTransactOutBoundRecord(lowerRecord);
                 }
             }
@@ -6954,12 +6961,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.skipDupRowValidation = true;
             if (!forIssuedQuantity) {
                 this.deleteAssociatedBlankRowIfRequiredQtyIssued(lowerRecord);
-                this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
+                this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelDataGrid, this.skipDupRowValidation);
                 this.updateTransaction(lowerRecord);
                 if (applyRowChanges) {
                     this.clickApplyChanges(true);
                 }
-                if (!this.suppressingMatAllocForInventory) {
+                if (!this.suppressingMatAllocForInventory && !(this.suppressHostDeAllocation == "T" && (this.selectedReasonCode && this.selectedReasonCode.trim().length > 0))) {
                     this.createTransactOutBoundRecord(lowerRecord);
                 }
             }
@@ -7033,6 +7040,30 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.transactMaterialModalClickTransactMain();
             }
         }
+    }
+
+    checkAllocationPrompt() {
+        if (this.suppressHostDeAllocation == 'F') {
+            this.transactMaterialModalClickTransact();
+        } else {
+            this.selectedReasonCode = "";
+            showModal("#selectReasonCode");
+        }
+    }
+
+    selectReasonCodeOKClick() {
+        if (!this.selectedReasonCode || (this.selectedReasonCode && this.selectedReasonCode.trim().length == 0)) {
+            let reasonCodeMsg = this.getVariMessage("SELECT_REASON_CODE");
+            this.messageDialogBoxService.show(reasonCodeMsg, MESSAGE_DIALOG_BOX.OK);
+        } else {
+            hideModal("#selectReasonCode");
+            this.transactMaterialModalClickTransact();
+        }
+    }
+
+    selectReasonCodeCancelClick() {
+        this.selectedReasonCode = "";
+        hideModal("#selectReasonCode");
     }
 
     openInventoryItemNumberPrompt(): void {
@@ -7803,7 +7834,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.recordTraceabilityIsApplyClicked = true;
                     this.skipDupRowValidation = true;
                     this.traceabilityEdited = false;
-                    this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
+                    this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelDataGrid, this.skipDupRowValidation);
                 });
             }, 0);
         });
@@ -8074,8 +8105,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             let dataGrid = this.tcLowerLevelDataGrid.getGridInstance();
             let columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
+            this.tcLowerLevelGridConfig.columns = columns;
 
         }
+
         this.lowerLevelCustomElementIds = [];
         if (objectIsEmpty(this.lowerLevelIdToElementMap)) {
             this.getUILayoutForLowerLevel().then(() => {

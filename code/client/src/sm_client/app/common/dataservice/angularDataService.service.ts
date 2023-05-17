@@ -2882,6 +2882,7 @@ import { environment } from '../../../../environments/environment';
 import { isNullOrEmptyString } from '../../utils/objectUtils';
 import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
+import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonCodeListDTO.model';
 
 import { TCMTransactionUpdateLocationCodeDTO } from './dto/tCMTransactionUpdateLocationCodeDTO.model';
 import { CopyStepsToWorkOrderRequestDTO } from './dto/copyStepsToWorkOrderRequestDTO.model';
@@ -13292,6 +13293,10 @@ saveOrUpdateAccessControlModule(params) {
         return this.doPut<GworkOrderOperationStepListResponseDTO>('wo/getGWorkOrderOperationStepList', params).pipe(map(response => response.body));
     }
 
+
+    saveOrUpdateReasonCode(params: AllocationStatusReasonCodeListDTO) {
+        return this.doPut<AllocationStatusReasonCodeListDTO>('tcm/cm/allocationStatus/saveOrUpdateReasonCode', params);
+    }
 }
 
 

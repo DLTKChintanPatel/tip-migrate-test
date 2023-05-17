@@ -88,6 +88,7 @@ export class AllocationStatusList extends BaseComponentController implements OnI
                                 //row.dateModifiedValue = this.dateToFrmtDateDetailed(row.dateModified);
                                 row.preventMaterialUsage = (row.preventMaterialUsage == 'T') ? true : false;
                                 row.defaultForNewAlloc = (row.defaultForNewAllocation == 'T') ? true : false;
+                                row.suppressHostDeAllocation = (row.suppressHostDeAllocation == 'T') ? true : false;
                                 row.revisedAt = dateToFrmtDateDetailed(row.authoredAt);
                                 row.revisedBy = row.author;
                                 return row;

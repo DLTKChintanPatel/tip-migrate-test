@@ -39,6 +39,7 @@ import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from '../../../commo
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TCMAllocationStatusReasonCode } from '../../../../common/dataservice/domain/tcmAllocationStatusReasonCode.model';
 
 @Component({
     selector: 'material-allocation',
@@ -77,6 +78,9 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     resultsAttachSettings: TipAttachmentSettings;
     messageDialogBoxService: MessageDialogBoxService;
     tcmSetup: ImSetup;
+    suppressHostDeAllocation: string;
+    reasonCodeList: TCMAllocationStatusReasonCode[];
+    selectedReasonCode: string;
     
     dupliInvMatGridHelper: GridHelper;
     upperGridHelper: GridHelper;
@@ -139,6 +143,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.duplicateInventoryModalGridData = [];
         this.domain.totalQtyToAllocate = 0;
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.selectedReasonCode = "";
 
         $(document).ready(() => {
             $("#supervisorOverride").keyup((event) => {
@@ -230,6 +235,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.pnList = [];
         this.submitData.partNumber = "";
         this.duplicateInventoryModalGridData = [];
+        this.selectedReasonCode = "";
     }
 
     cancelButtonDisabled(): boolean {
@@ -389,11 +395,15 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 this.showOkWarningMessage(result.message);
             } else {
                 this.allocationStatusList = [];
+                this.suppressHostDeAllocation = "F";
+                this.reasonCodeList = [];
                 if (result.allocationStatusList) {
                     result.allocationStatusList.forEach(element => {
                         this.allocationStatusList.push(element);
                         if (element.defaultForNewAllocation === 'T') {
                             this.submitData.allocationStatus = element.allocStatus;
+                            this.suppressHostDeAllocation = element.suppressHostDeAllocation;
+                            this.reasonCodeList = lodash.cloneDeep(element.reasonCodeList);
                         }
                     });
                     this.allocationStatusList.sort((a, b) => (a.allocStatus > b.allocStatus) ? 1 : -1);
@@ -837,6 +847,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 "materialExpirSupOverrides": this.materialExpirSupOverrides,
                 "continueClicked":           continueClicked,
                 "workingQty":                this.workingQty,
+                "reasonCode":                this.selectedReasonCode
             };
 
             this.materialAllocationService.saveData(params).subscribe(result => {
@@ -1274,5 +1285,37 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                     businessUnit: this.userData.businessUnit
                 });
             });
+    }
+
+    allocationStatusChanged() {
+        this.allocationStatusList.forEach(element => {
+            if (element.allocStatus === this.submitData.allocationStatus) {
+                this.suppressHostDeAllocation = element.suppressHostDeAllocation;
+                this.reasonCodeList = lodash.cloneDeep(element.reasonCodeList);
+            }
+        });
+    }
+
+    checkAllocationPrompt() {
+        if (this.suppressHostDeAllocation == 'F') {
+            this.saveData();
+        } else {
+            this.selectedReasonCode = "";
+            showModal("#selectReasonCode");
+        }
+    }
+
+    selectReasonCodeOKClick() {
+        if (!this.selectedReasonCode || (this.selectedReasonCode && this.selectedReasonCode.trim().length == 0)) {
+            this.showOkWarningMessage("SELECT_REASON_CODE");
+        } else {
+            hideModal("#selectReasonCode");
+            this.saveData();
+        }
+    }
+
+    selectReasonCodeCancelClick() {
+        this.selectedReasonCode = "";
+        hideModal("#selectReasonCode");
     }
 }
