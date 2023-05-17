@@ -12,6 +12,9 @@ import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import lodash from 'lodash';
+import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { map } from 'rxjs/operators';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
   attachmentSettings?: TipAttachmentSettings;
   memoText?: string;
@@ -46,6 +49,10 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   subscriptions: Subscription[] = [];
   auditTrailGridHelpers: GridHelper[];
   allAuditTrailsLoaded: boolean;
+  editReversalCommentMemoText: string;
+  @ViewChild("editReversalCommentMemoContainer") editReversalCommentMemoComponent: DxHtmlEditorComponent;
+  isEditReversalConfigSet: boolean;
+
 
   constructor(private angularDataService: AngularDataService) {
     this.userData = this.angularDataService.getUser().getUserData();
@@ -79,6 +86,10 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         this.auditTrailGridHelpers[i] = new GridHelper(this.angularDataService, this.auditTrailGridContainers[i], this.auditTrailGridContainers[i], this.auditGridComponents.get(i).getGridInstance());
         this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig(i,  this.allAuditTrails[i].tableName);
       }
+    }
+    if(this.editReversalCommentMemoComponent && !this.isEditReversalConfigSet) {
+      this.setEditReversalCommentEditorConfig();
+      this.isEditReversalConfigSet = true;
     }
   }
 
@@ -242,6 +253,11 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       this.loadAuditGridMemoAttach(e, tableName);
       this.loadAuditResultRemark(e.selectedRowsData[0]);
       this.loadAuditDataSegments(e, tableName);
+      if(e?.selectedRowsData?.length > 0 && e.selectedRowsData[0].editReversalMtsn) {
+        this.loadEditReversalCommentMemo(e.selectedRowsData[0].editReversalMtsn, e.selectedRowsData[0].businessUnit)
+      } else {
+        this.editReversalCommentMemoText = '';
+      }
     };
 
     return gridConfig;
@@ -347,4 +363,24 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     return dataFromDb.rowData;
   }
 
+  setEditReversalCommentEditorConfig() {
+    let editorConfig = getDefaultHtmlEditorConfig();
+    editorConfig.height = 250;
+    setHtmlConfigToComponent(this.editReversalCommentMemoComponent, editorConfig);
+  }
+
+  loadEditReversalCommentMemo(editReversalMtsn: number, businessUnit: string) {
+    businessUnit = businessUnit || this.userData.businessUnit;
+    let params = {
+        "moduleType":   "IP",
+        "rStatus":      "A",
+        "mtsn":         editReversalMtsn,
+        "businessUnit": businessUnit
+    };
+
+    this.angularDataService.getMemoText( params )
+      .pipe(map(response => response.body)).subscribe( data => {
+        this.editReversalCommentMemoText = data.text;
+      } );
+  }
 }

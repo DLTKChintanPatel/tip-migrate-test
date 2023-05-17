@@ -46,6 +46,7 @@ import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUpload
 import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { FocusedCellChangedEvent } from 'devextreme/ui/data_grid';
+import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
 var inputElem = null;
 
 @Component({
@@ -1958,7 +1959,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             $log.info( 'saveMultiRow' );
 
-            let saveInspectionRowRequestDTO = {
+            let saveInspectionRowRequestDTO: SaveInspectionRowRequestDTO = {
                 "ipsn":                this.inspectionData.ipRec.ipsn,
                 "businessUnit":        this.inspectionData.ipRec.businessUnit,
                 "isCompleting":        false,
@@ -1976,6 +1977,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 "inspBy":              this.inspectionData.ipRec.inspBy,
                 "isUpdatingOperation": true
             };
+
+            if(this.domain.editClosedComment) {
+                saveInspectionRowRequestDTO.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
+                this.domain.editClosedComment = "";
+            }
+
             let findingPopulatedWithoutAction = false;
 
             for ( let i = 0;i < rowData.length; i++ ) {
