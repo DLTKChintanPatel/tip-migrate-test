@@ -5,13 +5,14 @@ import { GetMaterialAllocationListResponseDTO } from "src/sm_client/app/common/d
 import { MaterialAllocationDTO } from "src/sm_client/app/common/dataservice/dto/materialAllocationDTO.model";
 import { MaterialAllocationWorkOrderDTO } from "src/sm_client/app/common/dataservice/dto/materialAllocationWorkOrderDTO.model";
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
+import {ImMaterialAllocation} from "../../../../common/dataservice/domain/imMaterialAllocation.model";
 
 
 
 export interface ExtdMaterialAllocationWorkOrderDTO extends MaterialAllocationWorkOrderDTO {
     totalWoQtyRequired?: number;
     workingQty?: number;
-    lowerGridData?: any[];
+    lowerGridData?: any;
 }
 
 export interface ExtdActiveWorkOrderResponseDTO extends Omit<ActiveWorkOrderResponseDTO, "workOrder">{
@@ -20,6 +21,12 @@ export interface ExtdActiveWorkOrderResponseDTO extends Omit<ActiveWorkOrderResp
 
 export interface ExtdGetMaterialAllocationListResponseDTO extends GetMaterialAllocationListResponseDTO {
     materialAllocation?: any;
+}
+
+export interface ExtImMaterialAllocation extends ImMaterialAllocation {
+    isNew?: boolean;
+    totalQtyToAllocate?: number;
+
 }
 
 export interface ExtdMaterialAllocationDTO extends MaterialAllocationDTO {

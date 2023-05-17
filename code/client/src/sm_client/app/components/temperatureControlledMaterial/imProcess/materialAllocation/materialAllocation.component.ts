@@ -2,7 +2,14 @@ import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
 import { MaterialAllocationService } from './materialAllocation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ExtdActiveWorkOrderResponseDTO, ExtdAddMaterialAllocationToGridResponseDTO, ExtdGetMaterialAllocationListResponseDTO, ExtdMaterialAllocationDTO, ExtdMaterialAllocationWorkOrderDTO, MaterialAllocationDomain } from './materialAllocation.domain';
+import {
+    ExtdActiveWorkOrderResponseDTO,
+    ExtdAddMaterialAllocationToGridResponseDTO,
+    ExtdGetMaterialAllocationListResponseDTO,
+    ExtdMaterialAllocationDTO,
+    ExtdMaterialAllocationWorkOrderDTO, ExtImMaterialAllocation,
+    MaterialAllocationDomain
+} from './materialAllocation.domain';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -81,7 +88,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     suppressHostDeAllocation: string;
     reasonCodeList: TCMAllocationStatusReasonCode[];
     selectedReasonCode: string;
-    
+
     dupliInvMatGridHelper: GridHelper;
     upperGridHelper: GridHelper;
     lowerGridHelper: GridHelper;
@@ -120,7 +127,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
     constructor(private materialAllocationService: MaterialAllocationService, public domain: MaterialAllocationDomain, public tipSharedService: TipSharedService) {
         super('materialAllocation', tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-        
+
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
 
@@ -158,18 +165,18 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
         this.setAccess();
         this.getTcmSetup();
-        
+
         this.tempInventoryGridData = {};
         this.materialExpirSupOverrides = [];
         this.domain.onBusinessUnitUpdated(this.userData);
     }
-    
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
+
     ngAfterViewInit(): void {
-        this.dupliInvMatGridHelper = new GridHelper(this.angularDataService, this.duplicateInventoryForMatAllocGridContainer, this.duplicateInventoryForMatAllocGridGenericName, 
+        this.dupliInvMatGridHelper = new GridHelper(this.angularDataService, this.duplicateInventoryForMatAllocGridContainer, this.duplicateInventoryForMatAllocGridGenericName,
             this.dupliInvForMatAllocdataGrid.getGridInstance());
         this.upperGridHelper = new GridHelper(this.angularDataService, this.upperGridContainer, this.upperGridGenericName, this.upperListdataGrid.getGridInstance());
         this.lowerGridHelper = new GridHelper(this.angularDataService, this.lowerGridContainer, this.lowerGridGenericName, this.lowerListdataGrid.getGridInstance());
@@ -812,7 +819,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
     saveData(continueClicked: boolean = false): void {
         if (this.checkAllocationStatus()) {
-            let list: any[] = [];
+            let list: ExtdMaterialAllocationDTO[] = [];
             let workOrders: string[] = [];
 
             this.domain.upperGridData.forEach(element => {
@@ -820,12 +827,17 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 workOrders.push(element.workOrder);
             });
 
+            let serialNumbers: string[] = this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder];
+            let issuedQuantity = serialNumbers.length == 0 ? this.domain.totalQtyToAllocate :
+                this.domain.totalQtyToAllocate / serialNumbers.length;
+
             list = list.flat();
-            let newAllocList: any[] = [];
+            let newAllocList: ExtImMaterialAllocation[] = [];
             list.forEach(element => {
                 if (element.isNew === true) {
                     element.allocationStatus = this.submitData.allocationStatus;
                     element.businessUnit = this.userData.businessUnit;
+                    element.issuedQuantity = issuedQuantity;
                     newAllocList.push(element);
                 }
             });
@@ -837,7 +849,6 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 }
             }
 
-            let serialNumbers: string[] = this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder];
 
             let params: SaveMaterialAllocationRequestDTO = {
                 "materialAllocationList":    newAllocList,
@@ -1216,7 +1227,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 "scrapStatusBySerial": scrapStatusBySerial
             };
             this.twoPaneFormComponent.openTwoPaneForm(params);
-            
+
         }
     }
 
