@@ -11687,3 +11687,5 @@ DUPLICATE_REASON_CODE_EXISTS=A duplicate Reason Code record exists for this Allo
 ENTER_REASON_CODE=Please enter a Reason Code before continuing.
 REASON_CODE_MODAL_TITLE=Please enter a Reason Code for this De-Allocation
 SELECT_REASON_CODE=Please select a Reason Code before continuing.
+BU_TAB_CLOSE_GENERAL_HINT=Please review and close all other open TIPQA/SFE browser tabs before continuing as there is the potential to present incorrect records or corrupt edit data.
+CM_TASK_PLAN_COMPLETION_FAILED_MSG = You do not have proper security to complete one of the tasks.
