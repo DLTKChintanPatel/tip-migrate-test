@@ -56,7 +56,7 @@ public class GDmCustomerRel extends DomainBase {
         this.whoModified = whoModified;
         this.dateModified = dateModified;
         this.gDmCustomerRelId = new GDmCustomerRelId();
-        this.gDmCustomerRelId.setgCustomerPk(gCustomerPk);
+        this.gDmCustomerRelId.setgCustomerPk(gDmCustomerRelPk);
         this.gDmCustomerRelId.setDmDocumentPk(dmDocumentPk);
     }
 
