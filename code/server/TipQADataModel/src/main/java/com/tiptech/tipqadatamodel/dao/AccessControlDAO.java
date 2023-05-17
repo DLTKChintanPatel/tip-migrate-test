@@ -828,6 +828,7 @@ public class AccessControlDAO extends BaseDAO {
     public AcIds getLoginId(String loginid, String loginidAlias) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionsList = new ArrayList<>();
         QueryCondition rest1= null;
         QueryCondition rest2= null;
 
@@ -838,9 +839,7 @@ public class AccessControlDAO extends BaseDAO {
             rest2 =   new QueryCondition(ConditionType.EQ,"loginidAlias", loginidAlias);
         }
         if (rest1 != null && rest2 != null) {
-            //cr.add(Restrictions.or(rest1, rest2));
             List<QueryCondition> conditionList = new ArrayList<>();
-            List<GroupQueryCondition> groupQueryConditionsList = new ArrayList<>();
             conditionList.add(rest1);
             conditionList.add(rest2);
             GroupQueryCondition groupQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR,conditionList);
@@ -853,7 +852,7 @@ public class AccessControlDAO extends BaseDAO {
             conditions.add( rest2);
         }
 
-        AcIds acIds = querySingle(AcIds.class, conditions);
+        AcIds acIds = querySingle(AcIds.class, conditions, groupQueryConditionsList);
         return acIds;
     }
 

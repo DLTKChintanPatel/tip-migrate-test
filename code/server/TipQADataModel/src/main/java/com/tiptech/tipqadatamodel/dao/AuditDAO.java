@@ -342,6 +342,7 @@ public class AuditDAO extends BaseDAO{
 
         List<QueryCondition> conditions = new ArrayList<>();
         List<QueryCondition> conditionList = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
         List<GroupQueryCondition> groupQueryConditionsList = new ArrayList<>();
         conditionList.add(new QueryCondition(ConditionType.EQ,"VLowRating", supplierStatus));
         conditionList.add(new QueryCondition(ConditionType.EQ,"VHiRating", supplierStatus));
@@ -350,7 +351,7 @@ public class AuditDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
 
-        List<AmType> amTypeRecord =  queryList(AmType.class, conditions);
+        List<AmType> amTypeRecord =  queryList(AmType.class, conditions,orders, groupQueryConditionsList);
         return amTypeRecord; 
     }
     
