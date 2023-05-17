@@ -107,14 +107,19 @@ public class DmTypeMigrationService extends BaseMigrationService {
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> dmTypes, List<String> businessUnitList) throws SQLException {
+        exportBatch(resultantMigrationDTO, exportTracker, dmTypes, businessUnitList, false);
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                            Set<String> dmTypes, List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
         Set<String> filteredRecords = filterOutExportedRecords(exportTracker, dmTypes);
         if (!filteredRecords.isEmpty()) {
             try {
                 exportTracker.getDmTypeSet().addAll(filteredRecords);
                 List<String> typeList = new ArrayList<>(filteredRecords);
                 List<DmType> dmTypeList = dmTypeDAO.getDMTypes(businessUnitList, typeList, true);
-                Map<String, List<DmTypeToAprovals>> approvalRelation = getDmTypeToApprovalsByType(resultantMigrationDTO, exportTracker, typeList, businessUnitList);
-                Map<String, List<DmTypeToCatRel>> categoryRelation = getDmTypeToCatByType(resultantMigrationDTO, exportTracker, typeList, businessUnitList);
+                Map<String, List<DmTypeToAprovals>> approvalRelation = getDmTypeToApprovalsByType(resultantMigrationDTO, exportTracker, typeList, businessUnitList, isReadableSetup);
+                Map<String, List<DmTypeToCatRel>> categoryRelation = getDmTypeToCatByType(resultantMigrationDTO, exportTracker, typeList, businessUnitList, isReadableSetup);
                 Set<String> notificationTemplates = new HashSet<>();
                 Set<String> processReports = new HashSet<>();
                 for (DmType dmTypeDb : dmTypeList) {
@@ -129,15 +134,18 @@ public class DmTypeMigrationService extends BaseMigrationService {
                     if (dmType.getCommentsMtsn() != null) {
                         dmTypeMigrationDTO.setDmTypeCommentText(getMemoText(dmType.getCommentsMtsn(), dmType.getBusinessUnit()));
                     }
-                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, dmType.getAttachmentGrp(), "DM", dmType.getBusinessUnit());
-                    addNotificationTemplatesForType(dmType, notificationTemplates);
+                    if(!isReadableSetup) {
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, dmType.getAttachmentGrp(), "DM", dmType.getBusinessUnit());
+                        addNotificationTemplatesForType(dmType, notificationTemplates);
+                    }
 
                     if (!StringHelper.isNullorEmpty(dmType.getRptHeader())) {
                         processReports.add(dmType.getRptHeader());
                     }
 
-                    dmTypeMigrationDTO.setDmTypeToAprovalsList(approvalRelation.getOrDefault(dmType.getDmTypeCode(), new ArrayList<>()));
-                    dmTypeMigrationDTO.setDmTypeToCatRelList(categoryRelation.getOrDefault(dmType.getDmTypeCode(), new ArrayList<>()));
+                    String mapKey = isReadableSetup ? dmType.getRecordBusinessUnitKey() : dmType.getDmTypeCode();
+                    dmTypeMigrationDTO.setDmTypeToAprovalsList(approvalRelation.getOrDefault(mapKey, new ArrayList<>()));
+                    dmTypeMigrationDTO.setDmTypeToCatRelList(categoryRelation.getOrDefault(mapKey, new ArrayList<>()));
 
 
                     customElementMigrationService.populateUiLayoutInMigrationDTO(resultantMigrationDTO, exportTracker, dmTypeMigrationDTO,
@@ -182,7 +190,8 @@ public class DmTypeMigrationService extends BaseMigrationService {
     private Map<String, List<DmTypeToAprovals>> getDmTypeToApprovalsByType(ResultantMigrationDTO resultantMigrationDTO,
                                                                            ExportTracker exportTracker,
                                                                            List<String> typeList,
-                                                                           List<String> businessUnitList) {
+                                                                           List<String> businessUnitList,
+                                                                           boolean isReadableSetup) {
         List<DmTypeToAprovals> relations = dmTypeDAO.getDmTypeApprovalList(businessUnitList, typeList);
         if (!relations.isEmpty()) {
             approvalGroupMigrationService.exportBatch(
@@ -192,13 +201,14 @@ public class DmTypeMigrationService extends BaseMigrationService {
                     businessUnitList
             );
         }
-        return ListUtils.groupList(relations, DmTypeToAprovals::getDmTypeCode);
+        return ListUtils.groupList(relations, isReadableSetup ? DmTypeToAprovals::getParentRecordBusinessUnitKey : DmTypeToAprovals::getDmTypeCode);
     }
 
     private Map<String, List<DmTypeToCatRel>> getDmTypeToCatByType(ResultantMigrationDTO resultantMigrationDTO,
                                                                    ExportTracker exportTracker,
                                                                    List<String> typeList,
-                                                                   List<String> businessUnitList) {
+                                                                   List<String> businessUnitList,
+                                                                   boolean isReadableSetup) {
         List<DmTypeToCatRel> relations = dmCategoryDAO.getDmTypeToCateRelList(businessUnitList, typeList);
         if (!relations.isEmpty()) {
             dmCategoryCodeMigrationService.exportBatch(
@@ -208,7 +218,7 @@ public class DmTypeMigrationService extends BaseMigrationService {
                     businessUnitList
             );
         }
-        return ListUtils.groupList(relations, DmTypeToCatRel::getDmTypeCode);
+        return ListUtils.groupList(relations, isReadableSetup ? DmTypeToCatRel::getParentRecordBusinessUnitKey : DmTypeToCatRel::getDmTypeCode);
     }
 
     public void importAllDmType(ImportTracker tracker, ResultantMigrationDTO migrationDTO) {
