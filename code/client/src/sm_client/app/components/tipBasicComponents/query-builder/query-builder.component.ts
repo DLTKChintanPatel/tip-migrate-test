@@ -544,7 +544,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.setup.quickFields = this.filterSetupFields(this.setup.quickFields);
         this.quickFields = this.prepareFields(this.setup.quickFields);
         this.columnSrc.quickFields = this.quickFields;
-        this.firstQuick = this.setup.quickFields[0].id;
+        if (this.setup.quickFields.length > 0) {
+            this.firstQuick = this.setup.quickFields[0].id;
+        }
     }
 
     prepareChoices(item: QueryOperationDTO): void {
@@ -2190,8 +2192,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     private moveToQueryBuilder(): void {
-        hideTab(this.quickFindTabElement.nativeElement, this.quickFindTabMenuElement.nativeElement);
-        showTab(this.queryBuilderTabElement.nativeElement, this.queryBuilderTabMenuElement.nativeElement);
+        if (this.quickFindTabElement) {
+            hideTab(this.quickFindTabElement.nativeElement, this.quickFindTabMenuElement.nativeElement);
+        }
+        if (this.queryBuilderTabElement) {
+            showTab(this.queryBuilderTabElement.nativeElement, this.queryBuilderTabMenuElement.nativeElement);
+        }
     }
 
     private moveToQuickFind(): void {
