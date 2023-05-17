@@ -44,7 +44,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     secondPaneVisible: boolean;
     selectCopyStepsGridContainer: string;
     initOpStepListGridData: any;
-    isScreenReadOnly: boolean;;
+    isScreenReadOnly: boolean;isFetchByStep: boolean;
+;
     viewOnly: boolean;
     stepOrderAttachSettings: TipAttachmentSettings;
     auditTrailRouteRev: number | null;
@@ -87,6 +88,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     selectCopyStepsGridModalHeader: string
     selectCopyStepsGridConfig: any;
     selectCopyStepsGridGenericName: string;
+
+    // 4619
     serialNumbersGridData: any;
     snPwadmin: any;
     hasDestroyedSerial: boolean;
@@ -95,6 +98,16 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     productIdentReport: any;
     snSetup: any;
     serialNumbersGridContainer: string;
+    isCopyStepOperation: boolean;
+    assignSerialPkList: any;
+    serialOperationStepRelationList: any;
+    inputSerial: any;
+    stepQuantity: any;
+    prevStepQuantity: any;
+    assignedSerialNumbersGridData: any;
+    stepsToCopy: any;
+
+
 
     @ViewChild('workOrderStepGrid') workOrderStepGridComponent: GridComponent;
 
@@ -527,6 +540,16 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
         this.initStepOrderAttachSettings();
         this.serialNumbersGridData = [];
+        this.assignedSerialNumbersGridData = [];
+        this.stepQuantity = this.domain.workInstructions.selectedWo.orderQty;
+        this.prevStepQuantity = this.stepQuantity;
+        this.selectCopyStepsGridData = [];
+        this.isFetchByStep = false;
+        this.serialOperationStepRelationList = [];
+        this.isCopyStepOperation = false;
+        this.assignSerialPkList = [];
+        this.stepsToCopy = [];
+
     }
 
     addStepRelation() {
@@ -633,12 +656,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             // checkWordOrder will be replaced by serialize and non serialize condition
             response = false;
             let checkWordOrder = true;
-            if ((this.domain.workInstructions.selectedWo.traceByInventoryItemNumber == "T" || checkWordOrder)
-                && !(parseInt(this.domain.workInstructions.selectedWo.stepQty) === this.domain.workInstructions.selectedWo.stepQty)) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO;
-            } else {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO;
-            }
+            this.setStepQuantityWarningMessage();
+        
             let row = this.workOrderStepGridComponent.getGridInstance().getSelectedRowsData();
             let fieldName = "stepQty";
             this.showWarningMessage(this.getVariMessage(this.warningMessage)).then(() => {
@@ -647,6 +666,15 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
 
         return response;
+    }
+
+    setStepQuantityWarningMessage() {
+        if ((this.domain.workInstructions.selectedWo.traceByInventoryItemNumber === "T" || this.assignedSerialNumbersGridData === null || this.assignedSerialNumbersGridData.length === 0)
+            && !(parseInt(this.domain.workInstructions.selectedWo.stepQty) === this.domain.workInstructions.selectedWo.stepQty)) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO;
+        } else {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO;
+        }
     }
 
     focusCellByStepQuantity(field, taskPlan) {
@@ -674,6 +702,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     //needed for only sending over edited records moving record edited and new rec checks to this method
                     this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
                     this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
+                    if (this.serialNumbersGridData.length !== 0 && this.selectedStep.stepQty < this.domain.workInstructions.selectedWo.orderQty) {
+                        this.isCopyStepOperation = false;
+                        this.showSerialNumberCompletionModal();
+                    }
                     this.updateSaveStepsList(this.selectedStep);
                     if (this.isAutoSaving) {
                         this.isAutoSaving = false;
@@ -708,6 +740,20 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         this.opRecordedEdited = false;
         this.opNewRecord = false;
+    }
+
+    updateStepQuantity() {
+        if (!(this.stepQuantity > 0 && this.stepQuantity <= this.domain.workInstructions.selectedWo.orderQty)) {
+            this.setStepQuantityWarningMessage();
+            this.showWarningMessage(this.getVariMessage(this.warningMessage));
+        } else {
+            if (this.prevStepQuantity !== this.stepQuantity) {
+                this.prevStepQuantity = this.stepQuantity;
+                this.enableEditOption = true;
+            } else {
+                return;
+            }
+        }
     }
 
     rowCancelChanges() {
@@ -793,7 +839,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 //skip adding a template
                 "skipSpecificRouting":          true,
                 "cloneInstructions":            true,
-                "fromSfeWorkInstructionScreen": true
+                "fromSfeWorkInstructionScreen": true,
+                "serialOperationStepRelationList": this.serialOperationStepRelationList
+
             };
             params.workOrderRecord.workOrderRevision = -1;
             this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body))
@@ -838,6 +886,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         if (data.workOrder && data.workOrder.planApprovalStatus) {
                             this.setWorkOrderApprovalStatus(data.workOrder.planApprovalStatus);
                         }
+
+                        this.isFetchByStep = true;
+                        this.loadAssignedSerialNumbersForOperationStep();
                     }
                 });
         }
@@ -937,7 +988,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             let flag = !self.domain.workInstructions.selectedWo ? true : self.domain.workInstructions.selectedWo.planNumber !== 0;
             e.component.columnOption("alternateGrp", "visible", flag);
             e.component.columnOption("alternateGrp", "showInColumnChooser", flag);
-            this.loadAssignedSerialNumbersForOperationStep();
         };
 
         gridConfig.onSelectionChanged = (e) => {
@@ -982,7 +1032,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             $log.info('onEditingStart', e);
             if ((e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
-            || !this.isEditableBasedOnHoldStep(null)) {
+            || !this.isEditableBasedOnHoldStep(null) || e.key.allowGroupOpCompletion === "T"  // to do
+            || e.key.reqSfeWitness !== "N") {
                 e.cancel = true;
             }
         };
@@ -1358,6 +1409,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                             this.domain.workInstructions.selectedOperationStep = this.selectedStep;
                             this.newRec = this.selectedStepIndex;
                         }
+                        this.loadAssignedSerialNumbersForOperationStep();
+
                     }
                 });
         }
@@ -1648,6 +1701,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     initSelectStepModalForCopySteps(selectedData) {
         this.selectCopyStepsGridData = selectedData.operationSteps ? selectedData.operationSteps : [];
+        this.stepQuantity = this.domain.workInstructions.selectedWo.orderQty;
+        if (this.selectCopyStepsGridData.length !== 0) {
+            this.selectCopyStepsGridData.forEach(record => record.stepQty = this.stepQuantity);
+        }
         this.originalSelectCopySteps = lodash.cloneDeep(this.selectCopyStepsGridData);
         this.saveCopyStepsGridData = lodash.cloneDeep(this.selectCopyStepsGridData);
         this.clearSelectedStep();
@@ -1746,7 +1803,14 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     }
                 });
             } else {
-                this.initiateCopyStep(stepsToCopy);
+                this.assignSerialPkList = [];
+                if (this.serialNumbersGridData.length !== 0 && this.stepQuantity < this.domain.workInstructions.selectedWo.orderQty) {
+                    this.isCopyStepOperation = true;
+                    this.stepsToCopy = stepsToCopy;
+                    this.showSerialNumberCompletionModal();
+                } else {
+                    this.initiateCopyStep(stepsToCopy);
+                }
             }
         }
     }
@@ -1779,6 +1843,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             params.initWoStepsToCopy = this.originalSelectCopySteps;
         }
         params.workOrder.workOrderRevision = -1;
+        params.gSerialAssignPkList = this.assignSerialPkList;
+
 
         this.angularDataService.copyStepsToWorkOrder(params).subscribe(data => {
             if (data.message) {
@@ -2000,6 +2066,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "caption":      lang.PRIMARY_KEY_PK,
             "allowEditing": false,
             "dataType":     'number'
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'stepQty',
+            "caption":      lang.STEP_QUANTITY,
+            "allowEditing": false,
+            "dataType":     'number'
         }
         ];
         return columns;
@@ -2088,7 +2161,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     saveTempCopySteps() {
-        let dataGrid = this.selectCopyStepsGridComponent.getGridInstance();;
+        let dataGrid = this.selectCopyStepsGridComponent.getGridInstance();
+        this.selectCopyStepsGridData.forEach(record => record.stepQty = this.stepQuantity);
+
         dataGrid.saveEditData().then(() => {
             this.saveCopyStepsGridData = lodash.cloneDeep(this.selectCopyStepsGridData);
             this.clearSelectedStep();
@@ -2101,6 +2176,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.selectCopyStepsGridData = lodash.cloneDeep(this.saveCopyStepsGridData);
         this.clearSelectedStep();
     }
+
+    isDisabledStepQuantity() {
+        return  this.assignedSerialNumbersGridData === null || this.assignedSerialNumbersGridData.length === 0;
+    }
+
 
     // Clean up updatedOpSteps before saving when a setp is added and deleted before saving.
     clearUpdatedOpStepsList(selectedStep) {
@@ -2148,8 +2228,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     showSerialNumbersModal() {
-        showModal("#serialNumbersModal");
         this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
+        showModal("#serialNumbersModal");
     }
 
     serialNumbersModalClickOk() {
@@ -2157,7 +2237,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     loadAssignedSerialNumbersForOperationStep() {
-        this.hasDestroyedSerial = false;
         if (this.domain.workInstructions && this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.workOrder) {
             let params = {
                 "workOrder":     this.domain.workInstructions.selectedWo.workOrder,
@@ -2173,16 +2252,21 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.assignedSerialNumberList) {
-                        this.serialNumbersGridData = data.assignedSerialNumberList;
+                        if (this.isFetchByStep === false) {
+                            this.serialNumbersGridData = data.assignedSerialNumberList;
+                            this.isFetchByStep = true;
+                            this.loadAssignedSerialNumbersForOperationStep();
+                        } else {
+                            this.assignedSerialNumbersGridData = data.assignedSerialNumberList;
+                        }
                     }
                 }
             });
         }
-        this.canCreateConfig = false;
     }
 
     checkStepQtyDifferent() {
-        return this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedOperationStep &&
+        return this.isFetchByStep && this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedOperationStep &&
             this.domain.workInstructions.selectedOperationStep.stepQty !== this.domain.workInstructions.selectedWo.orderQty;
     }
 
@@ -2193,7 +2277,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
         gridConfig.onSelectionChanged = ( selectedRows ) => {
-            this.canCreateConfig = this.canCreateConfiguration( selectedRows.selectedRowsData );
             if (selectedRows.selectedRowsData.length > 0) {
                 this.productIdentReport.labelOption = "S";
                 this.productIdentReport.optionDisabled = false;
@@ -2225,7 +2308,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "cellTemplate": function (container, options) {
                     if (options.data.isScrapped) {
                         container.addClass('tip-red-background');
-                        self.hasDestroyedSerial = true;
                     }
                     container[0].innerText = options.data.serialNum ? options.data.serialNum : "";
                 }
@@ -2289,34 +2371,90 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         return columns;
     }
 
-    canCreateConfiguration ( selectedRows ) {
-        let canUpdate = false;
-        let canCreate = false;
-        if ( selectedRows.length > 1 ) {
-            canCreate = ( !this.domain.sfeViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
-        } else if ( selectedRows.length == 1 ) {
-            canCreate = ( !this.domain.sfeViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
-            canUpdate = ( selectedRows[0].configCreated === 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T' ) ? true : false;
-        }
-        return canCreate || canUpdate;
+
+    /// Serial Number Completion modal functions
+    showSerialNumberCompletionModal() {
+        this.domain.serialNumbers = [];
+        this.domain.assignedSerialNumbers = [];
+        this.serialNumbersGridData.forEach(item => this.domain.serialNumbers.push(item.serialNum));
+        showModal("#serialCompletionModal");
     }
 
-    hasAllSerialsWithoutConfiguration ( selectedRows ) {
-        let createConfig = true;
-        for ( let i = 0; i < selectedRows.length && createConfig; i++ ) {
-            createConfig = selectedRows[i].configCreated === 'T' ? false : true;
-        }
-        if ( createConfig && selectedRows.length == 0 ) {
-            createConfig = false;
-        }
-        return createConfig;
+    snCompletionLeft() {
+        var selectedOpts = $('#assignedSerial option:selected');
+        this.manageAssignedUnassignedSerials(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts);
     }
 
-    isConfigurationRequired () {
-        if ( this.snPwadmin.allowConfigCreate === 'T' ) {
-            return true;
-        } else {
+    snCompletionLeftAll() {
+        var selectedOpts = $('#assignedSerial option');
+        this.manageAssignedUnassignedSerials(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts);
+    }
+
+    snCompletionRight() {
+        var selectedOpts = $('#unassignedSerial option:selected');
+        this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
+    }
+
+    snCompletionRightAll() {
+        var selectedOpts = $('#unassignedSerial option:enabled');
+        this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
+    }
+
+    manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts) {
+        if (selectedOpts) {
+            for (let i = 0; i < selectedOpts.length; i++) {
+                let elementIndex = arrayFrom.indexOf(selectedOpts[i].value);
+                if (elementIndex > -1) {
+                    arrayTo.push(arrayFrom[elementIndex]);
+                    arrayFrom.splice(elementIndex, 1);
+                }
+            }
+        }
+    }
+
+    validateAssignSerialLength(assignedSerialLength, stepQty) {
+        if (assignedSerialLength !== stepQty) {
+            this.warningMessage = this.getVariMessage("NUMBER_OF_SELECTED_SERIAL_NUMBERS_NOT_EQUAL_STEP_QTY");
+            this.warningMessage = this.warningMessage.replace("%1%", stepQty);
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => showModal("#serialCompletionModal"));
             return false;
+        } else {
+            return true;
         }
     }
+    getAssignPkListFromSerialNumber(selectedOpts) {
+        let gSerialAssignPkList = [];
+        let serialAssignedList = [];
+        for (let i = 0; i < selectedOpts.length; i++) {
+            serialAssignedList.push(selectedOpts[i].value);
+        }
+        this.serialNumbersGridData.forEach(item => (serialAssignedList.includes(item.serialNum) && gSerialAssignPkList.push(item.gSerialAssignPk)  ));
+        return gSerialAssignPkList;
+    }
+    selectSerialModalClickOk() {
+        let selectedOpts = $('#assignedSerial option');
+
+        if (this.isCopyStepOperation ) {
+            if (this.validateAssignSerialLength(selectedOpts.length, this.stepQuantity)) {
+                this.isCopyStepOperation = false;
+                this.assignSerialPkList = this.getAssignPkListFromSerialNumber(selectedOpts);
+                this.initiateCopyStep(this.stepsToCopy);
+            }
+        } else {
+            if (this.validateAssignSerialLength(selectedOpts.length, this.selectedStep.stepQty)) {
+                if (this.domain.workInstructions && this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.workOrder) {
+                    let serialOperationStepRelation = {
+                        "workOrder":           this.domain.workInstructions.selectedWo.workOrder,
+                        "businessUnit":        this.userData.businessUnit,
+                        "stepOrder":           this.domain.workInstructions.selectedOperationStep.stepOrder,
+                        "stepOrderSub":        this.domain.workInstructions.selectedOperationStep.stepOrderSub,
+                        "operationCode":       this.domain.workInstructions.selectedOperationStep.operationCode,
+                        "gSerialAssignPkList": this.getAssignPkListFromSerialNumber(selectedOpts)
+                    };
+                    this.serialOperationStepRelationList.push(serialOperationStepRelation);
+                }
+            }
+        }
+    }
+
 }

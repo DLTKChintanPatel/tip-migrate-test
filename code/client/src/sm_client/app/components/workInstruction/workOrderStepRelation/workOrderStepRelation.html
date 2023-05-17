@@ -262,6 +262,69 @@
     </div>
 </div>
 
+<!-- Serial Number Completion Modal -->
+<div class="modal" id="serialCompletionModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 2000;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].ALLOCATED_SN_FROM_WO}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="serialPartNumber" >{{vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [(ngModel)]="domain.workInstructions.selectedWo.partNumber" readonly capitalize="true" name="serialPartNumber" autocomplete="off">
+                    </div>
+                    <div class="col-xs-6">
+                        <label for="serialWorkOrder" >{{vari[0].WORK_ORDER}}</label>
+                        <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [(ngModel)]="domain.workInstructions.selectedWo.workOrder" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
+                    </div>
+                </div>
+                <div class="row" style="padding-top:10px">
+                    <div class="col-sm-5">
+                        <label>{{vari[0].UNASSIGNED}}</label>
+                        <select style="width:100%" id="unassignedSerial" size="15" multiple >
+                            <option *ngFor="let options of domain.serialNumbers" value="{{options}}" [ngClass]="{ 'red-bg' : domain.scrapStatusBySerial[options] || domain.failedPreReleaseMaterialSerialNumbers[options] || domain.failedOpSerialNumbers[options] || domain.openNcSerialNumbers[options] }" [disabled]="domain.scrapStatusBySerial[options]">{{options}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2 text-center" style="margin-top: 100px">
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
+                        </div>
+                        <div>
+                            <button style="width:30px" class="btn btn-md btn-sm btn-default" (click)="snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <label >{{vari[0].ASSIGNED}}</label>
+                        <select style="width:100%" id="assignedSerial" size="15" multiple>
+                            <option *ngFor="let options of domain.assignedSerialNumbers" value="{{options}}">{{options}}</option>
+                        </select>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div style="padding-top:10px">
+                        <input id="inputAssignedSerial" (keydown)="($event.keyCode == 13 || $event.keyCode == 9) && inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="red-color" *ngIf="hasDestroyedSerial && !(domain.failedPreReleaseMaterialSerialNumbers.keys().length > 0 || domain.failedOpSerialNumbers.keys().length > 0 || domain.openNcSerialNumbers.keys().length > 0)">
+                    <label>{{vari[0].RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" [disabled]="!domain.assignedSerialNumbers.length" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="selectSerialModalClickOk()">{{vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tip-department-find-form [lang]="vari[0]" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)" ></tip-department-find-form>
 <tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
 <tip-operation-find-form [lang]="vari[0]" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParams"></tip-operation-find-form>

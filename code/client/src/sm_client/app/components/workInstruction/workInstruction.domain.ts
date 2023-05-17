@@ -62,7 +62,14 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     recordAssetGroupsGridData: any;
     newRecord: boolean;
     active: boolean;
+
+    // 4619
     sfeViewOnly: boolean;
+    serialNumbers: any;
+    failedPreReleaseMaterialSerialNumbers: any;
+    openNcSerialNumbers: any;
+    failedOpSerialNumbers: any;
+    assignedSerialNumbers: any;
 
     constructor () {
         super();
