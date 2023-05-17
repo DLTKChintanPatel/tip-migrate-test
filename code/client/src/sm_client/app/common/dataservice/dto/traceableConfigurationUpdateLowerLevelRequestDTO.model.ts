@@ -8,4 +8,5 @@ export interface TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseRe
     lowerConfigurationList?: LowerConfigurationDTO[];
     allocationStatus?: string;
     fromTransactMaterial?: boolean;
+    reasonCode?: string;
 }

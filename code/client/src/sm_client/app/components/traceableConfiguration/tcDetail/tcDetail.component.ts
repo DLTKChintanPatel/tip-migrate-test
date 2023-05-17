@@ -1462,19 +1462,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.tcLowerLevelGrid.getGridInstance().byKey( e.key ).then( result => {
                 rowdata = result;
                 this.checkAndClearQaConfirmedFields(result);
-                if (!this.skipDupRowValidation) {
-                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
-                        this.tcDetailService.checkDoubles(rowdata).then(rtn => {
-                            this.tcDetailService.checkDupCount(rtn, rowdata, this);
-                        });
-                    }
-                }
+                let checkDouble = false;
                 if (this.llSerialNumberChanged) {
                     this.tcDetailService.checkSnChars(rowdata, this.oldLlSerialNumber, this).then(() => {
                         e.component.refresh();
                         e.component.repaint();
                     });
                     this.llSerialNumberChanged = false;
+                    checkDouble = true;
                 }
                 if (this.llPartNumberChanged) {
                     this.tcDetailService.updateTraceByFields(rowdata).then(() => {
@@ -1482,6 +1477,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         e.component.repaint();
                     });
                     this.llPartNumberChanged = false;
+                    checkDouble = true;
+                }
+                if (checkDouble && !this.skipDupRowValidation) {
+                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
+                        this.tcDetailService.checkDoubles(rowdata).then(rtn => {
+                            this.tcDetailService.checkDupCount(rtn, rowdata, this);
+                        });
+                    }
                 }
                 this.haveChangesBeenMade = this.haveChangesBeenMade || rowdata.isModified;
             } );
@@ -3517,7 +3520,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.skipDupRowValidation = true;
                 // 40219 - remove sub step order validation and allow null.
                 // if (this.validateStepOrderSub()) {
-                return this.tcDetailService.commitRowChangesForValidate(this, this.skipDupRowValidation).then(() => {
+                return this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGrid, this.skipDupRowValidation).then(() => {
                     this.currentLowerRecordOrig = lodash.cloneDeep(this.domain.currentLowerRecord);
                     this.lowerEditingStart = false;
                     this.lowerLevelPartNumberEditingStart = false;
