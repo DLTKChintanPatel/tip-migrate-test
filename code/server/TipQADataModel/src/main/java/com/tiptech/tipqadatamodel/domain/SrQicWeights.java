@@ -9,11 +9,26 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 public class SrQicWeights extends DomainBase{
-    
+    private SrQicWeightsId srQicWeightsId;
     private String qicCode;
     private Long qicWeight;
     private String businessUnit;
     private String srCategory;
+
+    public SrQicWeights() {
+        this.srQicWeightsId = new SrQicWeightsId();
+    }
+
+    public SrQicWeightsId getSrQicWeightsId() {
+        return srQicWeightsId;
+    }
+
+    public void setSrQicWeightsId(SrQicWeightsId srQicWeightsId) {
+        this.srQicWeightsId = srQicWeightsId;
+        this.setBusinessUnit(srQicWeightsId.getBusinessUnit());
+        this.setQicCode(srQicWeightsId.getQicCode());
+        this.setSrCategory(srQicWeightsId.getSrCategory());
+    }
 
     public String getQicCode() {
         return qicCode;

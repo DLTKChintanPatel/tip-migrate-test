@@ -14,7 +14,7 @@ import java.util.Date;
  * @author mob
  */
 public class RiPoLineShipment extends DomainBase {
-    
+    private RiPoLineShipmentId riPoLineShipmentId;
     private String businessUnit;
     private String poNumber;
     private long releaseNum;
@@ -24,6 +24,23 @@ public class RiPoLineShipment extends DomainBase {
     private Date scheduleDate;
     private Date dateMrpNeeded;
     private Date dateOrgPromised;
+
+    public RiPoLineShipment() {
+        this.riPoLineShipmentId = new RiPoLineShipmentId();
+    }
+
+    public RiPoLineShipmentId getRiPoLineShipmentId() {
+        return riPoLineShipmentId;
+    }
+
+    public void setRiPoLineShipmentId(RiPoLineShipmentId riPoLineShipmentId) {
+        this.riPoLineShipmentId = riPoLineShipmentId;
+        this.setBusinessUnit(riPoLineShipmentId.getBusinessUnit());
+        this.setPoLine(riPoLineShipmentId.getPoLine());
+        this.setPoNumber(riPoLineShipmentId.getPoNumber());
+        this.setReleaseNum(riPoLineShipmentId.getReleaseNum());
+        this.setShipmentNum(riPoLineShipmentId.getShipmentNum());
+    }
 
     public String getBusinessUnit() {
         return businessUnit;

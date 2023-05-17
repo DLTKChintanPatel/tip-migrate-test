@@ -17,6 +17,7 @@ import java.util.Date;
 
 
 public class SrQicRanks extends DomainBase {
+    private SrQicRanksId srQicRanksId;
     private String supplierNumber;
     private String qicCode;
     private long qicWeight;
@@ -39,10 +40,12 @@ public class SrQicRanks extends DomainBase {
     private boolean commentsRevised;
 
     public SrQicRanks() {
+        this.srQicRanksId = new SrQicRanksId();
         this.revision = 1;
     }
 
     public SrQicRanks(String supplierNumber, String qicCode, long qicWeight, long rank, String businessUnit, String srCategory, String siteCode, BigDecimal score, String revisedBy, Date dateRevised, long revision) {
+        this.srQicRanksId = new SrQicRanksId(businessUnit, qicCode, siteCode, srCategory, supplierNumber);
         this.supplierNumber = supplierNumber;
         this.qicCode = qicCode;
         this.qicWeight = qicWeight;
@@ -54,6 +57,19 @@ public class SrQicRanks extends DomainBase {
         this.revisedBy = revisedBy;
         this.dateRevised = dateRevised;
         this.revision = revision;
+    }
+
+    public SrQicRanksId getSrQicRanksId() {
+        return srQicRanksId;
+    }
+
+    public void setSrQicRanksId(SrQicRanksId srQicRanksId) {
+        this.srQicRanksId = srQicRanksId;
+        this.setBusinessUnit(srQicRanksId.getBusinessUnit());
+        this.setQicCode(srQicRanksId.getQicCode());
+        this.setSiteCode(srQicRanksId.getSiteCode());
+        this.setSrCategory(srQicRanksId.getSrCategory());
+        this.setSupplierNumber(srQicRanksId.getSupplierNumber());
     }
 
     public String getSupplierNumber() {

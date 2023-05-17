@@ -16,10 +16,8 @@ import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
@@ -33,28 +31,32 @@ public class QicRanksDAO extends BaseDAO{
     
     public List<SrQicRanks> getSrQICRankList(String srCategory, String businessUnit, String siteCode, String supplierNumber){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQicRanks.class);
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srCategory", srCategory));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber, "srQicRanksId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srQicRanksId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory, "srQicRanksId"));
         if(!StringHelper.isNullorEmpty(siteCode)){
-            cr.add(Restrictions.eq("siteCode", siteCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode, "srQicRanksId"));
         }
-        List<SrQicRanks> qicRanksList = cr.list();
+
+        List<SrQicRanks> qicRanksList = queryList(SrQicRanks.class, conditions, session);
         return qicRanksList;
     }
     
     public List<SrQicRanksAudit> getSrQICRanksAudit(String srCategory, String businessUnit, String siteCode, String supplierNumber, String qicCode){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQicRanksAudit.class);
-        cr.add(Restrictions.eq("srCategory", srCategory));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory, "srQicRanksAuditId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srQicRanksAuditId"));
         if(!StringHelper.isNullorEmpty(siteCode)){
-            cr.add(Restrictions.eq("siteCode", siteCode));
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode, "srQicRanksAuditId"));
         }
-        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-        cr.add(Restrictions.eq("qicCode", qicCode));
-        List<SrQicRanksAudit> srQicRanksAudit = cr.list();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierNumber", supplierNumber, "srQicRanksAuditId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", qicCode, "srQicRanksAuditId"));
+
+        List<SrQicRanksAudit> srQicRanksAudit = queryList(SrQicRanksAudit.class, conditions, session);
         return srQicRanksAudit;
     }
     
@@ -244,11 +246,11 @@ public class QicRanksDAO extends BaseDAO{
 
     public List<SrQicRanks> getSrQICRankListByCategoryAndQicCode(String srCategory, String qicCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrQicRanks.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("srCategory", srCategory));
-        cr.add(Restrictions.eq("qicCode", qicCode));
-        List<SrQicRanks> qicRanksList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit, "srQicRanksAuditId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "srCategory", srCategory, "srQicRanksAuditId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "qicCode", qicCode, "srQicRanksAuditId"));
+        List<SrQicRanks> qicRanksList = queryList(SrQicRanks.class, conditions, session);
         return qicRanksList;
     }
 

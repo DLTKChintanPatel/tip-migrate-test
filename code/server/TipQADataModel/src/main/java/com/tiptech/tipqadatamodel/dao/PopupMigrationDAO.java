@@ -25,13 +25,10 @@ import com.tiptech.tipqadatamodel.domain.PopupMigrationStatus;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
-import org.hibernate.criterion.Order;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.criteria.Predicate;
-import org.hibernate.Criteria;
-import org.hibernate.criterion.Restrictions;
 
 @Repository(value = "PopupMigrationDAO")
 @Transactional
@@ -184,12 +181,12 @@ public class PopupMigrationDAO extends BaseDAO {
 //        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 //        criteria.orderBy(builder.desc(root.get("typeRev")));
 //        List<PopupMigrationStatus> migrationStatus = session.createQuery(criteria).getResultList();
-        
-        Criteria cr = session.createCriteria(PopupMigrationStatus.class);
-        cr.add(Restrictions.in("formId", formId));
-        cr.add(Restrictions.eq("module", module));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<PopupMigrationStatus> migrationStatus = cr.list();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "formId", formId, "popupMigrationStatusId"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "module", module, "popupMigrationStatusId"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits, "popupMigrationStatusId"));
+        List<PopupMigrationStatus> migrationStatus = queryList(PopupMigrationStatus.class, conditions, session);
         return migrationStatus;
     }
 }
