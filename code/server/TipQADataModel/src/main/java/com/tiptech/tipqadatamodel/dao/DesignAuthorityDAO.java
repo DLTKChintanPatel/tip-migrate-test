@@ -19,6 +19,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  *
@@ -27,42 +28,41 @@ import java.util.List;
 
 @Repository(value = "DesignAuthorityDAO")
 @Transactional
-public class DesignAuthorityDAO {
+public class DesignAuthorityDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
     
     public List<GDesignAuthority> getDesignAuthorityList(String designAuthority, String description, String RStatus, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDesignAuthority.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }else{
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        
+
         if(!StringHelper.isNullorEmpty(designAuthority)){
             if(designAuthority.contains("%") || designAuthority.contains("_")){
-                cr.add(Restrictions.like("designAuthority", designAuthority));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "designAuthority", designAuthority));
             }else{
-                cr.add(Restrictions.eq("designAuthority", designAuthority));
+                conditions.add(new QueryCondition(ConditionType.EQ, "designAuthority", designAuthority));
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(description)){
             if(description.contains("%") || description.contains("_")){
-                cr.add(Restrictions.like("description", description));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "description", description));
             }else{
-                cr.add(Restrictions.eq("description", description));
+                conditions.add(new QueryCondition(ConditionType.EQ, "description", description));
             }
         }
-        cr.addOrder(Order.asc("designAuthority"));
-        List<GDesignAuthority> response = cr.list();
-        
-        return response;
-    } 
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "designAuthority"));
+
+        return queryList(GDesignAuthority.class, conditions);
+    }
     
     public void updateSaveDesignAuthority(GDesignAuthority designAuthority, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
@@ -91,12 +91,11 @@ public class DesignAuthorityDAO {
     }
     
     public GDesignAuthority getDesignAuthorityCode(String value, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDesignAuthority.class);
-        cr.add(Restrictions.eq("designAuthority", value));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        GDesignAuthority gDesignAuthority = (GDesignAuthority) cr.uniqueResult();   
-        return gDesignAuthority;        
+        conditions.add(new QueryCondition(ConditionType.EQ, "designAuthority", value));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        return querySingle(GDesignAuthority.class, conditions);
     }
 }

@@ -20,6 +20,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.ArrayList;
 
 /**
  *
@@ -35,75 +36,71 @@ public class DepartmentDAO extends BaseDAO {
     
 
     public List<GDepartments> getDepartmentNumber(List<String> businessUnitList, FindFormDepartmentListRequestDTO req){
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GDepartments.class);
-        
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
         if(!StringHelper.isNullorEmpty(req.getDeptCode())){
             if(req.getDeptCode().contains("%") || req.getDeptCode().contains("_")){
-                cr.add(Restrictions.like("deptCode", req.getDeptCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "deptCode", req.getDeptCode()));
             }else{
-                cr.add(Restrictions.eq("deptCode", req.getDeptCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "deptCode", req.getDeptCode()));
             }
         }
+
         if(!StringHelper.isNullorEmpty(req.getDeptName())){
             if(req.getDeptName().contains("%") || req.getDeptName().contains("_")){
-                cr.add(Restrictions.like("deptName", req.getDeptName()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "deptName", req.getDeptName()));
             }else{
-                cr.add(Restrictions.eq("deptName", req.getDeptName()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "deptName", req.getDeptName()));
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(req.getDeptNumber())){
             if(req.getDeptNumber().contains("%") || req.getDeptNumber().contains("_")){
-                cr.add(Restrictions.like("deptNumber", req.getDeptNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "deptNumber", req.getDeptNumber()));
             }else{
-                cr.add(Restrictions.eq("deptNumber", req.getDeptNumber()));
-            } 
+                conditions.add(new QueryCondition(ConditionType.EQ, "deptNumber", req.getDeptNumber()));
+            }
         }
-        cr.addOrder(Order.asc("deptCode"));
-        List<GDepartments> departmentCodes = cr.list();
-        
-        return departmentCodes;
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "deptCode"));
+
+        return queryList(GDepartments.class, conditions);
     }
     
     public List<GDepartments> getDepartmentList(List<String> businessUnitList, CodeMaintenanceDepartmentListRequestDTO req){
-        Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(GDepartments.class);
-        
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", req.getrStatus()));
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", req.getrStatus()));
+
         if(!StringHelper.isNullorEmpty(req.getDeptCode())){
             if(req.getDeptCode().contains("%") || req.getDeptCode().contains("_")){
-                cr.add(Restrictions.like("deptCode", req.getDeptCode()));
-            } else {
-                cr.add(Restrictions.eq("deptCode", req.getDeptCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "deptCode", req.getDeptCode()));
+            }else{
+                conditions.add(new QueryCondition(ConditionType.EQ, "deptCode", req.getDeptCode()));
             }
         }
+
         if(!StringHelper.isNullorEmpty(req.getDeptName())){
             if(req.getDeptName().contains("%") || req.getDeptName().contains("_")){
-                cr.add(Restrictions.like("deptName", req.getDeptName()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "deptName", req.getDeptName()));
             }else{
-                cr.add(Restrictions.eq("deptName", req.getDeptName()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "deptName", req.getDeptName()));
             }
         }
-        
+
         if(!StringHelper.isNullorEmpty(req.getDeptNumber())){
             if(req.getDeptNumber().contains("%") || req.getDeptNumber().contains("_")){
-                cr.add(Restrictions.like("deptNumber", req.getDeptNumber()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "deptNumber", req.getDeptNumber()));
             }else{
-                cr.add(Restrictions.eq("deptNumber", req.getDeptNumber()));
-            } 
+                conditions.add(new QueryCondition(ConditionType.EQ, "deptNumber", req.getDeptNumber()));
+            }
         }
-        
-        List<GDepartments> departmentList = cr.list();
-        
-        return departmentList;
+
+        return queryList(GDepartments.class, conditions);
     }
     
     public GDepartments saveOrUpdateDepartmentRecord(GDepartments record, boolean isNew) throws Exception{
