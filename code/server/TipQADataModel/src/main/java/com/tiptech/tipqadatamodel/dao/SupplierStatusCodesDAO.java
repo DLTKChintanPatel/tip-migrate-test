@@ -19,7 +19,6 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
@@ -41,11 +40,11 @@ public class SupplierStatusCodesDAO extends BaseDAO{
 
     public List<SrValidStatus> getSupplierStatusCodesList(List<String> businessUnitList, EnumTypes.STATUS_CODE_TYPE appliesTo, String rStatus){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrValidStatus.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if(rStatus != null && rStatus.equals("A")){
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         String targetField;
         switch(appliesTo) {
             case SUPPLIER:
@@ -62,70 +61,72 @@ public class SupplierStatusCodesDAO extends BaseDAO{
                 break;
         }
         if(targetField != null){
-            cr.add(Restrictions.eq(targetField, "T"));
+            conditions.add(new QueryCondition(ConditionType.EQ, targetField, "T"));
         }
-        List<SrValidStatus> supplierStatusCodes = cr.list();
+        List<SrValidStatus> supplierStatusCodes = queryList(SrValidStatus.class, conditions, session);
         return supplierStatusCodes;
     }
-    
+
     public List<SrValidStatus> getSupplierStatusCodesList(List<String> businessUnitList, String rStatus, String mrp, String code, String codeDesc, String appliesToSupplier, String appliesToPart, String appliesToCommodity){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrValidStatus.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if(rStatus != null && "A".equals(rStatus)){
-            cr.add(Restrictions.eq("RStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
         }
         if(rStatus != null && "I".equals(rStatus)){
-            cr.add(Restrictions.eq("RStatus", "I"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "I"));
         }
         if(!StringHelper.isNullorEmpty(mrp)) {
-            cr.add(Restrictions.eq("statusCode", mrp));
+            conditions.add(new QueryCondition(ConditionType.EQ, "statusCode", mrp));
         }
         if(!StringHelper.isNullorEmpty(code)) {
             if(code.contains("%") || code.contains("_")){
-                cr.add(Restrictions.like("supplierStatus", code));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "supplierStatus", code));
             }else{
-                cr.add(Restrictions.eq("supplierStatus", code));
+                conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", code));
             }
         }
         if(!StringHelper.isNullorEmpty(codeDesc)) {
             if(codeDesc.contains("%") || codeDesc.contains("_")){
-                cr.add(Restrictions.like("statusDesc", codeDesc));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "statusDesc", codeDesc));
             }else{
-                cr.add(Restrictions.eq("statusDesc", codeDesc));
+                conditions.add(new QueryCondition(ConditionType.EQ, "statusDesc", codeDesc));
             }
         }
         if(!StringHelper.isNullorEmpty(appliesToSupplier)) {
-            cr.add(Restrictions.eq("appliesToSupplier", appliesToSupplier));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToSupplier", appliesToSupplier));
         }
         if(!StringHelper.isNullorEmpty(appliesToPart)) {
-            cr.add(Restrictions.eq("appliesToPart", appliesToPart));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToPart", appliesToPart));
         }
         if(!StringHelper.isNullorEmpty(appliesToCommodity)) {
-            cr.add(Restrictions.eq("appliesToCommodity", appliesToCommodity));
+            conditions.add(new QueryCondition(ConditionType.EQ, "appliesToCommodity", appliesToCommodity));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<SrValidStatus> supplierStatusCodes = cr.list();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<SrValidStatus> supplierStatusCodes = queryList(SrValidStatus.class, conditions, session);
         return supplierStatusCodes;
     }
-    
+
     public List<SrValidStatus> isSupplierStatusCodeExists(String supplierStatusCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrValidStatus.class);
-        /*In past, we allowed codes to be saved in lowercase. 
-        So ignore the case while checking for existing record. 
+//SrValidStatus.class
+        List<QueryCondition> conditions = new ArrayList<>();
+        /*In past, we allowed codes to be saved in lowercase.
+        So ignore the case while checking for existing record.
         These applies only to supplier status code.*/
-        cr.add(Restrictions.eq("supplierStatus", supplierStatusCode).ignoreCase());
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        List<SrValidStatus> supplierStatusCodes = cr.list();
+        // todo: ingoreCase()
+        //conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", supplierStatusCode).ignoreCase());
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<SrValidStatus> supplierStatusCodes = queryList(SrValidStatus.class, conditions, session);
         return supplierStatusCodes;
     }
-    
+
     public SrValidStatus getSupplierStatusCode(String statusCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SrValidStatus.class);
-        cr.add(Restrictions.eq("supplierStatus", statusCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        SrValidStatus supplierStatusCode = (SrValidStatus) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierStatus", statusCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        SrValidStatus supplierStatusCode = querySingle(session, SrValidStatus.class, conditions);
         return supplierStatusCode;
     }
     
@@ -173,7 +174,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         }
         sql.append(" ORDER BY SC.C_DATETIME DESC");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
 
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
@@ -225,15 +226,15 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         }
         return isSuccess;
     }
-    
-    public List<SrStatChange> getStatusChanges(String vendorNum, String siteCode, String businessUnit) { 
+
+    public List<SrStatChange> getStatusChanges(String vendorNum, String siteCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        
-        Criteria cr = session.createCriteria(SrStatChange.class);
-        cr.add(Restrictions.eq("VNumber", vendorNum));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("siteCode", siteCode));
-        List response = cr.list();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "VNumber", vendorNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "siteCode", siteCode));
+        List response = queryList(SrStatChange.class, conditions, session);
         return response;
     }
     
