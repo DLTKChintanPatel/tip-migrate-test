@@ -12,12 +12,10 @@ import com.tiptech.tipqadatamodel.dto.GDmCustomerRelResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
-import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,23 +26,22 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GDmCustomerRelDAO")
 @Transactional
-public class GDmCustomerRelDAO {
+public class GDmCustomerRelDAO extends BaseDAO {
     
      @Autowired
     private SessionFactory sessionFactory;
 
     public GDmCustomerRel getGDmCustomerRel(long dmDocumentPk, long siteId, long gCustomerPk, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDmCustomerRel.class);
-        cr.add(Restrictions.eq("dmDocumentPk", dmDocumentPk));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "dmDocumentPk", dmDocumentPk, "gDmCustomerRelId"));
         if(siteId > 0){
-            cr.add(Restrictions.eq("siteId", siteId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteId", siteId));
         }
         if(gCustomerPk > 0){
-            cr.add(Restrictions.eq("gCustomerPk", gCustomerPk));
+            conditions.add(new QueryCondition(ConditionType.EQ, "gCustomerPk", gCustomerPk, "gDmCustomerRelId"));
         }
-       // cr.add(Restrictions.eq("businessUnit", businessUnit));
-        GDmCustomerRel gDmCustomerRel = (GDmCustomerRel) cr.uniqueResult();
+        GDmCustomerRel gDmCustomerRel = querySingle(session, GDmCustomerRel.class, conditions);
 
         return gDmCustomerRel;
     }
@@ -111,7 +108,7 @@ public class GDmCustomerRelDAO {
         sql.append("ORDER BY R.SITE_ID");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         List<GDmCustomerRelResponseDTO> result = new ArrayList<>();
         query.setParameter("DM_DOCUMENT_PK", dmDocumentPk);
         if(!isNull(customer) && !customer.isEmpty()) {
@@ -131,7 +128,7 @@ public class GDmCustomerRelDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_DM_CUSTOMER_REL \n"
                 + "WHERE SITE_ID = :SITE_ID AND BUSINESS_UNIT = :BUSINESS_UNIT  AND DM_DOCUMENT_PK = :DM_DOCUMENT_PK AND G_CUSTOMER_PK = :gCutomerPk");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("SITE_ID", req.getSiteId());
         query.setParameter("gCutomerPk", req.getgCustomerPk());
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
@@ -141,14 +138,14 @@ public class GDmCustomerRelDAO {
     }
       public GCustomerSites getValidCustomer(long siteId,String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCustomerSites.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if (siteId>0) {
-            cr.add(Restrictions.eq("siteId", siteId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "siteId", siteId));
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-       List<GCustomerSites> gCustomersList = (List<GCustomerSites>) cr.list();
-       if (gCustomersList.isEmpty()) {
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<GCustomerSites> gCustomersList = queryList(GCustomerSites.class, conditions, session);
+        if (gCustomersList.isEmpty()) {
             return null;
         }
         return gCustomersList.get(0);
