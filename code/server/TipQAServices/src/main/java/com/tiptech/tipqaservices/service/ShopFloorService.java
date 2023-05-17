@@ -113,6 +113,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
+import com.tiptech.tipqadatamodel.domain.TCMAllocationStatusReasonCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AcSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.ActionItemSaveUpdateRequestDTO;
@@ -204,6 +205,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
@@ -6425,7 +6427,7 @@ public class ShopFloorService {
         TCMAllocationStatusListResponseDTO response = new TCMAllocationStatusListResponseDTO();
         List<TCMAllocationStatusDTO> tcmAllocationStatusDTOList = shopFloorDAO.getAllocRecordsByPreventMaterial(request.getBusinessUnit(), "F");
         response.setAllocationStatusRecords(shopFloorDAO.getAllocRecordsByPreventMaterial(request.getBusinessUnit(), "F"));
-        for(TCMAllocationStatusDTO allocationDTORecord: tcmAllocationStatusDTOList) {
+        for(var allocationDTORecord: tcmAllocationStatusDTOList) {
             List<TCMAllocationStatusReasonCode> allocationStatusReasonCodeList = TCMAllocationStatusDAO.getReasonCodeList(
                     allocationDTORecord.getTitle(), allocationDTORecord.getBusinessUnit());
             allocationDTORecord.setReasonCodeList(allocationStatusReasonCodeList);
