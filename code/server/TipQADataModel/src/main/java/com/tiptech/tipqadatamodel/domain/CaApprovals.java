@@ -111,6 +111,9 @@ public class CaApprovals  extends DomainBase {
 
 
 
+    public  String getParentRecordBusinessUnitKey() {
+        return caType + '-' + businessUnit;
+    }
 }
 
 

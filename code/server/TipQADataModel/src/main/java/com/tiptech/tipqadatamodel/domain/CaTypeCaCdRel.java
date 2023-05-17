@@ -64,6 +64,9 @@ public class CaTypeCaCdRel  extends DomainBase {
     }
 
 
+    public String getParentRecordBusinessUnitKey() {
+        return caType + '-' + businessUnit;
+    }
 
 
 }

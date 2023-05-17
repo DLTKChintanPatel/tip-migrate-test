@@ -2213,6 +2213,10 @@ public class CaType  extends DomainBase {
         this.caTypeExt = caTypeExt;
     }
 
+    public String getRecordBusinessUnitKey() {
+        return type + '-' + businessUnit;
+    }
+
 
     @Override
     public String toString() {

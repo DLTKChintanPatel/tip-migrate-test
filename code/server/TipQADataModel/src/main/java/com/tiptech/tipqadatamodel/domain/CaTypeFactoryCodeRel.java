@@ -64,6 +64,9 @@ public class CaTypeFactoryCodeRel  extends DomainBase {
     }
 
 
+    public String getParentRecordBusinessUnitKey() {
+        return caType + '-' + businessUnit;
+    }
 
 
 }
