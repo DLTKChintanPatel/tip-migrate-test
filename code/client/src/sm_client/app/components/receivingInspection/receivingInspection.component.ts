@@ -1457,17 +1457,6 @@ clickReverseButton() {
     }
 }
 
-showReversalCommentModalAndReverseInspection() {
-    this.documentReversalCommentModel = "";
-    this.documentReversalAskComments = this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'T';
-    showModal('#riDocumentReversalMess');
-}
-
-showEditClosedCommentModal() {
-    this.documentEditClosedCommentModel = "";
-    showModal('#riDocumentEditClosedMess');
-}
-
 reverseInspection(reversalComment?: string) {
     let params: RIIdentificationRequestDTO = {
         "risn":         this.domain.currentSelectedRI.risn,
@@ -1560,6 +1549,17 @@ downloadReport() {
     }
 }
 
+showReversalCommentModalAndReverseInspection() {
+    this.documentReversalCommentModel = "";
+    this.documentReversalAskComments = this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'T';
+    showModal('#riDocumentReversalMess');
+}
+
+showEditClosedCommentModal() {
+    this.documentEditClosedCommentModel = "";
+    showModal('#riDocumentEditClosedMess');
+}
+
 documentReversalClickOk() {
     let reversalComment = this.documentReversalCommentModel;
     if (this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'T') {
@@ -1575,16 +1575,16 @@ documentReversalClickOk() {
     this.reverseInspection(reversalComment);
 }
 
-isEditClosedCommentValid() {
-  return this.documentEditClosedCommentModel && this.documentEditClosedCommentModel.trim();
-}
-
 documentEditClosedClickOk() {
     if(this.isEditClosedCommentValid()) {
         this.domain.modifiedRiIdentRec.editClosedComment = this.documentEditClosedCommentModel;
         hideModal('#riDocumentEditClosedMess');
         this.saveChanges();
     }
+}
+
+isEditClosedCommentValid() {
+    return this.documentEditClosedCommentModel && this.documentEditClosedCommentModel.replace(/(<([^>]+)>)/ig, '').trim();
 }
 
 documentReversalClickRestore() {
