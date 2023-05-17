@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SpcSetupDTO;
@@ -136,6 +137,9 @@ public class ResultantMigrationDTO {
     private List<RskTypeMigrationDTO> rskTypeList = new ArrayList<>();
     private List<RskProcessReport> rskProcessReportList = new ArrayList<>();
     private List<RskPotAreaOfImpact> rskPotAreaOfImpactsList = new ArrayList<>();
+    private List<CmTypeMigrationDTO> cmTypeList = new ArrayList<>();
+
+    private List<BusinessUnitDTO> acBusinessUnitList = new ArrayList<>();
 
     public List<GNotificationTemplate> getNotificationTemplateList() {
         return notificationTemplateList;
@@ -727,5 +731,21 @@ public class ResultantMigrationDTO {
 
     public void setRskPotAreaOfImpactsList(List<RskPotAreaOfImpact> rskPotAreaOfImpactsList) {
         this.rskPotAreaOfImpactsList = rskPotAreaOfImpactsList;
+    }
+
+    public List<CmTypeMigrationDTO> getCmTypeList() {
+        return cmTypeList;
+    }
+
+    public void setCmTypeList(List<CmTypeMigrationDTO> cmTypeList) {
+        this.cmTypeList = cmTypeList;
+    }
+
+    public List<BusinessUnitDTO> getAcBusinessUnitList() {
+        return acBusinessUnitList;
+    }
+
+    public void setAcBusinessUnitList(List<BusinessUnitDTO> acBusinessUnitList) {
+        this.acBusinessUnitList = acBusinessUnitList;
     }
 }

@@ -83,6 +83,8 @@ public class ExportTracker {
     private Set<String> rskTypeSet = new HashSet<>();
     private Set<String> rskProcessReportSet = new HashSet<>();
     private Set<String> rskPotAreaOfImpactSet = new HashSet<>();
+    private Set<String> cmTypeSet = new HashSet<>();
+    private Set<String> acBusinessUnitSet = new HashSet<>();
 
     private MigrationLoggerService migrationLoggerService;
 
@@ -703,5 +705,21 @@ public class ExportTracker {
 
     public void setMigrationLoggerService(MigrationLoggerService migrationLoggerService) {
         this.migrationLoggerService = migrationLoggerService;
+    }
+
+    public Set<String> getCmTypeSet() {
+        return cmTypeSet;
+    }
+
+    public void setCmTypeSet(Set<String> cmTypeSet) {
+        this.cmTypeSet = cmTypeSet;
+    }
+
+    public Set<String> getAcBusinessUnitSet() {
+        return acBusinessUnitSet;
+    }
+
+    public void setAcBusinessUnitSet(Set<String> acBusinessUnitSet) {
+        this.acBusinessUnitSet = acBusinessUnitSet;
     }
 }
