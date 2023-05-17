@@ -63,7 +63,9 @@ public class ChTypeToCause  extends DomainBase {
         this.origBusinessUnit = origBusinessUnit;
     }
 
-
+    public String getParentRecordBusinessUnitKey() {
+        return chType + '-' + businessUnit;
+    }
 
 
 }

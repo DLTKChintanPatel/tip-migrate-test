@@ -80,7 +80,9 @@ public class ChApprovals  extends DomainBase {
         this.origBusinessUnit = origBusinessUnit;
     }
 
-
+    public String getParentRecordBusinessUnitKey() {
+        return chType + '-' + businessUnit;
+    }
 
 
 }
