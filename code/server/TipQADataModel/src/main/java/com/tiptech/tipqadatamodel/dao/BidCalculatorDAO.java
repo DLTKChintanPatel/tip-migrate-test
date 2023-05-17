@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,7 +39,7 @@ public class BidCalculatorDAO extends BaseDAO{
         sql.append("where V_NUMBER = :vNumber and BUSINESS_UNIT = :businessUnit) ");
         sql.append("order by VR.R_MNT DESC");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("vNumber", request.getSupplierId());
         query.setParameter("businessUnit", request.getBusinessUnit());
         
@@ -70,8 +71,8 @@ public class BidCalculatorDAO extends BaseDAO{
             }
             sql.append("and V.V_NUMBER = :supplier ");
             sql.append("and V.BUSINESS_UNIT in (:businessUnit, :mbu)");
-            
-            SQLQuery query = session.createSQLQuery(sql.toString());
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("supplier", request.getSupplierId());
             query.setParameter("businessUnit", request.getBusinessUnit());
             query.setParameter("mbu", isNullorEmpty(request.getMasterBusinessUnit())? "" : request.getMasterBusinessUnit());
@@ -92,7 +93,7 @@ public class BidCalculatorDAO extends BaseDAO{
                 sql.append("and SITE_CODE = :siteCode");
             }
 
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("supplier", request.getSupplierId());
             query.setParameter("partNumber", request.getPartNumber());
             query.setParameter("businessUnit", request.getBusinessUnit());

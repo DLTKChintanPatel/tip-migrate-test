@@ -17,10 +17,8 @@ import com.tiptech.tipqadatamodel.domain.SnSetupExt;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,7 +33,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -45,7 +45,7 @@ import static java.util.Objects.isNull;
  * @author Dhaivat
  */
 @Repository(value = "BusinessUnitHelperDAO")
-public class BusinessUnitHelperDAO {
+public class BusinessUnitHelperDAO extends BaseDAO{
     
     @Autowired
     DateUtils dateUtils;
@@ -142,7 +142,7 @@ public class BusinessUnitHelperDAO {
         "        :DEFAULT_POPUP_CHECKBOX, :SHOW_INVESTIGATION_TEXT,  \n" +
         "        :EXCLUDE_PROCESSING_DATES, :PRINT_TASK_PLAN_END, :SUPPRESS_SUBASSY, :GROUP_REPORT_BY)");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("NC_RPT_TYPE", "DEFUALT");
         query.setParameter("NC_RPT_TYPE_ORDER", 1);
         query.setParameter("SHOW_CREATE_PRE", "T");
@@ -152,17 +152,17 @@ public class BusinessUnitHelperDAO {
         query.setParameter("SHOW_CLOSURE", "T");
         query.setParameter("SHOW_ACTION_HIST", "T");
         query.setParameter("SHOW_PART_COST", "F");
-        query.setParameter("DFLT_LINES_HEADER", new Long(7));
-        query.setParameter("DFLT_LINES_BODY", new Long(7));
-        query.setParameter("DFLT_LINES_FOOTER", new Long(7));
+        query.setParameter("DFLT_LINES_HEADER", Long.valueOf(7));
+        query.setParameter("DFLT_LINES_BODY", Long.valueOf(7));
+        query.setParameter("DFLT_LINES_FOOTER", Long.valueOf(7));
         query.setParameter("REPORT_STYLE", "N");
         query.setParameter("SHOW_ATTENTION", "F");
         query.setParameter("NC_RPT_INT_EXT", "I");
         query.setParameter("SHOW_REPORT_TITLE", "F");
-        query.setParameter("INTRO_MTSN", new Long(0));
-        query.setParameter("SHOW_INTRO_MTSN", new Long(0));
-        query.setParameter("SHOW_CLOSE_MTSN", new Long(0));
-        query.setParameter("CLOSE_MTSN", new Long(0));
+        query.setParameter("INTRO_MTSN", Long.valueOf(0));
+        query.setParameter("SHOW_INTRO_MTSN", Long.valueOf(0));
+        query.setParameter("SHOW_CLOSE_MTSN", Long.valueOf(0));
+        query.setParameter("CLOSE_MTSN", Long.valueOf(0));
         query.setParameter("SHOW_AUTHOR", "F");
         query.setParameter("SHOW_AUTH_TILE", "F");
         query.setParameter("BUSINESS_UNIT", businessUnit);
@@ -215,7 +215,7 @@ public class BusinessUnitHelperDAO {
             "      :MEASUREMENT_TYPE, :TOLERANCE_TYPE, :PRELOAD_QTY_TYPE, :ATTACHMENT_GRP_VIEWABLE,  \n" +
             "      :TOOL_NUMBERS_REQUIRED, :MINIMUM_NUMBER_TOOLS_REQUIRED, :ALLOW_ATTRIBUTE_SPECS ) ");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("CRIT_SN", 1);
         query.setParameter("CRIT_CODE", "DFLT");
         query.setParameter("CRIT_DESC", "Default");
@@ -229,8 +229,8 @@ public class BusinessUnitHelperDAO {
         query.setParameter("ENGINEERING", "T");
         query.setParameter("LOT_BY_LOT", "T");
         query.setParameter("PERIODIC_INSP", "T");
-        query.setParameter("INST_MTSN", new Long(0));
-        query.setParameter("PERCENT_QTY", new Long(100));
+        query.setParameter("INST_MTSN", Long.valueOf(0));
+        query.setParameter("PERCENT_QTY", Long.valueOf(100));
         query.setParameter("APPLIES_TO_CERTIFY", "F");
         query.setParameter("SOURCE_INSP", "T");
         query.setParameter("R_STATUS", "A");
@@ -244,7 +244,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("PRELOAD_QTY_TYPE", String.valueOf(1));
         query.setParameter("ATTACHMENT_GRP_VIEWABLE", 0);
         query.setParameter("TOOL_NUMBERS_REQUIRED", "F");
-        query.setParameter("MINIMUM_NUMBER_TOOLS_REQUIRED", new Long(0));
+        query.setParameter("MINIMUM_NUMBER_TOOLS_REQUIRED", Long.valueOf(0));
         query.setParameter("ALLOW_ATTRIBUTE_SPECS", "F");
         query.executeUpdate();
     }
@@ -374,7 +374,7 @@ public class BusinessUnitHelperDAO {
         "      :ARD_NUM_AT_TRACE, :CONTRACT_VALIDATE, :LOCK_CONTRACT_FLD,  \n" +
         "      :APPLIES_TO_SI_CONTRACT, :AUTO_EXP_CRIT_INSTR) ");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("RISETUP_SN", 1);
         query.setParameter("USING_NC_TRACE", "T");
         query.setParameter("DISP_RI_NC_BTH_HST", "B");
@@ -401,9 +401,9 @@ public class BusinessUnitHelperDAO {
         query.setParameter("ACTIVATE_TIME_TRAC", "T");
         query.setParameter("REVISION_DATE", dateUtils.getCurrentUTCDate());
         query.setParameter("REVISED_BY", "system");
-        query.setParameter("PGRP_GRP_ORD", new Long(1));
-        query.setParameter("COMM_GRP_ORD", new Long(1));
-        query.setParameter("SPEC_GRP_ORD", new Long(1));
+        query.setParameter("PGRP_GRP_ORD", Long.valueOf(1));
+        query.setParameter("COMM_GRP_ORD", Long.valueOf(1));
+        query.setParameter("SPEC_GRP_ORD", Long.valueOf(1));
         query.setParameter("STATUS_REQUIRED", "T");
         query.setParameter("LOCATION_VALIDATE", "O");
         query.setParameter("MANUFACTR_VALIDATE", "O");
@@ -442,7 +442,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("LOCKOUT_Z_CRIT_AQL", "T");
         query.setParameter("REQUIRE_SERIAL_MEASUREMENTS", "T");
         query.setParameter("INVOKE_TRACE_CONTROL", "p");
-        query.setParameter("COMMENTS_MTSN", new Long(0));
+        query.setParameter("COMMENTS_MTSN", Long.valueOf(0));
         query.setParameter("ATTACHMENT_GRP", 0);
         query.setParameter("CHECK_DUP_PN_SN", "M");
         query.setParameter("FORCE_RI_MAINT_CMNTS", "T");
@@ -468,7 +468,7 @@ public class BusinessUnitHelperDAO {
         query.setParameter("ALLOW_NC_WO_MRB", "F");
         query.setParameter("LOCK_SITE_CODE", "T");
         query.setParameter("REQ_PO_LINE_NUM_SI", "T");
-        query.setParameter("CLAUSE_GRP_ORD", new Long(1));
+        query.setParameter("CLAUSE_GRP_ORD", Long.valueOf(1));
         query.setParameter("ALLOW_AUTO_GEN_TRACE_CODE", "F");
         query.setParameter("REQ_INSPECTOR_ATTACH", "F");
         query.setParameter("ACTIVATE_FIRST_ARTICLE", "F");
@@ -479,8 +479,8 @@ public class BusinessUnitHelperDAO {
         query.setParameter("ACTIVATE_PURCH_OUTBOUND", "F");
         query.setParameter("OUTBOUND_ARD_TYPE", "D");
         query.setParameter("PREVENT_COMPLETE_WO_NC", "T");
-        query.setParameter("PAGE_HEADER_MTSN", new Long(0));
-        query.setParameter("PAGE_FOOTER_MTSN", new Long(0));
+        query.setParameter("PAGE_HEADER_MTSN", Long.valueOf(0));
+        query.setParameter("PAGE_FOOTER_MTSN", Long.valueOf(0));
         query.setParameter("ADD_PAGE_FOOTER", "F");
         query.setParameter("ADD_PAGE_HEADER", "F");
         query.setParameter("REQ_INSPECTOR_REMARKS", "N");
@@ -527,10 +527,10 @@ public class BusinessUnitHelperDAO {
     
     
     public void insertDefaultSnSetup(Session session, String businessUnit, String loginId) throws SQLException{
-        Criteria cr = session.createCriteria(SnSetup.class);
-        cr.add(Restrictions.eq("snsetupSn", 1L));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        SnSetup record = (SnSetup)cr.uniqueResult();
+        List<BaseDAO.QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"snsetupSn", 1L));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        SnSetup record = querySingle(SnSetup.class, conditions);;
         if(isNull(record)){
             Date now = utilDAO.getCurrentUTCDate();
             record = new SnSetup();
@@ -695,7 +695,7 @@ public class BusinessUnitHelperDAO {
         "      :BUSINESS_UNIT, :R_STATUS, :CA_INCLUDE_LATE_TASKS, :RI_DATE_SCHEDULED, :RI_DATE_PROMISED,  \n" +
         "      :RI_DATE_MRP, :PO_DATE_SCHEDULED, :PO_DATE_PROMISED, :PO_DATE_MRP, :PO_NULL_DATE_ONTIME) ");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("SR_CATEGORY", "DEFAULT");
         query.setParameter("SR_CATEGORY_DESC", "Default Category ");
         query.setParameter("SR_CATEGORY_REV", 1);
@@ -791,13 +791,13 @@ public class BusinessUnitHelperDAO {
         "        :SHOW_CLOSE_MTSN, :SHOW_AUTHOR, :SHOW_AUTH_TITLE, :ADD_PAGE_HEADER, :ADD_PAGE_FOOTER,   \n" +
         "        :SHOW_IDENTIFICATION, :REPORT_ID_TYPE, :SHOW_PROJECT, :SHOW_SCORING) ");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("AM_RPT_TYPE", "DEFAULT");
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("AM_RPT_TYPE_ORDER", 1);
         query.setParameter("SHOW_SUPP_CONTACT", "T");
         query.setParameter("SHOW_INTRO_MTSN", "T");
-        query.setParameter("INTRO_MTSN", new Long(0));
+        query.setParameter("INTRO_MTSN", Long.valueOf(0));
         query.setParameter("SHOW_NC_LIST", "T");
         query.setParameter("SHOW_RECEIPT_HIST", "T");
         query.setParameter("SHOW_COMM_LIST", "T");
@@ -810,14 +810,14 @@ public class BusinessUnitHelperDAO {
         query.setParameter("MONTHS_RECPT_HIST", 6);
         query.setParameter("NC_STATUS_RATE", "WCL");
         query.setParameter("USE_NC_CCA_CODE", "T");
-        query.setParameter("DFLT_LINES_HEADER", new Long(7));
-        query.setParameter("DFLT_LINES_BODY", new Long(7));
-        query.setParameter("DFLT_LINES_FOOTER", new Long(7));
+        query.setParameter("DFLT_LINES_HEADER", Long.valueOf(7));
+        query.setParameter("DFLT_LINES_BODY", Long.valueOf(7));
+        query.setParameter("DFLT_LINES_FOOTER", Long.valueOf(7));
         query.setParameter("AM_RPT_INT_EXT", "I");
         query.setParameter("REPORT_STYLE", "N");
         query.setParameter("SHOW_ATTENTION", "T");
         query.setParameter("SHOW_REPORT_TITLE", "T");
-        query.setParameter("CLOSE_MTSN", new Long(0));
+        query.setParameter("CLOSE_MTSN", Long.valueOf(0));
         query.setParameter("SHOW_CLOSE_MTSN", "T");
         query.setParameter("SHOW_AUTHOR", "T");
         query.setParameter("SHOW_AUTH_TITLE", "T");
@@ -853,7 +853,7 @@ public class BusinessUnitHelperDAO {
                 "        :SHOW_BLANK_NEW, :SHOW_BLANK_WCA, :SHOW_BLANK_WA,    \n" +
                 "        :SHOW_BLANK_WFL, :SHOW_BLANK_WCL, :CA_ENABLE_SUP_EMAIL_DEST, :ADD_PAGE_HEADER, :ADD_PAGE_FOOTER) ");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("CA_RPT_TYPE", "DEFAULT");
         query.setParameter("CA_RPT_TYPE_ORDER", 1);
         query.setParameter("SHOW_DISCREPANCY", "T");
@@ -863,16 +863,16 @@ public class BusinessUnitHelperDAO {
         query.setParameter("SHOW_CLOSURE", "T");
         query.setParameter("SHOW_ACTION_HIST", "T");
         query.setParameter("SHOW_PART_COST", "F");
-        query.setParameter("DFLT_LINES_HEADER", new Long(7));
-        query.setParameter("DFLT_LINES_BODY", new Long(7));
-        query.setParameter("DFLT_LINES_FOOTER", new Long(7));
+        query.setParameter("DFLT_LINES_HEADER", Long.valueOf(7));
+        query.setParameter("DFLT_LINES_BODY", Long.valueOf(7));
+        query.setParameter("DFLT_LINES_FOOTER", Long.valueOf(7));
         query.setParameter("REPORT_STYLE", "N");
         query.setParameter("SHOW_ATTENTION", "F");
         query.setParameter("CA_RPT_INT_EXT", "I");
         query.setParameter("SHOW_REPORT_TITLE", "F");
-        query.setParameter("INTRO_MTSN", new Long(0));
+        query.setParameter("INTRO_MTSN", Long.valueOf(0));
         query.setParameter("SHOW_INTRO_MTSN", "F");
-        query.setParameter("CLOSE_MTSN", new Long(7));
+        query.setParameter("CLOSE_MTSN", Long.valueOf(7));
         query.setParameter("SHOW_CLOSE_MTSN", "F");
         query.setParameter("SHOW_AUTHOR", "F");
         query.setParameter("SHOW_AUTH_TILE", "F");
@@ -892,18 +892,18 @@ public class BusinessUnitHelperDAO {
     public void insertDefaultCaLetters(Session session, String businessUnit, String loginId) throws SQLException{
         StringBuilder sb = new StringBuilder(2000);
         sb.append(" INSERT INTO CA_LETTER (CONFIG_NAME, INTRO_MTSN, CLOSE_MTSN, BUSINESS_UNIT)   \n" +
-                    "   values (:CONFIG_NAME, :INTRO_MTSN, :CLOSE_MTSN, :BUSINESS_UNIT) ");   
+                    "   values (:CONFIG_NAME, :INTRO_MTSN, :CLOSE_MTSN, :BUSINESS_UNIT) ");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("CONFIG_NAME", "LTRESPONSE");
-        query.setParameter("INTRO_MTSN", new Long(0));
-        query.setParameter("CLOSE_MTSN", new Long(0));
+        query.setParameter("INTRO_MTSN", Long.valueOf(0));
+        query.setParameter("CLOSE_MTSN", Long.valueOf(0));
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.executeUpdate();
         
         query.setParameter("CONFIG_NAME", "LTACTION");
-        query.setParameter("INTRO_MTSN", new Long(0));
-        query.setParameter("CLOSE_MTSN", new Long(0));
+        query.setParameter("INTRO_MTSN", Long.valueOf(0));
+        query.setParameter("CLOSE_MTSN", Long.valueOf(0));
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.executeUpdate();
     }
@@ -912,8 +912,8 @@ public class BusinessUnitHelperDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("INSERT INTO SPC_MACHINES (MACHINE, MACHINE_DESC, R_STATUS, BUSINESS_UNIT) \n" +
                     " VALUES (:MACHINE, :MACHINE_DESC, :R_STATUS, :BUSINESS_UNIT) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("MACHINE", "FROMIP");
         query.setParameter("MACHINE_DESC", "MACHINE CODE FOR IP RESULT FLOW");
         query.setParameter("R_STATUS", "A");
@@ -957,8 +957,8 @@ public class BusinessUnitHelperDAO {
                 
         sb.append("INSERT INTO G_HOST_INFO (MRP_TYPE, MRP_VERSION, BUSINESS_UNIT) \n" +
                     "VALUES (:MRP_TYPE, :MRP_VERSION, :BUSINESS_UNIT) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < hostInfo.length; i++){
             query.setParameter("MRP_TYPE", hostInfo[i][0]);
             query.setParameter("MRP_VERSION", hostInfo[i][1]);
@@ -991,8 +991,8 @@ public class BusinessUnitHelperDAO {
                 
         sb.append("INSERT INTO G_SAMPLE_LEVELS (INSPECTION_LEVEL, INSP_LEVEL_NAME, BUSINESS_UNIT, TIP_DEFAULT, PLAN_CODE) \n" +
                     "VALUES (:INSPECTION_LEVEL, :INSP_LEVEL_NAME, :BUSINESS_UNIT, :TIP_DEFAULT, :PLAN_CODE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < sampleLevels.length; i++){
             query.setParameter("INSPECTION_LEVEL", sampleLevels[i][0]);
             query.setParameter("INSP_LEVEL_NAME", sampleLevels[i][1]);
@@ -1035,8 +1035,8 @@ public class BusinessUnitHelperDAO {
                 
         sb.append("INSERT INTO G_STANDARD_DEVIATION (SAMPLE_CODE, INSPECTION_LEVEL, KVALUE, FVALUE, BUSINESS_UNIT) \n" +
                     "VALUES (:SAMPLE_CODE, :INSPECTION_LEVEL, :K_VALUE, :F_VALUE, :BUSINESS_UNIT) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < standardDeviation.length; i++){
             query.setParameter("SAMPLE_CODE", standardDeviation[i][0]);
             query.setParameter("INSPECTION_LEVEL", standardDeviation[i][1]);
@@ -1089,8 +1089,8 @@ public class BusinessUnitHelperDAO {
                     "TIP_DEFAULT, SAMPLE_PLAN_TYPE, REJECT_QTY) \n" +
                     "VALUES (:SAMPLE_CODE, :PLAN_CODE, :SAMPLE_SIZE, :R_STATUS, :BUSINESS_UNIT, \n" +
                     ":TIP_DEFAULT, :SAMPLE_PLAN_TYPE, :REJECT_QTY) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < aqlSample.length; i++){
             query.setParameter("SAMPLE_CODE", aqlSample[i][0]);
             query.setParameter("PLAN_CODE", aqlSample[i][3]);
@@ -1099,7 +1099,7 @@ public class BusinessUnitHelperDAO {
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("TIP_DEFAULT", "T");
             query.setParameter("SAMPLE_PLAN_TYPE", aqlSample[i][2]);
-            query.setParameter("REJECT_QTY", new Long(0));
+            query.setParameter("REJECT_QTY", Long.valueOf(0));
             
             query.executeUpdate();
         }         
@@ -1443,8 +1443,8 @@ public class BusinessUnitHelperDAO {
                     "BUSINESS_UNIT, TIP_DEFAULT, REJECT_QTY) \n" +
                     "VALUES (:AQL, :SAMPLE_CODE, :PLAN_CODE, :SAMPLE_SIZE, :R_STATUS, :BUSINESS_UNIT, \n" +
                     ":TIP_DEFAULT, :REJECT_QTY) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < aqlSample.length; i++){
             query.setParameter("AQL", Double.parseDouble(aqlSample[i][1]));
             query.setParameter("SAMPLE_CODE", aqlSample[i][2]);
@@ -1545,8 +1545,8 @@ public class BusinessUnitHelperDAO {
                 
         sb.append("INSERT INTO G_SAMPLE_LETTERS (INSPECTION_LEVEL, CODE_LETTER, LOT_SIZE, R_STATUS, BUSINESS_UNIT, TIP_DEFAULT) \n" +
                     "VALUES (:INSPECTION_LEVEL, :CODE_LETTER, :LOT_SIZE, :R_STATUS, :BUSINESS_UNIT, :TIP_DEFAULT) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < sampleLetter.length; i++){
             query.setParameter("INSPECTION_LEVEL", sampleLetter[i][0]);
             query.setParameter("CODE_LETTER", sampleLetter[i][2]);
@@ -1581,8 +1581,8 @@ public class BusinessUnitHelperDAO {
         sb.append("INSERT INTO G_AUTO_LEVEL (AUTO_LEVEL, AUTO_LEVEL_DESC, AUTO_LEVEL_ORDER, PLAN_CODE, \n" +
                     "BUSINESS_UNIT, TIP_DEFAULT, SAMPLE_TYPE) \n" +
                     "VALUES (:AUTO_LEVEL, :AUTO_LEVEL_DESC, :AUTO_LEVEL_ORDER, :PLAN_CODE, :BUSINESS_UNIT, :TIP_DEFAULT, :SAMPLE_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < autoLevels.length; i++){
             query.setParameter("AUTO_LEVEL", autoLevels[i][0]);
             query.setParameter("AUTO_LEVEL_DESC", autoLevels[i][1]);
@@ -1604,8 +1604,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "CRONS", "CRONS", agentType[i]);
             if(!isNull(agentSettings)){
@@ -1640,8 +1640,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "REPORTS", "REPORTS", agentType[i]);
             if(!isNull(agentSettings)){
@@ -1681,8 +1681,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "DELTEKTOQA", agentType[i]);
             if(!isNull(agentSettings)){
@@ -1722,8 +1722,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "DELTEK", "QATODELTEK", agentType[i]);
             if(!isNull(agentSettings)) {
@@ -1762,8 +1762,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "INFORTOQA", agentType[i]);
             if(!isNull(agentSettings)){
@@ -1801,8 +1801,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "INFOR", "QATOINFOR", agentType[i]);
             if(!isNull(agentSettings)){
@@ -1842,8 +1842,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "QAVALIDATION", agentType[i]);
             if(!isNull(agentSettings)){
@@ -1880,8 +1880,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MANUGISTICS", "MANUGISTICS", agentType[i]);
             if(!isNull(agentSettings)){
@@ -1921,8 +1921,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "MSDAXTOQA", agentType[i]);
             if(!isNull(agentSettings)){
@@ -1961,8 +1961,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "MSDAX", "QATOMSDAX", agentType[i]);
             if(!isNull(agentSettings)){
@@ -2015,8 +2015,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "ORACLETOQA", agentType[i]);
             if(!isNull(agentSettings)){
@@ -2055,8 +2055,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "ORACLE", "QATOORACLE", agentType[i]);
             if(!isNull(agentSettings)){
@@ -2093,7 +2093,7 @@ public class BusinessUnitHelperDAO {
                 "Receiver", "BOM", "Routing", "RepairOrder", "Inventory", "Contract", "WorkCenter", "Personnel" };
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                 "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "SAPTOQA", agentType[i]);
             if(!isNull(agentSettings)){
@@ -2132,8 +2132,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "SAP", "QATOSAP", agentType[i]);
             if(!isNull(agentSettings)){
@@ -2174,8 +2174,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append("INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) \n" +
                     "VALUES (:BUSINESS_UNIT, :SERVICE_TYPE, :INTERFACE_TYPE, :AGENT_TYPE) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         for(int i = 0; i < agentType.length; i++){
             GAgents agentSettings = this.getAgentSettings(session, businessUnit, "TIPQA", "HOSTTOQA", agentType[i]);
             if(!isNull(agentSettings)){
@@ -2239,8 +2239,8 @@ public class BusinessUnitHelperDAO {
         
         sb.append(" INSERT INTO G_AGENT_SERVERS (AGENT_SERVER) Select :serverName \n " + fromClause +
                     " WHERE NOT EXISTS (SELECT AGENT_SERVER FROM G_AGENT_SERVERS WHERE AGENT_SERVER = :serverName) ");
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("serverName", serverName);
         query.executeUpdate();
         
@@ -2263,8 +2263,8 @@ public class BusinessUnitHelperDAO {
             sb.append("INSERT INTO G_AGENT_STATUS (AGENT_PK, AGENT_STATUS, INTERFACE_OPTIONS_PK, AGENT_OPTIONS_PK) \n" +
                         " VALUES (:AGENT_PK, :AGENT_STATUS, :INTERFACE_OPTIONS_PK, :AGENT_OPTIONS_PK)");
         }
-        
-        SQLQuery query = session.createSQLQuery(sb.toString());
+
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("AGENT_PK", agentPk);
         query.setParameter("AGENT_STATUS", EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
         if(!isNull(interfaceOptionsPk) && interfaceOptionsPk.longValue() != 0){
@@ -2438,7 +2438,7 @@ public class BusinessUnitHelperDAO {
                 "    :TRAINING_METHOD_VALIDATE, :ROOM_SETUP_VALIDATE, :SURVEY_FREQ_VALIDATE,      \n" +
                 "    :ABSENCE_NOTIFICATION_TO, :SKILL_CLASS_VALIDATE ) ");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("TMSETUP_SN", 1L);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("REQUIRE_TEST_SCORE", "N");
@@ -2472,7 +2472,7 @@ public class BusinessUnitHelperDAO {
                 " SELECT CODETYPE_SN, CODE_NAME, CODE_LENGTH, DESC_LENGTH,  :TO_BU \n" +
                 "FROM G_DLL_CODETYPES WHERE BUSINESS_UNIT = :FROM_BU \n");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("TO_BU", toBusinessUnit);
         query.setParameter("FROM_BU", fromBusinessUnit);
         query.executeUpdate();
@@ -2480,7 +2480,7 @@ public class BusinessUnitHelperDAO {
         /** G_DLL_FORMCODE_REL */
         sb = new StringBuilder(" INSERT INTO G_DLL_FORMCODE_REL (DLL_FORM_SN, CODETYPE_SN, BUSINESS_UNIT) SELECT DLL_FORM_SN, CODETYPE_SN, :TO_BU \n" +
                 "FROM G_DLL_FORMCODE_REL WHERE BUSINESS_UNIT = :FROM_BU ");
-        query = session.createSQLQuery(sb.toString());
+        query = session.createNativeQuery(sb.toString());
         query.setParameter("TO_BU", toBusinessUnit);
         query.setParameter("FROM_BU", fromBusinessUnit);
         query.executeUpdate();
@@ -2494,7 +2494,7 @@ public class BusinessUnitHelperDAO {
                 "APPLIES_TO_PUR, APPLIES_TO_FLW, :TO_BU, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES FROM G_DLL_FORMS \n" +
                 "WHERE BUSINESS_UNIT = :FROM_BU");
 
-        query = session.createSQLQuery(sb.toString());
+        query = session.createNativeQuery(sb.toString());
         query.setParameter("TO_BU", toBusinessUnit);
         query.setParameter("FROM_BU", fromBusinessUnit);
         query.executeUpdate();

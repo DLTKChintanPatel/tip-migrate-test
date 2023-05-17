@@ -16,7 +16,7 @@
           <param name="sequence">DM_DOCUMENT_PK</param>
       </generator>
     </id>-->
-    <composite-id>
+    <composite-id name="gDmCustomerRelId" class="com.tiptech.tipqadatamodel.domain.GDmCustomerRelId">
         <key-property name="gCustomerPk" type="long">
           <column name="G_CUSTOMER_PK" precision="10" scale="0" not-null="true">
             <comment>Parent tables pk value</comment>
