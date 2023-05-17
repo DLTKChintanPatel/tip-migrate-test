@@ -78,7 +78,7 @@ public class InterfaceAgentLogDTO {
     }
 
     public String getManifestOracleViewVersion() {
-        return manifestOracleViewVersion;
+        return "1.1";
     }
 
     public void setManifestOracleViewVersion(String manifestOracleViewVersion) {
