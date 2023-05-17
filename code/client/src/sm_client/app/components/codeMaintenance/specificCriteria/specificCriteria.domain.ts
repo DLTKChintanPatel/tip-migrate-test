@@ -58,12 +58,14 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     workInstructions: any;
     isCritCreated: boolean;
     newSpecCritList: IpCriteria[];
+    fromWorkInstruction: boolean;
 
     constructor () {
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'IPfrmIpCriteria121';
         this.customTabSettings = this.getTabSettings();
+        
         this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.specificcriteria", this.customTabSettings);
         this.clear();
     }
@@ -97,6 +99,36 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
             },
         ]
     }
+    
+    updateTabInfo() {
+        if (this.fromWorkInstruction) {
+            this.tabInfoList = this.getTabInfoForWorkInstruction("app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccrit");
+        }
+    }
+    getTabInfoForWorkInstruction(baseUrl: string): TabInfo[] {
+        return [
+            {
+                title:  'LIST',
+                url:    baseUrl + 'list',
+                name:   CODE_MAINTENANCE_TABS.LIST,
+            },
+            {
+                title:  'SPECIFIC_CRITERIA',
+                url:    baseUrl + 'formview',
+                name:   CODE_MAINTENANCE_TABS.FORM_VIEW,
+            },
+            {
+                title:  'SPECIFIC_CRITERIA_REVIEW_APPROVAL',
+                url:    baseUrl + 'review',
+                name:   'review',
+            },
+            {
+                title:  'CRITERIA_USAGE',
+                url:    baseUrl + 'usage',
+                name:   'usage',
+            }
+        ]
+    }
 
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
@@ -110,6 +142,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
         this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
+        this.fromWorkInstruction = false;
         this.originalGridData = [];
         this.currentGridResults = [];
         this.record = {};

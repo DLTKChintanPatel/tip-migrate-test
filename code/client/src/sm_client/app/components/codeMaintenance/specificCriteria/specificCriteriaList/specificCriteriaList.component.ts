@@ -12,6 +12,7 @@ import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/IpCriter
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
+import { WorkInstructionDomain } from '../../../workInstruction/workInstruction.domain';
 
 @Component({
 	selector: 'specific-criteria-list',
@@ -25,7 +26,8 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
     gridInfo: CodeMaintenanceGridInfo<IpCriteria> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
-    constructor(specificCriteriaListService: SpecificCriteriaListService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
+    constructor(specificCriteriaListService: SpecificCriteriaListService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, 
+            private workInstructionDomain: WorkInstructionDomain) {
         super("specificCriteriaList", specificCriteriaDomain, tipSharedService, specificCriteriaListService);
 
         this.specificCriteriaListService = specificCriteriaListService;
@@ -46,6 +48,18 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.specificCriteriaListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        
+        if (this.domain.fromWorkInstruction) {
+            if (this.uiRouter.globals.params && this.uiRouter.globals.params.accessType && this.uiRouter.globals.params.accessType != 'E') {
+                this.domain.setViewOnly(true);
+            }
+            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("workinstructionspecificcriteria")) {
+                this.domain.currentSelectedRecord = {};
+                this.domain.record = {};
+            }
+            // $("#workInstructionIpSpecificCriteria").addClass("active");
+            this.performQueryForWorkInsSpecCrit();
+        } 
     }
 
     ngOnDestroy(): void {
@@ -54,9 +68,10 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
 
     // Below Code is related to IP Spec Crit in SFE Work Instruction
     performQueryForWorkInsSpecCrit(): Promise<boolean> {
-        if (this.domain.workInstructions.selectedOperationStep) {
-            let currentRecord = this.domain.workInstructions.queryType == "routing" ? this.domain.workInstructions.selectedRouting  : this.domain.workInstructions.selectedWo;
-            let selectedOperationStep = this.domain.workInstructions.selectedOperationStep;
+        if (this.workInstructionDomain.workInstructions.selectedOperationStep) {
+            let currentRecord = this.workInstructionDomain.workInstructions.queryType == "routing" ? this.workInstructionDomain.workInstructions.selectedRouting 
+                : this.workInstructionDomain.workInstructions.selectedWo;
+            let selectedOperationStep = this.workInstructionDomain.workInstructions.selectedOperationStep;
             let params: IpSpecificCriteriaRequestDTO = {
                 "operationCode": selectedOperationStep.operationCode,
                 "stepOrderSub":  selectedOperationStep.stepOrderSub,
@@ -70,7 +85,6 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
-                    this.domain.clear();
                     this.domain.setOriginalGridData(data.ipCriteriaList);
                     this.domain.setCurrentGridResults(data.ipCriteriaList);
                     return true;

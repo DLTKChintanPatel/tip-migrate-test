@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<div class="page-bar">
+<div class="page-bar" *ngIf="!domain.fromWorkInstruction">
     <ul class="page-breadcrumb">
         <li>
             <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
@@ -14,7 +14,7 @@
     <div headerFields>
         <div class="row margin-btn-rows">
             <div class="pull-right">
-                <div class="col-md-2 col-sm-2">
+                <div class="col-md-2 col-sm-2" *ngIf="!domain.fromWorkInstruction">
                     <div style="text-align: center; color: red;" *ngIf="displayToleranceWarning">
                         <h4>{{vari[0].CUSTOM_DATA_NOT_DEFINED}}</h4>
                     </div>
