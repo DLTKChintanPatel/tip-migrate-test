@@ -46,4 +46,8 @@ public class SrQicWeights extends DomainBase{
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
     }
+
+    public String getRecordBusinessUnitKey() {
+        return srCategory + '-' + businessUnit;
+    }
 }
