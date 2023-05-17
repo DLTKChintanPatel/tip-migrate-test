@@ -102,7 +102,7 @@ public class ViewAllocationDTO {
     @JsonSerialize(using= UTCDateSerializer.class)
     @JsonDeserialize(using= UTCDateDeserializer.class)
     private Date dateRevised;
-    private Long issuedQuantity;
+    private BigDecimal issuedQuantity;
     private String location;
     private Long initialContainerQty;
 
@@ -186,7 +186,7 @@ public class ViewAllocationDTO {
         i++;
         this.commentMtsn = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
         i++;
-        this.issuedQuantity =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        this.issuedQuantity =  element[i] != null ? ((BigDecimal)element[i]) : null;
         i++;
         this.location = (String)element[i++];
         this.initialContainerQty =  element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
