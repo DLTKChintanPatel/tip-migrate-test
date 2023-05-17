@@ -34,6 +34,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -134,16 +135,26 @@ public class BusinessUnitDAO extends BaseDAO {
 
     @Transactional
     public GBusinessUnit getGBusinessUnit(String businessUnit, Session session) {
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
-        Projection proj = Projections.max("businessUnitRev");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
-        maxRevisionQuery.setProjection(proj);
-        
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
-        GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
+
+
+        List<Predicate> predicates = new ArrayList<>();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GBusinessUnit> criteria = builder.createQuery(GBusinessUnit.class);
+        Root<GBusinessUnit> root = criteria.from(GBusinessUnit.class);
+
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<GBusinessUnit> subRoot = subquery.from(GBusinessUnit.class);
+        subquery.select(builder.max(subRoot.get("businessUnitRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("businessUnitRev"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GBusinessUnit gBusinessUnit  = session.createQuery(criteria).uniqueResult();
 //        StringBuilder sql = new StringBuilder(4096);
 //        sql.append("SELECT AM_RECORD.AMSN, \n");
 //        sql.append(" AM_RECORD.AUDIT_TYPE, \n");
@@ -157,16 +168,28 @@ public class BusinessUnitDAO extends BaseDAO {
         if(session == null){
             session = sessionFactory.getCurrentSession();
         }
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
-        Projection proj = Projections.max("businessUnitRev");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.add(Restrictions.eq("RStatus", "A"));
-        maxRevisionQuery.setProjection(proj);
-        
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
-        GBusinessUnit gBusinessUnit = (GBusinessUnit) cr.uniqueResult();
+
+
+        List<Predicate> predicates = new ArrayList<>();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GBusinessUnit> criteria = builder.createQuery(GBusinessUnit.class);
+        Root<GBusinessUnit> root = criteria.from(GBusinessUnit.class);
+
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<GBusinessUnit> subRoot = subquery.from(GBusinessUnit.class);
+        subquery.select(builder.max(subRoot.get("businessUnitRev"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("businessUnitRev"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GBusinessUnit gBusinessUnit  = session.createQuery(criteria).uniqueResult();
+
+
         return gBusinessUnit;
     }
     
@@ -187,15 +210,20 @@ public class BusinessUnitDAO extends BaseDAO {
     }
         
     public GBusinessUnit getMaxRevBusinessUnit(Session session, String businessUnit){
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GBusinessUnit.class);
-        Projection proj = Projections.max("businessUnitRev");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.setProjection(proj);
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GBusinessUnit> criteria = builder.createQuery(GBusinessUnit.class);
+        Root<GBusinessUnit> root = criteria.from(GBusinessUnit.class);
 
-        Criteria cr = session.createCriteria(GBusinessUnit.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("businessUnitRev", maxRevisionQuery));
-        GBusinessUnit result = (GBusinessUnit) cr.uniqueResult();
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<GBusinessUnit> subRoot = subquery.from(GBusinessUnit.class);
+        subquery.select(builder.max(subRoot.get("businessUnitRev"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("businessUnitRev"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        GBusinessUnit result  = session.createQuery(criteria).uniqueResult();
         return result;
     }
     
