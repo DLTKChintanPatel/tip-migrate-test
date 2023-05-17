@@ -1412,6 +1412,11 @@ public class InspectionService {
             }
             addDefaultsInSerialList(list, req.getIpRec(), now);
 
+            if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
+                long mtsn = memoService.saveMemo("IP", req.getIpPwadmin().getBusinessUnit(), req.getEditClosedComment(), Long.valueOf(0));
+                ipRecord.setEditReversalCommentMtsn(mtsn);
+            }
+
             inspectionDAO.saveIpRecord( ipRecord );
             if (isCreate) {
                 inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
@@ -3437,6 +3442,11 @@ public class InspectionService {
                 }
                 // TODO what if we're not coming from call with AS9102?
 
+            }
+
+            if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
+                long mtsn = memoService.saveMemo("IP", req.getBusinessUnit(), req.getEditClosedComment(), Long.valueOf(0));
+                ipRecord.setEditReversalCommentMtsn(mtsn);
             }
 
             inspectionDAO.saveIpRecord( ipRecord );
