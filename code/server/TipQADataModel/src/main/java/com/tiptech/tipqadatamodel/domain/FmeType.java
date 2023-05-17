@@ -812,4 +812,8 @@ public class FmeType extends DomainBase {
     public void setUsingCaTrace(String usingCaTrace) {
         this.usingCaTrace = usingCaTrace;
     }
+
+    public String getRecordBusinessUnitKey() {
+        return type + '-' + businessUnit;
+    }
 }
