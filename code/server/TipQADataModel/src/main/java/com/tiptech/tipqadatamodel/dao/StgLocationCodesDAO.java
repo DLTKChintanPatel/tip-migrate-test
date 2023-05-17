@@ -98,7 +98,6 @@ public class StgLocationCodesDAO extends BaseDAO{
             List<OrderCondition> orders = new ArrayList<>();
             conditions.add(new QueryCondition(ConditionType.EQ, "locationId",locationId));
             conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus","A"));
             orders.add(new OrderCondition(OrderType.ORDER_BY_ASC,"hostLastImportDate"));
             List<StgLocationCodes> locationCodes = queryList(StgLocationCodes.class, conditions, orders, session);
             if(!locationCodes.isEmpty()) {
