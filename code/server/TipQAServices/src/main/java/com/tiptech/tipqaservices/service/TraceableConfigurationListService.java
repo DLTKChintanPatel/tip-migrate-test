@@ -1385,7 +1385,7 @@ public class TraceableConfigurationListService {
                         saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
                                 requestDTO.getBusinessUnit(), now, businessUnits, true, null, agentInfo, logId, logs,
-                                requestDTO.getReasonCode());
+                                requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), requestDTO.getIssuedQuantity());
                     }
                 } else if(lowerConfigurationDTO.isIsModified()) {
                     SnLowerLevel oldSnLowerLevel = traceableConfigurationListDAO.getSnLowerLevel(requestDTO.getBusinessUnit(), lowerConfigurationDTO.getLlsn());
@@ -1438,7 +1438,7 @@ public class TraceableConfigurationListService {
                                 newSnUpperLevel.getWorkOrder(), requestDTO.getAllocationStatus(),
                                 requestDTO.getBusinessUnit(), now, businessUnits, false,
                                 (imMaterialAllocation != null && imMaterialAllocation.getTransactionSn() != 0) ? imMaterialAllocation.getTransactionSn() : null,
-                                agentInfo, logId, logs, requestDTO.getReasonCode());
+                                agentInfo, logId, logs, requestDTO.getReasonCode(), requestDTO.getgLotLocatorId(), requestDTO.getIssuedQuantity());
                     }
 
                 }
@@ -1513,6 +1513,15 @@ public class TraceableConfigurationListService {
                                                      String workOrder, String allocStatus, String businessUnit, Date now, List<String> businessUnitList,
                                                     boolean insertedLower, Long oldTransactionSn, AgentInfoDTO agentInfo,
                                                      long logId, List<AgentLogDTO> logs, String reasonCode) throws Exception {
+        saveMaterialAllocationForLowerLevel(ignoreSnLowerLevelPkList, newSnLowerLevel,
+                workOrder, allocStatus, businessUnit, now, businessUnitList, insertedLower, oldTransactionSn, agentInfo,
+                logId, logs, reasonCode, null, null);
+    }
+
+    public void saveMaterialAllocationForLowerLevel(List<Long> ignoreSnLowerLevelPkList, SnLowerLevel newSnLowerLevel,
+                                                     String workOrder, String allocStatus, String businessUnit, Date now, List<String> businessUnitList,
+                                                    boolean insertedLower, Long oldTransactionSn, AgentInfoDTO agentInfo,
+                                                     long logId, List<AgentLogDTO> logs, String reasonCode, String locatorId, BigDecimal issuedQuantity) throws Exception {
         ImMaterialAllocation imMaterialAllocation = new ImMaterialAllocation();
         imMaterialAllocation.setWorkOrder(workOrder);
         imMaterialAllocation.setInventoryItemNumber(newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber());
@@ -1547,6 +1556,12 @@ public class TraceableConfigurationListService {
         TcmTransaction transactionRecord = tcmInventoryMasterService.processTransactionOutForMaterialAllocations(inventory, imMaterialAllocation, curDate, insertedLower, oldTransactionSn);
         tcmInventoryDAO.saveOrUpdate(transactionRecord);
         imMaterialAllocation.setTransactionSn(transactionRecord.getTransactionSn());
+        if (!isNullorEmpty(locatorId)) {
+            imMaterialAllocation.setLocation(locatorId);
+        }
+        if(!isNull(issuedQuantity)) {
+            imMaterialAllocation.setIssuedQuantity(issuedQuantity);
+        }
         if (!isNullorEmpty(reasonCode)) {
             imMaterialAllocation.setReasonCode(reasonCode);
         }
