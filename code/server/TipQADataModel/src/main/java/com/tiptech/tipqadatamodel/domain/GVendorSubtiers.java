@@ -13,14 +13,17 @@ package com.tiptech.tipqadatamodel.domain;
  * @author pkk
  */
 public class GVendorSubtiers extends DomainBase {
+
+    private GVendorSubtiersId gVendorSubtiersId;
     private long GVendorSitesPk;
     private long GVendorPk;
-    
+
     public GVendorSubtiers() {}
-    
+
     public GVendorSubtiers(long GVendorSitesPk, long GVendorPk) {
         this.GVendorPk = GVendorPk;
         this.GVendorSitesPk = GVendorSitesPk;
+        this.gVendorSubtiersId = new GVendorSubtiersId(this.getGVendorSitesPk(), this.getGVendorPk());
     }
 
     public long getGVendorSitesPk() {
@@ -29,6 +32,7 @@ public class GVendorSubtiers extends DomainBase {
 
     public void setGVendorSitesPk(long GVendorSitesPk) {
         this.GVendorSitesPk = GVendorSitesPk;
+        this.gVendorSubtiersId.setGVendorSitesPk(GVendorSitesPk);
     }
 
     public long getGVendorPk() {
@@ -37,8 +41,19 @@ public class GVendorSubtiers extends DomainBase {
 
     public void setGVendorPk(long GVendorPk) {
         this.GVendorPk = GVendorPk;
+        this.gVendorSubtiersId.setGVendorPk(GVendorPk);
     }
-    
+
+    public GVendorSubtiersId getgVendorSubtiersId() {
+        return gVendorSubtiersId;
+    }
+
+    public void setgVendorSubtiersId(GVendorSubtiersId gVendorSubtiersId) {
+        this.gVendorSubtiersId = gVendorSubtiersId;
+        this.GVendorSitesPk = gVendorSubtiersId.getGVendorSitesPk();
+        this.GVendorPk = gVendorSubtiersId.getGVendorPk();
+    }
+
     @Override
     public boolean equals(Object obj) {
         GVendorSubtiers noob = (GVendorSubtiers)obj;
