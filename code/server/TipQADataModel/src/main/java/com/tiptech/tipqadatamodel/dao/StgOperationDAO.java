@@ -82,7 +82,6 @@ public class StgOperationDAO extends BaseDAO{
         }
 
         if (!isNull(operation)) {
-//GOperationHist.class
             List<QueryCondition> conditions1= new ArrayList<>();
             conditions1.add(new QueryCondition(ConditionType.EQ, "GOperationPk", operation.getGOperationPk()));
             List<GOperationHist> operationHistList = queryList(GOperationHist.class, conditions1);
@@ -116,7 +115,6 @@ public class StgOperationDAO extends BaseDAO{
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GOperation.class)
 //                .setProjection(Projections.max("routeRev"));
 
-//GOperation.class
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
