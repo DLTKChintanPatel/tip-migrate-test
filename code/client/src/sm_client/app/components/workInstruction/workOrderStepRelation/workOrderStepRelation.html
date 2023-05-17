@@ -16,6 +16,7 @@
 <as-split direction="horizontal">
     <as-split-area minSize="10" [order]="0">
 <!-- <tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="afterSplitterDrag()"> -->
+    
     <!-- <tip-pane min-size="0"> -->
         <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
             <div class="white-bk" style="margin-bottom: 100px">
@@ -31,6 +32,7 @@
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <div style="padding-bottom: 10px" class="pull-right">
                             <button class="btn btn-md btn-primary" [disabled]="domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || domain.workInstructions.selectedWo.planNumber == 0 || (domain.workInstructions.selectedWo.planApprovalStatus && domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || hasChangeEventParent()" (click)="chooseCopyStepsOption()">{{vari[0].COPY_STEPS}}</button>
+                            <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="isDisabledSerialNumber()" (click)="showSerialNumbersModal()"> {{ vari[0].SERIAL_NUMBERS }}</button>
                             <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (mousedown)="cancelRequest()">{{vari[0].CANCEL}}</button>
                             <button class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (click)="applyRequest()">{{vari[0].APPLY}}</button>
                             <button class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || hasChangeEventParent()"
@@ -230,6 +232,31 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Assigned Serial Numbers Modal -->
+<div class="modal" id="serialNumbersModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vari[0].WORK_ORDER_ASSIGNED_TRACEABILITY}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tip-grid [gridContainer]="serialNumbersGridContainer" [gridConfig]="serialNumbersGridConfig" [results]="serialNumbersGridData"></tip-grid>
+                    </div>
+                </div>
+                <div class="margin-btn-rows red-color" *ngIf="hasDestroyedSerial">
+                    <label>{{vari[0].RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" (click)="serialNumbersModalClickOk()">{{vari[0].OK}}</button>
             </div>
         </div>
     </div>

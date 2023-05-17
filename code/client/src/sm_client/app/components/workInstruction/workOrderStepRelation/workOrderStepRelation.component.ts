@@ -21,7 +21,7 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { showModal } from "../../../utils/htmlComponentUtils";
+import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { isNullOrEmptyString } from "../../../utils/objectUtils";
@@ -87,7 +87,14 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     selectCopyStepsGridModalHeader: string
     selectCopyStepsGridConfig: any;
     selectCopyStepsGridGenericName: string;
-
+    serialNumbersGridData: any;
+    snPwadmin: any;
+    hasDestroyedSerial: boolean;
+    serialNumbersGridConfig: TipGridConfig<any>;
+    canCreateConfig: boolean;
+    productIdentReport: any;
+    snSetup: any;
+    serialNumbersGridContainer: string;
 
     @ViewChild('workOrderStepGrid') workOrderStepGridComponent: GridComponent;
 
@@ -120,7 +127,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.workOrderFindFormComponent.componentSetter(element);
     }
 
-    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService,  workOrderStepRelationService: WorkOrderStepRelationService) {
+    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService,private workOrderStepRelationService: WorkOrderStepRelationService) {
         super( 'workInstructionStepRelation', domain, tipSharedService );
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
@@ -437,6 +444,18 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "caption":      lang.PRIMARY_KEY_PK,
                 "allowEditing": false,
                 "dataType":     'number'
+            },
+            {
+                "alignment":     'center', //can edit
+                "dataField":     'stepQty',
+                "caption":       lang.STEP_QUANTITY,
+                "dataType":      'number',
+                "editorOptions": {
+                    "min":  0,
+                    "max":  9999999999.9999,
+                    "step": .0001
+                }
+
             }
         ];
         return columns;
@@ -507,6 +526,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
         }
         this.initStepOrderAttachSettings();
+        this.serialNumbersGridData = [];
     }
 
     addStepRelation() {
@@ -535,6 +555,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "stepOrderMtsn":          0,
             "text":                   "",
             "textEdited":             false,
+            "stepQty":                this.domain.workInstructions.selectedWo.orderQty
 
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
@@ -608,7 +629,41 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             response = response && this.opStepListValid(data, applyingStepList);
         }
 
+        if (!(data.stepQty > 0 && data.stepQty <= this.domain.workInstructions.selectedWo.orderQty)) {
+            // checkWordOrder will be replaced by serialize and non serialize condition
+            response = false;
+            let checkWordOrder = true;
+            if ((this.domain.workInstructions.selectedWo.traceByInventoryItemNumber == "T" || checkWordOrder)
+                && !(parseInt(this.domain.workInstructions.selectedWo.stepQty) === this.domain.workInstructions.selectedWo.stepQty)) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO;
+            } else {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO;
+            }
+            let row = this.workOrderStepGridComponent.getGridInstance().getSelectedRowsData();
+            let fieldName = "stepQty";
+            this.showWarningMessage(this.getVariMessage(this.warningMessage)).then(() => {
+                this.focusCellByStepQuantity(fieldName, row);
+            });
+        }
+
         return response;
+    }
+
+    focusCellByStepQuantity(field, taskPlan) {
+        let dataGrid = this.workOrderStepGridComponent.getGridInstance();
+
+        let rowIndex = dataGrid.getRowIndexByKey(taskPlan);
+        let cellElement = dataGrid.getCellElement(rowIndex, field);
+
+        if (rowIndex >= 0) {
+            dataGrid.focus(cellElement);
+            dataGrid.editCell(rowIndex, field);
+            dataGrid.selectRowsByIndexes([rowIndex]);
+        }
+    }
+
+    showWarningMessage(message) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     saveStepRelation(newSelectedRow) {
@@ -882,6 +937,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             let flag = !self.domain.workInstructions.selectedWo ? true : self.domain.workInstructions.selectedWo.planNumber !== 0;
             e.component.columnOption("alternateGrp", "visible", flag);
             e.component.columnOption("alternateGrp", "showInColumnChooser", flag);
+            this.loadAssignedSerialNumbersForOperationStep();
         };
 
         gridConfig.onSelectionChanged = (e) => {
@@ -900,6 +956,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.getSpecificInstructionList(self.selectedStep);
+                this.loadAssignedSerialNumbersForOperationStep();
             }
         };
 
@@ -2083,6 +2140,183 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         } else {
             self.selectedStep = null;
             self.domain.workInstructions.selectedOperationStep = null;
+        }
+    }
+
+    isDisabledSerialNumber() {
+        return this.serialNumbersGridData === null || this.serialNumbersGridData.length === 0;
+    }
+
+    showSerialNumbersModal() {
+        showModal("#serialNumbersModal");
+        this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
+    }
+
+    serialNumbersModalClickOk() {
+      hideModal("#serialNumbersModal");
+    }
+
+    loadAssignedSerialNumbersForOperationStep() {
+        this.hasDestroyedSerial = false;
+        if (this.domain.workInstructions && this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.workOrder) {
+            let params = {
+                "workOrder":     this.domain.workInstructions.selectedWo.workOrder,
+                "businessUnit":  this.userData.businessUnit,
+                "fetchByStep":   this.checkStepQtyDifferent(),
+                "stepOrder":     this.domain.workInstructions.selectedOperationStep.stepOrder,
+                "stepOrderSub":  this.domain.workInstructions.selectedOperationStep.stepOrderSub,
+                "operationCode": this.domain.workInstructions.selectedOperationStep.operationCode
+            };
+            this.workOrderStepRelationService.getAssignedSerialNumbersForWorkOrder(params).subscribe(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.assignedSerialNumberList) {
+                        this.serialNumbersGridData = data.assignedSerialNumberList;
+                    }
+                }
+            });
+        }
+        this.canCreateConfig = false;
+    }
+
+    checkStepQtyDifferent() {
+        return this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedOperationStep &&
+            this.domain.workInstructions.selectedOperationStep.stepQty !== this.domain.workInstructions.selectedWo.orderQty;
+    }
+
+    getSerialNumbersGridConfigs() {
+        let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getSerialNumbersGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.height = 300;
+        gridConfig.onSelectionChanged = ( selectedRows ) => {
+            this.canCreateConfig = this.canCreateConfiguration( selectedRows.selectedRowsData );
+            if (selectedRows.selectedRowsData.length > 0) {
+                this.productIdentReport.labelOption = "S";
+                this.productIdentReport.optionDisabled = false;
+            } else {
+                this.productIdentReport.labelOption = "Q";
+                this.productIdentReport.optionDisabled = true;
+            }
+        };
+        return gridConfig;
+    }
+
+    getSerialNumbersGridColumns(lang): TipGridColumn[] {
+        let self = this;
+        let columns: TipGridColumn[] = [
+            {
+                "alignment":          'center',
+                "dataField":          'configCreated',
+                "caption":            lang.CONFIG_CREATED,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.configCreated == 'T' || data.configCreated == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'serialNum',
+                "caption":      lang.ASSIGNED_SERIAL_NUMBERS,
+                "cellTemplate": function (container, options) {
+                    if (options.data.isScrapped) {
+                        container.addClass('tip-red-background');
+                        self.hasDestroyedSerial = true;
+                    }
+                    container[0].innerText = options.data.serialNum ? options.data.serialNum : "";
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'labelPrinted',
+                "caption":            lang.LABEL_PRINTED,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.labelPrinted == 'T' || data.labelPrinted == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemType',
+                "caption":   lang.ITEM_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'storedUid',
+                "caption":   lang.STORED_UID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'custSerialNumber',
+                "caption":   lang.CUSTOMER_SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assetId',
+                "caption":   lang.ASSET_IDENTIFIER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'contractLine',
+                "caption":   lang.CONTRACT_LINE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customer',
+                "caption":   lang.CUSTOMER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'locationCode',
+                "caption":   lang.LOCATION_CODE
+            },
+        ];
+        return columns;
+    }
+
+    canCreateConfiguration ( selectedRows ) {
+        let canUpdate = false;
+        let canCreate = false;
+        if ( selectedRows.length > 1 ) {
+            canCreate = ( !this.domain.sfeViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
+        } else if ( selectedRows.length == 1 ) {
+            canCreate = ( !this.domain.sfeViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
+            canUpdate = ( selectedRows[0].configCreated === 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T' ) ? true : false;
+        }
+        return canCreate || canUpdate;
+    }
+
+    hasAllSerialsWithoutConfiguration ( selectedRows ) {
+        let createConfig = true;
+        for ( let i = 0; i < selectedRows.length && createConfig; i++ ) {
+            createConfig = selectedRows[i].configCreated === 'T' ? false : true;
+        }
+        if ( createConfig && selectedRows.length == 0 ) {
+            createConfig = false;
+        }
+        return createConfig;
+    }
+
+    isConfigurationRequired () {
+        if ( this.snPwadmin.allowConfigCreate === 'T' ) {
+            return true;
+        } else {
+            return false;
         }
     }
 }

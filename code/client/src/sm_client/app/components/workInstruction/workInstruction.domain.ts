@@ -62,6 +62,7 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     recordAssetGroupsGridData: any;
     newRecord: boolean;
     active: boolean;
+    sfeViewOnly: boolean;
 
     constructor () {
         super();
