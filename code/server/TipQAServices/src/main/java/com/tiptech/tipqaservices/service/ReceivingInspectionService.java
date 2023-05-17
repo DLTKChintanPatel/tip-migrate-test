@@ -4169,11 +4169,6 @@ public class ReceivingInspectionService {
             riRecord.setAuditCommentsMtsn(memoService.saveMemoHtml("RI", dtoRec.getBusinessUnit(), dto.getAuditCommentsText(), dtoRec.getAuditCommentsMtsn()));
         }
 
-        if (!StringHelper.isNullorEmpty(dto.getEditClosedComment())) {
-            long mtsn = memoService.saveMemo("RI", dto.getRiRecord().getBusinessUnit(), dto.getEditClosedComment(), Long.valueOf(0));
-            riRecord.setEditReversalCommentMtsn(mtsn);
-        }
-
 //        if(riRecord.getLotQty().compareTo(BigDecimal.ONE) < 0) {
 //            response.setMessage("LOT_QUANTITY_CANNOT_BE_ZERO");
 //            return response;
@@ -4249,6 +4244,12 @@ public class ReceivingInspectionService {
                     riRecord.setDateCompleted(dateUtils.getDateTime());
                 }
             }
+
+            if (!StringHelper.isNullorEmpty(dto.getEditClosedComment())) {
+                long mtsn = memoService.saveMemo("RI", dto.getRiRecord().getBusinessUnit(), dto.getEditClosedComment(), Long.valueOf(0));
+                riRecord.setEditReversalCommentMtsn(mtsn);
+            }
+
             receivingDAO.saveRiRecord(session, riRecord);
             if(isNew){
                 SrReceiver newSrRecRecord = new SrReceiver();
