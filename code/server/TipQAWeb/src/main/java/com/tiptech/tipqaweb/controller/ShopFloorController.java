@@ -298,13 +298,13 @@ public class ShopFloorController {
 
     @RequestMapping(value = "sf/getAssignedSerialNumbersForWO", method = RequestMethod.PUT)
     public @ResponseBody
-    AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody WorkOrderRequestDTO req) {
+    AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumbersForWorkOrder(@RequestBody SerialNumberByStepRequestDTO req) {
         AssignedSerialNumberForWorkOrderResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"SFEfrmGSerialAssignments822","SNfrmGSerialAssignments5", "SFEfrmSfeProcess822"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                response = shopFloorService.getAssignedSerialNumberForWO(req);
+                response = shopFloorService.getAssignedSerialNumberForWOByStep(req);
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
