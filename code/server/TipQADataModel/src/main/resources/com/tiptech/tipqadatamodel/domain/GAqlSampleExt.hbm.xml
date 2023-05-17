@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GAqlSampleExt" optimistic-lock="version" table="G_AQL_SAMPLE_EXT">
         <comment>EXTENSION TABLE FOR NEW WEB SAMPLE AQL</comment>
-        <composite-id>
+        <composite-id name="gAqlSampleExtId" class="com.tiptech.tipqadatamodel.domain.GAqlSampleExtId">
           <key-property name="revisedBy" type="string">
             <column length="8" name="REVISED_BY" not-null="true">
               <comment>Revised By</comment>
