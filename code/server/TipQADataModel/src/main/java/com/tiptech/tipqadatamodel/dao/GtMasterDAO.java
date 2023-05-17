@@ -1581,7 +1581,7 @@ public class GtMasterDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.IN, "gtStatusCode", gtStatusList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", agentBusinessUnit)));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", agentBusinessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
 
         List<GtMaster> gtMaster = queryList(GtMaster.class, conditions);
