@@ -90,7 +90,12 @@ public class ApqTypeMigrationService extends BaseMigrationService {
     @Autowired
     ApqTypeDAO apqTypeDAO;
 
-    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> apqTypes, List<String> businessUnitList) throws SQLException {
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> apqTypes,
+                            List<String> businessUnitList) throws SQLException {
+        exportBatch(resultantMigrationDTO, exportTracker, apqTypes, businessUnitList, false);
+    }
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker, Set<String> apqTypes,
+                            List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
         Set<String> newApqTypes = apqTypes.stream().filter(apqType -> !exportTracker.getApqTypeSet().contains(apqType) && !isNull(apqType)).collect(Collectors.toSet());
         if (!newApqTypes.isEmpty()) {
             try {
@@ -99,9 +104,9 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                 Set<String> notificationTemplates = new HashSet<>();
 
                 List<ApqType> apqTypeList = apqTypeDAO.getApqTypeList(newApqTypeList, businessUnitList);
-                Map<String, List<ApqTypeRptTypeRel>> apqReportTypeRelation = getApqReportRelMap(resultantMigrationDTO, exportTracker, newApqTypeList, businessUnitList);
-                Map<String, List<ApqTaskPlanTmplt>> apqTaskPlanRelation = getApqTaskPlanRelMap(resultantMigrationDTO, exportTracker, newApqTypeList, businessUnitList);
-                Map<String, List<ApqApprovals>> apqApprovalsRelation = getApqApprovalsRelMap(resultantMigrationDTO, exportTracker, newApqTypeList, businessUnitList);
+                Map<String, List<ApqTypeRptTypeRel>> apqReportTypeRelation = getApqReportRelMap(resultantMigrationDTO, exportTracker, newApqTypeList, businessUnitList, isReadableSetup);
+                Map<String, List<ApqTaskPlanTmplt>> apqTaskPlanRelation = getApqTaskPlanRelMap(resultantMigrationDTO, exportTracker, newApqTypeList, businessUnitList, isReadableSetup);
+                Map<String, List<ApqApprovals>> apqApprovalsRelation = getApqApprovalsRelMap(resultantMigrationDTO, exportTracker, newApqTypeList, businessUnitList, isReadableSetup);
 
                 for (ApqType apqType : apqTypeList) {
                     ApqTypeMigrationDTO apqTypeMigrationDTO = new ApqTypeMigrationDTO();
@@ -109,24 +114,29 @@ public class ApqTypeMigrationService extends BaseMigrationService {
                     apqTypeMigrationDTO.setApqType(apqType);
                     apqTypeMigrationDTO.setApqTypeCommentText(memoService.getMemoTextHtml(apqType.getCommentsMtsn(), "APQ", "A", apqType.getBusinessUnit()));
 
-                    // Attachments
-                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, apqType.getAttachmentGrp(), "APQ", apqType.getBusinessUnit());
-                    // Notification templates
-                    addNotificationTemplatesForType(apqType, notificationTemplates);
-                    // Data Segements & UI Layouts
-                    addDataSegmentsAndUILayout(resultantMigrationDTO, exportTracker, apqTypeMigrationDTO, apqType, businessUnitList);
+                    if(!isReadableSetup) {
+                        // Attachments
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, apqType.getAttachmentGrp(), "APQ", apqType.getBusinessUnit());
+                        // Notification templates
+                        addNotificationTemplatesForType(apqType, notificationTemplates);
+                        // Data Segements & UI Layouts
+                        addDataSegmentsAndUILayout(resultantMigrationDTO, exportTracker, apqTypeMigrationDTO, apqType, businessUnitList);
+                    }
+                    String mapkey = isReadableSetup ? apqType.getRecordBusinessUnitKey() : apqType.getType();
                     // Approval Group Rels
-                    apqTypeMigrationDTO.setApqApprovals(apqApprovalsRelation.getOrDefault(apqType.getType(), new ArrayList<>()));
+                    apqTypeMigrationDTO.setApqApprovals(apqApprovalsRelation.getOrDefault(mapkey, new ArrayList<>()));
                     // Task Plan Template Rels
-                    apqTypeMigrationDTO.setApqTaskPlanTmpltList(apqTaskPlanRelation.getOrDefault(apqType.getType(), new ArrayList<>()));
+                    apqTypeMigrationDTO.setApqTaskPlanTmpltList(apqTaskPlanRelation.getOrDefault(mapkey, new ArrayList<>()));
                     // Process Report Rels
-                    apqTypeMigrationDTO.setApqTypeRptTypeRelList(apqReportTypeRelation.getOrDefault(apqType.getType(), new ArrayList<>()));
+                    apqTypeMigrationDTO.setApqTypeRptTypeRelList(apqReportTypeRelation.getOrDefault(mapkey, new ArrayList<>()));
 
                     resultantMigrationDTO.getApqTypeList().add(apqTypeMigrationDTO);
                     exportTracker.logExportSuccess(recordType, apqType.getType());
                     newApqTypes.remove(apqType.getType());
                 }
-                notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, notificationTemplates, "APQ", businessUnitList);
+                if (!isReadableSetup) {
+                    notificationTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, notificationTemplates, "APQ", businessUnitList);
+                }
 
                 for (String type : newApqTypes) {
                     exportTracker.logNotFound(recordType, type);
@@ -141,40 +151,43 @@ public class ApqTypeMigrationService extends BaseMigrationService {
     private Map<String, List<ApqTypeRptTypeRel>> getApqReportRelMap(ResultantMigrationDTO resultantMigrationDTO,
                                                                     ExportTracker exportTracker,
                                                                     List<String> apqTypes,
-                                                                    List<String> businessUnitList) {
+                                                                    List<String> businessUnitList,
+                                                                    boolean isReadableSetup) {
 
         List<ApqTypeRptTypeRel> relations = apqTypeDAO.getApqTypeReportTypeRelList(apqTypes, businessUnitList);
         if (!relations.isEmpty()) {
             Set<String> apqRptTypes = relations.stream().map(ApqTypeRptTypeRel::getApqRptType).collect(Collectors.toSet());
             apqProcessReportMigrationService.exportBatch(resultantMigrationDTO, exportTracker, apqRptTypes, businessUnitList);
         }
-        return ListUtils.groupList(relations, ApqTypeRptTypeRel::getApqType);
+        return ListUtils.groupList(relations, isReadableSetup? ApqTypeRptTypeRel::getParentRecordBusinessUnitKey : ApqTypeRptTypeRel::getApqType);
     }
 
     private Map<String, List<ApqTaskPlanTmplt>> getApqTaskPlanRelMap(ResultantMigrationDTO resultantMigrationDTO,
                                                                      ExportTracker exportTracker,
                                                                      List<String> apqTypes,
-                                                                     List<String> businessUnitList) {
+                                                                     List<String> businessUnitList,
+                                                                     boolean isReadableSetup) {
 
         List<ApqTaskPlanTmplt> relations = apqTypeDAO.getApqTaskPlanTmpltList(apqTypes, businessUnitList);
         if (!relations.isEmpty()) {
             Set<String> templateNames = relations.stream().map(ApqTaskPlanTmplt::getTemplateName).collect(Collectors.toSet());
             gTaskPlanTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, templateNames, "APQ", businessUnitList);
         }
-        return ListUtils.groupList(relations, ApqTaskPlanTmplt::getApqType);
+        return ListUtils.groupList(relations, isReadableSetup? ApqTaskPlanTmplt::getParentRecordBusinessUnitKey : ApqTaskPlanTmplt::getApqType);
     }
 
     private Map<String, List<ApqApprovals>> getApqApprovalsRelMap(ResultantMigrationDTO resultantMigrationDTO,
                                                                   ExportTracker exportTracker,
                                                                   List<String> apqTypes,
-                                                                  List<String> businessUnitList) {
+                                                                  List<String> businessUnitList,
+                                                                  boolean isReadableSetup) {
 
         List<ApqApprovals> relations = apqTypeDAO.getApqApprovalsList(apqTypes, businessUnitList);
         if (!relations.isEmpty()) {
             List<String> approvalGrps = relations.stream().map(ApqApprovals::getGroupId).collect(Collectors.toList());
             approvalGroupMigrationService.exportBatch(resultantMigrationDTO, exportTracker, approvalGrps, businessUnitList);
         }
-        return ListUtils.groupList(relations, ApqApprovals::getApqType);
+        return ListUtils.groupList(relations, isReadableSetup? ApqApprovals::getParentRecordBusinessUnitKey : ApqApprovals::getApqType);
     }
 
     private void addDataSegmentsAndUILayout(ResultantMigrationDTO resultantMigrationDTO,
