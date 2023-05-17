@@ -8,12 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -61,7 +58,7 @@ public class DesignAuthorityDAO extends BaseDAO {
         }
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "designAuthority"));
 
-        return queryList(GDesignAuthority.class, conditions);
+        return queryList(GDesignAuthority.class, conditions, orders);
     }
     
     public void updateSaveDesignAuthority(GDesignAuthority designAuthority, Boolean isNewRecord) throws Exception{

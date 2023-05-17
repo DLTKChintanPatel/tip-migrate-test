@@ -11,12 +11,9 @@ import com.tiptech.tipqadatamodel.dto.CodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -67,7 +64,7 @@ public class DepartmentDAO extends BaseDAO {
         }
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "deptCode"));
 
-        return queryList(GDepartments.class, conditions);
+        return queryList(GDepartments.class, conditions, orders);
     }
     
     public List<GDepartments> getDepartmentList(List<String> businessUnitList, CodeMaintenanceDepartmentListRequestDTO req){
