@@ -48,6 +48,7 @@ import $log from 'hlog';
             "jobCode": '',
             "jobCodeDesc":''
         }
+        this.domain.active = true;
         this.domain.usingChildren = false;
     }
 

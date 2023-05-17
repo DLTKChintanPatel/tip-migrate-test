@@ -218,7 +218,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild("selectBOMPartRevGrid") selectBOMPartRevGrid: GridComponent;
     @ViewChild("traceableHistoryListGrid") traceableHistoryListGrid: GridComponent;
     @ViewChild("inspectorRemarksAttach") inspectorRemarksAttach: TipAttachmentBarComponent;
+    @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
     @ViewChild("traceHistoryAttach") traceHistoryAttach: TipAttachmentBarComponent;
+    @ViewChild("ncTypeGrid") ncTypeGrid: GridComponent;
     snSetup: any;
     inspByFlag: boolean;
     critListMessage: string;
@@ -286,8 +288,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     self: IpInspectResultComponent;
     
     @ViewChild(TipUidFormComponent) tipUidFormComponent: TipUidFormComponent;
+
     spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
-    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set spcResultDetailsComponentInit(element: SpcPastResultsDetailsStandaloneComponent) {
+    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
         this.spcResultDetailsComponent.componentSetter(element);
     }
 
@@ -1041,7 +1044,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         this.setupAttachBars( this.inspectorRemarksAttachSettings );
         this.setupAttachBars( this.traceHistoryAttachSettings );
-        this.domain.allAttachmentBars = [ this.inspectorRemarksAttach, this.traceHistoryAttach ];
+        if(this.traceableRecord) {
+            this.domain.allAttachmentBars = [ this.inspectorRemarksAttach, this.traceHistoryAttach ];
+        } else {
+            this.domain.allAttachmentBars = [ this.inspectorRemarks, this.traceHistoryAttach ];
+        }
     }
 
     doFocus () {
@@ -1052,13 +1059,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     canSplitRecord () {
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
-        //        if(dataGrid) {
-        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : null;
-        if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
-            return true;
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
+        if(dataGrid) {
+            let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : null;
+            if ( selectedRows && selectedRows[0] && selectedRows[0].mrpStatus === "O" && selectedRows[0].quantity > 1 ) {
+                return true;
+            }
         }
-        //        }
         return false;
     }
 
@@ -2565,8 +2572,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.ncNumber = ncNumber;
         this.processMode = processMode;
         this.ncsn = ncsn;
-        let dataGrid = this.ipInspectResultGrid.getGridInstance();
-        let selectedRows = dataGrid.getSelectedRowsData();
+        let dataGrid = this.ipInspectResultGrid?.getGridInstance();
+        let selectedRows = dataGrid ? dataGrid.getSelectedRowsData() : [];
         let selectedSerialNumber = selectedRows.map(row => row.serialNum);
         //If we are looping back from NC Create, exculde NCs already used.
         let unUsed = this.failedCriteria.filter( row =>{
@@ -2824,7 +2831,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     onclickCreateNC () {
         if ( this.ncTypeListGridData.length > 0) {
-            let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
+            let ncTypes = this.ncTypeGrid.getGridInstance().getSelectedRowKeys();
             if (ncTypes && ncTypes.length) {
                 this.selectedNcType = ncTypes[0];
             }
@@ -2875,7 +2882,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     generateNC () {
         if ( this.ncTypeListGridData.length > 0) {
-            let ncTypes = gridGetSelectedRowKeys( this.ncTypeListGridContainer );
+            let ncTypes = this.ncTypeGrid.getGridInstance().getSelectedRowKeys();
             if (ncTypes && ncTypes.length) {
                 this.selectedNcType = ncTypes[0];
             }
@@ -2912,12 +2919,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
         $log.info( 'GenerateNC, unique Criteria selected: ', uniqueCriteriaList );
         if ( this.inspectionData.ipTypeObj.critInstToNc === 'T' ) {
-            //Get instructions for each unique criteria.
-            let insturctionsListRequest: {
-                "instructions": InspectionMemoRequestDTO[]
-            };
-
+            let insturctionsListRequest: any = {};
             insturctionsListRequest.instructions = [];
+
             //Build the request for each row.  Only one call to the server for all the Instruction memo text.
             uniqueCriteriaList.forEach( row =>{
                 if ( row.instructionsMTSN != null && row.instructionsMTSN > 0 ) {
@@ -3312,10 +3316,15 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         } );
     }
 
+    setTccData() {
+        
+    }
+
     createTcForNonTraceableIp () {
+        this.tccData = {};
         this.tccTopView = this.ipInspectResultService.getTccTop(this);
-        this.tccMiddleView = this.tcDetailService.getTccMiddle(this, true);
-        this.tccBottomView = this.tcDetailService.getTccBottom(this);
+        this.tccMiddleView = this.ipInspectResultService.getTccMiddle(this);
+        this.tccBottomView = this.ipInspectResultService.getTccBottom(this);
         let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
         this.startCreateConfigForNonTraceableIp();
@@ -3324,7 +3333,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     startCreateConfigForNonTraceableIp () {
-        this.tccData = {};
         this.tccData.workOrder = this.domain.inspectDetails.ipRec.workOrder;
         this.tccData.partNumber = this.domain.inspectDetails.ipRec.partNumber;
         this.tccData.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup ? this.snSetup.substPartRev : 'N/A';

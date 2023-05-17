@@ -45,6 +45,7 @@ import { map } from 'rxjs/operators';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
 import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
+import { FocusedCellChangingEvent } from 'devextreme/ui/data_grid';
 var inputElem = null;
 
 @Component({
@@ -851,6 +852,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }
             e.component.refresh();
             e.component.repaint();
+        };
+        gridConfig.onFocusedCellChanging = (e: FocusedCellChangingEvent<InspectionSaveCritDTO, InspectionSaveCritDTO>) => {
+            $log.info('onFocusedCellChanging', e);
+            if (e.event?.type == 'keydown' && e.newRowIndex != e.prevRowIndex) {
+                e.component.selectRows([this.domain.ipInspectInspectionGridData[e.newRowIndex]], false);
+            }
         };
         gridConfig.stateStoring = this.ipInspectInspectionGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.ipInspectInspectionGridHelper.getToolBarConfig(gridConfig.columns);
@@ -2075,7 +2082,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                 this.tipSharedService.messageDialogBoxService.show(milStd1916Message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                         }
-                        if (rowData.length > 0 && this.tmpSelectedCriteria && this.tmpSelectedCriteria.ipNumResultPk == rowData[0].ipNumResultPk) {
+                        if (rowData.length == 1 || (rowData.length > 0 && this.tmpSelectedCriteria && this.tmpSelectedCriteria.ipNumResultPk == rowData[0].ipNumResultPk)) {
                             this.domain.setFlagChange(false);
                             this.unlockIP( false );
                             this.resetSaveChecks();

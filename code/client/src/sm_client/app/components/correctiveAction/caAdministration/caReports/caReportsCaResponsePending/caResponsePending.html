@@ -106,7 +106,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     attr.title="{{vari[0].PART_STANDARD_COST}}">{{vari[0].PART_STANDARD_COST}}</label>
-                                <input type="text" validateNumber min="0" step="1" class="form-control" [(ngModel)]="record.partStandardCost"
+                                <input type="text" validate-number min="0" step="1" class="form-control" [(ngModel)]="record.partStandardCost"
                                 (focus)="helpModalListener(vari[0].PART_STANDARD_COST, 'Part_Standard_Cost', '011d912ed4060cfdc3c55cb89d4ec20b7ad18734572ec2d36db88cd2844bd6a3:6')">
                             </div>
                         </div>
@@ -159,7 +159,7 @@
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
                                     attr.title="{{vari[0].PO_LINE_NUMBER}}">{{vari[0].PO_LINE_NUMBER}}</label>
-                                <input type="number" validateNumber min="0" step="1" class="form-control" [(ngModel)]="record.caLn"
+                                <input type="number" validate-number min="0" step="1" class="form-control" [(ngModel)]="record.caLn"
                                 (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '011d912ed4060cfdc3c55cb89d4ec20b7ad18734572ec2d36db88cd2844bd6a3:10')">
                             </div>
                         </div>

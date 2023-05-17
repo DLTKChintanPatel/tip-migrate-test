@@ -80,6 +80,21 @@
                     </div>
                 </div>
             </div>
+            <div class="col-sm-7">
+                <div class="row">
+                    <div class="col-sm-6 equal-margin has-feedback">
+                        <label class="wrap-lablel" style="width:170px;">{{vari[0].PROCESS_CODE}}</label>
+                        <input type="text" class="form-control" list="processCodeMRUList" [(ngModel)]="domain.queryData.processCode" name="none" autocomplete="off"
+                            (focus)="helpModalListener(vari[0].PROCESS_CODE, 'Process_Code', 'c5b2d71cbd3d0d36a5c4bd27e1439dc190374d90fcdd6b19ed982e63e853ac53:6')" />
+                        <datalist id="processCodeMRUList">
+                            <option *ngFor="let mruData of domain.processCodeMRUValues" value="{{mruData}}">{{mruData}}</option>
+                        </datalist>    
+                        <span (click)="openProcessFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     
@@ -89,3 +104,4 @@
 <tip-supplier-find-form [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
 <tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
 <tip-audit-type-find-form [lang]="vari[0]" (onOkClicked)="auditTypeFindFormGridClickOK($event)"></tip-audit-type-find-form>
+<tip-process-find-form [lang]="vari[0]" *ngIf="processFindForm.componentLoaded" (onOkClicked)="processFindFormGridClickOK($event)"></tip-process-find-form>

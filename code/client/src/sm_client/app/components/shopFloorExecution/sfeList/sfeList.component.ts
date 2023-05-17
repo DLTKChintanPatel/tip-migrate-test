@@ -451,9 +451,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
         gridConfig.stateStoring = gridHelper.initGridStateStoring();
         gridConfig.toolbar = gridHelper.getToolBarConfig(gridConfig.columns);
-        if(!this.internalUserOrAdmin) {
-            gridConfig.toolbar.items.unshift(GridHelper.getSfeQueryBuilderConfig(this.vari[0], this.openQueryPopup.bind(this)));
-        }
         if ( this.domain.getQueryType() != "SFE_TI") {
             gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
                 this.getTcmImSetup(e);
@@ -491,6 +488,12 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     e.cellElement.classList.add('tip-yellow-background');
                 } else if (e.data.operationStatus == "S" && (e.data.openFailchainNcCount > 0)) {
                     e.cellElement.classList.add('tip-orange-background');
+                }
+            }
+
+            if (e.rowType == "data" && e.column.dataField == "openNcCount") {
+                if (e.data.openNcCount && e.data.openNcCount > 0 ) {
+                    e.cellElement.classList.add('tip-red-background');
                 }
             }
         };
@@ -552,10 +555,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
-    openQueryPopup(): void {
-        this.sfeQueryBuilderComponet.openSFEQueryPopup();
-    }
-
     executeQuery(params: QueryRequestDTO) {
         let queryType = this.domain.getQueryType();
         this.domain.current.lastQuery = params;
@@ -569,7 +568,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         $log.info("executeQuery: " + queryType);
         let self = this;
         this.domain.allowAlternateGrpInTheList = params.showGroupOp === 'T';
-        params.showRouteOperations = (queryType != 'SFE_TI' ? this.domain.current.showRouteOperations : false);
+        params.showRouteOperations = (queryType != 'SFE_TI' ? (params.showRouteOperations ? params.showRouteOperations : this.domain.current.showRouteOperations) : false);
+        if (params.showRouteOperations) {
+            this.domain.current.showRouteOperations = true;
+        }
         if (params.showGroupOp === 'T' || params.showRouteOperations) {
             this.domain.selectedGroupOperationListRows = [];
             this.domain.showGroupOperationList = true;

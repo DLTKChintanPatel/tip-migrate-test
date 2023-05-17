@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+import lodash from "lodash";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
@@ -6,12 +7,13 @@ import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { TestInspectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model";
 import { UpdateWorkOrderOperationStepsRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateWorkOrderOperationStepsRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 
 @Injectable({
     providedIn: 'root'
 })
 export class SfeListService {
-    constructor(private angularDataService: AngularDataService) {
+    constructor(private angularDataService: AngularDataService,public domain: ShopFloorExecutionDomain) {
 
     }
 
@@ -553,7 +555,16 @@ export class SfeListService {
                 "alignment": 'center',
                 "dataField": 'nextSubStepOrder',
                 "caption":   lang["NEXT_SUB_STEP_ORDER"],
-            }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'openNcCount',
+                "caption":            lang["OPEN_NC"],
+                "dataType":           "boolean",
+                "calculateCellValue": (rowData) => {
+                    return (rowData.openNcCount && rowData.openNcCount > 0 ) ? true : false;
+                },
+            },
         ];
         return columns;
     }
@@ -1167,7 +1178,16 @@ export class SfeListService {
                 "alignment": 'center',
                 "dataField": 'mfgPercentageCmplt',
                 "caption":   lang["MFG_PERCENTAGE_COMPLETE"],
-            }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'openNcCount',
+                "caption":            lang["OPEN_NC"],
+                "dataType":           "boolean",
+                "calculateCellValue": (rowData) => {
+                    return (rowData.openNcCount && rowData.openNcCount > 0 ) ? true : false;
+                },
+            },
         ];
         return columns;
     }

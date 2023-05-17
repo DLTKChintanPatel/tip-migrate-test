@@ -10,4 +10,5 @@ export interface TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseRe
     fromTransactMaterial?: boolean;
     issuedQuantity?: number;
     gLotLocatorId?: string;
+    reasonCode?: string;
 }

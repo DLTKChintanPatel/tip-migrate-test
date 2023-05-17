@@ -1,8 +1,8 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{lang.FIND_WORK_ORDER}}" >
+<find-form [lang]="lang"  modalTitle="{{lang.FIND_WORK_ORDER}}" [width]="800" >
 
     <div query (keyup)="$event.keyCode == 13 && findWorkOrder()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="workOrderGridClickCancel()" 
+        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="workOrderGridClickCancel()"
             (onClearClicked)="clearFields()" (onQueryClicked)="findWorkOrder()" >
         </find-form-button-row>
         <br>

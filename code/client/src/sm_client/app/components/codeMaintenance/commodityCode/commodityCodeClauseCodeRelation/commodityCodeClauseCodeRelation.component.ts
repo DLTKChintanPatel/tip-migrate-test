@@ -350,6 +350,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
                                     if (!origBusinessUnit) {
                                         origBusinessUnit = clauseCodeEntry.businessUnit;
                                     }
+                                    this.clauseCode = keyData.clauseCode;
                                     this.saveData(origBusinessUnit);
                                 } else if (count > 1) {
                                     let warningMessage = this.vari[0].DUPLICATE_CLAUSE_CODE_RELATION;

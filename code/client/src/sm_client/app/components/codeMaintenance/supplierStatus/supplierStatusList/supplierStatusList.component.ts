@@ -54,6 +54,11 @@ export class SupplierStatusList extends BaseComponentController implements OnIni
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
             this.supplierStatusListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        this.gridInfo.gridConfig.onCellPrepared =  (e) => {
+            if (e.rowType == "data" && e.column.dataField == "statusCode") {
+                e.cellElement.classList.add('tip-blue-background');
+            }
+        };
     }
 
     ngOnDestroy(): void {

@@ -235,9 +235,13 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
             if (self.domain.isViewOnly() || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("criteriaCode", "allowEditing", false);
+                e.component.columnOption("critCodeOrder", "allowEditing", false);
+                e.component.columnOption("warehouse", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
                 e.component.columnOption("criteriaCode", "allowEditing", true);
+                e.component.columnOption("critCodeOrder", "allowEditing", true);
+                e.component.columnOption("warehouse", "allowEditing", true);
             }
         };
 
@@ -250,6 +254,9 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
+            if(e.data.businessUnit != self.userData.businessUnit) {
+                e.cancel = true;
+            }
             if (self.domain.relationDataEdited == false) {
                 self.selectedRelationOriginalData = lodash.cloneDeep(self.selectedRelation);
             }

@@ -20,6 +20,7 @@ export class CapabilityCodeListService {
                 "caption":          lang['CAPABILITY_CODE']
             },
             {
+                "allowEditing":     false,
                 "alignment":        'center',
                 "dataField":        'statusDesc',
                 "caption":          lang['DESCRIPTION']

@@ -121,7 +121,7 @@
             </div>
             <div class="row">
                 <input [disabled]="disablePoNumberFields() || domain.supplierRestricted" class="form-control"
-                        (ngModelChange)="dataChanged()" type="text" validateNumber [(ngModel)]="record.poReleaseNum"
+                        (ngModelChange)="dataChanged()" type="text" validate-number [(ngModel)]="record.poReleaseNum"
                         (blur)="getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
                         [ngClass]="{'required-field': !disablePoNumberFields() && !isPoNumberFieldsEmpty()}" (focus)="helpModalListener(vari[0].PO_RELEASE_NUMBER, 'Release_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:6')">
@@ -134,7 +134,7 @@
             </div>
             <div class="row">
                 <input [disabled]="disablePoNumberFields() || domain.supplierRestricted"
-                        class="form-control" (ngModelChange)="dataChanged()" type="text" validateNumber [(ngModel)]="record.poLine"
+                        class="form-control" (ngModelChange)="dataChanged()" type="text" validate-number [(ngModel)]="record.poLine"
                         (blur)="getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
                         [ngClass]="{'required-field': !disablePoNumberFields() && !isPoNumberFieldsEmpty()}" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:7')">
@@ -296,7 +296,7 @@
                     <label >{{vari[0].SHELF_LIFE_DAYS}}</label>
                 </div>
                 <div class="row">
-                    <input class="form-control" [disabled]="true" type="text" validateNumber [(ngModel)]="record.shelfLife"
+                    <input class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.shelfLife"
                         style="width:80%" (focus)="helpModalListener(vari[0].SHELF_LIFE_DAYS, 'Shelf_Life_Days', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:20')">
                 </div>
             </div>
@@ -305,7 +305,7 @@
                     <label>{{vari[0].SHELF_LIFE_DAYS_WIP}}</label>
                 </div>
                 <div class="row">
-                    <input class="form-control" [disabled]="true" type="text" validateNumber [(ngModel)]="record.shelfLifeDaysWip"
+                    <input class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.shelfLifeDaysWip"
                         style="width:80%" (focus)="helpModalListener(vari[0].SHELF_LIFE_DAYS_WIP, 'SHELF_LIFE_DAYS_WIP', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:21')">
                 </div>
             </div>
@@ -316,7 +316,7 @@
                     <label>{{vari[0].ROOM_LIFE_MINUTES}}</label>
                 </div>
                 <div class="row">
-                    <input class="form-control" [disabled]="true" type="text" validateNumber [(ngModel)]="record.roomLifeMinutes"
+                    <input class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.roomLifeMinutes"
                         style="width:80%" (focus)="helpModalListener(vari[0].ROOM_LIFE_MINUTES, 'ROOM_LIFE_MINUTES', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:22')">
                 </div>
             </div>
@@ -325,7 +325,7 @@
                     <label>{{vari[0].LIFE_LIMIT_DAYS}}</label>
                 </div>
                 <div class="row">
-                    <input class="form-control" [disabled]="true" type="text" validateNumber [(ngModel)]="record.lifeLimitDays"
+                    <input class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.lifeLimitDays"
                         style="width:80%" (focus)="helpModalListener(vari[0].LIFE_LIMIT_DAYS, 'LIFE_LIMIT_DAYS', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:23')">
                 </div>
             </div>
@@ -334,7 +334,7 @@
                     <label>{{vari[0].REQUALIFICATION_LIMIT}}</label>
                 </div>
                 <div class="row">
-                    <input class="form-control" [disabled]="true" type="text" validateNumber
+                    <input class="form-control" [disabled]="true" type="text" validate-number
                         [(ngModel)]="record.requalificationLimit" style="width:80%"
                         (focus)="helpModalListener(vari[0].REQUALIFICATION_LIMIT, 'REQUALIFICATION_LIMIT', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:24')">
                 </div>
@@ -346,7 +346,7 @@
                     <label>{{vari[0].COOLER_LIFE_MINUTES}}</label>
                 </div>
                 <div class="row">
-                    <input class="form-control" [disabled]="true" type="text" validateNumber [(ngModel)]="record.coolerLifeMinutes"
+                    <input class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.coolerLifeMinutes"
                         style="width:80%">
                 </div>
             </div>
@@ -356,7 +356,7 @@
                     <label>{{vari[0].COOLER_LIFE_WARNING_MINUTES}}</label>
                 </div>
                 <div class="row">
-                    <input class="form-control" [disabled]="true" type="text" validateNumber [(ngModel)]="record.coolerLifeWarningMinutes"
+                    <input class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.coolerLifeWarningMinutes"
                         style="width:80%">
                 </div>
             </div>
@@ -420,7 +420,7 @@
                 <label>{{vari[0].REMAINING_ROOM_MINUTES}}</label>
             </div>
             <div class="row">
-                <input class="form-control" [disabled]="!allowEditRemainingRoomMins() || disableEditRecord()" type="text" validateNumber [(ngModel)]="record.remainingRoomMinutes"
+                <input class="form-control" [disabled]="!allowEditRemainingRoomMins() || disableEditRecord()" type="text" validate-number [(ngModel)]="record.remainingRoomMinutes"
                 id="remainingRoomMinutes" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                 (ngModelChange)="dataChanged()" style="width:80%"
                 (focus)="helpModalListener(vari[0].REMAINING_ROOM_MINUTES, 'REMAINING_ROOM_MINUTES', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:29')">
@@ -457,7 +457,7 @@
                 <label>{{vari[0].REQUALIFICATIONS_PERFORMED}}</label>
             </div>
             <div class="row">
-                <input class="form-control" [disabled]="true" type="text" validateNumber
+                <input class="form-control" [disabled]="true" type="text" validate-number
                         [(ngModel)]="record.requalificationPerformed"
                         style="width:80%"
                         (focus)="helpModalListener(vari[0].REQUALIFICATIONS_PERFORMED, 'REQUALIFICATIONS_PERFORMED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:32')">
@@ -600,7 +600,7 @@
                     (ngModelChange)="dataChanged()"
                     onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
                     class="form-control" type="number"
-                    [(ngModel)]="record.initialContainerQty" validateNumber 
+                    [(ngModel)]="record.initialContainerQty" validate-number 
                     style="width:80%" name="none" autocomplete="off">
             </div>
         </div>
@@ -688,7 +688,7 @@
                             <label >{{vari[0].INITIAL_CONTAINER_QTY}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input id="initContainerQtyInModal" validateNumber
+                            <input id="initContainerQtyInModal" validate-number
                             type="number" class="form-control" [(ngModel)]="initContainerQtyFromModal"  
                             onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
                             name="none" autocomplete="off"/>

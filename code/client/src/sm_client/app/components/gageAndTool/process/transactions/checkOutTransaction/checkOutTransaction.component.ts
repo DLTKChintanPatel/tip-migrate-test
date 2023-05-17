@@ -90,7 +90,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     }
     ngAfterViewInit(): void {
         this.getGtType();
-        this.focusId('gtTransactionOutAssetNumber');
+        this.focusId('checkOutTransactionRequestEmployee');
         this.getAssetStatusList();
         this.getDateOfExpectedReturn();
     }

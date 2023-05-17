@@ -193,7 +193,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
             this.domain.saveCancel();
-            this.navToQueryTab();
+            this.navToListTab();
         }
     }
 

@@ -316,8 +316,11 @@
                     </div>
                     <div class="col-md-3" style="margin-top:5px; margin-left:10px" *ngIf= "queryData.mrpType == 'DELTEK'">
                         <label style="float:left" attr.title="{{vari[0].VIEW_VERSION_COMPATIBILITY}}">{{vari[0].COSTPOINT_VIEWS_VERSION}}:</label>
-                        <!-- TWJ-8619 - Hardcoded view verison for now. -->
                         <label style="margin-left: 10px" attr.title="{{vari[0].VIEW_VERSION_COMPATIBILITY}}">{{costpointViewVersion}}</label>
+                    </div>
+                    <div class="col-md-3" style="margin-top:5px; margin-left:10px" *ngIf= "queryData.mrpType == 'ORACLE'">
+                        <label style="float:left" attr.title="{{vari[0].VIEW_VERSION_COMPATIBILITY}}">{{vari[0].ORACLE_VIEWS_VERSION}}:</label>
+                        <label style="margin-left: 10px" attr.title="{{vari[0].VIEW_VERSION_COMPATIBILITY}}">{{oracleViewVersion}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -356,7 +359,7 @@
                         <label style="float:right" attr.title="{{vari[0].SAP_CLIENT_ID}}">{{vari[0].SAP_CLIENT_ID}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" validateNumber [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.sapClientId"/>
+                        <input type="input" validate-number [disabled]="screenIsViewOnly" class="form-control" [(ngModel)]="queryData.erpProperties.sapClientId"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" *ngIf="queryData.mrpType == 'SAP'">

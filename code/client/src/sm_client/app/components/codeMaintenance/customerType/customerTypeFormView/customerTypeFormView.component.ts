@@ -155,7 +155,7 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.recordEdited) {
+                if (this.domain.recordEdited && !transitionInfo.goingToState.includes("customertypeformview")) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;

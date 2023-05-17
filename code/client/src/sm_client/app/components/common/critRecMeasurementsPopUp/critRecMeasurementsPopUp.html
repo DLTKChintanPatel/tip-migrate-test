@@ -37,7 +37,7 @@
                                     <label>{{vari[0].MIN}}:</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.dimXMin" readonly/>
+                                    <input type="text" size="10" validate-number [(ngModel)]="charDimData.dimXMin" readonly/>
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -45,7 +45,7 @@
                                     <label>{{vari[0].MIN}}:</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.dimYMin" readonly/>
+                                    <input type="text" size="10" validate-number [(ngModel)]="charDimData.dimYMin" readonly/>
                                 </div>
                             </div>
                         </div>
@@ -55,7 +55,7 @@
                                     <label>{{vari[0].W_MAX}}:</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.dimXMax" readonly/>
+                                    <input type="text" size="10" validate-number [(ngModel)]="charDimData.dimXMax" readonly/>
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -63,7 +63,7 @@
                                     <label>{{vari[0].W_MAX}}:</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.dimYMax" readonly/>
+                                    <input type="text" size="10" validate-number [(ngModel)]="charDimData.dimYMax" readonly/>
                                 </div>
                             </div>
                         </div>
@@ -73,7 +73,7 @@
                                     <label>{{vari[0].ACTUAL_X}}:</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.actualX" (change)="actualChanged();"/>
+                                    <input type="text" size="10" validate-number [(ngModel)]="charDimData.actualX" (change)="actualChanged();"/>
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -81,7 +81,7 @@
                                     <label>{{vari[0].ACTUAL_Y}}:</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input type="text" size="10" validateNumber [(ngModel)]="charDimData.actualY" (change)="actualChanged();"/>
+                                    <input type="text" size="10" validate-number [(ngModel)]="charDimData.actualY" (change)="actualChanged();"/>
                                 </div>
                             </div>
                         </div>
@@ -90,7 +90,7 @@
                                 <label>{{vari[0].TRUE_POSITION_OF_HOLE}}:</label>
                             </div>
                             <div class="col-sm-12">
-                                <input type="text" validateNumber [(ngModel)]="charDimData.truePosition" readonly/>
+                                <input type="text" validate-number [(ngModel)]="charDimData.truePosition" readonly/>
                             </div>
                         </div>
                     </div>
