@@ -1370,13 +1370,6 @@ public class InterfaceToTipQaDataService {
                     errorMessage = ex.getMessage();
                     ex.printStackTrace();
                     logExceptionForAgent(ex, agentLogExceptionPrefix, uniqueIdentifier, interfaceAgentLogDTO);
-                } finally {
-                    String recordStatusMessage = String.format("Processing BOM record for Part: %s, Rev: %s, and Work Order: %s\n" +
-                                    "BOM LOWER Component: %s, ID: %s \n" +
-                                    "Status: %s"
-                            ,snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev(), snBomUpper.getWorkOrder()
-                            , snBomLower.getLlPartNumber(), snBomLower.getLlOrder(), recordStatus);
-                    agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  recordStatusMessage);
                 }
 
                 if (lowerBomResponse && explodeCurrentBom) {
@@ -1390,6 +1383,15 @@ public class InterfaceToTipQaDataService {
                 }
             } else {
                 lowerBomResponse = true;
+            }
+
+            if (lowerBomResponse && !isNullorEmpty(recordStatus)) {
+                String recordStatusMessage = String.format("Processing BOM record for Part: %s, Rev: %s, and Work Order: %s\n" +
+                                "BOM LOWER Component: %s, ID: %s \n" +
+                                "Status: %s"
+                        ,snBomUpper.getUlPartNumber(), snBomUpper.getUlPartRev(), snBomUpper.getWorkOrder()
+                        , snBomLower.getLlPartNumber(), snBomLower.getLlOrder(), recordStatus);
+                agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,  recordStatusMessage);
             }
 
             stgBomlower.setLlPartRev(origStgLlPartRev);
