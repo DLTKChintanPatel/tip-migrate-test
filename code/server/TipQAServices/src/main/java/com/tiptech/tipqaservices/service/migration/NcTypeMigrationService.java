@@ -115,6 +115,11 @@ public class NcTypeMigrationService extends BaseMigrationService {
 
     public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
                             Set<String> ncTypes, List<String> businessUnitList) throws SQLException {
+        exportBatch(resultantMigrationDTO, exportTracker, ncTypes, businessUnitList, false);
+    }
+
+    public void exportBatch(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
+                            Set<String> ncTypes, List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
 
         Set<String> newNcTypes = ncTypes.stream().filter(type -> !exportTracker.getNcTypeSet().contains(type) && !StringHelper.isNullorEmpty(type)).collect(Collectors.toSet());
         if (!newNcTypes.isEmpty()) {
@@ -125,24 +130,27 @@ public class NcTypeMigrationService extends BaseMigrationService {
                 List<NcType> ncTypeList = ncTypeDAO.getNcTypeRelData(businessUnitList, newNcTypesList, "typeCode", NcType.class);
                 mapAndExportChildData(resultantMigrationDTO, exportTracker, ncTypeList, businessUnitList);
 
-                Map<String, List<NcApprovals>> approvalsRel = getApprovalsRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList);
-                Map<String, List<NcTypeTaskPlanTemplate>> taskPlanTempRel = getTaskPlanTempRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList);
-                Map<String, List<NcTypeCaTypeRel>> caTypeRel = getCaTypeRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList);
-                Map<String, List<NcTypeRptTypeRel>> reportTypeRel = getReportTypeRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList);
-                Map<String, List<NcTypeCcCdRel>> causeCodeRel = getCauseCodeRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList);
-                Map<String, List<NcTypDefCdRel>> defectCodeRel = getDefectCodeRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList);
-                Map<String, List<NcTypDisCdRel>> dispCodeRel = getDispCodeRelmap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList);
+                Map<String, List<NcApprovals>> approvalsRel = getApprovalsRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList, isReadableSetup);
+                Map<String, List<NcTypeTaskPlanTemplate>> taskPlanTempRel = getTaskPlanTempRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList, isReadableSetup);
+                Map<String, List<NcTypeCaTypeRel>> caTypeRel = getCaTypeRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList, isReadableSetup);
+                Map<String, List<NcTypeRptTypeRel>> reportTypeRel = getReportTypeRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList, isReadableSetup);
+                Map<String, List<NcTypeCcCdRel>> causeCodeRel = getCauseCodeRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList, isReadableSetup);
+                Map<String, List<NcTypDefCdRel>> defectCodeRel = getDefectCodeRelMap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList, isReadableSetup);
+                Map<String, List<NcTypDisCdRel>> dispCodeRel = getDispCodeRelmap(resultantMigrationDTO, exportTracker, newNcTypesList, businessUnitList, isReadableSetup);
 
                 for (NcType ncType : ncTypeList) {
                     NcTypeMigrationDTO dto = new NcTypeMigrationDTO();
                     dto.setNcType(ncType);
-                    dto.setNcApprovalsList(approvalsRel.getOrDefault(ncType.getTypeCode(), new ArrayList<>()));
-                    dto.setNcTaskPlanTemplateList(taskPlanTempRel.getOrDefault(ncType.getTypeCode(), new ArrayList<>()));
-                    dto.setNcTypeCaTypeRelList(caTypeRel.getOrDefault(ncType.getTypeCode(), new ArrayList<>()));
-                    dto.setNcTypeRptTypeRelList(reportTypeRel.getOrDefault(ncType.getTypeCode(), new ArrayList<>()));
-                    dto.setNcTypeCcCdRelList(causeCodeRel.getOrDefault(ncType.getTypeCode(), new ArrayList<>()));
-                    dto.setNcTypDefCdRelList(defectCodeRel.getOrDefault(ncType.getTypeCode(), new ArrayList<>()));
-                    dto.setNcTypDisCdRelList(dispCodeRel.getOrDefault(ncType.getTypeCode(), new ArrayList<>()));
+
+                    String mapKey = isReadableSetup ? ncType.getRecordBusinessUnitKey() : ncType.getTypeCode();
+                    dto.setNcApprovalsList(approvalsRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setNcTaskPlanTemplateList(taskPlanTempRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setNcTypeCaTypeRelList(caTypeRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setNcTypeRptTypeRelList(reportTypeRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setNcTypeCcCdRelList(causeCodeRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setNcTypDefCdRelList(defectCodeRel.getOrDefault(mapKey, new ArrayList<>()));
+                    dto.setNcTypDisCdRelList(dispCodeRel.getOrDefault(mapKey, new ArrayList<>()));
+
                     customElementMigrationService.populateUiLayoutInMigrationDTO(
                             resultantMigrationDTO,
                             exportTracker,
@@ -157,7 +165,9 @@ public class NcTypeMigrationService extends BaseMigrationService {
                             businessUnitList
                     );
                     dto.setNcTypeCommentText(memoService.getMemoTextHtml(ncType.getCommentsMtsn(), "NC", "A", ncType.getBusinessUnit()));
-                    attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, ncType.getAttachmentGrp(), "NC", ncType.getBusinessUnit());
+                    if(!isReadableSetup) {
+                        attachmentMigrationService.exportAttachmentGrp(resultantMigrationDTO, exportTracker, ncType.getAttachmentGrp(), "NC", ncType.getBusinessUnit());
+                    }
                     resultantMigrationDTO.getNcTypeList().add(dto);
                     exportTracker.logExportSuccess(recordType, ncType.getTypeCode());
                     newNcTypes.remove(ncType.getTypeCode());
@@ -211,7 +221,7 @@ public class NcTypeMigrationService extends BaseMigrationService {
     }
 
     private Map<String, List<NcApprovals>> getApprovalsRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                              List<String> ncTypes, List<String> businessUnitList) {
+                                                              List<String> ncTypes, List<String> businessUnitList, boolean isReadableSetup) {
 
         List<NcApprovals> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcApprovals.class);
         Set<String> approvalGroups = new HashSet<>();
@@ -222,11 +232,12 @@ public class NcTypeMigrationService extends BaseMigrationService {
         }
         gDispCodesMigrationService.exportBatch(resultantMigrationDTO, exportTracker, dispCodes, businessUnitList);
         approvalGroupMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new ArrayList<>(approvalGroups), businessUnitList);
-        return ListUtils.groupList(list, NcApprovals::getNcType);
+        return ListUtils.groupList(list, isReadableSetup ? NcApprovals::getParentRecordBusinessUnitKey : NcApprovals::getNcType);
     }
 
     private Map<String, List<NcTypeTaskPlanTemplate>> getTaskPlanTempRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                            List<String> ncTypes, List<String> businessUnitList) throws SQLException {
+                                                                            List<String> ncTypes, List<String> businessUnitList, boolean isReadableSetup
+                                                                            ) throws SQLException {
 
         List<NcTypeTaskPlanTemplate> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypeTaskPlanTemplate.class);
         Set<String> templates = new HashSet<>();
@@ -237,52 +248,52 @@ public class NcTypeMigrationService extends BaseMigrationService {
         }
         gDispCodesMigrationService.exportBatch(resultantMigrationDTO, exportTracker, dispCodes, businessUnitList);
         ncTaskPlanTemplateMigrationService.exportBatch(resultantMigrationDTO, exportTracker, templates, businessUnitList);
-        return ListUtils.groupList(list, NcTypeTaskPlanTemplate::getNcType);
+        return ListUtils.groupList(list, isReadableSetup ? NcTypeTaskPlanTemplate::getParentRecordBusinessUnitKey : NcTypeTaskPlanTemplate::getNcType);
     }
 
     private Map<String, List<NcTypeCaTypeRel>> getCaTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                               List<String> ncTypes, List<String> businessUnitList) throws SQLException {
+                                                               List<String> ncTypes, List<String> businessUnitList, boolean isReadableSetup) throws SQLException {
 
         List<NcTypeCaTypeRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypeCaTypeRel.class);
         Set<String> caTypes = list.stream().map(NcTypeCaTypeRel::getCaType).collect(Collectors.toSet());
         caTypeMigrationService.exportBatch(resultantMigrationDTO, exportTracker, caTypes, businessUnitList);
-        return ListUtils.groupList(list, NcTypeCaTypeRel::getNcType);
+        return ListUtils.groupList(list, isReadableSetup ? NcTypeCaTypeRel::getParentRecordBusinessUnitKey : NcTypeCaTypeRel::getNcType);
     }
 
     private Map<String, List<NcTypeRptTypeRel>> getReportTypeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                    List<String> ncTypes, List<String> businessUnitList) {
+                                                                    List<String> ncTypes, List<String> businessUnitList, boolean isReadableSetup) {
 
         List<NcTypeRptTypeRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypeRptTypeRel.class);
         Set<String> reportTypes = list.stream().map(NcTypeRptTypeRel::getNcRptType).collect(Collectors.toSet());
         ncProcessReportMigrationService.exportBatch(resultantMigrationDTO, exportTracker, reportTypes, businessUnitList);
-        return ListUtils.groupList(list, NcTypeRptTypeRel::getNcType);
+        return ListUtils.groupList(list, isReadableSetup ? NcTypeRptTypeRel::getParentRecordBusinessUnitKey : NcTypeRptTypeRel::getNcType);
     }
 
     private Map<String, List<NcTypeCcCdRel>> getCauseCodeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                List<String> ncTypes, List<String> businessUnitList) {
+                                                                List<String> ncTypes, List<String> businessUnitList, boolean isReadableSetup) {
 
         List<NcTypeCcCdRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypeCcCdRel.class);
         Set<String> causeCodes = list.stream().map(NcTypeCcCdRel::getCauseCode).collect(Collectors.toSet());
         gCauseCodeMigrationService.exportBatch(resultantMigrationDTO, exportTracker, "NC", causeCodes, businessUnitList);
-        return ListUtils.groupList(list, NcTypeCcCdRel::getNcType);
+        return ListUtils.groupList(list, isReadableSetup ? NcTypeCcCdRel::getParentRecordBusinessUnitKey : NcTypeCcCdRel::getNcType);
     }
 
     private Map<String, List<NcTypDefCdRel>> getDefectCodeRelMap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                                 List<String> ncTypes, List<String> businessUnitList) {
+                                                                 List<String> ncTypes, List<String> businessUnitList, boolean isReadableSetup) {
 
         List<NcTypDefCdRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypDefCdRel.class);
         Set<String> defectCodes = list.stream().map(NcTypDefCdRel::getDefectCode).collect(Collectors.toSet());
         gDefectCodeMigrationService.exportBatch(resultantMigrationDTO, exportTracker, new ArrayList<>(defectCodes), "NC", businessUnitList);
-        return ListUtils.groupList(list, NcTypDefCdRel::getNcType);
+        return ListUtils.groupList(list, isReadableSetup ? NcTypDefCdRel::getParentRecordBusinessUnitKey : NcTypDefCdRel::getNcType);
     }
 
     private Map<String, List<NcTypDisCdRel>> getDispCodeRelmap(ResultantMigrationDTO resultantMigrationDTO, ExportTracker exportTracker,
-                                                               List<String> ncTypes, List<String> businessUnitList) {
+                                                               List<String> ncTypes, List<String> businessUnitList, boolean isReadableSetup) {
 
         List<NcTypDisCdRel> list = ncTypeDAO.getNcTypeRelData(businessUnitList, ncTypes, "ncType", NcTypDisCdRel.class);
         Set<String> dispCodes = list.stream().map(NcTypDisCdRel::getDisCode).collect(Collectors.toSet());
         gDispCodesMigrationService.exportBatch(resultantMigrationDTO, exportTracker, dispCodes, businessUnitList);
-        return ListUtils.groupList(list, NcTypDisCdRel::getNcType);
+        return ListUtils.groupList(list, isReadableSetup ? NcTypDisCdRel::getParentRecordBusinessUnitKey : NcTypDisCdRel::getNcType);
     }
 
     public void importBatch(ImportTracker importTracker, ResultantMigrationDTO resultantMigrationDTO) {

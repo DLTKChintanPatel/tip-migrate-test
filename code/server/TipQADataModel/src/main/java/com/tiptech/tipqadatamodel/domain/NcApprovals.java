@@ -228,6 +228,10 @@ public class NcApprovals  extends DomainBase {
         this.origBusinessUnit = origBusinessUnit;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return ncType + '-' + businessUnit;
+    }
+
     @Override
     public String toString() {
         return "NcApprovals{" + "ncApprovalsPk=" + ncApprovalsPk + ", ncType=" + ncType + ", approvalGroup=" + approvalGroup + ", disposition=" + disposition + ", asmntOrder=" + asmntOrder + ", applyToWa=" + applyToWa + ", applyToPopup=" + applyToPopup + ", businessUnit=" + businessUnit + ", locateCode=" + locateCode + ", dateModified=" + dateModified + ", whoModified=" + whoModified + ", isEdited=" + isEdited + ", isNew=" + isNew + ", isDelete=" + isDelete + '}';

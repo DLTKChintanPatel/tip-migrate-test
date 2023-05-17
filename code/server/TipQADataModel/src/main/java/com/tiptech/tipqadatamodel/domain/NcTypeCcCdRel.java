@@ -157,6 +157,10 @@ public class NcTypeCcCdRel  extends DomainBase {
         this.dateModified = dateModified;
     }
 
+    public String getParentRecordBusinessUnitKey() {
+        return ncType + '-' + businessUnit;
+    }
+
     
 
 
