@@ -2222,7 +2222,7 @@ public class AccessControlDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"loginId", loginId));
         if (!isNullorEmpty(lastModuleReadParam)) {
             conditions.add(new QueryCondition(ConditionType.GT,lastModuleReadParam, 0L));
-            GMotdLastRead motdLastRead = querySingle(GMotdLastRead.class, conditions);;
+            GMotdLastRead motdLastRead = querySingle(GMotdLastRead.class, conditions);
             if (!isNull(motdLastRead)) {
                 switch (moduleCode) {
                     case "AC":

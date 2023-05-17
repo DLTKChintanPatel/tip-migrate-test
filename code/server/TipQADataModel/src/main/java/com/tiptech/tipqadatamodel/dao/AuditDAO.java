@@ -291,7 +291,7 @@ public class AuditDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
 
-        List<AmRecord> amRecordList =  queryList(AmRecord.class, conditions);;
+        List<AmRecord> amRecordList =  queryList(AmRecord.class, conditions);
         return amRecordList; 
     }
     
@@ -314,7 +314,7 @@ public class AuditDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ,"auditStatus", auditStatus));
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
-        AmRecord amRecord = querySingle(AmRecord.class, conditions);;
+        AmRecord amRecord = querySingle(AmRecord.class, conditions);
        
         return amRecord; 
     }
@@ -332,13 +332,6 @@ public class AuditDAO extends BaseDAO{
     }
     
     public List<AmType> getAmType(String supplierStatus, List<String> businessUnits){
-//        Session session = sessionFactory.getCurrentSession();
-//        Criteria cr = session.createCriteria(AmType.class);
-//        cr.add(Restrictions.disjunction()
-//                .add(Restrictions.eq("VLowRating", supplierStatus))
-//                .add(Restrictions.eq("VHiRating", supplierStatus)));
-//        cr.add(Restrictions.eq("RStatus", "A"));
-//        cr.add(Restrictions.in("businessUnit", businessUnits));
 
         List<QueryCondition> conditions = new ArrayList<>();
         List<QueryCondition> conditionList = new ArrayList<>();
@@ -439,7 +432,7 @@ public class AuditDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
             conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnitList));
             conditions.add(new QueryCondition(ConditionType.IN,"auditTypeCode", auditTypesToEdit));
-            amTypeRecord =  queryList(AmType.class, conditions);;
+            amTypeRecord =  queryList(AmType.class, conditions);
         } catch (Exception ex) {
             StringBuilder strBuild = new StringBuilder(150);
             strBuild.append("Exception occured while trying to extract AM types for editing.")
@@ -480,7 +473,7 @@ public class AuditDAO extends BaseDAO{
             }
             conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnit));
 
-            amTypeRecord =  queryList(AmType.class, conditions);;
+            amTypeRecord =  queryList(AmType.class, conditions);
         } catch (Exception ex) {
             StringBuilder strBuild = new StringBuilder(150);
             strBuild.append("Exception occured while trying to extract AM types for editing.")
