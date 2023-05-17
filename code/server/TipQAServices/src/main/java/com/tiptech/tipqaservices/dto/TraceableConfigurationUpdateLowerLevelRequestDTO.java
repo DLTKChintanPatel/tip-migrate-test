@@ -15,6 +15,8 @@ public class TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseReques
     private List<LowerConfigurationDTO> lowerConfigurationList;
     private String allocationStatus;
     private boolean fromTransactMaterial;
+    private String gLotLocatorId;
+    private BigDecimal issuedQuantity;
     private String reasonCode;
 
     public String getBusinessUnit() {
@@ -72,6 +74,14 @@ public class TraceableConfigurationUpdateLowerLevelRequestDTO extends BaseReques
     public void setFromTransactMaterial(boolean fromTransactMaterial) {
         this.fromTransactMaterial = fromTransactMaterial;
     }
+
+    public String getgLotLocatorId() {return gLotLocatorId;}
+
+    public void setgLotLocatorId(String gLotLocatorId) {this.gLotLocatorId = gLotLocatorId;}
+
+    public BigDecimal getIssuedQuantity() {return issuedQuantity;}
+
+    public void setIssuedQuantity(BigDecimal issuedQuantity) {this.issuedQuantity = issuedQuantity;}
 
     public String getReasonCode() {
         return reasonCode;
