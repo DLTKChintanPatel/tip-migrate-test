@@ -101,7 +101,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     isCopyStepOperation: boolean;
     assignSerialPkList: any;
     serialOperationStepRelationList: any;
-    inputSerial: any;
     stepQuantity: any;
     prevStepQuantity: any;
     assignedSerialNumbersGridData: any;
@@ -549,6 +548,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.isCopyStepOperation = false;
         this.assignSerialPkList = [];
         this.stepsToCopy = [];
+        this.serialNumbersGridContainer = "serialNumbersGridContainer";
+        this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
 
     }
 
@@ -998,6 +999,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             if (self.opRecordedEdited) {
                 self.isAutoSaving = true;
                 self.saveStepRelation(e.selectedRowsData[0]);
+                self.loadAssignedSerialNumbersForOperationStep();
+
             } else {
                 self.updateSelectedData(e.selectedRowsData[0], self);
             }
@@ -1006,7 +1009,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.getSpecificInstructionList(self.selectedStep);
-                this.loadAssignedSerialNumbersForOperationStep();
             }
         };
 
@@ -1408,8 +1410,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                             this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
                             this.domain.workInstructions.selectedOperationStep = this.selectedStep;
                             this.newRec = this.selectedStepIndex;
+                            this.loadAssignedSerialNumbersForOperationStep();
                         }
-                        this.loadAssignedSerialNumbersForOperationStep();
 
                     }
                 });
@@ -1702,6 +1704,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     initSelectStepModalForCopySteps(selectedData) {
         this.selectCopyStepsGridData = selectedData.operationSteps ? selectedData.operationSteps : [];
         this.stepQuantity = this.domain.workInstructions.selectedWo.orderQty;
+        this.prevStepQuantity = this.stepQuantity;
         if (this.selectCopyStepsGridData.length !== 0) {
             this.selectCopyStepsGridData.forEach(record => record.stepQty = this.stepQuantity);
         }
@@ -2228,15 +2231,16 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     showSerialNumbersModal() {
-        this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
+        let dataGrid = getGridInstance(this.serialNumbersGridContainer);
+        dataGrid.refresh();
+        dataGrid.repaint()
         showModal("#serialNumbersModal");
     }
 
-    serialNumbersModalClickOk() {
-      hideModal("#serialNumbersModal");
-    }
+
 
     loadAssignedSerialNumbersForOperationStep() {
+        this.hasDestroyedSerial = false;
         if (this.domain.workInstructions && this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.workOrder) {
             let params = {
                 "workOrder":     this.domain.workInstructions.selectedWo.workOrder,
@@ -2276,15 +2280,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
-        gridConfig.onSelectionChanged = ( selectedRows ) => {
-            if (selectedRows.selectedRowsData.length > 0) {
-                this.productIdentReport.labelOption = "S";
-                this.productIdentReport.optionDisabled = false;
-            } else {
-                this.productIdentReport.labelOption = "Q";
-                this.productIdentReport.optionDisabled = true;
-            }
-        };
+       
         return gridConfig;
     }
 
@@ -2308,6 +2304,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "cellTemplate": function (container, options) {
                     if (options.data.isScrapped) {
                         container.addClass('tip-red-background');
+                        self.hasDestroyedSerial = true;
                     }
                     container[0].innerText = options.data.serialNum ? options.data.serialNum : "";
                 }
@@ -2416,9 +2413,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (assignedSerialLength !== stepQty) {
             this.warningMessage = this.getVariMessage("NUMBER_OF_SELECTED_SERIAL_NUMBERS_NOT_EQUAL_STEP_QTY");
             this.warningMessage = this.warningMessage.replace("%1%", stepQty);
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => showModal("#serialCompletionModal"));
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
+            showModal("#serialCompletionModal");
             return true;
         }
     }
@@ -2453,6 +2451,38 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     };
                     this.serialOperationStepRelationList.push(serialOperationStepRelation);
                 }
+            }
+        }
+    }
+
+    inputSerial() {
+        var found = false;
+        var selectedOpts = $('#assignedSerial option');
+        for (var i = 0; i < selectedOpts.length; i++) {
+            if (selectedOpts[i].value === $('#inputAssignedSerial').val()) {
+                found = true;
+                this.manageAssignedUnassignedSerialsInput(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts[i]);
+                $('#inputAssignedSerial').val("");
+            }
+        }
+        if (found === false) {
+            selectedOpts = $('#unassignedSerial option');
+            for (i = 0; i < selectedOpts.length; i++) {
+                if (selectedOpts[i].value === $('#inputAssignedSerial').val()) {
+                    found = true;
+                    this.manageAssignedUnassignedSerialsInput(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts[i]);
+                    $('#inputAssignedSerial').val("");
+                }
+            }
+        }
+    }
+
+    manageAssignedUnassignedSerialsInput(arrayFrom, arrayTo, selectedOpts) {
+        if (selectedOpts) {
+            let elementIndex = arrayFrom.indexOf(selectedOpts.value);
+            if (elementIndex > -1) {
+                arrayTo.push(arrayFrom[elementIndex]);
+                arrayFrom.splice(elementIndex, 1);
             }
         }
     }
