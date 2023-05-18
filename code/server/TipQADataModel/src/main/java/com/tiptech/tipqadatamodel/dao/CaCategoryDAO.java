@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.CaCategory;
 
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
+import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
@@ -30,8 +31,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.*;
 
 
 /**
@@ -99,22 +99,58 @@ public class CaCategoryDAO extends BaseDAO {
     }
 
     public List<CaCategory> getCaCategories (List<String> businessUnitList, String caType, String useCaToCategory){
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<CaCategory> criteria = builder.createQuery(CaCategory.class);
+        Root<CaCategory> root = criteria.from(CaCategory.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        Subquery<String> subquery = criteria.subquery(String.class);
+        Root<CaTypeCategoryCdRel> subRoot = subquery.from(CaTypeCategoryCdRel.class);
+
+        if(useCaToCategory.equalsIgnoreCase("T")){
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
+            subPredicates.add(builder.equal(subRoot.get("caType"), caType));
+
+            subquery.select(subRoot.get("caCategory"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("caCategory"));
+            predicates.add(builder.in(root.get("caCategory")).value(subquery));
+        }
+
+
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("caCategory")));
+        List<CaCategory> caCategoryList = session.createQuery(criteria).getResultList();
+
+        return caCategoryList;
+
+        /*
         List<QueryCondition> conditions = new ArrayList<>();
         List<OrderCondition> orders = new ArrayList<>();
         if(useCaToCategory.equalsIgnoreCase("T")){
-            /* todo: need R&D add DetachedCriteria to conditions.
             DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeCategoryCdRel.class);
             detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
             detachedCr.add(Restrictions.eq("caType", caType));
             detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("caCategory")));
             cr.add(Subqueries.propertyIn("caCategory", detachedCr));
-            */
+
         }
         conditions.add(new QueryCondition(ConditionType.LIKE, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.LIKE, "RStatus", "A"));
         orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "caCategory"));
         return queryList(CaCategory.class, conditions, orders);
+
+         */
     }
+
 
 
 }
