@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.BaseCursorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
@@ -870,13 +871,7 @@ public class ImportExportBuSettingsService {
     }
 
     public byte[] getAPQTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker)throws Exception {
-        List businessUnitList = new ArrayList();
-        if ("C".equals(req.getSelectedExportOption())) {
-            businessUnitList.add(req.getBusinessUnit());
-        } else {
-            BusinessUnitListResponseDTO businessUnitObjectList = businessUnitService.getAllBusinessUnitList();
-            businessUnitList.addAll(businessUnitObjectList.getBusinessUnitList().stream().map(item->item.getBusinessUnit()).toList());
-        }
+        List businessUnitList = getBusinessUnitListForReadableSetups(req);
 
         ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
         apqTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getApqTypeList()),
@@ -893,16 +888,8 @@ public class ImportExportBuSettingsService {
             populateSheetWithDataList(workbook, "Task Plan Template List", Arrays.asList(apqType.getApqTaskPlanTmpltList().toArray()));
             populateSheetWithDataList(workbook, "Report Type", Arrays.asList(apqType.getApqTypeRptTypeRelList().toArray()));
 
+            createByteDataForReadableSetups(workbook);
 
-            File currDir = new File(".");
-            String path = currDir.getAbsolutePath();
-            String fileLocation = path.substring(0, path.length() - 1) + "temp.xls";
-
-            FileOutputStream outputStream = new FileOutputStream(fileLocation);
-            workbook.write(outputStream);
-
-            File zipFile = new File(fileLocation);
-            zipByteArr = Files.readAllBytes(zipFile.toPath());
             workbook.close();
 
 //            FileUtils.delete(zipFile);
@@ -911,6 +898,33 @@ public class ImportExportBuSettingsService {
 
         return zipByteArr;
     }
+
+    private byte[] createByteDataForReadableSetups(Workbook workbook) throws Exception {
+        File currDir = new File(".");
+        String path = currDir.getAbsolutePath();
+        String fileLocation = path.substring(0, path.length() - 1) + "temp.xls";
+
+        FileOutputStream outputStream = new FileOutputStream(fileLocation);
+        workbook.write(outputStream);
+
+        File zipFile = new File(fileLocation);
+//        zipByteArr = Files.readAllBytes(zipFile.toPath());
+
+        return Files.readAllBytes(zipFile.toPath());
+    }
+
+    private List<String> getBusinessUnitListForReadableSetups(RefactorBuSettingsRequestDTO req) throws Exception {
+        List<String> businessUnitList = new ArrayList();
+        if ("C".equals(req.getSelectedExportOption())) {
+            businessUnitList.add(req.getBusinessUnit());
+        } else {
+            List<BusinessUnitDTO> businessUnitObjectList = businessUnitService.getAllBusinessUnitList().getBusinessUnitList();
+            businessUnitList.addAll(businessUnitObjectList.stream().map(item->item.getBusinessUnit()).toList());
+        }
+
+        return businessUnitList;
+    }
+
 
     private void populateSheetWithData(Workbook workbook, String sheetName, Object dataObject) throws Exception {
         List<Object> dataObjects = new ArrayList<>();
