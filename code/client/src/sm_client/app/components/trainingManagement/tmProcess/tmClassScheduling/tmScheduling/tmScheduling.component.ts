@@ -364,7 +364,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     this.showMessageBox('DUPLICATE_PERSONNEL_ID_EXIST', MESSAGE_DIALOG_BOX.OK);
                     this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingListData);
                 } else if (!keyData.personnelId || keyData.personnelId == "") {
-                    this.showMessageBox('PERSONNEL_ID_CAN_NOT_BE_BLANKe', MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox('PERSONNEL_ID_CAN_NOT_BE_BLANK', MESSAGE_DIALOG_BOX.OK);
                     this.domain.currentSelectedRecord.tmSchedulingDTO = lodash.cloneDeep(this.originalClassSchedulingListData);
                 }
             });
