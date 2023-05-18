@@ -213,7 +213,7 @@ public class BaseDAO {
     }
 
     public enum ConditionType {
-        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL, GE, GT, LE, LT,// NOT,
+        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL, GE, GT, LE, LT, ILIKE// NOT,
     }
 
     public static class QueryCondition {
@@ -306,6 +306,8 @@ public class BaseDAO {
             case LT:
                 comparable = ( Comparable ) queryCondition.fieldValue;
                 return builder.lessThan(getExpressionConsideringCompositeId(queryCondition, root), comparable);
+            case ILIKE:
+                return builder.like(builder.lower(getExpressionConsideringCompositeId(queryCondition, root)), queryCondition.fieldValue.toString().toLowerCase());
             default:
                 return null;
         }
