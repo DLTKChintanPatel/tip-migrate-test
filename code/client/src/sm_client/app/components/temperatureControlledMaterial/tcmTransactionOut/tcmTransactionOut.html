@@ -413,7 +413,7 @@
     </div>
 </div>
 
-<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFindClickOK($event)"></tip-work-order-find-form>
+<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClickedMultiple)="selectWorkOrderFindClickOK($event)"></tip-work-order-find-form>
 <tip-inventory-item-number-find-form [lang]="vari[0]" *ngIf="inventoryItemNumberFindForm.componentLoaded" (onOkClicked)="selectInventoryItemNumberFindClickOK($event)"></tip-inventory-item-number-find-form>
 <tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
 <tip-download-file [vari]="vari[0]"></tip-download-file>

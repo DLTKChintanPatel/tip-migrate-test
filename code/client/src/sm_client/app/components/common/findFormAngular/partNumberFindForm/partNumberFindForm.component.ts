@@ -244,6 +244,7 @@ export class PartNumberFindFormComponent implements OnInit {
     clearFields() {
         this.findFormData = {};
         this.gridInfo.gridData = [];
+        this.handleParameterConditions(this.params);
     }
 
     showFindForm(multiSelect?: boolean, params?: any) {

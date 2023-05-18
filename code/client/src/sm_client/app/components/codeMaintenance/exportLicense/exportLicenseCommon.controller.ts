@@ -13,6 +13,7 @@ import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ExportLicenseGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetResponseDTO.model';
+import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
 
 export class ExportLicenseCommonController extends BaseComponentController {
     exportLicenseService: any;
@@ -123,6 +124,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
                         this.updateRecordInGrid(data.exportLicenseRecord, this.filterBy.bind(this));
                         this.changeRecordTo(data.exportLicenseRecord);
                         this.domain.clearFlags();
+                        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                     }
                 });
     }
@@ -138,7 +140,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
 
     recordChanged(record: AcExportLicense) {
         this.domain.record = record;
-        this.domain.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) || this.domain.getCurrentSelectedRecord().RStatus != "A";
+        this.domain.readOnly = this.domain.isViewOnly() ||  (!this.domain.isNewRecord() && (this.domain.isNewRecord() || this.domain.getCurrentSelectedRecord().RStatus != "A"));
     }
 
     updateRecordInGrid(record: any, filterBy: Function) {
