@@ -2802,7 +2802,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                  
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    
+                    ($(this.forcePasswordModal.nativeElement) as any).modal('hide');
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetraceableconfiguration")) {
                         this.tipSharedService.uiRouter.stateService.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval' );
                     } else {
