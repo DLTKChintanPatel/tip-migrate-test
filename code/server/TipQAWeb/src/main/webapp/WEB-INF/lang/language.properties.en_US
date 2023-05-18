@@ -11661,3 +11661,4 @@ REASON_CODE_MODAL_TITLE=Please enter a Reason Code for this De-Allocation
 SELECT_REASON_CODE=Please select a Reason Code before continuing.
 BU_TAB_CLOSE_GENERAL_HINT=Please review and close all other open TIPQA/SFE browser tabs before continuing as there is the potential to present incorrect records or corrupt edit data.
 CM_TASK_PLAN_COMPLETION_FAILED_MSG = You do not have proper security to complete one of the tasks.
+REACTIVATE_KEYWORD_CONFIRM=This keyword is currently inactive. Would you like to reactivate?
