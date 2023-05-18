@@ -11,19 +11,18 @@ import com.tiptech.tipqadatamodel.domain.ChTypeToCause;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.NcTypeCcCdRel;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,59 +36,94 @@ public class GCauseCodesDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
-    
-     public List<GCauseCodes> getCaCauseCodesForCa (List<String> businessUnitList, String caType, String useCaToCc){
+
+    public List<GCauseCodes> getCaCauseCodesForCa (List<String> businessUnitList, String caType, String useCaToCc){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCauseCodes.class);
-        if(useCaToCc.equalsIgnoreCase("T")){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeCcCdRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("caType", caType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("causeCode")));
-            cr.add(Subqueries.propertyIn("causeCode", detachedCr));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCauseCodes> criteria = builder.createQuery(GCauseCodes.class);
+        Root<GCauseCodes> root = criteria.from(GCauseCodes.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        if ("T".equalsIgnoreCase(useCaToCc)) {
+            Subquery<String> subquery = criteria.subquery(String.class);
+            Root<CaTypeCcCdRel> subRoot = subquery.from(CaTypeCcCdRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
+            subPredicates.add(builder.equal(subRoot.get("caType"), caType));
+            subquery.select(subRoot.get("causeCode"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("causeCode"));
+            predicates.add(builder.in(root.get("causeCode")).value(subquery));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("caTrace","T"));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("causeCode"));
-        List<GCauseCodes> CaCauseCodes = cr.list();   
-        return CaCauseCodes;
-      }
-     
-     public List<GCauseCodes> getCauseCodesForNc(List<String> businessUnitList, String ncType, String useNcToCc){
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("caTrace"), "T"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("causeCode")));
+        List<GCauseCodes> response = session.createQuery(criteria).getResultList();
+        return response;
+    }
+
+    public List<GCauseCodes> getCauseCodesForNc(List<String> businessUnitList, String ncType, String useNcToCc){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCauseCodes.class);
-        if ("T".equalsIgnoreCase(useNcToCc)){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(NcTypeCcCdRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("ncType", ncType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("causeCode")));
-            cr.add(Subqueries.propertyIn("causeCode", detachedCr));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCauseCodes> criteria = builder.createQuery(GCauseCodes.class);
+        Root<GCauseCodes> root = criteria.from(GCauseCodes.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        if ("T".equalsIgnoreCase(useNcToCc)) {
+            Subquery<String> subquery = criteria.subquery(String.class);
+            Root<NcTypeCcCdRel> subRoot = subquery.from(NcTypeCcCdRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
+            subPredicates.add(builder.equal(subRoot.get("ncType"), ncType));
+            subquery.select(subRoot.get("causeCode"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("causeCode"));
+            predicates.add(builder.in(root.get("causeCode")).value(subquery));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-//        cr.add(Restrictions.eq("ncTrace","T")); Issue # 37119
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("causeCode"));
-        List<GCauseCodes> causeCodesForNc = cr.list();   
-        return causeCodesForNc;
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("causeCode")));
+        List<GCauseCodes> response = session.createQuery(criteria).getResultList();
+        return response;
     }
      
     public List<GCauseCodes> getCuaseCodeForCh(List<String> businessUnits, String chType, String useChTypeRel){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCauseCodes.class);
-        if ("T".equalsIgnoreCase(useChTypeRel)){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(ChTypeToCause.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnits));
-            detachedCr.add(Restrictions.eq("chType", chType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("causeCode")));
-            cr.add(Subqueries.propertyIn("causeCode", detachedCr));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCauseCodes> criteria = builder.createQuery(GCauseCodes.class);
+        Root<GCauseCodes> root = criteria.from(GCauseCodes.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        if ("T".equalsIgnoreCase(useChTypeRel)) {
+            Subquery<String> subquery = criteria.subquery(String.class);
+            Root<ChTypeToCause> subRoot = subquery.from(ChTypeToCause.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnits));
+            subPredicates.add(builder.equal(subRoot.get("chType"), chType));
+            subquery.select(subRoot.get("causeCode"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("causeCode"));
+            predicates.add(builder.in(root.get("causeCode")).value(subquery));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("chTrace","T"));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder(Order.asc("causeCode"));
-        List<GCauseCodes> causeCodesBasedOnChType = cr.list();   
-        return causeCodesBasedOnChType;
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnits));
+        predicates.add(builder.equal(root.get("chTrace"), "T"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root)
+                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
+                .orderBy(builder.asc(root.get("causeCode")));
+        List<GCauseCodes> response = session.createQuery(criteria).getResultList();
+        return response;
     }
      
     public GCauseCodes getCauseCode(String causeCode, List<String> businessUnitList){

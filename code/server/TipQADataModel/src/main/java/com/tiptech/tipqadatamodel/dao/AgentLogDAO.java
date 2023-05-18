@@ -75,7 +75,7 @@ public class AgentLogDAO extends BaseDAO {
             sql.append(" FETCH NEXT 100000 ROWS ONLY ");
         }
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
         query.setParameter("processType", processType);
@@ -108,7 +108,7 @@ public class AgentLogDAO extends BaseDAO {
 		sql.append("  and PROCESS_TYPE = :processType ");
 		sql.append("  and AGENT_TYPE = :agentType ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
         query.setParameter("processType", processType);
@@ -223,7 +223,7 @@ public class AgentLogDAO extends BaseDAO {
 		sql.append(" order by LOG_ID_FOR_EACH_RUN DESC, LOG_ID DESC, LOG_DATE DESC ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
         query.setParameter("processType", processType);

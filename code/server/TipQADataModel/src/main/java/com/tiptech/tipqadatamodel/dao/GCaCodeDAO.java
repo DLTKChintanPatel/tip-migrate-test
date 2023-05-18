@@ -13,16 +13,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.DetachedCriteria;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.persistence.criteria.Subquery;
 
 /**
  *
@@ -34,22 +35,33 @@ public class GCaCodeDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     public List<GCaCode> getCaCodeForCa (List<String> businessUnitList, String caType, String useCaToCa){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GCaCode.class);
-        if(useCaToCa.equalsIgnoreCase("T")){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeCaCdRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("caType", caType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("correctCode")));
-            cr.add(Subqueries.propertyIn("correctCode", detachedCr));
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GCaCode> criteria = builder.createQuery(GCaCode.class);
+        Root<GCaCode> root = criteria.from(GCaCode.class);
+        List<Predicate> predicates = new ArrayList<>();
+
+        if (useCaToCa.equalsIgnoreCase("T")) {
+            Subquery<String> subquery = criteria.subquery(String.class);
+            Root<CaTypeCaCdRel> subRoot = subquery.from(CaTypeCaCdRel.class);
+            List<Predicate> subPredicates = new ArrayList<>();
+            subPredicates.add(builder.in(subRoot.get("businessUnit")).value(businessUnitList));
+            subPredicates.add(builder.equal(subRoot.get("caType"), caType));
+            subquery.select(subRoot.get("correctCode"))
+                    .where(builder.and(subPredicates.toArray(new Predicate[subPredicates.size()])))
+                    .groupBy(subRoot.get("correctCode"));
+            predicates.add(builder.in(root.get("correctCode")).value(subquery));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("caTrace","T"));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        List<GCaCode> CaCode = cr.list();   
-        return CaCode;
+
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.equal(root.get("caTrace"), "T"));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GCaCode> response = session.createQuery(criteria).getResultList();
+        return response;
     }
     
     public List<GCaCode> getCaCodeForNc (List<String> businessUnitList){

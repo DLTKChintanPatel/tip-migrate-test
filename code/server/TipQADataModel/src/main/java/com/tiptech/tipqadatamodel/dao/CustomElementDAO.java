@@ -886,9 +886,9 @@ public class CustomElementDAO extends BaseDAO {
     
     public GUiElements getUiElementByPk(Session session, long elementPk) {
         logger.error("TWJ-8760: Starting  getUiElementByPk ");
-        Criteria cr = session.createCriteria(GUiElements.class);
-        cr.add(Restrictions.eq("GUiElementsPk", elementPk));
-        GUiElements result = (GUiElements) cr.uniqueResult();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"GUiElementsPk", elementPk));
+        GUiElements result = querySingle(GUiElements.class, conditions);
         logger.error("TWJ-8760: End of getUiElementByPk ");
         return result;
     }
@@ -915,9 +915,9 @@ public class CustomElementDAO extends BaseDAO {
     
     public List<GUiElements> getAllElementsByPk(Session session, List<Long> gUiElementsPk) {
         logger.error("TWJ-8760: Starting  getAllElementsByPk ");
-        Criteria cr = session.createCriteria(GUiElements.class);
-        cr.add(Restrictions.in("GUiElementsPk", gUiElementsPk));
-        List<GUiElements> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN,"GUiElementsPk", gUiElementsPk));
+        List<GUiElements> result = queryList(GUiElements.class, conditions);
         logger.error("TWJ-8760: End of getAllElementsByPk ");
         return result;
     }
@@ -953,11 +953,12 @@ public class CustomElementDAO extends BaseDAO {
     
     public List<GUiElementsRevisions> getAllElementsPkByModuleSn(Session session, long moduleSn, String businessUnit, String moduleName) {
         logger.error("TWJ-8760: Starting  getAllElementsPkByModuleSn ");
-        Criteria cr = session.createCriteria(GUiElementsRevisions.class);
-        cr.add(Restrictions.eq("moduleSn", moduleSn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("moduleName", moduleName));
-        List<GUiElementsRevisions> result = cr.list();
+        //marker
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"moduleSn", moduleSn, "gUiElementsRevisionsId"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit, "gUiElementsRevisionsId"));
+        conditions.add(new QueryCondition(ConditionType.EQ,"moduleName", moduleName, "gUiElementsRevisionsId"));
+        List<GUiElementsRevisions> result = queryList(GUiElementsRevisions.class, conditions);
         logger.error("TWJ-8760: End of getAllElementsPkByModuleSn ");
         return result;
     }
@@ -1289,23 +1290,24 @@ public class CustomElementDAO extends BaseDAO {
     
     public List<GUiRecordsToElements> getElementsByCustomRecord(Session session, long guiCustomRecordsPk, String screenName) {
         logger.error("TWJ-8760: Starting  getElementsByCustomRecord ");
-        Criteria cr = session.createCriteria(GUiRecordsToElements.class);
-        cr.add(Restrictions.eq("GUiCustomRecordsPk", guiCustomRecordsPk));
+        List<QueryCondition> conditions = new ArrayList();
+       // Criteria cr = session.createCriteria(GUiRecordsToElements.class);
+        conditions.add(new QueryCondition(ConditionType.EQ,"GUiCustomRecordsPk", guiCustomRecordsPk, "gUiElementsRevisionsId"));
         //Screen name will be null for operation code. In NC screen name would be any tab e.g. ncIdentification
         if( !isNullorEmpty(screenName) ) {
-            cr.add(Restrictions.eq("screenName", screenName));
+            conditions.add(new QueryCondition(ConditionType.EQ,"screenName", screenName, "gUiElementsRevisionsId"));
         }
-        List<GUiRecordsToElements> result = cr.list();
+        List<GUiRecordsToElements> result = queryList(GUiRecordsToElements.class, conditions);
         logger.error("TWJ-8760: End of getElementsByCustomRecord ");
         return result;
     }
     
     public List<GUiElements> getSegmentAuditTrail(long elementId) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUiElements.class);
-        cr.add(Restrictions.eq("elementId", elementId));
-        cr.addOrder(Order.desc("revision"));
-        List<GUiElements> result = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"elementId", elementId));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "revision"));
+        List<GUiElements> result = queryList(GUiElements.class, conditions, orderConditions);
         return result;
     }
     
@@ -2180,7 +2182,7 @@ public class CustomElementDAO extends BaseDAO {
         sql.append(" where SNSN = :snsn ");
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT ");
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("snsn", snsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         Number result = (Number) query.uniqueResult();

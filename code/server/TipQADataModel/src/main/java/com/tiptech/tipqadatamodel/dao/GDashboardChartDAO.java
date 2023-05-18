@@ -17,18 +17,18 @@ import com.tiptech.tipqadatamodel.dto.DashboardFieldDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Hibernate;
-import org.hibernate.Query;
-import org.hibernate.SQLQuery;
+import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
 import org.hibernate.Session;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
 import org.hibernate.transform.Transformers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -104,22 +104,19 @@ public class GDashboardChartDAO extends BaseDAO {
 
     public List<GDashboardChart> getSupplierCharts() {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDashboardChart.class);
-
-        cr.add(
-                Restrictions.and(
-                        Restrictions.eq("rStatus", "A"),
-                        Restrictions.eq("supplierDashboard", "T")));
-        return cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "supplierDashboard", "T"));
+        return queryList(GDashboardChart.class, conditions, session);
     }
 
     public List<GDashboardChart> getCharts(boolean activeOnly){
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDashboardChart.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if (activeOnly) {
-            cr.add(Restrictions.eq("rStatus", "A"));
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         }
-        return  cr.list();
+        return queryList(GDashboardChart.class, conditions, session);
     }
 
     public boolean disableChart(Long chartId) {
@@ -136,10 +133,10 @@ public class GDashboardChartDAO extends BaseDAO {
 
     public GDashboardChart getChart(Long chartId) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDashboardChart.class);
-        cr.add(Restrictions.eq("gDashboardChartPK", chartId));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gDashboardChartPK", chartId));
 
-        return (GDashboardChart)cr.uniqueResult();
+        return querySingle(session, GDashboardChart.class, conditions);
     }
 
     public boolean saveChart(DashboardQueryDTO request, String loginId) {
@@ -177,44 +174,16 @@ public class GDashboardChartDAO extends BaseDAO {
 
     public List<String> getQueryTypes() {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(QTypeFields.class)
-                .setProjection(Projections.projectionList()
-                        .add(Projections.groupProperty("qType")));
-        return cr.list();
-    }
-
-    public List<DashboardFieldDTO> getFieldsForQueryType(String queryType) {
-        Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder();
-        sql.append("SELECT Q_FIELD.* FROM Q_FIELD JOIN Q_TYPE_FIELDS ON Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID");
-        sql.append("WHERE Q_TYPE_FIELDS.Q_TYPE =:Q_TYPE");
-        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-        sqlQuery.setParameter("Q_TYPE", queryType);
-
-        sqlQuery.setResultTransformer(Transformers.aliasToBean(QField.class));
-
-        List<QField> listOfDashboardFields = sqlQuery.list();
-        Iterator<QField> itr = listOfDashboardFields.iterator();
-        DashboardFieldDTO dashBoardDto = null;
-        List<DashboardFieldDTO> fieldsForQueryType = new ArrayList<>();
-        QField qField = null;
-        while (itr.hasNext()) {
-            dashBoardDto = new DashboardFieldDTO();
-            qField = itr.next();
-            dashBoardDto.setId((int) qField.getId());
-            dashBoardDto.setDisplayName(qField.getDisplayKey());
-            dashBoardDto.setDbField(qField.getDbField());
-            dashBoardDto.setOpType(qField.getqOpGroupName());
-            fieldsForQueryType.add(dashBoardDto);
-        }
-        return fieldsForQueryType;
-
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<String> criteria = builder.createQuery(String.class);
+        Root<QTypeFields> root = criteria.from(QTypeFields.class);
+        criteria.select(root.get("qType")).groupBy(root.get("qType"));
+        return session.createQuery(criteria).getResultList();
     }
 
     public List<QOperation> getFieldOperators() {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(QOperation.class);
-        return cr.list();
+        return queryList(QOperation.class, new ArrayList<>(), session);
     }
 
     public Long addChartMapping(GDashboardUserWeb userChart) {

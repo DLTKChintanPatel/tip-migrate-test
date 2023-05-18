@@ -395,6 +395,16 @@ public class BaseDAO {
         return createQuery(domain, conditions, session).uniqueResult();
     }
 
+    public <T> T querySingle(Class<T> domain, List<QueryCondition> conditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        Session session = sessionFactory.getCurrentSession();
+        return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+    }
+
+    public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+    }
+
+
     private <T> org.hibernate.query.Query<T> createQuery(Class<T> domain, List<QueryCondition> conditions, Session session) {
         return createQuery(domain, conditions, session, null);
     }
