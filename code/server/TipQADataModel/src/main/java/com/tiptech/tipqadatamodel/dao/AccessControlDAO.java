@@ -2292,8 +2292,9 @@ public class AccessControlDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.GE,"expireDate", dateUtils.getCurrentUTCDate()));
 
         // and ((readEveryLogin = T) OR (motdSN > topSN))
+        //TODO(TWJ-5998): HAVE to change (Nested AND/OR operation)
        //cr.add(Restrictions.and(Restrictions.or(Restrictions.eq("readEveryLogin", "T"), Restrictions.gt("motdSn", topSN))));
-       // conditions.add(new GroupQueryCondition(GroupCondtionOperationType.AND));
+
         if (!isNullorEmpty(moduleParam)) {
             conditions.add(new QueryCondition(ConditionType.EQ,moduleParam, "T"));
             orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "motdSn"));

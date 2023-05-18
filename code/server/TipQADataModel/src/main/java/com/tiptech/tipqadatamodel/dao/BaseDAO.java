@@ -537,7 +537,7 @@ public class BaseDAO {
         return isSuccess;
     }
 
-    public List<Object[]> getQueryResultFromERP(SQLQuery query, Date lastRan, AgentInfoDTO agentInfo) {
+    public List<Object[]> getQueryResultFromERP(NativeQuery query, Date lastRan, AgentInfoDTO agentInfo) {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
         if("MSSQL".equals(databaseType)) {
@@ -549,7 +549,7 @@ public class BaseDAO {
         return query.list();
     }
 
-    public List<Object[]> getQueryResultFromERP(SQLQuery query, Map<String, Object> queryParams, AgentInfoDTO agentInfo) {
+    public List<Object[]> getQueryResultFromERP(NativeQuery query, Map<String, Object> queryParams, AgentInfoDTO agentInfo) {
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
         String databaseType = (interfaceProfile == null) ? null : interfaceProfile.getInterfaceDbType();
         for(String queryParamName : queryParams.keySet()) {
