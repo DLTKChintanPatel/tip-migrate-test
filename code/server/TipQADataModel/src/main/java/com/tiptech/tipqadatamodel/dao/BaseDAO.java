@@ -213,7 +213,7 @@ public class BaseDAO {
     }
 
     public enum ConditionType {
-        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL, GE, GT, LE, LT, ILIKE// NOT,
+        NULL, EQ, IN, LIKE, NE, NOT_IN, NOT_NULL, GE, GT, LE, LT, ILIKE, IEQ// NOT,
     }
 
     public static class QueryCondition {
@@ -308,6 +308,8 @@ public class BaseDAO {
                 return builder.lessThan(getExpressionConsideringCompositeId(queryCondition, root), comparable);
             case ILIKE:
                 return builder.like(builder.lower(getExpressionConsideringCompositeId(queryCondition, root)), queryCondition.fieldValue.toString().toLowerCase());
+            case IEQ:
+                return builder.equal(builder.lower(getExpressionConsideringCompositeId(queryCondition, root)), queryCondition.fieldValue.toString().toLowerCase());
             default:
                 return null;
         }
@@ -413,10 +415,13 @@ public class BaseDAO {
         return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
     }
 
-    public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions, List<GroupQueryCondition> groupQueryConditionsList) {
-        return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+    public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orderConditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        if(orderConditions != null) {
+            return createQuery(domain, conditions, orderConditions, session, groupQueryConditionsList).uniqueResult();
+        } else {
+            return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+        }
     }
-
 
     private <T> org.hibernate.query.Query<T> createQuery(Class<T> domain, List<QueryCondition> conditions, Session session) {
         return createQuery(domain, conditions, session, null);
