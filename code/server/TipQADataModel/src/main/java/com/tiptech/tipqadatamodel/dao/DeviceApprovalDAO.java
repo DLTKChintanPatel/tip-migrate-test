@@ -15,11 +15,11 @@ import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,7 +39,7 @@ import static java.util.Objects.isNull;
  */
 @Repository(value = "DeviceApprovalDAO")
 @Transactional
-public class DeviceApprovalDAO {
+public class DeviceApprovalDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -51,95 +51,115 @@ public class DeviceApprovalDAO {
 
 //    public DeviceApprovalResponseDTO getDeviceApproval(DeviceApprovalRequestDTO aRequest) throws SQLException {
     public SnUpperLevel getSnUpperLevel(DeviceApprovalRequestDTO aRequest, boolean isNested, SnSetupDTO snSetup) throws SQLException {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("ulPartNumber", aRequest.getPartNumber()));
-        cr.add(Restrictions.eq("businessUnit", aRequest.getBusinessUnit()));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        cr.addOrder( Order.asc("ulSerialNumber"));
-        cr.addOrder( Order.asc("ulPartNumber"));
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulPartNumber", aRequest.getPartNumber()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", aRequest.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "ulSerialNumber"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "ulPartNumber"));
+
 
         // We do actually need to check for (field = "" or field is null), as
         //  some places may have either value.
         if (nullOrEmpty(aRequest.getSerialNumber())) {
-            cr.add(Restrictions.or(Restrictions.isNull("ulSerialNumber"), Restrictions.eq("ulSerialNumber", "")));
+            GroupQueryCondition grpQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+            grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL,"ulSerialNumber", null));
+            grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"ulSerialNumber", ""));
+            groupQueryConditionList.add(grpQueryCondition);
         } else {
-            cr.add(Restrictions.eq("ulSerialNumber", aRequest.getSerialNumber()));
+            conditions.add(new QueryCondition(ConditionType.EQ, "ulSerialNumber", aRequest.getSerialNumber()));
         }
         // Only check WO if it's the root Upperlevel, or there is no serial
         if (!isNested || nullOrEmpty(aRequest.getSerialNumber())) {
             if (!isNested && nullOrEmpty(aRequest.getOrderNum())) {
-                cr.add(Restrictions.or(Restrictions.isNull("workOrder"), Restrictions.eq("workOrder", ""), Restrictions.eq("workOrder", snSetup.getSubstWorkOrder())));
+                GroupQueryCondition grpQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL,"workOrder", null));
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"workOrder", ""));
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"workOrder", snSetup.getSubstWorkOrder()));
+                groupQueryConditionList.add(grpQueryCondition);
             } else if(aRequest.getIsSerialised()) {
-                cr.add(Restrictions.eq("workOrder", aRequest.getOrderNum()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", aRequest.getOrderNum()));
             }
         }
         if (nullOrEmpty(aRequest.getSerialNumber())) {
             if (nullOrEmpty(aRequest.getHeatCode())) {
-                cr.add(Restrictions.or(Restrictions.isNull("ulHeatCode"), Restrictions.eq("ulHeatCode", "")));
+                GroupQueryCondition grpQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL,"ulHeatCode", null));
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"ulHeatCode", ""));
+                groupQueryConditionList.add(grpQueryCondition);
             } else {
-                cr.add(Restrictions.eq("ulHeatCode", aRequest.getHeatCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ulHeatCode", aRequest.getHeatCode()));
             }
             if (nullOrEmpty(aRequest.getDateCode())) {
-                cr.add(Restrictions.or(Restrictions.isNull("ulDateCode"), Restrictions.eq("ulDateCode", "")));
+                GroupQueryCondition grpQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL,"ulDateCode", null));
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"ulDateCode", ""));
+                groupQueryConditionList.add(grpQueryCondition);
             } else {
-                cr.add(Restrictions.eq("ulDateCode", aRequest.getDateCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ulDateCode", aRequest.getDateCode()));
             }
             if (nullOrEmpty(aRequest.getLotCode())) {
-                cr.add(Restrictions.or(Restrictions.isNull("ulLotCode"), Restrictions.eq("ulLotCode", "")));
+                GroupQueryCondition grpQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL,"ulLotCode", null));
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"ulLotCode", ""));
+                groupQueryConditionList.add(grpQueryCondition);
             } else {
-                cr.add(Restrictions.eq("ulLotCode", aRequest.getLotCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ulLotCode", aRequest.getLotCode()));
             }
             if (nullOrEmpty(aRequest.getTraceCode())) {
-                cr.add(Restrictions.or(Restrictions.isNull("ulTraceCode"), Restrictions.eq("ulTraceCode", "")));
+                GroupQueryCondition grpQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL,"ulTraceCode", null));
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"ulTraceCode", ""));
+                groupQueryConditionList.add(grpQueryCondition);
             } else {
-                cr.add(Restrictions.eq("ulTraceCode", aRequest.getTraceCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "ulTraceCode", aRequest.getTraceCode()));
             }
             if (nullOrEmpty(aRequest.getInventoryItemNumber())) {
-                cr.add(Restrictions.or(Restrictions.isNull("inventoryItemNumber"), Restrictions.eq("inventoryItemNumber", "")));
+                GroupQueryCondition grpQueryCondition = new GroupQueryCondition(GroupCondtionOperationType.OR, new ArrayList<>());
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.NULL,"inventoryItemNumber", null));
+                grpQueryCondition.addConditionToTheGroup(new QueryCondition(ConditionType.EQ,"inventoryItemNumber", ""));
+                groupQueryConditionList.add(grpQueryCondition);
             } else {
-                cr.add(Restrictions.eq("inventoryItemNumber", aRequest.getInventoryItemNumber()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "inventoryItemNumber", aRequest.getInventoryItemNumber()));
             }
         }
-        SnUpperLevel snUpperLevel = (SnUpperLevel) cr.uniqueResult();
-//        List<SnUpperLevel> snUpperLevel = cr.list();
-        return snUpperLevel;
+        return querySingle(SnUpperLevel.class, conditions, orders, groupQueryConditionList);
     }
 
     public List<SnLowerLevel> getSnLowerLevel(SnUpperLevel snUpperLevel) throws SQLException {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnLowerLevel.class);
-        cr.add(Restrictions.eq("llUlsn", snUpperLevel.getUlsn()));
-        cr.add(Restrictions.eq("ulRev", snUpperLevel.getUlRev()));
-        cr.add(Restrictions.eq("businessUnit", snUpperLevel.getBusinessUnit()));
-        List<SnLowerLevel> snLowerLevel = cr.list();
-        return snLowerLevel;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", snUpperLevel.getUlsn()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", snUpperLevel.getUlRev()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", snUpperLevel.getBusinessUnit()));
+        return queryList(SnLowerLevel.class, conditions);
     }
 
     public List<SnLowerLevel> getSnLowerLevelCheck(SnUpperLevel snUpperLevel) throws SQLException {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnLowerLevel.class);
-        cr.add(Restrictions.eq("llUlsn", snUpperLevel.getUlsn()));
-        cr.add(Restrictions.eq("ulRev", snUpperLevel.getUlRev()));
-        cr.add(Restrictions.eq("businessUnit", snUpperLevel.getBusinessUnit()));
-        cr.add(Restrictions.eq("ulRev", snUpperLevel.getUlRev()));
-        List<SnLowerLevel> snLowerLevel = cr.list();
-        return snLowerLevel;
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", snUpperLevel.getUlsn()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", snUpperLevel.getUlRev()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", snUpperLevel.getBusinessUnit()));
+
+        return queryList(SnLowerLevel.class, conditions);
     }
     
     public List<SnUpperLevel> getSnUpperLevelHistory(long ulsn, String businessUnit) throws SQLException {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(SnUpperLevel.class);
-        cr.add(Restrictions.eq("ulsn", ulsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
 
-        List<SnUpperLevel> snUpperLevelHistList = cr.list();
-        return snUpperLevelHistList;
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulsn", ulsn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+
+        return queryList(SnUpperLevel.class, conditions);
     }
 
     public List<DeviceApprovalNonconformDTO> getNonconforms(SnUpperLevel snUpperLevel, boolean showAllNcViewConfig, SnSetupDTO snSetup, Boolean isFromException) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query;
+        NativeQuery query;
         StringBuilder sql = new StringBuilder(1000);
         List<Object[]> resultList = null;
         List<DeviceApprovalNonconformDTO> responseList = new ArrayList(0);
@@ -164,7 +184,7 @@ public class DeviceApprovalDAO {
             sql.append("  where (nsm.sn = :SN) ");
             sql.append("    and (nsm.business_unit = n.business_unit))) ");
 
-            query = session.createSQLQuery(sql.toString());
+            query = session.createNativeQuery(sql.toString());
             query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
             query.setParameter("SN", snUpperLevel.getUlSerialNumber());
             query.setParameter("NC_STATUS", "VD");
@@ -269,7 +289,7 @@ public class DeviceApprovalDAO {
         sql.append(baseSql);
         sql.append("and nc_pn = :NC_PN ");
         sql.append("and nc_rec_num = :NC_REC_NUM ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
         query.setParameter("NC_STATUS", "VD");
         query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
@@ -288,7 +308,7 @@ public class DeviceApprovalDAO {
         sql.append("  where (nsm.lot_code = :LOT_CODE) ");
         sql.append("    and (nsm.business_unit = n.business_unit))) ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
         query.setParameter("NC_STATUS", "VD");
         query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
@@ -306,7 +326,7 @@ public class DeviceApprovalDAO {
         sql.append("  where (nsm.date_code = :DATE_CODE) ");
         sql.append("    and (nsm.business_unit = n.business_unit))) ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
         query.setParameter("NC_STATUS", "VD");
         query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
@@ -324,7 +344,7 @@ public class DeviceApprovalDAO {
         sql.append("  where (nsm.heat_code = :HEAT_CODE) ");
         sql.append("    and (nsm.business_unit = n.business_unit))) ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
         query.setParameter("NC_STATUS", "VD");
         query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
@@ -342,7 +362,7 @@ public class DeviceApprovalDAO {
         sql.append("  where (nsm.trace_code = :TRACE_CODE) ");
         sql.append("    and (nsm.business_unit = n.business_unit))) ");
 
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
         query.setParameter("NC_STATUS", "VD");
         query.setParameter("NC_PN", snUpperLevel.getUlPartNumber());
@@ -352,7 +372,7 @@ public class DeviceApprovalDAO {
     
     public boolean getNcClsAllocated(long ncsn, String businessUnit, String serialNumber, String lotCode, String dateCode, String heatCode, String traceCode) {
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query;
+        NativeQuery query;
         boolean response = false;
         StringBuilder sql = new StringBuilder(200);
         sql.append("Select count(*) as rowCount from NC_SERIAL_CLS nsc ");
@@ -376,7 +396,7 @@ public class DeviceApprovalDAO {
             sql.append("  and (TRACE_CODE = :TRACE_CODE) ");
         }
         sql.append(" ) ");
-        query = session.createSQLQuery(sql.toString());
+        query = session.createNativeQuery(sql.toString());
         query.setParameter("NSCN", ncsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         if (!isNullorEmpty(serialNumber)) {
@@ -437,7 +457,7 @@ public class DeviceApprovalDAO {
         sb.append("and (gdc.business_unit = nd.business_unit) ");
         sb.append("and (gdc.MRP_DIS_CODE <> :MRP_DIS_CODE)");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         if (!isNullorEmpty(serialNumber)) {
@@ -492,7 +512,7 @@ public class DeviceApprovalDAO {
                 }
                 sb.append("and (rs.BUSINESS_UNIT = :BUSINESS_UNIT) ");
                 sb.append("order by ri.DATE_COMPLETED desc ");
-                SQLQuery queryRi = session.createSQLQuery(sb.toString());
+                NativeQuery queryRi = session.createNativeQuery(sb.toString());
 
                 queryRi.setParameter("R_STATUS", "A");
                 queryRi.setParameter("ACTION", "A");
@@ -541,7 +561,7 @@ public class DeviceApprovalDAO {
         sb.append("and c.canumber = nc.canumber ");
         sb.append("and c.business_unit = nc.business_unit ");
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("NCSN", ncsn);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         List<Object[]> resultList = query.list();
@@ -622,7 +642,7 @@ public class DeviceApprovalDAO {
         logger.error("DEBUG SN SETUP is : " + snSetup.toString());
         logger.error("DEBUG:The device approval query for receivers is : " + sb.toString());
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
         if ((!nullOrEmpty(snUpperLevel.getUlSerialNumber())) && ((isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T"))
                 || ("T".equals(snSetup.getPvtDvaprSerialNoAcptRidis())))){
@@ -721,7 +741,7 @@ public class DeviceApprovalDAO {
         logger.error("DEBUG SN SETUP is : " + snSetup.toString());
         logger.error("DEBUG:The device approval query for IP is : " + sb.toString());
 
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
         if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T")){
             query.setParameter("SERIAL_NUM", snUpperLevel.getUlSerialNumber());
@@ -797,7 +817,7 @@ public class DeviceApprovalDAO {
         sb.append("order by STEP_ORDER asc, STEP_ORDER_SUB asc, SN_TRANS_HIST_PK desc");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.addEntity(SnTransHist.class);
         query.setParameter("SERIALNUM", snUpperLevel.getUlSerialNumber());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
@@ -813,7 +833,7 @@ public class DeviceApprovalDAO {
         boolean useAltOpDeviceApproval, boolean useDeviceHistoryOnly) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
-        SQLQuery queryWO = null;
+        NativeQuery queryWO = null;
         String workOrder = "";
         BigDecimal routeRev = BigDecimal.ZERO;
         Boolean hasRouting = false;
@@ -824,7 +844,7 @@ public class DeviceApprovalDAO {
         if (!nullOrEmpty(snUpperLevel.getWorkOrder())) {
             sb.append("where (WORK_ORDER = :WORK_ORDER)  ");
             sb.append("and (BUSINESS_UNIT = :BUSINESS_UNIT)  ");
-            queryWO = session.createSQLQuery(sb.toString());
+            queryWO = session.createNativeQuery(sb.toString());
             queryWO.setParameter("WORK_ORDER", snUpperLevel.getWorkOrder());
             queryWO.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
         } else {
@@ -873,7 +893,7 @@ public class DeviceApprovalDAO {
                 }
                 sb.append("order by STEP_ORDER, STEP_ORDER_SUB ");
 
-                SQLQuery query = session.createSQLQuery(sb.toString());
+                NativeQuery query = session.createNativeQuery(sb.toString());
                 query.addEntity(GWorkOrderOperationSteps.class);
                 query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
                 query.setParameter("WORK_ORDER", workOrder);
@@ -941,7 +961,7 @@ public class DeviceApprovalDAO {
 
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
         List<Object[]> result = query.list();

@@ -10,9 +10,9 @@ import com.tiptech.tipqadatamodel.dto.SupplierApprovalResponseDTO;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,7 +43,7 @@ public class SupplierApprovalDAO {
         sql.append("ORDER BY C_DATETIME DESC ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         if (aSupplierApprovalRequest.getMasterBusinessUnit() != null) {
             query.setParameter("MBU", aSupplierApprovalRequest.getMasterBusinessUnit());
