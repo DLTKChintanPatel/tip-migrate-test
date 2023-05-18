@@ -11,6 +11,8 @@ import { WorkOrderStepSpecificInstructionsModule } from "./workOrderStepSpecific
 import {WorkOrderStepSpecificCriteriaModule } from "./workOrderStepSpecificCriteria/workOrderStepSpecificCriteria.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { AngularSplitModule } from "angular-split";
+import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
+import { DepartmentFindFormModule } from "../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
 
 @NgModule({
     imports: [
@@ -23,6 +25,8 @@ import { AngularSplitModule } from "angular-split";
       WorkOrderStepSpecificInstructionsModule,
       WorkOrderStepSpecificCriteriaModule,
       TipAttachmentBarModule,
+      OperationFindFormModule,
+      DepartmentFindFormModule,
       UIRouterModule.forChild({
         states: [
             WorkOrderStepRelationState
