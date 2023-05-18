@@ -422,7 +422,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     openInventoryItemNumberFindForm(): void {
         this.findFormQueryInventoryActiveStatus = "A";
         this.inventoryItemNumberFindForm.loadComponent().then(component => {
-            component.showFindForm();
+            component.showFindForm(this.findFormQueryInventoryActiveStatus);
         });
     }
     selectInventoryItemNumberFindClickOK(data: InventoryItemNumberFindFormEvent): void {
