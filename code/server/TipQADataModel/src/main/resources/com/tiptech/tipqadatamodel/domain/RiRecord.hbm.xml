@@ -574,6 +574,9 @@
     <property name="locationAccept" type="string">
       <column length="60" name="LOCATION_ACCEPT"/>
     </property>
+    <property name="editReversalMtsn" type="java.lang.Long">
+      <column name="EDIT_REVERSAL_MTSN" precision="10" scale="0"/>
+    </property>
   </class>
 
   <database-object>

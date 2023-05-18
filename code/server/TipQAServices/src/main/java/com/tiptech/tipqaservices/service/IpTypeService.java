@@ -171,10 +171,10 @@ public class IpTypeService {
         } else {
             ipTypeExt.setInvokeTraceabilityControlIp("P");
         }
-        if (ipType.getIpTypeExt() != null && ipType.getIpTypeExt().getPromptUserForCommentInputWhenReversing() != null) {
-            ipTypeExt.setPromptUserForCommentInputWhenReversing(ipType.getIpTypeExt().getPromptUserForCommentInputWhenReversing());
+        if (ipType.getIpTypeExt() != null && ipType.getIpTypeExt().getPromptUserForComInpRev() != null) {
+            ipTypeExt.setPromptUserForComInpRev(ipType.getIpTypeExt().getPromptUserForComInpRev());
         } else {
-            ipTypeExt.setPromptUserForCommentInputWhenReversing("F");
+            ipTypeExt.setPromptUserForComInpRev("F");
         }
         if (ipType.getIpTypeExt() != null && ipType.getIpTypeExt().getForceReversalComment() != null) {
             ipTypeExt.setForceReversalComment(ipType.getIpTypeExt().getForceReversalComment());

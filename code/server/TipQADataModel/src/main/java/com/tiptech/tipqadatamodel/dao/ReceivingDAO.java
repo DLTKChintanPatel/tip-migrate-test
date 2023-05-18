@@ -528,7 +528,7 @@ public class ReceivingDAO extends BaseDAO {
 
         RiRecordAudit riRecordAudit = new RiRecordAudit();
         BeanUtils.copyProperties(riRecordAudit, riRecord);
-        riRecordAudit.setEditReversalMtsn(riRecord.getEditReversalCommentMtsn());
+        riRecordAudit.setEditReversalMtsn(riRecord.getEditReversalMtsn());
         RiRecordAudit auditCheck = getRiRecordAudit(session, riRecord.getBusinessUnit(), riRecord.getRisn(), riRecord.getRevision());
         boolean saveAuditTrail = auditCheck == null;
         if(!saveAuditTrail) {

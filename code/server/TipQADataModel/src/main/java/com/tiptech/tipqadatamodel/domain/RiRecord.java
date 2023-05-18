@@ -165,14 +165,14 @@ public class RiRecord  extends DomainBase implements Cloneable {
     private String riApproved;
     private String locationAccept;
 
-    private Long editReversalCommentMtsn;
+    private Long editReversalMtsn;
 
-    public Long getEditReversalCommentMtsn() {
-        return editReversalCommentMtsn;
+    public Long getEditReversalMtsn() {
+        return editReversalMtsn;
     }
 
-    public void setEditReversalCommentMtsn(Long editReversalCommentMtsn) {
-        this.editReversalCommentMtsn = editReversalCommentMtsn;
+    public void setEditReversalMtsn(Long editReversalMtsn) {
+        this.editReversalMtsn = editReversalMtsn;
     }
 
     public RiRecord() {

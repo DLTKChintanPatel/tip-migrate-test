@@ -4247,7 +4247,7 @@ public class ReceivingInspectionService {
 
             if (!StringHelper.isNullorEmpty(dto.getEditClosedComment())) {
                 long mtsn = memoService.saveMemo("RI", dto.getRiRecord().getBusinessUnit(), dto.getEditClosedComment(), Long.valueOf(0));
-                riRecord.setEditReversalCommentMtsn(mtsn);
+                riRecord.setEditReversalMtsn(mtsn);
             }
 
             receivingDAO.saveRiRecord(session, riRecord);
@@ -6878,7 +6878,7 @@ public class ReceivingInspectionService {
             riRecord.setQtyStocked(BigDecimal.ZERO);
             if (!StringHelper.isNullorEmpty(req.getReversalComment())) {
                 long mtsn = memoService.saveMemo("RI", req.getBusinessUnit(), req.getReversalComment(), Long.valueOf(0));
-                riRecord.setEditReversalCommentMtsn(mtsn);
+                riRecord.setEditReversalMtsn(mtsn);
             }
             receivingDAO.saveRiRecord(session, riRecord);
 

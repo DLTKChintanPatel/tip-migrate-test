@@ -1414,7 +1414,7 @@ public class InspectionService {
 
             if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
                 long mtsn = memoService.saveMemo("IP", req.getIpPwadmin().getBusinessUnit(), req.getEditClosedComment(), Long.valueOf(0));
-                ipRecord.setEditReversalCommentMtsn(mtsn);
+                ipRecord.setEditReversalMtsn(mtsn);
             }
 
             inspectionDAO.saveIpRecord( ipRecord );
@@ -3446,7 +3446,7 @@ public class InspectionService {
 
             if (!StringHelper.isNullorEmpty(req.getEditClosedComment())) {
                 long mtsn = memoService.saveMemo("IP", req.getBusinessUnit(), req.getEditClosedComment(), Long.valueOf(0));
-                ipRecord.setEditReversalCommentMtsn(mtsn);
+                ipRecord.setEditReversalMtsn(mtsn);
             }
 
             inspectionDAO.saveIpRecord( ipRecord );
@@ -5973,7 +5973,7 @@ public class InspectionService {
         IpRecord ipRecord = inspectionDAO.getIpRecord(request.getBusinessUnit(), request.getIpsn());
         if (!StringHelper.isNullorEmpty(request.getReversalComment())) {
             long mtsn = memoService.saveMemo("IP", request.getBusinessUnit(), request.getReversalComment(), Long.valueOf(0));
-            ipRecord.setEditReversalCommentMtsn(mtsn);
+            ipRecord.setEditReversalMtsn(mtsn);
         }
         if(request.getIpRecordNewStatus().equals("S")){
             ipRecord.setInspStatus(request.getIpRecordNewStatus());

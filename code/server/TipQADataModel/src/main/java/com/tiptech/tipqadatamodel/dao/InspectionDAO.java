@@ -152,7 +152,7 @@ public class InspectionDAO extends BaseDAO {
         IpRecordAudit ipRecordAudit = new IpRecordAudit();
         PropertyHelper.copyProperties( ipRecord, ipRecordAudit, PropertyHelper.getNullPropertyNames( ipRecord ) );
         IpRecordAudit auditCheck = getIpRecordAudit( ipRecord.getBusinessUnit(), ipRecord.getIpsn(), ipRecord.getRevision() );
-        ipRecordAudit.setEditReversalMtsn(ipRecord.getEditReversalCommentMtsn());
+        ipRecordAudit.setEditReversalMtsn(ipRecord.getEditReversalMtsn());
         boolean saveAuditTrail = auditCheck == null;
         if ( !saveAuditTrail ) {
             logger.error( "IP Audit Trail revision " + ipRecord.getRevision() + " for ipsn " + ipRecord.getIpsn() + " BU: " + ipRecord.getBusinessUnit() + " already exists in the database." );
