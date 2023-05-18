@@ -1551,7 +1551,7 @@ downloadReport() {
 
 showReversalCommentModalAndReverseInspection() {
     this.documentReversalCommentModel = "";
-    this.documentReversalAskComments = this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'T';
+    this.documentReversalAskComments = this.domain.riSetup && this.domain.riSetup.promptUserForComInpRev === 'T';
     showModal('#riDocumentReversalMess');
 }
 
@@ -1566,7 +1566,7 @@ isReversalCommentValid() {
 
 documentReversalClickOk() {
     let reversalComment = this.documentReversalCommentModel;
-    if (this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'T') {
+    if (this.domain.riSetup && this.domain.riSetup.promptUserForComInpRev === 'T') {
         if (this.domain.riSetup.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
             this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(() => {

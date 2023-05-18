@@ -45,7 +45,7 @@ export class IpTypeParamsValidation extends IpTypeParamsCommonController impleme
     }
 
     dataChangedForPromptUserCommentReversing() {
-        if(this.domain.selectedListRow.ipTypeExt.promptUserForCommentInputWhenReversing === 'T') {
+        if(this.domain.selectedListRow.ipTypeExt.promptUserForComInpRev === 'T') {
             this.domain.selectedListRow.ipTypeExt.forceReversalComment = 'F';
         }
         this.dataChanged();

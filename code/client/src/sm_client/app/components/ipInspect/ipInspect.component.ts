@@ -2528,7 +2528,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     showReversalCommentModalAndChangeStatus() {
         this.documentReversalCommentModel = "";
-        this.documentReversalAskComments = this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForCommentInputWhenReversing === 'T';
+        this.documentReversalAskComments = this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForComInpRev === 'T';
         showModal('#ipDocumentReversalMess');
     }
 
@@ -2538,7 +2538,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     documentReversalClickOk() {
         let reversalComment = this.documentReversalCommentModel;
-        if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForCommentInputWhenReversing === 'T') {
+        if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForComInpRev === 'T') {
             if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
                 this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK)
                     .then(()=>{

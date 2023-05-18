@@ -164,7 +164,7 @@ export class RiParameters extends RiParametersCommonController implements OnInit
 
     saveChanges(suppressEvent = false) {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBar).then(() => {
-            if(this.domain.currentSelectedRevision.promptUserForCommentInputWhenReversing === 'F') {
+            if(this.domain.currentSelectedRevision.promptUserForComInpRev === 'F') {
                 this.domain.currentSelectedRevision.forceReversalComment = 'F'
             }
             let params : RISetupRequestDTO = {

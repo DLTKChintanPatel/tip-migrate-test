@@ -67,7 +67,7 @@ export class Validation extends RiParametersCommonController implements OnInit, 
     }
 
     valueChangedForPromptUserCommentReversing() {
-        if(this.domain.currentSelectedRevision.promptUserForCommentInputWhenReversing === 'T') {
+        if(this.domain.currentSelectedRevision.promptUserForComInpRev === 'T') {
             this.domain.currentSelectedRevision.forceReversalComment = 'F';
         }
         this.valueChanged();
