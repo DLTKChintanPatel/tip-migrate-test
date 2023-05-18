@@ -1560,11 +1560,18 @@ showEditClosedCommentModal() {
     showModal('#riDocumentEditClosedMess');
 }
 
+isReversalCommentValid() {
+    return this.documentReversalCommentModel && this.documentReversalCommentModel.replace(/(<([^>]+)>)/ig, '').trim();
+}
+
 documentReversalClickOk() {
     let reversalComment = this.documentReversalCommentModel;
     if (this.domain.riSetup && this.domain.riSetup.promptUserForCommentInputWhenReversing === 'T') {
-        if (this.domain.riSetup.forceReversalComment === 'T' && reversalComment.trim() === '') {
-            this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
+        if (this.domain.riSetup.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
+            this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => {
+                    this.documentReversalCommentsContainer.instance.focus();
+                });
             return;
         } else {
             hideModal('#riDocumentReversalMess');

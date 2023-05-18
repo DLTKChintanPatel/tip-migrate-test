@@ -2532,11 +2532,18 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         showModal('#ipDocumentReversalMess');
     }
 
+    isReversalCommentValid() {
+        return this.documentReversalCommentModel && this.documentReversalCommentModel.replace(/(<([^>]+)>)/ig, '').trim();
+    }
+
     documentReversalClickOk() {
         let reversalComment = this.documentReversalCommentModel;
         if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForCommentInputWhenReversing === 'T') {
-            if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.forceReversalComment === 'T' && reversalComment.trim() === '') {
-                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
+                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then(()=>{
+                        this.documentReversalCommentsContainer.instance.focus();
+                    });
                 return;
             } else {
                 hideModal('#ipDocumentReversalMess');

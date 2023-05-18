@@ -43,4 +43,11 @@ export class IpTypeParamsValidation extends IpTypeParamsCommonController impleme
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
     }
+
+    dataChangedForPromptUserCommentReversing() {
+        if(this.domain.selectedListRow.ipTypeExt.promptUserForCommentInputWhenReversing === 'T') {
+            this.domain.selectedListRow.ipTypeExt.forceReversalComment = 'F';
+        }
+        this.dataChanged();
+    }
 }

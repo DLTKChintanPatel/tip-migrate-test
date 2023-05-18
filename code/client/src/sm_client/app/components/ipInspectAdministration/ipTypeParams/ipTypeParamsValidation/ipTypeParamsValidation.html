@@ -168,7 +168,7 @@
                                 <label style="float:right">{{vari[0].WHEN_REVERSING_IP_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChanged()" [disabled]=" !domain.setScreenAccess()"
+                                <input type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  (ngModelChange)="dataChangedForPromptUserCommentReversing()" [disabled]=" !domain.setScreenAccess()"
                                 [(ngModel)]="domain.selectedListRow.ipTypeExt.promptUserForCommentInputWhenReversing"
                                 (focus)="helpModalListener(vari[0].WHEN_REVERSING_IP_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Ip_Prompt_User_For_Comment_Input', '10b219495db86f5e4b1985aa0b7960ffaf4dd1ed7d90cc19b81e3fa91d75b400:10')"/>
                             </div>

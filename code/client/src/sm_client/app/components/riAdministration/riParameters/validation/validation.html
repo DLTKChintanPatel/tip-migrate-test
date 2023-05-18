@@ -201,7 +201,7 @@
                                 <div>
                                     <label>
                                         <input type="checkbox" [disabled]="isFieldDisabled()" [readonly]="isFieldReadOnly()"
-                                            tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()" [(ngModel)]="domain.currentSelectedRevision.promptUserForCommentInputWhenReversing"
+                                            tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChangedForPromptUserCommentReversing()" [(ngModel)]="domain.currentSelectedRevision.promptUserForCommentInputWhenReversing"
                                             (focus)="helpModalListener(vari[0].WHEN_REVERSING_RI_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_Ri_Prompt_User_For_Comment_Input', '5a8500d279cbe38f95baf516751323adf1a0bbb122e09038ebc9ed667790fb75:15')" />
                                         {{vari[0].WHEN_REVERSING_RI_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                 </div>
