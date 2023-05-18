@@ -81,6 +81,9 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
 
         this.isOperationAccesible = true;
         this.fullScreenDisable = true;
+        this.sfeSetup = {
+            sfePwAdmin: {}
+        }
         //this.currentOperationInfo = {};
         //this.selectedWorkOrderData = {};
 
@@ -160,6 +163,9 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
         this.allowedOpMethods = [ "I", "S" ];
 
         this.specificInstructionAttachmentBarSettings = [];
+        this.current = {
+            gridResults: []
+        }
     }
 
     clear () {
