@@ -1185,6 +1185,12 @@ export class SfeListService {
                 "caption":   lang["MFG_PERCENTAGE_COMPLETE"],
             },
             {
+                "alignment": 'center',
+                "dataField": 'stepQty',
+                "caption":   lang["STEP_QUANTITY"]
+
+            },
+            {
                 "alignment":          'center',
                 "dataField":          'openNcCount',
                 "caption":            lang["OPEN_NC"],
@@ -1193,11 +1199,6 @@ export class SfeListService {
                     return (rowData.openNcCount && rowData.openNcCount > 0 ) ? true : false;
                 },
             },
-            {
-                "alignment": 'center',
-                "dataField": 'stepQty',
-                "caption":   lang['STEP_QUANTITY']
-            }
         ];
         return columns;
     }
