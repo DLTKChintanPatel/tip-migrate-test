@@ -2010,8 +2010,11 @@ public class TrainingManagementService {
         if (max > 0) {
             maxplus = max + 1;
         }
+        boolean skipBuFilter = false;
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
-
+        if(!isNull(qOptions.getCriteria()) && qOptions.getCriteria().size() > 0) {
+            skipBuFilter = qOptions.getCriteria().stream().anyMatch(str -> str.contains("TM_PERSONNEL_BUM.BUSINESS_UNIT"));
+        }
         List<String> additionalCriteria = getCriteriaWithPersonnelAccess(buList.get(0), response);
         if(!isNullorEmpty(response.getMessage())) {
                     return response;
@@ -2021,7 +2024,7 @@ public class TrainingManagementService {
 
         String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
 
-        List<TmPersonnelDTO> list = trainingManagementDAO.queryPersonnelMaster(qOptions, buList, active, additionalCriteria, maxplus);
+        List<TmPersonnelDTO> list = trainingManagementDAO.queryPersonnelMaster(qOptions, buList, active, additionalCriteria, maxplus, skipBuFilter);
 
         List<TmPersonnelDTO> filteredListWithoutDuplicate = new ArrayList<>();
 
