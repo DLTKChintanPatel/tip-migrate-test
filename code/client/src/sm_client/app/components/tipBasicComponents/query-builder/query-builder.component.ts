@@ -57,6 +57,7 @@ import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../co
 import { ReassigneeFindFormComponent, ReassignFindFormPersonApprovalEvent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 
 @Component({
@@ -1271,7 +1272,20 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                             break;
                     }
                 }
+                this.setDefaultValues(id);
             }
+    }
+
+    setDefaultValues(id: number): void {
+        
+        let columnElement: TipQaUiElement = this.lookUpUIElementById.get(id-1);
+        let opId: number = columnElement.dataSource[columnElement.bindValue];
+        if(opId == 1414) {
+            let valField: TipQaUiElement = this.lookUpUIElementById.get(id + 1);
+            if(isNullOrEmpty(valField.dataSource[valField.bindValue])) {
+                valField.dataSource[valField.bindValue] = this.userData.businessUnit;
+            }
+        }
     }
 
     onOperationChangeEvent($event: Event, element: TipQaUiElement) {
