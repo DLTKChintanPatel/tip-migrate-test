@@ -38,10 +38,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import javax.persistence.criteria.*;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -271,6 +268,23 @@ public class StgWorkOrderDAO extends BaseDAO{
 
     public Long getTemplateRouteRev(String routeCodeSn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GRouteCode> criteria = builder.createQuery(GRouteCode.class);
+        Root<GRouteCode> root = criteria.from(GRouteCode.class);
+
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<GRouteCode> subRoot = subquery.from(GRouteCode.class);
+        subquery.select(builder.max(subRoot.get("routeRev")));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("routeCode"), routeCodeSn));
+        predicates.add(builder.equal(root.get("routeRev"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        // END
+        /*
         DetachedCriteria maxRev = DetachedCriteria.forClass(GRouteCode.class);
         maxRev.setProjection(Projections.max("routeRev"));
 
@@ -279,8 +293,8 @@ public class StgWorkOrderDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         //todo: DetachedCriteria
         //cr.add(Property.forName("routeRev").eq(maxRev));
-
-        GRouteCode routeCode = querySingle(session, GRouteCode.class, conditions);
+        */
+        GRouteCode routeCode = session.createQuery(criteria).uniqueResult();
 
         if (Objects.isNull(routeCode)) {
             return null;
@@ -326,6 +340,23 @@ public class StgWorkOrderDAO extends BaseDAO{
 
     public SnSetup getSnSetup(String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<SnSetup> criteria = builder.createQuery(SnSetup.class);
+        Root<SnSetup> root = criteria.from(SnSetup.class);
+
+        Subquery<Integer> subquery = criteria.subquery(Integer.class);
+        Root<SnSetup> subRoot = subquery.from(SnSetup.class);
+        subquery.select(builder.max(subRoot.get("snsetupSn"))).where(builder.equal(subRoot.get("businessUnit"), businessUnit));
+
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("snsetupSn"), subquery));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        //List<GBusinessUnit> gBusinessUnitList = session.createQuery(criteria).getResultList();
+
+        /*
         DetachedCriteria maxSetupSn = DetachedCriteria.forClass(SnSetup.class);
         maxSetupSn.setProjection(Projections.max("snsetupSn"));
         maxSetupSn.add(Restrictions.eq("businessUnit", businessUnit));
@@ -334,8 +365,8 @@ public class StgWorkOrderDAO extends BaseDAO{
         Criteria cr = session.createCriteria(SnSetup.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Property.forName("snsetupSn").eq(maxSetupSn));
-
-        SnSetup snSetup = (SnSetup) cr.uniqueResult();
+        */
+        SnSetup snSetup = session.createQuery(criteria).uniqueResult();
 
         return snSetup;
     }

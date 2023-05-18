@@ -119,9 +119,6 @@ public class CaCategoryDAO extends BaseDAO {
                     .groupBy(subRoot.get("caCategory"));
             predicates.add(builder.in(root.get("caCategory")).value(subquery));
         }
-
-
-
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.equal(root.get("RStatus"), "A"));
 
@@ -129,28 +126,6 @@ public class CaCategoryDAO extends BaseDAO {
                 .where(builder.and(predicates.toArray(new Predicate[predicates.size()])))
                 .orderBy(builder.asc(root.get("caCategory")));
         List<CaCategory> caCategoryList = session.createQuery(criteria).getResultList();
-
         return caCategoryList;
-
-        /*
-        List<QueryCondition> conditions = new ArrayList<>();
-        List<OrderCondition> orders = new ArrayList<>();
-        if(useCaToCategory.equalsIgnoreCase("T")){
-            DetachedCriteria detachedCr = DetachedCriteria.forClass(CaTypeCategoryCdRel.class);
-            detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
-            detachedCr.add(Restrictions.eq("caType", caType));
-            detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("caCategory")));
-            cr.add(Subqueries.propertyIn("caCategory", detachedCr));
-
-        }
-        conditions.add(new QueryCondition(ConditionType.LIKE, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.LIKE, "RStatus", "A"));
-        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "caCategory"));
-        return queryList(CaCategory.class, conditions, orders);
-
-         */
     }
-
-
-
 }
