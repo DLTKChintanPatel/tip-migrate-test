@@ -173,6 +173,6 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     }
 
     openDownloadModuleTypeSettingsModal(selectedModuleType: string): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('APQP', selectedModuleType);
+        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('APQ', selectedModuleType);
     }
 }
