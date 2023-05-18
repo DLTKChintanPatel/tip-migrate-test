@@ -122,7 +122,7 @@ public class GVendorDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         GVendor vendor = null;
         if(supplier != null && businessUnit != null) {
-            conditions.add(new QueryCondition(ConditionType.LIKE, "VNumber", supplier));
+            conditions.add(new QueryCondition(ConditionType.ILIKE, "VNumber", supplier));
             conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnit));
             vendor = querySingle(session, GVendor.class, conditions);
         }
