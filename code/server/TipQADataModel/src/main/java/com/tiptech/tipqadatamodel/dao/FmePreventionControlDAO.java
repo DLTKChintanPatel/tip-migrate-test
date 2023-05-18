@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -26,34 +27,26 @@ public class FmePreventionControlDAO extends BaseDAO{
     private SessionFactory sessionFactory;
     
     public FmePreventionControl getPreventionControl (long fmePreventionControlPk){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(FmePreventionControl.class);
-        cr.add(Restrictions.eq("fmePreventionControlPk", fmePreventionControlPk));
-
-        FmePreventionControl gPreventionControl = (FmePreventionControl) cr.uniqueResult();   
-        return gPreventionControl;        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "fmePreventionControlPk", fmePreventionControlPk));
+        return querySingle(FmePreventionControl.class, conditions);
     }
     
     public List<FmePreventionControl> getPreventionControl(String preventionControl, String RStatus, List<String> businessUnitList){
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(FmePreventionControl.class);
-        cr.add(Restrictions.in("businessUnit", businessUnitList));
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         if(!StringHelper.isNullorEmpty(RStatus)){
-            cr.add(Restrictions.eq("RStatus", RStatus));
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         }
-        
         if(!StringHelper.isNullorEmpty(preventionControl)){
             if(preventionControl.contains("%") || preventionControl.contains("_")){
-                cr.add(Restrictions.like("preventionControl", preventionControl));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "preventionControl", preventionControl));
             }else{
-                cr.add(Restrictions.eq("preventionControl", preventionControl));
+                conditions.add(new QueryCondition(ConditionType.EQ, "preventionControl", preventionControl));
             }
         }
-     
-        List<FmePreventionControl> preventionControls = cr.list();
-        
-        return preventionControls;
+        return queryList(FmePreventionControl.class, conditions);
     } 
     
     public void updateSavePreventionControl(FmePreventionControl preventionControl, Boolean isNewRecord) throws Exception{

@@ -10,7 +10,6 @@ import java.util.List;
 
 import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.dto.DashboardTrendDataDTO;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
@@ -35,7 +34,7 @@ public class GDashboardUserWebDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("DELETE FROM G_DASHBOARD_USER_WEB ");
         sql.append("WHERE ITEM_ID = :itemId ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("itemId", itemId);
         return query.executeUpdate() > 0;
     }
@@ -46,10 +45,10 @@ public class GDashboardUserWebDAO extends BaseDAO {
         sql.append("SELECT ITEM_ID, SNAPSHOT_DATETIME, VALUE, G_DASHBOARD_VALUE_WEB_PK, FIELDNAME from G_DASHBOARD_VALUE_WEB ");
         sql.append(" WHERE ITEM_ID = :itemId ");
         if (fieldName != null) {
-            sql.append(" AND FIELD_NAME = :fieldName ");
+            sql.append(" AND FIELDNAME = :fieldName ");
         }        
         sql.append(" ORDER BY SNAPSHOT_DATETIME ASC ");
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("itemId", itemId);
         if (fieldName != null) {
             query.setParameter("fieldName", fieldName);

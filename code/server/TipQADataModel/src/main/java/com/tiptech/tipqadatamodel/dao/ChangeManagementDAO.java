@@ -592,7 +592,7 @@ public class ChangeManagementDAO extends BaseDAO{
         }
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("businessUnit", req.getBusinessUnit());
         if (!StringHelper.isNullorEmpty(req.getCmnumber())) {
