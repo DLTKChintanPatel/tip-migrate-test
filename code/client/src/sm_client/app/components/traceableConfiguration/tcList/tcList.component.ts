@@ -854,7 +854,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
 
-    navigateToDetailScreen(e, options){
+    navigateToDetailScreen(options){
         let params = {
                 "serialNum":  options.data.ulSerialNumber,
                 "partNumber": options.data.ulPartNumber,
