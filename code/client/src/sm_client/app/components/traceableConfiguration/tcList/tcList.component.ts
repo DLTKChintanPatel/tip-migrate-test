@@ -510,11 +510,17 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     getTcCompletionApprovalGridData() {
-        let snUpperLevelPkList = [ ...new Set(this.domain.allSelectedListRows.map(row => row.snUpperLevelPk)) ];
-
+        let upperLevelTcRequestDtoList = [];
+        for (let item of this.domain.allSelectedListRows) {
+            let temp = {
+                "ulsn": item.ulsn,
+                "businessUnit": item.businessUnit
+            }
+            upperLevelTcRequestDtoList.push(temp);
+        }
         let params = {
             "businessUnit":       this.userData.businessUnit,
-            "snUpperLevelPkList": snUpperLevelPkList
+            "upperLevelTcRequestDtoList": upperLevelTcRequestDtoList
         };
 
         this.tcListService.getTcCompletionApprovalRecords(params).subscribe(data => {
