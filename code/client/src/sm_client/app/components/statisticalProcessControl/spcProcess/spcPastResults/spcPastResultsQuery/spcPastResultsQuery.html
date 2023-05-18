@@ -17,7 +17,7 @@
                 <div class="col-sm-9 input-group add-on has-feedback">
                     <input type="text" list="workOrderMRUList" class="form-control input" [(ngModel)]="domain.query.workOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:1')">
                     <datalist id="workOrderMRUList">
-                        <option *ngFor="let mruData of workOrderMRUValues" value="mruData">{{mruData}}</option>
+                        <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
                     </datalist>
                     <span (click)="openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -29,7 +29,7 @@
                 <div class="col-sm-9 input-group add-on has-feedback">
                     <input type="text" list="workCenterMRUList" class="form-control input" [(ngModel)]="domain.query.workCenter" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:1')">
                     <datalist id="workCenterMRUList">
-                        <option *ngFor="let mruData of workCenterMRUValues" value="mruData">{{mruData}}</option>
+                        <option *ngFor="let mruData of workCenterMRUValues" value="{{mruData}}"></option>
                     </datalist>
                     <span (click)="openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -50,7 +50,7 @@
                 <div class="col-sm-9 input-group add-on has-feedback">
                     <input type="text" list="partNumberMRUList" class="form-control input" [(ngModel)]="domain.query.partNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:3')">
                     <datalist id="partNumberMRUList">
-                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="partNumberMRUData">{{partNumberMRUData}}</option>
+                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
                     <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
