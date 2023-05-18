@@ -30,7 +30,7 @@ export class GtTypeListService {
                 "alignment": 'center',
                 "dataField": 'typeRev',
                 "caption":   lang['REVISION'],                
-                cellTemplate: 'downloadModuleTypeSettingsTemplate'
+                "cellTemplate": 'downloadModuleTypeSettingsTemplate'
             },
             {
                 "alignment": 'center',
