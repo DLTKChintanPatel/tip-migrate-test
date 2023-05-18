@@ -5,10 +5,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
+import com.tiptech.tipqadatamodel.domain.TCMAllocationStatusReasonCode;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
+import java.util.List;
 
 public class TCMAllocationStatusDTO {
     
@@ -32,6 +34,8 @@ public class TCMAllocationStatusDTO {
     private String hostTransactionTypeId;
     private String transactionType;
     private String reactiveWhenDuplicate;
+    private String suppressHostDeAllocation;
+    private List<TCMAllocationStatusReasonCode> reasonCodeList;
 
     public TCMAllocationStatusDTO() {
     }
@@ -48,6 +52,8 @@ public class TCMAllocationStatusDTO {
         this.active = e.getActive();
         this.hostTransactionTypeId = e.getHostTransactionTypeId();
         this.transactionType = e.getTransactionType();
+        this.suppressHostDeAllocation = e.getSuppressHostDeAllocation();
+        this.reasonCodeList = e.getReasonCodeList();
     }
 
     public long getTcmAllocStatPk() {
@@ -145,7 +151,23 @@ public class TCMAllocationStatusDTO {
     public void setReactiveWhenDuplicate(String reactiveWhenDuplicate) {
         this.reactiveWhenDuplicate = reactiveWhenDuplicate;
     }
-    
+
+    public String getSuppressHostDeAllocation() {
+        return suppressHostDeAllocation;
+    }
+
+    public void setSuppressHostDeAllocation(String suppressHostDeAllocation) {
+        this.suppressHostDeAllocation = suppressHostDeAllocation;
+    }
+
+    public List<TCMAllocationStatusReasonCode> getReasonCodeList() {
+        return reasonCodeList;
+    }
+
+    public void setReasonCodeList(List<TCMAllocationStatusReasonCode> reasonCodeList) {
+        this.reasonCodeList = reasonCodeList;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

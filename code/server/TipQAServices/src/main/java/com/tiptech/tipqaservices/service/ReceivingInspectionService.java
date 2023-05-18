@@ -55,6 +55,7 @@ import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -247,6 +248,7 @@ import com.tiptech.tipqaservices.dto.RITransactListRequestDTO;
 import com.tiptech.tipqaservices.dto.RITransactListResponseDTO;
 import com.tiptech.tipqaservices.dto.RITransactSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.ReceivingInspectionRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReprocessForAutomationReqDTO;
@@ -593,6 +595,12 @@ public class ReceivingInspectionService {
 
     @Autowired
     private SpcService spcService;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private ToolUsageService toolUsageService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -4264,6 +4272,9 @@ public class ReceivingInspectionService {
             req.setRisn(riRecord.getRisn());
             response = getRiIdentificationRecord(req);
 
+            if (dto.isCompleteInspection()) {
+                insertToolUsageForRI(riRecord, dto);
+            }
         } else {
 
             response.setMessage(message);
@@ -4271,6 +4282,35 @@ public class ReceivingInspectionService {
         }
 
         return response;
+    }
+
+    private void insertToolUsageForRI(RiRecord riRecord, RIIdentificationRecordDTO dto) throws Throwable {
+        RecordToolUsageRequestDTO reqtool = new RecordToolUsageRequestDTO();
+        reqtool.setModuleSn(dto.getRisn());
+        reqtool.setWhoModified(userInfo.getLoginId());
+        reqtool.setBusinessUnit(dto.getBusinessUnit());
+        reqtool.setWorkOrder(riRecord.getWorkOrder());
+        reqtool.setPartNumber(riRecord.getPartNumber());
+        reqtool.setFactoryCode(riRecord.getFactoryCode());
+        reqtool.setLocationCode(riRecord.getLocation());
+        reqtool.setWorkCenter(riRecord.getLocation());
+        reqtool.setProgramCode(riRecord.getProgramCode());
+        reqtool.setProject(riRecord.getWdsProject());
+        reqtool.setStepOrder(riRecord.getStepOrder());
+        reqtool.setStepOrderSub(riRecord.getStepOrder());
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(dto.getBusinessUnit());
+        GProject contract = projectDAO.getContractByProject(riRecord.getWdsProject(), businessUnits);
+        if (!isNull(contract)) {
+            reqtool.setContract(contract.getContract());
+        }
+
+        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), dto.getBusinessUnit());
+        if (!isNull(acIdsBum)) {
+            reqtool.setDeptNumber(acIdsBum.getDeptNum());
+        }
+
+        toolUsageService.updateToolUsageRI(reqtool);
     }
 
     public void flowPartNumberCustomDataValueToRiRecord(RiRecord riRecord) throws Exception {

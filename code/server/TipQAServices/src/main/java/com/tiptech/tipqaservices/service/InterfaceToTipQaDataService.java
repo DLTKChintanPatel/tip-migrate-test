@@ -751,7 +751,7 @@ public class InterfaceToTipQaDataService {
 
             StringJoiner sql = new StringJoiner(" ");
 
-            sql.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
+            sql.add("SELECT ORGANIZATION_ID FROM APPS.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
             query = session.createNativeQuery(sql.toString());
             query.setParameterList("orgCodes", orgCodes);
 
