@@ -1460,17 +1460,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     reverseIP() {
         if (this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipRecordPk) {
             if (this.domain.inspectDetails.ipRec.inspStatus == "C") {
-                // if(this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForCommentInputWhenReversing === 'F') {
-                //     this.messageDialogBoxService.show("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                //         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                //             this.statusChange("S");
-                //         }
-                //     });
-                // } else {
                 this.documentReversalWarning = this.getVariMessage("DO_YOU_WANT_TO_REVERSE_IP_TO_A_STARTED_STATUS");
                 this.changeStatusTo = "S";
                 this.showReversalCommentModalAndChangeStatus();
-                //}
                 return;
             } else if (this.domain.inspectDetails.ipRec.inspStatus == "S") {
                 if (this.domain.inspectDetails.ipRec.qtyAccepted > 0 || this.domain.inspectDetails.ipRec.qtyScrap > 0 || this.domain.inspectDetails.ipRec.qtyMrb > 0) {
@@ -1482,17 +1474,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                     return;
                 } else if (this.domain.inspectDetails.ipRec.qtyAccepted == 0 && this.domain.inspectDetails.ipRec.qtyScrap == 0 && this.domain.inspectDetails.ipRec.qtyMrb == 0) {
                     this.domain.ipInspectYesNoMessage = this.vari[0].REVERSE_TO_W_WARNING;
-                    // if(this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForCommentInputWhenReversing === 'F') {
-                    //     this.messageDialogBoxService.show("REVERSE_TO_W_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                    //         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    //             this.statusChange("W");
-                    //         }
-                    //     });
-                    // } else {
                     this.documentReversalWarning = this.getVariMessage("REVERSE_TO_W_WARNING");
                     this.changeStatusTo = "W";
                     this.showReversalCommentModalAndChangeStatus();
-                    //}
                     return;
                 }
             }

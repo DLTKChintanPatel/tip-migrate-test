@@ -1599,15 +1599,6 @@ setEditorConfigDocRev(): void {
     let editorConfig = getDefaultHtmlEditorConfig();
     editorConfig.height = 450;
     editorConfig.readOnly = false;
-    editorConfig.onContentReady = (e) => {
-        let instance = e.component;
-        let quillInstane = instance.getQuillInstance();
-        quillInstane.on('text-change', (delta, oldDelta, source) => {
-            if (source == 'user') {
-                //this.domain.isNcUpdating = true; //TODO
-            }
-        });
-    };
     setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
 }
 
@@ -1615,15 +1606,6 @@ setEditorConfigDocEdit(): void {
     let editorConfig = getDefaultHtmlEditorConfig();
     editorConfig.height = 450;
     editorConfig.readOnly = false;
-    editorConfig.onContentReady = (e) => {
-        let instance = e.component;
-        let quillInstane = instance.getQuillInstance();
-        quillInstane.on('text-change', (delta, oldDelta, source) => {
-            if (source == 'user') {
-                //this.domain.isNcUpdating = true; //TODO
-            }
-        });
-    };
     setHtmlConfigToComponent(this.documentEditClosedCommentsContainer, editorConfig);
 }
 
