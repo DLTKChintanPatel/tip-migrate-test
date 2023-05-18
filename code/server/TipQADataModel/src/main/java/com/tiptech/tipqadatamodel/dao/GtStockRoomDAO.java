@@ -51,42 +51,44 @@ public class GtStockRoomDAO extends BaseDAO {
 
     public List<GtStockRoom> getStockRoom(List<String> businessUnits, GtStockRoomRequestDTO req) {
 
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtStockRoom.class);
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(GtStockRoom.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
         
         if (!StringHelper.isNullorEmpty(req.getStockRoom())) {
             if (req.getStockRoom().contains("%") || req.getStockRoom().contains("_")) {
-                cr.add(Restrictions.like("stockRoom", req.getStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"stockRoom", req.getStockRoom()));
             } else {
-                cr.add(Restrictions.eq("stockRoom", req.getStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"stockRoom", req.getStockRoom()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getStockRoomDesc())) {
             if (req.getStockRoomDesc().contains("%") || req.getStockRoomDesc().contains("_")) {
-                cr.add(Restrictions.like("stockRoomDesc", req.getStockRoomDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"stockRoomDesc", req.getStockRoomDesc()));
             } else {
-                cr.add(Restrictions.eq("stockRoomDesc", req.getStockRoomDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"stockRoomDesc", req.getStockRoomDesc()));
             }
         }
         
         if (!StringHelper.isNullorEmpty(req.getEmpNumScanOnly())) {
             if (req.getEmpNumScanOnly().contains("%") || req.getEmpNumScanOnly().contains("_")) {
-                cr.add(Restrictions.like("empNumScanOnly", req.getEmpNumScanOnly()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"empNumScanOnly",  req.getEmpNumScanOnly()));
             } else {
-                cr.add(Restrictions.eq("empNumScanOnly", req.getEmpNumScanOnly()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"empNumScanOnly",  req.getEmpNumScanOnly()));
             }
         }
-        
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         
          if (!StringHelper.isNullorEmpty(req.getRStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getRStatus()));
+             conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", req.getRStatus()));
         }
-        cr.addOrder(Order.asc("stockRoom"));
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "stockRoom"));
 
         
-        List<GtStockRoom> list = cr.list();
+        List<GtStockRoom> list =  queryList(GtStockRoom.class, conditions, orderConditions);
         return list;
 
     }
@@ -95,12 +97,12 @@ public class GtStockRoomDAO extends BaseDAO {
         List<AcGtAccess> response = new ArrayList<>();
         
         if (!gtypeList.isEmpty()) {
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(AcGtAccess.class);
-            cr.add(Restrictions.in("securityGroup", securityGroups));
-            cr.add(Restrictions.eq("businessUnit", busUnit));
-            cr.add(Restrictions.in("gtype", gtypeList));
-            List<AcGtAccess> queryResponse = cr.list();
+
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.IN,"securityGroup", securityGroups));
+            conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", busUnit));
+            conditions.add(new QueryCondition(ConditionType.IN,"gtype", gtypeList));
+            List<AcGtAccess> queryResponse =  queryList(AcGtAccess.class, conditions);
             if(!isNull(queryResponse)){
                 buList.add(busUnit);
                 for(AcGtAccess acGtAccess : queryResponse){
@@ -120,11 +122,11 @@ public class GtStockRoomDAO extends BaseDAO {
 
     public AcGtAccess getGtAccess(Session session, String securityGroup, String busUnit, long acGtsn) {
         AcGtAccess response = new AcGtAccess();
-        Criteria cr = session.createCriteria(AcGtAccess.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", busUnit));
-        cr.add(Restrictions.eq("acGtsn", acGtsn));
-        List<AcGtAccess> queryResponse = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", busUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"acGtsn", acGtsn));
+        List<AcGtAccess> queryResponse =  queryList(AcGtAccess.class, conditions);
         if(!isNull(queryResponse) && queryResponse.size() > 0){
             response = queryResponse.get(0);
         }
@@ -133,12 +135,12 @@ public class GtStockRoomDAO extends BaseDAO {
 
     public AcGtAccess getGtAccess(Session session, String securityGroup, String stockRoom, String gtype, String businessUnit) {
         AcGtAccess response = new AcGtAccess();
-        Criteria cr = session.createCriteria(AcGtAccess.class);
-        cr.add(Restrictions.eq("securityGroup", securityGroup));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("gtype", gtype));
-        cr.add(Restrictions.eq("stockRoom", stockRoom));
-        List<AcGtAccess> queryResponse = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"securityGroup", securityGroup));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtype", gtype));
+        conditions.add(new QueryCondition(ConditionType.EQ,"stockRoom", stockRoom));
+        List<AcGtAccess> queryResponse =  queryList(AcGtAccess.class, conditions);
         if(!isNull(queryResponse) && queryResponse.size() > 0){
             response = queryResponse.get(0);
         }
@@ -147,11 +149,11 @@ public class GtStockRoomDAO extends BaseDAO {
 
     public GtStockRoom getStockRoom(String stockRoom, String rstatus, String businessUnit, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtStockRoom.class);
-        cr.add(Restrictions.eq("stockRoom", stockRoom));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", rstatus));
-        List<GtStockRoom> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"stockRoom", stockRoom));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", rstatus));
+        List<GtStockRoom> response =  queryList(GtStockRoom.class, conditions);
         GtStockRoom gtStockRoom = null;
         if (response != null && !response.isEmpty()) {
             gtStockRoom = response.get(0);
@@ -169,11 +171,11 @@ public class GtStockRoomDAO extends BaseDAO {
     
     public GtStockRoomExt getStockRoomExt(String stockRoom, String businessUnit, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtStockRoomExt.class);
-        cr.add(Restrictions.eq("stockRoom", stockRoom));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"stockRoom", stockRoom));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
 
-        List<GtStockRoomExt> response = cr.list();
+        List<GtStockRoomExt> response =  queryList(GtStockRoomExt.class, conditions);
         GtStockRoomExt gtStockRoomExt = null;
         if (response != null && !response.isEmpty()) {
             gtStockRoomExt = response.get(0);
@@ -191,10 +193,10 @@ public class GtStockRoomDAO extends BaseDAO {
 
     public List<GtStockRoom> duplicateStockRoomList(String stockRoom, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtStockRoom.class);
-        cr.add(Restrictions.eq("stockRoom", stockRoom));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GtStockRoom> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"stockRoom", stockRoom));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        List<GtStockRoom> response =  queryList(GtStockRoom.class, conditions);
         return response;
     }
     
