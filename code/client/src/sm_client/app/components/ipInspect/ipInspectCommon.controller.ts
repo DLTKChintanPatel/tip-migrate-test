@@ -91,7 +91,7 @@ export class IpInspectCommonController extends BaseComponentController {
     ipTraceGridConfig: TipGridConfig<any>;
     ncGridContainer: string;
     ncGridData: any[];
-    scrapStatusBySerial: Map<String, Boolean>;
+    scrapStatusBySerial: string[];
     ipInspectGridData: any[];
     inspectionProcessCodeGridData: any[];
     ipInspectGridContainer: string;
@@ -3130,13 +3130,26 @@ export class IpInspectCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
-                this.scrapStatusBySerial = data.serialList;
+                this.scrapStatusBySerial = this.getScrappedSerial(data.serialList);
                 this.domain.unassigned = Object.keys(data.serialList);
             }
             return data;
         } );
         return this.resP;
     }
+
+    getScrappedSerial(serialList): string[] {
+        let scrappedSerialList = [];
+        for(let key in serialList) {
+            if(serialList[key] === true) {
+                scrappedSerialList.push(key);
+            } 
+        }
+
+           return scrappedSerialList;
+    }
+
+  
 
     async setWorkOrderRelatedData(woRec) {
         this.newRec.partNumber = woRec.partNumber;
