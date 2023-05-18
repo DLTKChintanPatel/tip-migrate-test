@@ -41,7 +41,7 @@ import javax.persistence.criteria.CriteriaQuery;
 
 @Repository(value = "CaCategoryDAO")
 @Transactional
-public class CaCategoryDAO extends BaseDAO{
+public class CaCategoryDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
