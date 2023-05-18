@@ -68,7 +68,7 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
                     }
                     this.domain.currentSelectedRecord = {};
                     this.domain.activeQuery = this.domain.active;
-                    this.uiRouter.stateService.go("app.codemaintenance.riskassessmentlevel.riskassessmentlevellist");
+                    this.uiRouter.stateService.go("app.mdriskassessmentlevel.mdriskassessmentlevellist");
                 }
             });
     }

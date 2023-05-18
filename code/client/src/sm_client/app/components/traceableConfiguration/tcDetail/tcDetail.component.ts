@@ -144,7 +144,6 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     lowerRowData: any;
     currentRecordIndex: number;
     currentLowerRecordOrig: LowerLevelResponseDTO;
-    newRec: any;
     lowerGridResults: any;
     customEditField: any;
     oldDataForCancel: any;
@@ -1394,9 +1393,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         gridConfig.onCellClick = (e) => {
             if (self.domain.isRowUpdated == false && !e.component.hasEditData()) {
                 if (e.rowType != "header") {
-                    this.newRec = self.domain.lowerGridResults.indexOf(e.data);
-                    if (e.column && e.column.type != "selection" && self.newRec >= 0) {
-                        e.component.selectRows([ e.key ], false);
+                    if (e.column && e.column.type != "selection" && e.rowType && e.rowType == "data" && e.rowIndex >= 0) {
+                        e.component.selectRowsByIndexes([e.rowIndex]);
                         self.domain.currentLowerRecord = e.data;
                     }
                     self.customEditField = e.data;
