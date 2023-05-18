@@ -386,6 +386,17 @@ public class BaseDAO {
         return createQuery(domain, conditions, orders, session, null).setMaxResults(maxLimit).getResultList();
     }
 
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders,
+                                 List<GroupQueryCondition> groupQueryConditions, int maxLimit) {
+        Session session = sessionFactory.getCurrentSession();
+        return createQuery(domain, conditions, orders, session, groupQueryConditions).setMaxResults(maxLimit).getResultList();
+    }
+
+    public <T> List<T> queryList(Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orders, Session session,
+                                 List<GroupQueryCondition> groupQueryConditions, int maxLimit) {
+        return createQuery(domain, conditions, orders, session, groupQueryConditions).setMaxResults(maxLimit).getResultList();
+    }
+
     public <T> T querySingle(Class<T> domain, List<QueryCondition> conditions) {
         Session session = sessionFactory.getCurrentSession();
         return createQuery(domain, conditions, session).uniqueResult();
