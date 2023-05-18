@@ -166,6 +166,7 @@ export class ReceivingInspectionDomain extends EventQueueService<ReceivingInspec
     allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];  
     performNextStepParams: any[];
+    editClosedComment: string;
 
     constructor() {
         super();

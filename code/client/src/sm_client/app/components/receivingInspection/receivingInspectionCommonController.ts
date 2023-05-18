@@ -1513,6 +1513,10 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
                 params.riRecord.dateCreated = dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
                 params.riRecord.srcDateInserted =  dateToFrmtDateDetailedWithoutAmPm(new Date(params.riRecord.srcDateInserted));
                 params.calculatedShelfLifeExpirationDate = dateToFrmtDate(params.calculatedShelfLifeExpirationDate);
+                if(this.domain.editClosedComment) {
+                    params.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
+                    this.domain.editClosedComment = "";
+                }
                 lodash.forEach(params.transactList, item => {
                     item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
                 });

@@ -1577,7 +1577,7 @@ documentReversalClickOk() {
 
 documentEditClosedClickOk() {
     if(this.isEditClosedCommentValid()) {
-        this.domain.modifiedRiIdentRec.editClosedComment = this.documentEditClosedCommentModel;
+        this.domain.editClosedComment = this.documentEditClosedCommentModel;
         hideModal('#riDocumentEditClosedMess');
         this.saveChanges();
     }
