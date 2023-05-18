@@ -325,44 +325,40 @@ public class GtProcessDAO extends BaseDAO {
     }
     
     public List<GtNumResult> getGtNumResultList ( String businessUnit, long gtsn, String critCode, String critType ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GtNumResult.class );
-        cr.add( Restrictions.eq( "gtsn", gtsn ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critType", critType ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        List<GtNumResult> numList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtsn", gtsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critType", critType));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        List<GtNumResult> numList =  queryList(GtNumResult.class, conditions);
         return numList;
     }
 
     public List<GtNumResult> getGtNumResultList ( String businessUnit, long gtsn, String critCode, String critType, long critSn ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GtNumResult.class );
-        cr.add( Restrictions.eq( "gtsn", gtsn ) );
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critType", critType ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        List<GtNumResult> numList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtsn", gtsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critType", critType));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        List<GtNumResult> numList = queryList(GtNumResult.class, conditions);
         return numList;
     }
 
     public List<GtNumResult> getGtNumResultListByGtsn ( String businessUnit, long gtsn ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GtNumResult.class );
-        cr.add( Restrictions.eq( "gtsn", gtsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        List<GtNumResult> numList = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtsn", gtsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        List<GtNumResult> numList =  queryList(GtNumResult.class, conditions);
         return numList;
     }
     
     public GtNumResult getGtNumResult ( String businessUnit, long numResultSn ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GtNumResult.class );
-        cr.add( Restrictions.eq( "numResultSn", numResultSn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"numResultSn", numResultSn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         logger.log(Level.INFO, "23. About to check GtNumResult uniqueness");
-        GtNumResult num = (GtNumResult) cr.uniqueResult();
+        GtNumResult num =querySingle(GtNumResult.class, conditions);
         logger.log(Level.INFO, "24. Finished checking GtNumResult uniqueness :\n"+num);
         return num;
     }
@@ -391,38 +387,36 @@ public class GtProcessDAO extends BaseDAO {
     }
     
     public List<GtCalResult> getGtCalResultList ( String businessUnit, long gtsn ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GtCalResult.class );
-        cr.add( Restrictions.eq( "gtsn", gtsn ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        List<GtCalResult> inspections = cr.list();
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtsn", gtsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        List<GtCalResult> inspections = queryList(GtCalResult.class, conditions);
         return inspections;
     }
     
     public GtCalResult getGtCalResult ( String businessUnit, long gtsn, String critCode ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GtCalResult.class );
-        cr.add( Restrictions.eq( "gtsn", gtsn ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtsn", gtsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         logger.log(Level.INFO, "25. About to check GtCalResult uniqueness");
-        GtCalResult inspection = (GtCalResult) cr.uniqueResult();
+        GtCalResult inspection = querySingle(GtCalResult.class, conditions);
         logger.log(Level.INFO, "26. Finished checking GtCalResult uniqueness :\n"+inspection);
         return inspection;
     }
         
     public GtCalResult getGtCalResult ( String businessUnit, long gtsn, String critCode, String critType) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GtCalResult.class );
-        cr.add( Restrictions.eq( "gtsn", gtsn ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critType", critType ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtsn", gtsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critType", critType));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         logger.log(Level.INFO, "27. About to check GtCalResult uniqueness");
         //As there is no unique index defined on gtsn, critCode, critType and businessUnit on GT_CAL_RESULT table
         //criteria.uniqueResult() may face exception
         //That's why the list has been fetched and the first one has been returned to fix the exception temporarily
-        List<GtCalResult> inspections = cr.list();
+        List<GtCalResult> inspections =  queryList(GtCalResult.class, conditions);
         if(inspections != null && inspections.size() > 0) {
             return inspections.get(0);
         } else {
@@ -434,18 +428,18 @@ public class GtProcessDAO extends BaseDAO {
     }
 
     public GtCalResult getGtCalResult ( String businessUnit, long gtsn, String critCode, String critType, long critSn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GtCalResult.class );
-        cr.add( Restrictions.eq( "gtsn", gtsn ) );
-        cr.add( Restrictions.eq( "critSn", critSn ) );
-        cr.add( Restrictions.eq( "critCode", critCode ) );
-        cr.add( Restrictions.eq( "critType", critType ) );
-        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"gtsn", gtsn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critType", critType));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+
         logger.log(Level.INFO, "27. About to check GtCalResult uniqueness");
         //As there is no unique index defined on gtsn, critCode, critType and businessUnit on GT_CAL_RESULT table
         //criteria.uniqueResult() may face exception
         //That's why the list has been fetched and the first one has been returned to fix the exception temporarily
-        List<GtCalResult> inspections = cr.list();
+        List<GtCalResult> inspections =  queryList(GtCalResult.class, conditions);
         if(inspections != null && inspections.size() > 0) {
             return inspections.get(0);
         } else {
