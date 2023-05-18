@@ -1736,7 +1736,7 @@ public class GtMasterDAO extends BaseDAO {
     public List<GtMaster> getGtListForEscalation(GtListEscalationRequestDTO request) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtMaster.class);
-
+        List<QueryCondition> conditions = new ArrayList<>();
 
         if (!isNullorEmpty(request.getToolNum())) {
             if (request.getToolNum().contains("%") || request.getToolNum().contains("_")) {
@@ -1746,31 +1746,31 @@ public class GtMasterDAO extends BaseDAO {
             }
         }
         if (!isNull(request.getEscCalibDate())) {
-            cr.add(Restrictions.ge("escCalibDate", request.getEscCalibDate()));
-            cr.add(Restrictions.lt("escCalibDate", dateUtils.addDay(request.getEscCalibDate(), 1)));
+            conditions.add(new QueryCondition(ConditionType.GE, "escCalibDate", request.getEscCalibDate()));
+            conditions.add(new QueryCondition(ConditionType.LT, "escCalibDate",  dateUtils.addDay(request.getEscCalibDate(), 1)));
         }
 
         if (!isNull(request.getEscTransDate())) {
-            cr.add(Restrictions.ge("escTransDate", request.getEscTransDate()));
-            cr.add(Restrictions.lt("escTransDate", dateUtils.addDay(request.getEscTransDate(), 1)));
+            conditions.add(new QueryCondition(ConditionType.GE, "escTransDate", request.getEscTransDate()));
+            conditions.add(new QueryCondition(ConditionType.LT, "escTransDate",  dateUtils.addDay(request.getEscTransDate(), 1)));
         }
 
         if (!isNullorEmpty(request.getGtype())) {
             if (request.getGtype().contains("%") || request.getGtype().contains("_")) {
-                cr.add(Restrictions.like("gtype", request.getGtype()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "gtype", request.getGtype()));
             } else {
-                cr.add(Restrictions.eq("gtype", request.getGtype()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "gtype", request.getGtype()));
             }
         }
 
         if (!isNullorEmpty(request.getStockRoom())) {
             if (request.getStockRoom().contains("%") || request.getStockRoom().contains("_")) {
-                cr.add(Restrictions.like("stockRoom", request.getStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.LIKE, "stockRoom", request.getStockRoom()));
             } else {
-                cr.add(Restrictions.eq("stockRoom", request.getStockRoom()));
+                conditions.add(new QueryCondition(ConditionType.EQ, "stockRoom", request.getStockRoom()));
             }
         }
-        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", request.getBusinessUnit()));
 
         List<GtMaster> gtMaster = cr.list();
         return gtMaster;

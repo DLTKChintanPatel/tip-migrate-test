@@ -21,7 +21,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -30,6 +29,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -47,7 +47,7 @@ import java.util.List;
  */
 @Repository(value = "CustomerDAO")
 @Transactional
-public class CustomerDAO {
+public class CustomerDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger(CustomerDAO.class);
 
@@ -136,7 +136,7 @@ public class CustomerDAO {
         sql.append(" ORDER BY G_CUSTOMER.CUSTOMER_NAME ASC \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnit", businessUnitList);
 
         if (!StringHelper.isNullorEmpty(req.getCustomer())) {
@@ -184,13 +184,13 @@ public class CustomerDAO {
     }
 
     public GCustomer getCustomerRecord(String customerNumber, List<String> buList, Session session) {
-        Criteria ca = session.createCriteria(GCustomer.class);
+        List<QueryCondition> conditions = new ArrayList<>();
         if(!buList.isEmpty()) {
-            ca.add(Restrictions.in("businessUnit", buList));
+            conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
         }
-        ca.add(Restrictions.eq("customerNumber", customerNumber));
-        ca.add(Restrictions.eq("RStatus", "A"));
-        GCustomer customerRecord = (GCustomer) ca.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        GCustomer customerRecord = querySingle(GCustomer.class, conditions);
         return customerRecord;
     }
     
@@ -228,7 +228,7 @@ public class CustomerDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         detachedCr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", req.getRStatus()));
-        
+
         boolean isQueryOnAddressFields = false;
 
         if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
@@ -298,7 +298,7 @@ public class CustomerDAO {
                 cr.add(Restrictions.eq("enterpriseIdentifier", req.getEnterpriseIdentifier()));
             }
         }
-        
+
         if (!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
             if (req.getCustomerNumber().contains("%") || req.getCustomerNumber().contains("_")) {
                 if(isQueryOnAddressFields){
@@ -324,23 +324,22 @@ public class CustomerDAO {
     }
 
     public List<GCustomerSites> getCustomerSites(String customerNumber, String rStatus, List<String> buList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GCustomerSites.class);
-        ca.add(Restrictions.in("businessUnit", buList));
-        ca.add(Restrictions.eq("RStatus", rStatus));
-        ca.add(Restrictions.eq("customerNumber", customerNumber));
-        ca.addOrder(Order.desc("siteId"));
-        List<GCustomerSites> customerRecord = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orders = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", rStatus));
+        conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "siteId"));
+        List<GCustomerSites> customerRecord = queryList(GCustomerSites.class, conditions);
         return customerRecord;
     }
     
     public GCustomerSites getDefaultCustomerSite(String customerNumber, List<String> buList) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GCustomerSites.class);
-        ca.add(Restrictions.in("businessUnit", buList));
-        ca.add(Restrictions.in("useForComplaintReport", "T"));
-        ca.add(Restrictions.eq("customerNumber", customerNumber));
-        List<GCustomerSites> customerRecord = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", buList));
+        conditions.add(new QueryCondition(ConditionType.IN, "useForComplaintReport", "T"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
+        List<GCustomerSites> customerRecord = queryList(GCustomerSites.class, conditions);
         if(customerRecord.size() > 0) {
             return customerRecord.get(0);
         } else {
@@ -422,11 +421,10 @@ public class CustomerDAO {
     }
 
     public List<GCustomerParts> getCustomerPartNumRel(String customerNumber, String bu) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GCustomerParts.class);
-        ca.add(Restrictions.eq("businessUnit", bu));
-        ca.add(Restrictions.eq("customerNumber", customerNumber));
-        List<GCustomerParts> customerPartRel = ca.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", bu));
+        conditions.add(new QueryCondition(ConditionType.EQ, "customerNumber", customerNumber));
+        List<GCustomerParts> customerPartRel = queryList(GCustomerParts.class, conditions);
         return customerPartRel;
     }
 
@@ -452,15 +450,6 @@ public class CustomerDAO {
 
     }
 
-    public GCustomer getGeneralCustomerData(GCustomer req) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GCustomer.class);
-        ca.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
-        ca.add(Restrictions.eq("RStatus", req.getRStatus()));
-        ca.add(Restrictions.eq("customerNumber", req.getCustomerNumber()));
-        GCustomer customerRecord = (GCustomer) ca.uniqueResult();
-        return customerRecord;
-    }
 
     public void saveAddressCustomerData(GCustomerSites gCustomerSites) {
 
@@ -490,7 +479,7 @@ public class CustomerDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_CUSTOMER_SITES \n"
                 + "WHERE G_CUSTOMER_SITES_PK = :G_CUSTOMER_SITES_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_CUSTOMER_SITES_PK", GCustomerSitesPk);
         query.executeUpdate();
         return true;
@@ -576,7 +565,7 @@ public class CustomerDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM G_CUSTOMER_PARTS \n"
                 + "WHERE G_CUSTOMER_PARTS_PK = :G_CUSTOMER_PARTS_PK");
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("G_CUSTOMER_PARTS_PK", GCustomerPartsPk);
         query.executeUpdate();
         return true;
