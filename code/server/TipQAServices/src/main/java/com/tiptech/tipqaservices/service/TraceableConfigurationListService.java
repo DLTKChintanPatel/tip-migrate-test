@@ -4946,8 +4946,7 @@ public class TraceableConfigurationListService {
 
     public SnUpperLevelListRepsonseDTO getTcCompletionApprovalRecords(TcCompletionApprovalRecordsRequestDTO request) {
         SnUpperLevelListRepsonseDTO response = new SnUpperLevelListRepsonseDTO();
-        response.setSnUpperLevelHistList(traceableConfigurationListDAO.getNonCompletedOrNonApprovedTraceableConfigurationList(
-                request.getBusinessUnit(), request.getSnUpperLevelPkList()));
+        response.setSnUpperLevelHistList(traceableConfigurationListDAO.getNonCompletedOrNonApprovedTraceableConfigurationList(request.getUpperLevelTcRequestDtoList()));
         return response;
     }
 

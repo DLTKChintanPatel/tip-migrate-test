@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.DuplicateInventoryForSingleUseItemNumberResultDTO;
+import com.tiptech.tipqadatamodel.dto.GetUpperLevelTcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
@@ -1253,7 +1254,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return result;
     }
 
-    public List<SnUpperLevel> getNonCompletedOrNonApprovedTraceableConfigurationList(String businessUnit, List<String> snUpperLevelPkList) {
+    public List<SnUpperLevel> getNonCompletedOrNonApprovedTraceableConfigurationList(List<GetUpperLevelTcRequestDTO> upperLevelTcRequestDTOList) {
+
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_UPPER_LEVEL A\n");
         sql.append(" INNER JOIN\n");
@@ -1264,15 +1266,19 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         sql.append(" AND A.UL_REV = B.UL_REV\n");
         sql.append(" AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n");
         sql.append(" AND A.WORK_ORDER = B.WORK_ORDER\n");
-        sql.append(" WHERE  A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" WHERE A.R_STATUS = 'A' \n");
         sql.append(" AND (A.IS_CONFIG_COMPLETE <> 'T' \n");
         sql.append("    OR A.DEVICE_APPROVED <> 'T') \n");
-        sql.append(" AND A.R_STATUS = 'A' AND \n");
-        sql.append(getInClause("A.SN_UPPER_LEVEL_PK", snUpperLevelPkList));
 
+        if (!upperLevelTcRequestDTOList.isEmpty()) {
+            sql.append("AND ");
+            for (GetUpperLevelTcRequestDTO dto : upperLevelTcRequestDTOList) {
+                sql.append ("(A.ULSN = " + dto.getUlsn() + " AND " + "A.BUSINESS_UNIT = " + "\'" + dto.getBusinessUnit() + "\'" + ") OR \n");
+            }
+            sql.append(" (1 = 2) \n");
+        }
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnUpperLevel.class);
-        query.setParameter("businessUnit", businessUnit);
         return query.list();
     }
 
