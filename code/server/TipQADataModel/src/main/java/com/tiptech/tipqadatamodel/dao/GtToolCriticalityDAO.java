@@ -20,6 +20,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  *
@@ -36,62 +37,62 @@ public class GtToolCriticalityDAO extends BaseDAO {
     public List<GtToolCriticality> getAssetCriticalityCode(List<String> businessUnits, GtToolCriticalityRequestDTO req) {
 
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolCriticality.class);
-
+       // Criteria cr = session.createCriteria(GtToolCriticality.class);
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
         if (!StringHelper.isNullorEmpty(req.getToolCriticalityCode())) {
             if (req.getToolCriticalityCode().contains("%") || req.getToolCriticalityCode().contains("_")) {
-                cr.add(Restrictions.like("toolCriticalityCode", req.getToolCriticalityCode()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"toolCriticalityCode", req.getToolCriticalityCode()));
             } else {
-                cr.add(Restrictions.eq("toolCriticalityCode", req.getToolCriticalityCode()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"toolCriticalityCode", req.getToolCriticalityCode()));
             }
         }
         if (!StringHelper.isNullorEmpty(req.getToolCriticalityDesc())) {
             if (req.getToolCriticalityDesc().contains("%") || req.getToolCriticalityDesc().contains("_")) {
-                cr.add(Restrictions.like("toolCriticalityDesc", req.getToolCriticalityDesc()));
+                conditions.add(new QueryCondition(ConditionType.LIKE,"toolCriticalityDesc", req.getToolCriticalityDesc()));
             } else {
-                cr.add(Restrictions.eq("toolCriticalityDesc", req.getToolCriticalityDesc()));
+                conditions.add(new QueryCondition(ConditionType.EQ,"toolCriticalityDesc", req.getToolCriticalityDesc()));
             }
         }
         
         if (req.getPriority()!=0) {
-                cr.add(Restrictions.like("priority", req.getPriority()));
-            }
+            conditions.add(new QueryCondition(ConditionType.LIKE,"priority", req.getPriority()));
+        }
         
         if(!StringHelper.isNullorEmpty(req.getStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getStatus()));
+            conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", req.getStatus()));
         }
            if("T".equals(req.getIsDefault())) {
-            cr.add(Restrictions.eq("isDefault", "T"));
+               conditions.add(new QueryCondition(ConditionType.EQ,"isDefault", "T"));
             } else if("F".equals(req.getIsDefault())) {
-            cr.add(Restrictions.eq("isDefault", "F"));
+               conditions.add(new QueryCondition(ConditionType.EQ,"isDefault", "F"));
         }
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
         // RStaus & priority
         //  cr.add(Restrictions.eq("RStatus", req.getRStatus()));       
-       cr.addOrder(Order.asc("toolCriticalityCode"));
+
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "toolCriticalityCode"));
        
         
-        List<GtToolCriticality> list = cr.list();
+        List<GtToolCriticality> list =  queryList(GtToolCriticality.class, conditions, orderConditions);
         return list;
 
     }
 
     public GtToolCriticality getAssetCriticalityCode(String toolCriticalityCode, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolCriticality.class);
-        cr.add(Restrictions.eq("toolCriticalityCode", toolCriticalityCode));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"toolCriticalityCode", toolCriticalityCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         
-        GtToolCriticality response = (GtToolCriticality) cr.uniqueResult();
+        GtToolCriticality response =  querySingle(GtToolCriticality.class, conditions);
         return response;
     }
     
     public List<GtToolCriticality> duplicateAssetCriticalityCode(String toolCriticalityCode, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtToolCriticality.class);
-        cr.add(Restrictions.eq("toolCriticalityCode", toolCriticalityCode));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        List<GtToolCriticality> response = cr.list();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ,"toolCriticalityCode", toolCriticalityCode));
+        conditions.add(new QueryCondition(ConditionType.IN,"businessUnit", businessUnits));
+        List<GtToolCriticality> response =  queryList(GtToolCriticality.class, conditions);
         return response;
     }
 
