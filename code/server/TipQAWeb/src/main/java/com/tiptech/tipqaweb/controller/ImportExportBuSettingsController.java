@@ -6,7 +6,7 @@ import com.tiptech.tipqadatamodel.dto.BaseCursorRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentWithoutContentDTO;
-import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RefactorBuSettingsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExportImportLogsResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ExportTypeListResponseDTO;
@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -35,7 +36,6 @@ import javax.servlet.http.HttpSession;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 
 @RestController(value = "ImportExportBuSettingsController")
@@ -70,13 +70,13 @@ public class ImportExportBuSettingsController {
     }
 
     @RequestMapping(value = "/importexportbusettings/exportbusettings", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> exportBuSettings(@RequestBody ExportBuSettingsRequestDTO req) {
+    public ResponseEntity<byte[]> exportBuSettings(@RequestBody RefactorBuSettingsRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"ACfrmImportExportBuSettings332"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
-                byte[] exportData = importExportBuSettingsService.exportBuSettings(req);
+                byte[] exportData = importExportBuSettingsService.exportBuSettings(req.getExportReqDTO());
                 HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MMM-yyyy"));
@@ -89,6 +89,37 @@ public class ImportExportBuSettingsController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/exportreadablesettings", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> exportReadableSettings(@RequestBody RefactorBuSettingsRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"ACfrmImportExportBuSettings332"};
+        try {
+                byte[] exportData = importExportBuSettingsService.exportReadableSettings(req);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MMM-yyyy"));
+                String filename = req.getBusinessUnit() + "-TipTech-" + date + ".tip";
+
+                File currDir = new File(".");
+                String path = currDir.getAbsolutePath();
+
+                String fileLocation = path.substring(0, path.length() - 1) + "temp.xlsx";
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline").filename(fileLocation).build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(exportData, headers, HttpStatus.OK);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();

@@ -67,6 +67,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeRespListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RefactorBuSettingsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExportBuSettingsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExportImportLogsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
@@ -79,6 +80,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ApqTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
@@ -149,13 +151,22 @@ import com.tiptech.tipqaservices.service.migration.SpcParameterMigrationService;
 import com.tiptech.tipqaservices.service.migration.SrCategoryMigrationService;
 import com.tiptech.tipqaservices.service.migration.TcmParameterMigrationService;
 import com.tiptech.tipqaservices.service.migration.TmParameterMigrationService;
+import org.apache.commons.beanutils.PropertyUtils;
 import org.apache.commons.io.FileUtils;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.Font;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.ServletContext;
+import java.beans.PropertyDescriptor;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -163,6 +174,9 @@ import java.nio.file.Files;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -176,6 +190,8 @@ import static com.tiptech.tipqadatamodel.util.FileUtils.readObjFromFile;
 import static com.tiptech.tipqadatamodel.util.FileUtils.writeNonEmptyListAsJsonFile;
 import static com.tiptech.tipqadatamodel.util.FileUtils.writeObjectAsJsonFile;
 import static com.tiptech.tipqaservices.service.ReportService.convertToZipIncludingSubFolders;
+import static com.tiptech.tipqaservices.service.ReportService.logger;
+import static java.util.Objects.isNull;
 
 @Service(value = "ImportExportBuSettingsService")
 @Scope("singleton")
@@ -795,5 +811,154 @@ public class ImportExportBuSettingsService {
             responseDTO.setTotalCount(exportImportLogDAO.getLogCount(request.getBusinessUnit()));
         }
         return responseDTO;
+    }
+
+    public byte[] exportReadableSettings(RefactorBuSettingsRequestDTO req) throws Exception {
+        ExportTracker tracker = new ExportTracker(exportImportLogDAO, dateUtils, req.getBusinessUnit());
+        tracker.setRequestParams(req.getExportReqDTO());
+        tracker.setParentDirPath(getParentDirForMigration());
+        tracker.setTemporaryZipDirPath(getTemporaryFolderNameForBuSettings(tracker.getBusinessUnit(), tracker.getParentDirPath(), true));
+
+        File parentDir = new File(tracker.getParentDirPath());
+        File zipDir = new File(tracker.getTemporaryZipDirPath());
+        byte[] zipByteArr = new byte[0];
+        tracker.logStart(userInfo.getLoginId(), userInfo.getFirstName(), userInfo.getLastName());
+        if (zipDir.mkdirs() && parentDir.exists() && parentDir.canWrite()) {
+
+            File zipFile = null;
+            try {
+                List businessUnitList = new ArrayList();
+                businessUnitList.add(req.getBusinessUnit());
+
+                switch (req.getModule()) {
+                    case "APQ":
+                        zipByteArr = getAPQTypeSetups(req, tracker);
+                    default:
+                        logger.info("No module found");
+                }
+
+
+//                exportFilesIntoZip(tracker.getTemporaryZipDirPath(), migrationDTO);
+
+//                ZipOutputStream zipOutputStream = new ZipOutputStream(new FileOutputStream(tracker.getTemporaryZipDirPath() + ".zip"));
+//                convertToZipIncludingSubFolders(zipDir, zipOutputStream, tracker.getTemporaryZipDirPath());
+//                zipOutputStream.close();
+//                zipFile = new File(tracker.getTemporaryZipDirPath() + ".zip");
+//                zipByteArr = Files.readAllBytes(zipFile.toPath());
+            } catch (Exception ex) {
+                tracker.getMigrationLoggerService().exception("An exception occurred while preparing data from db for export.", ex);
+                throw ex;
+            } finally {
+                try {
+                    if (zipDir.exists()) {
+                        FileUtils.forceDelete(zipDir);
+                    }
+                    if (zipFile != null && zipFile.exists()) {
+                        FileUtils.forceDelete(zipFile);
+                    }
+                } catch (Exception ex) {
+                    tracker.getMigrationLoggerService().exception("An exception occurred while deleting temporary directories.", ex);
+                }
+                tracker.logComplete();
+            }
+        } else {
+            tracker.getMigrationLoggerService().exception("No write permission on path " + parentDir.getAbsolutePath() + ".", null);
+            tracker.logComplete();
+            throw new IOException("No write permission");
+        }
+        return zipByteArr;
+    }
+
+    public byte[] getAPQTypeSetups(RefactorBuSettingsRequestDTO req, ExportTracker tracker)throws Exception {
+        List businessUnitList = new ArrayList();
+        if ("C".equals(req.getSelectedExportOption())) {
+            businessUnitList.add(req.getBusinessUnit());
+        } else {
+            BusinessUnitListResponseDTO businessUnitObjectList = businessUnitService.getAllBusinessUnitList();
+            businessUnitList.addAll(businessUnitObjectList.getBusinessUnitList().stream().map(item->item.getBusinessUnit()).toList());
+        }
+
+        ResultantMigrationDTO migrationDTO = new ResultantMigrationDTO();
+        apqTypeMigrationService.exportBatch(migrationDTO, tracker, new HashSet<>(tracker.getRequestParams().getApqTypeList()),
+                businessUnitList, true);
+
+        List<ApqTypeMigrationDTO> apqTypeList = migrationDTO.getApqTypeList();
+        byte [] zipByteArr = new byte[0];
+
+        for (ApqTypeMigrationDTO apqType : apqTypeList) {
+            Workbook workbook = new XSSFWorkbook();
+
+            populateSheetWithData(workbook, "APQ Type", apqType.getApqType());
+            populateSheetWithDataList(workbook, "Approval Groups", Arrays.asList(apqType.getApqApprovals().toArray()));
+            populateSheetWithDataList(workbook, "Task Plan Template List", Arrays.asList(apqType.getApqTaskPlanTmpltList().toArray()));
+            populateSheetWithDataList(workbook, "Report Type", Arrays.asList(apqType.getApqTypeRptTypeRelList().toArray()));
+
+
+            File currDir = new File(".");
+            String path = currDir.getAbsolutePath();
+            String fileLocation = path.substring(0, path.length() - 1) + "temp.xls";
+
+            FileOutputStream outputStream = new FileOutputStream(fileLocation);
+            workbook.write(outputStream);
+
+            File zipFile = new File(fileLocation);
+            zipByteArr = Files.readAllBytes(zipFile.toPath());
+            workbook.close();
+
+//            FileUtils.delete(zipFile);
+
+        }
+
+        return zipByteArr;
+    }
+
+    private void populateSheetWithData(Workbook workbook, String sheetName, Object dataObject) throws Exception {
+        List<Object> dataObjects = new ArrayList<>();
+        dataObjects.add(dataObject);
+        populateSheetWithDataList(workbook, sheetName, dataObjects);
+    }
+
+    private void populateSheetWithDataList(Workbook workbook, String sheetName, List<Object> dataObjects) throws Exception {
+        PropertyDescriptor[] objDescriptors = PropertyUtils.getPropertyDescriptors(dataObjects.get(0));
+        Sheet sheet = workbook.createSheet(sheetName);
+        populateSheetHeader(workbook, sheet, objDescriptors);
+        int rowIndex = 1;   // Data row starts from second row
+
+        for(Object dataObject: dataObjects) {
+            Row data = sheet.createRow(rowIndex);   // Creating data row
+            int index = 0;
+            for (PropertyDescriptor objDescriptor : objDescriptors) {
+                String propertyName = objDescriptor.getName();
+                Object propValue = PropertyUtils.getProperty(dataObject, propertyName);
+
+                if (!isNull(propValue)) {
+                    Cell dataCell = data.createCell(index);
+                    dataCell.setCellValue(propValue.toString());
+                }
+                index++;
+            }
+            rowIndex++;
+        }
+    }
+
+    private void populateSheetHeader(Workbook workbook, Sheet sheet, PropertyDescriptor[] objDescriptors) {
+        Row header = sheet.createRow(0);    // Creating Header
+        int headerIndex = 0;
+
+        for (PropertyDescriptor objDescriptor : objDescriptors) {
+            Font font = workbook.createFont();
+            font.setBold(true);
+
+            CellStyle style = workbook.createCellStyle();
+            style.setFont(font);
+
+            String propertyName = objDescriptor.getName();
+
+            Cell headerCell = header.createCell(headerIndex);
+            headerCell.setCellValue(propertyName);
+            headerCell.setCellStyle(style);
+
+            headerIndex++;
+        }
     }
 }
