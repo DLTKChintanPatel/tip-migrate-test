@@ -42,14 +42,13 @@ public class ConditionalFormatDAO extends BaseDAO {
     private SessionFactory sessionFactory;
 
     public List<ConditionalFormat> getAllEnabled(String moduleType) {
-        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();///TODO: Mohibur-composite
 
-        Criteria cr = session.createCriteria(ConditionalFormat.class);
-        cr.add(Restrictions.eq("enabled", "T"));
-        cr.add(Restrictions.eq("sendEmail", "T"));
-        cr.add(Restrictions.eq("moduleType", moduleType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "enabled","T" ));
+        conditions.add(new QueryCondition(ConditionType.EQ, "sendEmail","T" ));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleType",moduleType ));
 
-        List<ConditionalFormat> resultList = cr.list();
+        List<ConditionalFormat> resultList = queryList(ConditionalFormat.class, conditions);
         if (resultList == null) {
             resultList = new ArrayList<>();
         }
@@ -57,25 +56,23 @@ public class ConditionalFormatDAO extends BaseDAO {
     }
     
     public ConditionalFormat getSingle(String ownerId, String formatName, String moduleType) {
-        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();///TODO: Mohibur-composite
 
-        Criteria cr = session.createCriteria(ConditionalFormat.class);
-        cr.add(Restrictions.eq("ownerId", ownerId));
-        cr.add(Restrictions.eq("formatName", formatName));
-        cr.add(Restrictions.eq("moduleType", moduleType));
-        
-        ConditionalFormat resultList = (ConditionalFormat) cr.uniqueResult();
+        conditions.add(new QueryCondition(ConditionType.EQ, "ownerId",ownerId ));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleType",moduleType ));
+        conditions.add(new QueryCondition(ConditionType.EQ, "formatName",formatName ));
+
+        ConditionalFormat resultList = querySingle(ConditionalFormat.class, conditions);
         return resultList;
     }
     
     public List<ConditionalFormat> getList(String userId, String moduleType) {
-        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();///TODO: Mohibur-composite
 
-        Criteria cr = session.createCriteria(ConditionalFormat.class);
-        cr.add(Restrictions.eq("ownerId", userId));
-        cr.add(Restrictions.eq("moduleType", moduleType));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ownerId",userId ));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleType",moduleType ));
 
-        List<ConditionalFormat> resultList = cr.list();
+        List<ConditionalFormat> resultList = queryList(ConditionalFormat.class, conditions);
         if (resultList == null) {
             resultList = new ArrayList<>();
         }
@@ -137,14 +134,14 @@ public class ConditionalFormatDAO extends BaseDAO {
     }
 
     public List<ConditionalFormat> getEnabledList(String userId, String moduleType) {
-        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();///TODO: Mohibur-composite
 
-        Criteria cr = session.createCriteria(ConditionalFormat.class);
-        cr.add(Restrictions.eq("ownerId", userId));
-        cr.add(Restrictions.eq("moduleType", moduleType));
-        cr.add(Restrictions.eq("enabled", "T"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ownerId",userId ));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleType",moduleType ));
+        conditions.add(new QueryCondition(ConditionType.EQ, "enabled","T" ));
 
-        List<ConditionalFormat> resultList = cr.list();
+        List<ConditionalFormat> resultList = queryList(ConditionalFormat.class, conditions);
+
         if (resultList == null) {
             resultList = new ArrayList<>();
         }
@@ -224,11 +221,11 @@ public class ConditionalFormatDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            Criteria cr = session.createCriteria(ConditionalFormat.class);
-            cr.add(Restrictions.eq("ownerId", ownerId));
-            cr.add(Restrictions.eq("formatName", formatName));
-            cr.add(Restrictions.eq("moduleType", moduleType));
-            ConditionalFormat cf = (ConditionalFormat) cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();///TODO: Mohibur
+            conditions.add(new QueryCondition(ConditionType.EQ, "ownerId",ownerId ));
+            conditions.add(new QueryCondition(ConditionType.EQ, "formatName",formatName ));
+            conditions.add(new QueryCondition(ConditionType.EQ, "moduleType",moduleType ));
+            ConditionalFormat cf = querySingle(ConditionalFormat.class, conditions);
 
             //Delete the corresponding email recipients 
             if (cf != null) {
@@ -261,13 +258,13 @@ public class ConditionalFormatDAO extends BaseDAO {
     }
 
     public List<ConditionalField> getFields(String moduleType) {
-        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>(); // TODO: Mohibur-composite
+        List<OrderCondition> orders = new ArrayList<>();
 
-        Criteria cr = session.createCriteria(ConditionalField.class);
-        cr.add(Restrictions.eq("moduleType", moduleType));
-        cr.addOrder(Order.asc("displayOrder"));
+        conditions.add(new QueryCondition(ConditionType.EQ, "moduleType",moduleType ));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "displayOrder" ));
 
-        List<ConditionalField> resultList = cr.list();
+        List<ConditionalField> resultList = queryList(ConditionalField.class, conditions, orders);
         if (resultList == null) {
             resultList = new ArrayList<>();
         }
@@ -278,12 +275,9 @@ public class ConditionalFormatDAO extends BaseDAO {
         List<ConditionalOpGroup> resultList = new ArrayList<>();
 
         if (!ogs.isEmpty()) {
-            Session session = sessionFactory.getCurrentSession();
-
-            Criteria cr = session.createCriteria(ConditionalOpGroup.class);
-            cr.add(Restrictions.in("name", ogs));
-
-            resultList = cr.list();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.IN, "name",ogs ));
+            resultList = queryList(ConditionalOpGroup.class, conditions);
         }
 
         return resultList;
@@ -327,12 +321,10 @@ public class ConditionalFormatDAO extends BaseDAO {
     }
 
     public List<ConditionalOperation> getOperations(String opGroupName) {
-        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>(); /// TODO: Mohibur-composite
+        conditions.add(new QueryCondition(ConditionType.EQ, "opGroupName",opGroupName ));
+        List<ConditionalOperation> resultList = queryList(ConditionalOperation.class, conditions);
 
-        Criteria cr = session.createCriteria(ConditionalOperation.class);
-        cr.add(Restrictions.eq("opGroupName", opGroupName));
-
-        List<ConditionalOperation> resultList = cr.list();
         if (resultList == null) {
             resultList = new ArrayList<>();
         }
