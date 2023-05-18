@@ -415,7 +415,20 @@ public class BaseDAO {
         return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
     }
 
+    public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+    }
+
     public <T> T querySingle(Session session, Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orderConditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        if(orderConditions != null) {
+            return createQuery(domain, conditions, orderConditions, session, groupQueryConditionsList).uniqueResult();
+        } else {
+            return createQuery(domain, conditions, session, groupQueryConditionsList).uniqueResult();
+        }
+    }
+
+    public <T> T querySingle( Class<T> domain, List<QueryCondition> conditions, List<OrderCondition> orderConditions, List<GroupQueryCondition> groupQueryConditionsList) {
+        Session session = sessionFactory.getCurrentSession();
         if(orderConditions != null) {
             return createQuery(domain, conditions, orderConditions, session, groupQueryConditionsList).uniqueResult();
         } else {
