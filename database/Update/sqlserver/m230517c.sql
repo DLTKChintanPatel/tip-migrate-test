@@ -16,10 +16,10 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	set @ex = dbo.columnExists('IP_TYPE_EXT', 'PROMPT_USER_FOR_COMMENT_INPUT_WHEN_REVERSING');
+	set @ex = dbo.columnExists('IP_TYPE_EXT', 'PROMPT_USER_FOR_COM_INP_REV');
 	if @ex < 1
 	begin
-		ALTER TABLE IP_TYPE_EXT ADD PROMPT_USER_FOR_COMMENT_INPUT_WHEN_REVERSING NVARCHAR(1) NOT NULL DEFAULT 'F';
+		ALTER TABLE IP_TYPE_EXT ADD PROMPT_USER_FOR_COM_INP_REV NVARCHAR(1) NOT NULL DEFAULT 'F';
 	end;
 
     set @ex = dbo.columnExists('IP_TYPE_EXT', 'FORCE_REVERSAL_COMMENT');

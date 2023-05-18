@@ -4,7 +4,7 @@ DECLARE
     column_exists EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_exists, -1430);
     BEGIN
-    filename := 'o230410a';
+    filename := 'o230517a';
     res := update_begin_step(filename, '10.0.0.17');
     if res = 1 then
         Begin
@@ -18,12 +18,19 @@ DECLARE
         --			Put all SQL statements here
         -- ---------------------------------------------------------------------- 
         BEGIN
-        Execute Immediate 'ALTER TABLE RI_RECORD ADD REVERSAL_COMMENT_MTSN NUMBER(10,0)';
+        Execute Immediate 'ALTER TABLE RI_SETUP ADD PROMPT_USER_FOR_COM_INP_REV VARCHAR2(1 CHAR) DEFAULT ''F'' ';
         EXCEPTION
         WHEN column_exists THEN
             NULL;
         END;
         
+        BEGIN
+        Execute Immediate 'ALTER TABLE RI_SETUP ADD FORCE_REVERSAL_COMMENT VARCHAR2(1 CHAR) DEFAULT ''F'' ';
+        EXCEPTION
+        WHEN column_exists THEN
+            NULL;
+        END;
+
         -- ----------------------------------------------------------------------
         -- This EXECUTE MUST be here to prevent this batch from running again
         -- ----------------------------------------------------------------------

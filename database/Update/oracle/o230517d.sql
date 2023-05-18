@@ -4,7 +4,7 @@ DECLARE
     column_exists EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_exists, -1430);
     BEGIN
-    filename := 'o230413a';
+    filename := 'o230517d';
     res := update_begin_step(filename, '10.0.0.17');
     if res = 1 then
         Begin
@@ -18,7 +18,7 @@ DECLARE
         --			Put all SQL statements here
         -- ---------------------------------------------------------------------- 
         BEGIN
-        Execute Immediate 'ALTER TABLE IP_RECORD ADD REVERSAL_COMMENT_MTSN NUMBER(10,0)';
+        Execute Immediate 'ALTER TABLE IP_RECORD_AUDIT ADD EDIT_REVERSAL_MTSN NUMBER(10,0)';
         EXCEPTION
         WHEN column_exists THEN
             NULL;
